@@ -1,0 +1,707 @@
+{
+  "id": "cpd-048",
+  "category": "compliance",
+  "title": "Payment diversion and email fraud",
+  "summary": "How payment diversion and email impersonation frauds target law firms and their clients, how to spot a spoofed or compromised email, the verification habits that stop money going astray, and what to do in the first minutes if it does.",
+  "estimatedMinutes": 30,
+  "competencies": [
+    "infosec",
+    "finance",
+    "judgement"
+  ],
+  "objectives": [
+    "describe how payment diversion fraud works, including reconnaissance, impersonation and timing",
+    "identify signs of a spoofed, lookalike or compromised email",
+    "apply independent verification before any change to bank details or payment instructions is acted on",
+    "take the correct immediate steps if a payment may have been diverted or an account compromised"
+  ],
+  "keyTerms": [
+    {
+      "term": "Payment diversion fraud",
+      "definition": "A fraud in which criminals persuade someone to send money to an account they control, usually by impersonating a trusted party and supplying false bank details."
+    },
+    {
+      "term": "Business email compromise",
+      "definition": "An attack in which a criminal gains access to, or convincingly impersonates, a genuine email account in order to defraud the people who deal with it."
+    },
+    {
+      "term": "Lookalike domain",
+      "definition": "An email domain designed to resemble a genuine one, such as replacing the letter m with r and n, or adding a hyphen."
+    },
+    {
+      "term": "Independent verification",
+      "definition": "Checking a request by contacting the person through details already held and known to be genuine, not details supplied in the request."
+    },
+    {
+      "term": "Confirmation of Payee",
+      "definition": "A service offered by UK banks that checks whether the account name given matches the account being paid. It helps but does not replace verification."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Law firms move large sums of money: house deposits, completion funds, settlement payments, estate distributions. That makes them, and their clients, prime targets for criminals who impersonate a trusted party and supply false bank details. The SRA has repeatedly warned firms about cybercrime, including email impersonation and payment diversion.\n\nThe losses can be devastating. A client who sends their house deposit to a fraudster may lose their purchase and their savings; a firm that sends completion money to the wrong account may have to replace it. Recovery is often difficult once money has moved on. The single most effective defence is a habit: **never act on a change of bank details without independent verification.** That habit protects clients, the firm and you, and it costs only a phone call."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-048-d1",
+      "kind": "timeline",
+      "title": "Anatomy of a payment diversion attack",
+      "caption": "Attacks are planned. Click each stage to see what the criminal does and where it can be stopped.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Reconnaissance",
+          "meta": "Weeks before",
+          "detail": "Criminals gather names, roles and transaction details from websites, social media, property listings and earlier phishing. Keeping absences and deal timing offline helps."
+        },
+        {
+          "id": "n2",
+          "label": "Access or impersonation",
+          "meta": "Days or weeks before",
+          "detail": "They compromise a real mailbox (often the client's, an agent's or a supplier's) through phishing, or set up a lookalike domain."
+        },
+        {
+          "id": "n3",
+          "label": "Watching",
+          "meta": "Ongoing",
+          "detail": "With access to a real mailbox, they read the chain quietly, learning the tone, the people and the timetable."
+        },
+        {
+          "id": "n4",
+          "label": "The intervention",
+          "meta": "Just before payment",
+          "detail": "At the critical moment they send convincing \"updated bank details\", often late on a Friday or the day before completion, with urgency."
+        },
+        {
+          "id": "n5",
+          "label": "Money moves",
+          "meta": "Minutes to hours",
+          "detail": "If the payment is made, funds are moved on rapidly through other accounts. Speed of reporting to the bank is critical."
+        },
+        {
+          "id": "n6",
+          "label": "Discovery",
+          "meta": "Often too late",
+          "detail": "The genuine recipient asks where the money is. Independent verification at stage 4 would have stopped the fraud."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Who gets impersonated\n\nFraudsters may pretend to be any party in the chain:\n\n- **The firm**, emailing the client with \"new\" client account details for the deposit.\n- **The client**, emailing the firm to ask for sale proceeds or a refund to be sent to a different account.\n- **The other side's solicitors**, supplying altered completion account details.\n- **Estate agents, barristers' clerks, experts and suppliers**, sending invoices with changed bank details.\n- **A partner or senior colleague**, emailing an assistant or the accounts team with an urgent, confidential request to make a payment (sometimes called CEO or mandate fraud).\n\nWhen a genuine mailbox has been compromised, the fraudulent email arrives **from the real address**, in the middle of a real chain, with the correct names and details. That is why checking the address alone is not enough."
+    },
+    {
+      "type": "text",
+      "md": "### Spotting a suspicious email\n\nWarning signs include:\n\n- **Any change to bank details**, however plausible the reason (\"our bank is being audited\", \"we've moved to a new account for tax reasons\").\n- **Lookalike addresses**, such as *rn* in place of *m*, an extra letter or hyphen, or a different ending such as .co instead of .co.uk.\n- **Display name tricks.** The name shown is genuine but the actual address behind it is not. On a phone you may need to tap the name to see it.\n- **A different reply-to address** from the sender address.\n- **Urgency and secrecy**: \"must be done today\", \"don't call, I'm in meetings\", \"keep this confidential\".\n- **Changes in tone, signature or formatting**, or a request to move the conversation to a personal email or messaging app.\n- **Timing** just before a payment is due, especially late in the day or week.\n\nNone of these signs is conclusive on its own, and a sophisticated attack may show none of them. Treat **every** change of payment details as suspicious until verified."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-048-a1",
+        "kind": "compare",
+        "title": "Genuine or diverted?",
+        "instructions": "On the left is a genuine email from the seller's solicitors received last week. On the right is an email received this afternoon, apparently from the same person. Click each row that has changed.",
+        "competency": "infosec",
+        "leftTitle": "Email received Monday (genuine)",
+        "rightTitle": "Email received Thursday 4.52pm",
+        "rows": [
+          {
+            "left": "From: Kerry Lomax <k.lomax@hartleyvine.example>",
+            "right": "From: Kerry Lomax <k.lomax@hartley-vine.example>",
+            "changed": true,
+            "why": "A hyphen has been added to the domain: a lookalike address."
+          },
+          {
+            "left": "Re: 22 Orchard Close: completion",
+            "right": "Re: 22 Orchard Close: completion",
+            "changed": false
+          },
+          {
+            "left": "Dear Sam, thank you for your client's signed contract.",
+            "right": "Dear Sam, further to your client's signed contract,",
+            "changed": false
+          },
+          {
+            "left": "Completion monies should be sent to our client account, details as per our completion information form.",
+            "right": "Please note our client account has changed due to an internal audit. Use the new details below.",
+            "changed": true,
+            "why": "A change of bank details by email, with a vague reason, is the central warning sign."
+          },
+          {
+            "left": "Please call me on the number on our letterhead if you have any queries.",
+            "right": "I am in meetings all afternoon so please do not call; just reply to confirm.",
+            "changed": true,
+            "why": "Discouraging a phone call is designed to prevent independent verification."
+          },
+          {
+            "left": "Completion is fixed for Friday as agreed.",
+            "right": "Completion is fixed for Friday as agreed.",
+            "changed": false
+          },
+          {
+            "left": "Kind regards, Kerry Lomax, Associate, Hartley Vine LLP",
+            "right": "Kind regards, Kerry Lomax, Associate, Hartley Vine LLP",
+            "changed": false
+          },
+          {
+            "left": "No urgency stated.",
+            "right": "Please confirm today as our accounts team closes early on Fridays.",
+            "changed": true,
+            "why": "Manufactured urgency pushes people to act before thinking or checking."
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### The verification habit\n\nIndependent verification means checking a request through a channel the fraudster does not control:\n\n1. **Do not use contact details in the suspicious email**, including phone numbers in the signature. They may be the fraudster's.\n2. **Use details already held and known to be genuine**: the number on the file from the start of the matter, the firm's published switchboard number, or the client's number verified at onboarding.\n3. **Speak to the person**, ask them to confirm the account details by reading them out to you (rather than you reading them out for them to agree to) and record the call.\n4. **Follow your firm's payment procedure**, which will usually require a second person to authorise any new or changed payee.\n5. **If in doubt, do not pay.** Tell the fee earner and the accounts team.\n\nMany firms also tell clients at the outset, in the client care letter and email footers, that the firm **will never change its bank details by email** and that clients should always call a known number to check before sending money. Remind clients of this before they make large payments if your firm's procedure provides for it.\n\nConfirmation of Payee checks, where available, add a useful layer by checking whether the name matches the account. But fraudsters can open accounts in plausible names, so a match does not prove the details are genuine."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not just reply to check",
+      "md": "Replying to a suspicious email to ask \"Is this genuine?\" is not verification. If the mailbox is compromised or the address is a lookalike, the fraudster will simply reply \"Yes\". Always use a separate, known channel."
+    },
+    {
+      "type": "text",
+      "md": "### Your own part in keeping the firm secure\n\nPayment diversion often begins with a compromised mailbox, and staff accounts are targets too. Everyday habits reduce the risk that your account becomes the fraudster's way in:\n\n- **Use two-step verification** wherever the firm provides it, and never approve a sign-in prompt you did not start. Unexpected prompts may mean someone else has your password.\n- **Report phishing emails** using the firm's reporting button or procedure rather than simply deleting them. One report can protect colleagues who received the same message.\n- **Be careful what you publish.** Out-of-office messages that name who is covering and when you return, and social media posts about completions, give criminals timing and names. Keep them brief.\n- **Watch for signs of compromise**, such as replies to emails you did not send, missing messages, or forwarding rules you did not create. Tell IT at once.\n- **Check before you click.** Hover over links to see where they really go, and be wary of shared-document notifications you were not expecting, which are a common way to harvest passwords."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the client's \"new\" account",
+      "scenario": "**Sam Whitlock** is a conveyancing assistant at the fictional firm Greaves Holt Solicitors, acting on a sale. On the day before completion, an email arrives from the client's genuine email address: \"Hi Sam, please send the sale proceeds to my new Monzo account rather than the Barclays one, details attached. I'm on a flight tomorrow so can't talk. Thanks, Neil.\"",
+      "steps": [
+        {
+          "label": "Step 1: Recognise the risk",
+          "md": "Sam notes a change of bank details, an explanation that prevents a call, and timing just before money moves. The real address does not reassure him; the client's mailbox could be compromised."
+        },
+        {
+          "label": "Step 2: Do not act or reply",
+          "md": "Sam does not update the payment instructions and does not reply to the email to check."
+        },
+        {
+          "label": "Step 3: Verify independently",
+          "md": "He calls the client on the mobile number recorded at onboarding. The client, Neil Arkwright, has not changed banks and is not flying anywhere."
+        },
+        {
+          "label": "Step 4: Escalate",
+          "md": "Sam tells his fee earner, **Bernadette Cole**, and the firm's IT and risk team. Bernadette advises the client that his email account appears to be compromised and that he should secure it."
+        },
+        {
+          "label": "Step 5: Protect the completion",
+          "md": "The proceeds are sent to the originally verified account on completion, following the firm's payment authorisation procedure. Sam records everything on the file."
+        }
+      ],
+      "takeaway": "The email came from the client's real address and contained correct details. Only independent verification on a known number revealed the fraud."
+    },
+    {
+      "type": "text",
+      "md": "### If something goes wrong: the first minutes\n\nIf you think money may have been sent to a fraudster, or that your own email account has been compromised, **speed matters more than anything else**.\n\n- **Tell your fee earner and the accounts team immediately**, and follow the firm's fraud or incident procedure. The firm will contact its bank straight away to try to stop or recall the payment. Minutes can make the difference.\n- **If your mailbox may be compromised**, tell IT at once. Do not delete suspicious emails, rules or messages, as IT may need them. Follow IT's instructions on changing passwords.\n- **Record the facts**: times, emails, accounts, amounts and who you told.\n- **Do not contact the fraudster** or try to recover the money yourself.\n\nThe firm will also decide on reporting: to the police through the national fraud reporting service (check gov.uk for the current reporting route, as arrangements change), to its insurers, to the SRA by the COLP or COFA where required, and to the ICO if personal data has been compromised. These are the firm's decisions; your job is to raise the alarm fast."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Raise the alarm when",
+      "md": "Escalate immediately if you receive any change of bank details by any channel; if anyone asks you to bypass payment authorisation; if a colleague's or partner's email asks for an urgent, secret payment; if a client says they have received emails from the firm that you did not send; or if you clicked a link or entered your password on a page that now seems suspicious."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms use secure portals for exchanging bank details, require clients to confirm account details in person or by video call, or make a small test payment before large transfers. Learn your firm's payment procedure and never shortcut it, however senior the person asking or however urgent the deadline."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-048-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "An estate agent's invoice arrives by email with bank details different from those on the agent's previous invoices. The email says the agency has switched banks. What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Reply to the email asking the agent to confirm the change."
+          },
+          {
+            "id": "b",
+            "text": "Call the agency on a number you already hold for it, not the one on the invoice, and follow the firm's payment procedure."
+          },
+          {
+            "id": "c",
+            "text": "Pay the invoice, since agencies do sometimes switch banks."
+          },
+          {
+            "id": "d",
+            "text": "Pay half to the old account and half to the new account."
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "Independent verification through a known number is the key control. Replying to the email may reach the fraudster, and paying without verification risks a loss."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Payment diversion fraud is planned: criminals research, gain access or impersonate, watch and then strike just before money moves.",
+        "Treat every change of bank details as suspicious, even from a genuine address in a genuine chain.",
+        "Verify independently using contact details already held, never those in the email, and follow the firm's payment authorisation procedure.",
+        "Lookalike domains, display name tricks, urgency, secrecy and discouraging calls are warning signs, but their absence proves nothing.",
+        "If money may have been diverted or an account compromised, tell the fee earner, accounts and IT immediately; the firm will contact its bank and decide on reporting."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-048-q01",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "If an email asking for a change of bank details comes from the client's genuine email address, it can safely be acted on.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Client mailboxes are frequently compromised, so fraudulent emails can come from genuine addresses. Always verify independently.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-048-q02",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "What is the best way to verify a request to change payment details?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reply to the email and ask for confirmation."
+        },
+        {
+          "id": "b",
+          "text": "Call the number in the email's signature."
+        },
+        {
+          "id": "c",
+          "text": "Call the person on a number already held on the file and known to be genuine."
+        },
+        {
+          "id": "d",
+          "text": "Check that the email signature looks the same as before."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Verification must use a channel the fraudster does not control. Replies and numbers in the suspicious email may go straight to the fraudster, and signatures are easy to copy.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-048-q03",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which of these are warning signs of a fraudulent payment email? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "The sender's domain is hartley-vine.example rather than hartleyvine.example"
+        },
+        {
+          "id": "b",
+          "text": "The email asks you not to call because the sender is in meetings"
+        },
+        {
+          "id": "c",
+          "text": "The email refers to the correct property address"
+        },
+        {
+          "id": "d",
+          "text": "The reply-to address differs from the sender address"
+        },
+        {
+          "id": "e",
+          "text": "The email asks for urgent payment to a new account before close of business"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Lookalike domains, discouraging verification, mismatched reply-to addresses and urgency about new accounts are all warning signs. Correct details are not reassuring, as fraudsters often have them from compromised mailboxes.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-048-q04",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "At 4.45pm on a Friday you receive an email apparently from the senior partner: \"I need you to make an urgent confidential payment of £28,000 to the account below for a deal. Don't mention this to accounts yet, I'll explain on Monday.\" What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Arrange the payment, as the partner is senior and it is urgent."
+        },
+        {
+          "id": "b",
+          "text": "Reply to the email asking for more details."
+        },
+        {
+          "id": "c",
+          "text": "Do not act on it; verify with the partner in person or on a known number and tell the accounts team, following the firm's procedure."
+        },
+        {
+          "id": "d",
+          "text": "Wait until Monday and then make the payment if the partner mentions it."
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Urgency, secrecy and bypassing normal controls are hallmarks of impersonation fraud. Verify through a separate channel and involve accounts. A genuine partner will not object to the firm's controls being followed.",
+      "sources": [
+        "s2",
+        "s4"
+      ]
+    },
+    {
+      "id": "cpd-048-q05",
+      "competency": "finance",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "Twenty minutes after the accounts team sent completion funds, you realise the account details came from an unverified email that now looks suspicious. What is the most important first step?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Email the recipient asking them to return the money."
+        },
+        {
+          "id": "b",
+          "text": "Tell the fee earner and accounts team immediately so the firm can contact its bank at once."
+        },
+        {
+          "id": "c",
+          "text": "Wait until the end of the day to see whether the other side confirms receipt."
+        },
+        {
+          "id": "d",
+          "text": "Delete the suspicious email to prevent anyone else using it."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Speed is critical: the firm's bank may be able to stop or recall the payment if contacted quickly. Contacting the recipient alerts the fraudster, waiting wastes time, and deleting the email destroys evidence.",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "cpd-048-q06",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these steps for handling a request to change payment details in the correct order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do not act on or reply to the request"
+        },
+        {
+          "id": "b",
+          "text": "Find a known, genuine contact number from the file"
+        },
+        {
+          "id": "c",
+          "text": "Call the person and ask them to read out their account details"
+        },
+        {
+          "id": "d",
+          "text": "Record the call and tell the fee earner"
+        },
+        {
+          "id": "e",
+          "text": "Follow the firm's payment authorisation procedure before any payment"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Stop first, verify through a trusted channel, record what happened and then let the firm's authorisation controls govern any payment.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-048-q07",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "What does Confirmation of Payee check?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Whether the account name given matches the account being paid"
+        },
+        {
+          "id": "b",
+          "text": "Whether the payee has passed the firm's ID checks"
+        },
+        {
+          "id": "c",
+          "text": "Whether the payee's email account has been compromised"
+        },
+        {
+          "id": "d",
+          "text": "Whether the funds come from a legitimate source"
+        }
+      ],
+      "answer": [
+        "a"
+      ],
+      "explanation": "Confirmation of Payee is a name-matching check. It is helpful, but a fraudster can open an account in a plausible name, so it does not replace independent verification.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-048-q08",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "match",
+      "stem": "Match each technique to its description.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Lookalike domain"
+        },
+        {
+          "id": "b",
+          "text": "Display name spoofing"
+        },
+        {
+          "id": "c",
+          "text": "Mailbox compromise"
+        },
+        {
+          "id": "d",
+          "text": "Reconnaissance"
+        }
+      ],
+      "targets": [
+        {
+          "id": "w",
+          "text": "An address such as greavesholt.co instead of greavesholt.co.uk"
+        },
+        {
+          "id": "x",
+          "text": "The genuine name is shown, but the address behind it is different"
+        },
+        {
+          "id": "y",
+          "text": "The criminal has access to a real email account and sends from it"
+        },
+        {
+          "id": "z",
+          "text": "Gathering names, roles and transaction timing before an attack"
+        }
+      ],
+      "answer": [
+        "a:w",
+        "b:x",
+        "c:y",
+        "d:z"
+      ],
+      "explanation": "Understanding the techniques helps explain why checking the address is not enough and why independent verification is essential.",
+      "sources": [
+        "s2",
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-048-q09",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "Replying to a suspicious email to ask whether it is genuine counts as independent verification.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "If the address is a lookalike or the mailbox is compromised, the reply goes to the fraudster, who will confirm the request. Use a separate, known channel.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-048-q10",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A client calls in a panic: she received an email \"from you\" yesterday with new client account details and has just sent her £35,000 deposit. You sent no such email. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell her she should not have trusted the email and that the firm cannot help."
+        },
+        {
+          "id": "b",
+          "text": "Tell her to contact her own bank immediately, and alert your fee earner and the firm's risk team at once."
+        },
+        {
+          "id": "c",
+          "text": "Promise that the firm will refund her."
+        },
+        {
+          "id": "d",
+          "text": "Ask her to forward the email and look into it tomorrow."
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "The client's bank must be contacted immediately to try to stop the payment, and the firm needs to know at once, as its own systems may be compromised. Promises about refunds or liability are for the firm to consider, not you.",
+      "sources": [
+        "s1",
+        "s4"
+      ]
+    },
+    {
+      "id": "cpd-048-q11",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "You think you entered your email password on a fake login page. Which of these should you do? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Tell IT immediately"
+        },
+        {
+          "id": "b",
+          "text": "Delete any strange forwarding rules you find before telling anyone"
+        },
+        {
+          "id": "c",
+          "text": "Follow IT's instructions on changing your password"
+        },
+        {
+          "id": "d",
+          "text": "Tell your fee earner, particularly if any payments are due on your matters"
+        },
+        {
+          "id": "e",
+          "text": "Wait to see whether anything unusual happens"
+        }
+      ],
+      "answer": [
+        "a",
+        "c",
+        "d"
+      ],
+      "explanation": "Report quickly and follow IT's lead. Deleting evidence such as rules can hinder the investigation, and waiting gives an attacker time to act.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-048-q12",
+      "competency": "communication",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "Why do many firms tell clients at the start of a matter that the firm will never change its bank details by email?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Because the SRA forbids firms from ever changing banks"
+        },
+        {
+          "id": "b",
+          "text": "So that clients recognise any such email as a likely fraud and call a known number to check"
+        },
+        {
+          "id": "c",
+          "text": "Because email is not a legal means of communication"
+        },
+        {
+          "id": "d",
+          "text": "So that clients pay in cash instead"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Setting the expectation early helps clients spot impersonation attempts and verify before sending money.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Cybersecurity advice",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/resources/cybercrime/cybersecurity-advice/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "Phishing attacks: defending your organisation",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/phishing",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "Suspicious email actions",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s4",
+      "title": "Avoid and report internet scams and phishing",
+      "publisher": "GOV.UK",
+      "url": "https://www.gov.uk/report-suspicious-emails-websites-phishing",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

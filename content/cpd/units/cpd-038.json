@@ -1,0 +1,743 @@
+{
+  "id": "cpd-038",
+  "category": "technology",
+  "title": "Secure collaboration and external sharing",
+  "summary": "How to share documents and work with clients, counsel, experts and other firms securely: choosing the right channel, controlling access with sharing settings, verifying recipients, protecting files in transit, reviewing and removing access, and responding quickly when something goes to the wrong place.",
+  "estimatedMinutes": 31,
+  "competencies": [
+    "infosec",
+    "technology",
+    "communication"
+  ],
+  "objectives": [
+    "choose an appropriate channel for sharing information externally, based on sensitivity, size, audience and firm policy",
+    "configure sharing links and workspace access using the principle of least privilege",
+    "verify recipients and protect files in transit, including sending passwords by a separate channel",
+    "review and remove external access when it is no longer needed",
+    "recognise a misdirected disclosure as a possible data breach and report it internally at once"
+  ],
+  "keyTerms": [
+    {
+      "term": "Least privilege",
+      "definition": "Giving each person only the access they need, for only as long as they need it."
+    },
+    {
+      "term": "Secure client portal",
+      "definition": "A firm-provided website where clients and others sign in to view, upload and download documents for their matter."
+    },
+    {
+      "term": "Data room",
+      "definition": "A secure online repository used to share large sets of documents, typically in transactions, with detailed access controls and activity logs."
+    },
+    {
+      "term": "Sharing link",
+      "definition": "A link to a file or folder in a cloud service. Settings determine who can use it, whether it allows editing, and when it expires."
+    },
+    {
+      "term": "Guest access",
+      "definition": "Access given to a person outside the firm to a collaboration workspace, such as a shared team or site."
+    },
+    {
+      "term": "Personal data breach",
+      "definition": "A breach of security leading to the accidental or unlawful loss, alteration, unauthorised disclosure of, or access to, personal data."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal work is collaborative. On a single matter you might share documents with the client, counsel, an expert, the other side's solicitors, a lender, an accountant and a court. Each of those exchanges is a point where confidential information could go to the wrong person, be kept longer than it should, or be accessed by someone who was never meant to see it.\n\nFirms provide tools to make sharing secure: encrypted email, client portals, data rooms, collaboration workspaces and managed cloud storage. Those tools only work if they are used deliberately. This unit sets out the habits that make external sharing safe, whatever specific products your firm uses. Your firm's information security policy always takes priority."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-038-d1",
+      "kind": "matrix",
+      "title": "Matching the channel to the risk",
+      "caption": "A simple way to think about sensitivity and audience. Select each quadrant. Firm policy sets the actual rules.",
+      "axes": {
+        "x": [
+          "Internal recipients",
+          "External recipients"
+        ],
+        "y": [
+          "Lower sensitivity",
+          "Higher sensitivity"
+        ]
+      },
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Sensitive, internal",
+          "group": "q1",
+          "detail": "For example a restricted matter or HR file. Keep within the document management system with matter-level permissions; share by link to the matter, not by attachment."
+        },
+        {
+          "id": "n2",
+          "label": "Sensitive, external",
+          "group": "q2",
+          "detail": "For example medical records to an expert or a disclosure set. Use the client portal, data room or encrypted email the firm approves, with named access and expiry."
+        },
+        {
+          "id": "n3",
+          "label": "Routine, internal",
+          "group": "q3",
+          "detail": "For example a precedent or team rota. Normal internal tools, saved in the right place."
+        },
+        {
+          "id": "n4",
+          "label": "Routine, external",
+          "group": "q4",
+          "detail": "For example a meeting agenda to counsel's clerk. Standard email may be acceptable under firm policy, still checking the recipient carefully."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Choosing the channel\n\nBefore sharing anything outside the firm, ask four questions:\n\n1. **How sensitive is it?** Health information, financial details, identity documents, children's information, unpublished commercial terms and privileged advice all call for stronger protection.\n2. **Who needs it, and for how long?** One person for one week is different from a team of advisers for a year-long transaction.\n3. **How large is it?** Large bundles may not fit through email. That is not a reason to use an unapproved file transfer site.\n4. **What does firm policy say?** Many firms specify which channel to use for which category of information, and some clients' terms of business set their own requirements.\n\nTypical options are **encrypted email** for individual documents, a **secure client portal** for ongoing exchange with clients, a **data room** for large transactional document sets with many parties, and **managed sharing links or guest access** in the firm's cloud platform for collaborative drafting. Never use personal email, personal cloud storage, consumer messaging apps or free file transfer websites for client material unless the firm has specifically approved them."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Uploading a large bundle to a free file transfer website because the email bounced. The firm has no control over where that data goes or how long it is kept. Ask IT or your supervisor for the approved way to send large files."
+    },
+    {
+      "type": "text",
+      "md": "### Sharing links and workspace access\n\nCloud platforms let you share a file or folder with a link. The settings matter more than the link:\n\n- **Who can use the link.** Options typically include anyone with the link, people in your organisation, or specific named people. For external sharing of client material, choose **specific people**, so the link only works for the recipient after they verify their identity.\n- **What they can do.** View only, or edit. Choose view only unless the recipient genuinely needs to edit, and consider blocking downloads where the platform allows it and the matter warrants it.\n- **When it expires.** Set an expiry date that matches the need.\n- **What you are sharing.** Share the specific file or a dedicated external folder, not the matter's entire folder, which may contain internal notes and advice.\n\nFor **guest access** to a collaboration workspace, such as a shared team for a transaction, remember that guests can see everything in the areas they are given. Keep a separate area for external collaboration, and keep internal discussion out of it. Workspace settings vary and change, so check how your firm has configured them."
+    },
+    {
+      "type": "text",
+      "md": "### Verifying recipients\n\nMost external disclosures that go wrong are not hacks. They are emails sent to the wrong person. Protect against this:\n\n- **Beware autocomplete.** Email clients suggest addresses as you type. 'J. Morgan' might be the client, a colleague, or the other side. Check the full address before sending.\n- **Check new or changed addresses.** If someone asks you to send documents to a new address, verify through a trusted channel, such as a phone number from the client record, before using it.\n- **Re-read the recipient list on replies.** 'Reply all' and long chains can include people who should not receive the next message, including the other side.\n- **Pause on large or sensitive sends.** Some firms add a delay to outgoing email or prompt you when sending externally. Use that moment to check.\n- **Name files appropriately.** File names travel with the file. 'Client weaknesses – internal note.pdf' tells the recipient a great deal even if they never open it."
+    },
+    {
+      "type": "text",
+      "md": "### Protecting files in transit\n\nWhere you send password-protected files, **send the password by a different channel**, such as a text message or phone call, not in the same email or a follow-up email to the same address. If the email reaches the wrong person, the password should not reach them too. Use strong passwords, or let the firm's encrypted email system handle protection.\n\nRemove hidden data before sending Word documents externally: comments, tracked changes and properties can reveal confidential information. Convert to PDF where the fee earner agrees. Check that what you attach is the document you meant to attach; opening the attachment from the draft email before sending takes seconds."
+    },
+    {
+      "type": "text",
+      "md": "### When others share with you\n\nSecure collaboration runs both ways. Other firms, clients and courts will send you links to their own portals and data rooms. Treat incoming sharing invitations with care:\n\n- **Fake sharing notifications are a common phishing technique.** An email saying 'A document has been shared with you' that leads to a sign-in page may be trying to capture your password. If you were not expecting it, check with the sender using contact details you already hold, and report suspicious messages using the firm's reporting route.\n- **Use your work account.** Accept invitations with your firm email address, not a personal one, so access is tied to the firm and can be managed if you leave.\n- **Download only what you need** to the matter file, and do not save copies to your desktop or downloads folder where they escape the firm's retention controls.\n- **Respect the other party's terms.** Data rooms often have rules on printing, downloading and onward sharing. Breaching them can embarrass the firm and the client.\n\nWhen working away from the office, use the firm's approved devices and secure connection, keep screens out of view on trains and in cafés, and avoid opening sensitive client documents on shared or public computers."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-038-a1",
+        "kind": "email-compose",
+        "title": "Sharing an expert's records securely",
+        "instructions": "Build the email by choosing the best option for each part.",
+        "competency": "infosec",
+        "brief": "You work for Halden Price Solicitors. The fee earner, Natasha Greer, has asked you to give Dr Femi Oladipo, a consultant instructed as an expert in a personal injury claim, access to the client's medical records through the firm's secure portal. Natasha has approved the documents for sharing. Write the email that tells Dr Oladipo how to access them.",
+        "parts": [
+          {
+            "label": "Subject",
+            "options": [
+              {
+                "text": "Mrs Ellison – medical records for your report – our ref HP/4471/NG",
+                "correct": true,
+                "why": "Identifies the matter and purpose clearly without unnecessary detail."
+              },
+              {
+                "text": "Records",
+                "correct": false,
+                "why": "Too vague; the expert may miss or misfile it."
+              },
+              {
+                "text": "Mrs Ellison's full psychiatric and hospital records attached",
+                "correct": false,
+                "why": "Reveals sensitive information in the subject line, which is often visible in previews and notifications."
+              }
+            ]
+          },
+          {
+            "label": "Opening",
+            "options": [
+              {
+                "text": "Dear Dr Oladipo, further to Natasha Greer's letter of instruction, the client's medical records are now available for you on our secure portal.",
+                "correct": true,
+                "why": "Professional, links to the instruction and states the purpose."
+              },
+              {
+                "text": "Hi Femi, here are the records as promised.",
+                "correct": false,
+                "why": "Overly informal for a first contact with an expert, and suggests attachments rather than portal access."
+              }
+            ]
+          },
+          {
+            "label": "Key content",
+            "multi": true,
+            "options": [
+              {
+                "text": "You will receive a separate invitation from the portal to set up access with your email address and a verification code.",
+                "correct": true,
+                "why": "Explains how access works and that it is tied to his identity."
+              },
+              {
+                "text": "Access is view and download only and will expire on 31 March; please let us know if you need longer.",
+                "correct": true,
+                "why": "Sets expectations about permissions and expiry, reflecting least privilege."
+              },
+              {
+                "text": "The password for the documents is Ellison2026.",
+                "correct": false,
+                "why": "Never put a password in the same email, and avoid guessable passwords."
+              },
+              {
+                "text": "Please store the records securely and delete or return them in line with your instructions once your report is complete.",
+                "correct": true,
+                "why": "Reminds the expert of their responsibilities for sensitive data."
+              },
+              {
+                "text": "I have also attached the records to this email in case the portal is difficult.",
+                "correct": false,
+                "why": "Defeats the purpose of using the portal and sends health data by unencrypted email."
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "options": [
+              {
+                "text": "If you have any difficulty accessing the portal, please call me on the number below. Any questions about the instructions should go to Natasha. Kind regards, Owen Marsh, Legal Assistant",
+                "correct": true,
+                "why": "Offers practical help, routes substantive questions to the fee earner and identifies your role."
+              },
+              {
+                "text": "Let me know what you think of the records. Thanks, Owen",
+                "correct": false,
+                "why": "Invites comment on substance to the assistant rather than the fee earner, and omits your role and contact details."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Reviewing and removing access\n\nAccess that was right at the start of a matter is often wrong at the end. Counsel changes, an expert finishes, a transaction completes. Good practice:\n\n- keep a simple record of who outside the firm has access to what, for each matter;\n- review it at key milestones and when people change;\n- remove guest access and expire links when the need ends, and close data rooms in line with the agreed arrangements;\n- include external access in the matter closure checklist.\n\nMany platforms show who has accessed a file and when. Those logs can be valuable if a question arises later about what someone saw."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When something goes wrong",
+      "md": "If you send information to the wrong person, share a link too widely or realise a guest can see something they should not, tell your supervisor and the firm's data protection or risk contact **immediately**, even if you have already tried to recall the email. Under UK GDPR, a controller must report certain personal data breaches to the ICO without undue delay and, where feasible, within 72 hours of becoming aware of them. The firm decides whether to report; your job is to make sure it knows at once. Do not try to resolve it quietly by asking the recipient to delete it without telling anyone."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the transaction workspace",
+      "scenario": "At Wexcombe Lane LLP, a corporate team is running the sale of a client's business. The partner, Gareth Owusu, asks assistant Leah Fraser to set up guest access for the client's finance director and the client's accountants to a collaboration workspace so they can comment on the disclosure letter.",
+      "steps": [
+        {
+          "label": "Step 1",
+          "md": "Leah checks the workspace structure. The existing workspace has a general channel where the deal team has been discussing negotiation strategy. She does not add guests to it."
+        },
+        {
+          "label": "Step 2",
+          "md": "She asks Gareth whether a separate external area should be created. He agrees, and Leah requests it through IT in line with firm procedure."
+        },
+        {
+          "label": "Step 3",
+          "md": "Leah adds the finance director and two named accountants as guests to the external area only, using email addresses from the client record and the accountants' engagement letter."
+        },
+        {
+          "label": "Step 4",
+          "md": "She uploads only the current draft disclosure letter, with comments and tracked changes removed as Gareth instructs, and records the guests and the date access was granted."
+        },
+        {
+          "label": "Step 5",
+          "md": "On completion, Leah's closure checklist prompts her to remove guest access and archive the area. She records the date access was removed."
+        }
+      ],
+      "takeaway": "Guests see everything in the space they join. Separate external collaboration from internal discussion, grant access to named people only, and remove it when the work is done."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-038-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You are sharing a folder of disclosure documents with the other side's solicitors through the firm's cloud platform. Which link setting is most appropriate?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Anyone with the link can edit, no expiry"
+          },
+          {
+            "id": "b",
+            "text": "Specific named people, view only, with an expiry date"
+          },
+          {
+            "id": "c",
+            "text": "People in your organisation"
+          },
+          {
+            "id": "d",
+            "text": "Anyone with the link can view, no expiry"
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "Named access, view only and an expiry date apply least privilege. 'Anyone' links can be forwarded and used by anyone, and internal-only links will not work for the recipient."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Match the sharing channel to the sensitivity, audience, size and firm policy; never use personal or unapproved services for client material.",
+        "Share with specific named people, view only where possible, with expiry dates, and share only what is needed.",
+        "Check every recipient address, verify changes through a trusted channel, and send passwords separately.",
+        "Keep a record of external access and remove it when the need ends.",
+        "Report any misdirected or over-shared information to your supervisor and the firm's data protection contact immediately."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-038-q01",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "What does the principle of least privilege mean when sharing documents?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Share with as few documents as possible, regardless of need"
+        },
+        {
+          "id": "b",
+          "text": "Give each person only the access they need, for only as long as they need it"
+        },
+        {
+          "id": "c",
+          "text": "Only senior staff may share documents"
+        },
+        {
+          "id": "d",
+          "text": "Always share read-only PDFs"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Least privilege limits both the scope and the duration of access to what is genuinely required."
+    },
+    {
+      "id": "cpd-038-q02",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You need to send a password-protected PDF to a client. How should you send the password?",
+      "options": [
+        {
+          "id": "a",
+          "text": "In the same email, at the bottom"
+        },
+        {
+          "id": "b",
+          "text": "In a second email to the same address straight afterwards"
+        },
+        {
+          "id": "c",
+          "text": "By a different channel, such as a text message to the client's verified mobile number or a phone call"
+        },
+        {
+          "id": "d",
+          "text": "In the file name"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "If the email reaches the wrong person, the password should not reach them too. A separate channel to verified contact details protects against that."
+    },
+    {
+      "id": "cpd-038-q03",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "Five minutes after sending a client's bank statements, you realise autocomplete chose the wrong 'Daniel'. The recall request appears to have failed. What should you do first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Email the recipient asking them to delete it and say nothing more"
+        },
+        {
+          "id": "b",
+          "text": "Tell your supervisor and the firm's data protection or risk contact immediately"
+        },
+        {
+          "id": "c",
+          "text": "Wait to see if the recipient replies"
+        },
+        {
+          "id": "d",
+          "text": "Resend to the correct Daniel and move on"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "A misdirected email containing personal data may be a reportable breach with a short time limit for reporting to the ICO. The firm must know immediately so it can assess and act.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "cpd-038-q04",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which sharing practices are appropriate for a sensitive disclosure set going to the other side? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use the firm-approved portal or data room"
+        },
+        {
+          "id": "b",
+          "text": "Grant access to specific named people"
+        },
+        {
+          "id": "c",
+          "text": "Upload to a free file transfer website because it is quicker"
+        },
+        {
+          "id": "d",
+          "text": "Set an expiry date"
+        },
+        {
+          "id": "e",
+          "text": "Share the whole matter folder so they have everything"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Approved channels, named access and expiry protect the data. Unapproved services lose control of it, and sharing the whole folder could expose internal advice.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-038-q05",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: external guests added to a collaboration workspace can generally see the content in the areas they are given access to, including earlier discussions.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "t"
+      ],
+      "explanation": "Guests typically see the content in the areas they join, which is why external collaboration should happen in a separate area from internal discussion. Configurations vary, so check your firm's set-up."
+    },
+    {
+      "id": "cpd-038-q06",
+      "competency": "communication",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A client emails asking you to send her completion documents to a new personal email address instead of the one on file. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send them to the new address"
+        },
+        {
+          "id": "b",
+          "text": "Verify the request with the client using contact details already on the client record, and tell the fee earner"
+        },
+        {
+          "id": "c",
+          "text": "Send them to both addresses"
+        },
+        {
+          "id": "d",
+          "text": "Reply asking her to confirm"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Changes of contact details are a known fraud route. Verify through a trusted channel and involve the fee earner before using the new address."
+    },
+    {
+      "id": "cpd-038-q07",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these steps for giving an expert access to records into a sensible order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fee earner approves which documents may be shared"
+        },
+        {
+          "id": "b",
+          "text": "Confirm the expert's verified email address"
+        },
+        {
+          "id": "c",
+          "text": "Grant named, view-only access with an expiry date"
+        },
+        {
+          "id": "d",
+          "text": "Record the access on the matter"
+        },
+        {
+          "id": "e",
+          "text": "Remove access when the report is complete"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Approval, verification, least-privilege access, recording and removal form the full lifecycle of external access."
+    },
+    {
+      "id": "cpd-038-q08",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "match",
+      "stem": "Match each sharing tool to its typical use.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Secure client portal"
+        },
+        {
+          "id": "b",
+          "text": "Data room"
+        },
+        {
+          "id": "c",
+          "text": "Encrypted email"
+        },
+        {
+          "id": "d",
+          "text": "Guest access to a workspace"
+        }
+      ],
+      "targets": [
+        {
+          "id": "x",
+          "text": "Ongoing document exchange with a client"
+        },
+        {
+          "id": "y",
+          "text": "Large transactional document sets for many parties"
+        },
+        {
+          "id": "z",
+          "text": "Sending an individual sensitive document"
+        },
+        {
+          "id": "w",
+          "text": "Collaborative drafting with external advisers"
+        }
+      ],
+      "answer": [
+        "a:x",
+        "b:y",
+        "c:z",
+        "d:w"
+      ],
+      "explanation": "Each tool suits a different pattern of sharing. Firm policy decides which to use for which kind of information."
+    },
+    {
+      "id": "cpd-038-q09",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "msq",
+      "stem": "A transaction has completed. Which steps should be on the closure checklist? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove guest access to the deal workspace"
+        },
+        {
+          "id": "b",
+          "text": "Expire outstanding sharing links"
+        },
+        {
+          "id": "c",
+          "text": "Close or archive the data room as agreed"
+        },
+        {
+          "id": "d",
+          "text": "Leave access open in case anyone needs it in future"
+        },
+        {
+          "id": "e",
+          "text": "Record when external access was removed"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Access should end when the need ends, and the removal should be recorded. Leaving access open 'just in case' breaches least privilege.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-038-q10",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A 2 GB bundle will not send by email. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Use a free online file transfer service"
+        },
+        {
+          "id": "b",
+          "text": "Upload it to your personal cloud storage and share a link"
+        },
+        {
+          "id": "c",
+          "text": "Use the firm's approved method for large files, asking IT or your supervisor if unsure"
+        },
+        {
+          "id": "d",
+          "text": "Split it into many emails"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Size is not a reason to leave the firm's controlled systems. Use the approved route, which will have appropriate security and retention controls.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-038-q11",
+      "competency": "communication",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Which subject line is most appropriate for an email giving an expert portal access to a client's records?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Full psychiatric history for Mrs Ellison"
+        },
+        {
+          "id": "b",
+          "text": "Mrs Ellison – records for your report – our ref HP/4471/NG"
+        },
+        {
+          "id": "c",
+          "text": "Files"
+        },
+        {
+          "id": "d",
+          "text": "URGENT sensitive health data"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Subject lines are often visible in previews and notifications. Identify the matter and purpose without revealing sensitive content."
+    },
+    {
+      "id": "cpd-038-q12",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: a sharing link set to 'anyone with the link' is suitable for client documents because only the person you send it to will know the link.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Such links can be forwarded or found and work for anyone who has them. Named-person links require the recipient to verify who they are."
+    },
+    {
+      "id": "cpd-038-q13",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "You discover that a guest from the other side's firm has been able to see an internal channel discussing settlement strategy for two weeks. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Remove their access quietly and say nothing"
+        },
+        {
+          "id": "b",
+          "text": "Remove access if you can do so straight away and tell your supervisor and the firm's risk contact immediately, preserving the access logs"
+        },
+        {
+          "id": "c",
+          "text": "Ask the guest whether they read anything"
+        },
+        {
+          "id": "d",
+          "text": "Delete the channel so there is nothing to see"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Stop further exposure and escalate at once. The firm will need the logs to assess what was seen. Deleting content or handling it alone could destroy evidence and conceal a serious incident."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "A guide to data security",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "Small Business Guide: Cyber Security",
+      "publisher": "National Cyber Security Centre",
+      "url": "https://www.ncsc.gov.uk/collection/small-business-guide",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "Cybersecurity advice",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/resources/cybercrime/cybersecurity-advice/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s4",
+      "title": "UK GDPR, Article 33: notification of a personal data breach to the supervisory authority",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/eur/2016/679/article/33",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

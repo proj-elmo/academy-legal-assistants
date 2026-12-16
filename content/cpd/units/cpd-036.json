@@ -1,0 +1,722 @@
+{
+  "id": "cpd-036",
+  "category": "technology",
+  "title": "PDF and bundling tools: paginating, bookmarking and redacting",
+  "summary": "How to build reliable electronic bundles and safely redacted documents: preparing source files, ordering and indexing, consistent pagination, bookmarks, text recognition, and true redaction that removes information rather than hiding it, with the checks that catch errors before anything is filed or disclosed.",
+  "estimatedMinutes": 33,
+  "competencies": [
+    "technology",
+    "disputes",
+    "infosec"
+  ],
+  "objectives": [
+    "prepare source documents for bundling so they are complete, legible, correctly oriented and searchable",
+    "build an electronic bundle with an index, consistent pagination and bookmarks that follows the court's directions and published guidance",
+    "explain the difference between masking and true redaction, and apply and verify redactions safely",
+    "identify information that may need redaction and refer redaction decisions to the fee earner",
+    "carry out final quality checks on bundles and redacted documents before they are filed, served or disclosed"
+  ],
+  "keyTerms": [
+    {
+      "term": "Bundle",
+      "definition": "An ordered, indexed and paginated collection of documents prepared for a hearing, a meeting or a disclosure exercise."
+    },
+    {
+      "term": "Pagination",
+      "definition": "Numbering every page of the bundle consecutively so that everyone can refer to the same page by the same number."
+    },
+    {
+      "term": "Bookmark",
+      "definition": "A clickable link in the PDF's navigation panel that jumps to a section or document within the bundle."
+    },
+    {
+      "term": "OCR",
+      "definition": "Optical character recognition: converting images of text, such as scans, into searchable and selectable text."
+    },
+    {
+      "term": "Redaction",
+      "definition": "Permanently removing information from a document so it cannot be seen, searched, copied or recovered."
+    },
+    {
+      "term": "Flattening",
+      "definition": "Merging annotations, form fields and layers into the page so they can no longer be edited or separated."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Bundles and redactions are two of the most visible pieces of work a legal assistant produces. A judge working from an electronic bundle relies on the page numbers and bookmarks being right. The other side relies on disclosure being complete. The client relies on information that should have been redacted staying hidden. Errors here are public, embarrassing and sometimes serious: a misnumbered bundle can derail a hearing, and a failed redaction can be a data breach or a breach of confidentiality.\n\nPDF editing tools differ, and many firms use specialist bundling software. This unit teaches the principles and checks that apply whatever tool you use. Always follow the court's directions for the particular case, which may set specific requirements, and your firm's procedures."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-036-d1",
+      "kind": "flow",
+      "title": "Building an electronic bundle",
+      "caption": "The main stages. Select a stage for the checks that belong to it.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Gather and check",
+          "detail": "Collect the documents the fee earner has listed. Check each is complete, the right version and legible."
+        },
+        {
+          "id": "n2",
+          "label": "Prepare files",
+          "detail": "Convert to PDF, rotate landscape pages, run OCR on scans, remove blank pages that are not part of the document, and flatten where appropriate."
+        },
+        {
+          "id": "n3",
+          "label": "Order and index",
+          "detail": "Arrange in the agreed order, usually by section and then date, and draft the index with descriptions and dates."
+        },
+        {
+          "id": "n4",
+          "label": "Combine and paginate",
+          "detail": "Merge into the bundle and apply consecutive page numbers that match the PDF's own page numbers."
+        },
+        {
+          "id": "n5",
+          "label": "Bookmark and link",
+          "detail": "Add a bookmark for each section and document, and hyperlink the index entries where required."
+        },
+        {
+          "id": "n6",
+          "label": "Check and deliver",
+          "detail": "Check pagination, bookmarks, index, legibility and file size; send or upload as directed; record what was sent and when."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Preparing source documents\n\nMost bundle problems start with the source files. Before combining anything:\n\n- **Completeness.** Check each document has all its pages, enclosures and attachments. Emails should include attachments where the fee earner requires them.\n- **Right version.** Use the signed, sealed or final versions, not drafts. Court orders should be the sealed copies.\n- **Legibility.** Rescan anything faint, cropped or skewed. A page the judge cannot read is worse than useless.\n- **Orientation.** Rotate landscape pages, such as spreadsheets and plans, so they display correctly on screen.\n- **Searchability.** Run OCR on scanned documents so the text can be searched and selected. Published judicial guidance on electronic bundles asks for documents to be text-searchable where possible.\n- **Duplicates.** Email chains often repeat the same message many times. Whether to remove duplicates is the fee earner's decision, often agreed with the other side.\n- **Hidden content.** Native files can contain comments, tracked changes or layers. Convert and, where appropriate, flatten so what you see is what everyone else sees."
+    },
+    {
+      "type": "text",
+      "md": "### Order, index and pagination\n\nThe fee earner or the court's directions decide the structure. Many bundles are divided into sections, such as statements of case, orders, witness statements, expert reports and correspondence, with documents in date order within each section.\n\nThe **index** lists each document with a short description, its date and its page range. Descriptions should be neutral and accurate: 'Letter from Calloway Grange LLP to Pell & Arden', not 'Defendant's evasive response'.\n\n**Pagination** must be consecutive throughout the bundle. Published judicial guidance on electronic bundles asks that the page numbers applied to the bundle match the page numbers of the PDF itself, so that when someone types page 214 into the PDF viewer they land on bundle page 214. That means the index, cover and any divider pages need to be counted consistently, and pagination should be applied by the software, not typed.\n\nWhere separate bundles are prepared, for example a core bundle and supplementary bundles, follow the directions for how each is numbered and referred to. Add documents late only with the fee earner's agreement, and follow the agreed method (such as inserting pages with suffixes like 214A) so that existing references are not disturbed."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Re-paginating a bundle after it has been sent to the other side or the court, because a document was added. Every reference in skeleton arguments and witness statements may now be wrong. Check with the fee earner how late additions should be handled."
+    },
+    {
+      "type": "text",
+      "md": "### Bookmarks\n\nBookmarks let a reader jump straight to a section or document. Good practice is a bookmark for each section and for each document within it, named consistently with the index (for example, 'Witness statement of Priya Natt – 3 March'). Check that each bookmark opens the right page, and that bookmarks appear in the same order as the bundle. Some tools generate bookmarks automatically from the index; still click through them all."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Courts and firms differ",
+      "md": "Different courts, judges and tribunals have their own requirements for bundles, including limits on size, how bundles are delivered or uploaded and deadlines for agreement and filing. The order in the case comes first. Some firms produce all bundles through a dedicated bundling platform; others use general PDF software. Learn your firm's method and the specific directions on each matter."
+    },
+    {
+      "type": "text",
+      "md": "### Redaction: removing, not hiding\n\nRedaction means **permanently removing** information. It is needed, for example, when disclosing documents that contain irrelevant confidential material, privileged passages, personal data of third parties, or bank details, as the fee earner decides.\n\nThe most dangerous error is to **mask** instead of redact: drawing a black box over text, highlighting it in black, or changing the font colour to white. The text is still underneath. Anyone can copy it, search for it or remove the box. Information regulators have published guidance on how to disclose documents securely, precisely because these errors keep happening.\n\nSafe redaction generally means:\n\n1. Working on a **copy**, never the original.\n2. Marking redactions with the PDF tool's proper redaction function, which identifies the area to be removed.\n3. **Applying** the redactions, which removes the underlying content. In many tools marking and applying are separate steps.\n4. Removing hidden information and metadata, such as document properties, comments, attachments and hidden layers, using the tool's sanitise or remove hidden information feature.\n5. **Verifying** by searching for redacted words, trying to select and copy text under the redaction, and checking the document properties.\n6. Saving the redacted version with a clear name, and keeping an unredacted master and a record of what was redacted and why, as the fee earner directs."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Who decides what to redact?",
+      "md": "Deciding what to redact can involve judgements about relevance, privilege and data protection. Those are for the fee earner. Your role is to apply the redactions accurately and flag anything you think may need to be considered, such as a third party's medical information or a privileged email that appears in a chain."
+    },
+    {
+      "type": "text",
+      "md": "### Spotting what may need redacting\n\nYou will not decide what is redacted, but a careful assistant notices things that the fee earner may want to consider. While working through documents, look out for:\n\n- **Bank and card details**, account numbers, sort codes and payment references;\n- **Personal data of people who are not involved** in the matter, such as other customers, employees or family members, including addresses, dates of birth and contact details;\n- **Special category information**, such as health details, which needs particular care;\n- **Possibly privileged material**, such as emails to or from lawyers, or internal notes discussing legal advice;\n- **Commercially sensitive information** that is not relevant, such as pricing for unrelated customers;\n- **Information in unexpected places**: email signatures, spreadsheet tabs you cannot see on the first page, embedded attachments, photographs with visible documents in the background, and metadata.\n\nKeep a running list of what you notice, with page references, and send it to the fee earner in one go rather than in a stream of separate emails. That makes their review faster and gives the file a clear record of the questions raised and how they were answered."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-036-a1",
+        "kind": "classify",
+        "title": "Safe redaction or false security?",
+        "instructions": "Sort each technique or action into the right category.",
+        "competency": "infosec",
+        "categories": [
+          "Removes the information",
+          "Only hides it",
+          "Verification step"
+        ],
+        "items": [
+          {
+            "text": "Drawing a black rectangle over a bank account number",
+            "category": "Only hides it",
+            "why": "The text remains underneath and can be copied or revealed by moving the shape."
+          },
+          {
+            "text": "Marking text with the redaction tool and then applying redactions",
+            "category": "Removes the information",
+            "why": "Applying the redaction deletes the underlying content."
+          },
+          {
+            "text": "Changing the font colour of a name to white",
+            "category": "Only hides it",
+            "why": "The name is still there and will appear if selected, searched or printed differently."
+          },
+          {
+            "text": "Running the tool's remove hidden information or sanitise feature",
+            "category": "Removes the information",
+            "why": "This removes metadata, comments and hidden content that redaction of visible text does not reach."
+          },
+          {
+            "text": "Searching the redacted PDF for the redacted surname",
+            "category": "Verification step",
+            "why": "If the search finds it, the redaction has failed somewhere."
+          },
+          {
+            "text": "Trying to select and copy text from under a redaction",
+            "category": "Verification step",
+            "why": "A properly applied redaction leaves nothing to copy."
+          },
+          {
+            "text": "Highlighting a passage in black in Word before converting to PDF",
+            "category": "Only hides it",
+            "why": "Highlighting is formatting; the text survives conversion."
+          },
+          {
+            "text": "Checking the PDF's document properties and attachments",
+            "category": "Verification step",
+            "why": "Author names, titles and attached files can reveal information that the visible pages do not."
+          }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the disclosure batch",
+      "scenario": "At Pell & Arden Solicitors, fee earner Ruth Akande asks you to redact the client's bank account numbers and the names of two employees who are not involved in the dispute from 40 pages of invoices and emails before disclosure tomorrow.",
+      "steps": [
+        {
+          "label": "Step 1",
+          "md": "You copy the documents into a 'Redaction working' folder on the matter, leaving the originals untouched."
+        },
+        {
+          "label": "Step 2",
+          "md": "You use the tool's search-and-redact feature to find every instance of each account number and both names, and review each hit to make sure nothing extra is caught. You also scan the pages for handwritten and image-based instances that search cannot find."
+        },
+        {
+          "label": "Step 3",
+          "md": "One email in the chain contains advice from the firm to the client. You do not redact it on your own judgement; you flag it to Ruth, who decides how it should be treated."
+        },
+        {
+          "label": "Step 4",
+          "md": "You apply the redactions, run the sanitise feature, then search for each name and number and try to copy text from several redacted areas. Nothing is found."
+        },
+        {
+          "label": "Step 5",
+          "md": "You save the redacted set with a clear name, record what was redacted and why in a short schedule, and send both to Ruth for a final check before disclosure."
+        }
+      ],
+      "takeaway": "Redaction is a process: copy, mark, review, apply, sanitise, verify, record. Search alone misses handwriting and images, and anything that looks privileged goes to the fee earner."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-036-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have marked redactions on a PDF and saved it. When you search for a redacted name, it is still found. What is the most likely explanation?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The search tool is faulty"
+          },
+          {
+            "id": "b",
+            "text": "The redactions were marked but not applied, so the text is still there"
+          },
+          {
+            "id": "c",
+            "text": "Redacted text is always searchable"
+          },
+          {
+            "id": "d",
+            "text": "The PDF needs to be printed first"
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "In many tools marking and applying redactions are separate steps. Until applied, the content remains. Verification by search is what caught the problem."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Final checks\n\nBefore a bundle or redacted set leaves the firm, check:\n\n- page numbers run consecutively and match the PDF page count;\n- every index entry's page range is right, and hyperlinks go to the right place;\n- every bookmark opens the right document;\n- no pages are blank, upside down, cut off or illegible;\n- the file size and format meet the court's or recipient's requirements;\n- redactions are applied, sanitised and verified;\n- the file name is clear and appropriate.\n\nRecord what was sent, to whom, when and by what method, and keep the exact file that was sent."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Most bundle problems start with source files: check completeness, versions, legibility, orientation and searchability first.",
+        "Follow the court's directions; apply consecutive pagination that matches the PDF page numbers, and bookmark every document.",
+        "Masking is not redaction: use the proper redaction tool, apply it, remove hidden information and verify by searching and copying.",
+        "Redaction decisions about relevance, privilege and personal data are for the fee earner; you apply them accurately and flag concerns.",
+        "Record exactly what was sent, and avoid re-paginating a bundle once others are relying on it."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-036-q01",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "True or false: drawing a black box over text in a PDF permanently removes the text.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "A shape sits on top of the text, which can still be copied, searched or revealed. True redaction removes the underlying content.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-036-q02",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put the steps of a safe redaction process in order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Make a working copy"
+        },
+        {
+          "id": "b",
+          "text": "Mark the redactions with the redaction tool"
+        },
+        {
+          "id": "c",
+          "text": "Apply the redactions"
+        },
+        {
+          "id": "d",
+          "text": "Remove hidden information and metadata"
+        },
+        {
+          "id": "e",
+          "text": "Verify by searching and trying to copy redacted text"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Work on a copy, mark, apply, sanitise and then verify. Verification comes last because it tests the final file.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-036-q03",
+      "competency": "disputes",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Why should a bundle's applied page numbers match the PDF's own page numbers?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It reduces the file size"
+        },
+        {
+          "id": "b",
+          "text": "So that anyone typing a bundle page number into the PDF viewer lands on that page"
+        },
+        {
+          "id": "c",
+          "text": "It is needed for OCR to work"
+        },
+        {
+          "id": "d",
+          "text": "It hides the index from the other side"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Matching numbers make navigation reliable for judges and advocates working on screen, which is why published guidance on electronic bundles asks for it.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-036-q04",
+      "competency": "disputes",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which should you do when preparing source documents for an electronic bundle? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Run OCR on scanned documents"
+        },
+        {
+          "id": "b",
+          "text": "Rotate landscape pages to display correctly"
+        },
+        {
+          "id": "c",
+          "text": "Use sealed copies of court orders"
+        },
+        {
+          "id": "d",
+          "text": "Remove pages you think are unhelpful to the client"
+        },
+        {
+          "id": "e",
+          "text": "Rescan pages that are faint or cut off"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Searchable, correctly oriented, final and legible documents make a usable bundle. Deciding what is included is for the fee earner and the court's directions, not the assistant.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-036-q05",
+      "competency": "disputes",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "The bundle was served yesterday. Today the fee earner asks you to add a letter that belongs in the middle of the correspondence section. What should you check first?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Nothing; re-paginate the whole bundle and re-serve it"
+        },
+        {
+          "id": "b",
+          "text": "How the fee earner wants late additions handled, for example inserted pages with suffixes so existing page references stay correct"
+        },
+        {
+          "id": "c",
+          "text": "Whether the letter can go at the end instead without telling anyone"
+        },
+        {
+          "id": "d",
+          "text": "Whether the other side will notice"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Re-paginating a served bundle breaks references others are relying on. Late additions are usually handled with suffixed page numbers or as directed, with the fee earner's agreement."
+    },
+    {
+      "id": "cpd-036-q06",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "While redacting disclosure documents, you notice an email in a chain that contains the firm's advice to the client. You were not asked to redact it. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Redact it, as it is obviously privileged"
+        },
+        {
+          "id": "b",
+          "text": "Leave it in, as you were not told to redact it"
+        },
+        {
+          "id": "c",
+          "text": "Flag it to the fee earner before anything is disclosed"
+        },
+        {
+          "id": "d",
+          "text": "Delete the email from the chain"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Privilege questions are for the fee earner. Flag it before disclosure so they can decide how it should be treated. Acting alone in either direction risks a serious mistake."
+    },
+    {
+      "id": "cpd-036-q07",
+      "competency": "technology",
+      "difficulty": 1,
+      "format": "match",
+      "stem": "Match each term to its meaning.",
+      "options": [
+        {
+          "id": "a",
+          "text": "OCR"
+        },
+        {
+          "id": "b",
+          "text": "Bookmark"
+        },
+        {
+          "id": "c",
+          "text": "Flattening"
+        },
+        {
+          "id": "d",
+          "text": "Pagination"
+        }
+      ],
+      "targets": [
+        {
+          "id": "x",
+          "text": "Making scanned text searchable"
+        },
+        {
+          "id": "y",
+          "text": "A clickable link to a place in the PDF"
+        },
+        {
+          "id": "z",
+          "text": "Merging annotations and layers into the page"
+        },
+        {
+          "id": "w",
+          "text": "Numbering every page consecutively"
+        }
+      ],
+      "answer": [
+        "a:x",
+        "b:y",
+        "c:z",
+        "d:w"
+      ],
+      "explanation": "These are the core tools of electronic bundle preparation."
+    },
+    {
+      "id": "cpd-036-q08",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which checks help verify that a redacted PDF is safe to send? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Search for the redacted words"
+        },
+        {
+          "id": "b",
+          "text": "Try to select and copy text under redactions"
+        },
+        {
+          "id": "c",
+          "text": "Check document properties and attachments"
+        },
+        {
+          "id": "d",
+          "text": "Zoom in to see if the black boxes look neat"
+        },
+        {
+          "id": "e",
+          "text": "Check for handwritten or image-based instances search cannot find"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Searching, copying, checking properties and visually reviewing images test whether information is really gone. Neat boxes say nothing about what lies beneath.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-036-q09",
+      "competency": "disputes",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Which index description is most appropriate?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Defendant's misleading letter"
+        },
+        {
+          "id": "b",
+          "text": "Letter from Calloway Grange LLP to Pell & Arden, 14 May"
+        },
+        {
+          "id": "c",
+          "text": "Important letter"
+        },
+        {
+          "id": "d",
+          "text": "Letter (see email)"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Index descriptions should be neutral, accurate and specific, giving the author, recipient and date."
+    },
+    {
+      "id": "cpd-036-q10",
+      "competency": "disputes",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: the court's directions in the particular case take priority over general guidance on bundle format.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "t"
+      ],
+      "explanation": "Orders and directions in the case come first. General guidance helps where the order is silent.",
+      "sources": [
+        "s1",
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-036-q11",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You redact a Word document by highlighting names in black, then convert it to PDF. What is the risk?",
+      "options": [
+        {
+          "id": "a",
+          "text": "None, because conversion removes highlighted text"
+        },
+        {
+          "id": "b",
+          "text": "The names survive conversion and can be copied or searched in the PDF"
+        },
+        {
+          "id": "c",
+          "text": "The PDF will not open"
+        },
+        {
+          "id": "d",
+          "text": "The page numbers will change"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Highlighting is formatting. The text remains in the Word file and in the converted PDF.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-036-q12",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "After sending a redacted disclosure set, what should be kept on the file?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the unredacted originals"
+        },
+        {
+          "id": "b",
+          "text": "The exact redacted files sent, the unredacted master, and a record of what was redacted, why, when and to whom it was sent"
+        },
+        {
+          "id": "c",
+          "text": "Nothing, as the other side has a copy"
+        },
+        {
+          "id": "d",
+          "text": "A screenshot of the email"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "A full record lets the firm answer any later question about what was disclosed and why."
+    },
+    {
+      "id": "cpd-036-q13",
+      "competency": "disputes",
+      "difficulty": 3,
+      "format": "msq",
+      "stem": "You are doing final checks on a 600-page electronic bundle due today. Which issues must be fixed or raised before it goes? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Bookmark 'Expert report' opens a witness statement"
+        },
+        {
+          "id": "b",
+          "text": "Pages 312 to 318 are upside down"
+        },
+        {
+          "id": "c",
+          "text": "The index says the bundle ends at page 598 but the PDF has 600 pages"
+        },
+        {
+          "id": "d",
+          "text": "The bookmarks use the same descriptions as the index"
+        },
+        {
+          "id": "e",
+          "text": "The file exceeds the upload size limit in the court's directions"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Wrong bookmarks, wrongly oriented pages, mismatched page counts and size limits all need fixing or raising. Bookmarks matching the index is what you want.",
+      "sources": [
+        "s1"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "General guidance on electronic court bundles",
+      "publisher": "Courts and Tribunals Judiciary",
+      "url": "https://www.judiciary.uk/guidance-and-resources/general-guidance-on-electronic-court-bundles/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "Practice Direction 32 – Evidence",
+      "publisher": "Ministry of Justice (Civil Procedure Rules)",
+      "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part32/pd_part32",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "Disclosing documents to the public securely",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/disclosing-documents-to-the-public-securely/",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

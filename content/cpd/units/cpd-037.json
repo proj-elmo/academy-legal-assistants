@@ -1,0 +1,757 @@
+{
+  "id": "cpd-037",
+  "category": "technology",
+  "title": "Electronic signatures: what to check",
+  "summary": "A practical checklist for preparing documents for electronic signature: whether e-signing is suitable, the right version, the right signatory with authority, witnessing for deeds, third-party acceptance, signing order and dating, and the audit trail that proves what happened.",
+  "estimatedMinutes": 30,
+  "competencies": [
+    "documents",
+    "technology",
+    "transactions"
+  ],
+  "objectives": [
+    "explain in general terms when an electronic signature can be used and why the fee earner must confirm it is suitable for each document",
+    "identify documents and situations where e-signing is not appropriate or needs particular care, including wills and witnessed deeds",
+    "prepare an envelope on a firm-approved platform with the correct final version, signatories, signing order and authentication",
+    "check the completed envelope and audit trail before the document is treated as signed",
+    "recognise fraud and impersonation risks in electronic signing and escalate concerns"
+  ],
+  "keyTerms": [
+    {
+      "term": "Electronic signature",
+      "definition": "Data in electronic form, such as a typed name, a drawn signature or a click-to-sign record, used by a person to sign and authenticate a document."
+    },
+    {
+      "term": "E-signature platform",
+      "definition": "Software that sends a document to signatories, records their signatures, and produces a completion certificate and audit trail."
+    },
+    {
+      "term": "Envelope",
+      "definition": "A common name for a package on a platform: the document, the signatories, the signature fields and the signing order."
+    },
+    {
+      "term": "Audit trail",
+      "definition": "The platform's record of who opened, viewed and signed the document, when, and how they were authenticated."
+    },
+    {
+      "term": "Deed",
+      "definition": "A formal document that must meet particular execution requirements, which for an individual include signature in the presence of a witness who attests it."
+    },
+    {
+      "term": "Authentication",
+      "definition": "Steps that confirm a signatory is who they claim to be, such as an access code sent by text message to a verified number."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Electronic signatures are now an everyday part of legal practice. Clients sign engagement letters, contracts, board minutes and many transaction documents through e-signature platforms. Done well, e-signing is quick, convenient and leaves a better audit trail than a scanned signature page. Done carelessly, it can produce a document signed by the wrong person, the wrong version signed, or a deed that may not have been validly executed.\n\nThe legal question of whether a document can be signed electronically, and how, is for the fee earner. In general, English law has been willing to accept electronic signatures: the Law Commission's 2019 report on the electronic execution of documents concluded that an electronic signature is capable of being used to execute a document, including a deed, provided the person signing intends to authenticate the document and any formalities are met. The Law Society publishes a practice note on executing documents with an electronic signature. But formalities, third-party requirements and exceptions mean each document needs checking. This unit gives you the practical checks."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-037-d1",
+      "kind": "cycle",
+      "title": "The e-signing cycle",
+      "caption": "Each stage has its own checks. Select a stage for detail.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Confirm suitability",
+          "detail": "The fee earner confirms the document may be e-signed, by whom, with what witnessing, and that any lender, registry or counterparty accepts it."
+        },
+        {
+          "id": "n2",
+          "label": "Prepare the final version",
+          "detail": "Use the agreed final version, converted to PDF, with the correct execution blocks and no draft markings."
+        },
+        {
+          "id": "n3",
+          "label": "Build the envelope",
+          "detail": "Correct signatories, verified email addresses and phone numbers, signing order, signature and date fields, and authentication."
+        },
+        {
+          "id": "n4",
+          "label": "Monitor signing",
+          "detail": "Track progress, answer signatories' practical questions, and refer anything about content or legal effect to the fee earner."
+        },
+        {
+          "id": "n5",
+          "label": "Check and file",
+          "detail": "Review the completed document and audit trail, confirm everything is in order with the fee earner, save both to the matter."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Stage 1: is e-signing suitable for this document?\n\nAsk the fee earner to confirm, and note the confirmation on the file. Factors they will consider include:\n\n- **Type of document.** Simple contracts and letters are commonly e-signed. Deeds have additional formalities. Some documents are subject to specific statutory requirements.\n- **Wills.** A will must be executed in accordance with the Wills Act 1837, and electronic signatures are not accepted for wills in England and Wales under current law. Will execution follows the firm's own procedure.\n- **Witnessing.** Where a document must be signed in the presence of a witness, the Law Commission's view is that the witness should be physically present when the signatory signs, even if both sign electronically. Remote 'witnessing' over video is not a substitute unless the law specifically permits it for that document.\n- **Third parties.** Lenders, HM Land Registry, overseas registries, banks and counterparties may have their own requirements. HM Land Registry publishes practice guidance setting out when it accepts electronically signed deeds and the conditions that apply.\n- **Company signatories.** A company may execute documents in the ways permitted by the Companies Act 2006, such as by two authorised signatories or by one director in the presence of a witness. The fee earner confirms who must sign and in what capacity.\n- **Client circumstances.** A vulnerable client, or one with limited digital access, may be better served by signing on paper with an explanation from the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Ask before you send",
+      "md": "Do not send any document for e-signature until the fee earner has confirmed it is suitable. Escalate immediately if a client asks to e-sign a will, if a witnessed document is to be witnessed remotely, if you are unsure who has authority to sign for a company, or if a third party's acceptance is unclear."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-037-a1",
+        "kind": "decision-tree",
+        "title": "Can this go out for e-signature?",
+        "instructions": "Walk through the tree, then test it against the scenarios. The tree reflects the practical checks an assistant makes before preparing an envelope; the fee earner makes the legal decision.",
+        "competency": "documents",
+        "start": "q1",
+        "nodes": {
+          "q1": {
+            "text": "Is the document a will?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o1"
+              },
+              {
+                "label": "No",
+                "next": "q2"
+              }
+            ]
+          },
+          "q2": {
+            "text": "Does the document need to be signed in the presence of a witness, for example a deed signed by an individual?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "q3"
+              },
+              {
+                "label": "No",
+                "next": "q4"
+              }
+            ]
+          },
+          "q3": {
+            "text": "Will the witness be physically present with the signatory when they sign?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "q4"
+              },
+              {
+                "label": "No",
+                "next": "o2"
+              }
+            ]
+          },
+          "q4": {
+            "text": "Has the fee earner confirmed that e-signing is suitable for this document, and that any lender, registry or counterparty accepts it?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "q5"
+              },
+              {
+                "label": "No or not sure",
+                "next": "o3"
+              }
+            ]
+          },
+          "q5": {
+            "text": "Are the signatories' identities, contact details and authority to sign confirmed?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o4"
+              },
+              {
+                "label": "No",
+                "next": "o5"
+              }
+            ]
+          },
+          "o1": {
+            "outcome": "Do not prepare an e-signature envelope. Wills cannot be signed electronically in England and Wales under current law. Refer to the fee earner and follow the firm's will execution procedure.",
+            "tone": "escalate"
+          },
+          "o2": {
+            "outcome": "Stop and refer to the fee earner. A witness should normally be physically present. Remote witnessing is not a substitute unless the law specifically allows it for this document.",
+            "tone": "escalate"
+          },
+          "o3": {
+            "outcome": "Hold the envelope. Ask the fee earner to confirm suitability and third-party acceptance, and note the answer on the file before sending.",
+            "tone": "caution"
+          },
+          "o4": {
+            "outcome": "Prepare the envelope on the firm's approved platform using the final version, verified contact details, the correct signing order and the authentication method the firm requires.",
+            "tone": "ok"
+          },
+          "o5": {
+            "outcome": "Do not send yet. Verify contact details through a trusted source and ask the fee earner to confirm who has authority to sign, particularly for companies.",
+            "tone": "caution"
+          }
+        },
+        "scenarios": [
+          {
+            "text": "A client abroad asks whether she can sign her new will through the platform.",
+            "expected": "o1"
+          },
+          {
+            "text": "A director will sign a deed with a witness joining by video call from another city.",
+            "expected": "o2"
+          },
+          {
+            "text": "A simple services agreement; the fee earner has confirmed e-signing is fine and the client's verified details are on file.",
+            "expected": "o4"
+          },
+          {
+            "text": "A lender's mortgage deed; nobody has checked whether the lender accepts e-signatures.",
+            "expected": "o3"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Stage 2: the right version\n\nAn e-signature is attached to whatever document is in the envelope. Make sure it is the **agreed final version**:\n\n- compare the PDF you are about to upload against the final agreed Word version, or ask the fee earner to confirm it;\n- check there are no tracked changes, comments, draft watermarks or 'subject to contract' headers that should not be there;\n- check execution blocks match the signatories and their capacity (for example 'Director' or 'Authorised signatory');\n- leave dates blank where the document will be dated on completion, and make sure the platform does not automatically insert a date into the document's operative date field unless that is intended;\n- include all schedules, plans and annexes that form part of the document."
+    },
+    {
+      "type": "text",
+      "md": "### Stage 3: building the envelope\n\nMost platforms work in a similar way. Take care with:\n\n- **Signatory details.** Use email addresses and mobile numbers from the verified client record, not from a recent email that could have been spoofed. A fraudster who controls the email address controls the signature.\n- **Authentication.** Use the authentication your firm requires, commonly a one-time code sent by text to a verified number. Stronger methods may be used for higher-value or higher-risk documents.\n- **Signing order.** Set the order the fee earner wants. For a deed with a witness, the witness signs after the signatory, while physically present. For documents where the firm's client should sign before the other party, set that sequence.\n- **Fields.** Place signature, initials, name and date fields exactly where the execution block requires, and do not add fields the document does not need.\n- **Message.** The covering message should be neutral and practical: what the document is and that the fee earner is available to answer questions. It should not summarise legal effect.\n- **Copies.** Decide with the fee earner who receives a copy of the completed document."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Uploading the wrong PDF from a folder full of similarly named drafts. Name the final file clearly, upload it directly from the matter's document management system, and open the envelope preview to check the first and last pages before sending."
+    },
+    {
+      "type": "text",
+      "md": "### Stage 4 and 5: monitoring, checking and filing\n\nWhile the envelope is out, monitor it and send reminders as the fee earner wishes. Answer practical questions ('Where do I click?') but refer questions about meaning or effect ('Does this mean I'm personally liable?') to the fee earner.\n\nWhen signing is complete, do not simply file the PDF. Check:\n\n- every required signature, name and date field is complete;\n- the names and capacities match the execution blocks;\n- the **audit trail** or completion certificate shows each signatory, their email address, authentication method and time of signing, and nothing unexpected such as a different email address or a signature from an unexpected location;\n- for witnessed documents, the witness details are complete;\n- the document has not been altered after signing (most platforms seal the PDF and flag any change).\n\nSave the signed document and the audit trail together on the matter, tell the fee earner it is complete and let them decide on any next step, such as dating or releasing the document. Courts can admit electronic signatures as evidence under the Electronic Communications Act 2000, and the audit trail is the firm's best evidence of what happened."
+    },
+    {
+      "type": "text",
+      "md": "### Electronic signatures compared with other remote methods\n\nNot every remote signing uses a platform. You may also see:\n\n- **Typed names or scanned signatures** in an email or on a PDF. These can amount to an electronic signature, but they leave little evidence of who applied them, so firms usually prefer a platform for anything significant.\n- **Signature pages signed in advance** and held by the firm until the documents are finalised, sometimes called a virtual signing. The Law Society has published guidance on virtual execution. These arrangements need clear instructions and consent from each signatory about which final document the page will be attached to, and the fee earner manages them.\n- **Wet-ink signing** of a printed document, which is still required or preferred for some documents and by some third parties, and may be better for some clients.\n\nWhatever the method, the same underlying questions apply: is this the right final document, is the right person signing with authority, have the formalities been met, and can the firm prove it afterwards? Keep a short note on the file of which method was used for each document and who confirmed it was appropriate. That note answers the question most likely to be asked if a signature is ever challenged."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the board minutes",
+      "scenario": "At Ainsworth Doyle LLP, you are asked to send written resolutions and a share transfer for e-signature by three directors of a client company, Saltmarsh Analytics Ltd. One director, Mr Imran Haddad, emails from a personal address you have not seen before, asking you to send his envelope there because he cannot access his work email.",
+      "steps": [
+        {
+          "label": "Step 1",
+          "md": "You do not change the address. You tell the fee earner, Lucy Bennett, about the request and that the new address is not on the client record."
+        },
+        {
+          "label": "Step 2",
+          "md": "Lucy asks you to phone Mr Haddad on the mobile number on the verified client record. He confirms the request is genuine and explains the problem."
+        },
+        {
+          "label": "Step 3",
+          "md": "Lucy approves the change. You record the verification on the file, update the envelope and keep text-message authentication to his verified mobile number."
+        },
+        {
+          "label": "Step 4",
+          "md": "When the envelope completes, you check the audit trail: each director signed, authenticated by code to the expected number, and the times are consistent."
+        },
+        {
+          "label": "Step 5",
+          "md": "You save the signed documents and completion certificate to the matter and tell Lucy, who arranges the next steps."
+        }
+      ],
+      "takeaway": "A change of signing email is a change of who controls the signature. Verify it through a trusted channel, record the verification and keep strong authentication in place."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-037-c1",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A client asks you to send a deed for e-signature and says his neighbour will witness it over a video call. What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Set up the envelope with the neighbour as a remote witness"
+          },
+          {
+            "id": "b",
+            "text": "Refer it to the fee earner, because a witness should normally be physically present"
+          },
+          {
+            "id": "c",
+            "text": "Tell the client deeds cannot be witnessed"
+          },
+          {
+            "id": "d",
+            "text": "Send it without a witness field"
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "The witnessing requirement for deeds is generally understood to require physical presence. The fee earner decides how the deed should be executed."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Get the fee earner's confirmation that each document is suitable for e-signing, including any third-party acceptance.",
+        "Wills cannot be e-signed in England and Wales under current law, and witnesses to deeds should normally be physically present.",
+        "Upload the agreed final version, with correct execution blocks and dates left as instructed.",
+        "Use verified contact details and the firm's authentication; treat any change of signing email or phone number as a fraud risk.",
+        "Check the completed document and audit trail before treating it as signed, and file both together."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-037-q01",
+      "competency": "documents",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "True or false: under current law in England and Wales, a will can be validly signed using an e-signature platform.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Wills must be executed under the Wills Act 1837 and electronic signatures are not accepted for wills under current law. Follow the firm's will execution procedure."
+    },
+    {
+      "id": "cpd-037-q02",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Who should decide whether a particular document may be signed electronically?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The assistant preparing the envelope"
+        },
+        {
+          "id": "b",
+          "text": "The e-signature platform provider"
+        },
+        {
+          "id": "c",
+          "text": "The fee earner, taking into account formalities and third-party requirements"
+        },
+        {
+          "id": "d",
+          "text": "The client, as it is their document"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Whether e-signing is suitable is a legal question involving formalities and third-party acceptance. The fee earner decides and the confirmation is noted on file.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-037-q03",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A signatory emails asking for the envelope to be resent to a different email address. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Resend it to the new address straight away"
+        },
+        {
+          "id": "b",
+          "text": "Reply to the email to confirm the new address"
+        },
+        {
+          "id": "c",
+          "text": "Tell the fee earner and verify the request through contact details already on the verified client record before changing anything"
+        },
+        {
+          "id": "d",
+          "text": "Send it to both addresses"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Whoever controls the email address can sign. Verify through a trusted channel, record the check and get the fee earner's approval. Replying to the request may reach a fraudster."
+    },
+    {
+      "id": "cpd-037-q04",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Before uploading a contract to the platform, what should you check? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "It is the agreed final version"
+        },
+        {
+          "id": "b",
+          "text": "There are no tracked changes, comments or draft watermarks"
+        },
+        {
+          "id": "c",
+          "text": "Execution blocks match the signatories and their capacity"
+        },
+        {
+          "id": "d",
+          "text": "The commercial terms are favourable to the client"
+        },
+        {
+          "id": "e",
+          "text": "All schedules and annexes are included"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Version, cleanliness, execution blocks and completeness are the assistant's checks. Whether terms are favourable is a matter of advice for the fee earner."
+    },
+    {
+      "id": "cpd-037-q05",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these e-signing steps in order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fee earner confirms the document is suitable for e-signature"
+        },
+        {
+          "id": "b",
+          "text": "Upload the agreed final version"
+        },
+        {
+          "id": "c",
+          "text": "Set signatories, authentication and signing order"
+        },
+        {
+          "id": "d",
+          "text": "Monitor signing and refer content questions to the fee earner"
+        },
+        {
+          "id": "e",
+          "text": "Check the completed document and audit trail and file both"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Suitability first, then version, envelope set-up, monitoring and final checks."
+    },
+    {
+      "id": "cpd-037-q06",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "When reviewing a completed envelope's audit trail, which would you check? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Each signatory's email address is the one expected"
+        },
+        {
+          "id": "b",
+          "text": "The authentication method used for each signatory"
+        },
+        {
+          "id": "c",
+          "text": "The time each signature was applied"
+        },
+        {
+          "id": "d",
+          "text": "The font used in the signature image"
+        },
+        {
+          "id": "e",
+          "text": "Any sign that the document was altered after signing"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Identity, authentication, timing and integrity are what the audit trail evidences. The font of a drawn or typed signature is not significant."
+    },
+    {
+      "id": "cpd-037-q07",
+      "competency": "communication",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "While signing, a client phones you to ask whether clause 12 means she is personally liable if the company does not pay. What should you say?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Explain what you think the clause means"
+        },
+        {
+          "id": "b",
+          "text": "Tell her to sign anyway as the fee earner has checked it"
+        },
+        {
+          "id": "c",
+          "text": "Explain that the fee earner will answer questions about the document's effect, and ask them to call her before she signs"
+        },
+        {
+          "id": "d",
+          "text": "Void the envelope"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Questions about legal effect need the fee earner. She should be able to get an answer before signing. You can help with practical questions about the platform."
+    },
+    {
+      "id": "cpd-037-q08",
+      "competency": "transactions",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A mortgage deed is to be e-signed by the borrower. Nobody has confirmed whether the lender accepts electronic signatures for its deeds. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Send it; electronic signatures are generally valid"
+        },
+        {
+          "id": "b",
+          "text": "Hold the envelope and ask the fee earner to confirm the lender's and HM Land Registry's requirements first"
+        },
+        {
+          "id": "c",
+          "text": "Send it on paper and electronically to be safe"
+        },
+        {
+          "id": "d",
+          "text": "Ask the borrower whether the lender minds"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Third parties such as lenders and HM Land Registry may have their own requirements for electronically signed deeds. The fee earner confirms them before anything is sent.",
+      "sources": [
+        "s4"
+      ]
+    },
+    {
+      "id": "cpd-037-q09",
+      "competency": "transactions",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A company is executing a document by one director signing in the presence of a witness. How should the envelope be set up?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Director only; the witness is optional for e-signing"
+        },
+        {
+          "id": "b",
+          "text": "Witness first, then the director"
+        },
+        {
+          "id": "c",
+          "text": "Director then witness, with the witness physically present when the director signs, as the fee earner has confirmed"
+        },
+        {
+          "id": "d",
+          "text": "Any order, as long as both sign within 24 hours"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "The witness attests the director's signature, so signs afterwards while physically present. The fee earner confirms the execution method under the Companies Act 2006.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-037-q10",
+      "competency": "documents",
+      "difficulty": 1,
+      "format": "match",
+      "stem": "Match each term to its description.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Envelope"
+        },
+        {
+          "id": "b",
+          "text": "Audit trail"
+        },
+        {
+          "id": "c",
+          "text": "Authentication"
+        },
+        {
+          "id": "d",
+          "text": "Deed"
+        }
+      ],
+      "targets": [
+        {
+          "id": "x",
+          "text": "The document package with signatories and fields"
+        },
+        {
+          "id": "y",
+          "text": "Record of who viewed and signed, and when"
+        },
+        {
+          "id": "z",
+          "text": "Steps confirming a signatory is who they claim to be"
+        },
+        {
+          "id": "w",
+          "text": "A formal document with extra execution requirements"
+        }
+      ],
+      "answer": [
+        "a:x",
+        "b:y",
+        "c:z",
+        "d:w"
+      ],
+      "explanation": "These terms come up whenever documents are prepared for e-signature."
+    },
+    {
+      "id": "cpd-037-q11",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: the platform automatically adding today's date into the agreement's operative date is always acceptable.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Many documents are dated on completion on the fee earner's instruction. Set date fields as instructed so the document is not dated prematurely."
+    },
+    {
+      "id": "cpd-037-q12",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "An elderly client tells you she finds the signing platform confusing and asks whether her son can sign in for her. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Agree, provided she watches him do it"
+        },
+        {
+          "id": "b",
+          "text": "Explain that only she can sign, and refer to the fee earner, who may arrange paper signing or other support"
+        },
+        {
+          "id": "c",
+          "text": "Send the son his own envelope"
+        },
+        {
+          "id": "d",
+          "text": "Talk her through it step by step and tell her where to click without referring to anyone"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Someone else signing in her name would not be her signature and raises serious concerns. The fee earner can consider paper signing, an explanation meeting or other support."
+    },
+    {
+      "id": "cpd-037-q13",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which practices reduce the risk of the wrong person signing? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Using contact details from the verified client record"
+        },
+        {
+          "id": "b",
+          "text": "Using text-message code authentication to a verified number"
+        },
+        {
+          "id": "c",
+          "text": "Using the email address from the most recent email received"
+        },
+        {
+          "id": "d",
+          "text": "Checking the audit trail for unexpected email addresses"
+        },
+        {
+          "id": "e",
+          "text": "Using the firm's approved platform"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d",
+        "e"
+      ],
+      "explanation": "Verified details, authentication, audit trail checks and approved tools all protect signature integrity. The latest email may come from a spoofed or compromised account."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Execution of a document using an electronic signature",
+      "publisher": "The Law Society",
+      "url": "https://www.lawsociety.org.uk/topics/business-management/execution-of-a-document-using-and-electronic-signature",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "Electronic Communications Act 2000, section 7",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2000/7/section/7",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "Companies Act 2006, section 44",
+      "publisher": "legislation.gov.uk",
+      "url": "https://www.legislation.gov.uk/ukpga/2006/46/section/44",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s4",
+      "title": "Land registration practice guides",
+      "publisher": "HM Land Registry (GOV.UK)",
+      "url": "https://www.gov.uk/government/collections/land-registration-practice-guides",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

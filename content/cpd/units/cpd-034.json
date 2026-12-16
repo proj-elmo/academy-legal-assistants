@@ -1,0 +1,661 @@
+{
+  "id": "cpd-034",
+  "category": "technology",
+  "title": "Getting more from your practice management system",
+  "summary": "How to use a practice management system as the firm's single source of truth: clean client and matter data, key dates and tasks, workflows, document assembly, time recording, searching and reporting, with the data quality and access controls that keep it reliable.",
+  "estimatedMinutes": 30,
+  "competencies": [
+    "technology",
+    "matters",
+    "infosec"
+  ],
+  "objectives": [
+    "explain how the main parts of a practice management system connect, and why data entered once is reused across the firm",
+    "apply data quality habits when opening matters and updating client records, so conflict checks, letters and bills are accurate",
+    "use key dates, tasks and workflows to manage a caseload and support supervision",
+    "use search, saved views and reports to find information quickly and spot problems early",
+    "recognise access controls, audit trails and information barriers and respect them"
+  ],
+  "keyTerms": [
+    {
+      "term": "Practice management system (PMS)",
+      "definition": "Software that holds a firm's client and matter records and usually connects time recording, billing, accounts, key dates, tasks, documents and reporting."
+    },
+    {
+      "term": "Matter",
+      "definition": "A single piece of work for a client, with its own number, fee earner, budget, documents and ledger."
+    },
+    {
+      "term": "Workflow",
+      "definition": "A configured sequence of steps that prompts tasks, generates documents or sets dates as a matter progresses."
+    },
+    {
+      "term": "Merge field",
+      "definition": "A field in a document template that the system fills with data from the matter record, such as the client's name or the matter number."
+    },
+    {
+      "term": "Audit trail",
+      "definition": "The system's record of who viewed, created or changed information and when."
+    },
+    {
+      "term": "Information barrier",
+      "definition": "Access restrictions that stop particular people seeing a matter, used for example where the firm must keep confidential information separate."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Most law firms run on a **practice management system**. Its exact screens vary from product to product, but the idea is the same everywhere: client and matter information is entered once and then reused for conflict checks, letters, key dates, time recording, bills, accounts and management reports. When the data is good, the whole firm moves faster. When it is poor, every downstream task inherits the error.\n\nMany assistants use only a fraction of what their PMS can do, often because they were shown the basics on their first day and never had time to explore. This unit explains the concepts behind the common features so you can find them in whichever system your firm uses, and so you can use them with care."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-034-d1",
+      "kind": "layers",
+      "title": "How a PMS fits together",
+      "caption": "Each layer depends on the one beneath it. Select a layer for detail.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Reports and dashboards",
+          "detail": "Work in progress, aged debt, key dates due, matters without activity, and supervision views. Only as reliable as the data beneath them."
+        },
+        {
+          "id": "n2",
+          "label": "Time and billing",
+          "detail": "Time entries and disbursements recorded against matters, turned into bills and posted to the ledger in line with the firm's accounts procedures."
+        },
+        {
+          "id": "n3",
+          "label": "Documents and templates",
+          "detail": "Letters and forms generated from templates using merge fields, saved to the matter with version control."
+        },
+        {
+          "id": "n4",
+          "label": "Workflows, dates and tasks",
+          "detail": "Key dates, reminders and task lists, sometimes generated automatically by a workflow for the matter type."
+        },
+        {
+          "id": "n5",
+          "label": "Client and matter data",
+          "detail": "Names, addresses, identities, related parties, matter type, fee earner and supervisor. The foundation for everything above."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### The foundation: client and matter data\n\nWhen you open a matter or update a client record, you are writing data that dozens of other processes will read. A few habits make a large difference:\n\n- **Search before you create.** Before adding a new client, search for existing records using several variations: surname only, company number, postcode, previous names. Duplicate client records split a client's history, weaken conflict checks and cause billing confusion.\n- **Use legal names exactly.** For companies, use the registered name and number from Companies House, not a trading name or a shortened version. For individuals, follow the identity documents. Record trading names and previous names in the fields provided.\n- **Record related parties.** Opponents, other parties, guarantors, lenders and connected companies should be entered where the system expects them, because conflict searches typically look at these fields too.\n- **Choose the right matter type.** The matter type may drive workflows, key date templates, risk ratings and reporting. A conveyancing matter opened as 'general advice' will not generate the right tasks.\n- **Complete mandatory fields properly.** 'N/A', 'TBC' and dots typed to get past a mandatory field undermine the system. If you do not have the information, find out or ask.\n- **Keep contact details current.** When a client tells you they have moved or changed email, update the record the same day and note how the change was verified, especially where the change could affect where money or documents are sent."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Changing a client's bank details or email address in the PMS because of an unverified email. A change of contact or payment details is a known fraud route. Follow the firm's verification procedure and tell the fee earner before updating."
+    },
+    {
+      "type": "text",
+      "md": "### Key dates, tasks and workflows\n\nMost systems separate **key dates**, which are critical deadlines such as limitation, court deadlines or completion, from **tasks**, which are things to do. Key dates often have stricter controls: they may need a fee earner to confirm them, may generate reminders to several people, and may appear on supervisors' reports. Use each for its purpose. A court deadline recorded only as a personal task is invisible to the firm's safety net.\n\n**Workflows** step a matter through a defined process. Opening a residential purchase might automatically create tasks for searches, a reminder to chase the mortgage offer and a document pack for the client care letter. Workflows save time, but they are generic. They do not know that this client is abroad for a month, or that this lease has an unusual break date. Read what the workflow has created and adjust it where needed, telling the fee earner about anything significant.\n\nWhen you complete a task, mark it complete with a short note of what was done. An open task list that never closes stops being useful to anyone."
+    },
+    {
+      "type": "text",
+      "md": "### Documents and templates\n\nTemplates pull data from merge fields: client name, address, matter number, fee earner, dates and amounts. That is efficient and also how a single data error reaches every letter. Before sending a generated document:\n\n- read the whole document, not just the parts you typed;\n- check names, addresses and references against the record and the correspondence;\n- look for empty fields or default text left behind where data was missing;\n- check optional paragraphs: templates often include alternatives, and the wrong one may have been left in.\n\nSave documents to the matter, not your desktop, and use the system's versioning rather than saving copies with names like 'final v2 revised'."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice",
+      "md": "If you find a template that regularly produces the same error, do not fix it in every letter silently. Report it to whoever looks after templates in your firm. One fix at source saves hundreds of corrections."
+    },
+    {
+      "type": "text",
+      "md": "### Time, billing and the ledger\n\nIf you record time, do it contemporaneously and against the correct matter, with a narrative that a client could understand: 'Preparing completion statement and checking apportionments' rather than 'work on file'. Narratives may appear on bills. Never record time against a different matter because a budget is used up; tell the fee earner instead.\n\nYou may be able to see a matter's client and office ledger balances. That is useful when checking whether funds have arrived, but postings and transfers are controlled by the accounts team under the firm's procedures and the SRA Accounts Rules. Do not try to correct a ledger yourself; report what you see."
+    },
+    {
+      "type": "text",
+      "md": "### Search, saved views and reports\n\nThe PMS can usually answer questions faster than a trawl through emails:\n\n- **Global search** for a name, reference or postcode across clients, matters and documents (within your access rights).\n- **Saved views or filters**, such as 'my matters with no activity in 30 days', 'key dates due this week for my team' or 'completions next month'.\n- **Standard reports** on work in progress, unbilled time, aged debt and outstanding undertakings, which managers use for supervision.\n\nA weekly look at your own saved views, such as dormant matters, overdue tasks and key dates in the next fortnight, is one of the most effective ways to stop problems before they happen."
+    },
+    {
+      "type": "text",
+      "md": "### Access, audit trails and information barriers\n\nPractice management systems control who can see what. Some matters are restricted to a named team, for example where the firm has put an **information barrier** in place, or where the client is high-profile or a member of staff. The system records an **audit trail** of who opened records and what they changed.\n\nThat means:\n\n- only open matters you need for your work, even if you technically can;\n- never look up a client, colleague, neighbour or public figure out of curiosity;\n- if you can see a matter you think you should not, report it rather than exploring;\n- never share your log-in or work under someone else's account.\n\nClients' information is confidential, and the SRA Code of Conduct expects confidentiality to be kept. The firm's systems help, but your behaviour is what makes it work."
+    },
+    {
+      "type": "text",
+      "md": "### Closing matters and building your skills\n\nThe PMS also supports the end of a matter. Closing properly usually means: all tasks and key dates resolved or transferred, final bill raised, client and office ledger balances cleared under the accounts team's procedures, original documents returned or stored, and the closure date and retention period recorded so the file can be reviewed and destroyed at the right time. A matter left open with a small balance or a forgotten undertaking can cause problems years later.\n\nTo get more from your system over time:\n\n- ask your IT or systems team for short training on one feature at a time, such as saved views or document templates;\n- keep a personal note of shortcuts and searches you use often;\n- learn what the system's warning messages mean rather than clicking past them;\n- suggest improvements through the proper route, with an example of the problem they would solve.\n\nThe aim is not to know every menu. It is to trust what the system tells you, because you and your colleagues have put good information into it."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-034-a1",
+        "kind": "match",
+        "title": "Which PMS feature solves the problem?",
+        "instructions": "Match each everyday problem to the feature that best addresses it.",
+        "competency": "technology",
+        "pairs": [
+          {
+            "left": "You need to see all your team's court deadlines for the next fortnight",
+            "right": "Saved key dates view filtered by team and date range"
+          },
+          {
+            "left": "Every new lease matter needs the same eight opening tasks",
+            "right": "A workflow for the matter type"
+          },
+          {
+            "left": "A client letter must show the correct matter number and address",
+            "right": "A template with merge fields"
+          },
+          {
+            "left": "You suspect a new client may already exist under a previous name",
+            "right": "Client search using several name variations and previous names"
+          },
+          {
+            "left": "A supervisor wants to see who changed a completion date",
+            "right": "The audit trail"
+          },
+          {
+            "left": "A sensitive matter must be hidden from one department",
+            "right": "Matter-level access restriction or information barrier"
+          }
+        ],
+        "feedback": "Most PMS features exist to answer a specific risk or question. Knowing which tool fits which problem is more valuable than knowing where every button is."
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the duplicate client",
+      "scenario": "At Thornbury Vale Solicitors, assistant Megan Clarke is asked to open a new matter for 'Bramwell Developments'. A quick search on that name finds nothing, so she is about to create a new client.",
+      "steps": [
+        {
+          "label": "Step 1",
+          "md": "Megan checks Companies House and finds the registered name is 'Bramwell Developments (Midlands) Limited', with a company number."
+        },
+        {
+          "label": "Step 2",
+          "md": "She searches the PMS by company number and by 'Bramwell'. An existing client record appears with the full registered name and two closed matters."
+        },
+        {
+          "label": "Step 3",
+          "md": "One closed matter lists, as the other side, a company now proposed as a related party on the new matter. Megan does not decide whether this matters; she records it on the conflict check request and flags it to the fee earner, Owen Price."
+        },
+        {
+          "label": "Step 4",
+          "md": "Owen reviews the conflict position. Megan opens the new matter under the existing client record, adds the related parties and selects the correct matter type so the right workflow runs."
+        }
+      ],
+      "takeaway": "A single-name search nearly created a duplicate record and would have hidden a possible conflict. Search by identifiers, not just names, and let the fee earner assess any conflict you find."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-034-c1",
+        "competency": "deadlines",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A fee earner asks you to note a court deadline. Where should it go?",
+        "options": [
+          {
+            "id": "a",
+            "text": "As a flag on the court's email in your inbox"
+          },
+          {
+            "id": "b",
+            "text": "As a personal task with no reminder to anyone else"
+          },
+          {
+            "id": "c",
+            "text": "As a key date on the matter in the PMS, confirmed by the fee earner and visible to the team"
+          },
+          {
+            "id": "d",
+            "text": "On a sticky note on the fee earner's screen"
+          }
+        ],
+        "answer": [
+          "c"
+        ],
+        "explanation": "Critical deadlines belong in the firm's key dates system, where they are confirmed, visible to others and covered by supervision reports. Personal flags and notes are not a safety net."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Client and matter data is the foundation of the PMS; search thoroughly before creating records and use exact legal names.",
+        "Use key dates for critical deadlines and tasks for actions; read and adjust what workflows create.",
+        "Check every generated document in full and report faulty templates at source.",
+        "Use saved views and reports weekly to catch dormant matters and approaching dates.",
+        "Respect access controls: open only what you need, and remember the audit trail records it."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-034-q01",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You are opening a matter for a new company client. What should you search for first to avoid a duplicate record?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Only the exact name the fee earner gave you"
+        },
+        {
+          "id": "b",
+          "text": "The company number and variations of the name, including previous names"
+        },
+        {
+          "id": "c",
+          "text": "The fee earner's name"
+        },
+        {
+          "id": "d",
+          "text": "Nothing; the system will warn you automatically"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Names are recorded inconsistently. Searching by unique identifiers and variations finds existing records. Not every system warns about duplicates."
+    },
+    {
+      "id": "cpd-034-q02",
+      "competency": "technology",
+      "difficulty": 1,
+      "format": "match",
+      "stem": "Match each PMS term to its meaning.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Merge field"
+        },
+        {
+          "id": "b",
+          "text": "Workflow"
+        },
+        {
+          "id": "c",
+          "text": "Audit trail"
+        },
+        {
+          "id": "d",
+          "text": "Key date"
+        }
+      ],
+      "targets": [
+        {
+          "id": "x",
+          "text": "Data inserted into a template from the matter record"
+        },
+        {
+          "id": "y",
+          "text": "A configured sequence of steps for a matter type"
+        },
+        {
+          "id": "z",
+          "text": "A record of who viewed or changed information"
+        },
+        {
+          "id": "w",
+          "text": "A critical deadline monitored by the firm's diary controls"
+        }
+      ],
+      "answer": [
+        "a:x",
+        "b:y",
+        "c:z",
+        "d:w"
+      ],
+      "explanation": "These concepts appear in most practice management systems, whatever the product."
+    },
+    {
+      "id": "cpd-034-q03",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A well-known local footballer has become a client of the firm's family team. You work in property and can open the matter in the PMS. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Have a quick look, since the system lets you"
+        },
+        {
+          "id": "b",
+          "text": "Do not open it; you have no work reason, and access is recorded in the audit trail"
+        },
+        {
+          "id": "c",
+          "text": "Open it only to check the spelling of the name"
+        },
+        {
+          "id": "d",
+          "text": "Ask a family team colleague to tell you about it instead"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Access should be limited to what your work requires, regardless of system permissions. Browsing out of curiosity breaches confidentiality and is visible in the audit trail. Asking colleagues is no better."
+    },
+    {
+      "id": "cpd-034-q04",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Before sending a letter generated from a PMS template, what should you check? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Names, addresses and references match the record and correspondence"
+        },
+        {
+          "id": "b",
+          "text": "No empty merge fields or default text remain"
+        },
+        {
+          "id": "c",
+          "text": "Optional paragraphs are the right ones for this matter"
+        },
+        {
+          "id": "d",
+          "text": "Only the paragraphs you typed yourself"
+        },
+        {
+          "id": "e",
+          "text": "The whole document reads correctly"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Template errors can appear anywhere, so read the whole document. Checking only your own additions misses data and template errors."
+    },
+    {
+      "id": "cpd-034-q05",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "An email from a client's address asks you to update their bank details on the PMS for a refund due next week. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Update the record so the refund goes to the right place"
+        },
+        {
+          "id": "b",
+          "text": "Reply asking them to confirm, then update"
+        },
+        {
+          "id": "c",
+          "text": "Do not update it; follow the firm's verification procedure and tell the fee earner and accounts"
+        },
+        {
+          "id": "d",
+          "text": "Update it but add a note saying it was changed by email"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Changes to payment details requested by email are a common fraud route. Verify through the firm's independent procedure before any change, and involve the fee earner and accounts."
+    },
+    {
+      "id": "cpd-034-q06",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: choosing the wrong matter type when opening a file is harmless because it can be changed later.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Matter type often drives workflows, key date templates, risk ratings and reporting. The wrong type can mean missing tasks and dates from the start."
+    },
+    {
+      "id": "cpd-034-q07",
+      "competency": "organisation",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Which saved view would most help you spot files that are drifting?",
+      "options": [
+        {
+          "id": "a",
+          "text": "All matters opened this year"
+        },
+        {
+          "id": "b",
+          "text": "My matters with no recorded activity in the last 30 days"
+        },
+        {
+          "id": "c",
+          "text": "All clients in alphabetical order"
+        },
+        {
+          "id": "d",
+          "text": "Matters closed last month"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "A dormancy view surfaces matters that may have stalled, so you can raise them with the fee earner before they become problems."
+    },
+    {
+      "id": "cpd-034-q08",
+      "competency": "finance",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "The budget on a matter is nearly used up. The fee earner suggests you record today's time on a related matter for the same client instead. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do it, as it is the same client"
+        },
+        {
+          "id": "b",
+          "text": "Record the time accurately against the matter on which the work was done and raise your concern with the fee earner or your supervisor"
+        },
+        {
+          "id": "c",
+          "text": "Do not record the time at all"
+        },
+        {
+          "id": "d",
+          "text": "Split the time between both matters"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Time records must be accurate, because they feed bills and the firm's records. Misallocating time can mislead the client. Budget issues are for the fee earner to raise with the client."
+    },
+    {
+      "id": "cpd-034-q09",
+      "competency": "technology",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "A workflow has just created tasks for a new commercial lease matter. Which are good practice? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Read the tasks and dates it has created"
+        },
+        {
+          "id": "b",
+          "text": "Adjust anything that does not fit this matter and tell the fee earner about significant changes"
+        },
+        {
+          "id": "c",
+          "text": "Assume every date is correct because the system calculated it"
+        },
+        {
+          "id": "d",
+          "text": "Mark tasks complete with a short note when done"
+        },
+        {
+          "id": "e",
+          "text": "Delete the tasks you do not like without telling anyone"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "d"
+      ],
+      "explanation": "Workflows are generic. Review them, adjust with the fee earner's knowledge, and close tasks properly. Blind trust and silent deletion both create risk."
+    },
+    {
+      "id": "cpd-034-q10",
+      "competency": "matters",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "True or false: typing 'N/A' into a mandatory field to save time is acceptable if you intend to come back to it.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Filler entries undermine the data that conflict checks, letters and reports rely on, and are often never corrected. Find out the information or ask."
+    },
+    {
+      "id": "cpd-034-q11",
+      "competency": "finance",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You notice what looks like a posting to the wrong client ledger. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Reverse the posting yourself"
+        },
+        {
+          "id": "b",
+          "text": "Report it to the accounts team and the fee earner with the details"
+        },
+        {
+          "id": "c",
+          "text": "Ignore it; it will be picked up at reconciliation"
+        },
+        {
+          "id": "d",
+          "text": "Tell the client"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Ledger corrections are controlled by the accounts team under the firm's procedures and the SRA Accounts Rules. Report what you see promptly.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-034-q12",
+      "competency": "technology",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these steps for opening a new matter into a sensible order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Search for existing client records by name variations and identifiers"
+        },
+        {
+          "id": "b",
+          "text": "Record related parties for the conflict check"
+        },
+        {
+          "id": "c",
+          "text": "Fee earner reviews the conflict check result"
+        },
+        {
+          "id": "d",
+          "text": "Open the matter with the correct matter type"
+        },
+        {
+          "id": "e",
+          "text": "Review the tasks and dates the workflow creates"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Search first, capture related parties, let the fee earner clear conflicts, then open the matter properly and review the generated workflow."
+    },
+    {
+      "id": "cpd-034-q13",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A colleague on leave asks you to log in to the PMS with her username to check a key date for her. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Do it, since she has given permission"
+        },
+        {
+          "id": "b",
+          "text": "Decline, and check the date with your own access or ask the fee earner or supervisor to arrange cover"
+        },
+        {
+          "id": "c",
+          "text": "Do it but log out quickly"
+        },
+        {
+          "id": "d",
+          "text": "Ask her to email you her password so you have it in writing"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Using another person's account defeats access controls and corrupts the audit trail. Use your own access or have cover arranged properly."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "SRA Code of Conduct for Firms",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "SRA Accounts Rules",
+      "publisher": "Solicitors Regulation Authority",
+      "url": "https://www.sra.org.uk/solicitors/standards-regulations/accounts-rules/",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "A guide to the data protection principles",
+      "publisher": "Information Commissioner's Office",
+      "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/data-protection-principles/a-guide-to-the-data-protection-principles/",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

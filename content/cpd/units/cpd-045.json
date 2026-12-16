@@ -1,0 +1,344 @@
+{
+  "id": "cpd-045",
+  "category": "confidentiality",
+  "title": "Confidentiality and social media",
+  "summary": "How to use social media and messaging apps without leaking client information, giving the appearance of legal advice or damaging trust in you and your firm. Covers posts, photos, reviews, private groups and fraud reconnaissance.",
+  "estimatedMinutes": 25,
+  "competencies": ["conduct", "infosec", "communication"],
+  "objectives": [
+    "identify the ways a social media post can disclose client information, including through photos, location tags and jigsaw identification",
+    "edit a draft post so that it respects confidentiality and does not offer legal advice",
+    "explain why private groups, messaging apps and direct messages are not a safe place to discuss work",
+    "respond appropriately to online reviews, connection requests and enquiries that arrive through social media"
+  ],
+  "keyTerms": [
+    { "term": "Jigsaw identification", "definition": "Identifying a person or matter by combining several pieces of information that are harmless on their own." },
+    { "term": "Location tagging", "definition": "Adding a place to a post, or letting an app do so automatically, which can reveal where you were and who you were with." },
+    { "term": "Social media policy", "definition": "The firm's rules on what staff may post about work, the firm and its clients, and how to respond to contact received through social media." },
+    { "term": "Reconnaissance", "definition": "Gathering information about a target before an attack. Fraudsters use staff posts to learn names, roles, absences and transactions." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Social media is part of professional life. Many firms encourage staff to share the firm's articles, celebrate team successes and build a professional network. Used well, it reflects credit on you and your employer. Used carelessly, it can breach a client's confidentiality in seconds, in a form that can be copied, screenshotted and shared long after you delete it.\n\nThe duty of confidentiality in the SRA Code of Conduct does not switch off when you leave the office or pick up your phone. Your firm's social media policy will apply to you as an employee, and the SRA has made clear that it can take action over offensive or inappropriate communications, including on social media and in private messages. This unit focuses on the confidentiality risks and the practical habits that avoid them."
+    },
+    {
+      "type": "text",
+      "md": "### How posts leak client information\n\nFew people would post \"Our client Mr Shah is getting divorced.\" Leaks are usually less obvious:\n\n- **Naming deals and disputes** before they are public: \"Delighted to have completed the sale of the Old Brewery site today!\"\n- **Jigsaw identification.** \"Long day supporting a well-known local footballer at the family court\" combined with your profile, the date and a news report may identify the client.\n- **Photos.** Screens, whiteboards, files on desks, names on meeting room displays and documents in the background of celebration photos.\n- **Location tags and check-ins**, such as checking in at a particular court, prison, hospital or client's offices.\n- **Spotting people.** \"Guess which celebrity was in our reception today?\" reveals that a person may be a client.\n- **Venting.** Complaints about a \"nightmare client\", an \"impossible\" opponent or a judge, even without names, can be identifying and damage trust.\n- **Comments and likes.** Commenting on a news story about a case your firm is involved in can suggest inside knowledge."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-045-d1",
+      "kind": "matrix",
+      "title": "Where social media risk sits",
+      "caption": "The risk rises sharply when content is about work and could identify a client or matter. Click each quadrant for examples.",
+      "axes": { "x": ["Cannot identify a client or matter", "Could identify a client or matter"], "y": ["Personal life", "Work or the firm"] },
+      "nodes": [
+        { "id": "n1", "label": "Generic work content", "group": "q1", "detail": "Sharing the firm's published articles, celebrating finishing a training course or a work anniversary. Usually fine within the firm's policy." },
+        { "id": "n2", "label": "Deals, cases, clients", "group": "q2", "detail": "Naming or hinting at transactions, disputes or clients, or posting photos that show documents. High risk: do not post unless the firm has approved a public announcement." },
+        { "id": "n3", "label": "Ordinary personal posts", "group": "q3", "detail": "Holidays, hobbies and family. Lower risk, but your profile links you to the firm, and offensive content can still be a conduct issue." },
+        { "id": "n4", "label": "Personal posts revealing clients", "group": "q4", "detail": "\"Saw a famous face at work today\" or a check-in at a client's premises. A breach in disguise: these reveal client information through a personal post." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Private is not private\n\nMany people feel safer in closed groups, direct messages and messaging apps. But:\n\n- **Anything can be screenshotted** and forwarded by any member of a group.\n- **Group membership changes.** A colleague who leaves for a competitor may still be in the team chat.\n- **Personal messaging apps are outside the firm's control.** Discussing a client's matter in a personal chat means client information is sitting on personal devices and servers the firm cannot secure, search or delete.\n- **Disclosure and regulatory scrutiny.** Work-related messages may have to be retrieved in litigation or investigations, wherever they were sent.\n\nUse the firm's approved channels for work discussions. If your team uses a personal messaging group for social arrangements, keep it social."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Court and tribunal restrictions",
+      "md": "Some proceedings carry extra restrictions on what may be made public. Family proceedings involving children, for example, are generally held in private, and courts can make orders restricting publication in other cases too. Posting about these matters can be far more serious than a breach of the firm's policy, because it may put you in breach of the court's own rules or orders. If you work on such matters, treat everything about them as off limits online, and ask your fee earner if you are unsure what restrictions apply."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Fraudsters read your posts too",
+      "md": "Posts such as \"Off to Lanzarote for two weeks, out of office from Friday!\" or \"Busy week, three completions on Friday\" tell fraudsters who is away and when money will move. Combined with your job title and your manager's name from your profile, this is exactly the information used in payment diversion and impersonation fraud. Keep absences and transaction timing off public posts."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-045-a1",
+        "kind": "spot-error",
+        "title": "Edit the LinkedIn post",
+        "instructions": "Ellis, a property assistant, has drafted this post. Click each segment that creates a confidentiality, advice or security problem.",
+        "competency": "conduct",
+        "document": { "heading": "Draft post: Ellis Morgan, Property Assistant at Thornbury Vale LLP", "meta": "Drafted Friday 5.45pm, not yet published" },
+        "segments": [
+          { "text": "What a week in the Property team at Thornbury Vale LLP!" },
+          { "text": "Huge thanks to my supervisor for all the support on my first big transaction." },
+          { "text": "We finally completed the sale of the old Riverside Mill site to Kestrel Homes today,", "error": { "fix": "We completed a complex commercial sale this week,", "why": "Names the property and the buyer. Unless the client has agreed to a public announcement and the firm has approved it, this discloses client information." } },
+          { "text": "after the buyer's funding problems nearly sank the deal.", "error": { "fix": "Delete this phrase.", "why": "Reveals confidential information about the transaction and another party's finances." } },
+          { "text": "I've learned so much about commercial property this year." },
+          { "text": "Can't say much more, but let's just say a well-known local family may be selling up soon!", "error": { "fix": "Delete this sentence.", "why": "Hinting at a future matter is still a disclosure. Readers may work out who is meant, and the hint suggests inside knowledge." } },
+          { "text": "Also proud to have completed the firm's data protection refresher this month." },
+          { "text": "Photo: the team celebrating in the office (spot the completion statement on my screen!).", "error": { "fix": "Retake the photo with screens locked and desks cleared.", "why": "A zoomed-in photo can make a completion statement legible, exposing figures and names." } },
+          { "text": "If anyone needs help buying a commercial unit, message me and I'll tell you exactly what to do.", "error": { "fix": "If you'd like to speak to our Property team, you can contact the firm through its website.", "why": "Assistants support solicitors and must not offer legal advice. Enquiries should go through the firm." } },
+          { "text": "Now off for a fortnight in Portugal, out of office until the 28th!", "error": { "fix": "Delete this sentence.", "why": "Publicising an absence and its dates helps fraudsters impersonate you or target your clients while you are away." } },
+          { "text": "#legalcareers #property" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Reviews, messages and connection requests\n\n**Online reviews.** A client or former client may leave a review, good or bad, on a review site or social media. Do not respond yourself. Even thanking someone confirms that they were a client, and responding to criticism with your side of the story is likely to disclose confidential information. Pass it to whoever handles reviews or complaints at your firm. A negative review may also be a complaint that needs to go through the firm's complaints procedure.\n\n**Enquiries via social media.** People sometimes message staff directly: \"Can you tell me if I can stop my ex moving the kids abroad?\" Do not answer the question, however simple it seems. Reply briefly and politely that you cannot advise through social media and give the firm's official contact route, then tell the fee earner or new enquiries team as your firm requires.\n\n**Connections.** Connecting with clients, the other side or witnesses can create awkwardness or the appearance of a conflict. Some firms discourage it during a live matter. If a client, opponent or witness tries to contact you through social media about a matter, do not engage on the substance; tell the fee earner.\n\n**Speaking for the firm.** Unless you are authorised, make it clear that your views are your own and do not comment on cases your firm is involved in, even if they are in the news."
+    },
+    {
+      "type": "text",
+      "md": "### Your profile and how you describe your role\n\nYour professional profile is a public statement about you, and it is linked to your firm. Keep it accurate. Describe your role as it is, for example \"Legal Assistant, Property team\", and avoid titles or phrases that suggest you are a solicitor or can give advice, such as \"property law expert\" or \"ask me anything about your lease\". The use of the title \"solicitor\" is protected, and clients and the public are entitled to know who is and is not a qualified, regulated lawyer.\n\nBe careful with skills endorsements and recommendations, too. A client writing \"Ellis got my purchase through when nobody else could\" on your profile both identifies a client and may give a misleading impression of your role. Thank the client privately if appropriate and tell your fee earner; do not leave identifying client content on your public profile.\n\n### If you get it wrong\n\nIf you realise you have posted something that could identify a client, a matter or another party, **delete it straight away and tell your fee earner**, then follow the firm's incident procedure. Deleting the post limits further spread, but it does not undo what was seen or captured, so the firm needs to know in order to assess the risk. Do not quietly delete and hope for the best: that leaves the firm unable to protect the client if the content resurfaces."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: the front-page test",
+      "md": "Before posting anything that touches on work, ask: would I be comfortable if my supervising solicitor, the client and the other side all read this, and if it appeared on the front page of the local paper with my name and firm beside it? If the answer is anything other than a clear yes, do not post it."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms actively encourage staff to share approved content and have a marketing team that clears announcements with clients. Others restrict any mention of work. Check your firm's social media policy, including any rules on stating your employer in your profile and on approved announcements."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the court check-in",
+      "scenario": "**Jasmine Oduya** works as a family assistant at the fictional firm Pennant Rowe Solicitors. A friend tags her in a story: a coffee cup outside the local family court with the caption \"Jas doing her thing at court again!\" Jasmine was attending a hearing with a client whose former partner follows the friend's account.",
+      "steps": [
+        { "label": "Step 1: Act quickly", "md": "Jasmine asks her friend to remove the tag and the story, explaining that she cannot be linked publicly to court attendances." },
+        { "label": "Step 2: Assess honestly", "md": "She considers who might have seen it. The post does not name the client, but the former partner could link the date, place and her firm." },
+        { "label": "Step 3: Tell the fee earner", "md": "Jasmine tells her fee earner, **Robert Quayle**, what happened. He decides whether there is any risk to the client and logs it as the firm's procedure requires." },
+        { "label": "Step 4: Prevent", "md": "Jasmine turns off automatic tagging approval on her accounts and asks friends not to post about her work locations." }
+      ],
+      "takeaway": "Confidentiality can be breached by other people's posts about you. Acting quickly and telling the fee earner lets the firm protect the client, particularly in family matters where safety may be at stake."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Tell the fee earner when",
+      "md": "Tell your fee earner, and follow the firm's incident procedure, if you realise you or anyone else has posted something that may identify a client or matter; if a client, opponent or witness contacts you through social media; if you see a review or post about the firm that may be a complaint; or if you see colleagues sharing client information in chats or online."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-045-c1",
+        "competency": "conduct",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A former client leaves a one-star review saying the firm \"lost her case through incompetence\". Your colleague suggests replying to explain that the case was weak from the start. What should happen?",
+        "options": [
+          { "id": "a", "text": "Reply politely setting out the facts so readers get the full picture." },
+          { "id": "b", "text": "Do not reply personally; pass it to the person who handles reviews or complaints at the firm." },
+          { "id": "c", "text": "Ask friends to post positive reviews to balance it out." },
+          { "id": "d", "text": "Reply asking her to remove the review." }
+        ],
+        "answer": ["b"],
+        "explanation": "Any reply about the merits would disclose confidential information. The firm should decide how to respond and whether the review is a complaint to deal with under its procedure. Arranging fake reviews would be dishonest."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Confidentiality applies on social media and in messaging apps just as it does at work.",
+        "Leaks often come through hints, photos, location tags, celebrity sightings and jigsaw identification rather than names.",
+        "Private groups and personal messaging apps are not secure places for client information; use firm channels for work.",
+        "Do not respond personally to reviews or social media enquiries, and never give legal advice online; route them through the firm.",
+        "Keep absences and transaction timing off public posts, because fraudsters use them for reconnaissance."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-045-q01",
+      "competency": "conduct",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "A post that does not name the client cannot breach confidentiality.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Clients can be identified by combining details such as dates, places, descriptions and your employer. This is jigsaw identification.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q02",
+      "competency": "conduct",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which of these posts create a confidentiality risk? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "\"Guess which TV presenter was in our reception today?\"" },
+        { "id": "b", "text": "\"Pleased to share our firm's new guide to buying your first home.\" (linking to the firm's published article)" },
+        { "id": "c", "text": "A team photo with a whiteboard listing matter names in the background" },
+        { "id": "d", "text": "\"Checking in at the Crown Court again for my client's trial!\" with a location tag" },
+        { "id": "e", "text": "\"Five years at the firm today, thanks to a great team.\"" }
+      ],
+      "answer": ["a", "c", "d"],
+      "explanation": "Hints about visitors, background details in photos and location check-ins can all identify clients. Sharing published firm content and marking a work anniversary are generally fine within policy.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q03",
+      "competency": "communication",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A stranger messages you on LinkedIn: \"Quick question, can my landlord keep my deposit if I leave early?\" What should you do?",
+      "options": [
+        { "id": "a", "text": "Answer briefly, as it is a simple question." },
+        { "id": "b", "text": "Reply that you cannot advise through social media and give the firm's official contact route, then follow the firm's procedure for new enquiries." },
+        { "id": "c", "text": "Ignore the message entirely." },
+        { "id": "d", "text": "Forward the message to a solicitor friend at another firm." }
+      ],
+      "answer": ["b"],
+      "explanation": "Assistants support solicitors and must not give legal advice. A polite redirection to the firm's proper channels serves the enquirer and protects you and the firm.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q04",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "Why is posting \"Off on holiday for two weeks from Friday!\" with your job title visible a security risk?",
+      "options": [
+        { "id": "a", "text": "It breaches the Working Time Regulations." },
+        { "id": "b", "text": "It tells fraudsters when you are away, which helps them impersonate you or target clients during your absence." },
+        { "id": "c", "text": "It reveals your salary band." },
+        { "id": "d", "text": "It is not a risk if your account is private." }
+      ],
+      "answer": ["b"],
+      "explanation": "Fraudsters use absences, names and roles from social media to make impersonation and payment diversion attempts more convincing. Private accounts can still be screenshotted or accessed by followers.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-045-q05",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "Discussing a client's matter in a personal messaging group with colleagues is acceptable as long as everyone in the group works at the firm.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Personal messaging apps are outside the firm's control: messages sit on personal devices, can be screenshotted, and group membership can change. Use the firm's approved channels.",
+      "sources": ["s3"]
+    },
+    {
+      "id": "cpd-045-q06",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "The opposing party in a matter you are working on sends you a friend request and a message asking how \"things are looking\". What should you do?",
+      "options": [
+        { "id": "a", "text": "Accept the request but do not discuss the case." },
+        { "id": "b", "text": "Reply that things are going well for your client." },
+        { "id": "c", "text": "Do not engage on the substance, do not accept, and tell your fee earner." },
+        { "id": "d", "text": "Block them and say nothing to anyone." }
+      ],
+      "answer": ["c"],
+      "explanation": "Contact from the other side about a matter must go through the fee earner, who may need to deal with it formally. Accepting or replying risks disclosure, and saying nothing deprives the fee earner of relevant information.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q07",
+      "competency": "conduct",
+      "difficulty": 2,
+      "format": "match",
+      "stem": "Match each situation to the best response.",
+      "options": [
+        { "id": "a", "text": "A friend tags you at the family court" },
+        { "id": "b", "text": "A former client posts a negative review of the firm" },
+        { "id": "c", "text": "You want to celebrate completing a big deal" },
+        { "id": "d", "text": "A stranger asks you a legal question in a direct message" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Ask for the post to be removed and tell your fee earner" },
+        { "id": "x", "text": "Pass it to whoever handles reviews or complaints" },
+        { "id": "y", "text": "Post only generic content unless the firm has approved an announcement" },
+        { "id": "z", "text": "Redirect them to the firm's official contact route" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each response keeps client information confidential and routes anything substantive through the firm.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q08",
+      "competency": "conduct",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "What is jigsaw identification?",
+      "options": [
+        { "id": "a", "text": "Identifying someone by combining several pieces of information that are harmless on their own" },
+        { "id": "b", "text": "Using facial recognition software on photos" },
+        { "id": "c", "text": "Checking a client's identity documents against each other" },
+        { "id": "d", "text": "Piecing together shredded documents" }
+      ],
+      "answer": ["a"],
+      "explanation": "Jigsaw identification is the main way anonymous-seeming posts reveal clients: your employer, the date, the place and a description can together point to one person.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q09",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A colleague posts a team photo on Instagram. Zooming in, you can read a client's name on a file on the desk. What is the best course?",
+      "options": [
+        { "id": "a", "text": "Leave it; few people will zoom in." },
+        { "id": "b", "text": "Comment publicly on the post pointing out the file." },
+        { "id": "c", "text": "Tell your colleague privately and quickly so it can be removed, and make sure the fee earner or incident procedure is informed." },
+        { "id": "d", "text": "Report the colleague to HR without speaking to them." }
+      ],
+      "answer": ["c"],
+      "explanation": "Quick, private action limits exposure, and the firm needs to know so it can assess any risk to the client. A public comment draws attention to the file.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q10",
+      "competency": "conduct",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "The SRA has said that offensive communications, including those on social media and in private messages, can be relevant to professional conduct.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "The SRA's warning notice on offensive communications makes clear that communications on social media and in private channels can raise conduct issues. Firms' own policies also apply to all staff.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-045-q11",
+      "competency": "conduct",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these checks into a sensible order before publishing a work-related post.",
+      "options": [
+        { "id": "a", "text": "Check the firm's social media policy" },
+        { "id": "b", "text": "Remove anything that could identify a client, matter or another party" },
+        { "id": "c", "text": "Check photos for screens, documents and whiteboards" },
+        { "id": "d", "text": "Remove absences, dates of money movements and location tags" },
+        { "id": "e", "text": "Publish only if nothing remains that the firm would not approve" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Start from the policy, then check text, images and security details before deciding whether to publish.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-045-q12",
+      "competency": "communication",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A local news story covers a dispute your firm is handling. A friend comments on your post: \"Isn't that one of yours? What's really going on?\" How should you respond?",
+      "options": [
+        { "id": "a", "text": "Reply that you can't say much, but it's not as it seems." },
+        { "id": "b", "text": "Do not comment on the matter at all, and if appropriate say only that you cannot discuss work." },
+        { "id": "c", "text": "Message your friend privately with the background." },
+        { "id": "d", "text": "Correct any inaccuracies in the news story in the comments." }
+      ],
+      "answer": ["b"],
+      "explanation": "Any hint, even \"it's not as it seems\", suggests inside knowledge. Private messages are no safer. Say nothing about the matter; public statements are for the firm.",
+      "sources": ["s1"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Confidentiality of client information (guidance)", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/", "accessed": "2026-12" },
+    { "id": "s2", "title": "Offensive communications (warning notice)", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/offensive-communications/", "accessed": "2026-12" },
+    { "id": "s3", "title": "A guide to data security", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

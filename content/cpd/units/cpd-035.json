@@ -1,0 +1,737 @@
+{
+  "id": "cpd-035",
+  "category": "technology",
+  "title": "Microsoft Word for legal documents: styles, numbering and cross-references",
+  "summary": "The Word techniques that make long legal documents reliable: styles, multilevel numbering linked to headings, automatic cross-references, defined terms, tracked changes and comparison, and the metadata checks needed before a document leaves the firm.",
+  "estimatedMinutes": 32,
+  "competencies": [
+    "technology",
+    "documents"
+  ],
+  "objectives": [
+    "explain why styles, rather than manual formatting, should control the look and numbering of legal documents",
+    "apply multilevel numbering linked to heading styles and repair common numbering faults",
+    "insert and update automatic cross-references so clause references stay correct when the document changes",
+    "use tracked changes, comments and document comparison accurately when documents pass between parties",
+    "check a document for hidden data and metadata before it is sent outside the firm"
+  ],
+  "keyTerms": [
+    {
+      "term": "Style",
+      "definition": "A named set of formatting, such as font, spacing and numbering, applied to text so that all text of the same type looks and behaves the same."
+    },
+    {
+      "term": "Multilevel list",
+      "definition": "A numbering scheme with several levels, such as 1, 1.1 and (a), which can be linked to heading styles."
+    },
+    {
+      "term": "Cross-reference",
+      "definition": "A field that refers to a numbered paragraph, heading or other item and updates when that item's number changes."
+    },
+    {
+      "term": "Field",
+      "definition": "A piece of content Word calculates, such as a page number, date or cross-reference, which can be updated."
+    },
+    {
+      "term": "Redline",
+      "definition": "A document showing the differences between two versions, either from tracked changes or from a comparison."
+    },
+    {
+      "term": "Metadata",
+      "definition": "Information stored in a file about the file, such as author, comments, tracked changes and previous editors."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal documents are long, heavily structured and revised many times by many people. A lease or share purchase agreement can run to dozens of pages with hundreds of numbered clauses referring to each other. If numbering and references are typed by hand, a single inserted clause can make every later reference wrong. Courts and clients notice, and in a contract a wrong cross-reference can create genuine uncertainty about what the parties agreed.\n\nMicrosoft Word has the tools to prevent this, but only if documents are built with them. This unit explains the techniques in general terms. Menus vary between versions of Word, between Windows, Mac and web versions, and between firms that use add-in tools for numbering and templates, so look for the feature rather than a fixed button."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Many firms use their own templates and a numbering add-in that applies house styles with one click. If your firm has one, use it: it is configured to the house standard. The principles in this unit still apply, and they will help you understand what the add-in is doing and fix documents that arrive from outside."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-035-d1",
+      "kind": "hierarchy",
+      "title": "How a well-built document hangs together",
+      "caption": "Styles sit at the top; numbering and references depend on them. Select each element.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Styles",
+          "detail": "Every paragraph has a style. Heading and body styles control font, spacing and indents across the whole document."
+        },
+        {
+          "id": "n2",
+          "label": "Heading styles",
+          "parent": "n1",
+          "detail": "Clause headings and sub-clauses use levelled heading or numbered styles, which carry the numbering."
+        },
+        {
+          "id": "n3",
+          "label": "Body text style",
+          "parent": "n1",
+          "detail": "Ordinary paragraphs use a consistent body style. Manual formatting should be the exception."
+        },
+        {
+          "id": "n4",
+          "label": "Multilevel list",
+          "parent": "n2",
+          "detail": "A single list definition linked to the heading styles produces 1, 1.1, 1.1.1, (a) and so on automatically."
+        },
+        {
+          "id": "n5",
+          "label": "Cross-references",
+          "parent": "n4",
+          "detail": "Fields that point to numbered clauses and update when numbers change."
+        },
+        {
+          "id": "n6",
+          "label": "Table of contents",
+          "parent": "n2",
+          "detail": "Generated from heading styles and refreshed with one update."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Styles first\n\nA **style** is a named bundle of formatting. When you apply the 'Heading 2' style, or the firm's equivalent clause style, Word applies its font, spacing, indentation and numbering all at once. Change the style definition and every paragraph using it changes too.\n\nWhy this matters in legal work:\n\n- **Consistency.** A 60-page agreement looks the same throughout, even after six people have edited it.\n- **Numbering.** Automatic numbering is reliable only when it is attached to styles.\n- **Navigation.** The Navigation Pane and table of contents are built from heading styles, which makes long documents easy to move around.\n- **Accessibility.** Properly applied headings help people who use screen readers.\n\nGood habits: use the Styles pane to see which style a paragraph has; avoid pressing the space bar or Tab repeatedly to line things up; use 'Keep Text Only' when pasting from emails or other documents, so foreign styles do not pollute the document; and show formatting marks when diagnosing layout problems."
+    },
+    {
+      "type": "text",
+      "md": "### Multilevel numbering\n\nLegal documents typically use a scheme such as 1 / 1.1 / 1.1.1 / (a) / (i). In Word this is a **multilevel list**, and it works best when each level is linked to a style, so applying the style applies the right level of numbering.\n\nCommon faults and fixes:\n\n- **Numbering restarts unexpectedly** or **continues when it should restart**. Usually caused by several different list definitions in one document, often from pasted text. Reapply the correct style to the affected paragraphs rather than typing over numbers.\n- **Numbers look right but are typed.** Click on the number: if it does not highlight as part of a list, it is plain text and will not update. Replace it by applying the correct numbered style.\n- **Indents differ between clauses.** Someone has adjusted indents manually. Clear direct formatting and reapply the style.\n- **Schedules numbered as part of the main clauses.** Schedules usually need their own heading style and numbering scheme.\n\nIf a document's numbering is badly corrupted, it is often quicker to paste the text into a clean firm template as plain text and reapply styles than to repair it line by line. Agree that with the fee earner first, because it may affect tracked changes."
+    },
+    {
+      "type": "text",
+      "md": "### Cross-references\n\nA typed reference such as 'subject to clause 7.3' is a time bomb: insert a new clause 5 and the old 7.3 becomes 8.3, but the text still says 7.3. A **cross-reference** is a field that points to the numbered paragraph itself, so when the number changes the reference changes too.\n\nTo insert one, use Word's cross-reference feature, choose 'Numbered item' (or 'Heading'), select the target clause, and choose to insert the paragraph number, usually in full context. Fields do not always refresh instantly: select the whole document and update fields before printing or sending, and check that no reference shows an error message such as 'Error! Reference source not found', which means the target was deleted.\n\nTip: with field shading turned on, cross-references appear shaded on screen, so you can see at a glance which references are live and which were typed."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Converting a document to PDF before updating fields. The PDF freezes whatever the fields showed at that moment, including stale numbers or error messages. Update fields, check, then convert."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-035-a1",
+        "kind": "fill-blank",
+        "title": "Choose the right Word tool",
+        "instructions": "Complete each sentence by choosing the correct option.",
+        "competency": "technology",
+        "text": "To make every clause heading look the same and carry the right number, apply a [[1]]. To refer to clause 7.3 so the reference changes when clause numbers change, insert a [[2]]. Before converting the agreement to PDF, select all and [[3]]. To see differences between the version you sent and the version returned without tracked changes, use [[4]]. Before emailing the final document outside the firm, run the [[5]] to find comments and hidden data.",
+        "blanks": [
+          {
+            "id": "1",
+            "options": [
+              "heading style linked to the numbering",
+              "bold font and a typed number",
+              "text box"
+            ],
+            "answer": "heading style linked to the numbering"
+          },
+          {
+            "id": "2",
+            "options": [
+              "typed reference",
+              "cross-reference",
+              "footnote"
+            ],
+            "answer": "cross-reference"
+          },
+          {
+            "id": "3",
+            "options": [
+              "update fields",
+              "accept all changes",
+              "clear formatting"
+            ],
+            "answer": "update fields"
+          },
+          {
+            "id": "4",
+            "options": [
+              "Compare",
+              "Find and Replace",
+              "Spelling and Grammar"
+            ],
+            "answer": "Compare"
+          },
+          {
+            "id": "5",
+            "options": [
+              "Document Inspector",
+              "Word Count",
+              "Format Painter"
+            ],
+            "answer": "Document Inspector"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Defined terms\n\nContracts rely on **defined terms**: 'the Property', 'the Completion Date', 'the Tenant'. When checking a draft, look for terms used with a capital letter but never defined, terms defined but never used, and inconsistent forms ('the Premises' in one clause, 'the Property' in another). Word's Find feature, with 'Match case' turned on, is a fast way to check each term. Raise inconsistencies with the fee earner rather than changing them yourself: the choice of words can have legal significance."
+    },
+    {
+      "type": "text",
+      "md": "### Tracked changes, comments and comparison\n\nWhen documents pass between firms, changes are usually shown with **tracked changes** or by sending a **comparison** (redline) against the previous version. Key points:\n\n- **Never rely on the other side's tracked changes alone.** Changes can be made with tracking switched off, and earlier changes can be accepted silently. Compare the returned document with the version you sent, using Word's Compare feature or the firm's comparison tool, and give the fee earner the comparison.\n- **Track your own changes** when the fee earner asks you to make amendments to a draft that will go to the other side, and check the author name shown on changes is appropriate.\n- **Comments** are for internal discussion unless the fee earner decides otherwise. Internal comments left in a document sent to the other side can reveal the client's position or the firm's advice.\n- **Accepting changes** is the fee earner's decision. Do not accept or reject the other side's changes unless instructed.\n- **Version control.** Save each round as a new version in the document management system, with a clear name, so you can always compare like with like."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-035-a2",
+        "kind": "compare",
+        "title": "What changed that was not tracked?",
+        "instructions": "The other side returned the lease with tracked changes showing only a change to clause 3. You run a comparison against the version you sent. Click every row that changed.",
+        "competency": "documents",
+        "leftTitle": "Version 4 (sent by us)",
+        "rightTitle": "Version 5 (returned)",
+        "rows": [
+          {
+            "left": "1. The Term is ten years from and including the Term Commencement Date.",
+            "right": "1. The Term is ten years from and including the Term Commencement Date.",
+            "changed": false
+          },
+          {
+            "left": "2. The Initial Rent is payable quarterly in advance on the usual quarter days.",
+            "right": "2. The Initial Rent is payable quarterly in advance on the usual quarter days.",
+            "changed": false
+          },
+          {
+            "left": "3. The Tenant may assign the whole of the Property with the Landlord's consent.",
+            "right": "3. The Tenant may assign the whole of the Property with the Landlord's consent, not to be unreasonably withheld.",
+            "changed": true,
+            "why": "This change was tracked and the fee earner will review it."
+          },
+          {
+            "left": "4. The Tenant may break this Lease on the fifth anniversary on giving not less than six months' notice.",
+            "right": "4. The Tenant may break this Lease on the fifth anniversary on giving not less than three months' notice.",
+            "changed": true,
+            "why": "The notice period was changed without tracking. A comparison catches it; reading the tracked changes alone would not."
+          },
+          {
+            "left": "5. The Tenant shall insure the Tenant's fixtures.",
+            "right": "5. The Tenant shall insure the Tenant's fixtures.",
+            "changed": false
+          },
+          {
+            "left": "6. The Landlord shall repair the structure as set out in clause 7.2.",
+            "right": "6. The Landlord shall repair the structure as set out in clause 7.2 and the roof.",
+            "changed": true,
+            "why": "Wording added without tracking, extending the Landlord's repairing obligation."
+          },
+          {
+            "left": "7. Interest on late payments is payable at the Interest Rate.",
+            "right": "7. Interest on late payments is payable at the Interest Rate.",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Before a document leaves the firm\n\nWord files carry **metadata**: author names, previous editors, comments, tracked changes (including deleted text), hidden text and document properties. Some of it can be confidential or embarrassing, such as a comment saying 'client will accept 5% if pushed'. Before sending a Word document externally:\n\n- confirm with the fee earner whether the document should go as Word or PDF, and whether tracked changes should be shown;\n- run Word's Document Inspector, or the firm's metadata cleaning tool, which many firms apply automatically to outgoing email;\n- check headers and footers for draft stamps, old references and file paths;\n- make sure the file name is appropriate for the recipient.\n\nCourt documents also have formatting rules. For example, Practice Direction 32 sets requirements for the layout of witness statements and exhibits, including numbered pages and paragraphs. Firms build these into their templates; check the current Practice Direction when preparing a court document from scratch."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: sections, page numbers and execution pages",
+      "md": "Use **section breaks**, not repeated blank lines, to start schedules on a new page or switch a page to landscape for a plan or table. Each section can have its own headers, footers and page numbering, so unlink a section from the previous one before changing its footer. Keep execution blocks together with 'Keep with next' or a page break so a signature block is not stranded alone on a page, and check the final page layout on the PDF, because printing and conversion can move text. If a document has to be paginated continuously for a bundle, leave that to the bundling stage rather than forcing numbers into the Word file."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the broken agreement",
+      "scenario": "At Ferrars Lyle LLP, trainee solicitor Aaron Webb sends you a 40-page supply agreement received from the other side. The numbering jumps from 8.4 to 1.1 halfway through, and several clause references point to the wrong clauses. He needs a clean version to mark up by tomorrow.",
+      "steps": [
+        {
+          "label": "Step 1",
+          "md": "You save the original, untouched, as received, so there is always a record of what the other side sent."
+        },
+        {
+          "label": "Step 2",
+          "md": "You open the Styles pane and click through the clauses. The first half uses one list definition; the second half, clearly pasted from another document, uses another with typed numbers."
+        },
+        {
+          "label": "Step 3",
+          "md": "You reapply the correct clause styles to the second half so numbering continues properly, and clear the manual indents."
+        },
+        {
+          "label": "Step 4",
+          "md": "You find typed references with Find and replace them with cross-references to the intended clauses, checking each against the original wording with Aaron where the intended target is unclear."
+        },
+        {
+          "label": "Step 5",
+          "md": "You update fields, run a comparison against the received version to show that only formatting and references changed, and send Aaron both files."
+        }
+      ],
+      "takeaway": "Fixing structure is administrative; choosing what a reference should point to can be a legal question. Keep the received version, show your changes with a comparison and ask when the intended target is unclear."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-035-c1",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "The other side's tracked changes show two amendments. What is the safest way to be sure nothing else has changed?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Read the tracked changes carefully"
+          },
+          {
+            "id": "b",
+            "text": "Ask the other side to confirm nothing else changed"
+          },
+          {
+            "id": "c",
+            "text": "Compare the returned document with the version you sent"
+          },
+          {
+            "id": "d",
+            "text": "Check the word count"
+          }
+        ],
+        "answer": [
+          "c"
+        ],
+        "explanation": "Tracking can be switched off or changes accepted silently. A comparison against your own version shows every difference regardless of how it was made."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Build legal documents on styles; numbering and navigation depend on them.",
+        "Link multilevel numbering to heading styles and fix faults by reapplying styles, not typing numbers.",
+        "Use cross-references, update fields before printing or converting, and check for reference errors.",
+        "Always compare returned drafts against your own version; leave decisions on accepting changes to the fee earner.",
+        "Clean metadata and check headers, footers and comments before any document leaves the firm."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-035-q01",
+      "competency": "technology",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "Why should clause numbering be attached to styles rather than typed?",
+      "options": [
+        {
+          "id": "a",
+          "text": "It makes the document smaller"
+        },
+        {
+          "id": "b",
+          "text": "Numbers update automatically when clauses are added, moved or deleted"
+        },
+        {
+          "id": "c",
+          "text": "It prevents anyone editing the document"
+        },
+        {
+          "id": "d",
+          "text": "It is required by the court rules"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Style-linked numbering recalculates as the document changes. Typed numbers stay as they are and become wrong."
+    },
+    {
+      "id": "cpd-035-q02",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A new clause 4 is inserted into a draft. Clause 9 says 'as set out in clause 6.2', typed by hand. What has probably happened?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The reference has updated automatically"
+        },
+        {
+          "id": "b",
+          "text": "The reference now points to the wrong clause, because old clause 6.2 is now 7.2"
+        },
+        {
+          "id": "c",
+          "text": "Word has deleted the reference"
+        },
+        {
+          "id": "d",
+          "text": "Nothing, because references are not affected by numbering"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Typed references do not change. Inserting a clause before the target renumbers it, so the typed reference is now wrong. A cross-reference field would have updated."
+    },
+    {
+      "id": "cpd-035-q03",
+      "competency": "technology",
+      "difficulty": 2,
+      "format": "fill",
+      "stem": "A cross-reference whose target clause has been deleted shows the message 'Error! Reference source not ____'.",
+      "answer": [
+        "found"
+      ],
+      "explanation": "This message appears when a cross-reference field cannot find its target. Search for 'Error!' before sending any document."
+    },
+    {
+      "id": "cpd-035-q04",
+      "competency": "infosec",
+      "difficulty": 3,
+      "format": "msq",
+      "stem": "Before a Word draft is emailed to the other side, which should be checked or removed as the fee earner directs? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Internal comments"
+        },
+        {
+          "id": "b",
+          "text": "Hidden text and document properties"
+        },
+        {
+          "id": "c",
+          "text": "Draft stamps and file paths in headers and footers"
+        },
+        {
+          "id": "d",
+          "text": "The defined terms clause"
+        },
+        {
+          "id": "e",
+          "text": "Tracked changes that should not be shown"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "e"
+      ],
+      "explanation": "Comments, hidden data, header and footer details and unwanted tracked changes can reveal confidential information. The definitions clause is part of the agreement.",
+      "sources": [
+        "s2"
+      ]
+    },
+    {
+      "id": "cpd-035-q05",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "True or false: if the other side's tracked changes show only one amendment, you can be sure nothing else in the draft has changed.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "f"
+      ],
+      "explanation": "Changes can be made with tracking off. Compare the returned draft against your own version.",
+      "sources": [
+        "s3"
+      ]
+    },
+    {
+      "id": "cpd-035-q06",
+      "competency": "technology",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You paste three paragraphs from an email into a contract and the numbering restarts at 1. What is the best fix?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Type the correct numbers over the automatic ones"
+        },
+        {
+          "id": "b",
+          "text": "Apply the document's correct clause style to the pasted paragraphs, and in future paste as text only"
+        },
+        {
+          "id": "c",
+          "text": "Delete the numbering from the whole document"
+        },
+        {
+          "id": "d",
+          "text": "Change the font to match"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Pasted text brings its own formatting and list definition. Reapplying the correct style restores the document's numbering; pasting as text only avoids the problem."
+    },
+    {
+      "id": "cpd-035-q07",
+      "competency": "technology",
+      "difficulty": 1,
+      "format": "match",
+      "stem": "Match each Word feature to its use.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Compare"
+        },
+        {
+          "id": "b",
+          "text": "Cross-reference"
+        },
+        {
+          "id": "c",
+          "text": "Document Inspector"
+        },
+        {
+          "id": "d",
+          "text": "Navigation Pane"
+        }
+      ],
+      "targets": [
+        {
+          "id": "x",
+          "text": "Show differences between two versions"
+        },
+        {
+          "id": "y",
+          "text": "Refer to a numbered clause so the reference updates"
+        },
+        {
+          "id": "z",
+          "text": "Find comments, hidden text and personal information"
+        },
+        {
+          "id": "w",
+          "text": "Move around a long document by its headings"
+        }
+      ],
+      "answer": [
+        "a:x",
+        "b:y",
+        "c:z",
+        "d:w"
+      ],
+      "explanation": "These four features cover most of the reliability checks on a long legal document."
+    },
+    {
+      "id": "cpd-035-q08",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these steps for finalising a Word agreement as a PDF into the right order.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Fee earner confirms the draft is final"
+        },
+        {
+          "id": "b",
+          "text": "Update all fields"
+        },
+        {
+          "id": "c",
+          "text": "Search for reference errors and check the table of contents"
+        },
+        {
+          "id": "d",
+          "text": "Remove metadata as the fee earner directs"
+        },
+        {
+          "id": "e",
+          "text": "Convert to PDF and check the PDF"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c",
+        "d",
+        "e"
+      ],
+      "explanation": "Fields must be updated and checked before conversion, because the PDF freezes what the fields show. Metadata is cleaned before the file leaves."
+    },
+    {
+      "id": "cpd-035-q09",
+      "competency": "documents",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "While checking a draft, you notice 'the Premises' is used in clauses 3 to 6 but 'the Property' is the defined term everywhere else. What should you do?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Replace every 'Premises' with 'Property' using Find and Replace"
+        },
+        {
+          "id": "b",
+          "text": "Leave it, as the meaning is obvious"
+        },
+        {
+          "id": "c",
+          "text": "Flag the inconsistency to the fee earner with the clause numbers"
+        },
+        {
+          "id": "d",
+          "text": "Add a new definition of 'the Premises'"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Terminology in a contract can have legal significance; the two terms might be intended to differ. Flag it with the details and let the fee earner decide."
+    },
+    {
+      "id": "cpd-035-q10",
+      "competency": "documents",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "The other side has returned a draft with tracked changes. The fee earner is away until tomorrow. What should you do with the changes?",
+      "options": [
+        {
+          "id": "a",
+          "text": "Accept them all so the document is clean for the fee earner"
+        },
+        {
+          "id": "b",
+          "text": "Reject any you disagree with"
+        },
+        {
+          "id": "c",
+          "text": "Leave them as they are, save the version and prepare a comparison for the fee earner"
+        },
+        {
+          "id": "d",
+          "text": "Send the draft to the client asking them to decide"
+        }
+      ],
+      "answer": [
+        "c"
+      ],
+      "explanation": "Accepting or rejecting the other side's changes is the fee earner's decision. Saving the version and preparing a comparison gets everything ready for their review."
+    },
+    {
+      "id": "cpd-035-q11",
+      "competency": "technology",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "True or false: a table of contents in Word is generated from the heading styles used in the document.",
+      "options": [
+        {
+          "id": "t",
+          "text": "True"
+        },
+        {
+          "id": "f",
+          "text": "False"
+        }
+      ],
+      "answer": [
+        "t"
+      ],
+      "explanation": "Word builds a table of contents from heading styles, which is another reason to apply them consistently. Update it before finalising."
+    },
+    {
+      "id": "cpd-035-q12",
+      "competency": "disputes",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You are preparing a witness statement from a blank document. Where should you check the formatting requirements?",
+      "options": [
+        {
+          "id": "a",
+          "text": "The other side's last witness statement"
+        },
+        {
+          "id": "b",
+          "text": "The current Practice Direction 32 and the firm's court template"
+        },
+        {
+          "id": "c",
+          "text": "Word's default Normal template"
+        },
+        {
+          "id": "d",
+          "text": "Any formatting will do if the content is accurate"
+        }
+      ],
+      "answer": [
+        "b"
+      ],
+      "explanation": "Practice Direction 32 sets layout requirements for witness statements and exhibits. Firms build these into templates; check the current version when starting from scratch.",
+      "sources": [
+        "s1"
+      ]
+    },
+    {
+      "id": "cpd-035-q13",
+      "competency": "technology",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which signs suggest a document's numbering is typed rather than automatic? Select all that apply.",
+      "options": [
+        {
+          "id": "a",
+          "text": "Clicking a number does not highlight it as part of a list"
+        },
+        {
+          "id": "b",
+          "text": "Numbers do not change when a clause is inserted above"
+        },
+        {
+          "id": "c",
+          "text": "The number can be selected and deleted like ordinary text"
+        },
+        {
+          "id": "d",
+          "text": "The Navigation Pane lists the clause headings"
+        },
+        {
+          "id": "e",
+          "text": "The clause uses the firm's numbered heading style"
+        }
+      ],
+      "answer": [
+        "a",
+        "b",
+        "c"
+      ],
+      "explanation": "Typed numbers behave like ordinary text and do not update. Headings appearing in the Navigation Pane and correct styles suggest the document is built properly."
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "title": "Practice Direction 32 – Evidence",
+      "publisher": "Ministry of Justice (Civil Procedure Rules)",
+      "url": "https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part32/pd_part32",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s2",
+      "title": "Remove hidden data and personal information by inspecting documents, presentations, or workbooks",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-gb/office/remove-hidden-data-and-personal-information-by-inspecting-documents-presentations-or-workbooks-356b7b5d-77af-44fe-a07f-9aa4d085966f",
+      "accessed": "2026-12"
+    },
+    {
+      "id": "s3",
+      "title": "Compare and merge two versions of a document",
+      "publisher": "Microsoft Support",
+      "url": "https://support.microsoft.com/en-gb/office/compare-and-merge-two-versions-of-a-document-f5059749-a797-4db7-a8fb-b3b27eb8b87e",
+      "accessed": "2026-12"
+    }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

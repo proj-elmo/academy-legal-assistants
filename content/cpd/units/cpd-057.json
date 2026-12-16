@@ -1,0 +1,298 @@
+{
+  "id": "cpd-057",
+  "category": "development",
+  "title": "Effective remote and hybrid working",
+  "summary": "How to work securely, visibly and productively when some or all of your week is spent away from the office: protecting confidentiality at home and on the move, communicating with fee earners you cannot see, handling paper and technology safely, and keeping healthy boundaries.",
+  "estimatedMinutes": 30,
+  "competencies": ["organisation", "infosec", "communication"],
+  "objectives": [
+    "set up a home or remote workspace that protects client confidentiality and personal data",
+    "apply the firm's security controls when working remotely, including devices, networks, printing and video calls",
+    "communicate availability, progress and handovers so that fee earners and colleagues can rely on you without seeing you",
+    "recognise remote working situations that need escalation, such as a lost device or a suspected scam",
+    "plan routines that maintain wellbeing, learning and team connection in a hybrid pattern"
+  ],
+  "keyTerms": [
+    { "term": "Hybrid working", "definition": "A pattern in which people split their working time between the office and another location, usually home." },
+    { "term": "VPN", "definition": "A virtual private network that creates a secure, encrypted connection between your device and the firm's systems." },
+    { "term": "Multi-factor authentication (MFA)", "definition": "A sign-in method that needs two or more forms of evidence, such as a password and a code from an app, to access an account." },
+    { "term": "Shoulder surfing", "definition": "Someone reading your screen or papers over your shoulder, for example on a train or in a shared home." },
+    { "term": "Presence status", "definition": "The indicator in collaboration tools showing whether you are available, busy, in a meeting or away." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### The same duties, a different setting\n\nRemote and hybrid working are now normal across many law firms. The professional standards have not changed: client information must be kept confidential, personal data must be protected, deadlines must be met and the client must receive a good service. What changes is that the office no longer does some of that work for you. At home there is no locked post room, no confidential waste bin, no IT desk down the corridor and no fee earner who can see that you are snowed under.\n\nThat means remote working depends on deliberate habits. This unit covers four of them: a **secure workspace**, **safe technology use**, **visible communication** and **sustainable routines**. Your firm's remote working, information security and IT policies take priority over anything here, and you should read them if you have not already."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-057-d1",
+      "kind": "layers",
+      "title": "Layers of a secure remote set-up",
+      "caption": "Each layer adds protection. Select a layer to see what it involves.",
+      "nodes": [
+        { "id": "n1", "label": "Physical space", "detail": "A place where others cannot see your screen or hear calls, papers are kept out of sight, and devices are locked away when not in use." },
+        { "id": "n2", "label": "Device", "detail": "A firm-issued or firm-approved device, kept updated, with screen lock, encryption and no shared family use." },
+        { "id": "n3", "label": "Connection", "detail": "A secured home network, the firm's VPN or secure access where required, and caution with public wifi." },
+        { "id": "n4", "label": "Accounts", "detail": "Strong, unique passwords, multi-factor authentication, and never sharing your login or approving MFA prompts you did not start." },
+        { "id": "n5", "label": "Behaviour", "detail": "Following the firm's policies on printing, storage, email and messaging, and reporting anything unusual straight away." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Your workspace\n\nThink about who else can see and hear what you do. Family members, housemates, visiting tradespeople and neighbours are all third parties for confidentiality purposes.\n\n- **Screens:** position your screen away from windows and shared areas, lock it every time you step away, and consider a privacy filter if your space is shared.\n- **Calls:** take client and fee earner calls where you will not be overheard. Use headphones so the other side of the conversation cannot be heard either.\n- **Smart speakers and assistants:** many firms ask staff to switch off or move voice-activated devices from their workspace during confidential calls. Follow your firm's policy.\n- **Paper:** keep paper files to a minimum at home. If you have them, store them securely when not in use, never leave them in a car, and bring them back to the office for confidential disposal rather than putting them in household recycling.\n- **Printing:** only print at home if your firm allows it, and only on equipment that meets its requirements. Printers often keep copies or are shared with the household.\n\n### Working on the move\n\nTrains, cafes and shared workspaces raise the risk of shoulder surfing and being overheard. Avoid working on identifiable client documents in public. If you must, use a privacy screen, keep your back to a wall and never take or make calls about client matters where others can hear. Be wary of public wifi: use the firm's secure connection or your phone's hotspot if your firm permits."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common remote working mistakes",
+      "md": "- Forwarding work to a personal email account or saving files to a personal cloud drive to 'make it easier'.\n- Letting a family member use the work laptop 'just for a minute'.\n- Leaving a laptop or file bag visible in a parked car.\n- Approving a multi-factor authentication prompt you did not request.\n- Taking a confidential call in the garden where neighbours can hear."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-057-a1",
+        "kind": "classify",
+        "title": "Secure or risky?",
+        "instructions": "Sort each remote working practice into the right category.",
+        "competency": "infosec",
+        "categories": ["Good practice", "Risky: avoid or check policy"],
+        "items": [
+          { "text": "Locking your laptop screen when you leave your desk to answer the door", "category": "Good practice", "why": "Prevents anyone in the household seeing client information." },
+          { "text": "Saving a draft witness statement to your personal cloud storage so you can work on your own computer", "category": "Risky: avoid or check policy", "why": "Creates an uncontrolled copy outside the firm's security and retention." },
+          { "text": "Using headphones for a call with a client about her divorce", "category": "Good practice", "why": "Stops others hearing the client's side of a sensitive conversation." },
+          { "text": "Reviewing a medical report on a busy commuter train", "category": "Risky: avoid or check policy", "why": "Special category data could be read by people nearby." },
+          { "text": "Reporting to IT straight away after clicking a link in a suspicious email", "category": "Good practice", "why": "Early reporting allows IT to contain any compromise." },
+          { "text": "Putting printed drafts of a settlement agreement in your household recycling", "category": "Risky: avoid or check policy", "why": "Confidential paper should go back to the office for secure disposal." },
+          { "text": "Setting your presence status to 'busy' with a note when you are proofreading a long contract", "category": "Good practice", "why": "Tells colleagues why you are not responding and when to expect you." },
+          { "text": "Approving a sign-in prompt on your phone at 11 pm when you were not trying to log in", "category": "Risky: avoid or check policy", "why": "An unexpected prompt may mean someone has your password. Decline it and report it." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Visible communication\n\nIn the office, fee earners can see you are busy, catch you at your desk and pick up on problems informally. Remotely, people judge your work by what they can see: your responsiveness, your updates and your outputs. Some habits make you easy to rely on:\n\n- **Keep your status and calendar accurate.** If you are at lunch, proofreading or in training, say so.\n- **Agree response expectations.** Ask each fee earner how they prefer to communicate: chat for quick questions, email for instructions, a call for anything complex or sensitive.\n- **Confirm instructions in writing.** A quick message after a call ('Just to confirm, I'll prepare the completion statement for the Ahmed purchase by 3 pm') avoids misunderstandings that are harder to resolve at a distance.\n- **Report progress without being asked**, especially on tasks with deadlines.\n- **Pick up the phone** when a chat thread is going round in circles, or when the subject is sensitive or emotional.\n- **Hand over properly** at the end of a day or before leave, with a short note of open tasks, deadlines and where documents are saved.\n\n### Staying connected and learning\n\nHybrid working can make it harder to learn by overhearing and asking quick questions. Be deliberate about it. Use office days for collaborative work, shadowing and asking questions; keep detailed, focused work for home days where possible. Join team calls with your camera on when appropriate. If you are newer to the role, ask your supervisor for regular short check-ins, and do not wait until a problem becomes urgent before asking for help."
+    },
+    {
+      "type": "text",
+      "md": "### Video calls and screen sharing\n\nVideo calls are now an everyday part of client service, and they carry their own risks:\n\n- **Use the firm's approved platform** and invite links, not a personal account. Check the attendee list before discussing anything confidential, especially on calls with several parties.\n- **Confirm who you are speaking to.** A familiar face on screen is reassuring, but follow your firm's identity procedures, particularly before discussing money or sensitive matters. If something feels wrong, end the call and verify through a known contact route.\n- **Prepare before you share your screen.** Close other documents, email and chat windows, and turn off notifications. Share a single window rather than your whole desktop, so a pop-up from another client's matter cannot appear.\n- **Check your background.** Whiteboards, wall planners and papers behind you can be visible. Use a plain background or the platform's blur feature.\n- **Recording:** do not record a call unless the firm's policy allows it and the participants have been told. Recordings are personal data and must be stored and deleted in line with the firm's policies.\n- **Chat and file transfer:** the in-call chat may be saved and visible to all attendees. Do not use it to share documents or comments meant only for your own team.\n\nIf you are supporting a fee earner on a call, agree beforehand who will take notes, share documents and manage the waiting room, so the client sees a well-run meeting."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Report immediately if",
+      "md": "- a work device, paper file or phone is lost or stolen;\n- you think you have clicked a malicious link, entered your password into a fake page or approved an MFA prompt in error;\n- someone in your household has seen or overheard confidential information they should not have;\n- you receive a call, email or message asking you to change bank details or make an urgent payment;\n- you cannot access systems needed to meet a deadline.\n\nContact IT and your supervisor at once, following your firm's procedure, including out of hours."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a hybrid Tuesday",
+      "scenario": "Leah Brennan is a legal assistant in the commercial property team at Oakhurst Marlow LLP. She works from home on Mondays and Tuesdays. On Tuesday morning her partner, who works from home too, is on calls in the next room. Leah has a lease to proofread, a completion call with a client at 11 am and a request from a solicitor, Sanjay, to update a report on title by 2 pm.",
+      "steps": [
+        { "label": "Step 1: plan and publish", "md": "At 9 am Leah messages the team: 'At home today. Proofreading the Fairfield lease until 10.45, completion call at 11, then Sanjay's report on title for 2 pm.' She sets her status to match." },
+        { "label": "Step 2: protect the call", "md": "Before the client call, she closes the door, uses her headset, and moves the smart speaker out of the room. She confirms the client's identity using the firm's security questions before discussing anything." },
+        { "label": "Step 3: handle a surprise", "md": "During the morning she receives an email, apparently from the client, saying their bank details have changed. Leah does not reply or act on it. She tells Sanjay immediately and forwards it to IT under the firm's procedure. Sanjay verifies by calling the client on the number held on file." },
+        { "label": "Step 4: close the loop", "md": "At 1.40 pm she sends Sanjay the updated report, saved to the matter, and a short note of two points for him to review. At 5.30 pm she posts a handover note in the team channel and logs off." }
+      ],
+      "takeaway": "Remote working runs on the same professional standards as the office, but you have to make your availability, progress and security visible and deliberate."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Hybrid patterns, equipment, rules on home printing and paper files, collaboration tools and expectations about cameras and availability vary widely. Some firms require a home workstation assessment; others provide equipment on request. Read your firm's policy and ask your supervisor about anything that is unclear."
+    },
+    {
+      "type": "text",
+      "md": "### Health, comfort and boundaries\n\nA kitchen table and a laptop are fine for an hour, but not for a full working week. Ask your firm about a workstation assessment and equipment such as a separate screen, keyboard and supportive chair. Take regular breaks away from the screen, and get outside at some point during the day.\n\nWithout a commute, the working day can blur into the evening. Set a clear finishing routine: post your handover, close the laptop, put it out of sight. Agree with your supervisor what is expected outside your hours, and avoid sending non-urgent messages late at night that create pressure for others. If you have caring responsibilities or other reasons for needing a different pattern, your firm's flexible working policy and Acas guidance explain how to make a request."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-057-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "Working from home, you receive a sign-in approval request on your phone that you did not trigger. What should you do?",
+        "options": [
+          { "id": "a", "text": "Approve it, since it is probably a system glitch" },
+          { "id": "b", "text": "Decline it and report it to IT straight away" },
+          { "id": "c", "text": "Ignore it and carry on" },
+          { "id": "d", "text": "Approve it and then change your password next week" }
+        ],
+        "answer": ["b"],
+        "explanation": "An unexpected prompt can mean someone has your password and is trying to get in. Declining and reporting promptly lets IT secure your account."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Remote working carries the same duties of confidentiality, data protection and service as the office.",
+        "Secure your space: screens away from others, private calls with headphones, minimal paper and no household disposal of confidential papers.",
+        "Use only firm-approved devices, storage and connections; never forward work to personal accounts or approve unexpected MFA prompts.",
+        "Make your work visible: accurate status, written confirmation of instructions, proactive updates and clear handovers.",
+        "Report lost devices, suspected scams and security incidents immediately.",
+        "Protect your health and boundaries with a proper workstation, breaks and a clear end to the day."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-057-q01", "competency": "infosec", "difficulty": 1, "format": "msq",
+      "stem": "Which of these protect client confidentiality when working at home? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Locking your screen whenever you leave your desk" },
+        { "id": "b", "text": "Using headphones for client calls" },
+        { "id": "c", "text": "Letting your teenager use the work laptop for homework" },
+        { "id": "d", "text": "Storing paper files securely when not in use" },
+        { "id": "e", "text": "Putting draft documents in the household recycling" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Locking screens, private calls and secure storage protect client information. Shared device use and household disposal expose it to third parties.",
+      "sources": ["s1", "s3"]
+    },
+    {
+      "id": "cpd-057-q02", "competency": "infosec", "difficulty": 2, "format": "mcq",
+      "stem": "Your home broadband fails and you need to send a court document by 4 pm. What is the best option?",
+      "options": [
+        { "id": "a", "text": "Email the document to your personal account and send it from a friend's computer" },
+        { "id": "b", "text": "Use a cafe's open wifi without the firm's secure connection" },
+        { "id": "c", "text": "Tell your supervisor and IT straight away and use a firm-approved alternative, such as a phone hotspot if permitted, or ask a colleague in the office to send it" },
+        { "id": "d", "text": "Wait for the broadband to come back" }
+      ],
+      "answer": ["c"],
+      "explanation": "Raising the problem early gives the team time to meet the deadline securely. Personal accounts, other people's computers and unsecured networks put client data at risk."
+    },
+    {
+      "id": "cpd-057-q03", "competency": "communication", "difficulty": 2, "format": "mcq",
+      "stem": "A fee earner gives you three instructions on a quick video call. What is the best follow-up?",
+      "options": [
+        { "id": "a", "text": "Nothing; you will remember them" },
+        { "id": "b", "text": "Send a short written confirmation of the three tasks and deadlines" },
+        { "id": "c", "text": "Ask them to email the instructions instead next time" },
+        { "id": "d", "text": "Record the call without asking" }
+      ],
+      "answer": ["b"],
+      "explanation": "A brief written confirmation catches misunderstandings early and creates a record, which matters more when you cannot check in at someone's desk."
+    },
+    {
+      "id": "cpd-057-q04", "competency": "infosec", "difficulty": 1, "format": "tf",
+      "stem": "It is acceptable to save client documents to your personal cloud storage if your home computer is password-protected.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Personal storage sits outside the firm's security, access controls and retention. Use only firm-approved systems.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-057-q05", "competency": "judgement", "difficulty": 3, "format": "mcq",
+      "stem": "While working from home, you receive an email that appears to be from a client, asking you to update their bank details before completion tomorrow. What should you do?",
+      "options": [
+        { "id": "a", "text": "Update the details, since the email address looks right" },
+        { "id": "b", "text": "Reply asking the client to confirm the new details" },
+        { "id": "c", "text": "Do not act on it; tell the fee earner and report it to IT under the firm's procedure, so the details can be verified by a trusted method" },
+        { "id": "d", "text": "Call the number in the email to check" }
+      ],
+      "answer": ["c"],
+      "explanation": "Changed bank details are a classic fraud pattern. Replying or calling numbers in the email may reach the fraudster. The fee earner should verify through a known, trusted contact method.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-057-q06", "competency": "organisation", "difficulty": 2, "format": "msq",
+      "stem": "Which habits help colleagues rely on you when you work remotely? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Keeping your status and calendar accurate" },
+        { "id": "b", "text": "Sending progress updates on deadline tasks without being asked" },
+        { "id": "c", "text": "Posting a handover note before leave" },
+        { "id": "d", "text": "Turning off notifications for the whole working day" },
+        { "id": "e", "text": "Waiting for people to chase you before giving updates" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Visible availability, proactive updates and clear handovers build trust remotely. Being unreachable all day or waiting to be chased does the opposite."
+    },
+    {
+      "id": "cpd-057-q07", "competency": "infosec", "difficulty": 2, "format": "order",
+      "stem": "Your work laptop bag is stolen from a train. Put these actions in the best order.",
+      "options": [
+        { "id": "a", "text": "Contact IT and your supervisor immediately" },
+        { "id": "b", "text": "Report the theft to the transport police and get a reference" },
+        { "id": "c", "text": "Tell the firm exactly what was in the bag, including any paper files" },
+        { "id": "d", "text": "Follow the firm's instructions while it assesses the incident" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Immediate internal reporting lets IT lock the device and starts the firm's breach assessment. A full account of what was lost, including paper, is essential."
+    },
+    {
+      "id": "cpd-057-q08", "competency": "infosec", "difficulty": 1, "format": "match",
+      "stem": "Match each security measure to its purpose.",
+      "options": [
+        { "id": "a", "text": "VPN or secure access" },
+        { "id": "b", "text": "Multi-factor authentication" },
+        { "id": "c", "text": "Privacy screen filter" },
+        { "id": "d", "text": "Screen lock" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Encrypts the connection between your device and firm systems" },
+        { "id": "x", "text": "Stops someone using a stolen password alone to sign in" },
+        { "id": "y", "text": "Reduces the risk of shoulder surfing" },
+        { "id": "z", "text": "Prevents others using your device when you step away" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each control protects a different layer: connection, account, screen and device.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-057-q09", "competency": "conduct", "difficulty": 2, "format": "tf",
+      "stem": "Family members and housemates count as third parties for client confidentiality purposes.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Anyone outside the firm who has no need to know is a third party. Arrange your workspace and calls so they cannot see or hear client information.",
+      "sources": ["s3"]
+    },
+    {
+      "id": "cpd-057-q10", "competency": "communication", "difficulty": 2, "format": "mcq",
+      "stem": "A chat thread with a fee earner about a client's complaint has gone back and forth twelve times without resolution. What should you do?",
+      "options": [
+        { "id": "a", "text": "Keep messaging until it is resolved" },
+        { "id": "b", "text": "Suggest a quick call to talk it through" },
+        { "id": "c", "text": "Stop replying" },
+        { "id": "d", "text": "Copy in the partner to speed things up" }
+      ],
+      "answer": ["b"],
+      "explanation": "A short call is usually faster and clearer for complex or sensitive subjects. Endless messages waste time and increase the risk of misunderstanding."
+    },
+    {
+      "id": "cpd-057-q11", "competency": "infosec", "difficulty": 3, "format": "mcq",
+      "stem": "During a home video call with a client about a sensitive family matter, you realise your housemate has come into the room behind you. What should you do?",
+      "options": [
+        { "id": "a", "text": "Carry on, as your housemate is trustworthy" },
+        { "id": "b", "text": "Pause the conversation, ask the client to hold, and resume only when you are private; tell your supervisor if anything confidential may have been overheard" },
+        { "id": "c", "text": "Turn your camera off and continue" },
+        { "id": "d", "text": "End the call without explanation" }
+      ],
+      "answer": ["b"],
+      "explanation": "Pausing protects the client's confidentiality. If something may have been overheard, the firm needs to know so it can assess the position."
+    },
+    {
+      "id": "cpd-057-q12", "competency": "organisation", "difficulty": 1, "format": "tf",
+      "stem": "Using office days for collaborative work and questions, and home days for focused tasks, can make hybrid working more effective.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Matching tasks to settings helps you learn from colleagues in person and concentrate when working alone. Patterns vary by firm and role.",
+      "sources": ["s4"]
+    },
+    {
+      "id": "cpd-057-q13", "competency": "infosec", "difficulty": 1, "format": "fill",
+      "stem": "A sign-in method needing a password plus a code from an app is called multi-____ authentication.",
+      "answer": ["factor"],
+      "explanation": "Multi-factor authentication requires more than one form of evidence, so a stolen password alone is not enough.",
+      "sources": ["s1"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Home working: managing the cyber risks", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/guidance/home-working", "accessed": "2026-12" },
+    { "id": "s2", "title": "Phishing attacks: dealing with suspicious emails and messages", "publisher": "National Cyber Security Centre", "url": "https://www.ncsc.gov.uk/guidance/suspicious-email-actions", "accessed": "2026-12" },
+    { "id": "s3", "title": "Confidentiality of client information", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/", "accessed": "2026-12" },
+    { "id": "s4", "title": "Hybrid working", "publisher": "Acas", "url": "https://www.acas.org.uk/hybrid-working", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

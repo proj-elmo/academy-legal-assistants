@@ -134,3 +134,21 @@ AI review passes must not be represented publicly as independent human expert re
 - Trade mark renewal windows from gov.uk guidance (via search).
 - From knowledge: Companies Act 2006 s.44, 14-day director change notice, FSMA s.165, ICO 72h.
 - Physical presence of deed witness framed as firm protocol.
+
+## CPD library (cpd-001 to cpd-060)
+
+All CPD units were drafted and checked automatically. None has been reviewed by an independent legal professional. Source URLs were cited without live verification where the build environment could not reach the publisher, so check every `sources[].url` before launch.
+
+### cpd-001 to cpd-010
+- New URLs to verify:
+  - legislation.gov.uk/ukpga/1989/34/section/1 (cpd-008)
+  - legislation.gov.uk/ukpga/2002/29/contents (cpd-009)
+  - gov.uk/whistleblowing (cpd-009)
+- cpd-006: the list of reserved legal activities under the Legal Services Act 2007 is stated from memory.
+- cpd-008: the summary of execution under Companies Act 2006 s44 (common seal; two authorised signatories; or one director with an attesting witness) needs checking. So does the statement that individual deeds need an attesting witness. HM Land Registry requirements are deliberately left unspecified.
+- cpd-009: tipping off and whistleblowing protection are described in general terms, with no section numbers.
+- cpd-010:
+  - The SRA Code points are paraphrased without paragraph numbers: complaints and Legal Ombudsman information at engagement, and best possible costs information.
+  - The scope of the Money Laundering Regulations is simplified.
+- cpd-003: quiz question q01 names the TA6 property information form.
+- cpd-007: the comparison exercise removes a death/personal-injury liability carve-out and flags it only as "significant for the fee earner"; it makes no statement of law.

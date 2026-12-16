@@ -1,0 +1,284 @@
+{
+  "id": "cpd-060",
+  "category": "development",
+  "title": "Giving and receiving feedback",
+  "summary": "Practical techniques for receiving feedback openly, learning from edits and corrections, asking for useful feedback, and giving specific, respectful feedback to colleagues and, where appropriate, upwards to fee earners.",
+  "estimatedMinutes": 30,
+  "competencies": ["communication", "organisation", "judgement"],
+  "objectives": [
+    "receive feedback, including criticism, without defensiveness and turn it into specific improvements",
+    "learn systematically from a fee earner's edits and corrections to your work",
+    "ask for feedback in a way that produces specific, usable answers",
+    "give feedback to peers and newer colleagues using a situation, behaviour and impact structure",
+    "raise a concern about how you are being instructed or supervised constructively and respectfully"
+  ],
+  "keyTerms": [
+    { "term": "Feedback", "definition": "Information about how your work or behaviour has been received, given so that you can continue what works and improve what does not." },
+    { "term": "Situation, behaviour, impact", "definition": "A simple structure for giving feedback: describe when and where, what the person did, and the effect it had, before agreeing what next." },
+    { "term": "Defensiveness", "definition": "An instinctive reaction to feedback such as explaining, justifying or blaming, which can stop you hearing the useful message." },
+    { "term": "Upward feedback", "definition": "Feedback from a more junior person to someone more senior, such as an assistant to a fee earner about how instructions are given." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Why feedback matters in legal work\n\nLegal work is detailed, and standards are high. A great deal of learning happens through feedback: a fee earner's red pen on your draft letter, a comment that a bundle index needs reordering, a client's thanks for a clear explanation, or a colleague's suggestion of a quicker way to do something.\n\nFeedback is also how supervision works. The SRA expects firms to supervise work effectively, and much of that supervision is a cycle of instruction, checking and feedback. The more effectively you receive and use feedback, the faster you will be trusted with more complex work.\n\nYet feedback is often handled badly on both sides. Busy fee earners may give it in a rushed, unclear or blunt way, or not at all. People receiving it may feel criticised and stop listening. This unit gives you practical tools to get the most from feedback you receive, to ask for it when it is missing, and to give it well yourself."
+    },
+    {
+      "type": "text",
+      "md": "### Receiving feedback well\n\nIt is natural to feel defensive when someone points out a problem with your work. Your instinct may be to explain why it happened, to point out that the instructions were unclear, or to feel that you are being judged as a person. Those reactions are normal, but they get in the way of the useful message.\n\nA simple approach:\n\n1. **Listen to the end.** Let the person finish before responding. Take notes if it helps.\n2. **Separate the work from yourself.** 'This letter has three errors' is a comment about the letter, not about your worth.\n3. **Ask clarifying questions.** 'When you say the tone was too informal, was it the opening, or the whole letter?' Specifics turn vague feedback into something you can act on.\n4. **Acknowledge it.** 'Thank you, that's helpful. I see the problem with the dates.' You do not have to agree with everything to acknowledge that you have heard it.\n5. **Explain only if it helps.** If there was a genuine misunderstanding, say so briefly and factually: 'I'd understood the deadline as Friday. I'll confirm deadlines in writing from now on.' Avoid long justifications.\n6. **Act and follow up.** Make the change, and next time show that you have: 'I've used the format you suggested for the chronology.'\n\nIf feedback is delivered in a way that is rude, humiliating or discriminatory, that is a different matter. You are entitled to be treated with respect, and your firm will have policies for raising concerns about behaviour."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-060-d1",
+      "kind": "flow",
+      "title": "Giving feedback: situation, behaviour, impact, next step",
+      "caption": "A simple structure for specific, fair feedback. Select each stage.",
+      "nodes": [
+        { "id": "n1", "label": "Situation", "detail": "Say when and where: 'On Tuesday, when you prepared the bundle for the Harper hearing.' This anchors the feedback in a specific event." },
+        { "id": "n2", "label": "Behaviour", "detail": "Describe what the person did, factually and observably: 'The index listed the witness statements in a different order from the bundle.' Avoid labels such as 'careless'." },
+        { "id": "n3", "label": "Impact", "detail": "Explain the effect: 'Counsel had trouble finding documents and the court clerk queried it.' Impact explains why it matters." },
+        { "id": "n4", "label": "Next step", "detail": "Agree what happens next: 'Could you check the index against the page numbers before the bundle goes out?' Invite their view too." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Learning from edits\n\nFor many legal assistants, the most frequent feedback is a fee earner's changes to a draft. Every set of tracked changes is free training, if you study it. Many people simply accept all changes and move on, and then receive the same edits next time.\n\nA better habit is to compare your version with the returned version and ask:\n\n- **What kind of change is it?** A factual correction, a legal point, a matter of style, a formatting convention or a tone adjustment?\n- **Is there a pattern?** If the fee earner always changes 'enclosed please find' to 'I enclose', or always moves the key point to the first paragraph, that is a preference you can adopt.\n- **Is there a firm standard?** Many changes reflect the firm's house style, precedent library or the fee earner's practice area conventions.\n- **Do I understand the legal or substantive reason?** If a change is not obvious, ask. 'I noticed you changed \"will\" to \"may\" in paragraph 3. Could you explain why, so I get it right next time?' Most fee earners appreciate the question.\n\nKeep a short personal style sheet for each fee earner you work with, noting their preferences. It will save you both time."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-060-a1",
+        "kind": "compare",
+        "title": "What did the fee earner change?",
+        "instructions": "On the left is your draft letter to a client. On the right is the version returned by your supervising solicitor. Click the rows that were changed and read why.",
+        "competency": "documents",
+        "leftTitle": "Your draft",
+        "rightTitle": "Returned by Ms Adeyemi",
+        "rows": [
+          { "left": "Dear Mr Castellano,", "right": "Dear Mr Castellano,", "changed": false },
+          { "left": "Enclosed please find the draft lease for your review.", "right": "I enclose the draft lease for your review.", "changed": true, "why": "Plainer, more modern phrasing. Note this as a style preference for future letters." },
+          { "left": "The landlord's solicitors have sent the draft lease and it is quite long and there are a number of points which we need to discuss with you in due course.", "right": "The landlord's solicitors have sent the draft lease. There are three points we need to discuss with you, which I set out below.", "changed": true, "why": "Shorter sentences and a specific number help the client understand what to expect." },
+          { "left": "1. The rent review clause.", "right": "1. The rent review clause.", "changed": false },
+          { "left": "2. The break clause, which will allow you to end the lease early.", "right": "2. The break clause, which may allow you to end the lease early if certain conditions are met.", "changed": true, "why": "A substantive change: break clauses usually have conditions. If the reason for a change like this is unclear, ask the solicitor; it is a legal point, not a style point." },
+          { "left": "3. Repairing obligations.", "right": "3. Repairing obligations.", "changed": false },
+          { "left": "Please could you call me to discuss.", "right": "Please could you let me know a convenient time this week for a call with Ms Adeyemi to discuss these points.", "changed": true, "why": "The discussion involves advice, so it should be with the solicitor, not the assistant. A specific timeframe helps keep the matter moving." },
+          { "left": "Yours sincerely,", "right": "Yours sincerely,", "changed": false }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Asking for feedback\n\nBusy fee earners often give no feedback unless something goes wrong. If you want to improve, ask, but make it easy for them to answer:\n\n- **Be specific.** 'Any feedback?' tends to get 'It was fine.' Try: 'Was the level of detail in that attendance note right, or would you like it shorter?'\n- **Choose your moment.** Not as they are rushing to court. A quick question after a task is complete, or at a regular one-to-one, works best.\n- **Ask about the future.** 'What's one thing that would make my bundles more useful to you?' is easier to answer than 'What did I do wrong?'\n- **Show you have used it.** People are more likely to give feedback if they see it makes a difference.\n\n### Giving feedback to colleagues\n\nAs you gain experience, you will give feedback too: to a new starter you are training, a peer whose work you check, or a temp covering your desk. Use the situation, behaviour, impact structure, and:\n\n- **Give it soon**, while the event is fresh, and in private if it is critical.\n- **Be specific and factual.** 'The client's name was misspelt in the heading of the letter' rather than 'You're not very careful.'\n- **Balance it honestly.** Point out what is working too, but do not hide the key message in a 'sandwich' of compliments where it gets lost.\n- **Make it a conversation.** Ask for their view: 'What do you think happened?' They may know something you do not.\n- **Focus on what can change.** Feedback about things a person cannot change is not useful.\n\n### Giving feedback upwards\n\nSometimes the issue lies in how you are instructed: tasks given at 4.55 pm for same-day completion, unclear handwritten instructions, or conflicting priorities from two fee earners. Raising this respectfully is part of professional working. Focus on the work and on solutions: 'When instructions come late in the day, I sometimes can't do the final checks. Would it be possible to flag likely tasks by 3 pm, or shall I let you know when I'm at capacity?' Choose a calm moment, not the middle of a crisis. If you are not comfortable raising it directly, speak to your line manager."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: training a new starter",
+      "scenario": "Chloe Mensah has been a legal assistant in the litigation team at Fairlie Burnett LLP for three years. She is training a new assistant, Arjun Patel. Arjun prepared a hearing bundle for a fee earner yesterday. Chloe has noticed that the index does not match the page numbers, and two documents are duplicated. The fee earner spotted it before it went to court, but was frustrated.",
+      "steps": [
+        { "label": "Step 1: choose the moment", "md": "Chloe asks Arjun for ten minutes in a meeting room the next morning, rather than raising it at his desk in front of others." },
+        { "label": "Step 2: situation and behaviour", "md": "She says: 'I wanted to talk about the Harper bundle yesterday. The index page numbers didn't match the bundle from tab 4 onwards, and the two expert reports were included twice.'" },
+        { "label": "Step 3: impact", "md": "'Mr Lloyd caught it before it went to court, but he had to spend an hour fixing it, and if it had gone out, the court might have rejected it.'" },
+        { "label": "Step 4: invite his view", "md": "Arjun explains he added documents after paginating and did not re-run the index. Chloe says that is a common trap, and shows him the team's bundle checklist, which includes a final index check." },
+        { "label": "Step 5: next step and recognition", "md": "They agree he will use the checklist and Chloe will look over his next bundle before it goes. She also tells him his document descriptions in the index were clear and well formatted." }
+      ],
+      "takeaway": "Specific, private, two-way feedback with a clear next step helps someone improve without damaging their confidence. Recognising what went well makes it easier to hear what did not."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: feedback in writing and in hybrid teams",
+      "md": "Much feedback now arrives by email, chat or document comments, without tone of voice or facial expression. A two-word comment such as 'Not this' can read as harsher than intended. Before reacting, assume good intent and read it again; if the meaning is unclear, ask for a quick call rather than replying in frustration.\n\nWhen you give feedback in writing, be especially careful:\n\n- Keep comments on documents about the document, specific and neutral: 'Check date: the contract says 14 March' rather than 'Wrong again'.\n- Save anything sensitive, critical or personal for a conversation, ideally by video or in person.\n- Remember that chat messages and document comments may be seen by others and can be kept on the file.\n- Positive feedback works well in writing. A short message such as 'Thank you for turning that bundle round so quickly; counsel said it was easy to use' costs nothing and is often kept and remembered.\n\nIn hybrid teams, agree with your supervisor how and when you will get feedback, for example a short weekly check-in, so that learning does not depend on being in the office on the same day."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When feedback becomes something else",
+      "md": "Speak to your line manager or HR if feedback is persistently delivered in a humiliating, aggressive or discriminatory way, if it is used to pressure you to do something improper, or if you are repeatedly criticised for things outside your control. These are matters for your firm's policies, not just feedback technique."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-060-c1",
+        "competency": "communication",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A fee earner says your attendance note was 'not quite right'. What is the most useful response?",
+        "options": [
+          { "id": "a", "text": "'Sorry, I'll redo it.'" },
+          { "id": "b", "text": "'Thanks. Could you tell me which part? Was it the level of detail, the structure or something else?'" },
+          { "id": "c", "text": "'I followed the template exactly.'" },
+          { "id": "d", "text": "Say nothing and rewrite it from scratch" }
+        ],
+        "answer": ["b"],
+        "explanation": "A clarifying question turns vague feedback into something you can act on. Apologising and redoing it without understanding the problem may repeat it."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Feedback is a core part of supervision in legal work and the fastest route to being trusted with more.",
+        "Receive feedback by listening, separating the work from yourself, asking clarifying questions, acknowledging and acting on it.",
+        "Study fee earners' edits for patterns and reasons; ask about substantive changes and keep a style sheet.",
+        "Ask for feedback specifically and at the right moment, and show that you have used it.",
+        "Give feedback using situation, behaviour, impact and next step, privately and as a two-way conversation.",
+        "Raise concerns about instructions constructively, and use firm policies if feedback becomes humiliating, aggressive or discriminatory."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-060-q01", "competency": "communication", "difficulty": 1, "format": "order",
+      "stem": "Put the elements of the feedback structure taught in this unit in order.",
+      "options": [
+        { "id": "a", "text": "Situation" },
+        { "id": "b", "text": "Behaviour" },
+        { "id": "c", "text": "Impact" },
+        { "id": "d", "text": "Next step" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Anchor the feedback in a specific situation, describe the behaviour factually, explain its impact, then agree the next step."
+    },
+    {
+      "id": "cpd-060-q02", "competency": "communication", "difficulty": 2, "format": "mcq",
+      "stem": "Which piece of feedback to a new colleague is best?",
+      "options": [
+        { "id": "a", "text": "'You need to be more careful.'" },
+        { "id": "b", "text": "'In this morning's letter to Mrs Haddad, her surname was spelt Hadad in the heading. Clients notice that, so it's worth checking names against the file. Shall I show you how I do it?'" },
+        { "id": "c", "text": "'Everyone has noticed your mistakes recently.'" },
+        { "id": "d", "text": "'Great letter, lovely formatting, though maybe the name, but anyway, great work.'" }
+      ],
+      "answer": ["b"],
+      "explanation": "Specific, factual feedback with the impact and a constructive next step is most useful. Labels, group criticism and hidden messages are not."
+    },
+    {
+      "id": "cpd-060-q03", "competency": "communication", "difficulty": 1, "format": "tf",
+      "stem": "When you receive feedback, it is best to explain in detail why each problem happened before the person finishes speaking.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Listen to the end first. Brief, factual explanations can help if there was a misunderstanding, but long justifications get in the way of the message."
+    },
+    {
+      "id": "cpd-060-q04", "competency": "documents", "difficulty": 2, "format": "mcq",
+      "stem": "Your supervisor returns your draft with many tracked changes. What is the most useful approach?",
+      "options": [
+        { "id": "a", "text": "Accept all changes and move on" },
+        { "id": "b", "text": "Compare the versions, note patterns and preferences, and ask about any substantive change you do not understand" },
+        { "id": "c", "text": "Reject the changes you disagree with" },
+        { "id": "d", "text": "Ask a colleague to draft the next one instead" }
+      ],
+      "answer": ["b"],
+      "explanation": "Studying edits for patterns and reasons turns corrections into learning, so the same changes are not needed next time."
+    },
+    {
+      "id": "cpd-060-q05", "competency": "communication", "difficulty": 2, "format": "msq",
+      "stem": "Which are good ways to ask a busy fee earner for feedback? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "'Was the level of detail in that chronology right for you?'" },
+        { "id": "b", "text": "Asking at a regular one-to-one" },
+        { "id": "c", "text": "'What's one thing that would make my bundles more useful?'" },
+        { "id": "d", "text": "Stopping them as they leave for court to ask for a full review of your work" },
+        { "id": "e", "text": "'Any feedback?' sent by email with no context" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Specific, forward-looking questions at a suitable time get useful answers. Bad timing and vague questions do not."
+    },
+    {
+      "id": "cpd-060-q06", "competency": "judgement", "difficulty": 3, "format": "mcq",
+      "stem": "A partner regularly gives you urgent tasks at 4.55 pm that must go out the same day, leaving no time for checks. What is the best approach?",
+      "options": [
+        { "id": "a", "text": "Complain about it to colleagues" },
+        { "id": "b", "text": "Send the work unchecked to keep the partner happy" },
+        { "id": "c", "text": "At a calm moment, explain the impact on checking and suggest a solution, such as flagging likely tasks earlier; speak to your line manager if you are not comfortable raising it" },
+        { "id": "d", "text": "Leave at 5 pm regardless" }
+      ],
+      "answer": ["c"],
+      "explanation": "Constructive upward feedback focuses on the work and offers solutions. Sending unchecked work risks errors that could harm clients."
+    },
+    {
+      "id": "cpd-060-q07", "competency": "communication", "difficulty": 2, "format": "match",
+      "stem": "Match each part of the feedback structure to an example.",
+      "options": [
+        { "id": "a", "text": "Situation" },
+        { "id": "b", "text": "Behaviour" },
+        { "id": "c", "text": "Impact" },
+        { "id": "d", "text": "Next step" }
+      ],
+      "targets": [
+        { "id": "w", "text": "'When you prepared the completion statement on Monday,'" },
+        { "id": "x", "text": "'the search fees were entered twice,'" },
+        { "id": "y", "text": "'so the client was asked for more money than needed and queried it.'" },
+        { "id": "z", "text": "'Could you check the totals against the ledger before sending?'" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each part has a role: context, observable behaviour, why it matters, and what happens next."
+    },
+    {
+      "id": "cpd-060-q08", "competency": "communication", "difficulty": 2, "format": "tf",
+      "stem": "Critical feedback to a colleague is usually best given privately rather than in front of the team.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Private conversations allow honest discussion without embarrassment, which makes the feedback more likely to be heard."
+    },
+    {
+      "id": "cpd-060-q09", "competency": "documents", "difficulty": 3, "format": "mcq",
+      "stem": "In your draft letter to a client you wrote that a break clause 'will allow' the client to end the lease early. The solicitor changed it to 'may allow, if certain conditions are met'. What is the best thing to do?",
+      "options": [
+        { "id": "a", "text": "Change it back, as 'will' is clearer" },
+        { "id": "b", "text": "Accept the change and, if the reason is not clear, ask the solicitor to explain so you understand the point for next time" },
+        { "id": "c", "text": "Call the client to explain the conditions yourself" },
+        { "id": "d", "text": "Ignore it, as it is only one word" }
+      ],
+      "answer": ["b"],
+      "explanation": "This is a substantive legal change. Understanding it helps your future drafting, and explaining legal conditions to the client is for the solicitor."
+    },
+    {
+      "id": "cpd-060-q10", "competency": "communication", "difficulty": 1, "format": "msq",
+      "stem": "Which of these are signs of defensiveness when receiving feedback? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Interrupting to justify what you did" },
+        { "id": "b", "text": "Blaming the instructions before hearing the point" },
+        { "id": "c", "text": "Asking a clarifying question" },
+        { "id": "d", "text": "Thanking the person and noting the action" },
+        { "id": "e", "text": "Dismissing the feedback as personal" }
+      ],
+      "answer": ["a", "b", "e"],
+      "explanation": "Interrupting, blaming and dismissing are defensive. Clarifying, acknowledging and noting actions show you are taking the feedback on board."
+    },
+    {
+      "id": "cpd-060-q11", "competency": "judgement", "difficulty": 3, "format": "mcq",
+      "stem": "A fee earner regularly criticises your work loudly in front of others, using insulting language. What should you do?",
+      "options": [
+        { "id": "a", "text": "Accept it as part of working in a busy law firm" },
+        { "id": "b", "text": "Shout back next time" },
+        { "id": "c", "text": "Speak to your line manager or HR and use the firm's policies on workplace behaviour" },
+        { "id": "d", "text": "Post about it anonymously online" }
+      ],
+      "answer": ["c"],
+      "explanation": "Humiliating or insulting treatment is a behaviour issue, not acceptable feedback. Firms have policies to deal with it, and you are entitled to be treated with respect."
+    },
+    {
+      "id": "cpd-060-q12", "competency": "organisation", "difficulty": 1, "format": "fill",
+      "stem": "Keeping a personal style ____ of each fee earner's preferences helps you avoid repeating the same edits.",
+      "answer": ["sheet", "guide"],
+      "explanation": "A style sheet records preferences such as phrasing, formatting and structure, saving time for you and the fee earner."
+    },
+    {
+      "id": "cpd-060-q13", "competency": "communication", "difficulty": 2, "format": "mcq",
+      "stem": "You are training a new assistant whose bundle had errors. After you explain the issue, what should you do next?",
+      "options": [
+        { "id": "a", "text": "Tell the fee earner you will do all bundles yourself from now on" },
+        { "id": "b", "text": "Ask for their view of what happened, agree a next step such as using the checklist, and recognise what they did well" },
+        { "id": "c", "text": "Send a team email so everyone learns from the mistake" },
+        { "id": "d", "text": "End the conversation quickly to avoid awkwardness" }
+      ],
+      "answer": ["b"],
+      "explanation": "Two-way conversation, a clear next step and honest recognition help the person improve and keep their confidence."
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Effective supervision", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/effective-supervision-guidance/", "accessed": "2026-12" },
+    { "id": "s2", "title": "Acas: advice on workplace relationships and performance", "publisher": "Acas", "url": "https://www.acas.org.uk/", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

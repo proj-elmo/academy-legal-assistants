@@ -1,0 +1,346 @@
+{
+  "id": "cpd-042",
+  "category": "confidentiality",
+  "title": "Misdirected emails and data incidents",
+  "summary": "How misdirected emails and other everyday data incidents happen in law firms, what to do in the first hour, and the habits that prevent them. Covers the firm's reporting duties under UK GDPR in outline.",
+  "estimatedMinutes": 30,
+  "competencies": ["infosec", "conduct", "judgement"],
+  "objectives": [
+    "recognise the common causes of misdirected emails and other data incidents in legal support work",
+    "carry out the immediate steps expected of support staff when an incident occurs, in the right order",
+    "explain in outline why the firm must assess incidents quickly, including the UK GDPR reporting timescale",
+    "apply practical checks that reduce the risk of sending information to the wrong person"
+  ],
+  "keyTerms": [
+    { "term": "Personal data breach", "definition": "A breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data." },
+    { "term": "Data incident", "definition": "A general term many firms use for any event that might be a breach, including near misses, so that it can be assessed." },
+    { "term": "Data protection officer (DPO)", "definition": "The person responsible for advising on data protection compliance. Not every firm must appoint one; some name a data protection lead instead." },
+    { "term": "COLP", "definition": "Compliance Officer for Legal Practice: the person responsible for the firm's regulatory compliance and for reporting serious breaches to the SRA." },
+    { "term": "Autocomplete", "definition": "The email feature that suggests addresses as you type. A leading cause of misdirected email." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Law firms hold large volumes of sensitive personal data: medical records in injury claims, financial details in divorces, criminal records in employment disputes, passport copies for every new client. Most incidents involving that data are not sophisticated cyber attacks. They are ordinary mistakes made by busy people: an email sent to the wrong \"Sarah\", the wrong attachment, a spreadsheet with a hidden tab, a client list exposed because addresses went in the **To** line instead of **Bcc**.\n\nThe ICO has repeatedly highlighted data being emailed to the wrong recipient as one of the most common kinds of incident reported to it. The good news is that these mistakes are both preventable and manageable. What turns a slip into a serious problem is usually **delay or concealment**, not the slip itself."
+    },
+    {
+      "type": "text",
+      "md": "### How incidents happen\n\nTypical causes in legal support work include:\n\n- **Autocomplete errors.** Typing \"Jon\" and accepting Jonathan Price (a client in another matter) instead of Jon Pryce (the client you meant).\n- **Wrong attachment.** Selecting the previous client's draft will from a downloads folder with similar file names.\n- **Reply all.** Replying to a chain that includes the other side or a third party when the reply was meant only for the client.\n- **Exposed recipient lists.** Sending a newsletter or update to many people with every address visible.\n- **Hidden data.** Tracked changes, comments, metadata or hidden spreadsheet columns that reveal more than intended.\n- **Post and couriers.** Documents posted to an old address, or two clients' papers in one envelope.\n- **Lost devices and papers.** A laptop left on a train or a file left in a café.\n\nNotice that many of these are not only data protection issues. Sending one client's information to another is a breach of **confidentiality** under the SRA Code of Conduct, and sending advice to the other side may affect **privilege**."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-042-d1",
+      "kind": "flow",
+      "title": "The first hour after a misdirected email",
+      "caption": "Click each stage to see what support staff do, and what they leave to others.",
+      "nodes": [
+        { "id": "n1", "label": "Notice and stop", "detail": "Recognise what has happened. Do not send anything further on the chain and do not delete the sent item: it is the record of what went where." },
+        { "id": "n2", "label": "Report straight away", "detail": "Tell your supervising fee earner and report through the firm's incident procedure, usually to the DPO, data protection lead or risk team. Minutes count." },
+        { "id": "n3", "label": "Contain as directed", "detail": "The fee earner or risk team decides how to contact the recipient, for example asking them to delete the email and confirm in writing. Recall is a bonus, not a fix." },
+        { "id": "n4", "label": "Capture the facts", "detail": "Record what was sent, to whom, when, what personal data it contained and what has been done. Facts, not blame." },
+        { "id": "n5", "label": "Firm assesses risk", "detail": "The DPO or COLP assesses the risk to the people affected and decides whether the ICO, the client, the individuals or the SRA must be told." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Why speed matters\n\nUnder the UK GDPR, a controller must report a personal data breach to the Information Commissioner's Office **without undue delay and, where feasible, within 72 hours of becoming aware of it**, unless the breach is unlikely to result in a risk to people's rights and freedoms. Where a breach is likely to result in a **high risk** to individuals, the controller must also tell those individuals without undue delay. Every breach, whether reported or not, should be recorded by the firm.\n\nThe firm is generally treated as \"aware\" once it has a reasonable degree of certainty that a breach has happened. If you sit on an incident over a weekend, you eat into the time the firm has to investigate, contain and decide. That is why every firm's procedure says **report immediately, even if you are not sure it counts**. Check the ICO's current guidance for the detail, as the position can change.\n\nThe decision whether to notify the ICO, the client or the individuals is **not yours**. It is for the people your firm has named, typically the DPO or data protection lead working with the COLP. The COLP will also consider whether the incident must be reported to the SRA."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not rely on recall",
+      "md": "Email recall only works in limited circumstances, usually inside the same organisation and before the message has been opened. A \"recall\" message can even draw attention to the original. Use recall if your firm's procedure says so, but always report the incident as well."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-042-a1",
+        "kind": "sequence",
+        "title": "Put the response in order",
+        "instructions": "You have just sent a client's medical report to the wrong solicitor. Arrange the steps in the order you should take them.",
+        "competency": "infosec",
+        "items": [
+          "Stop: do not send anything further on the chain and do not delete the sent email",
+          "Tell your supervising fee earner straight away",
+          "Report the incident through the firm's procedure to the data protection lead or risk team",
+          "Follow instructions on contacting the recipient to request deletion and written confirmation",
+          "Write a factual note of what was sent, to whom, when and what has been done",
+          "Co-operate with the firm's risk assessment and any lessons-learned review"
+        ],
+        "feedback": "Speed and transparency come first: stop, tell, report. Containment follows the instructions of the people managing the incident, and the factual record supports their assessment. Notifying the ICO or the client is the firm's decision, not yours."
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the wrong Mr Khan",
+      "scenario": "**Ellie Brannigan** is a legal assistant in the family team at the fictional firm Moorfield Ash Solicitors. At 5.10pm on a Friday she emails a financial disclosure bundle, containing bank statements and a pension valuation, to \"Imran Khan\". As the email leaves she realises autocomplete selected Imran Khan of a property firm the practice deals with, not the client Imran Khan. Her fee earner, **Nadia Osei**, has left for the weekend.",
+      "steps": [
+        { "label": "Step 1: Stop and preserve", "md": "Ellie does not delete the sent item or send a follow-up herself. She notes the time and the address used." },
+        { "label": "Step 2: Escalate out of hours", "md": "The firm's procedure gives a risk team mailbox and an out-of-hours number. Ellie calls the number and also emails Nadia so she sees it first thing." },
+        { "label": "Step 3: Contain as directed", "md": "The risk manager, **Gareth Lowe**, asks Ellie to try recall and then sends the recipient a short email from the risk mailbox asking him to delete the message and confirm by reply. The recipient confirms deletion that evening." },
+        { "label": "Step 4: Record", "md": "Ellie completes the incident form: what was sent, the data involved, the recipient, the timeline and the deletion confirmation." },
+        { "label": "Step 5: Firm decides", "md": "On Monday the DPO assesses the risk, decides who needs to be told (including the client) and records the decision. Nadia speaks to the client. The team adds a check to stop autocomplete selecting external contacts with the same name." }
+      ],
+      "takeaway": "Ellie's quick, honest report gave the firm the best chance to contain the incident and to make its decisions in time. Reporting out of hours is not overreacting; it is what the procedure is for."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Always report, even if",
+      "md": "Report the incident even if the recipient is another law firm, even if they say they have deleted it, even if recall seems to have worked, and even if you think the information is not very sensitive. Those factors are relevant to the firm's risk assessment, but they are for the firm to weigh."
+    },
+    {
+      "type": "text",
+      "md": "### Prevention: the habits that work\n\nMost firms combine technology with personal discipline. The personal habits are what you control:\n\n- **Add recipients last.** Write and check the email and attachments first, then add addresses. This stops a half-finished email going to the wrong place.\n- **Read the full address, not just the name.** Check the domain: is it the client's personal address, the client's company or the other side?\n- **Open every attachment before sending.** Confirm it is the right document and the right version, and that it relates to this client.\n- **Strip hidden data.** Remove tracked changes, comments and metadata, and check spreadsheets for hidden rows, columns and tabs. Convert to PDF if your firm's procedure says so.\n- **Use Bcc or a mailing tool** for group emails to people who should not see each other's addresses.\n- **Protect sensitive attachments** as your firm requires, for example with secure portals or encryption, and send any password by a different route.\n- **Pause before sending.** Many firms use a short send delay. Use those seconds to read the To line again.\n- **Check postal details** against the file before envelopes are sealed, and never put two clients' papers in one envelope."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms route sensitive documents through a client portal rather than email, some use tools that warn you when an external recipient is added, and some disable autocomplete for external addresses. Learn which tools your firm has and use them as intended."
+    },
+    {
+      "type": "text",
+      "md": "### Being open with the client\n\nThe SRA Code of Conduct expects solicitors to be honest and open with clients if things go wrong, and to explain fully and promptly what has happened and its likely impact. When a client's information has gone astray, the client will usually need to be told, and in some cases the individuals affected must be told under the UK GDPR as well.\n\nThat conversation is for the fee earner or the firm's nominated person, not for the assistant who made the mistake. Your contribution is an accurate, prompt account of the facts so that what the client is told is correct. Do not reassure a client on your own initiative that \"nothing has been seen\" or \"it has all been deleted\" unless the firm has confirmed it and asked you to pass that on.\n\n### Incidents that are not emails\n\nThe same principles apply to other incidents: a lost laptop or phone, a stolen bag with papers in it, a file sent by courier to the wrong address, a shared folder link that anyone can open, or a suspicious login prompt you clicked. Report them in the same way and as quickly. If you think your account or device may have been compromised, tell IT straight away as well, because they may need to act before an attacker does."
+    },
+    {
+      "type": "text",
+      "md": "### Near misses and the no-blame principle\n\nA **near miss** is an incident that nearly happened: you spotted the wrong attachment just before sending, or a colleague noticed the wrong address in your draft. Many firms ask staff to log near misses because they reveal weak points in processes before real harm occurs.\n\nGood firms treat honest reporting positively. Concealment is a different matter: hiding an incident can turn an understandable mistake into a disciplinary and regulatory issue, because the firm loses the chance to protect the client and meet its own legal duties. If you are ever unsure whether something is an incident, report it and let the firm decide."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-042-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "If a misdirected email is successfully recalled before it is opened, there is no need to report it under the firm's incident procedure.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "You should still report it. You cannot always be sure a recall worked, and the firm needs to record the incident and decide whether any further action is needed. The firm, not the individual, makes that assessment."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Most data incidents in law firms are everyday mistakes such as autocomplete errors, wrong attachments, exposed recipient lists and hidden data.",
+        "When an incident happens: stop, preserve the record, tell your fee earner and report through the firm's procedure immediately, including out of hours.",
+        "Under the UK GDPR the firm must report notifiable breaches to the ICO without undue delay and, where feasible, within 72 hours of becoming aware, so delay by staff matters. Check current ICO guidance.",
+        "Decisions on notifying the ICO, the client, individuals or the SRA belong to the DPO, data protection lead or COLP, not to support staff.",
+        "Add recipients last, check the full address and every attachment, strip hidden data and use Bcc or secure tools for sensitive or group communications."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-042-q01",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "Under the UK GDPR, within what period should a controller, where feasible, report a notifiable personal data breach to the ICO?",
+      "options": [
+        { "id": "a", "text": "24 hours of the breach happening" },
+        { "id": "b", "text": "72 hours of becoming aware of it" },
+        { "id": "c", "text": "Seven days of becoming aware of it" },
+        { "id": "d", "text": "One month of the breach happening" }
+      ],
+      "answer": ["b"],
+      "explanation": "The UK GDPR requires notification without undue delay and, where feasible, within 72 hours of becoming aware of the breach, unless it is unlikely to result in a risk to individuals. The firm, not individual staff, decides whether to notify.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q02",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "You realise you have attached another client's draft will to an email sent ten minutes ago. Your fee earner is out at court. What should you do first?",
+      "options": [
+        { "id": "a", "text": "Email the recipient yourself apologising and asking them to delete it, then mention it to the fee earner tomorrow." },
+        { "id": "b", "text": "Report it immediately through the firm's incident procedure and leave a message for the fee earner." },
+        { "id": "c", "text": "Delete the sent email so that the error is not on the file." },
+        { "id": "d", "text": "Wait to see whether the recipient notices before doing anything." }
+      ],
+      "answer": ["b"],
+      "explanation": "Immediate reporting lets the people managing incidents decide on containment and on any notification. Contacting the recipient yourself may be appropriate only if the procedure says so, deleting the sent item destroys the record, and waiting wastes time.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q03",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which habits reduce the risk of misdirected email? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Adding recipients after you have written and checked the email" },
+        { "id": "b", "text": "Opening each attachment to confirm it is the right document" },
+        { "id": "c", "text": "Relying on autocomplete to fill in the full address" },
+        { "id": "d", "text": "Checking the domain part of the address as well as the name" },
+        { "id": "e", "text": "Putting all recipients of a group update in the To line" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Adding recipients last, opening attachments and checking the full address all catch common errors. Autocomplete is a leading cause of misdirection, and putting a group in the To line exposes everyone's address.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-042-q04",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "Deciding whether a breach must be reported to the ICO is a decision for the firm's nominated person, such as the DPO or data protection lead, not for the assistant who made the mistake.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Support staff report internally. The firm's DPO or data protection lead, working with the COLP, assesses the risk and decides on external notification.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q05",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "The wrong recipient of your misdirected email is a solicitor at another firm, who replies within minutes: \"Received in error and deleted.\" What should you do?",
+      "options": [
+        { "id": "a", "text": "Nothing further: the recipient is professional and has deleted it." },
+        { "id": "b", "text": "Report it through the incident procedure, including the recipient's confirmation." },
+        { "id": "c", "text": "Forward the confirmation to the client so they know it has been handled." },
+        { "id": "d", "text": "File the confirmation on the matter and tell your fee earner at your next catch-up." }
+      ],
+      "answer": ["b"],
+      "explanation": "The confirmation is helpful evidence for the firm's risk assessment, but the incident still needs to be reported and recorded. Whether and how to tell the client is a decision for the fee earner and the firm.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q06",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "order",
+      "stem": "Put these first steps after a misdirected email into the correct order.",
+      "options": [
+        { "id": "a", "text": "Stop and preserve the sent item" },
+        { "id": "b", "text": "Tell your supervising fee earner and report via the firm's procedure" },
+        { "id": "c", "text": "Take containment steps as directed, such as requesting deletion" },
+        { "id": "d", "text": "Record the facts of the incident" },
+        { "id": "e", "text": "Firm assesses risk and decides on notification" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Stopping and reporting come first so that the right people can direct containment. The factual record then supports the firm's assessment and decision on notification.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q07",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "match",
+      "stem": "Match each incident to the prevention measure that would most directly have stopped it.",
+      "options": [
+        { "id": "a", "text": "A newsletter exposes 200 clients' email addresses to each other" },
+        { "id": "b", "text": "A schedule sent to the other side reveals a hidden column of the client's notes" },
+        { "id": "c", "text": "An email goes to a client in another matter with the same first name" },
+        { "id": "d", "text": "A previous client's draft lease is attached instead of the current one" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Use Bcc or a mailing tool" },
+        { "id": "x", "text": "Check for and remove hidden data" },
+        { "id": "y", "text": "Check the full address, not just the name" },
+        { "id": "z", "text": "Open each attachment before sending" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each prevention habit targets a particular cause. Combining them gives the best protection.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-042-q08",
+      "competency": "conduct",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "Sending one client's documents to another client can be a breach of the duty of confidentiality as well as a data protection incident.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "The SRA Code requires client affairs to be kept confidential. A misdirected email can therefore raise both confidentiality and data protection issues, which is one reason the COLP is often involved.",
+      "sources": ["s3"]
+    },
+    {
+      "id": "cpd-042-q09",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "On Friday evening at home you realise that earlier that afternoon you posted a client's medical records to the client's old address. The office is closed until Monday. What is the best course?",
+      "options": [
+        { "id": "a", "text": "Wait until Monday and raise it at the team meeting." },
+        { "id": "b", "text": "Use the firm's out-of-hours reporting route if there is one, and email your fee earner so it is seen first thing." },
+        { "id": "c", "text": "Go to the old address yourself on Saturday to ask for the envelope." },
+        { "id": "d", "text": "Do nothing unless the client complains." }
+      ],
+      "answer": ["b"],
+      "explanation": "The firm's reporting clock may start once it becomes aware, and delay reduces the time available to contain and assess. Use the out-of-hours route where one exists. Visiting the address yourself is not your decision and could create further risk.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q10",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "Why is email recall not a reliable way to deal with a misdirected email?",
+      "options": [
+        { "id": "a", "text": "It only works in limited circumstances, such as within the same organisation before the message is opened." },
+        { "id": "b", "text": "It is not permitted under the SRA Code of Conduct." },
+        { "id": "c", "text": "It automatically notifies the ICO." },
+        { "id": "d", "text": "It deletes the firm's copy of the email." }
+      ],
+      "answer": ["a"],
+      "explanation": "Recall usually only works internally and before the message is read, and it may draw attention to the original. It is a possible containment step, never a substitute for reporting.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-042-q11",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which of these should you include in your factual note of an incident? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "What was sent and what personal data it contained" },
+        { "id": "b", "text": "Who received it and when it was sent" },
+        { "id": "c", "text": "What containment steps have been taken so far" },
+        { "id": "d", "text": "Your opinion of who in the team is to blame" },
+        { "id": "e", "text": "Whether the firm should notify the ICO, in your view as the sender" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "The note should capture facts that help the firm assess the risk. Blame is not relevant, and the notification decision belongs to the firm's nominated person.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q12",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A colleague tells you she sent a client's passport copy to the wrong client last week but did not report it because \"it was only an ID document\". What should you do?",
+      "options": [
+        { "id": "a", "text": "Keep it to yourself; it is her responsibility." },
+        { "id": "b", "text": "Encourage her to report it now and, if she will not, raise it yourself with your supervisor or the data protection lead." },
+        { "id": "c", "text": "Contact the wrong recipient yourself to ask for deletion." },
+        { "id": "d", "text": "Tell the client whose passport it was." }
+      ],
+      "answer": ["b"],
+      "explanation": "Identity documents can expose people to fraud, and the firm needs to assess the incident even late. Encourage self-reporting first, but if it does not happen, the incident must still reach the right person. Contacting recipients or clients is for the firm to decide.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-042-q13",
+      "competency": "infosec",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "A near miss, such as spotting the wrong attachment just before pressing send, is worth logging if your firm asks for near misses to be recorded.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Near misses reveal weaknesses in processes before harm occurs. Many firms ask for them to be logged so that controls can be improved.",
+      "sources": ["s2"]
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "Personal data breaches: a guide", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/", "accessed": "2026-12" },
+    { "id": "s2", "title": "A guide to data security", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/a-guide-to-data-security/", "accessed": "2026-12" },
+    { "id": "s3", "title": "Confidentiality of client information (guidance)", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/", "accessed": "2026-12" },
+    { "id": "s4", "title": "Disclosing documents to the public securely", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/disclosing-documents-to-the-public-securely/", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}
