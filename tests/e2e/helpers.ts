@@ -1,4 +1,29 @@
-import { expect, type Page, type APIRequestContext } from "@playwright/test";
+import { expect, type Browser, type Page, type APIRequestContext } from "@playwright/test";
+import { existsSync, mkdirSync } from "node:fs";
+
+const ADMIN_STATE = ".playwright-auth/admin.json";
+
+/**
+ * A signed-in admin page. The session is cached on disk between specs and runs, because the
+ * per-address sign-in limit (5 an hour) would otherwise trip when the suite is run repeatedly.
+ */
+export async function adminPage(browser: Browser): Promise<Page> {
+  if (existsSync(ADMIN_STATE)) {
+    const ctx = await browser.newContext({ storageState: ADMIN_STATE });
+    const page = await ctx.newPage();
+    await distinctIp(page);
+    const r = await page.goto("/admin");
+    if (r?.ok() && new URL(page.url()).pathname.startsWith("/admin")) return page;
+    await ctx.close();
+  }
+  const ctx = await browser.newContext();
+  const page = await ctx.newPage();
+  // Registering an existing address just signs in, so this works on a fresh or reused database.
+  await register(page, "Site Admin", "admin@example.com");
+  mkdirSync(".playwright-auth", { recursive: true });
+  await ctx.storageState({ path: ADMIN_STATE });
+  return page;
+}
 
 export const uniqueEmail = (tag: string) => `${tag}.${Date.now()}.${Math.floor(Math.random() * 1e4)}@example.com`;
 

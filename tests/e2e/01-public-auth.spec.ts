@@ -88,6 +88,7 @@ test.describe("passwordless authentication", () => {
   });
 
   test("sign-in does not reveal whether an account exists", async ({ page }) => {
+    await distinctIp(page);
     await page.goto("/login");
     await page.getByLabel("Email address").fill(uniqueEmail("nobody"));
     await page.getByRole("button", { name: /Email me a sign-in link/ }).click();

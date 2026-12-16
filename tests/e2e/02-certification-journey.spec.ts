@@ -5,7 +5,7 @@
  * Graded papers are answered via a dev-only answer key (the browser never receives answers).
  */
 import { test, expect, type Page, type BrowserContext } from "@playwright/test";
-import { register, uniqueEmail, distinctIp, login } from "./helpers";
+import { register, uniqueEmail, distinctIp, login, adminPage } from "./helpers";
 
 test.describe.configure({ mode: "serial" });
 
@@ -157,14 +157,13 @@ test("enquiries are routed through the platform without exposing contact details
   await expect(page.locator("main")).toContainText(/sent|responded|replied/i);
 });
 
-test("admin can see the learner, their payments and refund", async ({ page: adminPage }) => {
-  const page = adminPage;
-  // Registering an existing address just signs in, so this works on a fresh or reused database.
-  await register(page, "Site Admin", "admin@example.com");
+test("admin can see the learner, their payments and refund", async ({ browser }) => {
+  const page = await adminPage(browser);
   await page.goto(`/admin/users?q=${encodeURIComponent(learner.email)}`);
   await expect(page.locator("main")).toContainText(learner.email);
   await page.goto("/admin/payments");
   await expect(page.locator("main")).toContainText(/payments/i);
   await page.goto("/admin/system");
   await expect(page.locator("main")).toContainText(/migration|database/i);
+  await page.context().close();
 });
