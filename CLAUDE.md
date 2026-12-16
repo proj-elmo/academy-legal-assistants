@@ -1,0 +1,33 @@
+# Academy of Legal Assistants — working notes for Claude
+
+Commercial education, certification and directory platform for legal assistants (England & Wales).
+Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST), Resend. **Zero runtime AI.**
+
+## Commands
+- `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)
+- `npm run build` — production build (output under `.cloudflare/`)
+- `npm run validate:content` — content validator (`node scripts/validate-content.mjs [m05|sims|reval|resources] [--strict]`)
+- `npm test` — vitest unit tests; `npm run test:e2e` — Playwright journeys
+- Dev sign-in without email: POST `/register` or `/login`, then GET `/api/dev/last-link?to=<email>` and POST the token to `/auth/verify`. `/dev/outbox` lists logged emails. Both 404 in production.
+- Mock payments (dev): `PAYMENTS_MODE=mock` → checkout redirects to `/checkout/test`.
+
+## Layout
+- `content/` — all course content (JSON/Markdown). Schemas: `docs/CONTENT_SCHEMA.md`, `docs/SIMULATION_SCHEMA.md`. Accuracy caveats: `docs/CONTENT_REVIEW_NOTES.md`.
+- `src/lib/content` — content registry (`MODULES`, `getLesson`, `moduleQuestions`, `simulations`, ...).
+- `src/lib/engine/scoring.ts` — deterministic scoring shared by client and server.
+- `src/lib/server/*` — server-only: db, auth, payments, learning (XP/streaks/mastery/SRS/path), assessment, simulation, certification, directory, email, settings, security, analytics, status.
+- `src/lib/web/http.ts` — `json`, `bad`, `readBody`, `apiUser`, `apiAdmin`, `pageUser`, `pageAdmin`, `flash`.
+- `src/layouts/Base.astro` (public), `App.astro` (learner shell), `Admin.astro` (operations).
+- `src/styles/global.css` design tokens and primitives; `app.css` learner shell. Area-specific CSS goes in its own file under `src/styles/` or in component `<style>`.
+- `src/middleware.ts` — session, consent, security headers, pageview analytics.
+- `src/worker.ts` — Worker entry with `scheduled` cron.
+
+## Rules
+- Never send correct answers for exam/assessment/revalidation questions to the client. Score server-side.
+- Never publish a member's email or phone. Enquiries route through the platform.
+- No invented statistics, testimonials, partners, accreditation, founding dates or staff.
+- Certification is a private credential: never describe it as regulated or as conferring solicitor status.
+- All prices/thresholds come from `getSettings()`; never hard-code £ amounts in pages.
+- State-changing API routes: use `apiUser`/`apiAdmin` (they enforce same-origin) and rate-limit public endpoints.
+- Brand: deep green `#14261F`, ivory `#F7F3EA`, restrained gold `#9A7A2E`; Newsreader (display) + Instrument Sans (body). No gavels, scales, purple/blue SaaS gradients.
+- Accessibility: keyboard operable, visible focus, labels, `prefers-reduced-motion` respected.

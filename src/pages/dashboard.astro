@@ -1,0 +1,7 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+---
+<App title="Dashboard"><h1>Welcome, {u.name}</h1></App>

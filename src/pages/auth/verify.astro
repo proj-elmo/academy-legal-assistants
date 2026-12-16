@@ -1,0 +1,33 @@
+---
+import Base from "~/layouts/Base.astro";
+import { consumeMagicLink, createSession, syncAdminRole } from "~/lib/server/auth";
+import { first } from "~/lib/server/db";
+import { limitByIp, safeRedirect } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+// GET shows a confirmation button so email link scanners cannot consume the token.
+const token = Astro.url.searchParams.get("token") ?? "";
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  if (!(await limitByIp(Astro.request, "verify", 30, 3600))) return Astro.redirect("/login?error=link");
+  const r = await consumeMagicLink(String(b.token ?? ""));
+  if ("error" in r) return Astro.redirect("/login?error=link");
+  const u = await first<{ email: string }>("SELECT email FROM users WHERE id = ?", r.userId);
+  if (u) await syncAdminRole(r.userId, u.email);
+  await createSession(Astro.cookies, r.userId, Astro.request.headers.get("user-agent"));
+  return Astro.redirect(r.created ? "/dashboard?welcome=1" : safeRedirect(r.redirect, "/dashboard"));
+}
+---
+<Base title="Confirm sign-in" noindex>
+  <section class="section-tight">
+    <div class="wrap-narrow" style="max-width:480px">
+      <form method="post" class="form-card center">
+        <p class="eyebrow">Secure sign-in</p>
+        <h1 style="font-size:2rem">Continue to the Academy</h1>
+        <p class="muted">Confirm to finish signing in on this device.</p>
+        <input type="hidden" name="token" value={token} />
+        <button class="btn btn-lg" type="submit" style="width:100%" data-testid="confirm-signin">Continue</button>
+      </form>
+    </div>
+  </section>
+</Base>

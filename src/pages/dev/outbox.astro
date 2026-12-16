@@ -1,0 +1,20 @@
+---
+// Development and test aid: shows logged emails so magic links can be followed without a mail provider.
+import { all } from "~/lib/server/db";
+import { isProduction, getEnv } from "~/lib/server/env";
+if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+const to = Astro.url.searchParams.get("to");
+const rows = await all<{ id: string; to_email: string; template: string; subject: string; text: string; created_at: number }>(
+  `SELECT id, to_email, template, subject, text, created_at FROM email_outbox ${to ? "WHERE to_email = ?" : ""} ORDER BY created_at DESC LIMIT 30`, ...(to ? [to.toLowerCase()] : []),
+);
+---
+<html lang="en"><head><meta name="robots" content="noindex" /><title>Dev outbox</title></head>
+<body style="font-family:system-ui;max-width:900px;margin:2rem auto">
+<h1>Development outbox</h1>
+{rows.map((r) => (
+  <article style="border:1px solid #ccc;padding:1rem;margin:1rem 0" data-template={r.template} data-to={r.to_email}>
+    <strong>{r.subject}</strong> → {r.to_email} <small>({r.template}, {new Date(r.created_at).toISOString()})</small>
+    <pre style="white-space:pre-wrap" data-text>{r.text}</pre>
+  </article>
+))}
+</body></html>

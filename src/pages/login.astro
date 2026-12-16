@@ -1,0 +1,51 @@
+---
+import Base from "~/layouts/Base.astro";
+import Turnstile from "~/components/Turnstile.astro";
+import { issueMagicLink } from "~/lib/server/auth";
+import { clean, isValidEmail, limitByIp, rateLimit, safeRedirect, verifyTurnstile } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+const next = safeRedirect(Astro.url.searchParams.get("next"), "/dashboard");
+if (Astro.locals.user) return Astro.redirect(next);
+let error = Astro.url.searchParams.get("error") === "link" ? "That sign-in link has expired or has already been used. Request a new one below." : "";
+let sentTo = "";
+let email = "";
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  email = clean(b.email, 200).toLowerCase();
+  if (b.website) error = "Please try again.";
+  else if (!isValidEmail(email)) error = "Please enter a valid email address.";
+  else if (!(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "We could not verify you are human. Please try again.";
+  else if (!(await limitByIp(Astro.request, "login", 15, 3600)) || !(await rateLimit("login:" + email, 5, 3600))) error = "Too many attempts. Please wait a while and try again.";
+  else {
+    await issueMagicLink({ email, purpose: "login", redirect: next });
+    sentTo = email; // identical response whether or not an account exists
+  }
+}
+---
+<Base title="Sign in" noindex>
+  <section class="section-tight">
+    <div class="wrap-narrow" style="max-width:520px">
+      {sentTo ? (
+        <div class="form-card" data-testid="check-email">
+          <p class="eyebrow">Check your inbox</p>
+          <h1 style="font-size:2rem">Sign-in link sent</h1>
+          <p>If an account exists for <strong>{sentTo}</strong>, we have emailed a secure sign-in link. It works once and expires in 20 minutes.</p>
+          <p class="small muted">New here? <a href="/register">Create a free account</a>.</p>
+        </div>
+      ) : (
+        <form method="post" class="form-card" novalidate>
+          <p class="eyebrow">Welcome back</p>
+          <h1 style="font-size:2rem">Sign in</h1>
+          <p class="muted">Enter your email and we will send you a secure, single-use sign-in link.</p>
+          {error && <div class="notice notice-bad" role="alert">{error}</div>}
+          <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required value={email} /></div>
+          <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
+          <Turnstile />
+          <button class="btn btn-lg" type="submit" style="width:100%">Email me a sign-in link</button>
+          <p class="small muted center mt-1">No account? <a href="/register">Create one free</a></p>
+        </form>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,10 @@
+---
+import { getEnv } from "~/lib/server/env";
+const key = getEnv().TURNSTILE_SITE_KEY;
+---
+{key && (
+  <>
+    <div class="cf-turnstile" data-sitekey={key} data-theme="light" style="margin-bottom:1rem"></div>
+    <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+  </>
+)}
