@@ -1,12 +1,30 @@
 {
   "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "src/**/*", "tests/**/*", "worker-configuration.d.ts"],
-  "exclude": ["dist", "node_modules"],
+  "include": [
+    ".astro/types.d.ts",
+    "src/**/*",
+    "tests/**/*",
+    "worker-configuration.d.ts"
+  ],
+  "exclude": [
+    "dist",
+    "node_modules",
+    "src/scripts/**/*"
+  ],
   "compilerOptions": {
-    "types": ["@cloudflare/workers-types"],
+    "types": [
+      "@cloudflare/workers-types"
+    ],
     "resolveJsonModule": true,
     "noUnusedLocals": false,
     "baseUrl": ".",
-    "paths": { "~/*": ["src/*"], "@content/*": ["content/*"] }
+    "paths": {
+      "~/*": [
+        "src/*"
+      ],
+      "@content/*": [
+        "content/*"
+      ]
+    }
   }
 }

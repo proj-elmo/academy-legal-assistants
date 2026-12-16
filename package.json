@@ -1,7 +1,7 @@
 {
   "name": "academy-legal-assistants",
   "version": "1.0.0",
-  "description": "Academy of Legal Assistants — certification, learning and directory platform",
+  "description": "Academy of Legal Assistants \u2014 certification, learning and directory platform",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,7 +10,8 @@
     "validate:content": "node scripts/validate-content.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "deploy": "astro build && cf deploy"
+    "deploy": "astro build && cf deploy",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json"
   },
   "repository": {
     "type": "git",
