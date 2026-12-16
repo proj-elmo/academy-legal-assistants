@@ -1,5 +1,4 @@
 ---
-
 title: Time recording narratives guide
 summary: How to write clear, specific time entry narratives that support accurate bills, with good and poor examples.
 module: m10

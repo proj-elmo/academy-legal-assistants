@@ -1,5 +1,4 @@
 ---
-
 title: Specialist practice areas at a glance
 summary: A quick reference to specialist practice areas, including intellectual property, immigration, banking, commercial real estate, regulatory and criminal work, and what legal assistants typically do in each.
 module: m16

@@ -1,5 +1,4 @@
 ---
-
 title: Post-completion checklist (residential purchase)
 summary: A checklist of the tasks after completion of a residential purchase, including tax returns, registration at HM Land Registry and closing the file.
 module: m13

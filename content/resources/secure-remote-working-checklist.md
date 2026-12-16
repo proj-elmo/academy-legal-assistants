@@ -1,5 +1,4 @@
 ---
-
 title: Secure remote working checklist
 summary: A checklist for keeping client information secure when working from home or another location, covering devices, networks, paper, calls and video meetings.
 module: m19

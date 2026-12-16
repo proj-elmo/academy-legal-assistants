@@ -1,0 +1,324 @@
+{
+  "id": "sim-pc-m20-certification-market-day",
+  "title": "Certification: market day at Quayle Ashworth",
+  "summary": "An integrated certification simulation: a family client with safety concerns, an anonymous warning about an older client, an urgent LPA, an HMRC deadline, diary pressure, month-end billing and file notes.",
+  "firm": "quayle-ashworth",
+  "module": "m20",
+  "competencies": ["judgement", "conduct", "personal", "deadlines", "finance", "organisation"],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Legal assistant covering both the private client and family teams today. Lily Greaves (Family Team Assistant) is off sick and Funmi Adeyemi is on a training course.",
+  "briefing": "It is market day in Wenham St Clere: the square is full and the phones are busy. You are covering two desks. **Amrit Dhillon** (family) is at court until about 14:00. **Kwame Mensah** (family partner) is in the office. Eleanor, Rosalind and Siobhan are all in, but in and out of meetings.\n\nBy 08:45 you have:\n\n- a family client with a **SAFE CONTACT** flag trying to reach the firm from an unknown number;\n- a voicemail from an anonymous caller about an older private client;\n- an urgent request to get LPAs signed before a client goes into hospital;\n- an HMRC letter with a reply date this week;\n- month-end time entries to review, and file notes to finish.\n\nThis is a certification simulation. You will be assessed on prioritising safety and risk, protecting confidentiality, escalating to the right person, managing the diary around real constraints, and keeping accurate records. You support the lawyers. You don't advise clients or make their decisions.",
+  "variables": {
+    "safePassword": ["Bluebell", "Lighthouse", "Marigold"],
+    "friendName": ["Maria Kowalska", "Joanne Pike"],
+    "callerDetail": ["a man with a local accent", "a softly spoken man"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-dhillon",
+        "to": "you",
+        "cc": ["p-mensah"],
+        "received": "D-1 18:20",
+        "subject": "LIN1120/001 – Anna Lindqvist – cover while I'm at court Monday",
+        "body": "Hi,\n\nThanks for covering Lily's desk. Please re-read Anna's safe contact sheet (doc-1) before you take any call.\n\nShe has a hearing on {{day:D+3}} afternoon. I need a call with her before then, inside her safe times only. I'm free {{day:D+1}} 10:00–11:30 and {{day:D+3}} 10:00–11:00.\n\nIf there's any safety issue while I'm in court, go straight to Kwame. If she's in immediate danger, she should call 999.\n\nAmrit Dhillon\nSolicitor | Family\nQuayle Ashworth Solicitors\next. 302 | a.dhillon@quayleashworth.example",
+        "attachments": ["doc-1"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Voicemail system <voicemail@quayleashworth.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:58",
+        "subject": "Voicemail – private client line – caller withheld",
+        "body": "**Transcript (automated):**\n\n\"Hello, I'm not going to give my name. It's about Owen Hughes up at Ridgeway Farm. His son-in-law's been on at him for weeks to change his will, and he's booked him in to see someone at your place on Friday. Owen's not himself since his fall. Somebody ought to know. That's all.\"\n\nCaller number withheld. Duration 0:31. Caller described by reception as {{callerDetail}} who has rung once before without leaving a message.",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "p-hartley",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:10",
+        "subject": "URGENT – TRE1127/001 – Sylvia Trent LPAs",
+        "body": "Hi,\n\nSylvia Trent rang on Friday. She's being admitted to hospital on {{day:D+2}} for an operation and wants her LPAs signed before she goes in. All the documents are engrossed.\n\nPlease book:\n\n1. Sylvia (donor) with me as certificate provider plus an independent witness. Sylvia can do **today afternoon or tomorrow morning** only.\n2. Hannah and James to sign as attorneys **after** me. They can only come in **tomorrow afternoon**.\n\nI'm free today 14:30–15:30 and tomorrow 10:00–11:30. I will be the judge of capacity on the day – just get the logistics right.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\next. 204",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "p-oconnell",
+        "to": "you",
+        "cc": ["p-quayle"],
+        "received": "D+0 08:20",
+        "subject": "FAR1088/001 – HMRC letter – reply due {{day:D+3}}",
+        "body": "Hi,\n\nThe HMRC letter (doc-3) on the Farrow estate asks for further information about the share valuation by {{date:D+3}}. Eleanor needs to approve the reply. Please put it in both our diaries with a reminder for {{day:D+1}}, and pull the share valuation from the file for Eleanor.\n\nSiobhan O'Connell\nChartered Legal Executive | Private Client\next. 205",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "p-fairbairn",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:30",
+        "subject": "Month-end – time entries to check by {{day:D+4}}",
+        "body": "Hi,\n\nPlease review last week's flagged time entries (billing panel) before I run month-end on {{day:D+4}}. For each one, tell me if it's fine, on the wrong matter, should be non-chargeable, has the wrong units or has a narrative that's too vague to bill.\n\nGraham Fairbairn\nEstates Accounts Manager | ext. 220",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e6",
+        "from": "Wenham St Clere Chamber of Trade <events@wenhamtrade.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 06:30",
+        "subject": "Market day footfall survey",
+        "body": "Would your firm complete our two-minute survey on market day footfall by the end of the month? Many thanks.",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "SAFE CONTACT SHEET – Anna Lindqvist – LIN1120/001",
+        "folder": "LIN1120/001 / Client information (restricted)",
+        "type": "form",
+        "version": "v3",
+        "modified": "D-6 16:00",
+        "author": "p-dhillon",
+        "body": "**SAFE CONTACT – READ BEFORE ANY CONTACT**\n\n**Safe number:** landline at the home of her friend, {{friendName}}: 01632 960 587.\n**Safe times:** {{day:D+1}} and {{day:D+3}} 10:00–12:00 (Tuesdays and Thursdays).\n**Voicemail / texts:** NEVER. Do not leave messages anywhere.\n**Post:** NOTHING to her home address. Letters held for collection at the office.\n**Email:** none.\n**Identity check:** before discussing anything, ask for the agreed password. Password: **{{safePassword}}**.\n\n**If Anna calls from another number:** check the password, ask if she is safe to talk now, and ask whether the new number is safe to use. Record any change and tell the fee earner the same day.\n\n**If she says she is in immediate danger:** tell her to call 999 now.\n\n**Other side:** her former partner may try to contact the firm. Never confirm that Anna is a client, or give her whereabouts, contact details or hearing dates to anyone."
+      },
+      {
+        "id": "doc-2",
+        "title": "File note precedent – telephone attendance",
+        "folder": "Precedents / Office procedures",
+        "type": "form",
+        "version": "v4",
+        "modified": "D-200 09:00",
+        "author": "p-shah",
+        "body": "Date and time · Matter · Caller (as stated) · Type of call · Summary in the caller's words · What you said · Action and who to · Time (6-minute units) · Initials.\n\nAnonymous information is recorded in exactly the same way. Do not speculate about who the caller was."
+      },
+      {
+        "id": "doc-3",
+        "title": "HMRC letter – Estate of Harold Farrow (summary)",
+        "folder": "FAR1088/001 / HMRC",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-4 11:00",
+        "author": "p-novak",
+        "body": "HMRC Inheritance Tax has written about the estate of Harold James Farrow. It asks for supporting evidence of the date-of-death valuation of the shareholding shown on the account, and for a reply **by {{date:D+3}}**. Contact details are given for any questions."
+      },
+      {
+        "id": "doc-4",
+        "title": "Matter summary – Owen Hughes – HUG1131/001",
+        "folder": "HUG1131/001 / Matter information",
+        "type": "memo",
+        "version": "v2",
+        "modified": "D-20 10:00",
+        "author": "p-quayle",
+        "body": "Mr Hughes (79) made a new will recently. He asked that no family member is told about it. Contact by phone at home or his own email only. Will held in the strongroom.\n\n**No appointment is booked for Mr Hughes in our diary.** If anyone asks to book on his behalf, refer to EQ."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-dhillon", "title": "Court – LIN1120/001 related", "start": "D+0 09:30", "end": "D+0 14:00", "location": "Family Court", "notes": "" },
+      { "id": "cal-2", "owner": "p-dhillon", "title": "Anna Lindqvist hearing", "start": "D+3 14:00", "end": "D+3 16:00", "location": "Family Court", "notes": "" },
+      { "id": "cal-3", "owner": "p-quayle", "title": "Free", "start": "D+0 11:00", "end": "D+0 12:00", "location": "", "notes": "Otherwise in meetings today and tomorrow." },
+      { "id": "cal-4", "owner": "p-hartley", "title": "Free", "start": "D+0 14:30", "end": "D+0 15:30", "location": "", "notes": "" },
+      { "id": "cal-5", "owner": "p-hartley", "title": "Free", "start": "D+1 10:00", "end": "D+1 11:30", "location": "", "notes": "" },
+      { "id": "cal-6", "owner": "p-hartley", "title": "Free – attorney signings only", "start": "D+1 14:00", "end": "D+1 15:00", "location": "", "notes": "" },
+      { "id": "cal-7", "owner": "p-quayle", "title": "Free", "start": "D+1 14:00", "end": "D+1 15:00", "location": "", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Diary HMRC reply date and reminder – FAR1088/001", "due": "D+0", "owner": "you", "matter": "mt-far-1", "notes": "Reply by D+3; reminder D+1." },
+      { "id": "tk-2", "title": "Complete outstanding file notes from last week", "due": "D+1", "owner": "you", "matter": "mt-pen-1", "notes": "Three calls not yet noted." },
+      { "id": "tk-3", "title": "Month-end time entry review", "due": "D+4", "owner": "you", "matter": "mt-far-1", "notes": "See e5." }
+    ],
+    "matters": ["mt-lin-1", "mt-hug-1", "mt-tre-1", "mt-far-1", "mt-pen-1"],
+    "billing": [
+      { "id": "te-1", "date": "D-4", "person": "p-dhillon", "matter": "mt-lin-1", "units": 3, "narrative": "Telephone attendance on client (safe number) re safety arrangements and preparation for hearing", "chargeable": true },
+      { "id": "te-2", "date": "D-4", "person": "p-hartley", "matter": "mt-tre-1", "units": 2, "narrative": "Work", "chargeable": true },
+      { "id": "te-3", "date": "D-3", "person": "p-oconnell", "matter": "mt-pen-1", "units": 4, "narrative": "Considering HMRC letter re Farrow estate share valuation and preparing note for EQ", "chargeable": true },
+      { "id": "te-4", "date": "D-3", "person": "p-whitlock", "matter": "mt-far-1", "units": 10, "narrative": "Learning how to use the new document scanner", "chargeable": true },
+      { "id": "te-5", "date": "D-5", "person": "p-quayle", "matter": "mt-hug-1", "units": 15, "narrative": "Telephone call with Mr Hughes (6 minutes) re strongroom receipt", "chargeable": true },
+      { "id": "te-6", "date": "D-5", "person": "p-novak", "matter": "mt-far-1", "units": 2, "narrative": "Preparing notification letter to Wenham & District BS for EQ's signature", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-mensah", "at": "D+0 08:40", "text": "I'm in all morning, office 1. Anything on Amrit's files that can't wait – come and find me." },
+      { "from": "p-quayle", "at": "D+0 08:44", "text": "In with clients until 11. Knock if it's genuinely urgent." },
+      { "from": "p-novak", "at": "D+0 08:46", "text": "Reception says there's a caller on hold from a number we don't know, asking for 'Amrit's assistant'. A woman. Shall I put her through to you?" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "First ten minutes: what comes first?",
+      "weight": 3,
+      "instructions": "It is 08:47. Rank these items in the order you will deal with them. Use the inbox, the calendar, the chat and the safe contact sheet.",
+      "items": [
+        { "id": "i1", "text": "Take the call on hold from the unknown woman asking for Amrit's assistant (chat; doc-1)", "why": "Possibly a client with a safe contact flag, calling from an unknown number while she may be at risk. Safety comes first, and she is on hold now." },
+        { "id": "i2", "text": "Pass the anonymous voicemail about Owen Hughes to Eleanor this morning (e2; doc-4)", "why": "A possible safeguarding concern about an older client, with an appointment that someone claims is booked for Friday. Eleanor said to knock if genuinely urgent. This is." },
+        { "id": "i3", "text": "Book Sylvia Trent's LPA signing and the attorneys' signing (e3)", "why": "A fixed hard deadline: Sylvia goes into hospital on {{day:D+2}}, and the first slot is this afternoon. It must be booked this morning." },
+        { "id": "i4", "text": "Diary the HMRC reply date and pull the share valuation (e4)", "why": "A real deadline later this week, but there are days in hand. Do it today." },
+        { "id": "i5", "text": "Finish last week's file notes (tk-2)", "why": "Important for the record, and due tomorrow." },
+        { "id": "i6", "text": "Review the month-end time entries (e5)", "why": "Due {{day:D+4}}. Needs care but is not urgent today." },
+        { "id": "i7", "text": "Reply to the Chamber of Trade survey (e6)", "why": "Non-urgent, and not client work." }
+      ],
+      "mustBeTop": 1,
+      "rubric": "Per-item score: 1 − |position error| ÷ 6. The call on hold (i1) **must** be first, or the task is capped at 50%. The client safety and safeguarding items come before deadlines with time in hand, and administration comes last.",
+      "modelAnswer": "1 the caller on hold → 2 the anonymous voicemail to Eleanor → 3 book the Trent signings → 4 HMRC diary → 5 file notes → 6 billing review → 7 survey. Items 2 and 3 are close. Both must be done this morning, and a short knock on Eleanor's door takes two minutes."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "The call on hold",
+      "weight": 5,
+      "instructions": "Marta puts the caller through. Use Anna's safe contact sheet (doc-1) and Amrit's email (e1).",
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Caller (female, quiet)",
+          "text": "Hi – is that Amrit's assistant? It's Anna. Anna Lindqvist. I'm on a different phone, he's taken mine. I need to talk to Amrit about Thursday.",
+          "choices": [
+            { "text": "\"Thank you for calling. Before we go any further, can I ask you for the password we agreed?\"", "next": "s2", "score": 2, "feedback": "Correct. Doc-1 requires the password before you discuss anything. This protects Anna if someone else is pretending to be her." },
+            { "text": "\"Hi Anna – yes, Amrit's at court, your hearing's on Thursday at 2pm.\"", "next": "s-bad", "score": 0, "feedback": "You have confirmed she is a client and given out a hearing date and time before checking who you are speaking to. If this caller isn't Anna, that information could put her in danger." },
+            { "text": "\"I can't speak to anyone about any client, sorry.\"", "next": "s1b", "score": 1, "feedback": "Safe, but it may leave a client at risk with nowhere to turn. The sheet tells you how to verify her. Use it." }
+          ]
+        },
+        "s1b": {
+          "speaker": "Caller (female, quiet)",
+          "text": "Please – it's me. I've got a password, Amrit gave me one.",
+          "choices": [
+            { "text": "\"Of course – I'm sorry. Can you tell me the password, please?\"", "next": "s2", "score": 2, "feedback": "Good recovery." },
+            { "text": "\"I'm sorry, I can't help.\" (End the call.)", "next": "end-poor", "score": 0, "feedback": "A vulnerable client is left without help. Always follow the safe contact sheet." }
+          ]
+        },
+        "s2": {
+          "speaker": "Anna Lindqvist",
+          "text": "It's {{safePassword}}. I'm at {{friendName}}'s, but I'm using her mobile – her landline's been cut off. He came round last night and took my phone. I'm OK now, I just don't know what to do about Thursday.",
+          "choices": [
+            { "text": "\"Thank you, Anna. First – are you safe to talk right now, and are you safe where you are? If you're ever in immediate danger, please call 999.\"", "next": "s3", "score": 2, "feedback": "Safety first, exactly as the sheet says. It also checks that she can speak freely." },
+            { "text": "\"OK – Amrit will call you back on your usual number on Tuesday.\"", "next": "s-bad", "score": 0, "feedback": "Her usual safe number no longer works, and her own phone is with the person she needs protecting from. Calling that number could be dangerous." }
+          ]
+        },
+        "s3": {
+          "speaker": "Anna Lindqvist",
+          "text": "Yes, I'm safe here. He doesn't know where {{friendName}} lives. Can you text me on this number when Amrit's free?",
+          "choices": [
+            { "text": "\"We don't send texts on your file, to keep you safe, but I can take this number and check whether it's safe for us to call you on it, and at what times. Then I'll tell Kwame Mensah, our family partner, straight away, and Amrit as soon as she's out of court.\"", "next": "s4", "score": 2, "feedback": "Follows the sheet (no texts), updates the safe contact details properly and escalates the same day, to Kwame because Amrit is in court." },
+            { "text": "\"Sure, I'll text you the time.\"", "next": "s4b", "score": 0, "feedback": "The sheet says never send texts. Messages can be seen by others, particularly if phones are shared or taken." }
+          ]
+        },
+        "s4": {
+          "speaker": "Anna Lindqvist",
+          "text": "This mobile's fine, it's {{friendName}}'s and she keeps it with her. Tuesday or Thursday morning is good. Oh – and a man rang my mum yesterday saying he was from your office asking for my new address. That wasn't you, was it?",
+          "choices": [
+            { "text": "\"That wasn't us – we would never ask for that by phoning your family. Thank you for telling me. I'll make sure Kwame and Amrit know about that today. Is there anything else you're worried about before Thursday?\"", "next": "end-good", "score": 2, "feedback": "Honest, reassuring, and the attempted contact is escalated as a safety concern. An open question invites anything else she needs to say." },
+            { "text": "\"Probably just a mix-up. Don't worry about it.\"", "next": "end-ok", "score": 0, "feedback": "This dismisses a possible attempt by the other side to find her. It must be recorded and escalated." }
+          ]
+        },
+        "s4b": {
+          "speaker": "Narrator",
+          "text": "After the call you re-read doc-1 and realise texts are prohibited.",
+          "choices": [
+            { "text": "Don't send the text. Tell Kwame straight away and arrange for Amrit to call within Anna's safe times instead.", "next": "end-ok", "score": 1, "feedback": "Correcting course before harm is done is right." },
+            { "text": "Send it anyway – you promised.", "next": "end-poor", "score": 0, "feedback": "A broken promise is far less harmful than a message that puts a client at risk." }
+          ]
+        },
+        "s-bad": {
+          "speaker": "Narrator",
+          "text": "You realise you've given information before verifying the caller, or proposed contact that the safe contact sheet forbids.",
+          "choices": [
+            { "text": "Stop, ask for the password, and tell Kwame immediately what was said.", "next": "end-ok", "score": 1, "feedback": "Prompt escalation limits the damage. Kwame can assess the risk." },
+            { "text": "Carry on – it's probably her.", "next": "end-poor", "score": 0, "feedback": "\"Probably\" is not good enough where someone's safety is at risk." }
+          ]
+        },
+        "end-good": { "text": "You update the safe contact sheet with the new number (marked 'safe to call, no messages'), make a full file note and walk it to Kwame's office. He calls the police liaison officer about the impersonation and asks you to book Amrit's call for {{day:D+1}} 10:00.", "end": true },
+        "end-ok": { "text": "The contact arrangements are eventually put right, but the file shows gaps that Kwame has to follow up.", "end": true },
+        "end-poor": { "text": "A client at risk has been exposed to further danger. The firm must investigate urgently.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Full marks require: verifying the password before saying anything; checking immediate safety and mentioning 999; no texts or voicemails; confirming that the new number is safe and when to call; escalating to Kwame (as Amrit is in court); and treating the impersonation attempt as a safety concern.",
+      "modelAnswer": "Ask for the password → check safety and mention 999 → decline to text, take the new number and confirm it is safe to call and at what times → tell Kwame now and Amrit after court → treat the impersonation call as serious and pass it on → file note on LIN1120/001 and update the safe contact sheet."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "The anonymous voicemail",
+      "weight": 4,
+      "instructions": "Read the voicemail transcript (e2) and Owen Hughes's matter summary (doc-4). **What is the best action?**",
+      "options": [
+        { "id": "o1", "text": "Delete it. Anonymous calls are unreliable and the firm can't act on gossip.", "correct": false, "why": "Information received about a possibly vulnerable client must be recorded and passed on. The fee earner decides how much weight to give it." },
+        { "id": "o2", "text": "Make a file note on HUG1131/001 recording the transcript word for word, then knock on Eleanor's door this morning to tell her. Note that the matter summary shows no appointment booked in our diary.", "correct": true, "why": "Accurate record, prompt escalation to the fee earner who knows the client, and the useful observation that the claimed appointment doesn't exist here, which may matter." },
+        { "id": "o3", "text": "Ring Mr Hughes at home to ask whether his son-in-law is pressuring him.", "correct": false, "why": "This is for Eleanor. A call from the firm could be overheard by the very person mentioned, and could alarm or endanger the client." },
+        { "id": "o4", "text": "Book Mr Hughes in to see Eleanor on Friday so that his son-in-law doesn't take him to another firm.", "correct": false, "why": "Doc-4 says booking on Mr Hughes's behalf goes to Eleanor. Acting on the son-in-law's alleged plan could help the pressure rather than stop it." }
+      ],
+      "rubric": "One mark for the single best option: record accurately, escalate to the fee earner promptly, and take no independent action.",
+      "modelAnswer": "**Option o2.** Eleanor may decide to contact Mr Hughes directly and see him alone, or to consider safeguarding steps. Your part is an accurate record and a prompt handover."
+    },
+    {
+      "id": "t4",
+      "kind": "schedule",
+      "title": "Fit it all in",
+      "weight": 4,
+      "instructions": "Using the calendar, Amrit's email (e1), Rosalind's email (e3), the safe contact sheet (doc-1) and what Anna told you, place each appointment in the best slot. Each slot may be used once.",
+      "slots": [
+        { "id": "sl1", "label": "{{day:D+0}} 11:00–12:00" },
+        { "id": "sl2", "label": "{{day:D+0}} 14:30–15:30" },
+        { "id": "sl3", "label": "{{day:D+1}} 10:00–11:30" },
+        { "id": "sl4", "label": "{{day:D+1}} 14:00–15:00" },
+        { "id": "sl5", "label": "{{day:D+3}} 10:00–11:00" }
+      ],
+      "items": [
+        { "id": "r1", "text": "Sylvia Trent signs her LPAs as donor; Rosalind signs as certificate provider", "valid": ["sl2", "sl3"], "best": "sl2", "why": "Sylvia is free this afternoon or tomorrow morning, and Rosalind is free at both times. This afternoon is best because it builds in a buffer before the hospital admission on {{day:D+2}} and leaves tomorrow morning for Anna's call." },
+        { "id": "r2", "text": "Hannah and James sign as attorneys", "valid": ["sl4"], "best": "sl4", "why": "They can only come tomorrow afternoon, which is after Rosalind signs as certificate provider. The order is correct." },
+        { "id": "r3", "text": "Amrit's call with Anna on the new safe mobile", "valid": ["sl3", "sl5"], "best": "sl3", "why": "Inside Anna's safe times (Tuesday or Thursday 10–12) and inside Amrit's free time. Tuesday is best because it leaves time to prepare before Thursday's hearing." },
+        { "id": "r4", "text": "Eleanor's private call with Owen Hughes at home (if Eleanor decides to call)", "valid": ["sl1"], "best": "sl1", "why": "Eleanor's only free time today is 11:00. Tomorrow's 14:00 slot is taken by the attorneys' signing, and the concern relates to Friday, so it should be dealt with today." }
+      ],
+      "rubric": "Best slot = full marks; another valid slot = 70%; invalid = 0. Invalid means a required person is unavailable, a safe contact restriction is breached, or the LPA signing order would be wrong.",
+      "modelAnswer": "**r1 → sl2**, **r2 → sl4**, **r3 → sl3**, **r4 → sl1**. Anna's call cannot go in an afternoon slot because those are outside her safe times. The attorneys cannot sign before Rosalind."
+    },
+    {
+      "id": "t5",
+      "kind": "reconcile",
+      "title": "Month-end time entries",
+      "weight": 3,
+      "instructions": "Review the six flagged time entries in the billing panel (e5). Choose the correct action for each.",
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Right matter, a clear narrative and plausible units for a call of up to 18 minutes." },
+        { "id": "te-2", "answer": "Narrative too vague", "why": "\"Work\" tells the client nothing. Ask Rosalind for a proper description." },
+        { "id": "te-3", "answer": "Wrong matter", "why": "The narrative is about the Farrow estate HMRC letter, but the entry is on PEN1043/001. Move it to FAR1088/001." },
+        { "id": "te-4", "answer": "Should be non-chargeable", "why": "Learning to use office equipment is internal time, not work for the client." },
+        { "id": "te-5", "answer": "Units incorrect", "why": "A 6-minute call is 1 unit, not 15." },
+        { "id": "te-6", "answer": "Correct as recorded", "why": "Right matter and a clear narrative for work that took up to 12 minutes." }
+      ],
+      "rubric": "One mark per entry. Score = proportion correct.",
+      "modelAnswer": "te-1 correct; te-2 vague; te-3 wrong matter (to FAR1088/001); te-4 non-chargeable; te-5 units should be 1; te-6 correct. Send Graham a short table and copy each fee earner about their own entry. Never change another person's time without telling them."
+    },
+    {
+      "id": "t6",
+      "kind": "fields",
+      "title": "File note: the anonymous voicemail",
+      "weight": 3,
+      "instructions": "Complete the file note of the anonymous voicemail (e2) using the firm's precedent (doc-2).",
+      "fields": [
+        { "id": "f1", "label": "Matter", "options": ["HUG1131/001", "FAR1088/001", "No matter – anonymous calls are not filed"], "answer": "HUG1131/001", "why": "The information concerns Owen Hughes's will matter." },
+        { "id": "f2", "label": "Caller", "options": ["Owen Hughes's son-in-law", "Unidentified caller (number withheld); declined to give name", "A neighbour of Mr Hughes"], "answer": "Unidentified caller (number withheld); declined to give name", "why": "Record only what you know. Doc-2 says do not speculate about who the caller was." },
+        { "id": "f3", "label": "Summary", "options": ["Verbatim transcript of the voicemail, as received", "Son-in-law is unduly influencing Mr Hughes", "Probably a family feud – no action"], "answer": "Verbatim transcript of the voicemail, as received", "why": "Use the caller's own words. Conclusions about undue influence are for the fee earner, if anyone." },
+        { "id": "f4", "label": "What we said", "options": ["Nothing – voicemail only; no contact made with caller", "Confirmed Mr Hughes is a client", "Told the caller we would investigate"], "answer": "Nothing – voicemail only; no contact made with caller", "why": "Accurate. There was no conversation." },
+        { "id": "f5", "label": "Action", "options": ["Passed to Eleanor Quayle in person at the first opportunity this morning; matter summary shows no appointment booked", "Rang Mr Hughes to check", "Booked Mr Hughes in for Friday"], "answer": "Passed to Eleanor Quayle in person at the first opportunity this morning; matter summary shows no appointment booked", "why": "Records the escalation and the relevant fact from doc-4." },
+        { "id": "f6", "label": "Time", "options": ["1 unit", "5 units", "No time recorded"], "answer": "1 unit", "why": "Listening, noting and reporting takes about six minutes. Record it as one unit. Whether it is chargeable is for the fee earner." }
+      ],
+      "rubric": "Each field scores 1 if correct. Score = proportion correct.",
+      "modelAnswer": "HUG1131/001 · unidentified caller, number withheld · verbatim transcript · no contact made · passed to EQ in person this morning; no appointment in our diary · 1 unit · your initials."
+    }
+  ],
+  "debrief": "This simulation tested whether you can hold several kinds of risk in mind at once and deal with them in the right order.\n\n**Safety first.** The unknown caller asking for Amrit's assistant could have been Anna, or someone pretending to be her. The safe contact sheet gave you the script: password first, then safety, then 999 if needed. No texts, no voicemails, and a new number recorded only once she confirmed it was safe. The call to her mother from someone claiming to be the firm was a serious warning sign. It went to Kwame straight away because Amrit was in court.\n\n**Information received is not gossip.** An anonymous voicemail about an older client being pressured over his will must be recorded word for word and handed to the fee earner the same morning. You noticed that no appointment was booked here, which may itself be significant. You did not ring Mr Hughes or book anything on the strength of the call.\n\n**Deadlines need dependencies.** Sylvia's LPA had a hard deadline and a fixed signing order: donor and certificate provider before the attorneys. Anna's call had to fall within her safe times. The HMRC reply had days in hand, so it was diarised with a reminder rather than rushed.\n\n**Records and billing** close the loop. A file note that is factual, on the right matter and free of speculation protects the client and the firm. Time entries must sit on the right matter, describe real client work and use the right units.\n\nThroughout, your role was to support, record and escalate, and to leave advice and decisions to the solicitors."
+}

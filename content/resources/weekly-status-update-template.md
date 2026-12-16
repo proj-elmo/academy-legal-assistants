@@ -1,5 +1,4 @@
 ---
-
 title: Weekly status update template
 summary: A concise weekly status update template for reporting progress, deadlines, risks and capacity to supervising fee earners and team leaders.
 module: m19

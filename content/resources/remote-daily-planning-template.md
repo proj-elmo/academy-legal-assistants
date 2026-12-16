@@ -1,5 +1,4 @@
 ---
-
 title: Remote assistant daily planning template
 summary: A daily planning template for legal assistants supporting one or more fee earners remotely, covering priorities, deadlines, communication and end-of-day handover.
 module: m19

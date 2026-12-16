@@ -1,5 +1,4 @@
 ---
-
 title: LPA and will signing appointment checklist
 summary: A checklist for arranging and supporting appointments where clients sign wills or lasting powers of attorney, with the formal requirements to be aware of.
 module: m15

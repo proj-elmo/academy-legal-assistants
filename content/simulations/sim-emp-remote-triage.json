@@ -1,0 +1,210 @@
+{
+  "id": "sim-emp-remote-triage",
+  "title": "Three fee earners, one remote assistant",
+  "summary": "Triage competing requests from three fee earners across chat and email, escalate an impossible morning early, and send a clear end-of-day status update.",
+  "firm": "tallis-okonjo",
+  "module": "m19",
+  "competencies": ["organisation", "communication", "judgement", "infosec"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Remote legal assistant (working from home) supporting Fiona Haldane, Rohan Mistry and Grace Whitfield.",
+  "briefing": "It is 09:00 on Monday and you have just logged on from home. Overnight and first thing, your three fee earners have sent requests by email and team chat. Some are urgent, some are not, and together they add up to more than one person can do by the times asked.\n\nThe firm's convention is that workload concerns go to the supervising fee earners first and, if they cannot resolve them the same day, to Julian Carver (Practice Manager). Silently missing a deadline is never acceptable. Neither is quietly deciding that one fee earner's work matters more than another's.\n\nYour tasks:\n\n1. Rank this morning's work.\n2. Decide how to raise the overload.\n3. Deal with a request that conflicts with the remote working policy.\n4. Build your end-of-day status update.\n\nLook at the deadlines behind each request. Some are set by a tribunal, some by a client and some are just preferences.",
+  "variables": {
+    "docCount": ["212", "236", "248"],
+    "letterCount": ["14", "16", "18"],
+    "statusTime": ["17:10", "17:20"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-whitfield",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 19:40",
+        "subject": "Bellfield – consultation letters [20288-0009]",
+        "body": "Hi,\n\nCould you mail-merge the individual consultation letters for the {{letterCount}} support staff at risk (template and spreadsheet in the matter folder)? I'm meeting Mark Ellery on {{day:D+2}} morning and would like them by the end of {{day:D+1}} to check before then.\n\nAlso, could you print and post them to the staff home addresses once I've approved them? You're at home so it's probably easiest to do it there.\n\nThanks,\n\nGrace\n\n**Grace Whitfield**\nAssociate (Solicitor), Tallis Okonjo Employment LLP"
+      },
+      {
+        "id": "e2",
+        "from": "p-mistry",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:58",
+        "subject": "Hughes – chronology needed [30152-0001]",
+        "body": "Morning,\n\nFiona and I are meeting Gareth Hughes at 09:30 tomorrow. Could you build a chronology from the email export on the file (about 120 pages)? Usual format: date, from/to, one-line summary, page ref. I'd need it by 09:00 tomorrow.\n\nRohan"
+      },
+      {
+        "id": "e3",
+        "from": "p-carver",
+        "to": "you",
+        "cc": [],
+        "received": "D-3 12:00",
+        "subject": "Reminder – data protection refresher due Friday",
+        "body": "Hi,\n\nA reminder that the annual data protection refresher (40 minutes) must be completed by {{day:D+4}}.\n\nThanks,\n\nJulian\n\n**Julian Carver**\nPractice Manager, COLP and Data Protection Officer",
+        "attachments": ["doc-2"]
+      },
+      {
+        "id": "e4",
+        "from": "p-haldane",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 21:05",
+        "subject": "Ellis – folder tidy",
+        "body": "When you have a quiet moment this week, could you tidy the Ellis correspondence folder? There are some misfiled emails from the summer. No rush.\n\nFiona"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Ellis v Harbourline – case management order (extract)",
+        "folder": "20417-0015 / Tribunal / Orders",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D-32 08:19",
+        "author": "p-haldane",
+        "body": "**4. Documents.** The claimant and the respondent must send each other a list and copies of all documents they have that are relevant to the issues by **{{date:D+0}}**."
+      },
+      {
+        "id": "doc-2",
+        "title": "Remote and hybrid working policy – extract",
+        "folder": "Firm procedures / People",
+        "type": "memo",
+        "version": "v5",
+        "modified": "D-122 09:00",
+        "author": "p-carver",
+        "body": "**4.3 Printing.** Client documents must not be printed at home. Where hard copies are needed, submit a print-and-post request to the Manchester office post room (currently managed by Kasia Nowak). Requests received by 12:00 are posted the same day.\n\n**4.4 Workspace.** Work where screens cannot be overlooked, lock your device when you step away, and take calls about client matters where you cannot be overheard.\n\n**5.1 Availability.** Keep your status up to date in chat. If you will miss an agreed deadline, tell the person who set it as soon as you know. Do not wait until the deadline."
+      },
+      {
+        "id": "doc-3",
+        "title": "Your task list – {{date:D+0}} (your own estimates)",
+        "folder": "Personal / Planning",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 09:05",
+        "author": "you",
+        "body": "| Request | From | Needed by | Estimate |\n|---|---|---|---|\n| Ellis disclosure list and copies ({{docCount}} docs) | Fiona | 12:00 today (goes to claimant today) | 3 hrs |\n| Proofread amended Kowalczyk agreement | Rohan | 11:00 today | 1 hr |\n| Send Harbourline retainer renewal letter (PDF saved) | Grace | Today | 10 mins |\n| Hughes chronology (120 pages) | Rohan | 09:00 tomorrow | 4 hrs |\n| Bellfield consultation letters ({{letterCount}}) | Grace | End of {{day:D+1}} | 2.5 hrs |\n| Ellis folder tidy | Fiona | This week | 1 hr |\n| Data protection refresher | Julian | {{day:D+4}} | 40 mins |\n\n**Available today:** 09:00–17:30 less lunch = 7.5 hrs. **Requested for today and 09:00 tomorrow:** about 8 hrs 10 mins."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-haldane", "title": "Ellis – review disclosure list before sending", "start": "D+0 12:00", "end": "D+0 13:00", "location": "Teams", "notes": "Must go to claimant's representative today." },
+      { "id": "cal-2", "owner": "p-mistry", "title": "Call with Pellew's solicitors", "start": "D+0 11:30", "end": "D+0 12:00", "location": "Phone", "notes": "Wants to send the amended agreement beforehand." },
+      { "id": "cal-3", "owner": "p-whitfield", "title": "Bellfield – meeting with Mark Ellery", "start": "D+2 09:30", "end": "D+2 11:00", "location": "Bellfield Trust offices", "notes": "" },
+      { "id": "cal-4", "owner": "p-mistry", "title": "Hughes – client meeting (with Fiona)", "start": "D+1 09:30", "end": "D+1 11:00", "location": "Teams", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Ellis disclosure list and copies", "due": "D+0", "owner": "you", "matter": "mt-2", "notes": "Order para 4 deadline today." },
+      { "id": "tk-2", "title": "Hughes chronology", "due": "D+1", "owner": "you", "matter": "mt-9", "notes": "By 09:00." },
+      { "id": "tk-3", "title": "Bellfield consultation letters", "due": "D+1", "owner": "you", "matter": "mt-5", "notes": "Mail-merge, then Grace approves." }
+    ],
+    "matters": ["mt-2", "mt-5", "mt-8", "mt-9", "mt-1"],
+    "chat": [
+      { "from": "p-haldane", "at": "D+0 08:47", "text": "Morning! Ellis disclosure: can I have the list and copies by 12? It has to go to the other side today under the order." },
+      { "from": "p-mistry", "at": "D+0 08:55", "text": "Could you proofread the amended Kowalczyk agreement by 11? Want to send it before my 11:30 call with Pellew's solicitors. Should be an hour max." },
+      { "from": "p-whitfield", "at": "D+0 09:02", "text": "Can you email Sophie Grant the signed retainer renewal letter today? PDF is saved in 20417-0012." },
+      { "from": "p-osei", "at": "D+0 09:04", "text": "Quiet morning here, my partner's on leave until Wednesday. Shout if anyone needs a hand!" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "Rank the morning",
+      "instructions": "Using your task list (doc-3), the order (doc-1), the chat and the emails, rank these actions in the order you will do them from 09:05.",
+      "weight": 4,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Message Fiona and Rohan together: both morning requests (4 hours of work) cannot be done by 12:00. Set out the options and ask them to agree what gives.", "why": "Raise the clash at 09:05, while there are still options. Waiting until 10:55 removes them. Neither fee earner should find out by missing their deadline." },
+        { "id": "i2", "text": "Start the Ellis disclosure list and copies.", "why": "This is driven by a tribunal order deadline today, so it is the hardest deadline in the list. Start straight after raising the clash." },
+        { "id": "i3", "text": "Email Sophie Grant the signed retainer renewal letter.", "why": "Ten minutes, due today and for a client. Fit it in at a natural break, after the fee earners have responded to your message." },
+        { "id": "i4", "text": "Proofread the amended Kowalczyk agreement, in whatever slot Rohan agrees.", "why": "Rohan's 11:00 is his preferred time, not an external deadline. Its slot depends on the agreement reached in i1." },
+        { "id": "i5", "text": "Hughes chronology, or hand it over to Ama with Rohan's agreement.", "why": "Due 09:00 tomorrow, so it is the item that tips the day over capacity. Ama has offered help; proposing a reallocation is sensible but the fee earner must agree." },
+        { "id": "i6", "text": "Bellfield consultation letters mail-merge.", "why": "Due end of tomorrow. Start once today's commitments are safe." },
+        { "id": "i7", "text": "Ellis folder tidy and the data protection refresher.", "why": "Genuine tasks with no deadline today. Schedule them later in the week." }
+      ],
+      "rubric": "Scored per item by position error. mustBeTop 2: raising the clash and starting the tribunal-driven disclosure work must be your top two (either order), or the task is capped at 50%.",
+      "modelAnswer": "1 Raise the clash (09:05). 2 Ellis disclosure (tribunal deadline). 3 Retainer letter (quick, today). 4 Kowalczyk proofread in the agreed slot. 5 Chronology, or hand it to Ama with Rohan's agreement. 6 Bellfield letters. 7 Folder tidy and refresher."
+    },
+    {
+      "id": "t2",
+      "kind": "choose",
+      "title": "Raising the overload",
+      "instructions": "Which message do you send at 09:05?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "To Fiona and Rohan in a group chat: \"Morning both. I have about 4 hours of work due before 12:00 (Ellis disclosure, 3 hrs, tribunal deadline today; Kowalczyk proofread, 1 hr, by 11:00), so I can't do both in time. Options: (a) I do Ellis first and proofread from 12:00, or (b) Rohan delays sending until after his call. Ama has offered help today. Rohan, would you be happy for her to take the Hughes chronology? Could you let me know by 09:30? I'll start Ellis now. I'll copy Julian if we need him.\"", "correct": true, "why": "Early, factual, gives options and a decision deadline, and states what you will do meanwhile. The fee earners decide; the Practice Manager is the next step if needed." },
+        { "id": "o2", "text": "Do not send anything. Work through lunch and into the evening to get everything done.", "correct": false, "why": "Overload is not resolved by silently working longer. Quality and deadlines are put at risk, and nobody can plan around a problem they do not know about." },
+        { "id": "o3", "text": "To Rohan only: \"Sorry, I can't do your proofread today, Fiona's work is more important.\"", "correct": false, "why": "You should not decide alone whose work comes first, and this message gives Rohan no options." },
+        { "id": "o4", "text": "To Julian Carver: \"I've been given far too much work again. Can you speak to the fee earners?\"", "correct": false, "why": "Going straight to the Practice Manager skips the supervising fee earners, who could resolve this in minutes. The message is also vague and sounds like a complaint, not a plan." }
+      ],
+      "rubric": "Full marks for an early, factual message to the fee earners concerned that sets out the clash, gives workable options with a decision time and says what you will do meanwhile. No marks for silence, deciding unilaterally or skipping the first level of escalation.",
+      "modelAnswer": "Send option o1 at 09:05, then begin the tribunal-driven work while they decide. If they cannot agree, or more requests arrive, involve Julian Carver the same day, as the firm's convention requires."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "Printing at home",
+      "instructions": "Grace (e1) asks you to print and post the Bellfield consultation letters from home once she has approved them. What do you do?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Explain politely that the remote working policy (doc-2, 4.3) does not allow client documents to be printed at home. Offer to send a print-and-post request to the post room by 12:00 on the day she approves them, so they go out the same day.", "correct": true, "why": "Follows the policy and still meets Grace's need. The letters contain personal data about employees at risk of redundancy." },
+        { "id": "o2", "text": "Print them at home as asked. Grace is a solicitor and has approved it.", "correct": false, "why": "A fee earner's request does not override firm policy on handling personal data." },
+        { "id": "o3", "text": "Ask a family member to help fold and post them to save time.", "correct": false, "why": "Allowing someone outside the firm to see confidential employee data is a clear breach." },
+        { "id": "o4", "text": "Email the letters to Mark Ellery and ask Bellfield to print and post them.", "correct": false, "why": "This changes the agreed process and sends work back to the client without the fee earner deciding it." }
+      ],
+      "rubric": "Full marks for following the policy while offering a solution that meets the fee earner's timetable.",
+      "modelAnswer": "Decline home printing with reference to policy 4.3, and offer the post room route with timing that keeps Grace's plan intact."
+    },
+    {
+      "id": "t4",
+      "kind": "compose",
+      "title": "End-of-day status update",
+      "instructions": "At {{statusTime}} you send a status update to Fiona, Rohan and Grace. Assume they agreed to option (a) this morning and Rohan agreed that Ama should take the Hughes chronology. Ellis disclosure went to Fiona at 11:50; the proofread was done at 13:10; the retainer letter was sent at 12:15; the Bellfield letters are two-thirds merged.",
+      "weight": 3,
+      "to": "Fiona Haldane; Rohan Mistry; Grace Whitfield",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Status update {{date:D+0}} – Ellis, Kowalczyk, Hughes, Harbourline, Bellfield", "correct": true, "why": "Dated and lists the matters, so each reader can find their items." },
+            { "text": "Today", "correct": false, "why": "Gives the reader nothing to search for or scan." },
+            { "text": "Busy day!", "correct": false, "why": "Informal and uninformative." }
+          ]
+        },
+        {
+          "label": "Done",
+          "multi": true,
+          "options": [
+            { "text": "Ellis (20417-0015): disclosure list and copies sent to Fiona at 11:50.", "correct": true, "why": "Specific, with matter reference and time." },
+            { "text": "Kowalczyk (30140-0001): proofread returned to Rohan at 13:10.", "correct": true, "why": "Specific and accurate." },
+            { "text": "Harbourline (20417-0012): retainer renewal letter emailed to Sophie Grant at 12:15.", "correct": true, "why": "Confirms a client-facing action." },
+            { "text": "Everything is basically done.", "correct": false, "why": "Not true and too vague to rely on." }
+          ]
+        },
+        {
+          "label": "In progress and next",
+          "multi": true,
+          "options": [
+            { "text": "Bellfield (20288-0009): {{letterCount}} letters two-thirds merged; Grace will have them by 12:00 {{day:D+1}}. Once approved, I'll send a print-and-post request so they go out the same day.", "correct": true, "why": "Gives a realistic time and the compliant posting route." },
+            { "text": "Hughes (30152-0001): Ama has the chronology as agreed with Rohan and will send it by 09:00 tomorrow. I'll check it over at 08:30 before it goes.", "correct": true, "why": "Makes clear who is accountable for the handed-over task and adds a quality check." },
+            { "text": "Ellis folder tidy and data protection refresher scheduled for {{day:D+3}}.", "correct": true, "why": "Shows that lower-priority items have not been forgotten." },
+            { "text": "I'll try to look at the Bellfield letters at some point.", "correct": false, "why": "Gives no commitment, so Grace cannot plan." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "Let me know if any of these priorities have changed for tomorrow. I'm online from 08:30.", "correct": true, "why": "Invites re-prioritisation and states your availability." },
+            { "text": "Please don't send me anything else today.", "correct": false, "why": "Unprofessional. Manage workload by escalating, not by refusing in advance." }
+          ]
+        }
+      ],
+      "rubric": "Single parts score 1 if correct; multi parts score (correct picks − wrong picks) ÷ correct options. A good status update is dated and grouped by matter, gives specific times, names who owns any handed-over work, commits to realistic next steps and invites changes of priority.",
+      "modelAnswer": "Subject with date and matters; three 'done' lines with times; three 'next' lines with owners and times; a close that invites re-prioritisation and gives your start time."
+    }
+  ],
+  "debrief": "Supporting several fee earners remotely is mainly a communication job. Each fee earner sees only their own request. You are the only person who sees the whole queue, so you must make it visible.\n\nThis morning, two requests totalling four hours were due before noon. The professional move is to **raise it at 09:05, not 10:55**. Send a short, factual message to the fee earners concerned, with realistic options, a time by which you need a decision, and what you will do meanwhile. Do not decide alone whose work matters more. However, it is reasonable to start on the item driven by a tribunal order while they decide. If they cannot resolve it, the Practice Manager is the next step.\n\nLook behind each deadline. A tribunal order date is fixed. A client promise is firm. 'By 11 so I can send before my call' is a preference that can often move. 'No rush' means no rush.\n\nRemote working has its own rules. Printing client documents at home is a data protection risk, so offer the compliant route instead of simply saying no.\n\nFinally, the **end-of-day status update** closes the loop. Group it by matter, include times, name who owns any handed-over task and invite changes of priority for tomorrow. Fee earners who get updates like this trust you with more."
+}

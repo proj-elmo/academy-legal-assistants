@@ -1,5 +1,4 @@
 ---
-
 title: Telephone call handling script
 summary: A flexible script for answering, verifying, handling and closing professional calls, including difficult and urgent calls.
 module: m05

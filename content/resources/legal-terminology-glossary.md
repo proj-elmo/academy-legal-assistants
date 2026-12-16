@@ -1,5 +1,4 @@
 ---
-
 title: Legal terminology glossary A to Z
 summary: Plain-English definitions of more than 80 legal terms that legal assistants meet every day across litigation, transactions and private client work.
 module: m03

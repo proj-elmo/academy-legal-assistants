@@ -1,5 +1,4 @@
 ---
-
 title: Outlook, Word and Excel productivity quick reference
 summary: Time-saving features and safe working habits in Outlook, Word and Excel that legal assistants use every day.
 module: m17

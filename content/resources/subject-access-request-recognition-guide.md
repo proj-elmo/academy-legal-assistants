@@ -1,5 +1,4 @@
 ---
-
 title: Subject access request recognition guide
 summary: How to recognise a subject access request in any form, why it matters, and how to pass it on promptly so the firm can respond in time.
 module: m18

@@ -1,5 +1,4 @@
 ---
-
 title: Conveyancing transaction checklist (residential purchase)
 summary: A stage-by-stage checklist of the administrative tasks on a residential freehold purchase in England and Wales, from instruction to completion.
 module: m13

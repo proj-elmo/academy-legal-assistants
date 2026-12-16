@@ -1,0 +1,218 @@
+{
+  "id": "sim-intl-software-workflows",
+  "title": "Shared mailbox, redactions and a broken tracker",
+  "summary": "Cover the disputes team's shared mailbox: file emails to the right matters, spot phishing and a conflict, find errors in a spreadsheet deadline tracker and quality-check redactions before documents are disclosed.",
+  "firm": "cardew-lindqvist",
+  "module": "m17",
+  "competencies": ["technology", "infosec", "disputes", "matters"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the London disputes team, covering the team's shared mailbox and supporting Conor Brennan on Kittering Foods Ltd v Pellow Packaging Ltd (matter 29931-0005).",
+  "briefing": "{{mailboxOwner}}, who normally runs the disputes team's shared mailbox (**disputes.london@cardewlindqvist.example**), is on leave. The mailbox has filled up over the weekend.\n\nThe team also relies on two pieces of software that need careful handling:\n\n- the **Kittering deadline and disclosure tracker**, a spreadsheet (doc-2) that drives the team's diary reminders\n- the **redaction tool** used to prepare documents for disclosure to Pellow's solicitors, Garside Rowe LLP. The first redacted batch is due to go out on {{date:D+2}} (doc-3).\n\nThe **shared mailbox protocol** (doc-1) explains how emails are filed in the DMS. You will:\n\n1. file the weekend's emails\n2. proofread the tracker for errors\n3. QC the redacted batch\n4. put the redaction workflow in order.\n\nUse the software carefully. A wrong filing, a formula error or a removable redaction can each cause real harm.",
+  "variables": {
+    "mailboxOwner": ["Leah Grant", "Ben Ashworth", "Priya Natarajan"],
+    "cmcTime": ["10:00", "10:30", "14:00"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Garside Rowe LLP <litigation@garsiderowe.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-2 16:40",
+        "subject": "Kittering Foods Ltd v Pellow Packaging Ltd – disclosure – your ref 29931-0005",
+        "body": "Dear Sirs\n\nWe refer to the agreed disclosure timetable and look forward to receiving your client's first batch of documents on {{date:D+2}}.\n\nYours faithfully\nGarside Rowe LLP\nSolicitors for the Defendant"
+      },
+      {
+        "id": "e2",
+        "from": "Court listing office <listing@courts-notices.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-3 11:05",
+        "subject": "Kittering Foods Ltd v Pellow Packaging Ltd – notice of hearing (CMC)",
+        "body": "Take notice that the case management conference in this claim will be heard on {{date:D+21}} at {{cmcTime}}, time estimate 2 hours."
+      },
+      {
+        "id": "e3",
+        "from": "FCA case team <case.team@fca-correspondence.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-2 09:15",
+        "subject": "Quillon Payments Ltd – acknowledgement of extension query – your ref 35590-0003",
+        "body": "Thank you for your query on behalf of Quillon Payments Ltd. The original deadline in the information requirement remains in place. Please direct further correspondence to the named case officer."
+      },
+      {
+        "id": "e4",
+        "from": "Hartwell Property Consultants <leeds@hartwellpc.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-1 10:20",
+        "subject": "Ardent Hotels – Leeds – schedule of dilapidations",
+        "body": "Please find attached the landlord's schedule of dilapidations for the Leeds hotel, served in connection with the lease renewal. We understand Juliette Delacroix acts for the tenant (your ref 22014-0008)."
+      },
+      {
+        "id": "e5",
+        "from": "Pellow Packaging Secure Share <share@pell0w-docs.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-1 22:47",
+        "subject": "You have received a secure document: Settlement Offer.pdf",
+        "body": "A secure document has been shared with you. [View document](https://pell0w-docs.example/view). Sign in with your Microsoft 365 credentials to open. This link expires in 24 hours."
+      },
+      {
+        "id": "e6",
+        "from": "Graham Fieldhouse <g.fieldhouse@marlowedairies.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-1 14:30",
+        "subject": "New claim – supply dispute with Kittering Foods",
+        "body": "Dear Cardew Lindqvist\n\nWe are a dairy supplier with a dispute with Kittering Foods Ltd over unpaid invoices of around £400,000. We would like to instruct you to bring a claim. I attach our contract and a summary of the dispute.\n\nGraham Fieldhouse\nFinance Director, Marlowe Dairies Ltd"
+      },
+      {
+        "id": "e7",
+        "from": "Hannah Doyle <h.doyle@kitteringfoods.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-2 13:00",
+        "subject": "29931-0005 – comments on draft witness statement of Mark Ellis",
+        "body": "Hi Conor\n\nMark's comments on his draft statement are attached. He wants to correct the date of the first complaint about the film.\n\nHannah Doyle\nLegal Counsel, Kittering Foods Ltd"
+      },
+      {
+        "id": "e8",
+        "from": "Accounts <accounts@cardewlindqvist-billing.example>",
+        "to": "disputes.london@cardewlindqvist.example",
+        "received": "D-1 07:12",
+        "subject": "Overdue: confirm supplier bank details today",
+        "body": "Our records show your team's supplier payments are on hold. Please confirm the team's payment details using the form below by 17:00 today."
+      },
+      {
+        "id": "e9",
+        "from": "p-brennan",
+        "to": "you",
+        "received": "D+0 08:30",
+        "subject": "29931-0005 – tracker and redactions",
+        "body": "Morning,\n\nThanks for covering the mailbox. Two things on Kittering:\n\n1. Please check the tracker (doc-2). I think the reminders are off, and the totals look wrong.\n2. QC the first redacted batch (doc-3) against my review log. It goes to Garside Rowe on {{date:D+2}} and I'll approve it once you've checked it.\n\nConor\n\nConor Brennan\nPartner, Disputes\nCardew Lindqvist LLP | London\nT +44 20 7946 0630"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Disputes shared mailbox protocol",
+        "folder": "Team knowledge / Disputes",
+        "type": "memo",
+        "version": "v3",
+        "modified": "D-150 10:00",
+        "author": "p-brennan",
+        "body": "1. Check the mailbox at 09:00, 13:00 and 16:30.\n2. File every client or matter email to the matter in the DMS using the matter reference. If there is no reference, identify the matter from the parties.\n3. Court notices: file them **and** send them to the fee earner the same day so the hearing can be diarised.\n4. **New enquiries** (prospective clients): do not file them to any matter and do not reply on the substance. Forward them to Conflicts and Business Intake, especially if the enquiry concerns an existing client.\n5. **Suspicious emails** (look-alike domains, credential requests, payment detail requests): report them with the Report Phishing button. Do not click, file or forward them.\n6. Flag each email as 'Handled – your initials' so colleagues don't duplicate the work."
+      },
+      {
+        "id": "doc-2",
+        "title": "Kittering v Pellow – deadline and disclosure tracker (spreadsheet extract)",
+        "folder": "29931-0005 / Trackers",
+        "type": "schedule",
+        "version": "live",
+        "modified": "D-1 18:30",
+        "author": "p-fenwick",
+        "body": "Row 2: Matter 29931-0050 | Kittering Foods Ltd v Pellow Packaging Ltd\nRow 4: Exchange of witness statements | Due {{date:D+14}} | Source: CMC order para 5\nRow 5: Reply to Part 18 request | Due {{date:D+6}} ({{day:D+6}}) | Formula =D5+14 (calendar days)\nRow 6: First disclosure batch to Garside Rowe | Due {{date:D+2}} | Source: agreed timetable\nRow 7: Inspection of Pellow's documents | Status: Complete | Date completed: (blank) | File note: (none)\nRow 8: CMC | {{date:D+21}} {{cmcTime}} | Source: notice of hearing\nRow 24: Disclosure review hours | D4:D24 contain entries | Total =SUM(D4:D20) → 186.5\nRow 26: Costs budget, disclosure phase | Budget £120,000 | Incurred £96,400 | Remaining £23,600"
+      },
+      {
+        "id": "doc-3",
+        "title": "Redaction QC sheet – disclosure batch 1 (KIT-000001 to KIT-000240)",
+        "folder": "29931-0005 / 05 Disclosure",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 07:50",
+        "author": "Litigation Support",
+        "body": "| # | Observation |\n|---|---|\n| R1 | KIT-000044 to 000051: redactions appear as black highlighting in Word. The underlying text can be copied and pasted |\n| R2 | KIT-000102: document properties and tracked-change comments still present, including the comment 'this is our weak point on causation' (H Doyle) |\n| R3 | KIT-000130 to 000138: commercially sensitive pricing redacted as 'irrelevant and confidential'. Review log: approved by CB |\n| R4 | KIT-000177: unrelated supplier's bank account details in footnote **not** redacted. Review log says 'redact' |\n| R5 | KIT-000201 is redacted but its duplicate in an email chain at KIT-000219 is **unredacted** |\n| R6 | All redaction boxes labelled with the ground (Privilege / Irrelevant and confidential) |\n| R7 | File names follow the KIT-nnnnnn production numbering |"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-brennan", "title": "Kittering: disclosure batch 1 approval", "start": "D+1 16:00", "end": "D+1 16:30", "location": "Room 6.03", "notes": "Redacted batch to be QC'd before this" },
+      { "id": "cal-2", "owner": "you", "title": "Shared mailbox checks", "start": "D+0 09:00", "end": "D+0 09:30", "location": "", "notes": "Also 13:00 and 16:30" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "File weekend shared mailbox emails", "due": "D+0", "owner": "you", "notes": "" },
+      { "id": "tk-2", "title": "Tracker check for Conor", "due": "D+0", "owner": "you", "matter": "mt-10", "notes": "" },
+      { "id": "tk-3", "title": "Redaction QC findings to Conor", "due": "D+1", "owner": "you", "matter": "mt-10", "notes": "Before the 16:00 approval meeting" }
+    ],
+    "matters": ["mt-10", "mt-8", "mt-9"],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 08:50", "text": "I built the tracker. I copied the Part 18 formula down from the row above, so it should be fine. Sorry if the total's off, I added rows last week." },
+      { "from": "p-novak", "at": "D+0 09:05", "text": "Heads up: we're seeing fake 'secure document' emails using look-alike client domains this week. Report them, don't open them." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "File the shared mailbox",
+      "instructions": "Apply the shared mailbox protocol (doc-1) to each email from the weekend.",
+      "weight": 3,
+      "categories": ["File to 29931-0005 (Kittering v Pellow)", "File to 35590-0003 (Quillon)", "File to 22014-0008 (Ardent Hotels)", "Report as phishing (do not file)", "Forward to Conflicts (do not file or reply)"],
+      "items": [
+        { "id": "i1", "text": "Garside Rowe: disclosure timetable (e1)", "category": "File to 29931-0005 (Kittering v Pellow)", "why": "Correspondence from the other side on the Kittering claim." },
+        { "id": "i2", "text": "Court notice of the CMC (e2)", "category": "File to 29931-0005 (Kittering v Pellow)", "why": "File it, and send it to Conor the same day so the hearing is diarised (protocol para 3)." },
+        { "id": "i3", "text": "Regulator acknowledgement on Quillon (e3)", "category": "File to 35590-0003 (Quillon)", "why": "Carries the Quillon reference. File it, and make sure Folasade sees it: it confirms the deadline has not moved." },
+        { "id": "i4", "text": "Schedule of dilapidations for Ardent's Leeds hotel (e4)", "category": "File to 22014-0008 (Ardent Hotels)", "why": "A real estate matter. File it, and make sure Juliette knows it has been served." },
+        { "id": "i5", "text": "'Secure document: Settlement Offer.pdf' from pell0w-docs (e5)", "category": "Report as phishing (do not file)", "why": "A look-alike domain (zero for 'o'), a credential prompt and an expiry deadline. Petra has warned about exactly this." },
+        { "id": "i6", "text": "Marlowe Dairies wants to sue Kittering Foods (e6)", "category": "Forward to Conflicts (do not file or reply)", "why": "A new enquiry against an existing client. Conflicts must deal with it. Do not reply on the substance or read further into the attachments." },
+        { "id": "i7", "text": "Hannah Doyle: witness statement comments (e7)", "category": "File to 29931-0005 (Kittering v Pellow)", "why": "Client correspondence on the matter. Send it to Conor too, because it changes a date in the evidence." },
+        { "id": "i8", "text": "'Accounts' asking for supplier bank details (e8)", "category": "Report as phishing (do not file)", "why": "An external look-alike domain (cardewlindqvist-billing), a request for payment details and an urgent deadline." }
+      ],
+      "rubric": "One mark per email handled correctly (8 items). Scored as the proportion correct.",
+      "modelAnswer": "Kittering: e1, e2, e7, with e2 and e7 also sent to Conor. Quillon: e3, also sent to Folasade. Ardent: e4, also sent to Juliette. Phishing: e5 and e8. Conflicts: e6. Flag each email 'Handled' with your initials."
+    },
+    {
+      "id": "t2",
+      "kind": "proofread",
+      "title": "Find the errors in the tracker",
+      "instructions": "Click every row of the tracker extract (doc-2) that contains an error. Check the formulas, references and status against the emails and Sophie's chat message.",
+      "weight": 4,
+      "document": "doc-2",
+      "segments": [
+        { "id": "g1", "text": "Row 2: Matter 29931-0050 | Kittering Foods Ltd v Pellow Packaging Ltd", "error": { "fix": "29931-0005", "why": "Matter number digits transposed. Every reminder and filing generated from this sheet will point to the wrong matter." } },
+        { "id": "g2", "text": "Row 4: Exchange of witness statements | Due {{date:D+14}} | Source: CMC order para 5" },
+        { "id": "g3", "text": "Row 5: Reply to Part 18 request | Due {{date:D+6}} ({{day:D+6}}) | Formula =D5+14 (calendar days)", "error": { "fix": "Check the due date against the order or request itself, and flag to Conor that the formula gives a Sunday", "why": "The formula was copied down without thought. It adds calendar days and has produced a weekend date. A deadline should come from its source document and be checked by the fee earner, not generated by a formula nobody has checked." } },
+        { "id": "g4", "text": "Row 6: First disclosure batch to Garside Rowe | Due {{date:D+2}} | Source: agreed timetable" },
+        { "id": "g5", "text": "Row 7: Inspection of Pellow's documents | Status: Complete | Date completed: (blank) | File note: (none)", "error": { "fix": "Confirm with the fee earner. Record the completion date and link the file note, or reset the status", "why": "A 'Complete' status with no date and no evidence cannot be relied on." } },
+        { "id": "g6", "text": "Row 8: CMC | {{date:D+21}} {{cmcTime}} | Source: notice of hearing" },
+        { "id": "g7", "text": "Row 24: Disclosure review hours | D4:D24 contain entries | Total =SUM(D4:D20) → 186.5", "error": { "fix": "=SUM(D4:D24)", "why": "The SUM range was not extended when Sophie added rows, so the total understates the hours. This affects budget tracking." } },
+        { "id": "g8", "text": "Row 26: Costs budget, disclosure phase | Budget £120,000 | Incurred £96,400 | Remaining £23,600" }
+      ],
+      "rubric": "There are 4 errors. Scored as (errors found − 0.5 × false flags) ÷ 4, floored at zero.",
+      "modelAnswer": "Errors: g1 (transposed matter number), g3 (formula-generated weekend date that needs checking against its source), g5 (complete with no evidence) and g7 (SUM range too short). g2, g4, g6 and g8 are consistent with their sources. The budget arithmetic is correct, although the hours total feeding into it is wrong."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "QC the redacted disclosure batch",
+      "instructions": "Using the redaction QC sheet (doc-3), select **every** issue that must be fixed before Conor can approve batch 1 for disclosure.",
+      "weight": 4,
+      "options": [
+        { "id": "r1", "text": "R1: black highlighting that leaves the text copyable", "correct": true, "why": "Not a redaction at all. The text is disclosed. Re-apply the redactions with the redaction tool and apply them permanently." },
+        { "id": "r2", "text": "R2: metadata and tracked comments still in KIT-000102", "correct": true, "why": "The hidden content includes a privileged internal comment about a weakness in the case. Remove the metadata and comments, then re-check." },
+        { "id": "r3", "text": "R3: pricing redacted as irrelevant and confidential", "correct": false, "why": "The fee earner has approved this in the review log and it is correctly labelled." },
+        { "id": "r4", "text": "R4: bank details in footnote not redacted, contrary to the review log", "correct": true, "why": "The review log says redact. Third-party financial data is about to be disclosed." },
+        { "id": "r5", "text": "R5: duplicate in an email chain left unredacted", "correct": true, "why": "Inconsistent redaction of duplicates defeats the redaction. Search for every copy." },
+        { "id": "r6", "text": "R6: redaction boxes labelled with the ground", "correct": false, "why": "Good practice, not an issue." },
+        { "id": "r7", "text": "R7: file names follow KIT numbering", "correct": false, "why": "Correct, not an issue." }
+      ],
+      "rubric": "Scored as (correct selections − incorrect selections) ÷ 4, floored at zero.",
+      "modelAnswer": "Fix R1, R2, R4 and R5, then re-run QC on the whole batch: text searches for redacted terms, a metadata check and a duplicate search. Report to Conor exactly what was found and fixed before his approval meeting."
+    },
+    {
+      "id": "t4",
+      "kind": "sequence",
+      "title": "Put the redaction workflow in order",
+      "instructions": "Order the steps for preparing a redacted document for disclosure.",
+      "weight": 2,
+      "items": [
+        { "id": "s1", "text": "The fee earner identifies what is to be redacted and why, and records it in the review log" },
+        { "id": "s2", "text": "Work on a copy. The unredacted original is kept unchanged in the DMS" },
+        { "id": "s3", "text": "Mark the redactions with the redaction tool and label each with its ground" },
+        { "id": "s4", "text": "Apply the redactions permanently and remove metadata, comments and hidden content" },
+        { "id": "s5", "text": "QC: copy-and-paste and search tests, metadata check, duplicate search" },
+        { "id": "s6", "text": "The fee earner reviews and approves the redacted set" },
+        { "id": "s7", "text": "Disclose by the agreed method and keep a record of exactly what was sent" }
+      ],
+      "rubric": "Scored as the longest run of steps in the correct relative order ÷ 7.",
+      "modelAnswer": "Decide (fee earner), copy, mark, apply permanently and clean, QC, approve, disclose and record. The legal assistant applies and checks redactions. The decision about what to redact and why always belongs to the fee earner."
+    }
+  ],
+  "debrief": "Software doesn't make work safe. Disciplined workflows do.\n\nIn the **shared mailbox**, everyone assumes someone else has dealt with each email. That is why the protocol requires filing by matter, a same-day send-on of court notices, and a 'Handled' flag. Two items needed more than filing. The Marlowe Dairies enquiry is a prospective claim **against an existing client**, so it goes to Conflicts unread and unanswered. The two look-alike emails are phishing. One copies the other side's name, which makes it all the more tempting to click during a live dispute.\n\nThe **tracker** shows how spreadsheets fail quietly. A formula copied down produced a weekend deadline. A SUM range was not extended after rows were added. A transposed matter number misdirects every reminder, and a 'Complete' status with no evidence tells you nothing. Treat a tracker as a record of what the source documents say, not as a source of deadlines in its own right.\n\nOn **redaction**, black highlighting and leftover metadata are classic ways confidential and privileged material gets disclosed by accident. Redactions must be applied permanently, hidden content removed, and every duplicate found. You run the tools and the checks, and Conor decides what is redacted and approves the batch. When you report back, set out exactly what you found and fixed, so his approval is informed."
+}

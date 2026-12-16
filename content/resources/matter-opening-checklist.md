@@ -1,5 +1,4 @@
 ---
-
 title: Matter opening checklist
 summary: A checklist for opening a new matter accurately on the practice management system so that billing, deadlines, documents and compliance work from day one.
 module: m08

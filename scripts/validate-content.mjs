@@ -429,7 +429,7 @@ if (!only || only === "resources") {
   if (existsSync(rd)) for (const f of readdirSync(rd).filter((x) => x.endsWith(".md"))) {
     const t = readFileSync(join(rd, f), "utf8");
     summary.resources++;
-    if (!/^---\n[\s\S]*?\ntitle: .+[\s\S]*?\n---\n/.test(t)) err(`content/resources/${f}`, "needs front matter with title");
+    if (!/^---\n(?:[\s\S]*?\n)?title: .+[\s\S]*?\n---\n/.test(t)) err(`content/resources/${f}`, "needs front matter with title");
     if (PLACEHOLDER.test(t.replace(/\.\.\.\s*$/gm, ""))) warn(`content/resources/${f}`, "placeholder-like text");
   }
 }

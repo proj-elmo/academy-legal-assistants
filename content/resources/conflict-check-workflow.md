@@ -1,5 +1,4 @@
 ---
-
 title: Conflict check workflow
 summary: A step-by-step workflow for running, recording and escalating conflict checks before a new matter is opened or a new party joins an existing one.
 module: m06

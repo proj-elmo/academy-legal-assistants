@@ -1,0 +1,191 @@
+{
+  "id": "sim-lit-costs-and-billing",
+  "title": "Month end in a costs-managed case",
+  "summary": "Review a week of litigation time entries, sort costs and disbursements, post counsel's fee note to the right budget phase and flag a budget overrun before it becomes a problem.",
+  "firm": "halberd-row",
+  "module": "m10",
+  "competencies": ["finance", "disputes", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Litigation assistant helping Neil Osborne (Costs Lawyer) with month-end billing review for the disputes teams.",
+  "briefing": "It is month-end week. Neil Osborne, the firm's costs lawyer, has asked you to do the first-line review of last week's time entries before bills are drafted. You will also deal with a new counsel's fee note and the budget tracker for **Kestrel Ridge Foods Ltd v Amberline Packaging Ltd** (24058-0001).\n\nKestrel is a **costs-managed case**. The court approved each party's costs budget, phase by phase, at the CCMC. Time must therefore be recorded against the right **budget phase** as well as the right matter, because at the end of the case the court will compare costs claimed with the approved budget.\n\nYou do not decide what is written off or whether a budget is revised. You prepare the review so that Neil and the fee earners can decide quickly.",
+  "variables": {
+    "counselName": ["Ayo Bankole", "Charlotte Venn"],
+    "clerkName": ["Lucy Barnard", "Tom Ashworth"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-osborne",
+        "to": "you",
+        "received": "D+0 08:40",
+        "subject": "Month-end – time review, counsel's fee note, Kestrel budget",
+        "body": "Morning,\n\nThree things please:\n\n1. Review last week's entries in the billing panel. For each one, tell me if it is fine or what is wrong: wrong matter, wrong phase, vague narrative, wrong units or should not be charged.\n2. Sort the items on the disbursements and fees list into the right buckets for posting.\n3. Post {{counselName}}'s fee note for the Kestrel CCMC and check the tracker. I've a feeling the witness statements phase is running hot.\n\nThe Precedent H phase list is in Know-how. Remember: a 6-minute unit is 0.1 of an hour, and we round up to the next unit.\n\nNeil\n\n**Neil Osborne** | Costs Lawyer | Halberd Row LLP\next. 250 | n.osborne@halberdrow.example",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{clerkName}} <clerks@fetterchambers.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D-1 17:05",
+        "subject": "Fee note – Kestrel Ridge v Amberline – CCMC",
+        "body": "Dear Rehana\n\nPlease find attached {{counselName}}'s fee note for the CCMC, in the sum agreed when the brief was delivered. Payment terms as usual.\n\nKind regards\n\n{{clerkName}}\nFetter Chambers",
+        "attachments": ["doc-1"]
+      },
+      {
+        "id": "e3",
+        "from": "p-chaudhry",
+        "to": "you",
+        "cc": ["p-osborne"],
+        "received": "D+0 09:20",
+        "subject": "Re: Kestrel – witness statements",
+        "body": "FYI: Owen Tremlett told me on Friday that the client now wants statements from two more production managers at the Wrexham plant, which we hadn't planned for. That's five witnesses, not three. I'll be drafting all of them over the next five weeks.\n\nRehana"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Fee note – {{counselName}} – Kestrel Ridge v Amberline",
+        "folder": "Accounts – fee notes",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-1 17:05",
+        "author": "Fetter Chambers",
+        "body": "**FETTER CHAMBERS – FEE NOTE**\n\nCounsel: {{counselName}}\nInstructing solicitors: Halberd Row LLP (Rehana Chaudhry)\nYour ref: 24058-0001\nCase: Kestrel Ridge Foods Ltd v Amberline Packaging Ltd (BL-2025-000877)\n\n| Date | Work | Fee |\n|---|---|---|\n| {{date:D-6}} | Brief fee: preparing for CCMC, including review of costs budgets and draft directions | £4,800 |\n| {{date:D-4}} | Attending CCMC | (included in brief fee) |\n\nFee: £4,800 plus VAT\n\nPlease quote counsel's name and the case name when paying."
+      },
+      {
+        "id": "doc-2",
+        "title": "Kestrel – budget tracker (Claimant's approved budget v incurred)",
+        "folder": "Costs",
+        "type": "schedule",
+        "version": "Week 38",
+        "modified": "D-1 18:00",
+        "author": "p-osborne",
+        "body": "**Kestrel Ridge v Amberline – budget tracker** (approved budgeted costs per CCMC order; incurred figures from time recording)\n\n| Phase | Approved (£) | Incurred to date (£) | % used | Work remaining |\n|---|---|---|---|---|\n| Disclosure | 68,000 | 41,200 | 61% | Review and list due {{date:D+25}} |\n| Witness statements | 42,000 | 36,960 | 88% | Drafting and finalising statements; exchange {{date:D+46}} |\n| Expert reports | 38,000 | 6,100 | 16% | Expert's report due {{date:D+74}} |\n| PTR | 14,000 | 0 | 0% | Not started |\n| Trial preparation | 55,000 | 0 | 0% | Not started |\n| Trial | 72,000 | 0 | 0% | Not started |\n\nNote: the approved witness statements phase assumed **three** witnesses."
+      },
+      {
+        "id": "doc-3",
+        "title": "Know-how: Precedent H phases and costs management basics",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v5",
+        "modified": "D-250 09:00",
+        "author": "p-osborne",
+        "body": "- Costs budgets are prepared in **Precedent H** (annexed to Practice Direction 3D). Phases include: Pre-action; Issue/statements of case; CMC; Disclosure; Witness statements; Expert reports; PTR; Trial preparation; Trial; ADR/Settlement discussions; plus contingencies.\n- Record every time entry against the correct phase. Costs recorded against the wrong phase distort the tracker and the final comparison with the budget.\n- CPR 3.15A: a party must revise its budgeted costs upwards or downwards if significant developments in the litigation warrant it. The revision is served on the other parties in the form required by PD 3D, limited to the additional costs caused by the development, and submitted to the court if not agreed. **Whether a development is significant is a decision for the fee earner with the costs lawyer.**\n- CPR 3.18: on assessment on the standard basis, the court will not depart from approved budgeted costs unless satisfied there is good reason to do so.\n- Support staff: flag any phase above 75% used with substantial work remaining, and any change in the scope of the work."
+      },
+      {
+        "id": "doc-4",
+        "title": "Disbursements and fees awaiting posting",
+        "folder": "Accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 08:00",
+        "author": "p-rahman",
+        "body": "**Items received or recorded this week – to be sorted before posting**\n\n1. Fetter Chambers fee note – {{counselName}} – Kestrel CCMC brief fee (ref 24058-0001)\n2. Rehana Chaudhry – time attending CCMC with counsel (Kestrel)\n3. Court fee receipt – Ormsby application (24031-0001)\n4. Packaging expert's invoice – preliminary testing (Kestrel)\n5. Annual subscription renewal – legal research database\n6. Ellen Nakamura – time attending CCMC as observer (training)\n7. Fetter Chambers fee note – Kestrel CCMC brief fee – second copy with a different date\n8. Fee note from counsel headed 'Mehta v Fenwick' but quoting ref 24058-0001"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-osborne", "title": "Bill run cut-off – disputes teams", "start": "D+3 17:00", "end": "D+3 17:30", "location": "Accounts" },
+      { "id": "cal-2", "owner": "p-chaudhry", "title": "Drafting – Kestrel witness statements (blocked time)", "start": "D+1 09:00", "end": "D+1 13:00", "location": "Desk" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "First-line time review – disputes", "due": "D+1", "owner": "you", "matter": "mt-6" },
+      { "id": "tk-2", "title": "Post counsel's CCMC fee note (Kestrel)", "due": "D+1", "owner": "you", "matter": "mt-6" },
+      { "id": "tk-3", "title": "Update Kestrel budget tracker", "due": "D+1", "owner": "p-osborne", "matter": "mt-6" }
+    ],
+    "matters": ["mt-6", "mt-3", "mt-5", "mt-7"],
+    "billing": [
+      { "id": "te-1", "date": "D-7", "person": "p-chaudhry", "matter": "mt-6", "units": 15, "narrative": "[Phase: Disclosure] Reviewing documents collected from client's shared drive against DRD issues 3–7; call with client's IT manager about email collection", "chargeable": true },
+      { "id": "te-2", "date": "D-7", "person": "p-nakamura", "matter": "mt-6", "units": 8, "narrative": "Work on file", "chargeable": true },
+      { "id": "te-3", "date": "D-6", "person": "p-kowalski", "matter": "mt-6", "units": 4, "narrative": "[Phase: CMC] Correcting my own errors in diary entries for CCMC directions and re-entering dates", "chargeable": true },
+      { "id": "te-4", "date": "D-6", "person": "p-chaudhry", "matter": "mt-5", "units": 3, "narrative": "Telephone call with Owen Tremlett about timing of his witness statement and availability of production managers", "chargeable": true },
+      { "id": "te-5", "date": "D-5", "person": "p-chaudhry", "matter": "mt-6", "units": 22, "narrative": "[Phase: Disclosure] Drafting witness statement of Owen Tremlett (sections 1–4: procurement and specification of packaging)", "chargeable": true },
+      { "id": "te-6", "date": "D-5", "person": "p-fairweather", "matter": "mt-3", "units": 5, "narrative": "Telephone call with Dr Ormsby (12 minutes) confirming hearing date and arrangements", "chargeable": true },
+      { "id": "te-7", "date": "D-4", "person": "p-brennan", "matter": "mt-3", "units": 10, "narrative": "Considering trustees' accounts for the last three years and preparing schedule of disputed payments for counsel", "chargeable": true },
+      { "id": "te-8", "date": "D-4", "person": "p-osborne", "matter": "mt-6", "units": 6, "narrative": "Preparing internal training slides on costs budgeting for trainees", "chargeable": true },
+      { "id": "te-9", "date": "D-3", "person": "p-harlow", "matter": "mt-7", "units": 7, "narrative": "Considering Brayford Lisle's without prejudice save as to costs offer; drafting report to client for partner review", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 09:02", "text": "Sorry Neil, I know 'work on file' is bad. It was reviewing the Amberline disclosure list draft and noting gaps for Rehana." },
+      { "from": "p-osborne", "at": "D+0 09:10", "text": "Thanks Ellen. Please re-record with a proper narrative and the Disclosure phase tag." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "reconcile",
+      "title": "First-line review of last week's time",
+      "instructions": "Review each entry in the billing panel and choose the action Neil should take. Check the matter, the phase tag, the narrative, the units (6-minute units, rounded up) and whether the client should be charged.",
+      "weight": 5,
+      "actions": ["Correct as recorded", "Wrong matter", "Wrong budget phase", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Right matter, right phase (Disclosure), and a specific narrative tied to the DRD issues." },
+        { "id": "te-2", "answer": "Narrative too vague", "why": "'Work on file' tells neither the client nor a costs judge what was done. Ellen has explained in chat; she should re-record it with a specific narrative and the Disclosure tag." },
+        { "id": "te-3", "answer": "Should be non-chargeable", "why": "Correcting your own mistakes is not work the client should pay for. Record it as non-chargeable time." },
+        { "id": "te-4", "answer": "Wrong matter", "why": "Owen Tremlett is the Kestrel client contact and witness. The call belongs to 24058-0001 (Witness statements phase), not Mirrorfield (24052-0001)." },
+        { "id": "te-5", "answer": "Wrong budget phase", "why": "Drafting a witness statement belongs in the Witness statements phase, not Disclosure. Tagging it wrongly makes the witness statements phase look less used than it is, in a phase that is already running hot." },
+        { "id": "te-6", "answer": "Units incorrect", "why": "A 12-minute call is 2 units, not 5. Over-recording is a billing and conduct problem." },
+        { "id": "te-7", "answer": "Correct as recorded", "why": "Specific, on the right matter and in proportion to the task." },
+        { "id": "te-8", "answer": "Should be non-chargeable", "why": "Internal training is a firm overhead, not work for Kestrel." },
+        { "id": "te-9", "answer": "Correct as recorded", "why": "Right matter and a clear narrative. Referring to a WP offer in an internal time narrative is fine. The narrative should not quote the offer's terms." }
+      ],
+      "rubric": "One mark per entry; score = proportion correct.",
+      "modelAnswer": "te-1 correct; te-2 vague; te-3 non-chargeable; te-4 wrong matter; te-5 wrong phase; te-6 units (12 minutes = 2 units); te-7 correct; te-8 non-chargeable; te-9 correct. In costs-managed cases the phase tag matters as much as the matter number. te-5's wrong tag hides how much of the witness statements budget has really been used."
+    },
+    {
+      "id": "t2",
+      "kind": "classify",
+      "title": "Sort the items awaiting posting",
+      "instructions": "Sort each item on the posting list (doc-4) into the right category. Where something does not look right, put it in the query category rather than guessing.",
+      "weight": 3,
+      "categories": ["Counsel's fees (disbursement)", "Other disbursement", "Profit costs (fee earner time)", "Not chargeable to client", "Query with fee earner before posting"],
+      "items": [
+        { "id": "i1", "text": "{{counselName}}'s fee note for the Kestrel CCMC (doc-1)", "category": "Counsel's fees (disbursement)", "why": "Counsel's fees are paid by the firm on the client's behalf and recharged as a disbursement. They are not the firm's profit costs." },
+        { "id": "i2", "text": "Rehana's time attending the CCMC with counsel", "category": "Profit costs (fee earner time)", "why": "Fee earner time on the matter is profit costs, recorded in units." },
+        { "id": "i3", "text": "Court fee paid on the Ormsby application", "category": "Other disbursement", "why": "A court fee paid on the client's behalf is a disbursement. Check the amount against the receipt; never assume a figure." },
+        { "id": "i4", "text": "Packaging expert's invoice for preliminary testing (Kestrel)", "category": "Other disbursement", "why": "Expert fees are disbursements. In a costs-managed case they also count against the Expert reports phase." },
+        { "id": "i5", "text": "Firm's annual subscription to a legal research database", "category": "Not chargeable to client", "why": "A general overhead, not incurred for a specific client." },
+        { "id": "i6", "text": "Ellen's time attending the CCMC as an observer for her training", "category": "Not chargeable to client", "why": "Attendance for training purposes is not reasonably incurred for the client." },
+        { "id": "i7", "text": "A second fee note from Fetter Chambers for the same CCMC brief, with a different date", "category": "Query with fee earner before posting", "why": "It looks like a duplicate. Check with Rehana and the clerk before anything is posted or paid." },
+        { "id": "i8", "text": "Counsel's fee note on Mehta v Fenwick addressed to Kestrel's matter reference", "category": "Query with fee earner before posting", "why": "The reference and the case don't match. Posting it to either matter without checking risks billing the wrong client." }
+      ],
+      "rubric": "One mark per item; score = proportion correct.",
+      "modelAnswer": "Counsel's fees: i1. Other disbursements: i3, i4. Profit costs: i2. Not chargeable: i5, i6. Query: i7 (possible duplicate), i8 (reference mismatch). A query category is a strength, not a failure: anything inconsistent goes back to the fee earner before money moves."
+    },
+    {
+      "id": "t3",
+      "kind": "fields",
+      "title": "Post counsel's CCMC fee note",
+      "instructions": "Complete the posting form for {{counselName}}'s fee note (doc-1), using the firm conventions and the Precedent H phases (doc-3).",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Matter", "options": ["24058-0001", "24052-0001", "24061-0001"], "answer": "24058-0001", "why": "The fee note relates to Kestrel Ridge v Amberline and quotes 24058-0001." },
+        { "id": "f2", "label": "Budget phase", "options": ["CMC", "Disclosure", "Trial preparation", "Issue/statements of case"], "answer": "CMC", "why": "Preparing for and attending the CCMC falls in the CMC phase of Precedent H." },
+        { "id": "f3", "label": "Posting type", "options": ["Profit costs", "Disbursement – counsel's fees", "Office overhead"], "answer": "Disbursement – counsel's fees", "why": "Counsel's fees are a disbursement." },
+        { "id": "f4", "label": "Confirm with", "options": ["No one – post immediately", "Rehana Chaudhry, that the fee matches the agreed brief fee", "The client directly"], "answer": "Rehana Chaudhry, that the fee matches the agreed brief fee", "why": "The clerk says the fee is 'in the sum agreed'. The fee earner who agreed it confirms before posting." },
+        { "id": "f5", "label": "Route", "options": ["Straight to accounts for payment", "To Neil Osborne for budget tracking, then accounts", "File in correspondence only"], "answer": "To Neil Osborne for budget tracking, then accounts", "why": "This is the firm's convention, so that counsel's fees are tracked against the approved budget." }
+      ],
+      "rubric": "One mark per field; score = proportion correct.",
+      "modelAnswer": "24058-0001 | CMC phase | Disbursement – counsel's fees | Rehana confirms it matches the agreed brief fee | To Neil for the tracker, then accounts."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "The witness statements phase is running hot",
+      "instructions": "The tracker (doc-2) shows the Witness statements phase at 88% of the approved budget, with five weeks of drafting left. Rehana's email (e3) says the client now wants five witnesses instead of the three assumed in the budget. te-5 is also tagged to the wrong phase. What do you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Re-tag the witness statement drafting time to Disclosure, where there is plenty of budget left, so the phase stays within budget.", "correct": false, "why": "Deliberately mis-tagging time to hide an overrun is dishonest and would mislead the court on assessment. It is a conduct issue." },
+        { "id": "o2", "text": "Email Neil and Rehana: witness statements at 88% with five weeks of drafting left; te-5 mis-tagged to Disclosure (correcting it increases the witness statements figure); scope has grown from three to five witnesses per e3. Ask whether they want to consider a budget revision under CPR 3.15A and how the client should be told.", "correct": true, "why": "It gives the decision-makers accurate figures (including the correction), the reason (a change in scope) and the relevant rule, without you deciding whether the development is 'significant'." },
+        { "id": "o3", "text": "Tell Owen Tremlett that the budget will be exceeded and he will have to pay the extra himself.", "correct": false, "why": "Advising the client about costs consequences is for the fee earner, and the statement may not even be accurate." },
+        { "id": "o4", "text": "Ask fee earners to stop recording time on witness statements until the bill run.", "correct": false, "why": "Time must be recorded accurately as it is incurred. Holding back time distorts the tracker and the bills." }
+      ],
+      "rubric": "Full marks for o2 only. The judgement points: accurate phase tagging, flagging early with the figures and the reason, and leaving the decision on a CPR 3.15A revision and client communication to the fee earner and the costs lawyer.",
+      "modelAnswer": "**o2.** Budget tracking only works if the data is honest and someone raises the alarm early. Correct the phase tag first, because that makes the real position worse, not better. Then flag the overrun together with the reason (scope up from three to five witnesses). Whether this is a 'significant development' requiring a revised budget under CPR 3.15A is for Rehana and Neil. Under CPR 3.18, the court will not depart from the approved budget on assessment without good reason, so raising it early matters."
+    }
+  ],
+  "debrief": "In a costs-managed case, every time entry is evidence. An experienced litigation assistant checks four things on every entry: **matter, phase, narrative, units**, and then asks whether the client should pay for it at all. Correcting your own mistakes and internal training are not client costs. 'Work on file' will not survive a bill query or a detailed assessment. A 12-minute call is two units, not five.\n\nDisbursements need the same care. Counsel's fees, court fees and experts' fees are paid on the client's behalf and recharged. In a budgeted case they also count against a phase. Anything that doesn't add up, such as a duplicate fee note or a reference that doesn't match the case, goes back to the fee earner before money moves.\n\nThe budget tracker is where support work becomes risk management. A phase at 88% with five weeks of drafting left, mis-tagged time that hides the true figure, and a scope change from three witnesses to five together mean the fee earner and the costs lawyer need to consider a revision under CPR 3.15A. Your job is to put accurate figures and the reason in front of them early. Deciding whether the development is significant, and what the client is told, is theirs."
+}

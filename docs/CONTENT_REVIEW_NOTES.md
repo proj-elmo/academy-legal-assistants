@@ -76,3 +76,45 @@ AI review passes must not be represented publicly as independent human expert re
 
 ## Module 20 — Integrated practice
 - POCA s.333A wording from memory; LR priority period not numbered; Academy code commitments described generally (keep in step with /code-of-conduct page).
+
+## Revalidation bank (176 questions)
+- Written from knowledge without online checks: CPR 7.5, 15.4, 6.14, 2.8; Limitation Act 6/3 years; UK GDPR 72 hours and one-month SAR; SDLT 14 days; OS1 30 working days; Companies House deadlines; 25% beneficial ownership; Wills Act s.15; small claims limit; 2022 divorce order names. **Review all before launch.**
+
+## Resources (41)
+- Verified: video-witnessed wills ended for wills made after 31 Jan 2024; Report Fraud replaced Action Fraud (Dec 2025); DUAA 2025 SAR changes described generally; LPA modernisation date unconfirmed.
+
+## m11 Litigation and dispute resolution
+- Small Claims Mediation Service status uncertain (scheme possibly ended May 2026); text says check GOV.UK.
+- PD 32 para 27 paraphrased via summarising tool; PD 39A page 404 — lessons cite CPR 39.5 and PD 32 only.
+- From memory, not re-fetched: CPR 2.8, 35.3/35.4, 40.11, 44.2(5), Form N265, statement-of-truth wording change, PD 57AC/57AD.
+- Worked service timeline assumes particulars served with claim form and no bank holidays.
+- Business and Property Division replaced Chancery Division on 1 Oct 2026 — reflected in lesson 1 and one exam question; verify.
+
+## m14 Employment law
+- Uses Employment Rights Act 2025 regime: 6 months less one day for most claims from 1 Oct 2026 (3 months for earlier events); early conciliation up to 12 weeks (SI 2025/1153). Brief's "three months" deliberately not used.
+- Worked limitation examples are author arithmetic — solicitor spot-check required.
+- Unfair dismissal qualifying period 6 months from 1 Jan 2027 — verify commencement.
+- EC transitional rules, reconsideration deadlines and collective redundancy threshold kept general.
+
+## m15 Private client and family
+- Powers of Attorney Act 2023 digital LPA go-live date unconfirmed.
+- DAPO national roll-out (25 Nov 2026, judiciary.uk) conflicts with gov.uk pilot-only page.
+- From knowledge, not checked: LPA signing order, deputy security bonds/reports, FDA/FDR stages, non-molestation breach offence, Law Commission wills reform.
+
+## m18 Data protection and cybersecurity
+- "Report Fraud" replacing Action Fraud — from search results only.
+- 72 hours as clock hours is author interpretation.
+- "Misdirected data among most common breaches" and NCSC stance on forced password changes — general knowledge, not re-fetched.
+
+## Simulations — regional (Thewlis Corrigan LLP)
+- No web verification of rules cited: SRA Code 6.3, 8.3, 8.7; SRA Accounts Rules 3.3, 6.1; MLR 2017 >25% beneficial ownership; POCA tipping off; UK GDPR 72h / one month. Check paragraph numbers.
+- Real venues (Preston Family/County Court, Manchester ET) used generically.
+
+## Simulations — private client (Quayle Ashworth)
+- Wills Act s.15 from knowledge; IHT due date wording follows gov.uk example; HMRC reply deadline in cert sim is fictional.
+- Minor cross-sim inconsistencies in background details (e.g. names) — sims are independent.
+
+## Simulations — employment (Tallis Okonjo Employment LLP)
+- Manchester ET address (Alexandra House, 14–22 The Parsonage) quoted from memory — verify.
+- Tribunal case numbers end "/2026" and will date.
+- Presidential Guidance on overseas witnesses found via search results only.

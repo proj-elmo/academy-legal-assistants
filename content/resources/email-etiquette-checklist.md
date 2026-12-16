@@ -1,5 +1,4 @@
 ---
-
 title: Email etiquette checklist
 summary: A before-you-send checklist for professional, accurate and secure emails to clients, colleagues and other parties.
 module: m05

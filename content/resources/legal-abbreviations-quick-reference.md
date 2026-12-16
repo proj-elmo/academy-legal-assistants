@@ -1,5 +1,4 @@
 ---
-
 title: Common legal abbreviations quick reference
 summary: The abbreviations legal assistants see most often in correspondence, court papers, transactions and firm systems, with what each stands for.
 module: m03

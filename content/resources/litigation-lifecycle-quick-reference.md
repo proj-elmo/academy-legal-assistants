@@ -1,5 +1,4 @@
 ---
-
 title: Civil litigation lifecycle quick reference
 summary: The main stages of a civil claim in England and Wales under the Civil Procedure Rules, with the documents and the legal assistant's typical tasks at each stage.
 module: m11

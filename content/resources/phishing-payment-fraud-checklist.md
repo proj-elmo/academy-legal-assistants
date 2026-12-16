@@ -1,5 +1,4 @@
 ---
-
 title: Phishing and payment fraud checklist
 summary: How to spot phishing emails and payment diversion fraud in a law firm, and what to do immediately if you suspect one or have clicked a link.
 module: m18

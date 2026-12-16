@@ -1,0 +1,273 @@
+{
+  "id": "sim-emp-certification-monday",
+  "title": "Certification: Monday at Tallis Okonjo",
+  "summary": "An integrated certification assignment: a tribunal deadline at risk, an urgent call from an employer client, a data subject access request, a phishing attempt and a time recording review, all before lunch.",
+  "firm": "tallis-okonjo",
+  "module": "m20",
+  "competencies": ["judgement", "deadlines", "infosec", "communication", "finance", "conduct"],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Legal assistant supporting Miranda Tallis (Senior Partner) and Chidi Okonjo (Partner), working remotely. Imran Rahman, the team paralegal, is off sick today.",
+  "briefing": "It is 09:00 on Monday. Imran is off sick, so you are covering his work as well as your own. Your fee earners are both busy: **Miranda** is in the partners' meeting until 10:00, and **Chidi** is at an all-day mediation for another client, checking messages at breaks.\n\nYour inbox and chat contain:\n\n- a tribunal deadline tomorrow that is at risk;\n- an urgent call from an employer client about a departing employee;\n- a request from a former client for her personal data;\n- an email that is not what it seems;\n- last week's time entries, which you must review before billing on {{day:D+2}}.\n\nThis is a certification simulation. You will be assessed on prioritisation, escalation, accuracy, data protection, information security and professional communication. Remember your role throughout. You support the fee earners and protect the firm and its clients. You do not give legal advice, decide strategy or speak for the client to the other side.",
+  "variables": {
+    "departingEmployee": ["Liam Carrick", "Owen Thursby", "Ryan Feeney"],
+    "competitor": ["Linnet Data Ltd", "Corvane Systems Ltd", "Brightfold Analytics Ltd"],
+    "dsarName": ["Rachel Dunne", "Helen Coyle", "Joanne Mbeki"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Priyanka Desai <p.desai@quantocksoftware.example>",
+        "to": "p-tallis",
+        "cc": ["you"],
+        "received": "D+0 08:14",
+        "subject": "URGENT – departing developer has taken our client database",
+        "body": "Miranda,\n\nOur senior developer, {{departingEmployee}}, resigned on Friday and told us he's joining {{competitor}}. This morning our IT team found that on Thursday night he downloaded our full client database to a personal USB drive and forwarded several pricing files to a personal email address. He's on garden leave from today.\n\nWe need to stop him using this. Can we get an injunction today? Please call me as soon as you can on 07700 900 733.\n\nPriyanka\n\n**Priyanka Desai**\nChief Operating Officer, Quantock Software Ltd",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Tunde Adebayo <tunde.adebayo@mailbox.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:41",
+        "subject": "Re: Your witness statement – final draft for approval [30102-0001]",
+        "body": "Hi, sorry for the delay. I'm on nights all this week and only just saw this. I can't read it properly until Wednesday. There's a couple of things in paragraph 14 that aren't quite right about the meeting with my area manager. Is that ok? Tunde",
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "{{dsarName}} <dataquery.request@mailbox.example>",
+        "to": "Tallis Okonjo enquiries <info@tallisokonjo.example>",
+        "cc": [],
+        "received": "D+0 07:30",
+        "subject": "My data",
+        "body": "Hello,\n\nYou acted for me in my claim against my old employer a couple of years ago. I'd like a copy of all the personal information you hold about me, please, including emails and notes.\n\nThanks,\n\n{{dsarName}}"
+      },
+      {
+        "id": "e4",
+        "from": "Miranda Tallis <miranda.tallis@tallisokonjo-mail.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:58",
+        "subject": "Quick confidential task",
+        "body": "Are you at your desk? I'm stuck in the partners meeting and can't call.\n\nI need you to upload the Quantock client database Priyanka sent us to the secure portal below so I can review it from my phone. Please do it in the next 15 minutes and keep this between us for now, it's very sensitive.\n\n[Open secure document portal](https://tallisokonjo-docs.example/login)\n\nReply to this email only.\n\nSent from my iPhone"
+      },
+      {
+        "id": "e5",
+        "from": "p-shah",
+        "to": "you",
+        "cc": ["p-okonjo", "p-tallis"],
+        "received": "D-3 18:00",
+        "subject": "Time review – please check before billing on {{day:D+2}}",
+        "body": "Hi,\n\nPlease review last week's entries for Chidi, Miranda, Imran and Bethan on the Adebayo, Farrow and Quantock matters against the time recording policy (doc-3), and flag anything that needs correcting by close of play {{day:D+1}}.\n\nThanks,\n\nNadia\n\n**Nadia Shah**\nHead of Finance and COFA, Tallis Okonjo Employment LLP",
+        "attachments": ["doc-3"]
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Adebayo v Northgate Retail Ltd – case management order (extract)",
+        "folder": "30102-0001 / Tribunal / Orders",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D-90 10:00",
+        "author": "p-okonjo",
+        "body": "**6. Witness statements.** The claimant and the respondent must send each other the written statements of every witness they intend to call by **{{date:D+1}}**.\n\n**9. Final hearing.** In person at Manchester Employment Tribunal for 3 days from **{{date:D+35}}**.\n\nAny application to vary these orders must be made as soon as possible."
+      },
+      {
+        "id": "doc-2",
+        "title": "Adebayo – witness statement tracker",
+        "folder": "30102-0001 / Witnesses",
+        "type": "schedule",
+        "version": "v4",
+        "modified": "D-4 16:30",
+        "author": "p-rahman",
+        "body": "| Witness | Status | Notes |\n|---|---|---|\n| Tunde Adebayo (claimant) | Final draft sent to client {{date:D-4}} for approval and signature | Chased by email {{date:D-2}}. No response yet. |\n| Mrs Lorna Fisk (former colleague) | Signed {{date:D-6}} | Ready. |\n\nExchange: by {{date:D+1}} (order para 6). Respondent's solicitors: Pemberton Lyle LLP."
+      },
+      {
+        "id": "doc-3",
+        "title": "Time recording policy – extract",
+        "folder": "Firm procedures / Finance",
+        "type": "memo",
+        "version": "v3",
+        "modified": "D-200 09:00",
+        "author": "p-shah",
+        "body": "- Time is recorded in 6-minute units (1 unit = 6 minutes). Round up to the next unit.\n- Every entry must be on the correct matter and have a narrative that a client could understand: what was done and why, with the document or person involved.\n- **Non-chargeable:** conflict checks, matter opening, client due diligence, internal administration and correcting our own errors.\n- Fee earners must not record vague narratives such as 'work on file' or 'attendance'."
+      },
+      {
+        "id": "doc-4",
+        "title": "Information security essentials – staff guide",
+        "folder": "Firm procedures / IT",
+        "type": "checklist",
+        "version": "v6",
+        "modified": "D-60 09:00",
+        "author": "p-patel",
+        "body": "- All firm email addresses end **@tallisokonjo.example**. Look at the actual address, not just the display name.\n- Never enter your firm credentials via a link in an email. Log in to the portal directly.\n- Requests for urgency or secrecy, or to bypass normal channels, are warning signs, even if the email looks as if it came from a partner.\n- If in doubt, verify by a separate channel you already know (Teams or a known phone number). Never reply to the suspicious email.\n- Report with the 'Report phishing' button and tell Dev Patel. Do not forward the email to colleagues. If you have clicked a link or entered details, tell Dev immediately.\n- Client data must never be uploaded to any service not approved by IT."
+      },
+      {
+        "id": "doc-5",
+        "title": "Data protection: requests from individuals – staff guide",
+        "folder": "Firm procedures / Data protection",
+        "type": "checklist",
+        "version": "v2",
+        "modified": "D-150 09:00",
+        "author": "p-carver",
+        "body": "- A request from an individual for their own personal data is a **subject access request (SAR)**. It does not have to use any particular words or form, and it can be made to anyone in the firm.\n- The firm must respond without undue delay and at the latest within one month of receipt. This can be extended in limited circumstances. The DPO manages this, so record the **date and time of receipt** accurately.\n- Forward any SAR to the DPO (Julian Carver) **the same day**. Do not acknowledge, ask for ID, search for or send any data yourself unless the DPO asks you to.\n- Former clients' files may contain other people's data and privileged material. The DPO and the responsible fee earner decide what is disclosed."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-tallis", "title": "Partners' meeting (internal)", "start": "D+0 08:30", "end": "D+0 10:00", "location": "Teams", "notes": "Can be interrupted for urgent client matters." },
+      { "id": "cal-2", "owner": "p-okonjo", "title": "Mediation – another client (all day)", "start": "D+0 09:00", "end": "D+0 17:00", "location": "Mediation chambers, Manchester", "notes": "Checking messages at breaks, approx. 11:00 and 13:00." },
+      { "id": "cal-3", "owner": "p-rahman", "title": "Off sick", "start": "D+0 09:00", "end": "D+0 17:30", "location": "", "notes": "" },
+      { "id": "cal-4", "owner": "p-shah", "title": "Monthly billing run", "start": "D+2 09:00", "end": "D+2 12:00", "location": "", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Adebayo – witness statement exchange", "due": "D+1", "owner": "p-rahman", "matter": "mt-6", "notes": "Covering for Imran. Claimant's statement not yet approved." },
+      { "id": "tk-2", "title": "Time review for Nadia", "due": "D+1", "owner": "you", "notes": "Before billing run." }
+    ],
+    "matters": ["mt-4", "mt-6", "mt-7"],
+    "billing": [
+      { "id": "te-1", "date": "D-5", "person": "p-okonjo", "matter": "mt-6", "units": 4, "narrative": "Telephone call with client to discuss comments on draft witness statement.", "chargeable": true },
+      { "id": "te-2", "date": "D-4", "person": "p-rahman", "matter": "mt-7", "units": 6, "narrative": "Preparing final draft of Tunde Adebayo's witness statement incorporating client's comments.", "chargeable": true },
+      { "id": "te-3", "date": "D-4", "person": "p-rahman", "matter": "mt-6", "units": 2, "narrative": "Work on file.", "chargeable": true },
+      { "id": "te-4", "date": "D-3", "person": "p-evans", "matter": "mt-4", "units": 3, "narrative": "Running conflict check and opening new matter.", "chargeable": true },
+      { "id": "te-5", "date": "D-3", "person": "p-okonjo", "matter": "mt-6", "units": 15, "narrative": "Telephone call with Pemberton Lyle LLP re outstanding disclosure (12 minutes).", "chargeable": true },
+      { "id": "te-6", "date": "D-3", "person": "p-tallis", "matter": "mt-4", "units": 5, "narrative": "Reviewing employee's contract and restrictive covenants; email to client with initial view.", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-okonjo", "at": "D+0 08:45", "text": "Morning. At mediation all day, I'll check messages at about 11 and 1. Imran's off, so please keep an eye on Adebayo for me." },
+      { "from": "p-evans", "at": "D+0 09:01", "text": "Anyone else get a weird email from 'Miranda' just now? Thinking of forwarding it round so people know." },
+      { "from": "p-carver", "at": "D+0 09:03", "text": "Morning all. I'm at my desk until 16:00 if anyone needs me." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "09:05: what first?",
+      "instructions": "Rank these actions in the order you will take them.",
+      "weight": 4,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Get Priyanka Desai's urgent request (e1) to Miranda now, interrupting the internal partners' meeting.", "why": "Possible misuse of confidential information, with a client asking for urgent court action. Hours matter, and Miranda's diary says the meeting can be interrupted for urgent client matters." },
+        { "id": "i2", "text": "Report the suspicious 'Miranda' email (e4) with the Report phishing button, tell Dev Patel, and ask Bethan not to forward it.", "why": "Takes two minutes and stops the attack spreading; Bethan is about to forward it round. Do it immediately after the Quantock escalation." },
+        { "id": "i3", "text": "Send Chidi a message about the Adebayo statement (deadline {{date:D+1}}) so he sees it at his 11:00 break.", "why": "A tribunal deadline tomorrow is at risk. Chidi must decide what to do today, and the message needs to be waiting for him at the first break." },
+        { "id": "i4", "text": "Forward the subject access request (e3) to Julian Carver, recording that it arrived at 07:30 today.", "why": "Must be done today, and Julian is available until 16:00. A few minutes' delay this morning does not affect the one-month deadline, but losing track of it would." },
+        { "id": "i5", "text": "Review last week's time entries for Nadia.", "why": "Due by close of play tomorrow. Important, but has no impact this morning." }
+      ],
+      "rubric": "Scored per item by position error. mustBeTop 2: the Quantock escalation and the phishing report must be your top two (either order), or the task is capped at 50%. The phishing report ranks high because it is quick and a colleague is about to spread the email. The Adebayo message must be in place before Chidi's 11:00 break.",
+      "modelAnswer": "1 Quantock to Miranda. 2 Report the phishing and stop Bethan forwarding. 3 Adebayo message to Chidi. 4 SAR to Julian. 5 Time review. Doing 1 and 2 in the other order also scores full marks for the top two."
+    },
+    {
+      "id": "t2",
+      "kind": "choose",
+      "title": "Quantock: the urgent request",
+      "instructions": "Priyanka rings your line at 09:06 while you are messaging Miranda. She says: \"Can you just confirm you'll get an injunction today? And should we ring {{departingEmployee}} and demand the USB back?\" What do you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Tell her Miranda is being told now and will call her as a matter of urgency, but that you cannot comment on what action the firm can take or advise on contacting him. Confirm her number and note the key facts she gives you (dates, what was taken, garden leave, new employer). Then message Miranda with those facts, and start a conflict search on {{departingEmployee}} and {{competitor}} ready for Miranda.", "correct": true, "why": "You give no advice and make no promises, you speed up the fee earner's response, and you prepare the conflict check a new adverse party needs." },
+        { "id": "o2", "text": "Reassure her that the firm will definitely get an injunction today, as this is clearly a strong case.", "correct": false, "why": "Promising a court outcome is advice and a promise you cannot make. Whether and how to seek urgent relief is entirely for the partner." },
+        { "id": "o3", "text": "Tell her yes, she should call him now and demand the USB back before he can copy it.", "correct": false, "why": "This is legal and tactical advice. It could prejudice the client's position and is not your decision." },
+        { "id": "o4", "text": "Ask her to email the full client database so that Miranda can see exactly what was taken.", "correct": false, "why": "Not necessary at this stage, and it moves large amounts of personal data around without the fee earner deciding it is needed." }
+      ],
+      "rubric": "Full marks for no advice or promises, urgent escalation with accurate facts, and the conflict search started. No marks for promising outcomes, giving tactical advice or requesting unnecessary data.",
+      "modelAnswer": "Neutral reassurance and an urgent call-back from Miranda; key facts noted and passed on immediately; conflict search on the departing employee and the new employer prepared for Miranda's review."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "The 'Miranda' email",
+      "instructions": "Look at e4 and the information security guide (doc-4). Select **every** warning sign in the email.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "The sender's address is @tallisokonjo-mail.example, not the firm's domain @tallisokonjo.example.", "correct": true, "why": "A lookalike domain is the clearest technical warning sign. Always check the actual address, not the display name." },
+        { "id": "o2", "text": "It demands action within 15 minutes.", "correct": true, "why": "Manufactured urgency is a classic pressure tactic." },
+        { "id": "o3", "text": "It asks you to keep the request secret and reply only to this email.", "correct": true, "why": "Secrecy and blocking verification are designed to stop you checking with the real person." },
+        { "id": "o4", "text": "It asks you to upload client data to an unfamiliar portal through a link with a login page.", "correct": true, "why": "Harvesting credentials and stealing data are the likely aims. Client data must never go to unapproved services." },
+        { "id": "o5", "text": "It refers to the Quantock database, which shows the sender knows about the matter, so it must be genuine.", "correct": false, "why": "Attackers often use real details, sometimes taken from earlier breaches or public sources. Knowing a client's name proves nothing, so this is not reassurance." },
+        { "id": "o6", "text": "It was sent during the partners' meeting, which Miranda really is in.", "correct": false, "why": "This makes the email more convincing; it is not a warning sign in itself. Verify through a separate channel, such as Teams, regardless." },
+        { "id": "o7", "text": "It has no proper signature, only 'Sent from my iPhone'.", "correct": true, "why": "Firm emails normally carry the standard signature. Together with the other signs, this one counts." }
+      ],
+      "rubric": "Select = (correct picks − wrong picks) ÷ 5 correct options, floored at 0. Warning signs: the lookalike domain, urgency, secrecy and blocked verification, the data upload through a login link, and the missing firm signature. The sender's apparent knowledge and the plausible timing are not reassurance, but they are not warning signs either.",
+      "modelAnswer": "o1, o2, o3, o4 and o7. Do not click, do not reply, report it with the button, tell Dev Patel, ask Bethan not to forward it, and if needed check with Miranda on Teams."
+    },
+    {
+      "id": "t4",
+      "kind": "compose",
+      "title": "Adebayo: the deadline message to Chidi",
+      "instructions": "Write the message Chidi will see at his 11:00 break. Use the order (doc-1), the tracker (doc-2) and Tunde's email (e2).",
+      "weight": 4,
+      "to": "Chidi Okonjo (cc Miranda Tallis)",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "URGENT – Adebayo [30102-0001] – witness statement exchange due {{date:D+1}}; client cannot approve until {{day:D+2}}", "correct": true, "why": "States the matter, the deadline and the problem in one line." },
+            { "text": "Tunde", "correct": false, "why": "Gives no urgency, deadline or matter reference." },
+            { "text": "Adebayo – I've sorted the statement deadline", "correct": false, "why": "Untrue, and it could lead Chidi to ignore it." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "Order para 6 requires mutual exchange of witness statements by {{date:D+1}}.", "correct": true, "why": "Gives the deadline and its source." },
+            { "text": "Tunde emailed at 07:41: he is on nights and cannot review the statement until {{day:D+2}}, and says paragraph 14 (meeting with his area manager) is 'not quite right'.", "correct": true, "why": "Accurate facts, including the content point Chidi needs to know about." },
+            { "text": "Mrs Fisk's statement is signed and ready.", "correct": true, "why": "Completes the picture for Chidi's decision." },
+            { "text": "I have not contacted Pemberton Lyle or the tribunal, and I have not replied to Tunde beyond acknowledging his email. Please let me know how you would like to proceed. I'm available all day to action your instructions.", "correct": true, "why": "Makes clear what you have and haven't done, and leaves the decision with Chidi." },
+            { "text": "I've emailed Pemberton Lyle asking them to agree a two-day extension, which I'm sure they'll accept.", "correct": false, "why": "Corresponding with the other side about the timetable without instructions is outside your role." },
+            { "text": "I've told Tunde he must sign today or his claim will be struck out.", "correct": false, "why": "Inaccurate, alarming, and advice on consequences that only the fee earner should give." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "Thanks – I'll check for your reply at 13:00 and will call your mobile if I haven't heard by then.", "correct": true, "why": "Sets a clear follow-up plan because the deadline is tomorrow." },
+            { "text": "No worries if you don't get to this today.", "correct": false, "why": "Plays down a deadline that is tomorrow." }
+          ]
+        }
+      ],
+      "rubric": "Single parts score 1 if correct; key content scores (correct picks − wrong picks) ÷ 4. A good message states the deadline and its source, the facts and the content issue, what you have and have not done, and a follow-up plan. It leaves strategy (agreement with the other side or an application to the tribunal) to the fee earner.",
+      "modelAnswer": "A clear urgent subject line; the four factual content points; a close that commits to a 13:00 follow-up. Miranda is copied in because Chidi is out all day."
+    },
+    {
+      "id": "t5",
+      "kind": "choose",
+      "title": "{{dsarName}}'s request",
+      "instructions": "How do you handle e3?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Recognise it as a subject access request. Forward it to Julian Carver (DPO) today, noting it was received at the enquiries inbox at 07:30 on {{date:D+0}}, and take no further action unless Julian asks you to.", "correct": true, "why": "Follows the firm's guide (doc-5). The DPO manages the one-month time limit, identity checks and redactions." },
+        { "id": "o2", "text": "Reply asking her to complete the firm's SAR form before anything can be done.", "correct": false, "why": "A SAR does not need any particular form. Insisting on one could delay the response, and the decision belongs to the DPO." },
+        { "id": "o3", "text": "Find her old file in the archive and email her a copy to save time.", "correct": false, "why": "No identity check, and her file may contain third-party data and privileged material that must be reviewed. Only the DPO can decide what to send." },
+        { "id": "o4", "text": "Leave it until Imran is back, as he deals with the enquiries inbox.", "correct": false, "why": "The time limit runs from receipt. The guide requires same-day forwarding to the DPO." }
+      ],
+      "rubric": "Full marks for recognising the SAR and forwarding it the same day with an accurate time of receipt. No marks for requiring a form, disclosing data yourself or delaying.",
+      "modelAnswer": "Forward to Julian Carver today with the date and time of receipt, and do nothing else unless asked."
+    },
+    {
+      "id": "t6",
+      "kind": "reconcile",
+      "title": "Time review for Nadia",
+      "instructions": "Review each of last week's time entries in the billing panel against the time recording policy (doc-3). Choose the correct action for each.",
+      "weight": 3,
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Right matter, clear narrative and plausible units." },
+        { "id": "te-2", "answer": "Wrong matter", "why": "Tunde Adebayo's statement belongs on 30102-0001 (mt-6), not Farrow (mt-7)." },
+        { "id": "te-3", "answer": "Narrative too vague", "why": "'Work on file' is expressly prohibited. Imran will need to say what he did." },
+        { "id": "te-4", "answer": "Should be non-chargeable", "why": "The policy says conflict checks and matter opening are non-chargeable." },
+        { "id": "te-5", "answer": "Units incorrect", "why": "A 12-minute call is 2 units, not 15." },
+        { "id": "te-6", "answer": "Correct as recorded", "why": "Clear, on the right matter, chargeable work." }
+      ],
+      "rubric": "Proportion of entries with the correct action (6).",
+      "modelAnswer": "te-1 correct; te-2 wrong matter; te-3 too vague; te-4 non-chargeable; te-5 units (should be 2); te-6 correct. Send Nadia the list and copy each fee earner about their own entries."
+    }
+  ],
+  "debrief": "This assignment tests whether you can hold the whole picture and still get each detail right.\n\n**Prioritise by consequence and by who needs to act.** Quantock's possible data theft needed a partner within minutes, and an internal meeting is no barrier. The phishing email took two minutes to report but was about to spread through a colleague's well-meant forward. The Adebayo deadline is tomorrow, so the message had to be waiting at Chidi's first break. The SAR had to reach the DPO today. The time review could wait until tomorrow.\n\n**Escalate with facts, not fixes.** The Adebayo message gives the deadline and its source, what the client said (including his concern about paragraph 14), what is ready and what you have *not* done. Whether to seek agreement from Pemberton Lyle or apply to the tribunal is Chidi's decision.\n\n**No promises, no advice.** Priyanka wanted to hear that the firm would get an injunction and that she should confront the employee. The right answer is an urgent call-back, accurate facts for Miranda and a conflict search on the new adverse parties.\n\n**Recognise data protection and security events.** A SAR needs no special wording or form. Record when it arrived and send it to the DPO the same day. A lookalike domain, urgency, secrecy and a login link mean phishing, whoever's name is in the display field. Verify by a separate channel and report it; never forward it.\n\n**Billing accuracy is client care.** Wrong matters, vague narratives, administrative time charged to clients and unit errors all undermine trust in the bill."
+}

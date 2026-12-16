@@ -1,5 +1,4 @@
 ---
-
 title: Chargeable vs non-chargeable time quick reference
 summary: A quick reference to the kinds of work that are usually chargeable or non-chargeable, and why the answer depends on the retainer and firm policy.
 module: m10

@@ -1,5 +1,4 @@
 ---
-
 title: Employment tribunal case administration checklist
 summary: An administrative checklist for supporting employment tribunal claims from early conciliation to final hearing, for claimant or respondent files.
 module: m14

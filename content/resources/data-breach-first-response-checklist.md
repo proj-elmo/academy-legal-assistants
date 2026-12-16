@@ -1,5 +1,4 @@
 ---
-
 title: Data breach first-response checklist
 summary: What to do in the first minutes and hours after you discover or suspect a personal data breach, and what the firm will need from you.
 module: m18

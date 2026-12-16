@@ -1,0 +1,271 @@
+{
+  "id": "sim-lit-trial-week",
+  "title": "Trial week: logistics in Corvane v Pellham",
+  "summary": "Run the day before trial: rank competing logistics, brief a witness giving evidence by video link, handle a late witness statement from the other side and take a call from a witness partway through his evidence.",
+  "firm": "halberd-row",
+  "module": "m11",
+  "competencies": ["disputes", "organisation", "judgement", "communication"],
+  "difficulty": 3,
+  "estimatedMinutes": 40,
+  "certification": false,
+  "you": "Litigation assistant on the trial team, supporting Folasade Adeyemi (Senior Partner), Daniel Mwangi (Associate) and counsel.",
+  "briefing": "The five-day trial in **Corvane Logistics Ltd v Pellham Systems Ltd** (24017-0003, BL-2025-000412) starts **tomorrow at 10:30** in the Rolls Building. We act for the Claimant.\n\nThe e-bundle was lodged last week. The PTR order gave Corvane's witness **Marek Doyle** permission to give evidence by video link from Leeds on day 2 because of caring responsibilities. The court will send the remote hearing link.\n\nYour inbox filled up overnight. Folasade is in a consultation with counsel from 09:30 to 12:00 and Daniel is with the client. You need to get the trial team ready for tomorrow without making decisions that belong to the lawyers.",
+  "variables": {
+    "counselName": ["Edward Strang KC", "Miriam Osei KC"],
+    "juniorName": ["Hamid Rasul", "Clare Odhiambo"],
+    "oppContact": ["Rachel Dunmore", "Callum Fry"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "{{oppContact}} <disputes@kerridgehale.example>",
+        "to": "p-mwangi",
+        "cc": ["you", "p-adeyemi"],
+        "received": "D-1 18:47",
+        "subject": "Corvane v Pellham – BL-2025-000412 – supplemental witness statement of Simon Achterberg",
+        "body": "Dear Sirs\n\nWe serve the attached supplemental witness statement of Simon Achterberg, which deals with matters arising from the experts' joint statement. We will ask the court for permission to rely on it at the start of the trial and invite your client to agree.\n\nYours faithfully\n\nKerridge Hale LLP\nRef: KH/PEL/2290",
+        "attachments": ["doc-2"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Lucy Barnard <clerks@fetterchambers.example>",
+        "to": "you",
+        "received": "D+0 07:58",
+        "subject": "Corvane – hard copy core bundle",
+        "body": "Morning,\n\nJust a reminder that {{counselName}} and {{juniorName}} need the hard copy core bundle in chambers by **18:00 today**. They'll be working on it this evening. Please also send the supplemental statement as soon as you have it, if one has come in.\n\nThanks\n\nLucy Barnard\nSenior Clerk, Fetter Chambers"
+      },
+      {
+        "id": "e3",
+        "from": "Marek Doyle <m.doyle@corvanelogistics.example>",
+        "to": "you",
+        "received": "D+0 07:40",
+        "subject": "Video link on {{day:D+2}}",
+        "body": "Hi,\n\nI'm giving evidence on {{day:D+2}} by video. What do I need to do? I've never done this before. I'll be at home in Leeds. My partner works from home too, so she can sit with me if that helps.\n\nAlso, could someone go through the questions the other side are likely to ask me so I'm prepared?\n\nThanks\nMarek"
+      },
+      {
+        "id": "e4",
+        "from": "Court Clerk – Business List <bpc.listing@courts.example>",
+        "to": "p-mwangi",
+        "cc": ["you"],
+        "received": "D+0 09:10",
+        "subject": "BL-2025-000412 – remote attendance of witness",
+        "body": "Dear Sirs\n\nThe remote hearing link for the witness's attendance on {{day:D+2}} will be sent by the court to the parties' solicitors by the end of {{day:D+1}}. The witness should be ready to connect 30 minutes before the time indicated. Please make sure that the witness has an unmarked copy of the trial bundle and is alone in a private room while giving evidence.\n\nBusiness List Clerks"
+      },
+      {
+        "id": "e5",
+        "from": "Helena Price <h.price@corvanelogistics.example>",
+        "to": "p-mwangi",
+        "cc": ["you"],
+        "received": "D+0 08:15",
+        "subject": "Tomorrow – board members attending",
+        "body": "Daniel, two of our non-executive directors want to watch the first morning. Is that all right, and where should they go?\n\nHelena\n\nHelena Price | Legal Director | Corvane Logistics Ltd"
+      },
+      {
+        "id": "e6",
+        "from": "Wordsmith Transcription <bookings@wordsmithtranscripts.example>",
+        "to": "you",
+        "received": "D+0 08:50",
+        "subject": "Daily transcript booking – please confirm",
+        "body": "We hold a provisional booking for daily transcripts for the five days of the trial, as requested by Daniel Mwangi. Please confirm by 17:00 today or the booking will be released. Note: costs are shared with the other side, as agreed between solicitors."
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Trial logistics plan – v5",
+        "folder": "Trial",
+        "type": "checklist",
+        "version": "v5",
+        "modified": "D-1 20:10",
+        "author": "p-mwangi",
+        "body": "**Corvane v Pellham – trial logistics (v5)**\n\n| Item | Owner | Status |\n|---|---|---|\n| E-bundle lodged (PTR order para 3) | LA | Done |\n| Hard copy core bundle to chambers | LA | Due 18:00 today |\n| Witness order: day 1 Helena Price; day 2 Marek Doyle (video, Leeds); day 3 defendant's witnesses | DM | Agreed with counsel |\n| Unmarked witness bundle (hard copy) couriered to Marek Doyle | LA | Delivered D-2, signed for |\n| Remote link: court to send by end of D+1; test call with Marek and our IT | LA | Test booked D+1 16:00 |\n| Daily transcripts | LA | Provisional – confirm today |\n| Consultation room near court | LA | Not booked |\n| Check cause list for courtroom and judge | LA | When published |\n| Client attendees | DM | To confirm |\n\nRule for the whole week: **nothing goes to the other side or the court without Folasade or Daniel's sign-off.**"
+      },
+      {
+        "id": "doc-2",
+        "title": "Supplemental witness statement of Simon Achterberg (served D-1 18:47)",
+        "folder": "Incoming – served by other side",
+        "type": "form",
+        "version": "Served",
+        "modified": "D-1 18:47",
+        "author": "Kerridge Hale LLP",
+        "body": "**SUPPLEMENTAL WITNESS STATEMENT OF SIMON ACHTERBERG**\n\n1. I make this statement to respond to paragraph 2 of the experts' joint statement.\n2. I exhibit at SA-4 a set of migration log files that I located last month on a backup server. These logs show that the data provided by Corvane contained duplicate SKU records.\n3. I believe that the facts stated in this witness statement are true.\n\n(Exhibit SA-4: 31 pages of log extracts, attached.)"
+      },
+      {
+        "id": "doc-3",
+        "title": "Know-how: witnesses giving evidence remotely – firm guidance",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v2",
+        "modified": "D-400 10:00",
+        "author": "p-adeyemi",
+        "body": "- Follow the court's instructions on the link and timings exactly.\n- The witness must be alone in a quiet, private room with the door closed, and nobody else present or communicating with them.\n- Unmarked bundle only; no notes, phones or messaging apps open.\n- Test the connection, camera and sound in advance; wired connection if possible; device on charge.\n- Explain the process (oath or affirmation, examination in chief usually brief, then cross-examination). This is **familiarisation**, which is allowed. **Never rehearse or coach** the witness on the content of their evidence.\n- Once a witness has started giving evidence, they must not discuss their evidence with anyone, including our team, until they have finished. This includes overnight breaks.\n- Questions from the witness about the substance of the case go to the fee earner."
+      },
+      {
+        "id": "doc-4",
+        "title": "Exhibit SA-4 – index check (prepared by you)",
+        "folder": "Trial",
+        "type": "memo",
+        "version": "v1",
+        "modified": "D+0 08:05",
+        "author": "p-nakamura",
+        "body": "Quick check by Ellen: searched our disclosure database for the SA-4 log files. **No match found.** Possibly not previously disclosed by Pellham. For Daniel to consider."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-adeyemi", "title": "Consultation with counsel", "start": "D+0 09:30", "end": "D+0 12:00", "location": "Fetter Chambers" },
+      { "id": "cal-2", "owner": "p-mwangi", "title": "Client prep meeting – Helena Price", "start": "D+0 09:00", "end": "D+0 11:30", "location": "Corvane offices" },
+      { "id": "cal-3", "owner": "you", "title": "Remote link test – Marek Doyle and IT", "start": "D+1 16:00", "end": "D+1 16:30", "location": "Teams test room" },
+      { "id": "cal-4", "owner": "p-adeyemi", "title": "TRIAL day 1 – Corvane v Pellham", "start": "D+1 10:30", "end": "D+1 16:30", "location": "Rolls Building" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Core bundle to Fetter Chambers by 18:00", "due": "D+0", "owner": "you", "matter": "mt-1" },
+      { "id": "tk-2", "title": "Confirm daily transcripts by 17:00", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "Daniel booked provisionally; costs shared." },
+      { "id": "tk-3", "title": "Book consultation room near court for trial week", "due": "D+0", "owner": "you", "matter": "mt-1" }
+    ],
+    "matters": ["mt-1"],
+    "billing": [
+      { "id": "te-1", "date": "D-1", "person": "p-mwangi", "matter": "mt-1", "units": 25, "narrative": "Trial preparation: finalising witness order and logistics plan; call with counsel's clerk", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 08:07", "text": "I've put the Achterberg statement into the e-bundle as tab C5 so it's ready. Shall I re-upload?" },
+      { "from": "p-mwangi", "at": "D+0 08:20", "text": "In with Helena until 11:30. Text me if anything is urgent. Don't reply to Kerridge Hale on anything." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "Rank this morning's trial tasks",
+      "instructions": "Rank these tasks from most to least urgent for this morning. Consider who needs what before trial opens tomorrow, fixed cut-off times today and which tasks only you can unblock.",
+      "weight": 3,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Send the Achterberg supplemental statement and Ellen's SA-4 note to Daniel, Folasade and counsel's clerk, with the time it was served (e1, doc-4)", "why": "Counsel must decide before 10:30 tomorrow whether to object to it. Ellen's note suggests the exhibit may not have been disclosed. This is the biggest risk to the trial and everyone needs it now." },
+        { "id": "i2", "text": "Stop Ellen re-uploading the e-bundle with the statement added as C5 (chat)", "why": "The court has not given permission and the lawyers have not agreed. A re-upload would put a disputed document in front of the judge and change the pagination counsel is working from." },
+        { "id": "i3", "text": "Get the hard copy core bundle to chambers by 18:00 (e2)", "why": "A fixed deadline today. Counsel prepare tonight." },
+        { "id": "i4", "text": "Reply to Marek Doyle with the remote evidence arrangements and confirm tomorrow's 16:00 test (e3, e4)", "why": "He needs clear instructions in good time, and his request for 'questions' needs a careful answer (see task 2)." },
+        { "id": "i5", "text": "Confirm the daily transcripts by 17:00 (e6)", "why": "Booking is released at 17:00, but this is already authorised by Daniel and takes two minutes." },
+        { "id": "i6", "text": "Book a consultation room near court (doc-1)", "why": "Needed tomorrow, but rooms are usually available the same day." },
+        { "id": "i7", "text": "Pass Helena's question about the board members attending to Daniel with the trial details (e5)", "why": "Trials are usually heard in public, but Daniel should answer the client. Low urgency for this morning." },
+        { "id": "i8", "text": "Check tomorrow's cause list for courtroom and judge", "why": "Not usually published until the afternoon before. Diary it for later today." }
+      ],
+      "rubric": "Per-item score based on distance from the model position. The top two must be the supplemental statement escalation (i1) and stopping Ellen's re-upload (i2), in either order, or the task is capped at 50%.",
+      "modelAnswer": "1 and 2 (either order): escalate the Achterberg statement; stop the e-bundle re-upload. 3: core bundle to chambers. 4: Marek's instructions. 5: transcripts. 6: consultation room. 7: Helena's attendees. 8: cause list (this afternoon). The first two are the only items where delay or a wrong move could affect what the judge sees tomorrow. Everything else has a fixed and achievable deadline."
+    },
+    {
+      "id": "t2",
+      "kind": "compose",
+      "title": "Brief Marek Doyle on giving evidence by video",
+      "instructions": "Build the reply to Marek (e3) using the court's email (e4), the logistics plan (doc-1) and the firm's guidance (doc-3). Daniel will check it before it goes, but it must be right.",
+      "weight": 4,
+      "to": "Marek Doyle <m.doyle@corvanelogistics.example>",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Corvane v Pellham – giving your evidence by video on {{day:D+2}}", "correct": true, "why": "Clear, specific and identifies the matter and date." },
+            { "text": "Your cross-examination answers", "correct": false, "why": "Suggests answers are being prepared for him, which is the coaching we must avoid." },
+            { "text": "Quick one", "correct": false, "why": "Too vague for an important practical email he will need to find again." }
+          ]
+        },
+        {
+          "label": "Practical arrangements",
+          "multi": true,
+          "options": [
+            { "text": "The court will send the link to us by the end of {{day:D+1}}, and we will forward it to you straight away. Please be ready to connect 30 minutes before the time given.", "correct": true, "why": "Taken directly from the court's email (e4)." },
+            { "text": "We have booked a test call with you and our IT team at 16:00 on {{day:D+1}} to check your camera, sound and connection.", "correct": true, "why": "Matches the logistics plan. A test reduces the risk of a failed connection in court." },
+            { "text": "Please use the unmarked bundle we couriered to you, and have no notes, phone or messaging apps open while you give evidence.", "correct": true, "why": "Required by the court's email and the firm's guidance." },
+            { "text": "You must be alone in a quiet, private room with the door closed. Your partner cannot sit with you, even for support.", "correct": true, "why": "The court requires the witness to be alone. This answers his question directly and kindly." },
+            { "text": "It is fine if your partner sits just out of camera view.", "correct": false, "why": "Contradicts the court's instruction. Anyone present could be seen as influencing the evidence." },
+            { "text": "Please keep your witness statement with your own notes in the margins beside you for reference.", "correct": false, "why": "He must use the unmarked bundle only." }
+          ]
+        },
+        {
+          "label": "Preparing for questions",
+          "multi": false,
+          "options": [
+            { "text": "We can explain how the process works (taking the oath or affirming, and then being asked questions by both sides' barristers), but we cannot rehearse your evidence or tell you what to say. Please just answer truthfully in your own words. I have passed your question to Daniel, who may want to speak to you about the process.", "correct": true, "why": "Familiarisation is allowed; coaching is not. The substantive question goes to the fee earner." },
+            { "text": "Daniel will send you a list of the questions they are likely to ask, with suggested answers.", "correct": false, "why": "That would be witness coaching, which is improper and could seriously damage his evidence and the client's case." },
+            { "text": "Ask Helena Price what she said on day 1 so you can keep your evidence consistent.", "correct": false, "why": "Witnesses should not compare evidence. This could undermine both witnesses' credibility." }
+          ]
+        },
+        {
+          "label": "Once evidence starts",
+          "multi": false,
+          "options": [
+            { "text": "If your evidence runs over into a second day, you must not discuss it with anyone, including us, until you have finished.", "correct": true, "why": "The firm's guidance reflects the standard rule that a witness must not discuss their evidence while still giving it, including over breaks and overnight." },
+            { "text": "Feel free to call me during breaks if you are unsure how to answer something.", "correct": false, "why": "This invites exactly the conversation the witness must not have." }
+          ]
+        }
+      ],
+      "rubric": "Per part: single-answer parts score 1 if correct; the multi-answer part scores (correct picks − wrong picks) / 4. Score = average of parts.",
+      "modelAnswer": "Subject naming the matter and the date. Four practical points: the link and the 30-minute arrival, the test call, the unmarked bundle with no notes or phone, and being alone (his partner cannot sit in). A clear line between familiarisation and coaching, with his request passed to Daniel. A plain warning that once his evidence begins he must not discuss it with anyone until he has finished."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Handling the late supplemental statement",
+      "instructions": "Pellham served a supplemental statement at 18:47 last night (e1, doc-2) and will ask the court for permission to rely on it. Ellen's check (doc-4) suggests the exhibit may not have been disclosed. Select **every** step you should take.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Record exactly when and how it was received (email, 18:47 on {{day:D-1}}) on the file", "correct": true, "why": "Timing may be relevant to any argument about lateness and to whether the court gives permission." },
+        { "id": "o2", "text": "Send it to Daniel, Folasade and counsel's clerk now, with Ellen's note on SA-4", "correct": true, "why": "Counsel needs to prepare the response before trial opens." },
+        { "id": "o3", "text": "Ask Ellen not to re-upload the e-bundle; keep the statement out of the bundle until the lawyers or the court decide", "correct": true, "why": "Whether it goes before the judge is the issue to be decided. Adding it now would decide it for them." },
+        { "id": "o4", "text": "Prepare a separately paginated supplemental tab, ready to add if permission is given", "correct": true, "why": "Good trial support: ready to go, but not used until instructed." },
+        { "id": "o5", "text": "Email Kerridge Hale to object on the client's behalf", "correct": false, "why": "Objecting is a decision for the fee earner and counsel. Daniel also said not to reply to Kerridge Hale." },
+        { "id": "o6", "text": "Forward it to Marek Doyle so he can prepare a rebuttal before his evidence", "correct": false, "why": "Whether and how our witnesses see the other side's evidence is for the fee earner. Sending it to Marek unilaterally risks improper preparation of his evidence." },
+        { "id": "o7", "text": "Save it in the 'Incoming – served by other side' folder, named according to the firm's convention", "correct": true, "why": "It must be easy to find tomorrow, and not confused with our own served documents." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 5, floored at 0.",
+      "modelAnswer": "Do o1, o2, o3, o4 and o7. Do not object to the other side or send the statement to our witness. Your role is to give the lawyers what they need quickly (the document, the time it was served, the possible disclosure point) and to keep the bundle untouched until a decision is made."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "A call from the witness box",
+      "instructions": "It is {{day:D+2}} at 18:30. Marek Doyle started cross-examination this afternoon and is due to continue tomorrow morning. He calls your direct line.",
+      "weight": 4,
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "Marek Doyle",
+          "text": "Hi, sorry to call late. That was brutal. Can you tell me how I did? And their barrister kept going on about duplicate SKUs. Should I bring up the migration emails tomorrow? I think they'd help.",
+          "choices": [
+            { "text": "Marek, I'm sorry, but because you're still giving evidence I can't discuss it with you at all, not how it went and not what to say tomorrow. That applies to everyone on our team. Is there anything practical I can help with, like the link or timings?", "next": "n2", "score": 2, "feedback": "Correct and kind. You explain the rule without discussing anything about the substance." },
+            { "text": "You did fine! Yes, definitely mention the migration emails. They're in the bundle at tab F.", "next": "n3", "score": 0, "feedback": "This is discussing evidence with a witness partway through it, and suggesting content. It could seriously damage the case and the firm." },
+            { "text": "I'm not sure. Let me get Daniel to call you to talk it through tonight.", "next": "n4", "score": 0, "feedback": "Passing it to Daniel doesn't solve the problem. Nobody on the team may discuss his evidence with him. Daniel needs to know about the call, but not to talk it through." }
+          ]
+        },
+        "n2": {
+          "speaker": "Marek Doyle",
+          "text": "Oh, of course, sorry, I didn't realise. Practically, my camera froze twice today. Can someone sort that before tomorrow?",
+          "choices": [
+            { "text": "Yes. I'll ask our IT team to call you tonight purely about the connection, and suggest you use a wired connection and keep the laptop on charge. I'll let Daniel know you called and that we only discussed the technical issue.", "next": "n5", "score": 2, "feedback": "Practical help is fine. Telling Daniel about the call, and what was and wasn't discussed, protects everyone." },
+            { "text": "Don't worry about it. The court will cope.", "next": "n5", "score": 1, "feedback": "You stayed within the rule, but a frozen camera risks the evidence being interrupted or adjourned. Practical support is exactly what you can give." }
+          ]
+        },
+        "n3": {
+          "speaker": "Narrator",
+          "text": "Next morning, under further cross-examination, Marek says 'my solicitors reminded me about the migration emails last night'. Opposing counsel raises it with the judge. Folasade has to explain the contact to the court, and the weight of Marek's evidence is in question.",
+          "end": true
+        },
+        "n4": {
+          "speaker": "Narrator",
+          "text": "Daniel stops you before he calls Marek: 'He's in the middle of cross-examination. None of us can talk to him about his evidence.' The risk is avoided, but only because someone else caught it.",
+          "end": true
+        },
+        "n5": {
+          "speaker": "Narrator",
+          "text": "You email Daniel and Folasade: 'Marek called at 18:30 asking about his evidence. I explained we cannot discuss it while he is still giving evidence and we did not discuss it. He reported camera freezes; IT is calling him tonight about the connection only.' Marek gives the rest of his evidence the next morning without technical problems.",
+          "end": true
+        }
+      },
+      "rubric": "Branching score = points gained / maximum along the best path (4). Full marks for refusing to discuss the evidence, offering practical help only, and reporting the call to the fee earner in writing.",
+      "modelAnswer": "Refuse kindly and clearly to discuss the evidence ('because you're still giving evidence, I can't discuss it with you'). Offer practical help only, such as the technology, timings and travel. Then tell the fee earner about the call in writing, recording what was and wasn't discussed. That note protects the witness, the client and the firm if the contact is ever questioned."
+    }
+  ],
+  "debrief": "Trial week puts every logistics skill under pressure at once. An experienced litigation assistant ranks tasks by **what could change what the judge sees tomorrow**. The late supplemental statement, and a well-meaning trainee about to re-upload the e-bundle with it inserted, come before couriers and room bookings. Fixed cut-offs (the core bundle by 18:00, transcripts by 17:00) are then planned around those.\n\nWitness support is where good intentions most often cause harm. You can and should **familiarise** a witness: explain the link, the room, the unmarked bundle, the oath, the order of questioning. You must never **coach**: no rehearsed questions, no suggested answers, no comparing notes with other witnesses. Once a witness has started their evidence, nobody on the team discusses it with them until they have finished, including overnight. When the witness rings anyway, refuse kindly, help with practical matters, and tell the fee earner in writing straight away.\n\nFinally, late documents from the other side are for the lawyers and the court to decide on. Your job is to log when they arrived, send them on immediately with anything useful (such as an exhibit that may not have been disclosed), prepare them so they can be added quickly, and leave the bundle untouched until someone with authority decides."
+}

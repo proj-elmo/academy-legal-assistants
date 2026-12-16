@@ -1,5 +1,4 @@
 ---
-
 title: Telephone message template
 summary: A structured template for taking complete, accurate telephone messages that fee earners can act on without calling you back for details.
 module: m05

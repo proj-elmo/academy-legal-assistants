@@ -1,5 +1,4 @@
 ---
-
 title: Document QA final-check checklist
 summary: A final quality assurance checklist to run on any document immediately before it is sent, filed, signed or issued.
 module: m07

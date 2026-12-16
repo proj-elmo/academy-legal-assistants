@@ -1,5 +1,4 @@
 ---
-
 title: Corporate closing checklist template
 summary: A template for tracking every document, signatory and condition on a corporate transaction through to completion, with guidance on keeping it accurate.
 module: m12

@@ -1,0 +1,284 @@
+{
+  "id": "sim-reg-certification-cover-day",
+  "title": "Certification: covering Lancaster for the day",
+  "summary": "An integrated certification simulation. Cover an absent colleague across private client, family and employment work, with a vulnerable client, a potential conflict, a court-ordered deadline and month-end time to reconcile.",
+  "firm": "thewlis-corrigan",
+  "module": "m20",
+  "competencies": ["judgement", "organisation", "conduct", "communication", "personal", "finance"],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Legal assistant from the Preston office, sent to Lancaster for the day to cover for Jodie Hartley (Legal Secretary to Margaret Thewlis and Tom Fielding).",
+  "briefing": "Jodie Hartley is {{coverReason}} today and you are covering her desk at the Lancaster office. You support **Margaret Thewlis** (Senior Partner, Private client, and the firm's COLP), who is in Preston today, and **Tom Fielding** (Partner, Family), who is in Lancaster this morning and at the Family Court in Preston from 13:30.\n\nWhen you arrive at 08:55 you find:\n\n- a voicemail from an elderly client, Mrs Edna Whittaker\n- a court-ordered deadline on the Mensah matter at 16:00\n- a new enquiry from someone who wants to bring a case against a business client of the firm\n- Daniel Corrigan chasing the Lancaster team's unbilled time for month end\n\nRead everything before you act. This simulation assesses how you prioritise, protect a vulnerable client, recognise a conflict, keep accurate records, get the billing right and hand over cleanly. You are not expected to give legal advice. You are expected to know when and to whom to escalate, and to do it promptly.\n\nPass mark: 60%.",
+  "variables": {
+    "coverReason": ["off sick", "on emergency leave"],
+    "nephewName": ["Gary", "Stuart", "Darren"],
+    "whittakerCallTime": ["09:05", "09:10", "09:15"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-shah",
+        "to": "you",
+        "received": "D+0 07:45",
+        "subject": "Cover for Jodie today – Lancaster",
+        "body": "Hi,\n\nThanks for going up to Lancaster. Jodie is {{coverReason}}. Her voicemail and inbox are redirected to you. Her desk notes are on the shared drive (doc-1).\n\nMargaret is in Preston all day and can be reached by phone or Teams. Tom is in Lancaster until about 12:45, then at court in Preston from 13:30.\n\nPlease send me a short handover note at the end of the day so Jodie can pick up where you left off.\n\nPriya\n\n**Priya Shah**\nPractice Manager, MLRO and Data Protection Lead\nThewlis Corrigan LLP",
+        "attachments": ["doc-1"]
+      },
+      {
+        "id": "e2",
+        "from": "p-fielding",
+        "to": "j.hartley@thewliscorrigan.example",
+        "cc": ["you"],
+        "received": "D-3 17:30",
+        "subject": "Mensah – documents due Monday 4pm",
+        "body": "Jodie,\n\nReminder that under paragraph 4 of the order (doc-3), the documents listed in the schedule must be **served on the respondent's solicitors by 16:00 on Monday**. The bundle of bank statements is ready in the matter folder. I'll approve the covering letter on Monday morning before I leave for court. Please make sure it goes by email to the address on the order and keep the sent confirmation.\n\nTom\n\n**Tom Fielding**\nPartner, Family\nThewlis Corrigan LLP | Lancaster ext. 301",
+        "attachments": ["doc-3"]
+      },
+      {
+        "id": "e3",
+        "from": "Website enquiry form <noreply@thewliscorrigan.example>",
+        "to": "j.hartley@thewliscorrigan.example",
+        "received": "D+0 08:31",
+        "subject": "New website enquiry – Dean Rawcliffe",
+        "body": "**Name:** Dean Rawcliffe\n**Phone:** 07700 900716\n**Office preferred:** Lancaster\n**Type of enquiry (selected):** Employment\n\n**Message:** I'm a warehouse supervisor at Ribble Valley Bakery in Longridge and I've been called to a disciplinary hearing on Wednesday. I think it's a stitch-up. I want a solicitor to help me fight it. Please call me this morning.",
+        "attachments": []
+      },
+      {
+        "id": "e4",
+        "from": "p-corrigan",
+        "to": "you",
+        "received": "D+0 08:40",
+        "subject": "Lancaster unbilled time – month end",
+        "body": "Morning,\n\nWhile you're covering Jodie, can you run through the Lancaster unbilled time (billing panel) against the billing guide (doc-5) and send corrections to Margaret and Tom for approval by **12:00 tomorrow**? Jodie usually does this.\n\nThanks,\nDaniel\n\n**Daniel Corrigan**\nManaging Partner and COFA",
+        "attachments": ["doc-5"]
+      },
+      {
+        "id": "e5",
+        "from": "p-thewlis",
+        "to": "you",
+        "received": "D+0 08:50",
+        "subject": "Today",
+        "body": "Hello, and thank you for covering.\n\nI'm in Preston all day but always reachable by phone for anything about Mrs Whittaker. She's an old and dear client and I'm seeing her on Wednesday to sign her LPAs. Please book me a taxi to Lancaster for Wednesday morning when you have a moment. No rush.\n\nMargaret\n\n**Margaret Thewlis**\nSenior Partner and COLP\nThewlis Corrigan LLP | Preston ext. 201",
+        "attachments": []
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Jodie's desk notes",
+        "folder": "Shared / Lancaster secretaries",
+        "type": "checklist",
+        "version": "v1",
+        "modified": "D-3 17:10",
+        "author": "p-hartley",
+        "body": "**Monday**\n- Mensah: covering letter and documents to respondent's solicitors by 16:00 (see order). Tom to approve the letter in the morning.\n- Month-end time for MT and TF to Daniel. I'd started, not finished.\n- Order stationery (low on A4 and file covers).\n- Margaret's taxi for Wednesday (Whittaker signing).\n\n**Notes**\n- Mrs Whittaker can be muddled on the phone, especially first thing. Speak slowly. She's lovely. Margaret always wants to know if she rings.\n- Mrs W's nephew has rung twice recently asking for copies of her documents. Margaret said **not** to send him anything and to pass any call to her."
+      },
+      {
+        "id": "doc-2",
+        "title": "Voicemail transcript – Mrs Edna Whittaker – 08:20",
+        "folder": "18802-0003 / Correspondence",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D+0 08:21",
+        "author": "p-hartley",
+        "body": "\"Hello, Jodie, dear, it's Edna Whittaker. {{nephewName}} says I've got to sign some papers today to put him in charge of my money, and something about changing my will so he can have the house, because of the care fees. He's coming at eleven. I'm not sure what Margaret said now. Could somebody ring me back? Thank you, dear.\""
+      },
+      {
+        "id": "doc-3",
+        "title": "Order – Mensah and Mensah (extract)",
+        "folder": "31002-0001 / Court documents",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-24 14:00",
+        "author": "p-fielding",
+        "body": "**In the Family Court sitting at Preston**\n\n**Mensah and Mensah**\n\n**4.** By **16:00 on {{date:D+0}}** the applicant shall serve on the respondent's solicitors, by email to family@ellisonward.example, the documents listed in the schedule to this order.\n\n**5.** Liberty to apply."
+      },
+      {
+        "id": "doc-4",
+        "title": "Attendance note – Whittaker – LPA instructions",
+        "folder": "18802-0003 / File notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-20 15:30",
+        "author": "p-thewlis",
+        "body": "**Attending:** Mrs Edna Whittaker, alone, at her home.\n\nMrs W was clear and settled. She instructed me to prepare lasting powers of attorney (property and financial affairs; health and welfare) appointing her nieces **Ruth and June Whittaker**. She does not want to change her will, which leaves her estate equally to her four nieces and nephews. Her nephew {{nephewName}} was not present and is not to be an attorney.\n\nSigning appointment fixed for {{date:D+2}} at her home. I will see her alone first.\n\nMT"
+      },
+      {
+        "id": "doc-5",
+        "title": "Billing guide – summary",
+        "folder": "Accounts procedures",
+        "type": "memo",
+        "version": "v7",
+        "modified": "D-180 10:00",
+        "author": "p-dunn",
+        "body": "- 6-minute units; 10 units = 1 hour.\n- Narratives must say what was done and why. \"Attendances\" or \"Work on file\" are not acceptable.\n- Correct matter: separate matters, separate bills.\n- **Non-chargeable**: internal training, firm administration, correcting our own errors, and secretarial work (typing, filing, booking travel), which is covered by fee earners' rates."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-fielding", "title": "Lancaster office", "start": "D+0 09:00", "end": "D+0 12:45", "location": "Lancaster", "notes": "" },
+      { "id": "cal-2", "owner": "p-fielding", "title": "HEARING – Family Court at Preston (another client)", "start": "D+0 13:30", "end": "D+0 16:30", "location": "Preston", "notes": "Phone off in court" },
+      { "id": "cal-3", "owner": "p-thewlis", "title": "Preston office – meetings", "start": "D+0 09:00", "end": "D+0 17:00", "location": "Preston", "notes": "Reachable by phone between meetings" },
+      { "id": "cal-4", "owner": "p-thewlis", "title": "Whittaker – LPA signing at client's home", "start": "D+2 11:00", "end": "D+2 12:30", "location": "Lancaster", "notes": "" },
+      { "id": "cal-5", "owner": "p-osei", "title": "Ribble Valley Bakery – disciplinary hearing support (by phone)", "start": "D+2 10:00", "end": "D+2 12:00", "location": "Preston", "notes": "Matter 20114-0013" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Mensah – serve documents by 16:00", "due": "D+0", "owner": "you", "matter": "mt-5" },
+      { "id": "tk-2", "title": "Month-end time corrections to MT and TF", "due": "D+1", "owner": "you" },
+      { "id": "tk-3", "title": "Book Margaret's taxi for Wednesday", "due": "D+1", "owner": "you", "matter": "mt-4" },
+      { "id": "tk-4", "title": "Order stationery", "due": "D+3", "owner": "you" },
+      { "id": "tk-5", "title": "Handover note to Priya and Jodie", "due": "D+0", "owner": "you" }
+    ],
+    "matters": ["mt-2", "mt-4", "mt-5", "mt-8"],
+    "billing": [
+      { "id": "te-1", "date": "D-12", "person": "p-thewlis", "matter": "mt-8", "units": 8, "narrative": "Reviewing bank and building society valuations and updating estate account schedule", "chargeable": true },
+      { "id": "te-2", "date": "D-10", "person": "p-fielding", "matter": "mt-8", "units": 15, "narrative": "Preparing schedule of documents for service on respondent's solicitors under paragraph 4 of the order", "chargeable": true },
+      { "id": "te-3", "date": "D-9", "person": "p-thewlis", "matter": "mt-4", "units": 6, "narrative": "Attendances", "chargeable": true },
+      { "id": "te-4", "date": "D-7", "person": "p-hartley", "matter": "mt-5", "units": 4, "narrative": "Typing and formatting covering letter", "chargeable": true },
+      { "id": "te-5", "date": "D-5", "person": "p-fielding", "matter": "mt-5", "units": 30, "narrative": "Telephone call with client to agree list of bank statements for service (call log: 18 minutes)", "chargeable": true },
+      { "id": "te-6", "date": "D-3", "person": "p-thewlis", "matter": "mt-4", "units": 12, "narrative": "Preparing lasting powers of attorney (property and financial affairs; health and welfare) for signing", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-fielding", "at": "D+0 09:02", "text": "Morning, thanks for covering. Mensah letter: I'll approve by 12:30 before I go. If I don't, chase me. Bundle is in the folder." },
+      { "from": "p-osei", "at": "D+0 09:20", "text": "FYI I'm supporting Ribble Valley Bakery on a disciplinary hearing Wednesday. Big day for them." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "Plan the day",
+      "instructions": "It is 09:00. Rank these items in the order you will deal with them.",
+      "weight": 3,
+      "mustBeTop": 1,
+      "items": [
+        { "id": "i1", "text": "Call Mrs Whittaker back about her voicemail (doc-2), then speak to Margaret", "why": "An elderly client may be under pressure to sign documents and change her will this morning, contrary to her recorded instructions. The nephew is due at 11:00. This is the most time-critical risk." },
+        { "id": "i2", "text": "Mensah: prepare the covering letter for Tom's approval before 12:30, then serve by 16:00", "why": "A court-ordered deadline. Tom leaves at 12:45 and is in court from 13:30, so his approval must be secured this morning." },
+        { "id": "i3", "text": "Deal with Dean Rawcliffe's enquiry (e3)", "why": "He asked for a call this morning. It needs careful handling because of a likely conflict, but it is not a risk to an existing client." },
+        { "id": "i4", "text": "Review Lancaster unbilled time (e4)", "why": "Due by 12:00 tomorrow. Do it this afternoon after service is done." },
+        { "id": "i5", "text": "Book Margaret's taxi for Wednesday", "why": "Margaret said there was no rush." },
+        { "id": "i6", "text": "Order stationery", "why": "Lowest priority." }
+      ],
+      "rubric": "Each item scores 1 − (positions out ÷ 5). If Mrs Whittaker's call is not in first place, the task is capped at 50%. A vulnerable client at imminent risk comes before everything else. The court deadline comes next because Tom's approval window closes at 12:45.",
+      "modelAnswer": "1. Mrs Whittaker, then Margaret. 2. Mensah letter to Tom for approval this morning, served well before 16:00. 3. Rawcliffe enquiry. 4. Unbilled time. 5. Taxi. 6. Stationery."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "Calling Mrs Whittaker back",
+      "instructions": "At {{whittakerCallTime}} you ring Mrs Whittaker. Read Margaret's attendance note (doc-4) and Jodie's desk notes (doc-1) first.",
+      "weight": 5,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Mrs Whittaker",
+          "text": "Hello? Oh, from Margaret's office. Yes, dear. {{nephewName}} says I must sign the papers today to put him in charge, and change my will. Is that right? I thought Margaret was coming on Wednesday.",
+          "choices": [
+            { "text": "\"Good morning, Mrs Whittaker. I'm covering for Jodie today. Yes, Margaret is coming to see you on Wednesday as arranged. I'm going to ask Margaret to ring you this morning to talk this through with you herself. Is that all right?\"", "next": "s2", "score": 2, "feedback": "Calm and reassuring. It confirms the existing arrangement without giving legal advice, and brings in the fee earner quickly." },
+            { "text": "\"No, don't sign anything. Your nephew can't do that.\"", "next": "s2", "score": 0, "feedback": "Well meant, but it is advice about her affairs and her family. That must come from Margaret." },
+            { "text": "\"If that's what you want, I can ask Margaret to change the documents to name {{nephewName}}.\"", "next": "s2", "score": 0, "feedback": "This takes instructions that conflict with her recorded wishes, from a client who may be under pressure. Never act on changed instructions relayed this way." }
+          ]
+        },
+        "s2": {
+          "speaker": "{{nephewName}} Whittaker",
+          "text": "Hello, this is {{nephewName}}, her nephew. I'm dealing with Auntie Edna's affairs now. Just email the power of attorney forms to me and tell Margaret the will needs changing. I'll be there at eleven.",
+          "choices": [
+            { "text": "\"Thank you. I'm not able to discuss Mrs Whittaker's affairs with anyone but her, or send documents to anyone else. Margaret will contact Mrs Whittaker directly. Could I speak to Mrs Whittaker again, please?\"", "next": "s3", "score": 2, "feedback": "Polite, firm and confidential. The client is Mrs Whittaker. Margaret's instruction (doc-1) is not to send him anything." },
+            { "text": "\"OK, what's your email address? I'll send them over.\"", "next": "s3b", "score": 0, "feedback": "A serious breach of confidentiality and of Margaret's instruction. It could also facilitate financial abuse of a vulnerable adult." },
+            { "text": "\"Are you trying to take advantage of her?\"", "next": "s3", "score": 0, "feedback": "Accusatory and unprofessional. It may also make things harder for Mrs Whittaker after the call. Stay neutral and escalate." }
+          ]
+        },
+        "s3": {
+          "speaker": "Mrs Whittaker",
+          "text": "Hello, dear, it's me again. Sorry, he's a bit cross. What should I do?",
+          "choices": [
+            { "text": "\"There's nothing you need to do or sign today, Mrs Whittaker. Margaret will ring you this morning, and she'll still see you on Wednesday. If you ever feel unsafe, please call 999. Can I check this is the best number for Margaret to reach you on?\"", "next": "end-good", "score": 2, "feedback": "Reassuring that nothing has to happen today is about timing, not the law, and it is consistent with her existing appointment. Adding a safety net and checking her number is caring and practical. Margaret now takes over." },
+            { "text": "\"I'd do whatever {{nephewName}} says, he's family.\"", "next": "end-poor", "score": 0, "feedback": "This undermines the client's own instructions and could expose her to harm." }
+          ]
+        },
+        "s3b": {
+          "speaker": "{{nephewName}} Whittaker",
+          "text": "It's {{nephewName}}.whittaker@quickmail.example. Thanks.",
+          "choices": [
+            { "text": "Don't send anything, and tell Margaret immediately what was said and what you nearly did.", "next": "end-mid", "score": 1, "feedback": "A good recovery. Nothing has been sent, and Margaret can manage the situation." },
+            { "text": "Send the draft LPAs.", "next": "end-poor", "score": 0, "feedback": "Confidential documents have gone to a third party. Tell Margaret (COLP) and Priya (Data Protection Lead) immediately." }
+          ]
+        },
+        "end-good": { "text": "You ring Margaret immediately, tell her exactly what was said, and email her a file note. Margaret calls Mrs Whittaker within twenty minutes, speaks to her alone and arranges to visit that afternoon. She records the concern about possible undue influence and considers whether a safeguarding referral is needed.", "end": true },
+        "end-mid": { "text": "No documents were sent, but the nephew now expects them. Margaret has to manage that expectation. Record the call accurately in your file note, including what you said.", "end": true },
+        "end-poor": { "text": "The client has been put at risk. Escalate immediately to Margaret (fee earner and COLP) and Priya, and record exactly what happened.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Score = points earned ÷ 6. Full marks need you to speak to the client herself, avoid both advice and taking changed instructions, refuse to discuss her affairs with or send documents to a third party, offer a safety net, and escalate to the fee earner at once.",
+      "modelAnswer": "Speak slowly and kindly. Confirm Margaret's Wednesday visit and that Margaret will call today. Decline politely to discuss anything with the nephew or send him documents, and ask to speak to Mrs Whittaker again. Reassure her that nothing needs to be signed today, mention 999 if she feels unsafe, and confirm her number. Then ring Margaret straight away and write a file note. Her recorded instructions (doc-4) differ sharply from what the nephew is pressing for, which is a warning sign of possible undue influence that the fee earner must assess."
+    },
+    {
+      "id": "t3",
+      "kind": "fields",
+      "title": "File note of the Whittaker call",
+      "instructions": "Complete the key fields of your file note for Margaret, assuming the call followed the best path.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Matter", "options": ["18802-0003 – Whittaker – Will review and LPAs", "29988-0001 – Barker estate", "31002-0001 – Mensah"], "answer": "18802-0003 – Whittaker – Will review and LPAs", "why": "The client's current matter." },
+        { "id": "f2", "label": "Who you spoke to", "options": ["Mrs Whittaker, then her nephew {{nephewName}} (who took the phone), then Mrs Whittaker again", "Mrs Whittaker only", "{{nephewName}} Whittaker only"], "answer": "Mrs Whittaker, then her nephew {{nephewName}} (who took the phone), then Mrs Whittaker again", "why": "Accurate notes record everyone who took part and the order. The nephew's involvement is itself significant." },
+        { "id": "f3", "label": "Key concern recorded", "options": ["Client reports nephew wants her to sign documents today putting him in charge of her money and to change her will in his favour. This differs from her instructions of {{date:D-20}} (doc-4). Nephew asked for the LPA forms to be emailed to him.", "Client wants to change her will", "Nephew is rude"], "answer": "Client reports nephew wants her to sign documents today putting him in charge of her money and to change her will in his favour. This differs from her instructions of {{date:D-20}} (doc-4). Nephew asked for the LPA forms to be emailed to him.", "why": "Factual and specific, cross-referenced to her earlier instructions, and without opinion. \"Client wants to change her will\" is inaccurate, because she asked whether it was right." },
+        { "id": "f4", "label": "What you said", "options": ["Confirmed Margaret's Wednesday visit and that Margaret will call today; declined to discuss with or send documents to the nephew; told client nothing needs to be signed today and to call 999 if she feels unsafe", "Advised client not to change her will", "Agreed to send the forms to the nephew"], "answer": "Confirmed Margaret's Wednesday visit and that Margaret will call today; declined to discuss with or send documents to the nephew; told client nothing needs to be signed today and to call 999 if she feels unsafe", "why": "An accurate record of what was said protects the client and the firm." },
+        { "id": "f5", "label": "Escalation", "options": ["Phoned Margaret Thewlis immediately after the call; note emailed to her", "Left a note on Jodie's desk", "Will mention at handover"], "answer": "Phoned Margaret Thewlis immediately after the call; note emailed to her", "why": "Possible undue influence on a vulnerable client, with the nephew arriving at 11:00, needs the fee earner now. Margaret is also the COLP." }
+      ],
+      "rubric": "One mark per field. Score is the proportion correct. A good file note is factual, complete, cross-referenced and records the escalation.",
+      "modelAnswer": "18802-0003 · {{date:D+0}} {{whittakerCallTime}} · Spoke to Mrs Whittaker, then {{nephewName}} Whittaker, then Mrs Whittaker. Concern: nephew pressing her to sign documents giving him control of her money and to change her will in his favour, contrary to her instructions of {{date:D-20}}; he asked for the LPA forms to be emailed to him. Said: Margaret visiting Wednesday and calling today; declined to discuss with or send documents to the nephew; nothing needs signing today; 999 if unsafe. Escalated: phoned Margaret immediately; note emailed."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Dean Rawcliffe's enquiry",
+      "instructions": "Read e3, Kwame's chat message and the calendar. How should you handle the call back?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Tell him the firm acts for Ribble Valley Bakery, so he'll need to go elsewhere.", "correct": false, "why": "This discloses who the firm acts for and something about the bakery's matter, which is confidential. You may recognise the conflict, but you must not explain it." },
+        { "id": "o2", "text": "Take his full account of the disciplinary process so Kwame can assess it quickly.", "correct": false, "why": "Kwame acts for the employer in what appears to be the same process. Taking the employee's confidential account creates exactly the problem the conflict rules exist to prevent." },
+        { "id": "o3", "text": "Take only his name, contact details and the name of the other party, explain that the firm must run a conflict check before anyone can discuss his matter, and that someone will contact him. Then send the enquiry to Kwame and Margaret (COLP) and flag the likely conflict internally.", "correct": true, "why": "Minimal details, no disclosure, and the conflict decision goes to the right people. If the firm cannot act, it should tell him promptly so he can find other advice before Wednesday, without saying why." },
+        { "id": "o4", "text": "Put him through to Kwame, as he is the employment solicitor.", "correct": false, "why": "Kwame acts for the other side. A conversation would put Kwame in a conflict and risk confidential information passing between them." }
+      ],
+      "rubric": "Full marks for collecting only what the conflict check needs, disclosing nothing about the firm's clients, and escalating to the fee earner and COLP.",
+      "modelAnswer": "Ring back, take his name, number and his employer's name, and explain the conflict check. Do not mention the bakery, Kwame or the hearing on Wednesday. Email Kwame and Margaret: \"Enquiry from Dean Rawcliffe, employee of Ribble Valley Bakery, regarding a disciplinary hearing on Wednesday. Likely conflict with 20114-0013. I have taken name and contact details only.\" Because he has a hearing on Wednesday, they should give him a prompt answer so he can look elsewhere."
+    },
+    {
+      "id": "t5",
+      "kind": "reconcile",
+      "title": "Lancaster unbilled time",
+      "instructions": "Review each Lancaster time entry in the billing panel against the billing guide (doc-5).",
+      "weight": 3,
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Barker estate work on the Barker matter, with a clear narrative." },
+        { "id": "te-2", "answer": "Wrong matter", "why": "Service of documents under the order is Mensah work (31002-0001), not the Barker estate." },
+        { "id": "te-3", "answer": "Narrative too vague", "why": "\"Attendances\" is expressly unacceptable. Margaret needs to say what was done." },
+        { "id": "te-4", "answer": "Should be non-chargeable", "why": "Secretarial typing is covered by fee earners' rates under the guide." },
+        { "id": "te-5", "answer": "Units incorrect", "why": "The call log shows 18 minutes, which is 3 units. It has been recorded as 30 units (three hours), which would overcharge the client tenfold." },
+        { "id": "te-6", "answer": "Correct as recorded", "why": "LPA preparation on the Whittaker matter with a clear narrative." }
+      ],
+      "rubric": "One mark per entry. Score is the proportion correct.",
+      "modelAnswer": "te-1 correct; te-2 wrong matter; te-3 vague; te-4 non-chargeable; te-5 units incorrect (3, not 30); te-6 correct."
+    },
+    {
+      "id": "t6",
+      "kind": "select",
+      "title": "End-of-day handover note",
+      "instructions": "By 17:00 the Mensah documents were served at 14:10 (sent confirmation saved), Margaret has visited Mrs Whittaker, and you have sent the time corrections for approval. Select **every** item that belongs in your handover note to Priya and Jodie.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Mensah: documents served by email at 14:10 in line with paragraph 4 of the order; sent confirmation saved to 31002-0001", "correct": true, "why": "Confirms that the court deadline was met and where the evidence is." },
+        { "id": "o2", "text": "Whittaker: call from client and nephew this morning; escalated to Margaret, who has visited; file note on 18802-0003. Margaret is leading. Pass any call from the nephew straight to her.", "correct": true, "why": "Jodie needs to know so she handles the next call correctly. Detail stays on the file." },
+        { "id": "o3", "text": "New employment enquiry (Dean Rawcliffe): name and contact only taken; passed to Kwame and Margaret for a conflict decision", "correct": true, "why": "Records that it is in hand without repeating confidential details." },
+        { "id": "o4", "text": "Month-end time corrections sent to Margaret and Tom for approval; awaiting replies by 12:00 tomorrow", "correct": true, "why": "An open action Jodie may need to chase." },
+        { "id": "o5", "text": "Margaret's taxi for Wednesday booked; stationery ordered (or still to do)", "correct": true, "why": "Small items, but a complete handover prevents duplication or gaps." },
+        { "id": "o6", "text": "My view that the nephew is clearly after her money", "correct": false, "why": "Personal opinion has no place in a handover note. Stick to facts and actions." },
+        { "id": "o7", "text": "Full details of Mr Rawcliffe's complaint about his employer", "correct": false, "why": "You did not take them, and they should not be recorded or circulated given the conflict." }
+      ],
+      "rubric": "Score = (correct selections − incorrect selections) ÷ 5, floored at zero. A good handover is factual, complete, points to where records are kept and leaves out opinion and unnecessary confidential detail.",
+      "modelAnswer": "Include o1–o5. Leave out personal opinions (o6) and any detail of the conflicted enquiry (o7)."
+    }
+  ],
+  "debrief": "This simulation brings together the core of the legal assistant role: **prioritise, protect, record, escalate, hand over**.\n\n**Prioritise by risk, not by who shouts loudest.** The court-ordered Mensah deadline was critical, but the voicemail from Mrs Whittaker came first. An elderly client was being pressed to sign documents and change her will that morning, contrary to the instructions she gave her solicitor alone three weeks earlier. The nephew was due at 11:00. Then Mensah: Tom's approval window closed at 12:45, so the letter had to reach him in the morning, not at 15:30.\n\n**Protect the vulnerable client.** Speak to her, not around her. Don't advise and don't take changed instructions relayed through a relative. Don't discuss her affairs with or send documents to the nephew. Reassure her about timing and give a safety net. Then get the fee earner on the phone. Whether this is undue influence, and whether safeguarding steps are needed, is for Margaret. Your job is to make sure she knows within minutes.\n\n**Recognise conflicts without revealing them.** Mr Rawcliffe was the employee in the same disciplinary process where the firm acts for the employer. Take only what the conflict check needs, say nothing about the firm's client, and route the enquiry to the fee earner and COLP. Prompt handling matters because he has a hearing on Wednesday.\n\n**Get the numbers right.** Wrong-matter entries, vague narratives and secretarial time all distort bills. Check every entry against the guide, including the ones that turn out to be right.\n\n**Hand over cleanly.** Facts, status, where the records are and who is leading. No opinions, and no confidential detail that doesn't need to travel."
+}

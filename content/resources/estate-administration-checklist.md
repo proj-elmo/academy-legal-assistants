@@ -1,5 +1,4 @@
 ---
-
 title: Estate administration checklist
 summary: An administrative checklist for supporting the administration of an estate, from first contact with the family to final distribution.
 module: m15

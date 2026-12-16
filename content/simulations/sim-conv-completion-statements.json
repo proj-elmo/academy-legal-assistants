@@ -1,0 +1,239 @@
+{
+  "id": "sim-conv-completion-statements",
+  "title": "Linked sale and purchase: completion statements and time reconciliation",
+  "summary": "Sort sale and purchase items onto the right completion statements, check the figures the client must send, review time entries before billing, and spot a third-party funds request.",
+  "firm": "quillfield-property",
+  "module": "m10",
+  "competencies": ["finance", "transactions", "compliance", "documents"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Conveyancing assistant to Kwame Osei (Senior Conveyancing Executive), preparing completion figures and bills with Margaret Fenwick (Cashier).",
+  "briefing": "Chiamaka Okonjo is selling **31 Beaumont Avenue** (23881-001) and buying **9 Larkspur Way** (23881-002), both completing on **{{day:D+4}}**. Contracts were exchanged last week. Kwame wants the completion statements, the bills and the client's final figure ready by tomorrow so that Chiamaka can send her balance in good time. Firm policy is that a client's funds must be cleared the working day before completion.\n\nYour tasks: put every money item on the right statement (or neither), check the key figures, review the time recorded on both matters before the bills are produced, and deal with an unexpected request from Chiamaka about who will pay.\n\nYou are not signing anything off. Kwame approves the statements and bills, and Margaret controls client account. Accuracy is still yours: a wrong figure on a completion statement can delay a whole chain.",
+  "variables": {
+    "agentName": ["Beaumont & Hale Estate Agents", "Northgate Homes", "Rowan Street Property"],
+    "brotherName": ["Emeka", "Chidi", "Obinna"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-osei",
+        "to": "you",
+        "cc": ["p-fenwick"],
+        "received": "D+0 08:20",
+        "subject": "Okonjo 23881-001/002 – completion figures and bills",
+        "body": "Hi,\n\nCompletion on both is {{day:D+4}}. Please:\n\n1. Sort out what goes on the sale statement and what goes on the purchase statement (drafts and schedule attached).\n2. Check the figures. I want the net sale proceeds and Chiamaka's final balance right first time.\n3. Review the time on both matters before Margaret runs the bills. Our client care letter says photocopying and postage are included in our fee.\n\nSDLT is £11,000 on my calculation using HMRC's calculator (file note on the purchase file).\n\nKwame\n\n**Kwame Osei** | Senior Conveyancing Executive | ext. 221",
+        "attachments": ["doc-1", "doc-2", "doc-3"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Harbourne Bank plc <redemptions@harbournebank.example>",
+        "to": "p-osei",
+        "cc": [],
+        "received": "D-1 11:00",
+        "subject": "Redemption statement – C Okonjo – 31 Beaumont Avenue",
+        "body": "Dear Sirs,\n\nThe amount required to redeem the above mortgage on {{date:D+4}} is **£142,380.55**, including interest to that date. Please quote the mortgage account number as the payment reference.\n\nHarbourne Bank plc – Redemptions",
+        "attachments": ["doc-4"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "{{agentName}} <accounts@agentoffice.example>",
+        "to": "p-osei",
+        "cc": [],
+        "received": "D-2 15:30",
+        "subject": "Commission invoice – 31 Beaumont Avenue",
+        "body": "Please find attached our invoice for £4,536.00 including VAT, in line with Ms Okonjo's signed agency agreement, to be paid from the sale proceeds on completion.\n\nAccounts Team\n{{agentName}}",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "Chiamaka Okonjo <chiamaka.okonjo@mailbox.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:05",
+        "subject": "Paying the balance",
+        "body": "Hi,\n\nCould you let me know the final amount as soon as you can? My brother {{brotherName}} is going to send most of it from his account, because my savings are tied up for another month. He's said he'll lend it to me until then. Can he just transfer it straight to you?\n\nThanks,\nChiamaka (on nights this week, so email is best)",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e5",
+        "from": "p-fenwick",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:45",
+        "subject": "RE: Okonjo – money on account",
+        "body": "For your figures: we hold £300.00 on account on the purchase matter (searches were paid from the office account and recharged). The £31,500 deposit received on the sale was used, with Chiamaka's written authority, towards the £42,000 purchase deposit at exchange, and she sent the other £10,500 herself.\n\nMargaret\n\n**Margaret Fenwick** | Cashier and Accounts Manager | ext. 250",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Sale completion statement – 31 Beaumont Avenue – draft",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-1 17:00",
+        "author": "p-osei",
+        "body": "Sale price £315,000.00\nLess deposit received on exchange and applied to purchase deposit £31,500.00\nBalance due from buyer's solicitors on completion £283,500.00\nLess redemption – Harbourne Bank plc £142,380.55\nLess estate agent's commission (incl. VAT) £4,536.00\nLess our costs on sale (incl. VAT) £1,140.00\nLess sale disbursements per schedule £27.60\n**Net sale proceeds applied to purchase: [to be checked]**"
+      },
+      {
+        "id": "doc-2",
+        "title": "Purchase completion statement – 9 Larkspur Way – draft",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-1 17:10",
+        "author": "p-osei",
+        "body": "Purchase price £420,000.00\nLess deposit paid on exchange £42,000.00\nBalance due on completion £378,000.00\nLess mortgage advance – Northfold Building Society £160,000.00\nAdd Stamp Duty Land Tax £11,000.00\nAdd our costs on purchase (incl. VAT) £1,380.00\nAdd purchase disbursements per schedule £587.40\n**Total required for purchase: [to be checked]**\nLess net sale proceeds\nLess held on account\n**Balance required from client: [to be checked]**"
+      },
+      {
+        "id": "doc-3",
+        "title": "Disbursements and payments schedule – Okonjo",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-1 16:40",
+        "author": "p-taylor",
+        "body": "Items to be allocated:\n- Harbourne Bank redemption\n- Estate agent's commission\n- Northfold mortgage advance\n- SDLT\n- HM Land Registry registration fee (purchase)\n- Local, drainage and environmental search fees (purchase)\n- Official copies of Beaumont Avenue title for the sale contract pack\n- Bankruptcy search against client (Northfold requirement)\n- Deposit paid on purchase at exchange\n- Removal company invoice (client forwarded it to us)\n- Buildings insurance premium for Larkspur Way\n- Photocopying and postage"
+      },
+      {
+        "id": "doc-4",
+        "title": "Harbourne Bank redemption statement",
+        "folder": "06 Completion and accounts",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-1 11:00",
+        "author": "Harbourne Bank plc",
+        "body": "Redemption figure for {{date:D+4}}: £142,380.55. Daily interest after that date: £19.42. Payment by same-day transfer to the bank's redemption account quoting the mortgage account number."
+      },
+      {
+        "id": "doc-5",
+        "title": "Telephone log – K Osei – extract",
+        "folder": "System reports",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 07:00",
+        "author": "Telephony system",
+        "body": "{{date:D-3}} 10:14 – outgoing – Harbourne Bank redemptions – duration 5 min 40 s\n{{date:D-3}} 15:02 – incoming – Chiamaka Okonjo – duration 11 min 05 s"
+      },
+      {
+        "id": "doc-6",
+        "title": "Client account and third-party funds policy (extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v3",
+        "modified": "D-90",
+        "author": "p-hartigan",
+        "body": "1. Completion funds from clients must be cleared in client account by 12 noon on the working day before completion.\n2. Money from anyone other than the client (including family members) is not accepted until the fee earner has approved it and the MLRO has cleared the source of funds and the payer's identity. Where the money is a loan, the fee earner must consider the lender's instructions.\n3. Disbursements are paid from client account only against an invoice or redemption statement and only for the matter they relate to.\n4. Payments the client makes direct to their own suppliers (removals, insurance) do not pass through our client account."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-osei", "title": "Okonjo – completion (sale and purchase)", "start": "D+4 12:00", "end": "D+4 14:00", "location": "Leicester office", "notes": "Five-link chain" },
+      { "id": "cal-2", "owner": "p-fenwick", "title": "Billing run", "start": "D+1 15:00", "end": "D+1 16:00", "location": "Accounts", "notes": "Okonjo bills to be approved by KO" },
+      { "id": "cal-3", "owner": "you", "title": "Send Chiamaka final figures", "start": "D+1 10:00", "end": "D+1 10:15", "location": "", "notes": "Client's cleared funds needed by {{day:D+3}} noon" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Allocate items to sale and purchase statements", "due": "D+0", "owner": "you", "matter": "mt-okonjo-pur", "notes": "" },
+      { "id": "tk-2", "title": "Pre-bill time review – both matters", "due": "D+1", "owner": "you", "matter": "mt-okonjo-sale", "notes": "Before billing run" }
+    ],
+    "matters": ["mt-okonjo-sale", "mt-okonjo-pur"],
+    "billing": [
+      { "id": "te-1", "date": "D-5", "person": "p-osei", "matter": "mt-okonjo-pur", "units": 3, "narrative": "Reviewing Northfold mortgage offer and special conditions; noting conditions for report", "chargeable": true },
+      { "id": "te-2", "date": "D-5", "person": "p-osei", "matter": "mt-okonjo-sale", "units": 2, "narrative": "Reviewing local search results for 9 Larkspur Way", "chargeable": true },
+      { "id": "te-3", "date": "D-4", "person": "p-novak", "matter": "mt-okonjo-sale", "units": 1, "narrative": "Work on file", "chargeable": true },
+      { "id": "te-4", "date": "D-4", "person": "p-taylor", "matter": "mt-okonjo-pur", "units": 4, "narrative": "Re-doing purchase completion statement after my arithmetic error in first draft", "chargeable": true },
+      { "id": "te-5", "date": "D-3", "person": "p-osei", "matter": "mt-okonjo-sale", "units": 10, "narrative": "Telephone call with Harbourne Bank requesting redemption statement for completion date", "chargeable": true },
+      { "id": "te-6", "date": "D-3", "person": "p-osei", "matter": "mt-okonjo-sale", "units": 2, "narrative": "Drafting TR1 and sending to buyer's solicitors for approval", "chargeable": true },
+      { "id": "te-7", "date": "D-2", "person": "p-taylor", "matter": "mt-okonjo-pur", "units": 5, "narrative": "Attending firm training on new case management system", "chargeable": true },
+      { "id": "te-8", "date": "D-2", "person": "p-osei", "matter": "mt-okonjo-pur", "units": 2, "narrative": "Calculating SDLT using HMRC calculator and preparing file note", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 09:02", "text": "Shout if anything on the schedule isn't ours to pay. I won't pay anything from client account without an invoice." },
+      { "from": "p-osei", "at": "D+0 09:20", "text": "Chain update: all five links confirmed for {{day:D+4}}. No room for a late balance." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "Which statement does each item belong on?",
+      "instructions": "Allocate each item in the schedule (doc-3) to the sale statement, the purchase statement, or neither (not handled through our client account). Use doc-6.",
+      "weight": 3,
+      "categories": ["Sale completion statement", "Purchase completion statement", "Neither – not paid through our client account"],
+      "items": [
+        { "id": "i1", "text": "Harbourne Bank redemption (£142,380.55)", "category": "Sale completion statement", "why": "The existing mortgage on the property being sold is paid off from the sale proceeds." },
+        { "id": "i2", "text": "Estate agent's commission (£4,536.00)", "category": "Sale completion statement", "why": "Paid from the sale proceeds on the client's signed authority (e3)." },
+        { "id": "i3", "text": "Official copies of the Beaumont Avenue title for the contract pack", "category": "Sale completion statement", "why": "A disbursement incurred on the sale." },
+        { "id": "i4", "text": "Northfold mortgage advance (£160,000)", "category": "Purchase completion statement", "why": "The new lender's advance funds the purchase." },
+        { "id": "i5", "text": "Stamp Duty Land Tax (£11,000)", "category": "Purchase completion statement", "why": "SDLT is the buyer's liability on the purchase." },
+        { "id": "i6", "text": "HM Land Registry registration fee", "category": "Purchase completion statement", "why": "Paid on registering the purchase and new mortgage." },
+        { "id": "i7", "text": "Local, drainage and environmental search fees", "category": "Purchase completion statement", "why": "Purchase searches." },
+        { "id": "i8", "text": "Bankruptcy search against the client", "category": "Purchase completion statement", "why": "A pre-completion search required by the lender on the purchase." },
+        { "id": "i9", "text": "Deposit paid on the purchase at exchange (£42,000)", "category": "Purchase completion statement", "why": "Shown as a credit against the purchase price." },
+        { "id": "i10", "text": "Removal company invoice", "category": "Neither – not paid through our client account", "why": "Paid by the client direct to her supplier (doc-6 §4)." },
+        { "id": "i11", "text": "Buildings insurance premium for Larkspur Way", "category": "Neither – not paid through our client account", "why": "Arranged and paid by the client (doc-6 §4)." },
+        { "id": "i12", "text": "Photocopying and postage", "category": "Neither – not paid through our client account", "why": "Included in the fee under the client care letter (e1), so not charged separately." }
+      ],
+      "rubric": "One mark per correct item (12). Score = proportion correct.",
+      "modelAnswer": "Sale: redemption, agent's commission, official copies. Purchase: advance, SDLT, HMLR fee, searches, bankruptcy search, deposit. Neither: removals, insurance, photocopying and postage."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Check the key figures",
+      "instructions": "Work out the missing figures from doc-1, doc-2 and Margaret's email (e5). Show your working on scrap paper. Pick the correct figure for each field.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Net sale proceeds applied to purchase", "options": ["£166,915.85", "£135,415.85", "£139,951.85"], "answer": "£135,415.85", "why": "£283,500.00 − £142,380.55 − £4,536.00 − £1,140.00 − £27.60 = £135,415.85. £166,915.85 forgets that the £31,500 deposit has already been received and used. £139,951.85 leaves out the agent's commission." },
+        { "id": "f2", "label": "Total required for purchase", "options": ["£218,000.00", "£230,967.40", "£241,967.40"], "answer": "£230,967.40", "why": "£378,000 − £160,000 = £218,000, then add SDLT £11,000, costs £1,380 and disbursements £587.40." },
+        { "id": "f3", "label": "Balance required from client", "options": ["£95,551.55", "£95,251.55", "£64,051.55"], "answer": "£95,251.55", "why": "£230,967.40 − £135,415.85 = £95,551.55, less £300 held on account = £95,251.55." },
+        { "id": "f4", "label": "Client's funds must be cleared by", "options": ["12 noon on {{date:D+3}}", "12 noon on {{date:D+4}}", "17:00 on {{date:D+4}}"], "answer": "12 noon on {{date:D+3}}", "why": "Policy (doc-6 §1): noon on the working day before completion." }
+      ],
+      "rubric": "One mark per correct field (4). Score = proportion correct.",
+      "modelAnswer": "Net sale proceeds £135,415.85. Purchase total £230,967.40. Balance £95,251.55. Cleared by noon on {{date:D+3}}."
+    },
+    {
+      "id": "t3",
+      "kind": "reconcile",
+      "title": "Pre-bill review of time entries",
+      "instructions": "Review te-1 to te-8 in the billing panel against the telephone log (doc-5), Kwame's note in e1 and the matter titles. Choose the right action for each entry.",
+      "weight": 3,
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Mortgage offer work belongs on the purchase, with a clear narrative." },
+        { "id": "te-2", "answer": "Wrong matter", "why": "Larkspur Way is the purchase (23881-002), not the sale." },
+        { "id": "te-3", "answer": "Narrative too vague", "why": "'Work on file' tells the client nothing. Ask Ewa what was done." },
+        { "id": "te-4", "answer": "Should be non-chargeable", "why": "Fixing the firm's own error should not be charged to the client." },
+        { "id": "te-5", "answer": "Units incorrect", "why": "The call lasted 5 min 40 s (doc-5), so 1 unit, not 10." },
+        { "id": "te-6", "answer": "Correct as recorded", "why": "Drafting the TR1 is sale work." },
+        { "id": "te-7", "answer": "Should be non-chargeable", "why": "Internal training is not work for the client." },
+        { "id": "te-8", "answer": "Correct as recorded", "why": "SDLT calculation is purchase work and Kwame did it (e1)." }
+      ],
+      "rubric": "One mark per correct entry (8). Score = proportion correct.",
+      "modelAnswer": "te-1, te-6 and te-8 are correct. te-2 is on the wrong matter. te-3 is too vague. te-4 and te-7 should be non-chargeable. te-5 has the wrong units (1, not 10)."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "The brother's money",
+      "instructions": "Chiamaka asks whether her brother {{brotherName}} can send most of the balance as a loan from his account (e4). What should you do?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Reply 'yes, of course' and send him the firm's bank details", "correct": false, "why": "Third-party money cannot be accepted without fee earner approval and MLRO clearance (doc-6 §2)." },
+        { "id": "o2", "text": "Tell Kwame today. Third-party funds need his approval and MLRO clearance of the payer's identity and source of funds, and because it's a loan he needs to consider Northfold's instructions. Send Chiamaka a holding reply saying Kwame will confirm what's needed", "correct": true, "why": "This follows the policy, gets the decision to the right people early given the tight timetable, and keeps the client informed without promising anything." },
+        { "id": "o3", "text": "Tell Chiamaka to have her brother pay the money into her own account first and then send it to us, so it comes from her", "correct": false, "why": "This disguises the true source of funds. Never suggest routing money to avoid checks." },
+        { "id": "o4", "text": "Decline: tell Chiamaka the firm never accepts money from family members", "correct": false, "why": "Not accurate. It may be acceptable after checks. The decision is Kwame's and the MLRO's, not yours." }
+      ],
+      "rubric": "Single best answer: 1 mark for o2.",
+      "modelAnswer": "o2. Escalate today with the reasons, and send a neutral holding reply."
+    }
+  ],
+  "debrief": "A linked sale and purchase lives or dies on its figures. Separate statements keep the logic clear. The sale statement turns the price into net proceeds after redemption, agent's commission and sale costs. The purchase statement shows what is needed after the deposit and advance, plus SDLT, costs and disbursements. The client's balance is the gap between the two, less anything held on account. The usual traps are counting a deposit twice and forgetting money already held, and both appeared as wrong answers here.\n\nNot everything a client forwards belongs in client account. Removals and insurance are the client's own contracts, and overheads included in the fee are never recharged. Margaret's rule of 'no invoice, no payment' protects client money.\n\nThe pre-bill review is about fairness and clarity. Time on the wrong matter misstates both bills, vague narratives invite challenges, the firm's own mistakes and training are not chargeable, and units must match the evidence.\n\nFinally, the brother's loan. Family help is common and may be fine, but money from a third party, especially a loan on a mortgaged purchase, needs the fee earner's and MLRO's approval and may need reporting to the lender. With completion on {{day:D+4}}, raising it on Monday rather than Thursday is what keeps the chain together."
+}
