@@ -36,7 +36,14 @@ To redeploy after changes, run the second command again; the secret persists.
 
 R2 is optional on preview. Without it, profile photo uploads are switched off and certificate PDFs are generated on every request instead of cached. To bind R2, enable it in the dashboard and deploy with `PREVIEW_R2=1`.
 
-Some networks swap the authorization header for Cloudflare's static-asset upload, which makes that step fail with 401. In that case, run `astro build --mode preview`, then `node scripts/preview-inline-assets.mjs`, and deploy `bundle/preview-entry.mjs` with Wrangler. That packs the static files into the Worker itself, for about 2.7 MB compressed. This is how the current preview was deployed. To remove the preview, delete the Worker, the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
+Some networks swap the authorization header for Cloudflare's static-asset upload, which makes that step fail with 401. In that case, deploy the preview as two Workers, which is how the current preview is deployed:
+
+1. `ADMIN_EMAILS=admin@example.com npx astro build --mode preview`
+2. `node scripts/preview-inline-assets.mjs`: writes a static Worker (`.cloudflare/preview-static/`, about 0.6 MB compressed, holding CSS, JS, fonts and images) and an app entry (`bundle/preview-entry.mjs`) that forwards asset paths to it.
+3. `PREVIEW_D1_ID=<ala-db-preview id> node scripts/preview-wrangler.mjs`: writes `.cloudflare/wrangler.preview-static.json` and `.cloudflare/wrangler.preview-app.json`. The app config binds the static Worker as `STATIC`.
+4. `npx wrangler deploy -c .cloudflare/wrangler.preview-static.json`, then `npx wrangler deploy -c .cloudflare/wrangler.preview-app.json`.
+
+Splitting keeps each Worker under the free plan's 3 MB limit now that the CPD library is in the app. Production should use the normal asset upload, where it works, on Workers Paid. To remove the preview, delete both Workers (`academy-legal-assistants-preview` and `academy-legal-assistants-preview-static`), the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
 
 ## 1. Prerequisites
 
