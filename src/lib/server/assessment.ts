@@ -17,7 +17,7 @@ import { getMemberStatus } from "./status";
  * server-side (with a short network grace period).
  */
 
-export type AssessmentKind = "module" | "exam" | "revalidation" | "revision";
+export type AssessmentKind = "module" | "exam" | "revalidation" | "revision" | "cpd";
 
 interface PaperItem { id: string; opts?: string[]; targets?: string[] }
 interface Paper { items: PaperItem[]; minutes?: number; title: string }
@@ -82,6 +82,7 @@ export async function examEligibility(userId: string) {
   if (!p.allAssessmentsPassed) reasons.push(`Pass all ${MODULES.length} graded module assessments (${p.assessmentsPassed} passed so far).`);
   if (p.certSimsPassed < p.certSimsTotal) reasons.push(`Pass every certification simulation (${p.certSimsPassed} of ${p.certSimsTotal} passed).`);
   if (st.certificate) reasons.push("You are already certified.");
+  if (!st.certificate && st.enrolled && (await import("./payments").then((m) => m.instalmentArrears(userId)))) reasons.push("Bring your instalment payments up to date. You can keep learning in the meantime.");
   const exams = await all<{ started_at: number; submitted_at: number | null; passed: number | null; status: string }>("SELECT started_at, submitted_at, passed, status FROM assessments WHERE user_id = ? AND kind = 'exam' ORDER BY started_at DESC", userId);
   const lastFail = exams.find((e) => e.status === "submitted" && !e.passed);
   let availableAt: number | null = null;
@@ -145,6 +146,14 @@ export async function startAssessment(userId: string, kind: AssessmentKind, ref:
     questions = shuffle(stratifiedDraw(pool, s.revalidation.questionCount, rnd, await seenIds(userId, ["revalidation"])), rnd);
     minutes = s.revalidation.minutes;
     title = "Annual professional knowledge reassessment";
+  } else if (kind === "cpd") {
+    // CPD unit assessment: drawn from the unit's own bank, untimed, server-marked, retakes allowed.
+    const { getEnabledCpdUnit } = await import("./cpd");
+    const unit = await getEnabledCpdUnit(ref ?? "");
+    if (!unit) throw new Error("Unknown CPD unit");
+    const pool = unit.questions.filter((q) => !off.has(q.id)).map((q) => ({ ...q, pools: ["assessment" as const] }));
+    questions = shuffle(stratifiedDraw(pool, s.cpd.questionCount, rnd, await seenIds(userId, ["cpd"])), rnd);
+    title = `CPD assessment — ${unit.title}`;
   }
   if (!questions.length) throw new Error("No questions available for this assessment.");
   const paper: Paper = { items: questions.map((q) => present(q, rnd)), minutes, title };
@@ -218,7 +227,7 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
   const s = await getSettings();
   const paper = parseJson<Paper>(row.paper_json, { items: [], title: "" });
   const answers = parseJson<Record<string, string[]>>(row.answers_json, {});
-  const passMark = row.kind === "module" ? s.assessment.modulePassPercent : row.kind === "exam" ? s.assessment.examPassPercent : s.revalidation.passPercent;
+  const passMark = row.kind === "module" ? s.assessment.modulePassPercent : row.kind === "exam" ? s.assessment.examPassPercent : row.kind === "cpd" ? s.cpd.passPercent : s.revalidation.passPercent;
   const comp = new Map<string, { correct: number; total: number }>();
   const mods = new Map<string, { correct: number; total: number }>();
   const review: NonNullable<Report["review"]> = [];
@@ -238,8 +247,8 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
       mods.set(q.module, m);
     }
     await recordAttempt(userId, q, ok, context);
-    // Module assessments show a full review; exam and revalidation papers stay confidential.
-    if (row.kind === "module") review.push({ id: q.id, stem: q.stem, correct: ok, explanation: q.explanation, given: answers[q.id] ?? [], answer: q.answer, options: q.options, targets: q.targets, format: q.format });
+    // Module and CPD assessments show a full review after submission; exam and revalidation papers stay confidential.
+    if (row.kind === "module" || row.kind === "cpd") review.push({ id: q.id, stem: q.stem, correct: ok, explanation: q.explanation, given: answers[q.id] ?? [], answer: q.answer, options: q.options, targets: q.targets, format: q.format });
   }
   const total = paper.items.length;
   const score = total ? correct / total : 0;
@@ -248,7 +257,7 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
   const report: Report = {
     correct, total, score, passMark, passed, competencies,
     modules: [...mods.entries()].map(([id, v]) => ({ id, title: moduleById(id)?.title ?? id, ...v })),
-    review: row.kind === "module" ? review : undefined,
+    review: row.kind === "module" || row.kind === "cpd" ? review : undefined,
     revision: competencies.filter((c) => c.correct / c.total < passMark / 100).map((c) => ({ competency: c.id, label: c.label })),
     timedOut,
   };
@@ -267,11 +276,11 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
       await issueCertificate(userId, id, score);
     }
   }
-  if (row.kind === "revalidation") {
-    const { completeRevalidation } = await import("./revalidation");
-    await completeRevalidation(userId, id);
+  if (row.kind === "cpd") {
+    const { recordCpdResult } = await import("./cpd");
+    await recordCpdResult(userId, id);
   }
-  if (row.kind !== "revalidation" && u) {
+  if (row.kind !== "revalidation" && row.kind !== "cpd" && u) {
     const title = row.kind === "module" ? `Module ${moduleById(row.ref ?? "")?.number} assessment` : "Final certification examination";
     await sendEmail("assessment-result", u.email, {
       title, score: Math.round(score * 100), pass: passMark, passed: passed ? "yes" : "no", url: appUrl(`/learn/assessment/result/${id}`),

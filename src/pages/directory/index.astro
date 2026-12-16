@@ -35,9 +35,9 @@ const itemList = {
   numberOfItems: res.results.length,
   itemListElement: res.results.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site}/directory/${p.slug}`, name: p.name })),
 };
-const tierLabel = { active: "Active verification", certified: "ALA certified", free: "Unverified" } as const;
+const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Unverified" } as const;
 ---
-<Base title="Find a legal assistant" description="Search the Academy of Legal Assistants directory of legal assistants in England and Wales. Certification and active verification are confirmed by the Academy; other profile details are self-reported." noindex={noindex} jsonld={itemList}>
+<Base title="Find a legal assistant" description="Search the Academy of Legal Assistants directory of legal assistants in England and Wales. Certification and Active ALA Certified status are confirmed by the Academy; other profile details are self-reported." noindex={noindex} jsonld={itemList}>
   <section class="page-head dir-head">
     <div class="wrap">
       <p class="eyebrow">Professional directory</p>
@@ -61,7 +61,7 @@ const tierLabel = { active: "Active verification", certified: "ALA certified", f
           <legend>Status</legend>
           <label class="check"><input type="radio" name="tier" value="" checked={!qy.tier} /> Everyone</label>
           <label class="check"><input type="radio" name="tier" value="certified" checked={qy.tier === "certified"} /> ALA certified</label>
-          <label class="check"><input type="radio" name="tier" value="active" checked={qy.tier === "active"} /> Active verification</label>
+          <label class="check"><input type="radio" name="tier" value="active" checked={qy.tier === "active"} /> Active ALA Certified</label>
         </fieldset>
         <div class="field">
           <label for="area">Practice area</label>
@@ -86,7 +86,7 @@ const tierLabel = { active: "Active verification", certified: "ALA certified", f
         <div class="dir-summary row between">
           <p class="mb-0" aria-live="polite"><strong>{res.total}</strong> {res.total === 1 ? "professional" : "professionals"}{filtered ? " match your search" : " listed"}</p>
           <ul class="dir-legend" aria-label="Key">
-            <li><span class="pro-dot pro-dot-active"></span>Active verification</li>
+            <li><span class="pro-dot pro-dot-active"></span>Active ALA Certified</li>
             <li><span class="pro-dot pro-dot-certified"></span>Certified</li>
             <li><span class="pro-dot pro-dot-free"></span>Unverified</li>
           </ul>
@@ -118,7 +118,8 @@ const tierLabel = { active: "Active verification", certified: "ALA certified", f
                     {p.practiceAreas && p.practiceAreas.length > 0 && (
                       <ul class="prof-chips" aria-label="Practice areas">{p.practiceAreas.slice(0, 3).map((a) => <li>{a}</li>)}{p.practiceAreas.length > 3 && <li>+{p.practiceAreas.length - 3} more</li>}</ul>
                     )}
-                    {p.tier === "active" && p.verifiedUntil && <p class="prof-verified small">Verified until {fmtShort(p.verifiedUntil)}</p>}
+                    {p.tier === "active" && p.verifiedUntil && <p class="prof-verified small">Active ALA Certified — valid until {fmtShort(p.verifiedUntil)}</p>}
+                    {p.tier === "certified" && p.credentialId && <p class="prof-verified small">ALA Certified (earned {p.credentialId.slice(4, 8)}) — certification not currently active</p>}
                     {p.tier === "free" && <p class="prof-unverified small">Self-reported details. Not certified by the Academy.</p>}
                   </div>
                 </a>
@@ -136,7 +137,7 @@ const tierLabel = { active: "Active verification", certified: "ALA certified", f
         )}
 
         <aside class="dir-note small muted">
-          <p><strong>About this directory.</strong> "ALA certified" and "Active verification" are confirmed by the Academy and can be checked on each holder's <a href="/verify">verification page</a>. All other profile information is provided by the member and has not been checked. ALA certification is a private professional credential, not a regulated qualification.</p>
+          <p><strong>About this directory.</strong> "ALA Certified" and "Active ALA Certified" are confirmed by the Academy and can be checked on each holder's <a href="/verify">verification page</a>. All other profile information is provided by the member and has not been checked. ALA certification is a private professional credential, not a regulated qualification.</p>
         </aside>
       </div>
     </div>

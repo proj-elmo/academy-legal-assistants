@@ -125,8 +125,8 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
   const t = Date.now();
   await batch([
     [
-      "INSERT INTO users (id, email, name, role, created_at, email_verified_at, marketing_opt_in, unsubscribe_token, pseudonym) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
-      id, claimed.email, name, role, t, t, meta.marketing ? 1 : 0, randomToken(18), `Learner ${id.slice(-4).toUpperCase()}`,
+      "INSERT INTO users (id, email, name, role, created_at, email_verified_at, marketing_opt_in, marketing_consent_at, unsubscribe_token, pseudonym) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+      id, claimed.email, name, role, t, t, meta.marketing ? 1 : 0, meta.marketing ? t : null, randomToken(18), `Learner ${id.slice(-4).toUpperCase()}`,
     ],
   ]);
   await ensureProfile(id, name, Math.max(0, Math.min(60, Number(meta.years) || 0)), !!meta.listed);

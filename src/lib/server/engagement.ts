@@ -324,6 +324,7 @@ export async function achievementViews(userId: string): Promise<AchievementView[
       case "xp": return p(s.xp, r.amount, "XP");
       case "streak": return p(Math.max(streak.current, 0), r.days, "day streak");
       case "weekly_goals": return p(goals, r.count, "weeks");
+      case "cpd_units": return p(new Set(s.cpd.map((c) => c.unit_id)).size, r.count, "CPD units");
       case "competency": {
         const m = mastery.find((x) => x.id === r.competency);
         return p(m?.mastery ?? 0, r.min, "% mastery");

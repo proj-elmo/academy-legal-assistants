@@ -3,6 +3,7 @@ import Admin from "~/layouts/Admin.astro";
 import { pageAdmin } from "~/lib/web/http";
 import { all, first } from "~/lib/server/db";
 import { getMemberStatus, COURSE_ID } from "~/lib/server/status";
+import { periodHistory, userCompletions } from "~/lib/server/cpd";
 import { pathState } from "~/lib/server/learning";
 import { examEligibility } from "~/lib/server/assessment";
 import { adminEmails } from "~/lib/server/env";
@@ -26,6 +27,7 @@ const [st, enrolment, profile, payments, subs, assessments, sims, audit, xp] = a
   all<Record<string, any>>("SELECT a.*, u.email AS actor_email FROM audit_log a LEFT JOIN users u ON u.id = a.actor_user_id WHERE a.target = ? OR a.actor_user_id = ? OR a.target = ? ORDER BY a.created_at DESC LIMIT 100", id, id, cert?.credential_id ?? "-"),
   first<{ n: number }>("SELECT COALESCE(SUM(amount),0) AS n FROM xp_events WHERE user_id = ?", id),
 ]);
+const [cpdDone, cpdPeriods] = await Promise.all([userCompletions(id), periodHistory(id)]);
 const path = await pathState(id, st.enrolled);
 const elig = st.enrolled ? await examEligibility(id) : null;
 const back = `/admin/users/${id}`;
@@ -70,12 +72,31 @@ const yes = (b: unknown) => (b ? "Yes" : "No");
         <dt>Certificate</dt><dd>{cert ? <><a href={`/admin/certificates?q=${cert.credential_id}`} class="mono">{cert.credential_id}</a> — {cert.status}</> : "None"}</dd>
         <dt>Subscription</dt><dd>{st.subscription ? `${st.subscription.plan}, ${st.subscription.status}${st.subscription.cancel_at_period_end ? " (cancels at period end)" : ""}` : "None"}</dd>
         <dt>Subscription active</dt><dd>{yes(st.subscriptionActive)}</dd>
-        <dt>Verification until</dt><dd>{fmtShort(st.verificationValidUntil)}{st.verificationValidUntil && !st.verificationValid ? " (lapsed)" : ""}</dd>
-        <dt>Last revalidated</dt><dd>{fmtShort(st.lastRevalidatedAt)}</dd>
-        <dt>Needs revalidation</dt><dd>{yes(st.needsRevalidation)}</dd>
+        <dt>Certification period</dt><dd>{st.periodStart ? `${fmtShort(st.periodStart)} – ${fmtShort(st.periodEnd)}` : "—"}{st.lapsed ? " (lapsed)" : ""}</dd>
+        <dt>Active ALA Certified</dt><dd>{yes(st.activeVerified)} <span class="small muted">tier: {st.tier}</span></dd>
         <dt>Exam time</dt><dd>×{user.exam_time_multiplier}{user.accommodation_note ? ` — ${user.accommodation_note}` : ""}</dd>
         <dt>Exam eligibility</dt><dd>{elig ? (elig.ok ? "Eligible" : `${elig.attempts} attempt(s); ${elig.availableAt ? `cooldown until ${fmtDateTime(elig.availableAt)}` : "not eligible"}`) : "Not enrolled"}</dd>
       </dl>
+    </section>
+    <section class="ad-card" id="cpd">
+      <h2>Annual CPD</h2>
+      <dl class="ad-dl">
+        <dt>State</dt><dd>{st.cpdState}</dd>
+        <dt>This period</dt><dd>{st.cpdCompletedThisPeriod} / {st.cpdRequired} units{st.requirementMet ? " — requirement met" : ""}</dd>
+        <dt>Last renewed</dt><dd>{fmtShort(st.lastRevalidatedAt)}</dd>
+      </dl>
+      {cpdDone.length > 0 && (
+        <details class="ad-details mt-1"><summary>Units passed ({cpdDone.length})</summary>
+          <table class="ad-table"><thead><tr><th>Unit</th><th>Date</th><th class="num">Score</th></tr></thead>
+            <tbody>{cpdDone.map((c) => <tr><td class="mono small">{c.unit_id}</td><td class="nowrap">{fmtShort(c.completed_at)}</td><td class="num">{Math.round(c.score * 100)}%</td></tr>)}</tbody></table>
+        </details>
+      )}
+      {cpdPeriods.length > 0 && (
+        <details class="ad-details mt-1"><summary>Certification periods ({cpdPeriods.length})</summary>
+          <table class="ad-table"><thead><tr><th>From</th><th>To</th><th>Reason</th><th>Outcome</th><th class="num">Units</th></tr></thead>
+            <tbody>{cpdPeriods.map((p) => <tr><td class="nowrap">{fmtShort(p.starts_at)}</td><td class="nowrap">{fmtShort(p.ends_at)}</td><td>{p.reason}</td><td>{p.outcome}</td><td class="num">{p.cpd_completed}</td></tr>)}</tbody></table>
+        </details>
+      )}
     </section>
     <section class="ad-card">
       <h2>Progress</h2>

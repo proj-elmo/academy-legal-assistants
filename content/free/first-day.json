@@ -1,0 +1,1032 @@
+{
+  "id": "first-day",
+  "version": "1.0.0",
+  "reviewedOn": "2026-12-16",
+  "title": "Your First Day at a Law Firm",
+  "summary": "Spend a working day as a new legal assistant at a fictional firm: find your way around, triage a live inbox, check a letter before it goes out, handle a difficult phone call and finish with a knowledge check and a personal competency report.",
+  "estimatedMinutes": 12,
+  "note": "Wrenfield Marsh LLP, its people, clients and matters are fictional. Any resemblance to a real firm or person is coincidental.",
+  "firm": {
+    "name": "Wrenfield Marsh LLP",
+    "short": "Wrenfield Marsh",
+    "city": "Bristol",
+    "tagline": "A general practice firm of about forty people in central Bristol",
+    "domain": "wrenfieldmarsh.example",
+    "description": "Wrenfield Marsh is a mid-sized general practice: litigation, residential property and private client teams on one floor, supported by accounts, risk and compliance, IT and records, and a practice support team. You have joined practice support as a legal assistant. This week you are helping the property and private client teams, and covering the litigation team's shared inbox while one of their assistants is on leave."
+  },
+  "competencies": [
+    "profession",
+    "organisation",
+    "infosec",
+    "documents",
+    "conduct",
+    "judgement",
+    "terminology"
+  ],
+  "nextSteps": {
+    "profession": {
+      "modules": [
+        "m01",
+        "m02"
+      ],
+      "tip": "Learn how firms are structured, who holds which regulatory role and how work flows between teams."
+    },
+    "organisation": {
+      "modules": [
+        "m09",
+        "m19"
+      ],
+      "tip": "Build a reliable way to triage, diarise and prioritise so urgent deadlines never wait behind routine tasks."
+    },
+    "infosec": {
+      "modules": [
+        "m18",
+        "m17"
+      ],
+      "tip": "Practise spotting payment-diversion fraud, handling misdirected data and following an incident procedure."
+    },
+    "documents": {
+      "modules": [
+        "m07",
+        "m08"
+      ],
+      "tip": "Develop a checking routine for names, references, figures, dates and recipients before anything leaves the firm."
+    },
+    "conduct": {
+      "modules": [
+        "m04",
+        "m05"
+      ],
+      "tip": "Strengthen your understanding of confidentiality: who you may speak to, and what you may say, about a client's affairs."
+    },
+    "judgement": {
+      "modules": [
+        "m04",
+        "m20"
+      ],
+      "tip": "Work through scenarios that test when to act, when to pause and who to escalate to."
+    },
+    "terminology": {
+      "modules": [
+        "m03",
+        "m13"
+      ],
+      "tip": "Build fluency with the terms solicitors use every day so instructions are understood first time."
+    }
+  },
+  "badges": [
+    {
+      "id": "first-day-done",
+      "rule": {
+        "kind": "complete"
+      }
+    },
+    {
+      "id": "first-day-distinction",
+      "rule": {
+        "kind": "overall",
+        "min": 0.85
+      }
+    },
+    {
+      "id": "first-day-sharp-eye",
+      "rule": {
+        "kind": "document-all"
+      }
+    },
+    {
+      "id": "first-day-discretion",
+      "rule": {
+        "kind": "exercise",
+        "exercise": "call",
+        "min": 1
+      }
+    }
+  ],
+  "scenes": [
+    {
+      "id": "intro",
+      "clock": "08:45",
+      "title": "Your first day",
+      "story": [
+        "It is Monday morning in Bristol. You are about to start your first day as a legal assistant at Wrenfield Marsh LLP.",
+        "Over the next twelve minutes or so you will do the work a new legal assistant really does: find your way around the firm, triage a live inbox, check a client letter before it goes out, handle a difficult phone call and finish with a short knowledge check. Every answer is marked as you go, and at the end you receive a personal competency report."
+      ]
+    },
+    {
+      "id": "orientation",
+      "clock": "08:55",
+      "title": "Find your way around",
+      "story": [
+        "Bea on reception hands you a visitor pass and points you towards practice support. Joanna Pell, your manager, suggests a quick walk round first.",
+        "Select each area of the floor plan to meet the people there and learn what they do. Knowing who does what is the first skill of any legal assistant: it is how you get the right answer quickly, and how problems reach the right person."
+      ]
+    },
+    {
+      "id": "inbox",
+      "clock": "09:30",
+      "title": "Triage the inbox",
+      "story": [
+        "Coffee in hand, you log in to the litigation team shared inbox. Joanna says: “Don’t try to do everything at once. Work out what is urgent, what is yours, and what needs someone else.”"
+      ]
+    },
+    {
+      "id": "document",
+      "clock": "11:15",
+      "title": "Check a letter before it goes",
+      "story": [
+        "Laura Fenn stops by your desk. “Could you check this before it goes to Mrs Adeyemi at noon? I drafted it in a hurry this morning.”",
+        "Checking documents against the file is one of the most valuable things a legal assistant does. Small errors in names, dates, figures and recipients cause real harm."
+      ]
+    },
+    {
+      "id": "call",
+      "clock": "14:10",
+      "title": "An unexpected phone call",
+      "story": [
+        "After lunch, reception puts a call through. “He says it’s about his mother’s will. Daniel’s in a meeting, so I’ve put him through to you.”",
+        "Choose what you would say at each point. Each choice changes how the call goes."
+      ]
+    },
+    {
+      "id": "quiz",
+      "clock": "16:40",
+      "title": "End-of-day check-in",
+      "story": [
+        "The office is quietening down. Joanna pulls up a chair: “Before you go, a few quick questions to see what has stuck from today.”"
+      ]
+    },
+    {
+      "id": "results",
+      "clock": "17:30",
+      "title": "Your day in review",
+      "story": [
+        "That is your first day done. Here is how it went."
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "reception",
+      "label": "Reception",
+      "x": 20,
+      "y": 330,
+      "w": 170,
+      "h": 110,
+      "summary": "The first point of contact for clients, visitors, post and incoming calls.",
+      "people": [
+        {
+          "name": "Bea Turner",
+          "role": "Receptionist",
+          "goTo": "Visitors, couriers, meeting-room bookings and calls that have not reached the right person."
+        }
+      ],
+      "insight": "Reception routes calls but never confirms whether someone is a client. That protects confidentiality from the first moment of contact."
+    },
+    {
+      "id": "partners",
+      "label": "Partners",
+      "x": 20,
+      "y": 20,
+      "w": 230,
+      "h": 120,
+      "summary": "The partners own the firm, set its direction and carry ultimate responsibility for the work.",
+      "people": [
+        {
+          "name": "Helen Marsh",
+          "role": "Managing Partner and COLP",
+          "goTo": "As Compliance Officer for Legal Practice she oversees the firm's regulatory compliance. Concerns usually reach her through your manager or the risk team."
+        },
+        {
+          "name": "Tom Achebe",
+          "role": "Partner, Litigation",
+          "goTo": "Supervises the litigation team and signs off anything going to court."
+        }
+      ],
+      "insight": "Firms authorised by the Solicitors Regulation Authority must appoint a COLP and a COFA. They are named people with personal responsibilities."
+    },
+    {
+      "id": "litigation",
+      "label": "Litigation",
+      "x": 270,
+      "y": 20,
+      "w": 210,
+      "h": 120,
+      "summary": "Disputes and court claims, where deadlines are set by court rules and orders.",
+      "people": [
+        {
+          "name": "Priya Shah",
+          "role": "Associate solicitor",
+          "goTo": "Owns the Mensah v Larkfield Developments claim. Tell her straight away about anything affecting a court deadline."
+        }
+      ],
+      "insight": "A missed court deadline can have serious consequences for the client. Key dates are diarised twice and checked by a second person."
+    },
+    {
+      "id": "property",
+      "label": "Property",
+      "x": 500,
+      "y": 20,
+      "w": 200,
+      "h": 120,
+      "summary": "Residential conveyancing: buying, selling and remortgaging homes.",
+      "people": [
+        {
+          "name": "Laura Fenn",
+          "role": "Senior Associate",
+          "goTo": "Runs Ruth Adeyemi's purchase of 14 Orchard Close. Approves every client letter on her files."
+        }
+      ],
+      "insight": "Conveyancing teams are a prime target for payment-diversion fraud, because large sums move on predictable dates."
+    },
+    {
+      "id": "private",
+      "label": "Private client",
+      "x": 500,
+      "y": 160,
+      "w": 200,
+      "h": 130,
+      "summary": "Wills, lasting powers of attorney, trusts and the administration of estates.",
+      "people": [
+        {
+          "name": "Daniel Reyes",
+          "role": "Senior Associate",
+          "goTo": "Acts for Margaret Ellison on her new will. Takes instructions only from the client herself."
+        }
+      ],
+      "insight": "Private client work often involves families, so requests from relatives are common and must be handled with particular care."
+    },
+    {
+      "id": "accounts",
+      "label": "Accounts",
+      "x": 270,
+      "y": 160,
+      "w": 210,
+      "h": 130,
+      "summary": "Client and office accounts, bills, payments in and out, and reconciliations.",
+      "people": [
+        {
+          "name": "Graham Lowe",
+          "role": "Finance Director and COFA",
+          "goTo": "Money in or out of client account, unidentified receipts and anything about bank details. As Compliance Officer for Finance and Administration he oversees the firm's accounts compliance."
+        }
+      ],
+      "insight": "Only the accounts team handles client money. Changes to anyone's bank details are always verified by phone using a number already on file."
+    },
+    {
+      "id": "compliance",
+      "label": "Risk & compliance",
+      "x": 20,
+      "y": 160,
+      "w": 230,
+      "h": 150,
+      "summary": "Anti-money laundering, data protection, complaints, conflicts and incident reporting.",
+      "people": [
+        {
+          "name": "Sunita Bains",
+          "role": "Risk and Compliance Manager, MLRO",
+          "goTo": "Suspicions of money laundering (she is the Money Laundering Reporting Officer), suspected fraud, data incidents and complaints."
+        }
+      ],
+      "insight": "Suspicions of money laundering are reported internally to the MLRO, never discussed with the client. Telling a client could amount to the offence of tipping off."
+    },
+    {
+      "id": "it",
+      "label": "IT & records",
+      "x": 210,
+      "y": 330,
+      "w": 180,
+      "h": 110,
+      "summary": "Systems, devices, access, file storage and archiving.",
+      "people": [
+        {
+          "name": "Marcus Hale",
+          "role": "IT and Records Manager",
+          "goTo": "Lost or stolen devices, suspicious links, access problems and file retrieval. He can lock and wipe a device remotely."
+        }
+      ],
+      "insight": "Report a lost device or a clicked link at once. Minutes matter when someone may be trying to get into the firm's systems."
+    },
+    {
+      "id": "support",
+      "label": "Practice support",
+      "x": 410,
+      "y": 310,
+      "w": 290,
+      "h": 130,
+      "you": true,
+      "summary": "Your team. Legal assistants who support fee earners across the firm.",
+      "people": [
+        {
+          "name": "Joanna Pell",
+          "role": "Practice Support Manager, your line manager",
+          "goTo": "Your priorities, workload, how things are done here, and anything you are unsure about. On your first day, ask her first."
+        }
+      ],
+      "insight": "Good legal assistants escalate early. Asking a quick question is always better than guessing on a client's matter."
+    }
+  ],
+  "exercises": {
+    "orientation": {
+      "title": "Who would you go to?",
+      "weight": 15,
+      "xp": 40,
+      "intro": "Joanna gives you three situations from last week. Choose the team you would go to first.",
+      "items": [
+        {
+          "id": "o1",
+          "competency": "profession",
+          "prompt": "Money has arrived in the firm's client bank account with no reference, and nobody seems to know who sent it.",
+          "options": [
+            "reception",
+            "property",
+            "accounts",
+            "it"
+          ],
+          "key": {
+            "accounts": 1
+          },
+          "explain": "Client money is handled only by the accounts team, who will trace the payment before it is allocated to any matter. Unidentified receipts must never be guessed at."
+        },
+        {
+          "id": "o2",
+          "competency": "judgement",
+          "prompt": "A new client's explanation of where their deposit came from keeps changing, and the figures do not add up.",
+          "options": [
+            "property",
+            "compliance",
+            "accounts",
+            "partners"
+          ],
+          "key": {
+            "compliance": 1,
+            "property": 0.25
+          },
+          "explain": "Suspicions of money laundering go to the MLRO, Sunita Bains, in risk and compliance. Do not raise your suspicion with the client: telling them could amount to tipping off. You can also let the fee earner know that you have reported a concern, but the report itself goes to the MLRO."
+        },
+        {
+          "id": "o3",
+          "competency": "infosec",
+          "prompt": "You realise you left your work laptop on the train this morning.",
+          "options": [
+            "support",
+            "it",
+            "compliance",
+            "reception"
+          ],
+          "key": {
+            "it": 1,
+            "compliance": 0.5,
+            "support": 0.5
+          },
+          "explain": "Tell IT straight away so they can lock and wipe the device, then let your manager and the risk team know: a lost device holding client information may be a data incident that has to be assessed quickly."
+        }
+      ]
+    },
+    "inbox": {
+      "title": "Triage the inbox",
+      "weight": 20,
+      "xp": 60,
+      "intro": "Six messages are waiting. For each one, decide what to do. You will see straight away whether it is the right call.",
+      "actions": [
+        {
+          "id": "now",
+          "label": "Handle it myself now",
+          "hint": "Routine and within your role"
+        },
+        {
+          "id": "alert",
+          "label": "Alert the fee earner immediately",
+          "hint": "Urgent, and their decision"
+        },
+        {
+          "id": "report",
+          "label": "Report it — do not act on it",
+          "hint": "Possible fraud or data incident"
+        },
+        {
+          "id": "later",
+          "label": "Add to today's task list",
+          "hint": "Needed, not urgent"
+        },
+        {
+          "id": "file",
+          "label": "File it — no action needed",
+          "hint": "For information only"
+        }
+      ],
+      "items": [
+        {
+          "id": "e1",
+          "competency": "organisation",
+          "from": "Key Dates Diary",
+          "fromAddress": "keydates@wrenfieldmarsh.example",
+          "time": "07:00",
+          "flag": "urgent",
+          "subject": "KEY DATE TODAY: Defence due 4pm — Mensah v Larkfield Developments Ltd",
+          "body": [
+            "Automated reminder.",
+            "Matter: 30418-0002 Mensah v Larkfield Developments Ltd",
+            "Key date: Defence to be filed and served by 4pm today.",
+            "Fee earner: Priya Shah",
+            "Status on the diary: NOT MARKED AS FILED"
+          ],
+          "key": {
+            "alert": 1,
+            "now": 0.25
+          },
+          "explain": "A court deadline that is not marked as done needs the fee earner's attention now, not at lunchtime. Priya decides what is filed and how; your job is to make sure she knows today, and to confirm she has seen it."
+        },
+        {
+          "id": "e2",
+          "competency": "infosec",
+          "from": "Ruth Adeyemi",
+          "fromAddress": "ruth.adeyemi.home@mailbox-secure.example",
+          "time": "08:12",
+          "subject": "Change of bank details for my completion money",
+          "body": [
+            "Hi,",
+            "Please note I have changed banks. When you send any money back to me after completion, please use my new account below instead of the one on your form.",
+            "Sort code 20-44-91, account 73310452.",
+            "I am in meetings all day so please just reply by email to confirm. Thanks, Ruth"
+          ],
+          "key": {
+            "report": 1,
+            "alert": 0.5
+          },
+          "explain": "A change of bank details by email, with pressure not to phone, is a classic sign of payment-diversion fraud, and the sending address is not the one held for her on the file. Do not reply or update anything. Report it under the firm's fraud procedure. The client's details are checked by phone using a number already held on file."
+        },
+        {
+          "id": "e3",
+          "competency": "organisation",
+          "from": "Laura Fenn",
+          "fromAddress": "l.fenn@wrenfieldmarsh.example",
+          "time": "08:40",
+          "subject": "Room for Thursday",
+          "body": [
+            "Morning, and welcome!",
+            "When you get a minute, could you book Meeting Room 2 for Thursday at 10am (an hour) for a completion-planning meeting with Ruth Adeyemi, and send her an invitation? No rush, any time today is fine.",
+            "Laura"
+          ],
+          "key": {
+            "later": 1,
+            "now": 0.5
+          },
+          "explain": "A clear, routine task with a deadline of today. It belongs on your task list, behind the urgent items. Doing it immediately is not wrong, but not while a court deadline and a possible fraud are waiting."
+        },
+        {
+          "id": "e4",
+          "competency": "infosec",
+          "from": "Kerrigan & Doyle LLP",
+          "fromAddress": "paralegal@kerrigan-doyle.example",
+          "time": "08:55",
+          "subject": "CONFIDENTIAL: medical report — J. Whitlow",
+          "body": [
+            "Please find attached the medical report on our client Mr J. Whitlow, as discussed.",
+            "Attachment: Whitlow_medical_report_FINAL.pdf (2.1 MB)",
+            "This email and any attachments are confidential and intended only for the named recipient."
+          ],
+          "key": {
+            "report": 1,
+            "alert": 0.5
+          },
+          "explain": "This report is about someone who is not our client and was clearly meant for another firm. Do not open the attachment or forward it. Report it under the firm's data incident procedure. The risk team will tell the sender and arrange for it to be deleted. Telling a fee earner is a reasonable instinct, but the procedure is what protects everyone."
+        },
+        {
+          "id": "e5",
+          "competency": "organisation",
+          "from": "Kwame Mensah",
+          "fromAddress": "k.mensah@inbox.example",
+          "time": "09:05",
+          "subject": "Copy of your terms",
+          "body": [
+            "Dear Sir or Madam,",
+            "I cannot find the client care letter and terms of business you sent when I instructed you. Could you send me another copy for my records?",
+            "Kind regards, Kwame Mensah"
+          ],
+          "key": {
+            "now": 1,
+            "later": 0.5
+          },
+          "explain": "Resending the client's own client care letter, from the matter file, to the email address held for him is routine and within your role. A quick reply keeps the client well served. Check the address against the matter file before you send."
+        },
+        {
+          "id": "e6",
+          "competency": "organisation",
+          "from": "IT Service Desk",
+          "fromAddress": "itdesk@wrenfieldmarsh.example",
+          "time": "09:12",
+          "subject": "Planned maintenance: Saturday 06:00–08:00",
+          "body": [
+            "The case management system will be unavailable on Saturday between 06:00 and 08:00 for planned maintenance.",
+            "No action is needed. Please save your work before leaving on Friday as usual."
+          ],
+          "key": {
+            "file": 1,
+            "later": 0.25
+          },
+          "explain": "For information only. File it, and do not let it take up space in your head or on your task list."
+        }
+      ]
+    },
+    "document": {
+      "title": "Check a letter before it goes",
+      "weight": 20,
+      "xp": 60,
+      "intro": "Laura has drafted an update to her client and wants a second pair of eyes before it is sent at noon. Compare it with the matter summary, then select every passage that contains an error. Select a passage again to clear it.",
+      "matterSheet": [
+        [
+          "Client",
+          "Mrs Ruth Adeyemi"
+        ],
+        [
+          "Matter",
+          "PR/0412-0017 · Purchase of 14 Orchard Close, Bristol BS7 4QD"
+        ],
+        [
+          "Client email",
+          "r.adeyemi.home@inbox.example — do not use work email (client's instruction)"
+        ],
+        [
+          "Fee earner",
+          "Laura Fenn, Senior Associate"
+        ],
+        [
+          "Target exchange",
+          "Friday 12 March 2027"
+        ],
+        [
+          "Target completion",
+          "Friday 26 March 2027"
+        ],
+        [
+          "Balance needed from client",
+          "£32,450.00 (before completion)"
+        ],
+        [
+          "Seller's agent",
+          "Hartwell & Bloom (acts for the seller, not our client)"
+        ]
+      ],
+      "segments": [
+        {
+          "id": "s1",
+          "text": "By email: radeyemi@harwood-partners.example",
+          "block": "meta"
+        },
+        {
+          "id": "s2",
+          "text": "Our ref: PR/0412-0017",
+          "block": "meta"
+        },
+        {
+          "id": "s3",
+          "text": "1 March 2027",
+          "block": "meta"
+        },
+        {
+          "id": "s4",
+          "text": "Dear Mrs Adebayo,",
+          "block": "salutation"
+        },
+        {
+          "id": "s5",
+          "text": "Your purchase of 14 Orchard Close, Bristol BS7 4QD",
+          "block": "heading"
+        },
+        {
+          "id": "s6",
+          "text": "Thank you for returning the signed contract and transfer deed last week.",
+          "block": "p1"
+        },
+        {
+          "id": "s7",
+          "text": "The seller's solicitors have now answered our final enquiries,",
+          "block": "p1"
+        },
+        {
+          "id": "s8",
+          "text": "and your lender has confirmed that the mortgage funds will be available.",
+          "block": "p1"
+        },
+        {
+          "id": "s9",
+          "text": "We are on track to exchange contracts on Friday 12 March 2027",
+          "block": "p2"
+        },
+        {
+          "id": "s10",
+          "text": "and to complete on Friday 19 March 2027.",
+          "block": "p2"
+        },
+        {
+          "id": "s11",
+          "text": "Once contracts are exchanged, both you and the seller are legally committed to the transaction.",
+          "block": "p2"
+        },
+        {
+          "id": "s12",
+          "text": "Before completion we will need the balance of the purchase money from you, which is £23,450.00.",
+          "block": "p3"
+        },
+        {
+          "id": "s13",
+          "text": "Please do not send any money until we have spoken by telephone, and never act on an email telling you our bank details have changed.",
+          "block": "p3"
+        },
+        {
+          "id": "s14",
+          "text": "You may also like to know that your neighbour at number 16, Mr Clarke, who is also a client of ours, is selling his home for a similar price.",
+          "block": "p4"
+        },
+        {
+          "id": "s15",
+          "text": "If you have any questions, please contact me on 0117 496 0381.",
+          "block": "p5"
+        },
+        {
+          "id": "s16",
+          "text": "Yours sincerely,",
+          "block": "signoff"
+        },
+        {
+          "id": "s17",
+          "text": "Laura Fenn, Senior Associate, Wrenfield Marsh LLP",
+          "block": "signoff"
+        },
+        {
+          "id": "s18",
+          "text": "cc: Hartwell & Bloom Estate Agents",
+          "block": "cc"
+        }
+      ],
+      "errors": [
+        {
+          "segment": "s1",
+          "competency": "conduct",
+          "label": "Wrong email address",
+          "explain": "This is the client's work address, which she has asked us not to use. Sending her financial and personal details there could breach her confidentiality. Use r.adeyemi.home@inbox.example."
+        },
+        {
+          "segment": "s4",
+          "competency": "documents",
+          "label": "Client's name misspelt",
+          "explain": "The client is Mrs Adeyemi, not Mrs Adebayo. A wrong name undermines confidence and can be a sign that a letter has been adapted from another client's file."
+        },
+        {
+          "segment": "s10",
+          "competency": "documents",
+          "label": "Completion date inconsistent",
+          "explain": "The matter summary gives completion as Friday 26 March 2027. A wrong completion date could lead the client to book removals or give notice on the wrong day."
+        },
+        {
+          "segment": "s12",
+          "competency": "documents",
+          "label": "Figures transposed",
+          "explain": "The balance needed is £32,450.00, not £23,450.00. The digits have been transposed, and the client would be £9,000 short at completion."
+        },
+        {
+          "segment": "s14",
+          "competency": "conduct",
+          "label": "Another client's confidential information",
+          "explain": "Mr Clarke's affairs are confidential to him. The fact that he is a client, and what he is doing, must never be shared with another client."
+        },
+        {
+          "segment": "s18",
+          "competency": "conduct",
+          "label": "Copied to a third party",
+          "explain": "The seller's agent does not act for our client. Copying them in would disclose her mortgage and financial position without her authority."
+        }
+      ]
+    },
+    "call": {
+      "title": "An unexpected phone call",
+      "weight": 20,
+      "xp": 60,
+      "intro": "Reception puts a call through to you while Daniel Reyes is in a meeting.",
+      "caller": "Stephen Ellison",
+      "start": "c1",
+      "nodes": {
+        "c1": {
+          "competency": "conduct",
+          "speaker": "Caller",
+          "lines": [
+            "Hello. My name's Stephen Ellison. My mother, Margaret Ellison, is a client of yours. Daniel Reyes is doing her new will.",
+            "She's been taken into hospital and she's asked me to sort things out. Can you just tell me what's in the will at the moment? Mainly whether the house goes to me or to my sister."
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "\"Of course. Let me pull up her file.\"",
+              "score": 0,
+              "next": "c2b",
+              "feedback": "Even a genuine relative has no right to a client's confidential information. The duty of confidentiality is owed to Mrs Ellison, and you have no instructions from her to discuss anything."
+            },
+            {
+              "id": "b",
+              "text": "\"I'm sorry to hear she's unwell. I'm not able to discuss anyone's affairs, or confirm whether someone is a client, without their authority. I can take your details and pass a message to the right person today.\"",
+              "score": 2,
+              "next": "c2",
+              "feedback": "Calm, kind and firm. You have not confirmed that Mrs Ellison is a client, you have not disclosed anything and you have offered a practical next step."
+            },
+            {
+              "id": "c",
+              "text": "\"I can confirm she's a client of ours, but I can't tell you any more than that.\"",
+              "score": 1,
+              "next": "c2",
+              "feedback": "You held back the detail, but confirming that someone is a client is itself confidential information. The safer course is to neither confirm nor deny."
+            }
+          ]
+        },
+        "c2b": {
+          "competency": "judgement",
+          "speaker": "Caller",
+          "lines": [
+            "While the file is loading he adds: \"Just read me the part about the house. I'm her son. I've got every right to know.\"",
+            "A colleague at the next desk looks up, concerned."
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Read out the clause about the house. He is family, after all.",
+              "score": 0,
+              "next": "c3",
+              "feedback": "This would be a serious breach of confidentiality. Being family gives no right to information, and the contents of a will are private to the person making it while they are alive."
+            },
+            {
+              "id": "b",
+              "text": "Stop. \"I'm sorry, I shouldn't have opened that. I can't share anything about any client. I'll make sure the right person gets your message today.\"",
+              "score": 1,
+              "next": "c3",
+              "feedback": "A good recovery. Stopping and correcting course is exactly right. Mention the slip to your supervisor so it can be checked."
+            }
+          ]
+        },
+        "c2": {
+          "competency": "judgement",
+          "speaker": "Caller",
+          "lines": [
+            "\"Look, she really isn't well. She might not have long. I can give you her date of birth and her address so you know I'm genuine. 4 June 1941, 22 Blenheim Road.\""
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "\"Thank you, that's enough for me to verify who you are.\"",
+              "score": 0,
+              "next": "c3",
+              "feedback": "Knowing a person's date of birth and address proves nothing about authority. Relatives and fraudsters often know both. Only the client can authorise disclosure."
+            },
+            {
+              "id": "b",
+              "text": "\"I understand this feels urgent. I'll make sure Daniel Reyes knows today that she's in hospital, so he can decide how to contact her directly.\"",
+              "score": 2,
+              "next": "c3",
+              "feedback": "You have kept the information safe and treated the situation as urgent. Daniel can decide how to contact Mrs Ellison and take her own instructions."
+            },
+            {
+              "id": "c",
+              "text": "\"Please put your request in writing and we'll respond in due course.\"",
+              "score": 1,
+              "next": "c3",
+              "feedback": "You protected confidentiality, but if the client is seriously ill and wants to make a will, delay could matter. The fee earner needs to know today."
+            }
+          ]
+        },
+        "c3": {
+          "competency": "judgement",
+          "speaker": "Narrator",
+          "lines": [
+            "The caller thanks you and rings off. Daniel is still in his meeting for another hour.",
+            "What do you do now?"
+          ],
+          "choices": [
+            {
+              "id": "a",
+              "text": "Write a short, factual attendance note on the file and email Daniel straight away, marked urgent: who called, what he asked, what you said, and that Mrs Ellison is said to be in hospital.",
+              "score": 2,
+              "next": "end",
+              "feedback": "A prompt, factual note means Daniel can act at once. He can decide whether to visit Mrs Ellison and whether a relative's involvement raises concerns about pressure on her. That is his judgement, not yours."
+            },
+            {
+              "id": "b",
+              "text": "Mention it to Daniel when you next see him.",
+              "score": 1,
+              "next": "end",
+              "feedback": "Telling him is right, but a verbal mention can be forgotten and leaves no record on the file. An urgent email and an attendance note are better."
+            },
+            {
+              "id": "c",
+              "text": "Nothing. You did not disclose anything, so there is nothing to report.",
+              "score": 0,
+              "next": "end",
+              "feedback": "A client who may be seriously ill, a relative asking about her will: the fee earner must know. Recording calls is part of good file management."
+            }
+          ]
+        }
+      }
+    },
+    "quiz": {
+      "title": "End-of-day check-in",
+      "weight": 25,
+      "xp": 60,
+      "intro": "Before you head home, Joanna runs through a few questions. Some have more than one right answer, so read each one carefully.",
+      "items": [
+        {
+          "id": "q1",
+          "competency": "profession",
+          "format": "single",
+          "prompt": "Under the Legal Services Act 2007, which of these is a reserved legal activity?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Giving general legal advice"
+            },
+            {
+              "id": "b",
+              "text": "The conduct of litigation"
+            },
+            {
+              "id": "c",
+              "text": "Drafting a client care letter for a solicitor to approve"
+            },
+            {
+              "id": "d",
+              "text": "Booking a barrister through their clerk"
+            }
+          ],
+          "key": [
+            "b"
+          ],
+          "explain": "The conduct of litigation is one of six reserved legal activities, which only authorised people may carry out. General legal advice is not reserved, but your firm's procedures and your role still mean that advice comes from a solicitor, not from you."
+        },
+        {
+          "id": "q2",
+          "competency": "infosec",
+          "format": "multi",
+          "prompt": "Which of these are personal data under the UK GDPR? Select all that apply.",
+          "options": [
+            {
+              "id": "a",
+              "text": "A client's mobile phone number"
+            },
+            {
+              "id": "b",
+              "text": "A matter number linked to a named client on the case management system"
+            },
+            {
+              "id": "c",
+              "text": "The firm's published office address"
+            },
+            {
+              "id": "d",
+              "text": "An email address in the form firstname.surname@company.example"
+            },
+            {
+              "id": "e",
+              "text": "Truly anonymised statistics on the number of completions last year"
+            }
+          ],
+          "key": [
+            "a",
+            "b",
+            "d"
+          ],
+          "explain": "Personal data is any information relating to an identified or identifiable living person. That includes phone numbers, named email addresses and references that can be linked to a person. The firm's own address and properly anonymised statistics are not personal data."
+        },
+        {
+          "id": "q3",
+          "competency": "conduct",
+          "format": "truefalse",
+          "prompt": "If a caller can give a client's date of birth and home address, you may treat them as authorised to discuss the client's matter.",
+          "options": [
+            {
+              "id": "t",
+              "text": "True"
+            },
+            {
+              "id": "f",
+              "text": "False"
+            }
+          ],
+          "key": [
+            "f"
+          ],
+          "explain": "False. Identifying details show only that the caller knows the client, not that the client has authorised them. Authority comes from the client, confirmed in line with the firm's procedures."
+        },
+        {
+          "id": "q4",
+          "competency": "terminology",
+          "format": "match",
+          "prompt": "Match each term to its meaning.",
+          "left": [
+            {
+              "id": "t1",
+              "text": "Without prejudice"
+            },
+            {
+              "id": "t2",
+              "text": "Exchange of contracts"
+            },
+            {
+              "id": "t3",
+              "text": "Limitation period"
+            },
+            {
+              "id": "t4",
+              "text": "Undertaking"
+            }
+          ],
+          "right": [
+            {
+              "id": "d1",
+              "text": "A promise by a solicitor or firm that others can rely on and enforce"
+            },
+            {
+              "id": "d2",
+              "text": "Communications in a genuine attempt to settle a dispute, generally not shown to the court"
+            },
+            {
+              "id": "d3",
+              "text": "The time limit for bringing a claim"
+            },
+            {
+              "id": "d4",
+              "text": "The point at which a property sale becomes legally binding"
+            }
+          ],
+          "key": {
+            "t1": "d2",
+            "t2": "d4",
+            "t3": "d3",
+            "t4": "d1"
+          },
+          "explain": "These four terms come up daily. Without prejudice protects settlement discussions. Exchange makes a property deal binding. A limitation period sets the time limit for a claim. An undertaking is a promise the firm must keep."
+        },
+        {
+          "id": "q5",
+          "competency": "terminology",
+          "format": "order",
+          "prompt": "Put these stages of a typical residential purchase in order, first to last. Use the Move up and Move down buttons.",
+          "items": [
+            {
+              "id": "p3",
+              "text": "Exchange of contracts"
+            },
+            {
+              "id": "p1",
+              "text": "Offer accepted and solicitors instructed"
+            },
+            {
+              "id": "p5",
+              "text": "Registration at HM Land Registry"
+            },
+            {
+              "id": "p2",
+              "text": "Searches, enquiries and mortgage offer"
+            },
+            {
+              "id": "p4",
+              "text": "Completion: money is paid and the keys are released"
+            }
+          ],
+          "key": [
+            "p1",
+            "p2",
+            "p3",
+            "p4",
+            "p5"
+          ],
+          "explain": "Instruction comes first, then searches, enquiries and finance. Exchange makes the deal binding, completion transfers the money and the keys, and the buyer's ownership is then registered at HM Land Registry."
+        },
+        {
+          "id": "q6",
+          "competency": "judgement",
+          "format": "single",
+          "prompt": "You realise you have just emailed a document to the wrong external address. What should you do first?",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wait to see whether the recipient replies"
+            },
+            {
+              "id": "b",
+              "text": "Recall the message and say nothing if the recall seems to work"
+            },
+            {
+              "id": "c",
+              "text": "Tell your supervisor straight away and follow the firm's incident procedure"
+            },
+            {
+              "id": "d",
+              "text": "Delete it from your sent items"
+            }
+          ],
+          "key": [
+            "c"
+          ],
+          "explain": "Report it at once. Some data breaches must be reported to the Information Commissioner's Office within 72 hours of the firm becoming aware of them, so the firm needs to know straight away. A recall rarely works on external email, and hiding a mistake turns an error into a conduct issue."
+        }
+      ]
+    }
+  }
+}

@@ -33,6 +33,7 @@ const shape: Record<string, string> = {
   Simulation: `<rect x="4" y="4" width="56" height="56" rx="10" />`,
   Habit: `<polygon points="${poly(8, 30, Math.PI / 8)}" />`,
   Milestone: `<polygon points="${rosette}" />`,
+  CPD: `<polygon points="${poly(4, 31, 0)}" stroke-linejoin="round" />`,
 };
 const inner: Record<string, string> = {
   Progress: `<circle cx="32" cy="32" r="23.5" />`,
@@ -41,6 +42,7 @@ const inner: Record<string, string> = {
   Simulation: `<rect x="9.5" y="9.5" width="45" height="45" rx="6" />`,
   Habit: `<polygon points="${poly(8, 24.5, Math.PI / 8)}" />`,
   Milestone: `<circle cx="32" cy="32" r="21.5" />`,
+  CPD: `<polygon points="${poly(4, 24.5, 0)}" stroke-linejoin="round" />`,
 };
 const G: Record<string, string> = {
   quill: "M41 20c-9 1-15 9-17 23M41 20c-1 8-6 15-14 19M24 43l-2 2",

@@ -62,7 +62,7 @@ const sections: [string, string][] = [
   <section id="fees">
     <h2>Fees and payment</h2>
     <ul>
-      <li>Current fees are shown on our <a href="/pricing">pricing page</a>. At the date above they are: certification {fmtMoney(s.pricing.certificationPence, cur)} (one-off); Active Verification {fmtMoney(s.pricing.monthlyPence, cur)} a month or {fmtMoney(s.pricing.annualPence, cur)} a year.</li>
+      <li>Current fees are shown on our <a href="/pricing">pricing page</a>. At the date above they are: ALA Certification {fmtMoney(s.pricing.certificationPence, cur)} (one-off); ALA Complete {fmtMoney(s.pricing.completePence, cur)}, including the first {s.pricing.completeIncludedMonths} months of membership from certification{s.pricing.completeInstalments > 1 ? `, payable upfront or in ${s.pricing.completeInstalments} interest-free monthly instalments totalling the same amount` : ""}; membership {fmtMoney(s.pricing.monthlyPence, cur)} a month or {fmtMoney(s.pricing.annualPence, cur)} a year.</li>
       <li>The price you pay is the price shown at checkout when you place your order. If we change our prices, the change does not affect orders already placed.</li>
       <li>Payments are processed by Stripe. We do not receive or store your full card details.</li>
       <li>A contract is formed when we confirm your payment. We email you a confirmation; a receipt is available from Stripe.</li>

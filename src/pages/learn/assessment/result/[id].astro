@@ -15,6 +15,7 @@ if (u instanceof Response) return u;
 const id = Astro.params.id ?? "";
 let row = await getAssessment(u.id, id);
 if (!row) return new Response("Not found", { status: 404 });
+if (row.kind === "cpd") return Astro.redirect(`/cpd/result/${id}`);
 if (row.status === "in_progress") {
   if (!(await closeIfExpired(u.id, row))) return Astro.redirect(`/assessment/take/${id}`);
   row = (await getAssessment(u.id, id))!;

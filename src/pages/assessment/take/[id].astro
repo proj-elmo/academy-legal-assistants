@@ -12,13 +12,13 @@ if (u instanceof Response) return u;
 const id = Astro.params.id ?? "";
 const row = await getAssessment(u.id, id);
 if (!row) return new Response("Not found", { status: 404 });
-const resultUrl = `/learn/assessment/result/${id}`;
+const resultUrl = row.kind === "cpd" ? `/cpd/result/${id}` : `/learn/assessment/result/${id}`;
 if (row.status !== "in_progress") return Astro.redirect(resultUrl);
 if (await closeIfExpired(u.id, row)) return Astro.redirect(resultUrl);
 
 const paper = await clientPaper(row);
 const total = paper.questions.length;
-const kindLabel = row.kind === "exam" ? "Certification examination" : row.kind === "revalidation" ? "Annual reassessment" : `Module ${moduleById(row.ref ?? "")?.number ?? ""} assessment`;
+const kindLabel = row.kind === "exam" ? "Certification examination" : row.kind === "revalidation" ? "Annual reassessment" : row.kind === "cpd" ? "CPD assessment" : `Module ${moduleById(row.ref ?? "")?.number ?? ""} assessment`;
 const boot = {
   id, kind: row.kind, deadline: paper.deadline, now: Date.now(), answers: paper.answers, resultUrl,
   questions: paper.questions.map((q) => ({ id: q.id, format: q.format })),

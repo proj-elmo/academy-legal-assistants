@@ -20,8 +20,9 @@ export const POST: APIRoute = async (ctx) => {
   }
   const goal = Math.max(1, Math.min(7, Number(b.weekly_goal_days) || 4));
   await run(
-    "UPDATE users SET name = ?, reminders_opt_in = ?, marketing_opt_in = ?, distraction_free = ?, weekly_goal_days = ? WHERE id = ?",
-    name, on("reminders_opt_in"), on("marketing_opt_in"), on("distraction_free"), goal, u.id,
+    // marketing_consent_at records when consent was (most recently) given; cleared when withdrawn.
+    "UPDATE users SET name = ?, reminders_opt_in = ?, marketing_consent_at = CASE WHEN ? = 1 THEN COALESCE(CASE WHEN marketing_opt_in = 1 THEN marketing_consent_at END, ?) ELSE NULL END, marketing_opt_in = ?, distraction_free = ?, weekly_goal_days = ? WHERE id = ?",
+    name, on("reminders_opt_in"), on("marketing_opt_in"), Date.now(), on("marketing_opt_in"), on("distraction_free"), goal, u.id,
   );
   if (name !== u.name) await audit(u.id, "account.name_changed", u.id, null, ctx.request);
   if (isForm) { flash(ctx, "Your settings have been saved."); return ctx.redirect("/account"); }

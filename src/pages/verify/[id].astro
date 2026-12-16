@@ -4,7 +4,7 @@ import "~/styles/pro.css";
 import { getCertificate, qrSvg, verifyUrl, CREDENTIAL_RE } from "~/lib/server/certification";
 import { first } from "~/lib/server/db";
 import { getMemberStatus } from "~/lib/server/status";
-import { revalidationHistory } from "~/lib/server/revalidation";
+import { periodHistory } from "~/lib/server/cpd";
 import { limitByIp } from "~/lib/server/security";
 import { COURSE } from "~/lib/content";
 import { fmtDate } from "~/lib/server/time";
@@ -24,8 +24,10 @@ const revoked = cert?.status === "revoked";
 const suspended = !!cert && !revoked && holder?.status !== "active";
 const valid = !!cert && !revoked && !suspended;
 const active = valid && !!st?.activeVerified;
-const history = valid ? await revalidationHistory(cert!.user_id) : [];
-const ver = valid ? await first<{ valid_from: number | null }>("SELECT valid_from FROM verifications WHERE user_id = ?", cert!.user_id) : null;
+const history = valid ? await periodHistory(cert!.user_id) : [];
+const earned = cert ? new Date(cert.issued_at).getUTCFullYear() : 0;
+const reasonLabel: Record<string, string> = { certified: "First period from certification", renewed: "Renewed through annual CPD", reinstated: "Reinstated" };
+const outcomeLabel: Record<string, string> = { current: "Current", renewed: "Completed and renewed", lapsed: "Lapsed" };
 const showName = prof ? prof.show_name_on_verification === 1 : true;
 const name = cert ? (showName ? cert.holder_name : cert.holder_name.split(/\s+/).filter(Boolean).map((w) => w[0]!.toUpperCase() + ".").join(" ")) : "";
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
@@ -62,8 +64,8 @@ const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" 
               {state === "missing" && "No credential found"}
               {state === "revoked" && "This certificate has been revoked"}
               {state === "suspended" && "This certificate is currently suspended"}
-              {state === "certified" && "Genuine certificate"}
-              {state === "active" && "Genuine certificate · actively verified"}
+              {state === "certified" && `ALA Certified (earned ${earned}) — certification not currently active`}
+              {state === "active" && `Active ALA Certified — valid until ${fmtDate(st!.verificationValidUntil)}`}
             </h1>
           </div>
         </header>
@@ -84,23 +86,26 @@ const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" 
               <div><dt>Certification status</dt><dd>
                 {revoked ? <span class="tag tag-bad">Revoked</span> : suspended ? <span class="tag tag-bad">Suspended</span> : <span class="tag tag-ok">Valid</span>}
               </dd></div>
-              <div><dt>Active verification</dt><dd>
+              <div><dt>Qualification</dt><dd>
+                {revoked ? <span class="tag tag-bad">Revoked</span> : <><span class="tag tag-ok">Earned</span> <span>{fmtDate(cert.issued_at)}</span></>}
+              </dd></div>
+              <div><dt>Active certification</dt><dd data-active-status>
                 {!valid ? <span class="tag tag-muted">Not applicable</span>
-                  : active ? <><span class="tag tag-gold">Current</span> <span>valid until <strong>{fmtDate(st!.verificationValidUntil)}</strong></span></>
-                  : st?.verificationValidUntil ? <><span class="tag tag-muted">Lapsed</span> <span class="small muted">last valid until {fmtDate(st.verificationValidUntil)}</span></>
-                  : <span class="tag tag-muted">Not held</span>}
+                  : active ? <><span class="tag tag-gold">Active ALA Certified</span> <span>valid until <strong>{fmtDate(st!.verificationValidUntil)}</strong></span></>
+                  : st?.verificationValidUntil && st.verificationValidUntil <= Date.now() ? <><span class="tag tag-muted">Not currently active</span> <span class="small muted">last active until {fmtDate(st.verificationValidUntil)}</span></>
+                  : <span class="tag tag-muted">Not currently active</span>}
               </dd></div>
             </dl>
             {revoked && <p class="notice notice-bad">This certificate was revoked by the Academy and must not be relied upon. The holder is no longer entitled to use the designation.</p>}
             {suspended && <p class="notice notice-warn">The Academy has suspended this holder's account. The certificate should not be relied upon until it is reinstated.</p>}
-            {valid && !active && <p class="small muted">Certification does not expire. Active verification is an optional annual membership that confirms the holder has kept their knowledge current through revalidation.</p>}
+            {valid && !active && <p class="small muted">The ALA Certified qualification was earned on the date shown and does not expire. Active ALA Certified status is current only while the holder keeps an active membership and completes the Academy's annual Continuing Professional Development (CPD) requirement.</p>}
+            {valid && active && <p class="small muted">Active ALA Certified status means the holder has an active membership and is keeping up the Academy's annual CPD requirement. The Academy's CPD programme is an internal professional development standard and is not externally accredited.</p>}
 
-            {valid && (history.length > 0 || ver?.valid_from) && (
+            {valid && history.length > 0 && (
               <section class="verify-history">
-                <h2 class="h4">Verification history</h2>
+                <h2 class="h4">Certification history</h2>
                 <ol>
-                  {history.map((h) => <li><span>Revalidated {fmtDate(h.completed_at)}</span><span class="muted">verified until {fmtDate(h.valid_until)}</span></li>)}
-                  {ver?.valid_from && <li><span>Active verification began {fmtDate(ver.valid_from)}</span><span class="muted">initial twelve-month period</span></li>}
+                  {history.map((h) => <li><span>{fmtDate(h.starts_at)} – {fmtDate(h.ends_at)}</span><span class="muted">{reasonLabel[h.reason ?? ""] ?? "Certification period"} · {outcomeLabel[h.outcome ?? ""] ?? "—"}</span></li>)}
                 </ol>
               </section>
             )}

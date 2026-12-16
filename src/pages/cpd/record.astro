@@ -1,0 +1,81 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { cpdRecord, periodHistory } from "~/lib/server/cpd";
+import { getMemberStatus } from "~/lib/server/status";
+import { competencyLabel } from "~/lib/content";
+import { fmtDate, fmtShort } from "~/lib/server/time";
+import "~/styles/engage.css";
+import "~/styles/cpd.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const [rows, st, periods] = await Promise.all([cpdRecord(u.id), getMemberStatus(u.id), periodHistory(u.id)]);
+const minutes = rows.reduce((a, r) => a + r.minutes, 0);
+---
+<App title="CPD record">
+  <div class="cpd-record">
+    <p class="breadcrumb no-print"><a href="/cpd">Annual CPD</a> / Record</p>
+    <header class="cpd-record-head en-section">
+      <div>
+        <p class="eyebrow">Academy of Legal Assistants</p>
+        <h1 style="margin:.2rem 0">CPD record</h1>
+        <p class="muted" style="margin:0">{u.name}{st.certificate && <> · Credential {st.certificate.credential_id}</>} · printed {fmtDate(Date.now())}</p>
+      </div>
+      <div class="btn-row no-print">
+        <button class="btn btn-outline btn-sm" type="button" data-print>Print</button>
+        <a class="btn btn-sm" href="/cpd/record.csv" download>Download CSV</a>
+      </div>
+    </header>
+
+    <section class="panel en-section" aria-labelledby="sum-h">
+      <h2 class="h4" id="sum-h" style="margin-top:0">Summary</h2>
+      <dl class="row" style="gap:2rem;flex-wrap:wrap;margin:0">
+        <div><dt class="en-label">Units passed</dt><dd style="margin:0">{new Set(rows.map((r) => r.unit)).size} different ({rows.length} passes)</dd></div>
+        <div><dt class="en-label">Recorded time</dt><dd style="margin:0">About {Math.round(minutes / 6) / 10} hours</dd></div>
+        <div><dt class="en-label">Current period</dt><dd style="margin:0">{st.periodStart ? `${fmtShort(st.periodStart)} – ${fmtShort(st.periodEnd)} · ${st.cpdCompletedThisPeriod} of ${st.cpdRequired} units` : "—"}</dd></div>
+        <div><dt class="en-label">Status</dt><dd style="margin:0">{st.activeVerified ? `Active ALA Certified until ${fmtDate(st.verificationValidUntil)}` : st.certificate ? "ALA Certified — certification not currently active" : "Not certified"}</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel en-section" aria-labelledby="log-h">
+      <h2 class="h4" id="log-h" style="margin-top:0">Units passed</h2>
+      {rows.length ? (
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Date</th><th scope="col">Unit</th><th scope="col">Category</th><th scope="col" class="num">Minutes</th><th scope="col" class="num">Score</th><th scope="col">Competencies assessed</th></tr></thead>
+            <tbody>
+              {rows.map((r) => (
+                <tr>
+                  <td class="nowrap">{fmtShort(r.completedAt)}</td>
+                  <td>{r.title} <span class="muted small">({r.unit})</span></td>
+                  <td>{r.category}</td>
+                  <td class="num">{r.minutes}</td>
+                  <td class="num">{Math.round(r.score * 100)}%</td>
+                  <td class="small">{r.competencies.map((c) => `${competencyLabel(c.id)} ${c.correct}/${c.total}`).join("; ")}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : <p class="muted">No CPD units passed yet.</p>}
+    </section>
+
+    {periods.length > 0 && (
+      <section class="panel en-section" aria-labelledby="per-h">
+        <h2 class="h4" id="per-h" style="margin-top:0">Certification periods</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Started by</th><th scope="col">Outcome</th><th scope="col" class="num">CPD units</th></tr></thead>
+            <tbody>{periods.map((p) => <tr><td>{fmtShort(p.starts_at)}</td><td>{fmtShort(p.ends_at)}</td><td>{p.reason ?? "—"}</td><td>{p.outcome ?? "—"}</td><td class="num">{p.outcome === "current" && st.periodStart === p.starts_at ? st.cpdCompletedThisPeriod : p.cpd_completed}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+    )}
+
+    <p class="cpd-note">This record lists CPD units completed on the Academy of Legal Assistants platform. The Academy's CPD programme is an internal professional development standard; it is not accredited by any regulator or other professional body.</p>
+  </div>
+</App>
+<script>
+  document.querySelector("[data-print]")?.addEventListener("click", () => window.print());
+</script>

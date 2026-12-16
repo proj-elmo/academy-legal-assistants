@@ -1,0 +1,48 @@
+---
+/**
+ * Side-by-side: the basic free directory profile available today, and an illustration of an
+ * enhanced certified profile. Uses the directory's own card styles. The name is filled in from
+ * the visitor's first name when they gave one (client side), or from the signed-in account.
+ */
+import "~/styles/pro.css";
+interface Props { name?: string; headingId?: string }
+const { name = "", headingId = "fd-prof-h" } = Astro.props;
+const display = name || "Your Name";
+const initials = (display.match(/\b\p{L}/gu) ?? ["Y"]).slice(0, 2).join("").toUpperCase();
+const until = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" }).format(new Date(Date.now() + 365 * 86_400_000));
+---
+<div class="fd-profiles">
+  <div class="fd-profiles-head">
+    <p class="eyebrow">Your directory profile</p>
+    <h2 id={headingId}>Be found by firms that need you.</h2>
+    <p class="muted">A free account gives you a basic profile in the Academy's directory. Certified members get a full profile with a verifiable credential.</p>
+  </div>
+  <div class="fd-profiles-grid">
+    <figure class="fd-prof-fig">
+      <figcaption><span class="tag tag-muted">Free account</span> What you can create today</figcaption>
+      <div class="prof prof-free" aria-label="Example of a basic free profile">
+        <span class="avatar" aria-hidden="true" data-fd-initials>{initials}</span>
+        <div class="prof-body">
+          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-free">Unverified</span></div>
+          <p class="prof-meta">Legal assistant</p>
+          <p class="prof-unverified small">Self-reported details. Not certified by the Academy.</p>
+        </div>
+      </div>
+    </figure>
+    <figure class="fd-prof-fig fd-prof-illus">
+      <figcaption><span class="tag tag-gold">Illustration</span> How a certified profile could look</figcaption>
+      <div class="prof prof-active fd-prof-sample" aria-label="Illustration of an enhanced certified profile. Not a real profile.">
+        <span class="avatar" aria-hidden="true" data-fd-initials>{initials}</span>
+        <div class="prof-body">
+          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-active">Active verification</span></div>
+          <p class="prof-headline">ALA Certified Legal Assistant · property and private client support</p>
+          <p class="prof-meta">Bristol · open to hybrid roles</p>
+          <ul class="prof-chips" aria-label="Practice areas"><li>Residential property</li><li>Wills and probate</li><li>Litigation support</li></ul>
+          <p class="prof-verified small">Verified until {until}</p>
+        </div>
+        <img class="fd-prof-badge" src="/brand/badge-active.svg" alt="" width="64" height="64" loading="lazy" />
+      </div>
+      <p class="small muted fd-prof-note">Illustration only. Practice areas, location and verification date are examples. A certified profile shows a credential ID that anyone can check on the public register. Your email and phone number are never published: enquiries reach you through the Academy.</p>
+    </figure>
+  </div>
+</div>

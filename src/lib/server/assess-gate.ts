@@ -1,17 +1,5 @@
 import { first } from "./db";
-import { getSettings } from "./settings";
-import { getMemberStatus } from "./status";
 import { submitAssessment, type AssessmentRow } from "./assessment";
-
-/** Revalidation (annual reassessment) is open to certified members in the window before expiry, or once lapsed. */
-export async function revalidationEligibility(userId: string): Promise<{ ok: boolean; reason: string }> {
-  const s = await getSettings();
-  const st = await getMemberStatus(userId);
-  if (!st.certificate) return { ok: false, reason: "The annual reassessment is for certified members." };
-  const until = st.verificationValidUntil;
-  if (st.needsRevalidation || !until || until - Date.now() <= s.revalidation.windowDays * 86_400_000) return { ok: true, reason: "" };
-  return { ok: false, reason: "Your reassessment window has not opened yet." };
-}
 
 const GRACE_MS = 90_000;
 

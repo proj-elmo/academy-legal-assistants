@@ -1,0 +1,132 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/assess.css";
+import "~/styles/cpd.css";
+import { pageUser } from "~/lib/web/http";
+import { getAssessment, submitAssessment, type Report } from "~/lib/server/assessment";
+import { first, parseJson } from "~/lib/server/db";
+import { getCpdUnit, cpdCategoryLabel } from "~/lib/content";
+import { getMemberStatus } from "~/lib/server/status";
+import { fmtDate, fmtDateTime } from "~/lib/server/time";
+import { md } from "~/lib/web/workmd";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const id = Astro.params.id ?? "";
+let row = await getAssessment(u.id, id);
+if (!row || row.kind !== "cpd") return new Response("Not found", { status: 404 });
+if (row.status === "in_progress") return Astro.redirect(`/assessment/take/${id}`);
+let report = parseJson<Report | null>(row.report_json, null);
+if (!report) report = await submitAssessment(u.id, id, true);
+const unit = await getCpdUnit(row.ref ?? "");
+const st = await getMemberStatus(u.id);
+const completion = await first<{ completed_at: number }>("SELECT completed_at FROM cpd_completions WHERE user_id = ? AND assessment_id = ?", u.id, id);
+const xp = await first<{ amount: number }>("SELECT amount FROM xp_events WHERE user_id = ? AND source_type = 'cpd' AND source_id LIKE ? AND created_at >= ?", u.id, `${row.ref}:%`, (row.submitted_at ?? 0) - 5000);
+const reinstated = await first("SELECT id FROM certification_periods WHERE user_id = ? AND reason = 'reinstated' AND created_at >= ?", u.id, (row.submitted_at ?? 0) - 5000);
+const pct = Math.round(report.score * 100);
+const req = st.cpdRequired;
+const done = Math.min(st.cpdCompletedThisPeriod, req);
+const comps = [...report.competencies].sort((a, b) => b.correct / b.total - a.correct / a.total);
+const optText = (list: { id: string; text: string }[] | undefined, oid: string) => list?.find((o) => o.id === oid)?.text ?? oid;
+function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[] {
+  if (!vals.length) return [];
+  if (q.format === "match") return vals.map((p) => { const [a, b] = p.split(":"); return `${optText(q.options, a)} → ${optText(q.targets, b)}`; });
+  if (q.format === "fill") return vals;
+  if (q.format === "tf") return vals.map((v) => (v === "t" ? "True" : v === "f" ? "False" : v));
+  return vals.map((v) => optText(q.options, v));
+}
+const R = 34, C = 2 * Math.PI * R;
+---
+<App title={`CPD result — ${unit?.title ?? ""}`}>
+  <div class="as-result">
+    <p class="breadcrumb"><a href="/cpd">Annual CPD</a> / {unit ? <a href={`/cpd/${unit.id}`}>{unit.title}</a> : row.ref} / Result</p>
+    <header class={`as-verdict ${report.passed ? "is-pass" : "is-fail"}`}>
+      <div>
+        <p class="eyebrow">CPD assessment{unit ? ` · ${cpdCategoryLabel(unit.category)}` : ""}</p>
+        <h1 class="as-h1">{report.passed ? "Unit passed" : "Not passed this time"}</h1>
+        <p class="muted">{unit?.title} · submitted {fmtDateTime(row.submitted_at)}.</p>
+      </div>
+      <div class="as-score" aria-label={`Score ${pct} percent; pass mark ${report.passMark} percent`}>
+        <span class="as-score-v">{pct}<small>%</small></span>
+        <span class="as-score-l">{report.correct} of {report.total} correct · pass mark {report.passMark}%</span>
+        <div class="as-meter" aria-hidden="true"><span style={`width:${pct}%`}></span><i style={`left:${report.passMark}%`}></i></div>
+      </div>
+    </header>
+
+    <div class="as-next">
+      {report.passed && completion ? (
+        <div class="notice notice-ok" data-testid="cpd-recorded">
+          <div class="cpd-result-progress">
+            <svg class="cpd-ring cpd-ring-light" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label={`${done} of ${req} CPD units this period`} style="width:84px;height:84px">
+              <circle class="track" cx="42" cy="42" r={R} style="stroke-width:7" />
+              <circle class="val" cx="42" cy="42" r={R} style="stroke:#9A7A2E;stroke-width:7" stroke-dasharray={C} stroke-dashoffset={C * (1 - done / req)} />
+              <text class="n" x="42" y="40" style="font-size:22px">{done}/{req}</text>
+            </svg>
+            <div>
+              <p style="margin:0"><strong>Completion recorded {fmtDate(completion.completed_at)}.</strong> {xp?.amount ? `+${xp.amount} XP. ` : ""}
+                {st.certificate ? (st.requirementMet ? `You have met this period's CPD requirement (${done} of ${req}).` : `${done} of ${req} units this period.`) : "Added to your CPD record."}</p>
+              {reinstated && <p style="margin:.4rem 0 0"><strong>Your Active ALA Certified status has been reinstated</strong> until {fmtDate(st.verificationValidUntil)}.</p>}
+              {st.requirementMet && !reinstated && st.periodEnd && <p style="margin:.4rem 0 0">Your certification renews automatically on {fmtDate(st.periodEnd)} while your membership is active.</p>}
+            </div>
+          </div>
+        </div>
+      ) : report.passed ? (
+        <div class="notice notice-ok">Passed.</div>
+      ) : (
+        <div class="notice notice-warn">Read the explanations below, revisit the unit, then retake the assessment. A new set of questions is drawn each time.</div>
+      )}
+      <div class="btn-row">
+        <a class="btn" href="/cpd">CPD dashboard</a>
+        {unit && !report.passed && (
+          <form method="post" action="/api/assessment/start" style="display:inline">
+            <input type="hidden" name="kind" value="cpd" /><input type="hidden" name="ref" value={unit.id} />
+            <button class="btn btn-outline" type="submit">Retake the assessment</button>
+          </form>
+        )}
+        {unit && <a class="btn btn-ghost" href={`/cpd/${unit.id}`}>Back to the unit</a>}
+      </div>
+    </div>
+
+    <div class="as-report">
+      <section class="panel" aria-labelledby="comp-h">
+        <div class="panel-head"><h2 class="h3" id="comp-h">Competency report</h2><span class="small muted">Line marks the {report.passMark}% pass mark</span></div>
+        <ul class="as-bars">
+          {comps.map((c) => {
+            const p = Math.round((c.correct / c.total) * 100);
+            return (
+              <li title={`${c.label}: ${c.correct} of ${c.total} correct (${p}%)`}>
+                <span class="as-bar-l">{c.label}</span>
+                <span class="as-bar" aria-hidden="true"><span class={p >= report!.passMark ? "" : "is-weak"} style={`width:${Math.max(p, 1)}%`}></span><i style={`left:${report!.passMark}%`}></i></span>
+                <span class="as-bar-v">{p}% <span class="muted">({c.correct}/{c.total})</span></span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    </div>
+
+    {report.review && report.review.length > 0 && (
+      <section class="as-review" aria-labelledby="review-h">
+        <h2 id="review-h">Question review</h2>
+        <ol class="as-rq-list">
+          {report.review.map((q, i) => {
+            const given = show(q, q.given);
+            const ans = show(q, q.answer);
+            return (
+              <li class={`as-rq ${q.correct ? "is-right" : "is-wrong"}`}>
+                <div class="as-rq-head"><span class="as-rq-n">{i + 1}</span><span class={`tag ${q.correct ? "tag-ok" : "tag-bad"}`}>{q.correct ? "Correct" : "Incorrect"}</span></div>
+                <div class="as-rq-stem" set:html={md(q.stem)} />
+                <dl class="as-rq-dl">
+                  <dt>Your answer</dt>
+                  <dd>{given.length ? (q.format === "order" ? <ol>{given.map((g) => <li>{g}</li>)}</ol> : <ul>{given.map((g) => <li>{g}</li>)}</ul>) : <em class="muted">Not answered</em>}</dd>
+                  {!q.correct && <><dt>Correct answer</dt><dd>{q.format === "order" ? <ol>{ans.map((g) => <li>{g}</li>)}</ol> : q.format === "fill" ? <span>{ans[0]}</span> : <ul>{ans.map((g) => <li>{g}</li>)}</ul>}</dd></>}
+                </dl>
+                <div class="as-rq-why"><p class="as-rq-why-h">Explanation</p><div set:html={md(q.explanation)} /></div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+  </div>
+</App>

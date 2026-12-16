@@ -11,6 +11,7 @@ import { audit } from "./security";
 import { track } from "./analytics";
 import { evaluateAchievements, pathState } from "./learning";
 import { fmtDate } from "./time";
+import { startFirstPeriod } from "./cpd";
 
 /**
  * Certification. A certificate is issued automatically only when the server confirms that
@@ -28,13 +29,24 @@ export async function issueCertificate(userId: string, examAssessmentId: string,
   const st = await getMemberStatus(userId);
   const path = await pathState(userId, st.enrolled);
   if (!st.enrolled || !path.allAssessmentsPassed || path.certSimsPassed < path.certSimsTotal) throw new Error("Certification requirements are not complete.");
+  // Instalments in arrears: the certificate waits until payments are up to date (payments.ts issues it then).
+  const { instalmentArrears, grantIncludedMembership } = await import("./payments");
+  if (await instalmentArrears(userId)) {
+    await audit(userId, "certificate.withheld", examAssessmentId, { reason: "instalments in arrears" });
+    return null;
+  }
   const u = await first<{ name: string; email: string }>("SELECT name, email FROM users WHERE id = ?", userId);
   if (!u) throw new Error("User not found");
   const credential = `ALA-${new Date().getUTCFullYear()}-${crockford(4)}-${crockford(4)}`;
+  const issuedAt = Date.now();
   await run(
     "INSERT INTO certificates (credential_id, user_id, course_id, holder_name, issued_at, status, exam_assessment_id, exam_score) VALUES (?, ?, ?, ?, ?, 'valid', ?, ?)",
-    credential, userId, COURSE_ID, u.name, Date.now(), examAssessmentId, score,
+    credential, userId, COURSE_ID, u.name, issuedAt, examAssessmentId, score,
   );
+  // The first annual certification period starts on the day of certification.
+  await startFirstPeriod(userId, issuedAt);
+  // ALA Complete: the included months of membership start on certification.
+  await grantIncludedMembership(userId, issuedAt);
   await refreshProfileTier(userId);
   await audit(userId, "certificate.issued", credential);
   await track("certified", { userId });
@@ -95,7 +107,8 @@ export function badgeSvg(kind: "certified" | "active", opts: { credential?: stri
   const ring = active ? "#9A7A2E" : "#14261F";
   const field = active ? "#14261F" : "#F7F3EA";
   const ink = active ? "#F3E6C0" : "#14261F";
-  const label = active ? "ACTIVE VERIFICATION" : "CERTIFIED LEGAL ASSISTANT";
+  // Active = current Active ALA Certified status (membership + annual CPD); otherwise the earned, historical qualification.
+  const label = active ? "ACTIVE ALA CERTIFIED" : "CERTIFIED LEGAL ASSISTANT";
   const ticks = Array.from({ length: 48 }, (_, i) => {
     const a = (i / 48) * Math.PI * 2;
     const r1 = 112, r2 = i % 4 === 0 ? 104 : 108;
@@ -112,8 +125,8 @@ export function badgeSvg(kind: "certified" | "active", opts: { credential?: stri
 <path d="M-26 22 V-4 A26 26 0 0 1 26 -4 V22"/><path d="M-15 22 V-2 A15 15 0 0 1 15 -2 V22"/><line x1="-34" y1="22" x2="34" y2="22"/><line x1="-30" y1="28" x2="30" y2="28"/></g>
 <text x="120" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="${ink}" letter-spacing="2">ACLA</text>
 ${active && opts.validUntil
-  ? `<text x="120" y="157" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="6.5" fill="${ink}" letter-spacing="1.2">VERIFIED TO</text><text x="120" y="167" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
-  : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="8.5" fill="${ink}" letter-spacing="1.5">${opts.year}</text>` : ""}
+  ? `<text x="120" y="157" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="6.5" fill="${ink}" letter-spacing="1.2">ACTIVE UNTIL</text><text x="120" y="167" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
+  : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" fill="${ink}" letter-spacing="1.5">EARNED ${opts.year}</text>` : ""}
 </svg>`;
 }
 

@@ -1,0 +1,85 @@
+---
+/**
+ * The two paid products, presented at the end of the free lesson and on the results page.
+ * Every price comes from settings; the instalment split comes from the shared pricing engine.
+ */
+import { contentStats } from "~/lib/content";
+import { instalmentSchedule } from "~/lib/engine/pricing";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+interface Props { headingId?: string; source?: string }
+const { headingId = "fd-offer-h", source = "first-day" } = Astro.props;
+const s = await getSettings();
+const p = s.pricing;
+const cur = p.currency;
+const stats = await contentStats();
+const n = Math.max(1, Math.floor(p.completeInstalments || 1));
+const schedule = instalmentSchedule(p.completePence, n);
+const months = p.completeIncludedMonths || 12;
+const cert = fmtMoney(p.certificationPence, cur);
+const complete = fmtMoney(p.completePence, cur);
+const firstPay = fmtMoney(schedule[0], cur);
+const restPay = fmtMoney(schedule[schedule.length - 1], cur);
+const sameSplit = schedule.every((x) => x === schedule[0]);
+const instalmentLine = sameSplit ? `${n} monthly payments of ${firstPay}` : `${firstPay}, then ${n - 1} monthly payments of ${restPay}`;
+const monthly = fmtMoney(p.monthlyPence, cur);
+const annual = fmtMoney(p.annualPence, cur);
+const href = (product: string, plan: string) => `/checkout/enrol?product=${product}&plan=${plan}&src=${encodeURIComponent(source)}`;
+---
+<div class="fd-offer" data-offer>
+  <div class="fd-offer-head">
+    <p class="eyebrow">Continue to certification</p>
+    <h2 id={headingId}>Take the full programme.</h2>
+    <p class="muted">Today was one working day. The full programme covers {stats.modules} modules and {stats.lessons} lessons, with {stats.simulations} law-firm simulations, graded assessments and a final examination.</p>
+  </div>
+  <div class="fd-plans">
+    <article class="fd-plan" aria-labelledby={`${headingId}-cert`}>
+      <p class="fd-plan-kicker">Certification</p>
+      <h3 id={`${headingId}-cert`}>ALA Certification</h3>
+      <p class="fd-price"><span class="v">{cert}</span> <small>one payment</small></p>
+      <ul>
+        <li>The full programme: {stats.lessons} lessons, about {stats.hours} hours</li>
+        <li>Every simulation, graded assessment and competency report</li>
+        <li>The final examination, with retakes</li>
+        <li>Certificate, credential ID, verification page and certified directory profile</li>
+      </ul>
+      <a class="btn btn-outline" href={href("certification", "upfront")} data-plan-link="certification">Choose ALA Certification</a>
+    </article>
+    <article class="fd-plan fd-plan-rec" aria-labelledby={`${headingId}-complete`}>
+      <p class="fd-plan-ribbon">Recommended</p>
+      <p class="fd-plan-kicker">Certification and membership</p>
+      <h3 id={`${headingId}-complete`}>ALA Complete</h3>
+      <p class="fd-price" data-price-display><span class="v" data-price-v>{complete}</span> <small data-price-note>one payment</small></p>
+      <ul>
+        <li><strong>Everything in ALA Certification</strong></li>
+        <li>The first {months} months of active membership, starting when you certify</li>
+        <li>{months} months of access to the CPD library, so you can keep your certification active</li>
+        <li>Active status shown on your directory profile while your membership is current</li>
+      </ul>
+      {n > 1 ? (
+        <fieldset class="fd-payplan">
+          <legend>How would you like to pay?</legend>
+          <label class="fd-pay"><input type="radio" name={`${headingId}-plan`} value="upfront" checked data-pay data-price={complete} data-note="one payment" /> <span><strong>Pay upfront</strong><small>{complete} today</small></span></label>
+          <label class="fd-pay"><input type="radio" name={`${headingId}-plan`} value="instalments" data-pay data-price={firstPay} data-note={`today, then ${n - 1} × ${restPay}`} /> <span><strong>{n} interest-free instalments</strong><small>{instalmentLine}. {complete} in total.</small></span></label>
+        </fieldset>
+      ) : null}
+      <a class="btn btn-gold" href={href("complete", "upfront")} data-plan-link="complete" data-base={href("complete", "")}><span class="arrow">Choose ALA Complete</span></a>
+    </article>
+  </div>
+  <p class="small muted fd-offer-small">After the included period, membership is {monthly} a month or {annual} a year and is optional. ALA certification is a private professional credential. It is not a regulated qualification and does not authorise anyone to carry out reserved legal activities or give legal advice. CPD here means the Academy's own professional development requirements, which are not externally accredited. <a href="/pricing">Compare every option</a>.</p>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-offer]").forEach((offer) => {
+    const link = offer.querySelector<HTMLAnchorElement>('[data-plan-link="complete"]');
+    const v = offer.querySelector<HTMLElement>("[data-price-v]");
+    const note = offer.querySelector<HTMLElement>("[data-price-note]");
+    offer.querySelectorAll<HTMLInputElement>("[data-pay]").forEach((r) => r.addEventListener("change", () => {
+      if (!r.checked || !link) return;
+      link.href = (link.dataset.base ?? "").replace("plan=&", `plan=${r.value}&`);
+      if (v) v.textContent = r.dataset.price ?? "";
+      if (note) note.textContent = r.dataset.note ?? "";
+      offer.querySelector(".fd-price")?.animate?.([{ opacity: 0.3, transform: "translateY(4px)" }, { opacity: 1, transform: "none" }], { duration: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 260, easing: "cubic-bezier(.2,.7,.2,1)" });
+    }));
+  });
+</script>

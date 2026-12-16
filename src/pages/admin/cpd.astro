@@ -1,0 +1,106 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { cpdAdminStats } from "~/lib/server/cpd";
+import { num } from "~/lib/server/admin";
+import { CPD_CATALOGUE, cpdCategoryLabel } from "~/lib/content";
+import { fmtShort, DAY_MS } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const d = await cpdAdminStats();
+const now = Date.now();
+const written = d.units.filter((u) => u.written);
+const enabled = written.filter((u) => !u.disabled);
+const back = Astro.url.pathname + Astro.url.search;
+const pctv = (x: number | null) => (x === null ? "—" : `${Math.round(x * 100)}%`);
+---
+<Admin title="CPD" crumbs={[["/admin/cpd", "CPD"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>Continuing Professional Development</h1>
+      <p>Annual requirement: {d.settings.unitsRequired} units per certification period, pass mark {d.settings.passPercent}%, {d.settings.questionCount} questions per paper, reminders {d.settings.reminderDays.join(", ")} days before the period ends. Change these in <a href="/admin/settings">Settings</a>.</p>
+    </div>
+  </div>
+
+  <div class="ad-kpis">
+    <div class="ad-kpi gold"><div class="l">Units live</div><div class="v">{enabled.length}</div><div class="s">{written.length} written of {CPD_CATALOGUE.units.length} planned</div></div>
+    <div class="ad-kpi"><div class="l">Completions</div><div class="v">{num(d.totals?.n ?? 0)}</div><div class="s">{num(d.totals?.users ?? 0)} members</div></div>
+    <div class="ad-kpi"><div class="l">Average score</div><div class="v">{pctv(d.totals?.avg ?? null)}</div><div class="s">passed papers</div></div>
+    <div class={`ad-kpi ${d.due.some((r) => r.n < d.settings.unitsRequired && r.valid_until - now < 30 * DAY_MS) ? "warn" : ""}`}><div class="l">Periods ending ≤ 90 days</div><div class="v">{d.due.length}</div><div class="s">{d.due.filter((r) => r.n < d.settings.unitsRequired).length} not yet met</div></div>
+    <div class={`ad-kpi ${d.lapsed.length ? "bad" : ""}`}><div class="l">Lapsed</div><div class="v">{d.lapsed.length}</div><div class="s">certified, not currently active</div></div>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card">
+      <div class="ad-card-head"><h2>Members due</h2><span class="small muted">current period ends within 90 days</span></div>
+      <div class="ad-table-wrap" style="max-height:22rem"><table class="ad-table">
+        <thead><tr><th>Member</th><th>Period ends</th><th class="num">Units</th><th>Status</th></tr></thead>
+        <tbody>
+          {d.due.map((r) => { const days = Math.ceil((r.valid_until - now) / DAY_MS); const met = r.n >= d.settings.unitsRequired; return (
+            <tr>
+              <td><a href={`/admin/users/${r.user_id}`}>{r.name}</a> <span class="small muted">{r.email}</span></td>
+              <td class="nowrap">{fmtShort(r.valid_until)} <span class={`ad-clock ${met ? "ok" : days <= 14 ? "bad" : days <= 30 ? "warn" : "ok"}`}>{days}d</span></td>
+              <td class="num">{r.n} / {d.settings.unitsRequired}</td>
+              <td>{met ? <span class="tag tag-ok">met</span> : <span class="tag tag-warn">due</span>}</td>
+            </tr>
+          ); })}
+          {!d.due.length && <tr><td colspan="4" class="ad-empty">No periods end in the next 90 days.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <div class="ad-card-head"><h2>Lapsed</h2><span class="small muted">qualification earned; certification not currently active</span></div>
+      <div class="ad-table-wrap" style="max-height:22rem"><table class="ad-table">
+        <thead><tr><th>Member</th><th>Period ended</th></tr></thead>
+        <tbody>
+          {d.lapsed.map((r) => <tr><td><a href={`/admin/users/${r.user_id}`}>{r.name}</a> <span class="small muted">{r.email}</span></td><td class="nowrap">{fmtShort(r.valid_until)}</td></tr>)}
+          {!d.lapsed.length && <tr><td colspan="2" class="ad-empty">No lapsed certifications.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="ad-card ad-section">
+    <div class="ad-card-head"><h2>Recent completions</h2></div>
+    <div class="ad-table-wrap" style="max-height:18rem"><table class="ad-table">
+      <thead><tr><th>When</th><th>Member</th><th>Unit</th><th class="num">Score</th></tr></thead>
+      <tbody>
+        {d.recent.map((r) => <tr><td class="nowrap">{fmtShort(r.completed_at)}</td><td><a href={`/admin/users/${r.user_id}`}>{r.name}</a></td><td>{d.units.find((u) => u.id === r.unit_id)?.title ?? r.unit_id}</td><td class="num">{pctv(r.score)}</td></tr>)}
+        {!d.recent.length && <tr><td colspan="4" class="ad-empty">No CPD units passed yet.</td></tr>}
+      </tbody>
+    </table></div>
+  </section>
+
+  <section class="ad-card ad-section">
+    <div class="ad-card-head"><h2>Library</h2><span class="small muted">switching a unit off hides it from the library and stops new attempts; completions already recorded still count</span></div>
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th>Unit</th><th>Category</th><th class="num">Bank</th><th class="num">Attempts</th><th class="num">Pass rate</th><th class="num">Completions</th><th class="num">Avg score</th><th>State</th></tr></thead>
+      <tbody>
+        {d.units.map((u) => (
+          <tr class={!u.written || u.disabled ? "dim" : ""}>
+            <td><span class="mono small">{u.id}</span> {u.written ? <a href={`/cpd/${u.id}`} target="_blank" rel="noopener">{u.title}</a> : u.title}</td>
+            <td class="small">{cpdCategoryLabel(u.category)}</td>
+            <td class="num">{u.written ? u.questions : "—"}</td>
+            <td class="num">{u.attempts}</td>
+            <td class="num">{pctv(u.passRate)}</td>
+            <td class="num">{u.completions} <span class="small muted">({u.users})</span></td>
+            <td class="num">{pctv(u.avg)}</td>
+            <td>
+              {!u.written ? <span class="tag tag-muted">not written</span> : (
+                <form method="post" action="/api/admin/cpd" class="inline">
+                  <input type="hidden" name="_back" value={back} />
+                  <input type="hidden" name="unit" value={u.id} />
+                  <input type="hidden" name="disabled" value={u.disabled ? "0" : "1"} />
+                  {u.disabled ? <span class="tag tag-bad">off</span> : <span class="tag tag-ok">live</span>}
+                  <button class="btn btn-ghost btn-sm" type="submit">{u.disabled ? "Switch on" : "Switch off"}</button>
+                </form>
+              )}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table></div>
+  </section>
+  <p class="small muted">The CPD programme is the Academy's internal professional development standard. Do not describe it as externally accredited unless recognition has been obtained.</p>
+</Admin>

@@ -12,7 +12,7 @@ if (me instanceof Response) return me;
 clearSettingsCache();
 const s = await getSettings();
 const meta = new Map((await all<{ key: string; updated_at: number; email: string | null }>("SELECT s.key, s.updated_at, u.email FROM settings s LEFT JOIN users u ON u.id = s.updated_by")).map((r) => [r.key, r]));
-const numeric: EditableSection[] = ["assessment", "revalidation"];
+const numeric: EditableSection[] = ["assessment", "revalidation", "cpd", "funnel"];
 const tail: EditableSection[] = ["limits"];
 const faqRows = [...s.site.faqExtra, { q: "", a: "" }, { q: "", a: "" }, { q: "", a: "" }];
 const tiers = ["free", "certified", "active"] as const;
@@ -23,7 +23,7 @@ const featureLabel: Record<string, string> = {
   revalidationDate: "Revalidation date", priorityListing: "Priority listing",
 };
 const stamp = (k: string) => { const m = meta.get(k); return m ? `Customised ${fmtDateTime(m.updated_at)}${m.email ? ` by ${m.email}` : ""}` : "Using defaults"; };
-const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "entitlements", "site", "limits"];
+const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits"];
 ---
 <Admin title="Settings">
   <div class="ad-head">
@@ -40,9 +40,11 @@ const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "e
       </div>
       <input type="hidden" name="section" value="pricing" />
       <div class="ad-form-grid">
-        {FIELDS.pricing!.map((f) => (
+        {FIELDS.pricing!.map((f) => f.kind === "money" ? (
           <div class="field"><label for={`pricing-${f.key}`}>{f.label}</label><div class="money"><input id={`pricing-${f.key}`} name={f.key} type="text" inputmode="decimal" required pattern="\d+(\.\d{1,2})?" value={fieldValue(s, "pricing", f) as string} /></div>{f.hint && <p class="hint">{f.hint}</p>}</div>
-        ))}
+        ) : f.kind === "int" ? (
+          <div class="field"><label for={`pricing-${f.key}`}>{f.label}{f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label><input id={`pricing-${f.key}`} name={f.key} type="number" required min={f.min} max={f.max} step="1" value={fieldValue(s, "pricing", f) as string} /><p class="hint">{f.hint ? `${f.hint} · ` : ""}{f.min}–{f.max}</p></div>
+        ) : null)}
         <div class="field"><label for="pricing-currency">Currency</label><input id="pricing-currency" type="text" value="GBP (£)" disabled /><p class="hint">Stored in pence.</p></div>
       </div>
       <div class="ad-save"><span class="small muted">{stamp("pricing")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save pricing</button></div>
@@ -58,6 +60,12 @@ const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "e
           {FIELDS[sec]!.map((f) =>
             f.kind === "bool" ? (
               <div class="field" style="grid-column: 1 / -1"><label class="check"><input type="checkbox" name={f.key} checked={fieldValue(s, sec, f) as boolean} /> {f.label}</label></div>
+            ) : f.kind === "intlist" ? (
+              <div class="field">
+                <label for={`${sec}-${f.key}`}>{f.label}</label>
+                <input id={`${sec}-${f.key}`} name={f.key} type="text" inputmode="numeric" required pattern="[0-9 ,]+" value={fieldValue(s, sec, f) as string} />
+                <p class="hint">{f.hint ? `${f.hint} · ` : ""}each {f.min}–{f.max}, up to {f.maxItems}</p>
+              </div>
             ) : (
               <div class="field">
                 <label for={`${sec}-${f.key}`}>{f.label}{f.kind === "int" && f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label>
@@ -122,6 +130,12 @@ const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "e
           {FIELDS[sec]!.map((f) =>
             f.kind === "bool" ? (
               <div class="field" style="grid-column: 1 / -1"><label class="check"><input type="checkbox" name={f.key} checked={fieldValue(s, sec, f) as boolean} /> {f.label}</label></div>
+            ) : f.kind === "intlist" ? (
+              <div class="field">
+                <label for={`${sec}-${f.key}`}>{f.label}</label>
+                <input id={`${sec}-${f.key}`} name={f.key} type="text" inputmode="numeric" required pattern="[0-9 ,]+" value={fieldValue(s, sec, f) as string} />
+                <p class="hint">{f.hint ? `${f.hint} · ` : ""}each {f.min}–{f.max}, up to {f.maxItems}</p>
+              </div>
             ) : (
               <div class="field">
                 <label for={`${sec}-${f.key}`}>{f.label}{f.kind === "int" && f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label>

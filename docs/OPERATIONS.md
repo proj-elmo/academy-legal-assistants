@@ -9,7 +9,7 @@ The platform runs itself: learners enrol, learn, sit assessments, receive creden
 | `cleanup` | Deletes expired sign-in tokens, sessions and rate-limit windows; deletes analytics past retention; removes email bodies after 90 days and enquiry contents after 2 years | Critical alert |
 | `reconcile` | Re-syncs Stripe subscriptions whose period ends within a day (catches missed webhooks) | Warning alert per subscription |
 | `tiers` | Recomputes directory tiers where time-based status may have changed | Critical alert |
-| `revalidation` | Sends the revalidation invitation when a holder enters the window, a reminder 7 days before expiry, and an expiry notice; removes lapsed active badges | Critical alert |
+| `cpd` | Annual certification maintenance: backfills a period for holders without one, renews periods whose CPD requirement is met (membership active), lapses the rest, reinstates lapsed members who now qualify, and sends CPD reminders before a period ends (`settings.cpd.reminderDays`) | Critical alert |
 | `reminders` | At most one weekly reminder to enrolled learners inactive for 3–21 days who have opted in | Critical alert |
 | `backup` | Writes a gzipped JSON dump of business tables to R2 `backups/YYYY-MM-DD.json.gz` and keeps the newest 35 | Critical alert |
 | `health` | Raises alerts when: email volume passes 80% of the cap; 5 or more email failures; any failed webhook; a data request open for more than 21 days; unusual traffic. Emails administrators about new critical alerts | — |

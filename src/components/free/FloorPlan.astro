@@ -1,0 +1,50 @@
+---
+/**
+ * Interactive floor plan of the fictional firm, drawn from the lesson's room data. Each area is a
+ * pointer target in an HTML overlay over the SVG; the numbered list beside it holds the real,
+ * keyboard-operable buttons (the overlay is hidden from assistive technology to avoid duplicates).
+ */
+interface Room { id: string; label: string; x: number; y: number; w: number; h: number; you?: boolean; people: { name: string }[] }
+interface Props { rooms: Room[] }
+const { rooms } = Astro.props;
+const W = 720, H = 460;
+const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
+---
+<div class="fp" data-fp>
+  <div class="fp-stage">
+    <svg class="fp-svg" viewBox={`0 0 ${W} ${H}`} aria-hidden="true" focusable="false">
+      <defs>
+        <pattern id="fp-dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#14261F" fill-opacity="0.07" /></pattern>
+      </defs>
+      <rect x="4" y="4" width={W - 8} height={H - 8} rx="6" class="fp-floor" />
+      <rect x="4" y="4" width={W - 8} height={H - 8} rx="6" fill="url(#fp-dots)" />
+      {rooms.map((r, i) => (
+        <g class={`fp-room ${r.you ? "is-you" : ""}`} data-room-shape={r.id} style={`--i:${i}`}>
+          <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="3" />
+          <text class="fp-num" x={r.x + 22} y={r.y + 30} text-anchor="middle">{i + 1}</text>
+          <circle class="fp-num-ring" cx={r.x + 22} cy={r.y + 25} r="13" />
+          <text class="fp-label" x={r.x + 44} y={r.y + 31}>{r.label}</text>
+          {r.people.map((_, k) => <circle class="fp-person" cx={r.x + 24 + k * 16} cy={r.y + r.h - 22} r="5.5" />)}
+          <path class="fp-tick" d={`M${r.x + r.w - 30} ${r.y + 24} l5 5 l10 -11`} />
+        </g>
+      ))}
+      <path class="fp-route" d="M105 448 V320 H400 V376 H432" />
+      <g class="fp-pin" transform="translate(452 376)">
+        <circle r="9" class="fp-pin-dot" />
+        <circle r="9" class="fp-pin-pulse" />
+      </g>
+      <text class="fp-door" x="105" y="456" text-anchor="middle">Entrance</text>
+    </svg>
+    <div class="fp-hits">
+      {rooms.map((r, i) => (
+        <button type="button" class="fp-hit" data-room={r.id} tabindex="-1" aria-hidden="true" style={`left:${pct(r.x, W)};top:${pct(r.y, H)};width:${pct(r.w, W)};height:${pct(r.h, H)}`}>
+        </button>
+      ))}
+    </div>
+  </div>
+  <ol class="fp-list" aria-label="Areas of the firm">
+    {rooms.map((r, i) => (
+      <li><button type="button" class="fp-chip" data-room={r.id} aria-pressed="false"><span class="n" aria-hidden="true">{i + 1}</span>{r.label}{r.you && <span class="you">You</span>}<span class="fp-chip-tick" aria-hidden="true"></span></button></li>
+    ))}
+  </ol>
+</div>

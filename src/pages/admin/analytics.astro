@@ -6,6 +6,8 @@ import { parseRange, dailySeries, funnel, num, pct } from "~/lib/server/admin";
 import { lineChart, barChart } from "~/lib/server/admin-charts";
 import { londonDay, addDaysToDay } from "~/lib/server/time";
 import { getSettings } from "~/lib/server/settings";
+import { acquisitionReport } from "~/lib/server/funnel";
+import { fmtMoney } from "~/lib/server/time";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
@@ -38,6 +40,14 @@ const today = londonDay();
 const presets: [string, number][] = [["7 days", 7], ["30 days", 30], ["90 days", 90], ["12 months", 365]];
 const top = Math.max(1, f[0].n, f[1].n);
 const exportQs = `from=${r.from}&to=${r.to}`;
+const acq = await acquisitionReport(r.from, r.to, r.fromTs, r.toTs);
+const money = (p: number) => fmtMoney(Math.round(p), s.pricing.currency);
+const acqTop = Math.max(1, ...acq.steps.map((x) => x.n));
+const sumPlan = (rows: { product: string; payment_plan: string; n: number }[], plan: string, product?: string) =>
+  rows.filter((x) => x.payment_plan === plan && (!product || x.product === product)).reduce((a, b) => a + b.n, 0);
+const completeAttempts = sumPlan(acq.attemptsByPlan, "upfront", "complete") + sumPlan(acq.attemptsByPlan, "instalments", "complete");
+const completeBought = sumPlan(acq.enrolByPlan, "upfront", "complete") + sumPlan(acq.enrolByPlan, "instalments", "complete");
+const productLabel: Record<string, string> = { certification: "ALA Certification", complete: "ALA Complete", membership: "Membership" };
 ---
 <Admin title="Analytics">
   <div class="ad-head">
@@ -60,6 +70,62 @@ const exportQs = `from=${r.from}&to=${r.to}`;
     <div class="ad-kpi gold"><div class="l">Analytics consent rate</div><div class="v">{consentTotal ? `${pct(consentOf("analytics"), consentTotal)}%` : "—"}</div><div class="s">{num(consentTotal)} choices recorded</div></div>
   </div>
 
+  <section class="ad-card ad-section" data-testid="acquisition-funnel" aria-labelledby="acq-h">
+    <div class="ad-card-head"><h2 id="acq-h">Acquisition funnel</h2><span class="small muted">{r.from} to {r.to}</span></div>
+    <div class="ad-kpis">
+      <div class="ad-kpi gold"><div class="l">Revenue per visitor</div><div class="v" data-testid="rpv">{money(acq.revenuePerVisitorPence)}</div><div class="s">net revenue ÷ distinct visitors</div></div>
+      <div class="ad-kpi"><div class="l">Net revenue</div><div class="v">{money(acq.netRevenuePence)}</div><div class="s">{acq.refundsPence ? `after ${money(acq.refundsPence)} refunds` : "all payments, net of refunds"}</div></div>
+      <div class="ad-kpi"><div class="l">Visitor → purchase</div><div class="v">{acq.steps[0].n ? `${pct(acq.steps[7].n, acq.steps[0].n)}%` : "—"}</div></div>
+      <div class="ad-kpi"><div class="l">Free lesson → registration</div><div class="v">{acq.steps[3].n ? `${pct(acq.steps[4].n, acq.steps[3].n)}%` : "—"}</div><div class="s">registrations ÷ lesson completions</div></div>
+    </div>
+    <div class="ad-funnel mt-1">
+      {acq.steps.map((st, i) => (
+        <div class="ad-funnel-row" data-step={st.key} title={st.hint}>
+          <span>{st.label}</span>
+          <span class="ad-funnel-bar" aria-hidden="true"><span style={`width:${Math.max(st.n ? 1 : 0, (st.n / acqTop) * 100)}%`}></span></span>
+          <span class="num" data-testid={`step-${st.key}`}>{num(st.n)}</span>
+          <span class="num small muted">{i === 0 || !acq.steps[i - 1].n ? "" : `${pct(st.n, acq.steps[i - 1].n)}%`}</span>
+        </div>
+      ))}
+    </div>
+    <p class="small muted mt-1 mb-0">Each step counts distinct people active at that step in the period (signed-in user, else visitor id), with the rate against the previous step. Anonymous visitor ids rotate daily without analytics consent, so early steps can over-count returning visitors. Test, sample and admin-granted enrolments are excluded from purchases.</p>
+    <div class="ad-grid mt-1">
+      <div>
+        <h3>Payment option chosen (ALA Complete)</h3>
+        <div class="ad-table-wrap"><table class="ad-table">
+          <thead><tr><th></th><th class="num">Upfront</th><th class="num">Instalments</th><th class="num">Instalment share</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Checkout starts</th><td class="num">{num(sumPlan(acq.attemptsByPlan, "upfront", "complete"))}</td><td class="num">{num(sumPlan(acq.attemptsByPlan, "instalments", "complete"))}</td><td class="num">{completeAttempts ? `${pct(sumPlan(acq.attemptsByPlan, "instalments", "complete"), completeAttempts)}%` : "—"}</td></tr>
+            <tr><th scope="row">Purchases</th><td class="num" data-testid="bought-upfront">{num(sumPlan(acq.enrolByPlan, "upfront", "complete"))}</td><td class="num" data-testid="bought-instalments">{num(sumPlan(acq.enrolByPlan, "instalments", "complete"))}</td><td class="num">{completeBought ? `${pct(sumPlan(acq.enrolByPlan, "instalments", "complete"), completeBought)}%` : "—"}</td></tr>
+          </tbody>
+        </table></div>
+        <p class="small muted">All products: {num(sumPlan(acq.enrolByPlan, "upfront"))} upfront and {num(sumPlan(acq.enrolByPlan, "instalments"))} instalment purchases; ALA Complete chosen in {num(completeBought)} of {num(acq.enrolByPlan.reduce((a, b) => a + b.n, 0))}.</p>
+      </div>
+      <div>
+        <h3>Revenue by product</h3>
+        <div class="ad-table-wrap"><table class="ad-table">
+          <thead><tr><th>Product</th><th class="num">Payments</th><th class="num">Net revenue</th></tr></thead>
+          <tbody>
+            {acq.byProduct.map((x) => <tr><td>{productLabel[x.product] ?? x.product}</td><td class="num">{num(x.n)}</td><td class="num">{money(x.net)}</td></tr>)}
+            {!acq.byProduct.length && <tr><td colspan="3" class="ad-empty">No payments in range.</td></tr>}
+          </tbody>
+        </table></div>
+        <p class="small muted">Instalments are counted when each payment is received.</p>
+      </div>
+      <div>
+        <h3>Checkouts</h3>
+        <dl class="ad-dl">
+          <dt>Started</dt><dd>{num(acq.checkouts.open)}</dd>
+          <dt>Completed</dt><dd>{num(acq.checkouts.completed)}</dd>
+          <dt>Abandoned</dt><dd data-testid="abandoned">{num(acq.checkouts.abandoned)}</dd>
+          <dt>Recovery emails sent</dt><dd>{num(acq.checkouts.emailed)}</dd>
+          <dt>Recovered after email</dt><dd>{num(acq.checkouts.recovered)}{acq.checkouts.emailed ? ` (${pct(acq.checkouts.recovered, acq.checkouts.emailed)}%)` : ""}</dd>
+        </dl>
+        <p class="small muted">Abandoned: unfinished and over an hour old. Recovery emails go only to people who gave marketing consent.</p>
+      </div>
+    </div>
+  </section>
+
   <div class="ad-grid ad-section">
     <section class="ad-card"><div class="ad-card-head"><h3>Pageviews per day</h3></div><Fragment set:html={lineChart(series.days, series.pageviews, { title: "Pageviews per day", format: (n) => String(Math.round(n)) })} /></section>
     <section class="ad-card"><div class="ad-card-head"><h3>Distinct visitors per day</h3></div><Fragment set:html={barChart(series.days, series.visitors, { title: "Distinct visitors per day", format: (n) => String(Math.round(n)) })} /></section>
@@ -77,7 +143,7 @@ const exportQs = `from=${r.from}&to=${r.to}`;
       </table></div>
     </section>
     <section class="ad-card">
-      <h2>Conversion funnel</h2>
+      <h2>Registration cohort funnel</h2>
       <div class="ad-funnel">
         {f.map((st, i) => (
           <div class="ad-funnel-row">

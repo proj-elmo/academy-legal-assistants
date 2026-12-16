@@ -1,0 +1,481 @@
+---
+import Base from "~/layouts/Base.astro";
+import Badge from "~/components/engage/Badge.astro";
+import Emblem from "~/components/Emblem.astro";
+import FloorPlan from "~/components/free/FloorPlan.astro";
+import Offer from "~/components/free/Offer.astro";
+import ProfilePreview from "~/components/free/ProfilePreview.astro";
+import "~/styles/free.css";
+import {
+  LESSON, attemptForUser, badgeDefs, claimFreeAttempt, currentAttempt, publicLesson, readState, resumeView, setAttemptCookie, summary,
+} from "~/lib/server/free-lesson";
+
+// The page varies with this browser's attempt cookie, so it is never cached publicly.
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const user = Astro.locals.user;
+let row = await currentAttempt(Astro.cookies, user?.id ?? null);
+if (user) {
+  // A signed-in learner who began anonymously in this browser keeps their progress.
+  if (row && !row.user_id) {
+    await claimFreeAttempt(Astro.cookies, user.id, Astro.locals.visitor);
+    row = await currentAttempt(Astro.cookies, user.id);
+  }
+  if (!row) {
+    row = await attemptForUser(user.id);
+    if (row) setAttemptCookie(Astro.cookies, row.id);
+  }
+}
+const state = row ? readState(row) : null;
+const L = publicLesson();
+const boot = {
+  lesson: L,
+  started: !!row,
+  completed: !!row?.completed_at,
+  resume: state ? resumeView(state) : {},
+  summary: row?.completed_at && state ? summary(state) : null,
+  signedIn: !!user,
+  firstName: user?.name.split(" ")[0] ?? "",
+};
+const scenes = LESSON.scenes;
+const sceneById = (id: string) => scenes.find((s) => s.id === id)!;
+const badges = badgeDefs([]);
+const steps = scenes.slice(1);
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "LearningResource",
+  name: LESSON.title,
+  description: LESSON.summary,
+  learningResourceType: "Interactive lesson",
+  educationalLevel: "Beginner",
+  inLanguage: "en-GB",
+  timeRequired: `PT${LESSON.estimatedMinutes}M`,
+  isAccessibleForFree: true,
+  url: site + "/first-day",
+  provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+};
+const ex = L;
+const head = (id: string, n: number | null) => {
+  const s = sceneById(id);
+  return { s, eyebrow: n ? `Part ${n} of 5 · ${s.clock}` : s.clock };
+};
+const H = {
+  orientation: head("orientation", 1), inbox: head("inbox", 2), document: head("document", 3), call: head("call", 4), quiz: head("quiz", 5), results: head("results", null),
+};
+const docBlocks = ["meta", "salutation", "heading", "p1", "p2", "p3", "p4", "p5", "signoff", "cc"];
+const nextLabels: Record<string, string> = { orientation: "Head to your desk", inbox: "Continue to the letter", document: "Continue to the afternoon", call: "Continue to the check-in", quiz: "See how your day went" };
+---
+<Base
+  title="Your First Day at a Law Firm — a free interactive lesson for legal assistants"
+  description="A free, interactive 12-minute lesson. Spend a day as a legal assistant at a fictional law firm: triage an inbox, check a letter, handle a phone call and get a personal competency report. No sign-up needed."
+  jsonld={jsonld}
+  bodyClass="fd-body"
+>
+  <div class="fd" data-fd>
+    <div class="fd-bar" data-bar hidden>
+      <div class="fd-bar-inner">
+        <div class="fd-bar-firm"><Emblem size={22} /><span><strong>{L.firm.short}</strong><small>Day 1 · <span data-clock>08:45</span></small></span></div>
+        <nav class="fd-steps" aria-label="Lesson progress">
+          <ol>
+            {steps.map((s, i) => (
+              <li><button type="button" class="fd-step" data-step={s.id} disabled><span class="d" aria-hidden="true">{i < 5 ? i + 1 : "★"}</span><span class="t">{s.title}</span></button></li>
+            ))}
+          </ol>
+        </nav>
+        <div class="fd-xp" aria-live="off"><span class="fd-xp-n" data-xp>0</span><span class="fd-xp-l">XP</span><span class="sr-only"> earned so far</span></div>
+      </div>
+      <div class="fd-bar-progress" aria-hidden="true"><span data-progress></span></div>
+    </div>
+
+    <div class="sr-only" aria-live="polite" aria-atomic="true" data-live></div>
+
+    <!-- ============================================================ Intro -->
+    <section class="fd-scene fd-intro" data-scene="intro" aria-labelledby="h-intro">
+      <div class="wrap fd-intro-grid">
+        <div class="fd-intro-copy">
+          <p class="eyebrow">Free interactive lesson · about {L.estimatedMinutes} minutes · no sign-up</p>
+          <h1 id="h-intro" tabindex="-1">Your First Day <em>at a Law Firm</em></h1>
+          {sceneById("intro").story.map((p, i) => <p class={i === 0 ? "lede" : ""}>{p}</p>)}
+          <form class="fd-intro-form" data-begin-form>
+            <div class="field">
+              <label for="fd-name">What should we call you? <span class="muted" style="font-weight:400">(optional)</span></label>
+              <input id="fd-name" name="name" type="text" autocomplete="given-name" maxlength="40" placeholder="Your first name" data-name-input />
+              <p class="hint">Used only to personalise this lesson. It stays on this device.</p>
+            </div>
+            <div class="btn-row">
+              <button class="btn btn-gold btn-lg" type="submit" data-begin><span class="arrow" data-begin-label>Begin your first day</span></button>
+              <button class="btn btn-ghost" type="button" data-restart hidden>Start again</button>
+            </div>
+            <p class="small muted fd-intro-assure">No account, email or payment details needed. Your progress is saved in this browser.</p>
+          </form>
+        </div>
+        <div class="fd-pass-wrap" aria-hidden="true">
+          <div class="fd-pass">
+            <div class="fd-pass-clip"></div>
+            <div class="fd-pass-top"><Emblem size={26} light /><span>{L.firm.name}</span></div>
+            <div class="fd-pass-body">
+              <span class="fd-pass-photo" data-pass-initial>?</span>
+              <p class="fd-pass-name" data-pass-name>New starter</p>
+              <p class="fd-pass-role">Legal Assistant · Practice Support</p>
+              <dl>
+                <div><dt>Start date</dt><dd>Today</dd></div>
+                <div><dt>Office</dt><dd>{L.firm.city}</dd></div>
+              </dl>
+            </div>
+            <div class="fd-pass-foot"><span>VISITOR · DAY 1</span><span class="fd-pass-bars"></span></div>
+          </div>
+        </div>
+      </div>
+      <div class="wrap fd-plan-day">
+        <h2 class="fd-h3">Your day</h2>
+        <ol class="fd-day">
+          {steps.slice(0, 5).map((s, i) => (
+            <li style={`--i:${i}`}><span class="t">{s.clock}</span><span class="n">{s.title}</span><span class="d">{["Interactive floor plan", "Simulated email inbox", "Document review", "Branching phone call", "Knowledge check"][i]}</span></li>
+          ))}
+          <li style="--i:5"><span class="t">{sceneById("results").clock}</span><span class="n">Your competency report</span><span class="d">XP, achievements and next steps</span></li>
+        </ol>
+        <p class="small muted">{L.note}</p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 1. Orientation -->
+    <section class="fd-scene" data-scene="orientation" aria-labelledby="h-orientation" hidden>
+      <div class="wrap">
+        <header class="fd-head">
+          <p class="eyebrow">{H.orientation.eyebrow}</p>
+          <h2 id="h-orientation" tabindex="-1">{H.orientation.s.title}</h2>
+          {H.orientation.s.story.map((p) => <p>{p}</p>)}
+        </header>
+        <div class="fd-orient">
+          <div class="fd-orient-map">
+            <FloorPlan rooms={L.rooms} />
+            <p class="small muted fd-visited"><span data-visited>0</span> of {L.rooms.length} areas visited</p>
+          </div>
+          <aside class="fd-room" data-room-panel aria-live="polite">
+            <div class="fd-room-empty" data-room-empty>
+              <p class="fd-kicker">Floor plan</p>
+              <p class="fd-room-h">Select an area to meet the team.</p>
+              <p class="muted small">Start with your own team, practice support, marked with the pulsing pin.</p>
+            </div>
+            {L.rooms.map((r) => (
+              <div class="fd-room-card" data-room-card={r.id} hidden>
+                <p class="fd-kicker">{r.you ? "Your team" : "Team"}</p>
+                <h3 class="fd-room-h">{r.label}</h3>
+                <p>{r.summary}</p>
+                <ul class="fd-people">
+                  {r.people.map((p) => (
+                    <li>
+                      <span class="fd-avatar" aria-hidden="true">{p.name.split(" ").map((x) => x[0]).join("")}</span>
+                      <div><strong>{p.name}</strong><span class="role">{p.role}</span><span class="go"><span class="sr-only">Go to them for: </span>{p.goTo}</span></div>
+                    </li>
+                  ))}
+                </ul>
+                <p class="fd-insight"><span class="fd-insight-k">Worth knowing</span>{r.insight}</p>
+              </div>
+            ))}
+          </aside>
+        </div>
+
+        <div class="fd-ladder" aria-labelledby="ladder-h">
+          <h3 id="ladder-h" class="fd-h3">How a concern travels</h3>
+          <ol>
+            <li style="--i:0"><span class="k">You</span><span>Notice something and say so promptly</span></li>
+            <li style="--i:1"><span class="k">Supervisor or fee earner</span><span>Joanna Pell, or the solicitor running the matter</span></li>
+            <li style="--i:2"><span class="k">Partner</span><span>The partner responsible for the team</span></li>
+            <li style="--i:3"><span class="k">Compliance roles</span><span>COLP, COFA or MLRO, depending on the issue</span></li>
+          </ol>
+          <p class="small muted">Some concerns go straight to a named role. Suspected money laundering goes to the MLRO, and data incidents follow the firm's incident procedure.</p>
+        </div>
+
+        <div class="fd-ex" data-ex="orientation">
+          <h3 class="fd-h3">{ex.orientation.title}</h3>
+          <p class="muted">{ex.orientation.intro}</p>
+          <ol class="fd-qs">
+            {ex.orientation.items.map((q, i) => (
+              <li class="fd-q" data-item={q.id}>
+                <p class="fd-q-p" id={`oq-${q.id}`}><span class="fd-q-n">{i + 1}</span>{q.prompt}</p>
+                <div class="fd-opts" role="group" aria-labelledby={`oq-${q.id}`}>
+                  {q.options.map((o) => <button type="button" class="fd-opt" data-choice={o.id}>{o.label}</button>)}
+                </div>
+                <div class="fd-fb" data-fb hidden></div>
+              </li>
+            ))}
+          </ol>
+        </div>
+        <footer class="fd-foot"><button class="btn btn-lg" type="button" data-next disabled><span class="arrow">{nextLabels.orientation}</span></button><p class="small muted" data-next-hint>Answer all three questions to continue.</p></footer>
+      </div>
+    </section>
+
+    <!-- ============================================================ 2. Inbox -->
+    <section class="fd-scene" data-scene="inbox" aria-labelledby="h-inbox" hidden>
+      <div class="wrap">
+        <header class="fd-head">
+          <p class="eyebrow">{H.inbox.eyebrow}</p>
+          <h2 id="h-inbox" tabindex="-1">{H.inbox.s.title}</h2>
+          {H.inbox.s.story.map((p) => <p>{p}</p>)}
+          <p class="muted">{ex.inbox.intro}</p>
+        </header>
+        <div class="fd-mail" data-ex="inbox">
+          <div class="fd-mail-top">
+            <span class="fd-mail-box"><svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M2 5h16v10H2zM2 5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg> litigation@{L.firm.domain}</span>
+            <span class="fd-mail-count"><span data-triaged>0</span> of {ex.inbox.items.length} triaged</span>
+          </div>
+          <div class="fd-mail-grid">
+            <ul class="fd-mail-list" aria-label="Messages">
+              {ex.inbox.items.map((m) => (
+                <li>
+                  <button type="button" class="fd-mail-item is-unread" data-open={m.id} aria-controls={`mail-${m.id}`}>
+                    <span class="fd-mail-from">{m.from}{m.flag === "urgent" && <span class="fd-flag">Urgent</span>}</span>
+                    <span class="fd-mail-time">{m.time}</span>
+                    <span class="fd-mail-subj">{m.subject}</span>
+                    <span class="fd-mail-status" data-status></span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+            <div class="fd-mail-read" data-reader>
+              {ex.inbox.items.map((m, i) => (
+                <article class="fd-mail-msg fd-q" id={`mail-${m.id}`} data-item={m.id} hidden aria-labelledby={`mail-${m.id}-h`}>
+                  <button type="button" class="btn btn-ghost btn-sm fd-mail-back" data-back>← All messages</button>
+                  <h3 id={`mail-${m.id}-h`} tabindex="-1">{m.subject}</h3>
+                  <p class="fd-mail-meta"><strong>{m.from}</strong> &lt;{m.fromAddress}&gt;<span>Today {m.time}</span></p>
+                  <div class="fd-mail-body">{m.body.map((b) => <p>{b}</p>)}</div>
+                  <div class="fd-actions" role="group" aria-label="What will you do with this email?">
+                    <p class="fd-actions-h">What will you do?</p>
+                    {ex.inbox.actions.map((a) => <button type="button" class="fd-act" data-choice={a.id}><strong>{a.label}</strong><small>{a.hint}</small></button>)}
+                  </div>
+                  <div class="fd-fb" data-fb hidden></div>
+                  <button type="button" class="btn btn-outline btn-sm fd-mail-nextbtn" data-next-mail hidden>Next message <span aria-hidden="true">→</span></button>
+                </article>
+              ))}
+              <div class="fd-mail-empty" data-mail-empty><p>Select a message to read it.</p></div>
+            </div>
+          </div>
+        </div>
+        <footer class="fd-foot"><button class="btn btn-lg" type="button" data-next disabled><span class="arrow">{nextLabels.inbox}</span></button><p class="small muted" data-next-hint>Triage all six messages to continue.</p></footer>
+      </div>
+    </section>
+
+    <!-- ============================================================ 3. Document review -->
+    <section class="fd-scene" data-scene="document" aria-labelledby="h-document" hidden>
+      <div class="wrap">
+        <header class="fd-head">
+          <p class="eyebrow">{H.document.eyebrow}</p>
+          <h2 id="h-document" tabindex="-1">{H.document.s.title}</h2>
+          {H.document.s.story.map((p) => <p>{p}</p>)}
+          <p class="muted">{ex.document.intro}</p>
+        </header>
+        <div class="fd-doc" data-ex="document">
+          <div class="fd-paper-wrap">
+            <article class="fd-paper" aria-label="Draft letter to check">
+              <div class="fd-paper-head"><Emblem size={30} /><div><strong>{L.firm.name}</strong><small>Solicitors · {L.firm.city}</small></div><span class="fd-draft">Draft</span></div>
+              {docBlocks.map((b) => {
+                const segs = ex.document.segments.filter((s) => s.block === b);
+                if (!segs.length) return null;
+                const Tag = b === "heading" ? "p" : "p";
+                return (
+                  <Tag class={`fd-blk fd-blk-${b}`}>
+                    {segs.map((s) => <button type="button" class="fd-seg" data-seg={s.id} aria-pressed="false">{s.text}</button>)}
+                  </Tag>
+                );
+              })}
+            </article>
+          </div>
+          <aside class="fd-sheet">
+            <div class="fd-sheet-card">
+              <p class="fd-kicker">Matter summary</p>
+              <dl>{ex.document.matterSheet.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+            <div class="fd-doc-tools">
+              <p class="fd-doc-count"><span class="v" data-flag-count>0</span> passages selected<span class="small muted"> · Laura thinks there are about {ex.document.errorCount} problems</span></p>
+              <button class="btn" type="button" data-doc-submit disabled>Send my corrections to Laura</button>
+              <p class="small muted" data-doc-hint>Select the passages that contain errors first.</p>
+            </div>
+          </aside>
+        </div>
+        <div class="fd-fb fd-doc-fb" data-doc-fb hidden></div>
+        <footer class="fd-foot"><button class="btn btn-lg" type="button" data-next disabled><span class="arrow">{nextLabels.document}</span></button><p class="small muted" data-next-hint>Send your corrections to continue.</p></footer>
+      </div>
+    </section>
+
+    <!-- ============================================================ 4. Phone call -->
+    <section class="fd-scene" data-scene="call" aria-labelledby="h-call" hidden>
+      <div class="wrap">
+        <header class="fd-head">
+          <p class="eyebrow">{H.call.eyebrow}</p>
+          <h2 id="h-call" tabindex="-1">{H.call.s.title}</h2>
+          {H.call.s.story.map((p) => <p>{p}</p>)}
+        </header>
+        <div class="fd-call" data-ex="call">
+          <div class="fd-phone">
+            <div class="fd-phone-head">
+              <span class="fd-phone-av" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M6.6 10.8a15.5 15.5 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.6 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.6 3.6a1 1 0 0 1-.25 1z" fill="currentColor"/></svg></span>
+              <div><strong>Incoming call · via Reception</strong><small><span data-call-state>Connected</span> · <span data-call-timer>00:00</span></small></div>
+              <span class="fd-phone-live" data-call-live><i></i>Live</span>
+            </div>
+            <ol class="fd-transcript" data-transcript aria-label="Call transcript"></ol>
+            <div class="fd-replies" data-replies role="group" aria-label="Your reply"></div>
+          </div>
+        </div>
+        <footer class="fd-foot"><button class="btn btn-lg" type="button" data-next disabled><span class="arrow">{nextLabels.call}</span></button><p class="small muted" data-next-hint>Finish the call to continue.</p></footer>
+      </div>
+    </section>
+
+    <!-- ============================================================ 5. Quiz -->
+    <section class="fd-scene" data-scene="quiz" aria-labelledby="h-quiz" hidden>
+      <div class="wrap">
+        <header class="fd-head">
+          <p class="eyebrow">{H.quiz.eyebrow}</p>
+          <h2 id="h-quiz" tabindex="-1">{H.quiz.s.title}</h2>
+          {H.quiz.s.story.map((p) => <p>{p}</p>)}
+          <p class="muted">{ex.quiz.intro}</p>
+        </header>
+        <div class="fd-quiz" data-ex="quiz">
+          <div class="fd-quiz-dots" aria-hidden="true">{ex.quiz.items.map((q) => <span data-dot={q.id}></span>)}</div>
+          {ex.quiz.items.map((q, i) => (
+            <div class="fd-qcard fd-q" data-item={q.id} data-format={q.format} hidden>
+              <p class="fd-kicker">Question {i + 1} of {ex.quiz.items.length} · {({ single: "Choose one", truefalse: "True or false", multi: "Select all that apply", match: "Match", order: "Put in order" } as Record<string, string>)[q.format]}</p>
+              <h3 class="fd-qcard-p" id={`qq-${q.id}`} tabindex="-1">{q.prompt}</h3>
+              {(q.format === "single" || q.format === "truefalse") && (
+                <div class={`fd-choices ${q.format === "truefalse" ? "is-tf" : ""}`} role="radiogroup" aria-labelledby={`qq-${q.id}`}>
+                  {q.options!.map((o) => <label class="fd-choice"><input type="radio" name={`q-${q.id}`} value={o.id} /><span>{o.text}</span></label>)}
+                </div>
+              )}
+              {q.format === "multi" && (
+                <div class="fd-choices" role="group" aria-labelledby={`qq-${q.id}`}>
+                  {q.options!.map((o) => <label class="fd-choice is-multi"><input type="checkbox" name={`q-${q.id}`} value={o.id} /><span>{o.text}</span></label>)}
+                </div>
+              )}
+              {q.format === "match" && (
+                <div class="fd-match">
+                  {q.left!.map((l) => (
+                    <div class="fd-match-row" data-left={l.id}>
+                      <label for={`m-${q.id}-${l.id}`}>{l.text}</label>
+                      <select id={`m-${q.id}-${l.id}`} data-match={l.id}>
+                        <option value="">Choose a meaning…</option>
+                        {q.right!.map((r) => <option value={r.id}>{r.text}</option>)}
+                      </select>
+                    </div>
+                  ))}
+                </div>
+              )}
+              {q.format === "order" && (
+                <ol class="fd-order" data-order aria-labelledby={`qq-${q.id}`}>
+                  {q.items!.map((it) => (
+                    <li data-oid={it.id}>
+                      <span class="fd-order-n" aria-hidden="true"></span>
+                      <span class="fd-order-t">{it.text}</span>
+                      <span class="fd-order-btns">
+                        <button type="button" class="btn btn-outline btn-sm" data-move="-1"><span aria-hidden="true">↑</span><span class="sr-only">Move up: {it.text}</span></button>
+                        <button type="button" class="btn btn-outline btn-sm" data-move="1"><span aria-hidden="true">↓</span><span class="sr-only">Move down: {it.text}</span></button>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              )}
+              <div class="btn-row fd-qcard-btns">
+                <button type="button" class="btn" data-check>Check answer</button>
+                <button type="button" class="btn btn-outline" data-qnext hidden>{i < ex.quiz.items.length - 1 ? "Next question" : "Finish the check-in"} <span aria-hidden="true">→</span></button>
+              </div>
+              <div class="fd-fb" data-fb hidden></div>
+            </div>
+          ))}
+        </div>
+        <footer class="fd-foot"><button class="btn btn-lg btn-gold" type="button" data-next disabled><span class="arrow">{nextLabels.quiz}</span></button><p class="small muted" data-next-hint>Answer all six questions to see your results.</p></footer>
+      </div>
+    </section>
+
+    <!-- ============================================================ Results -->
+    <section class="fd-scene fd-results" data-scene="results" aria-labelledby="h-results" hidden>
+      <div class="fd-results-hero">
+        <div class="wrap">
+          <p class="eyebrow">{H.results.eyebrow} · Day complete</p>
+          <h2 id="h-results" tabindex="-1"><span data-results-greet>Well done.</span> Here is how your first day went.</h2>
+          <div class="fd-stats">
+            <div class="fd-stat fd-stat-ring">
+              <svg viewBox="0 0 120 120" class="fd-ring" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52" /><circle class="val" cx="60" cy="60" r="52" data-ring /></svg>
+              <div class="fd-ring-v"><span data-score>0</span><small>%</small></div>
+              <p class="l">Overall score</p>
+            </div>
+            <div class="fd-stat"><p class="v"><span data-xp-total>0</span><small> XP</small></p><p class="l">Experience points earned (of {L.maxXp})</p></div>
+            <div class="fd-stat"><p class="v"><span data-badge-count>0</span><small> of {badges.length}</small></p><p class="l">Achievements unlocked</p></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="fd-badges" aria-labelledby="badges-h">
+          <h3 id="badges-h" class="fd-h3">Achievements</h3>
+          <ul>
+            {badges.map((b, i) => (
+              <li class="fd-badge" data-badge={b.id} style={`--i:${i}`}>
+                <span class="fd-badge-art fd-badge-on"><Badge category={b.category} tier={b.tier as "bronze" | "silver" | "gold"} icon={b.icon} size={76} /></span>
+                <span class="fd-badge-art fd-badge-off"><Badge category={b.category} tier={b.tier as "bronze" | "silver" | "gold"} icon={b.icon} size={76} locked /></span>
+                <strong>{b.title}</strong>
+                <span class="small muted">{b.description}</span>
+                <span class="fd-badge-state small" data-badge-state>Locked</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="fd-report" aria-labelledby="report-h">
+          <div class="fd-report-chart">
+            <h3 id="report-h" class="fd-h3">Your competency report</h3>
+            <p class="small muted">Drawn from every answer you gave today, mapped to the Academy's competency framework.</p>
+            <div class="fd-radar" data-radar></div>
+          </div>
+          <div class="fd-report-side">
+            <ul class="fd-bars" data-bars></ul>
+            <div class="fd-callouts">
+              <div class="fd-callout fd-callout-ok" data-strength hidden><p class="fd-kicker">Strongest area</p><p class="t" data-strength-t></p></div>
+              <div class="fd-callout" data-focus hidden><p class="fd-kicker">Where to focus next</p><p class="t" data-focus-t></p><p class="small" data-focus-tip></p><p class="small" data-focus-mods></p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="fd-full" data-full-anon hidden>
+          <div class="fd-full-locked" aria-hidden="true">
+            <div class="row"><span>Find your way around</span><span class="bar"></span></div>
+            <div class="row"><span>Triage the inbox</span><span class="bar"></span></div>
+            <div class="row"><span>Check a letter before it goes</span><span class="bar"></span></div>
+            <div class="row"><span>An unexpected phone call</span><span class="bar"></span></div>
+            <div class="row"><span>End-of-day check-in</span><span class="bar"></span></div>
+          </div>
+          <div class="fd-full-cta">
+            <p class="fd-kicker">Your full assessment report</p>
+            <h3>Save your progress and see every answer explained.</h3>
+            <p>Create a free account to keep your XP and achievements, open your full report with a breakdown of every exercise and recommended modules, and set up your basic directory profile.</p>
+            <ul class="fd-ticks">
+              <li>Keep the <span data-xp-total-2>0</span> XP and achievements you earned today</li>
+              <li>Full results: each exercise, each answer and why</li>
+              <li>A basic professional profile in the Academy directory</li>
+            </ul>
+            <div class="btn-row">
+              <a class="btn btn-gold btn-lg" href="/register?next=/first-day/results" data-register><span class="arrow">Create a free account</span></a>
+              <a class="btn btn-ghost" href="/login?next=/first-day/results">I already have an account</a>
+            </div>
+            <p class="small muted">Free. No payment details. Your progress from this browser is attached to your account when you sign in.</p>
+          </div>
+        </div>
+        <div class="fd-full fd-full-in" data-full-user hidden>
+          <div class="fd-full-cta">
+            <p class="fd-kicker">Saved to your account</p>
+            <h3>Your full assessment report is ready.</h3>
+            <p>Your XP and achievements have been added to your account. Open the full report for a breakdown of every exercise and the modules we recommend next.</p>
+            <div class="btn-row"><a class="btn btn-gold btn-lg" href="/first-day/results"><span class="arrow">Open your full report</span></a><a class="btn btn-ghost" href="/profile/edit">Set up your directory profile</a></div>
+          </div>
+        </div>
+
+        <section class="fd-sec" aria-labelledby="fd-prof-h"><ProfilePreview /></section>
+        <section class="fd-sec" aria-labelledby="fd-offer-h"><Offer /></section>
+        <p class="center fd-again"><button type="button" class="linklike small" data-restart>Start the lesson again</button></p>
+      </div>
+    </section>
+  </div>
+  <script type="application/json" id="fd-boot" set:html={JSON.stringify(boot).replace(/</g, "\\u003c")} />
+  <script>
+    import "~/scripts/free/lesson";
+  </script>
+</Base>

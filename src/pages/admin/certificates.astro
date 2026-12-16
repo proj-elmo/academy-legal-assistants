@@ -27,7 +27,8 @@ const rows = await all<Record<string, any>>(
    WHERE ${w.join(" AND ")} ORDER BY c.issued_at DESC LIMIT 500`,
   ...p,
 );
-const windowMs = s.revalidation.windowDays * DAY_MS;
+const windowDays = Math.max(30, ...s.cpd.reminderDays);
+const windowMs = windowDays * DAY_MS;
 const upcoming = await all<Record<string, any>>(
   `SELECT v.user_id, v.valid_until, v.last_revalidated_at, c.credential_id, c.holder_name, u.email
    FROM verifications v JOIN certificates c ON c.user_id = v.user_id AND c.status = 'valid' LEFT JOIN users u ON u.id = v.user_id
@@ -39,14 +40,14 @@ const back = Astro.url.pathname + Astro.url.search;
 ---
 <Admin title="Certificates">
   <div class="ad-head">
-    <div><h1>Certificates</h1><p>{num(rows.length)} shown. Certification is permanent unless revoked; active verification depends on subscription and annual revalidation.</p></div>
+    <div><h1>Certificates</h1><p>{num(rows.length)} shown. The earned qualification is permanent unless revoked; Active ALA Certified status depends on membership and the annual CPD requirement (<a href="/admin/cpd">CPD</a>).</p></div>
     <a class="btn btn-outline btn-sm" href="/api/admin/export/certificates">Export CSV</a>
   </div>
 
   <section class="ad-card mb-1">
-    <div class="ad-card-head"><h2>Upcoming and recently lapsed revalidations</h2><span class="small muted">window: {s.revalidation.windowDays} days ahead, 30 days back</span></div>
+    <div class="ad-card-head"><h2>Certification periods ending soon or recently ended</h2><span class="small muted">window: {windowDays} days ahead, 30 days back</span></div>
     <div class="ad-table-wrap" style="max-height:18rem"><table class="ad-table">
-      <thead><tr><th>Holder</th><th>Credential</th><th>Verification until</th><th>Days</th><th>Last revalidated</th></tr></thead>
+      <thead><tr><th>Holder</th><th>Credential</th><th>Period ends</th><th>Days</th><th>Last renewed</th></tr></thead>
       <tbody>
         {upcoming.map((r) => { const d = Math.ceil((r.valid_until - now) / DAY_MS); return (
           <tr class={d < 0 ? "hl" : ""}>
@@ -56,7 +57,7 @@ const back = Astro.url.pathname + Astro.url.search;
             <td class="nowrap">{fmtShort(r.last_revalidated_at)}</td>
           </tr>
         ); })}
-        {!upcoming.length && <tr><td colspan="5" class="ad-empty">No revalidations due in the window.</td></tr>}
+        {!upcoming.length && <tr><td colspan="5" class="ad-empty">No certification periods end in the window.</td></tr>}
       </tbody>
     </table></div>
   </section>
@@ -64,7 +65,7 @@ const back = Astro.url.pathname + Astro.url.search;
   <form class="ad-filters" method="get">
     <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Credential id, holder or email" /></div>
     <div class="f"><label for="status">Certificate</label><select id="status" name="status"><option value="">Any</option><option value="valid" selected={status === "valid"}>valid</option><option value="revoked" selected={status === "revoked"}>revoked</option></select></div>
-    <div class="f"><label for="ver">Verification</label><select id="ver" name="ver"><option value="">Any</option>{[["current", "current"], ["lapsed", "lapsed"], ["never", "never verified"]].map(([v, l]) => <option value={v} selected={ver === v}>{l}</option>)}</select></div>
+    <div class="f"><label for="ver">Certification period</label><select id="ver" name="ver"><option value="">Any</option>{[["current", "current"], ["lapsed", "lapsed"], ["never", "never verified"]].map(([v, l]) => <option value={v} selected={ver === v}>{l}</option>)}</select></div>
     <button class="btn btn-sm" type="submit">Filter</button>
   </form>
   <div class="ad-table-wrap"><table class="ad-table">

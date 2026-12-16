@@ -3,7 +3,9 @@ import Base from "~/layouts/Base.astro";
 import "~/styles/pro.css";
 import { pageUser } from "~/lib/web/http";
 import { getMemberStatus } from "~/lib/server/status";
-import { fmtDate } from "~/lib/server/time";
+import { fmtDate, fmtMoney } from "~/lib/server/time";
+import { instalmentState, PRODUCT_NAMES } from "~/lib/server/payments";
+import { getSettings } from "~/lib/server/settings";
 
 const u = pageUser(Astro);
 if (u instanceof Response) return u;
@@ -13,6 +15,9 @@ const stripeSession = Astro.url.searchParams.has("session_id");
 // With Stripe the webhook confirms payment; this page reflects whatever has been recorded so far.
 const kind = kindParam === "subscription" || kindParam === "enrolment" ? kindParam : st.subscriptionActive ? "subscription" : "enrolment";
 const confirmed = kind === "enrolment" ? st.enrolled : st.subscriptionActive;
+const inst = kind === "enrolment" && confirmed ? await instalmentState(u.id) : null;
+const s = await getSettings();
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
 ---
 <Base title="Payment complete" noindex>
   <section class="section-tight">
@@ -23,6 +28,9 @@ const confirmed = kind === "enrolment" ? st.enrolled : st.subscriptionActive;
           <>
             <h1 class="co-title">{confirmed ? "You are enrolled" : "Thank you — we are confirming your payment"}</h1>
             <p>{confirmed ? "The full ALA Certified Legal Assistant programme is now unlocked. A confirmation email is on its way." : "This usually takes a few seconds. Refresh this page shortly; you will also receive a confirmation email."}</p>
+            {inst && <p data-testid="enrolled-product">Package: <strong>{PRODUCT_NAMES[inst.product]}</strong>{inst.plan === "instalments" ? ` — ${inst.count} interest-free monthly instalments (${inst.paid} of ${inst.count} paid)` : " — paid in full"}.</p>}
+            {inst && inst.plan === "instalments" && !inst.complete && inst.nextDue && <p class="small muted">Next instalment: {money(inst.nextAmount ?? 0)} on {fmtDate(inst.nextDue)}, collected automatically.</p>}
+            {inst?.product === "complete" && <p class="small muted">Your {s.pricing.completeIncludedMonths} months of active membership and Academy CPD access start on the day you certify.</p>}
             <div class="btn-row">{confirmed ? <a class="btn btn-lg" href="/learn">Start Module 1</a> : <a class="btn btn-outline" href={Astro.url.pathname + Astro.url.search}>Refresh</a>}<a class="btn btn-ghost" href="/dashboard">Dashboard</a></div>
           </>
         ) : (

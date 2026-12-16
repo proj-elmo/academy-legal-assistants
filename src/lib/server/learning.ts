@@ -4,7 +4,7 @@ import { all, batch, first, run } from "./db";
 import { addDaysToDay, dayDiff, londonDay, weekStart } from "./time";
 import { hashSeed, prng, shuffle } from "./crypto";
 import {
-  ACHIEVEMENTS, COMPETENCIES, COURSE, MODULES, dailyItems, firmById, lessonIndex, moduleById, moduleQuestions, simulations,
+  ACHIEVEMENTS, COMPETENCIES, COURSE, CPD_CATALOGUE, MODULES, dailyItems, firmById, lessonIndex, moduleById, moduleQuestions, simulations,
   type AchievementDef,
 } from "../content";
 import type { Question } from "../content/types";
@@ -134,8 +134,8 @@ export async function recordAttempt(userId: string, q: Question, correct: boolea
     "INSERT INTO question_attempts (user_id, question_id, module_id, competency, difficulty, correct, context, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
     userId, q.id, q.module ?? null, q.competency, q.difficulty ?? 1, correct ? 1 : 0, context, Date.now(),
   );
-  // Exam and revalidation questions are never resurfaced (they must stay unseen); everything else joins spaced repetition.
-  if (!["exam", "revalidation", "assessment"].includes(context)) await updateSrs(userId, q.id, "question", correct);
+  // Exam, revalidation and CPD assessment questions are never resurfaced (they must stay unseen); everything else joins spaced repetition.
+  if (!["exam", "revalidation", "assessment", "cpd"].includes(context)) await updateSrs(userId, q.id, "question", correct);
 }
 
 // ============================================================ mastery (deterministic competency model)
@@ -376,10 +376,11 @@ export async function achievementStats(userId: string) {
     totalXp(userId),
     first<{ n: number }>("SELECT COUNT(*) AS n FROM assessments WHERE user_id = ? AND kind = 'exam' AND passed = 1", userId),
     getMemberStatus(userId),
-    first<{ n: number }>("SELECT COUNT(*) AS n FROM revalidations WHERE user_id = ? AND passed = 1", userId),
+    first<{ n: number }>("SELECT COUNT(*) AS n FROM certification_periods WHERE user_id = ? AND reason IN ('renewed', 'reinstated')", userId),
     first<{ weekly_goal_days: number }>("SELECT weekly_goal_days FROM users WHERE id = ?", userId),
   ]);
-  return { lessons, assess, simRows, daily: daily?.n ?? 0, revision: revision?.n ?? 0, flash: flash?.n ?? 0, xp, exam: exam?.n ?? 0, status: cert, revals: revals?.n ?? 0, goal: user?.weekly_goal_days ?? 4 };
+  const cpd = await all<{ unit_id: string; completed_at: number; score: number }>("SELECT unit_id, completed_at, score FROM cpd_completions WHERE user_id = ?", userId);
+  return { lessons, assess, simRows, daily: daily?.n ?? 0, revision: revision?.n ?? 0, flash: flash?.n ?? 0, xp, exam: exam?.n ?? 0, status: cert, revals: revals?.n ?? 0, cpd, goal: user?.weekly_goal_days ?? 4 };
 }
 
 async function ruleMet(rule: Record<string, any>, s: Awaited<ReturnType<typeof achievementStats>>, ctx: { userId: string; mastery?: Mastery[]; streak?: number; comeback?: boolean }): Promise<boolean> {
@@ -441,6 +442,23 @@ async function ruleMet(rule: Record<string, any>, s: Awaited<ReturnType<typeof a
       return s.status.activeVerified;
     case "revalidated":
       return s.revals > 0;
+    // ---- CPD (annual certification maintenance)
+    case "cpd_units":
+      return new Set(s.cpd.map((c) => c.unit_id)).size >= rule.count;
+    case "cpd_period":
+      return s.status.requirementMet || s.revals > 0;
+    case "cpd_categories": {
+      const passed = new Set(s.cpd.map((c) => c.unit_id));
+      const cats = new Set(CPD_CATALOGUE.units.filter((u) => passed.has(u.id)).map((u) => u.category));
+      return CPD_CATALOGUE.categories.every((c) => cats.has(c.id));
+    }
+    case "cpd_score":
+      return s.cpd.some((c) => c.score * 100 >= rule.min);
+    // ---- Free introductory lesson: badges recorded on a completed, claimed attempt
+    case "free_lesson": {
+      const rows = await all<{ state_json: string }>("SELECT state_json FROM free_lesson_attempts WHERE user_id = ? AND completed_at IS NOT NULL", ctx.userId);
+      return rows.some((r) => { try { return (JSON.parse(r.state_json).badges ?? []).includes(rule.badge); } catch { return false; } });
+    }
     default:
       return false;
   }

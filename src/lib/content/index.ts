@@ -83,7 +83,7 @@ export async function allQuestions(): Promise<Question[]> {
 }
 
 let qIndex: Map<string, Question> | null = null;
-/** Every gradable question, including inline lesson checks, revalidation and daily items. */
+/** Every gradable question, including inline lesson checks, revalidation, daily items and CPD units. */
 export async function questionById(id: string): Promise<Question | null> {
   if (!qIndex) {
     const m = new Map<string, Question>();
@@ -93,6 +93,13 @@ export async function questionById(id: string): Promise<Question | null> {
     for (const lid of lessonIds()) {
       const l = await getLesson(lid);
       for (const b of l?.blocks ?? []) if (b.type === "check") m.set(b.question.id, { ...b.question, module: l!.module, lesson: l!.id });
+    }
+    // CPD units: inline checks are formative; the assessment bank is marked "assessment" so
+    // markPractice refuses it and only the assessment engine can mark it.
+    for (const uid of cpdUnitIds()) {
+      const u = await getCpdUnit(uid);
+      for (const b of u?.blocks ?? []) if (b.type === "check") m.set(b.question.id, { ...b.question, lesson: uid });
+      for (const q of u?.questions ?? []) m.set(q.id, { ...q, pools: ["assessment"], lesson: uid });
     }
     qIndex = m;
   }

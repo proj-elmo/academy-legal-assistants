@@ -157,23 +157,27 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
         )}
       </div>
       <div class={pastDue ? "is-warn" : status.subscriptionActive ? "is-on" : ""}>
-        <span class="en-label">Active Verification subscription</span>
+        <span class="en-label">Membership</span>
         {status.subscriptionActive && sub ? (
           <><span class="state">{pastDue ? "Payment overdue" : sub.cancel_at_period_end ? "Ends at period end" : "Active"}</span>
             <p>{pastDue ? "Update your payment details to keep your badge visible." : sub.current_period_end ? `${sub.cancel_at_period_end ? "Ends" : "Renews"} ${fmtDate(sub.current_period_end)} · ${sub.plan}` : sub.plan}</p>
             <a class="cta" href="/membership/manage">Manage membership</a></>
         ) : (
-          <><span class="state">Not subscribed</span><p>{status.certificate ? "Subscribe to display the Active Verified badge in the directory." : "Optional annual verification for certified members."}</p><a class="cta" href="/membership">About Active Verification</a></>
+          <><span class="state">Not subscribed</span><p>{status.certificate ? "Membership gives you the CPD library and, with annual CPD, Active ALA Certified status." : "For certified members: the CPD library and Active ALA Certified status."}</p><a class="cta" href="/membership">About membership</a></>
         )}
       </div>
-      <div class={status.verificationValid ? "is-on" : status.needsRevalidation ? "is-warn" : ""}>
-        <span class="en-label">Verification validity</span>
-        {status.verificationValid ? (
-          <><span class="state">Valid until {fmtDate(status.verificationValidUntil)}</span><p>{status.lastRevalidatedAt ? `Last revalidated ${fmtDate(status.lastRevalidatedAt)}.` : "Annual reassessment keeps your verification current."}</p><a class="cta" href="/revalidation">Revalidation</a></>
+      <div class={status.activeVerified ? (status.requirementMet ? "is-gold" : "is-on") : status.certificate ? "is-warn" : ""} data-testid="dash-cpd">
+        <span class="en-label">Annual CPD</span>
+        {status.activeVerified ? (
+          <><span class="state">{status.requirementMet ? "Requirement met" : `Due by ${fmtDate(status.periodEnd)}`}</span>
+            <p>{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this period · Active ALA Certified until {fmtDate(status.periodEnd)}.</p>
+            <a class="cta" href="/cpd">{status.requirementMet ? "CPD dashboard" : "Continue CPD"}</a></>
+        ) : status.certificate && status.lapsed ? (
+          <><span class="state">Lapsed — reinstate</span><p>Your qualification stands, but your certification is not currently active. Complete {status.cpdRequired} CPD units with an active membership to reinstate it.</p><a class="cta" href="/cpd">Reinstate</a></>
         ) : status.certificate ? (
-          <><span class="state">{status.verificationValidUntil ? "Expired" : "Not yet verified"}</span><p>Complete the annual reassessment to verify your knowledge is current.</p><a class="cta" href="/revalidation">Start revalidation</a></>
+          <><span class="state">Membership needed</span><p>CPD units and Active ALA Certified status need an active membership.</p><a class="cta" href="/cpd">About CPD</a></>
         ) : (
-          <><span class="state">Not applicable yet</span><p>Available once you hold the certification.</p></>
+          <><span class="state">Starts at certification</span><p>Once certified, {status.cpdRequired} CPD units a year keep your certification active.</p><a class="cta" href="/cpd">See the CPD library</a></>
         )}
       </div>
     </div>
@@ -272,7 +276,7 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
             <li><span><span class="t">Module {path.current.module.number} assessment</span><br /><span class="s">Unlocks after {path.current.module.lessons.length - path.current.module.completedLessons} more lesson{path.current.module.lessons.length - path.current.module.completedLessons === 1 ? "" : "s"}</span></span><span class="tag tag-muted">Locked</span></li>
           )}
           {status.certificate ? (
-            <li><span><span class="t">Certification held</span><br /><span class="s">Keep your verification current each year.</span></span><a class="btn btn-outline btn-sm" href="/revalidation">Revalidation</a></li>
+            <li><span><span class="t">Annual CPD</span><br /><span class="s">{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this period{status.periodEnd ? ` · ${status.lapsed ? "lapsed" : `due by ${fmtDate(status.periodEnd)}`}` : ""}</span></span><a class="btn btn-outline btn-sm" href="/cpd">CPD</a></li>
           ) : exam && (
             <li><span><span class="t">Final examination</span><br /><span class="s">{exam.ok ? "You meet every requirement." : exam.reasons[0]}</span></span>{exam.ok ? <a class="btn btn-gold btn-sm" href="/exam">Go to examination</a> : <a class="btn btn-outline btn-sm" href="/exam">Requirements</a>}</li>
           )}

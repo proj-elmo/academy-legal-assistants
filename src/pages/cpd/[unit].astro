@@ -1,0 +1,151 @@
+---
+import App from "~/layouts/App.astro";
+import LessonBlock from "~/components/learn/LessonBlock.astro";
+import { pageUser } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { cpdAccess, getEnabledCpdUnit } from "~/lib/server/cpd";
+import { getSettings } from "~/lib/server/settings";
+import { competencyLabel, cpdCategoryLabel } from "~/lib/content";
+import { fmtShort } from "~/lib/server/time";
+import "~/styles/learn.css";
+import "~/styles/engage.css";
+import "~/styles/cpd.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const unit = await getEnabledCpdUnit(String(Astro.params.unit ?? ""));
+if (!unit) return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const access = await cpdAccess(u);
+const error = Astro.url.searchParams.get("error");
+
+// Content (reading, graphics, exercises and checks) only for members with access; the assessment
+// bank (`unit.questions`) is never rendered or sent to the browser.
+const blocks = access.ok ? unit.blocks : [];
+const checkIds = blocks.flatMap((b) => (b.type === "check" ? [b.question.id] : []));
+const actIds = blocks.flatMap((b) => (b.type === "activity" ? [b.activity.id] : []));
+const prevChecks = checkIds.length
+  ? Object.fromEntries((await all<{ question_id: string; correct: number }>(
+      `SELECT question_id, MAX(correct) AS correct FROM question_attempts WHERE user_id = ? AND context = 'check' AND question_id IN (${checkIds.map(() => "?").join(",")}) GROUP BY question_id`, u.id, ...checkIds,
+    )).map((r) => [r.question_id, { correct: !!r.correct }]))
+  : {};
+const prevActs = actIds.length
+  ? Object.fromEntries((await all<{ activity_id: string; best_score: number; attempts: number }>(
+      `SELECT activity_id, best_score, attempts FROM activity_results WHERE user_id = ? AND activity_id IN (${actIds.map(() => "?").join(",")})`, u.id, ...actIds,
+    )).map((r) => [r.activity_id, { best: r.best_score, attempts: r.attempts }]))
+  : {};
+let n = 0;
+const checkNumbers = blocks.map((b) => (b.type === "check" ? ++n : 0));
+const counts = { diagrams: unit.blocks.filter((b) => b.type === "diagram").length, activities: unit.blocks.filter((b) => b.type === "activity").length, checks: unit.blocks.filter((b) => b.type === "check").length };
+
+const attempts = await all<{ id: string; score: number; passed: number; submitted_at: number }>(
+  "SELECT id, score, passed, submitted_at FROM assessments WHERE user_id = ? AND kind = 'cpd' AND ref = ? AND status = 'submitted' ORDER BY submitted_at DESC LIMIT 5", u.id, unit.id,
+);
+const open = await first<{ id: string }>("SELECT id FROM assessments WHERE user_id = ? AND kind = 'cpd' AND ref = ? AND status = 'in_progress'", u.id, unit.id);
+const st = access.status;
+const passedThisPeriod = st.periodStart
+  ? await first<{ completed_at: number; score: number }>("SELECT completed_at, score FROM cpd_completions WHERE user_id = ? AND unit_id = ? AND completed_at >= ? ORDER BY completed_at DESC LIMIT 1", u.id, unit.id, st.periodStart)
+  : null;
+const best = attempts.reduce((m, a) => Math.max(m, a.score ?? 0), 0);
+const qn = Math.min(s.cpd.questionCount, unit.questions.length);
+---
+<App title={unit.title}>
+  <article class="lesson" data-lesson={unit.id} data-cpd-unit={unit.id}>
+    <header class="lesson-head">
+      <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/cpd">Annual CPD</a> <span aria-hidden="true">/</span> {cpdCategoryLabel(unit.category)}</nav>
+      <span class="eyebrow">CPD unit · {cpdCategoryLabel(unit.category)}</span>
+      <h1 class="lesson-title">{unit.title}</h1>
+      <p class="lesson-summary">{unit.summary}</p>
+      <ul class="lesson-meta">
+        <li><span class="lm-k">Time</span> About {unit.estimatedMinutes} min</li>
+        <li><span class="lm-k">Competencies</span> {unit.competencies.map(competencyLabel).join(", ")}</li>
+        <li><span class="lm-k">Includes</span> {[counts.diagrams && `${counts.diagrams} interactive ${counts.diagrams === 1 ? "graphic" : "graphics"}`, counts.activities && `${counts.activities} ${counts.activities === 1 ? "exercise" : "exercises"}`, counts.checks && `${counts.checks} ${counts.checks === 1 ? "check" : "checks"}`, `${qn}-question assessment`].filter(Boolean).join(" · ")}</li>
+        {passedThisPeriod && <li><span class="tag tag-ok">Passed this period · {Math.round(passedThisPeriod.score * 100)}%</span></li>}
+      </ul>
+    </header>
+
+    {error && <div class="notice notice-bad" role="alert">{error}</div>}
+
+    <div class="cpd-intro">
+      <section class="panel" aria-labelledby="obj-h">
+        <h2 class="h4" id="obj-h" style="margin:0">Learning objectives</h2>
+        <p class="small muted" style="margin:.35rem 0 0">By the end of this unit you will be able to:</p>
+        <ul class="cpd-objectives">{unit.objectives.map((o) => <li>{o}</li>)}</ul>
+      </section>
+      {unit.keyTerms && unit.keyTerms.length > 0 && access.ok ? (
+        <details class="keyterms keyterms-inline" open style="margin:0">
+          <summary><span>Key terms</span> <span class="muted small">{unit.keyTerms.length}</span></summary>
+          <dl>{unit.keyTerms.map((k) => <div><dt>{k.term}</dt><dd>{k.definition}</dd></div>)}</dl>
+        </details>
+      ) : (
+        <section class="panel" aria-labelledby="how-h">
+          <h2 class="h4" id="how-h" style="margin:0">How CPD units work</h2>
+          <p class="small" style="margin:.5rem 0 0">Read and work through the unit, then take a {qn}-question assessment, marked automatically. Pass with {s.cpd.passPercent}% or more and the unit counts towards your annual requirement of {s.cpd.unitsRequired}. You can retake the assessment.</p>
+        </section>
+      )}
+    </div>
+
+    {!access.ok ? (
+      <section class="panel" aria-labelledby="lock-h" data-testid="cpd-locked">
+        <h2 class="h3" id="lock-h">This unit is locked</h2>
+        <p>{access.message}</p>
+        {access.cta && <a class="btn btn-gold" href={access.cta[0]}>{access.cta[1]} <span class="arrow"></span></a>}
+        <p class="small muted" style="margin-top:1rem"><a href="/cpd">Back to the CPD library</a></p>
+      </section>
+    ) : (
+      <>
+        <div class="lesson-body">
+          {blocks.map((block, i) => (
+            <LessonBlock block={block} index={i} moduleId="cpd" flashcards={[]} checkN={checkNumbers[i]} prevChecks={prevChecks} prevActs={prevActs} />
+          ))}
+
+          {unit.sources.length > 0 && (
+            <section class="lesson-sources" aria-labelledby="src-h">
+              <h2 id="src-h">Sources and further reading</h2>
+              <p class="small muted">Official and authoritative sources used in this unit. Rules and figures change, so always check the current version.</p>
+              <ul>
+                {unit.sources.map((x) => (
+                  <li><a href={x.url} target="_blank" rel="noopener noreferrer">{x.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">— {x.publisher}{x.accessed ? `, accessed ${x.accessed}` : ""}</span></li>
+                ))}
+              </ul>
+            </section>
+          )}
+        </div>
+
+        <section class="panel cpd-assess" id="assessment" aria-labelledby="as-h">
+          <span class="eyebrow">Unit assessment</span>
+          <h2 class="h3" id="as-h" style="margin:.2rem 0 0">{passedThisPeriod ? "You have passed this unit this period" : "Take the assessment"}</h2>
+          <div class="stat-row">
+            <div><strong>{qn}</strong><span>Questions</span></div>
+            <div><strong>{s.cpd.passPercent}%</strong><span>Pass mark</span></div>
+            <div><strong>Untimed</strong><span>Retakes allowed</span></div>
+            {attempts.length > 0 && <div><strong>{Math.round(best * 100)}%</strong><span>Your best</span></div>}
+          </div>
+          <p class="small muted">Questions are drawn from the unit's question bank and marked automatically when you submit. You will see your score, a competency breakdown and an explanation for every question.</p>
+          <form method="post" action="/api/assessment/start">
+            <input type="hidden" name="kind" value="cpd" />
+            <input type="hidden" name="ref" value={unit.id} />
+            <button class={`btn ${passedThisPeriod ? "btn-outline" : "btn-gold"}`} type="submit">{open ? "Resume the assessment" : passedThisPeriod ? "Retake for practice" : attempts.length ? "Retake the assessment" : "Take the assessment"} <span class="arrow"></span></button>
+          </form>
+          {attempts.length > 0 && (
+            <ul class="small muted" style="margin:1rem 0 0;padding-left:1.1rem">
+              {attempts.map((a) => <li><a href={`/cpd/result/${a.id}`}>{fmtShort(a.submitted_at)}</a> — {Math.round(a.score * 100)}% {a.passed ? "(passed)" : "(not passed)"}</li>)}
+            </ul>
+          )}
+        </section>
+      </>
+    )}
+  </article>
+</App>
+
+<script>
+  import { initChecks } from "~/scripts/learn/checks";
+  import { initActivities } from "~/scripts/learn/activities";
+  import { initDiagrams } from "~/scripts/learn/diagrams";
+  const root = document.querySelector<HTMLElement>("article[data-cpd-unit]");
+  if (root) {
+    initDiagrams(root);
+    initChecks(root);
+    initActivities(root);
+  }
+</script>

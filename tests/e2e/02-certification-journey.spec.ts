@@ -127,11 +127,11 @@ test("Active Verification subscription upgrades the directory tier", async () =>
   await page.getByRole("button", { name: "Pay (test)" }).click();
   await page.waitForURL(/\/checkout\/success|\/membership/);
   await page.goto(`/verify/${credential}`);
-  await expect(page.locator("main")).toContainText(/Active Verification/i);
+  await expect(page.locator("main")).toContainText(/Active ALA Certified/i);
   await page.goto(`/directory?q=${encodeURIComponent(tag)}`);
   await expect(page.locator(".prof", { hasText: learner.name }).first()).toHaveClass(/prof-active/);
   const badge = await page.request.get(`/badge/${credential}.svg`);
-  expect(await badge.text()).toContain("ACTIVE VERIFICATION");
+  expect(await badge.text()).toContain("ACTIVE ALA CERTIFIED");
 });
 
 test("enquiries are routed through the platform without exposing contact details", async ({ browser }) => {

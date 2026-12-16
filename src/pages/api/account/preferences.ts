@@ -15,6 +15,8 @@ export const POST: APIRoute = async (ctx) => {
   if ("weekly_goal_days" in b) { sets.push("weekly_goal_days = ?"); vals.push(Math.max(1, Math.min(7, Number(b.weekly_goal_days) || 4))); }
   if ("pseudonym" in b) { const p = clean(b.pseudonym, 24).replace(/[^\w .-]/g, ""); if (p.length >= 3) { sets.push("pseudonym = ?"); vals.push(p); } }
   if ("resume_url" in b && typeof b.resume_url === "string" && b.resume_url.startsWith("/") && !b.resume_url.startsWith("//")) { sets.push("resume_url = ?"); vals.push(b.resume_url.slice(0, 200)); }
+  // Record when marketing consent is given (and clear it when withdrawn).
+  if ("marketing_opt_in" in b) { sets.push("marketing_consent_at = CASE WHEN ? = 1 THEN COALESCE(CASE WHEN marketing_opt_in = 1 THEN marketing_consent_at END, ?) ELSE NULL END"); vals.push(vals[sets.indexOf("marketing_opt_in = ?")], Date.now()); }
   if (sets.length) await run(`UPDATE users SET ${sets.join(", ")} WHERE id = ?`, ...vals, u.id);
   if (b._redirect && typeof b._redirect === "string" && b._redirect.startsWith("/")) return ctx.redirect(b._redirect);
   return json({ ok: true });

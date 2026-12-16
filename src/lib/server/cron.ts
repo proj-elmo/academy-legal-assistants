@@ -10,8 +10,10 @@ import { sendEmail } from "./email";
 import { raiseAlert, audit } from "./security";
 import { refreshProfileTier } from "./directory";
 import { reconcileSubscriptions } from "./payments";
-import { fmtDate, londonDay, addDaysToDay, weekStart, DAY_MS } from "./time";
+import { londonDay, addDaysToDay, weekStart, DAY_MS } from "./time";
 import { recommendations } from "./learning";
+import { funnelJobs } from "./funnel";
+import { cpdJobs } from "./cpd";
 
 type JobResult = { job: string; ok: boolean; detail?: unknown; ms: number };
 
@@ -34,36 +36,6 @@ export async function cleanup() {
     run("DELETE FROM usage_counters WHERE day != 'cron' AND day < ?", addDaysToDay(londonDay(), -400)),
   ]);
   return res.map((r) => r.meta.changes ?? 0);
-}
-
-/** Invite to revalidate, remind, and lapse expired verifications. */
-export async function revalidationJobs() {
-  const s = await getSettings();
-  const t = Date.now();
-  const windowEnd = t + s.revalidation.windowDays * DAY_MS;
-  const rows = await all<{ user_id: string; valid_until: number; email: string; name: string }>(
-    `SELECT v.user_id, v.valid_until, u.email, u.name FROM verifications v JOIN users u ON u.id = v.user_id
-     WHERE u.status = 'active' AND v.valid_until IS NOT NULL AND v.valid_until < ? AND v.valid_until > ?`,
-    windowEnd, t - 60 * DAY_MS,
-  );
-  let invited = 0, reminded = 0, lapsed = 0;
-  for (const r of rows) {
-    const ref = String(r.valid_until);
-    const date = fmtDate(r.valid_until);
-    if (r.valid_until > t) {
-      const st = await refreshProfileTier(r.user_id);
-      if (!st.subscriptionActive) continue; // revalidation only applies to Active Verification members
-      if (await once(r.user_id, "revalidation-invite", ref)) { await sendEmail("revalidation-invite", r.email, { name: r.name, date }, r.user_id); invited++; }
-      else if (r.valid_until - t < 7 * DAY_MS && (await once(r.user_id, "renewal-reminder", ref))) { await sendEmail("renewal-reminder", r.email, { name: r.name, date }, r.user_id); reminded++; }
-    } else {
-      const st = await refreshProfileTier(r.user_id);
-      if (st.subscriptionActive && (await once(r.user_id, "verification-expired", ref))) {
-        await sendEmail("verification-expired", r.email, { name: r.name, reason: "Your annual revalidation was not completed before the expiry date. Complete it at any time to restore the badge." }, r.user_id);
-        lapsed++;
-      }
-    }
-  }
-  return { checked: rows.length, invited, reminded, lapsed };
 }
 
 /** Recompute denormalised directory tiers where a status can have changed by the passage of time. */
@@ -113,6 +85,7 @@ export async function learningReminders(limit = 150) {
 
 const BACKUP_TABLES = [
   "users", "enrolments", "subscriptions", "payments", "discount_codes", "certificates", "verifications", "revalidations",
+  "certification_periods", "cpd_completions",
   "profiles", "enquiries", "settings", "content_overrides", "lesson_progress", "activity_results", "assessments",
   "sim_attempts", "xp_events", "user_achievements", "srs_items", "support_requests", "consent_records", "audit_log",
 ];
@@ -173,8 +146,9 @@ export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
     ["cleanup", cleanup],
     ["reconcile", reconcileSubscriptions],
     ["tiers", refreshTiers],
-    ["revalidation", revalidationJobs],
+    ["cpd", () => cpdJobs()],
     ["reminders", () => learningReminders()],
+    ["funnel", funnelJobs],
     ["backup", backup],
     ["health", healthChecks],
   ];

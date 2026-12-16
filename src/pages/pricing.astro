@@ -3,70 +3,93 @@ import Base from "~/layouts/Base.astro";
 import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
+import "~/styles/commerce.css";
 import { COURSE, contentStats } from "~/lib/content";
 import { getSettings } from "~/lib/server/settings";
 import { fmtMoney } from "~/lib/server/time";
+import { track, BOT_UA } from "~/lib/server/analytics";
+import { quoteEnrolment, instalmentsOffered } from "~/lib/server/payments";
 
+/**
+ * Pricing. Every amount and threshold comes from getSettings(). Products: free lesson and
+ * account, ALA Certification (one-off), ALA Complete (recommended: certification plus the first
+ * months of membership, upfront or in interest-free instalments) and ongoing Active membership.
+ */
 const s = await getSettings();
 const p = s.pricing;
 const cur = p.currency;
 const CUR = cur.toUpperCase();
+if (Astro.request.method === "GET" && !BOT_UA.test(Astro.request.headers.get("user-agent") ?? "")) {
+  await track("pricing_view", { path: "/pricing", userId: Astro.locals.user?.id ?? null, visitor: Astro.locals.visitor });
+}
 const stats = await contentStats();
-const cert = fmtMoney(p.certificationPence, cur);
-const monthly = fmtMoney(p.monthlyPence, cur);
-const annual = fmtMoney(p.annualPence, cur);
-const free = fmtMoney(0, cur);
+const money = (pence: number) => fmtMoney(pence, cur);
+const certQ = quoteEnrolment(p, "certification", "upfront");
+const completeQ = quoteEnrolment(p, "complete", "upfront");
+const instQ = quoteEnrolment(p, "complete", "instalments");
+const canInstal = instalmentsOffered(p, "complete") && instQ.plan === "instalments";
+const months = p.completeIncludedMonths;
+const units = s.cpd.unitsRequired;
+const monthly = money(p.monthlyPence);
+const annual = money(p.annualPence);
+// The same things bought separately at today's prices (certification, then membership for the included months).
+const separately = p.certificationPence + (months % 12 === 0 ? (months / 12) * p.annualPence : months * p.monthlyPence);
+const saving = separately - p.completePence;
+const monthsText = months === 12 ? "first year" : `first ${months} months`;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const price = (pence: number) => (pence / 100).toFixed(2);
 const seller = { "@type": "Organization", name: "Academy of Legal Assistants", url: site + "/" };
+const brand = { "@type": "Brand", name: "Academy of Legal Assistants" };
+const offer = (name: string, pence: number, url: string, extra: Record<string, unknown> = {}) => ({ "@type": "Offer", name, price: price(pence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + url, seller, ...extra });
 const jsonld = [
   {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: COURSE.designation,
-    description: `Full access to the ${COURSE.designation} programme, graded assessments, the final examination and certification.`,
-    brand: { "@type": "Brand", name: "Academy of Legal Assistants" },
-    url: site + "/qualification",
-    offers: { "@type": "Offer", price: price(p.certificationPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/checkout/enrol", seller },
+    "@context": "https://schema.org", "@type": "Product", name: "ALA Certification", brand, url: site + "/qualification",
+    description: `Full access to the ${COURSE.designation} programme, graded assessments, the final examination and certification. One payment.`,
+    offers: offer("ALA Certification", p.certificationPence, "/checkout/enrol?product=certification&plan=upfront"),
   },
   {
-    "@context": "https://schema.org",
-    "@type": "Product",
-    name: "ALA Active Verification",
-    description: "Annual revalidation, the Active Verification badge and priority directory placement for ALA Certified Legal Assistants.",
-    brand: { "@type": "Brand", name: "Academy of Legal Assistants" },
-    url: site + "/membership",
+    "@context": "https://schema.org", "@type": "Product", name: "ALA Complete", brand, url: site + "/pricing",
+    description: `The ${COURSE.designation} programme and certification, plus the ${monthsText} of active membership and Academy CPD access from the date of certification.`,
     offers: [
-      { "@type": "Offer", name: "Monthly", price: price(p.monthlyPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/membership", seller,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.monthlyPence), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON" } },
-      { "@type": "Offer", name: "Annual", price: price(p.annualPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/membership", seller,
-        priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.annualPence), priceCurrency: CUR, billingDuration: "P1Y", unitCode: "ANN" } },
+      offer("ALA Complete — single payment", p.completePence, "/checkout/enrol?product=complete&plan=upfront"),
+      ...(canInstal ? [offer(`ALA Complete — ${instQ.schedule.length} interest-free monthly instalments`, instQ.total, "/checkout/enrol?product=complete&plan=instalments", {
+        priceSpecification: { "@type": "UnitPriceSpecification", price: price(instQ.schedule[instQ.schedule.length - 1]), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON", description: `${instQ.schedule.length} monthly payments totalling ${money(instQ.total)}` },
+      })] : []),
+    ],
+  },
+  {
+    "@context": "https://schema.org", "@type": "Product", name: "ALA Active membership", brand, url: site + "/membership",
+    description: `Membership for ALA Certified Legal Assistants: Academy CPD library access and, with ${units} CPD units each year, Active ALA Certified status.`,
+    offers: [
+      offer("Monthly", p.monthlyPence, "/membership", { priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.monthlyPence), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON" } }),
+      offer("Annual", p.annualPence, "/membership", { priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.annualPence), priceCurrency: CUR, billingDuration: "P1Y", unitCode: "ANN" } }),
     ],
   },
 ];
-const rows: [string, boolean, boolean, boolean][] = [
-  ["Preview lessons", true, true, true],
-  ["Every lesson, activity and resource", false, true, true],
+type Cell = boolean | string;
+const rows: [string, Cell, Cell, Cell][] = [
+  ["Free lesson: Your First Day at a Law Firm", true, true, true],
+  ["Free account and basic directory profile", true, true, true],
+  [`Every lesson, activity and resource (${stats.lessons} lessons)`, false, true, true],
   [`All ${stats.simulations} law-firm simulations`, false, true, true],
   ["Graded module assessments and competency reports", false, true, true],
   ["Final examination, with retakes", false, true, true],
   ["Certificate, credential ID and public verification", false, true, true],
-  ["Basic directory listing (name and experience)", true, true, true],
   ["Full directory profile", false, true, true],
-  ["Annual revalidation", false, false, true],
-  ["Active Verification badge and revalidation date", false, false, true],
-  ["Priority directory placement", false, false, true],
+  ["Active membership and Academy CPD library", false, `From ${monthly} a month`, `${months} months included`],
+  ["Active ALA Certified status and badge", false, "With membership and CPD", "With CPD, during included months"],
+  ["Payment options", "—", "One payment", canInstal ? `One payment or ${instQ.schedule.length} instalments` : "One payment"],
 ];
 ---
 <Base
   title="Pricing"
-  description={`Free account, one-off certification fee of ${cert}, and optional Active Verification at ${monthly} a month or ${annual} a year.`}
+  description={`Start free with the Your First Day at a Law Firm lesson. ALA Certification ${money(certQ.total)}. ALA Complete ${money(completeQ.total)} including the ${monthsText} of membership${canInstal ? `, or ${instQ.schedule.length} interest-free monthly instalments` : ""}.`}
   jsonld={jsonld}
 >
   <PageHead
     eyebrow="Pricing"
-    title="One fee to certify. No obligation after that."
-    lede="Start free. Pay once for the full programme and certification. Add Active Verification only if you want employers to see that your knowledge has been revalidated this year."
+    title="Start free. Certify once. Stay active each year."
+    lede="Try a full interactive lesson without registering. Pay once to certify. Keep your certification current with membership and a short annual CPD requirement."
     crumbs={[["", "Pricing"]]}
     motif="ledger"
   />
@@ -74,59 +97,120 @@ const rows: [string, boolean, boolean, boolean][] = [
   <section class="section" aria-labelledby="tiers-h">
     <div class="wrap">
       <h2 id="tiers-h" class="sr-only">Options</h2>
-      <div class="mk-tiers">
-        <div class="mk-tier">
-          <span class="tier-n">Free account</span>
-          <h3>Explore</h3>
-          <p class="price">{free}</p>
-          <p class="small muted">No card required.</p>
+      <div class="cm-tiers">
+        <article class="cm-tier" data-testid="tier-free">
+          <span class="tier-n">Free</span>
+          <h3>Try it properly</h3>
+          <p class="cm-price">{money(0)}</p>
+          <p class="small muted">No registration or card needed to start.</p>
           <ul>
-            <li>Preview lessons from across the programme</li>
-            <li>Basic directory listing</li>
-            <li>Upgrade at any time</li>
+            <li><a href="/first-day">Your First Day at a Law Firm</a>: a complete 10–15 minute interactive lesson</li>
+            <li>A free account to save your progress and results</li>
+            <li>A basic professional directory profile</li>
           </ul>
-          <a class="btn btn-outline" href="/register">Create a free account</a>
-        </div>
-        <div class="mk-tier mk-tier-feature">
+          <div class="cm-ctas">
+            <a class="btn btn-outline" href="/first-day">Start the free lesson</a>
+            <a class="small" href="/register">or create a free account</a>
+          </div>
+        </article>
+
+        <article class="cm-tier" data-testid="tier-certification">
           <span class="tier-n">Certification</span>
-          <h3>{COURSE.designation}</h3>
-          <p class="price">{cert} <small>one-off payment</small></p>
-          <p class="small muted">No subscription. Certification does not expire.</p>
+          <h3>ALA Certification</h3>
+          <p class="cm-price" data-testid="price-certification">{money(certQ.total)} <small>one payment</small></p>
+          <p class="small muted">No subscription. Your earned certification is permanent.</p>
           <ul>
-            <li>The full programme — {stats.lessons} lessons, about {stats.hours} hours</li>
-            <li>All assessments, simulations and the final examination</li>
-            <li>Retakes included</li>
+            <li>The full programme: {stats.lessons} lessons, about {stats.hours} hours</li>
+            <li>All assessments, simulations and the final examination, with retakes</li>
             <li>Certificate, credential ID, verification page and badge</li>
+            <li>Add membership after certifying ({monthly} a month or {annual} a year) for Active status</li>
           </ul>
-          <a class="btn btn-gold" href="/checkout/enrol"><span class="arrow">Enrol</span></a>
-        </div>
-        <div class="mk-tier">
-          <span class="tier-n">Optional, after certifying</span>
-          <h3>Active Verification</h3>
-          <p class="price">{monthly} <small>a month</small></p>
+          <a class="btn btn-outline" href="/checkout/enrol?product=certification&plan=upfront">Choose ALA Certification</a>
+        </article>
+
+        <article class="cm-tier cm-tier-rec" data-testid="tier-complete" aria-labelledby="complete-h">
+          <span class="cm-ribbon" data-testid="recommended-badge">Recommended</span>
+          <span class="tier-n">Certification + {monthsText}</span>
+          <h3 id="complete-h">ALA Complete</h3>
+          <div data-cplan-panel="upfront">
+            <p class="cm-price" data-testid="price-complete">{money(completeQ.total)} <small>one payment</small></p>
+          </div>
+          {canInstal && (
+            <div data-cplan-panel="instalments">
+              <p class="cm-price">{instQ.schedule.length} × {money(instQ.schedule[instQ.schedule.length - 1])}<small>{instQ.schedule[0] !== instQ.schedule[instQ.schedule.length - 1] ? "*" : ""} a month</small></p>
+              <ol class="cm-schedule cm-schedule-sm" aria-label="Instalment schedule">
+                {instQ.schedule.map((a, i) => <li><span>{i === 0 ? "At checkout" : `Month ${i + 1}`}</span><span>{money(a)}</span></li>)}
+              </ol>
+              <p class="small muted">Total {money(instQ.total)}, the same as paying upfront. No interest, no fees.{instQ.schedule[0] !== instQ.schedule[instQ.schedule.length - 1] ? " *The first payment includes the odd pence." : ""}</p>
+            </div>
+          )}
+          {canInstal && (
+            <div class="cm-toggle" role="radiogroup" aria-label="How to pay for ALA Complete" data-cplan-toggle hidden>
+              <label><input type="radio" name="cplan" value="upfront" checked /> <span>Pay upfront</span></label>
+              <label><input type="radio" name="cplan" value="instalments" /> <span>{instQ.schedule.length} monthly instalments</span></label>
+            </div>
+          )}
+          {saving > 0 && <p class="small cm-save">Bought separately at today's prices: {money(separately)}.</p>}
+          <ul>
+            <li>Everything in ALA Certification</li>
+            <li>{months} months of active membership and Academy CPD library access</li>
+            <li>Starts on the day you certify, so none of it is used up while you study</li>
+            <li>Active ALA Certified status during that period when you complete your CPD units</li>
+          </ul>
+          <a class="btn btn-gold" href="/checkout/enrol?product=complete&plan=upfront" data-cplan-link data-testid="cta-complete"><span class="arrow">Choose ALA Complete</span></a>
+        </article>
+
+        <article class="cm-tier" data-testid="tier-membership" id="membership-tier">
+          <span class="tier-n">After certifying</span>
+          <h3>Active membership</h3>
+          <p class="cm-price">{monthly} <small>a month</small></p>
           <p class="small muted">or {annual} a year. Cancel any time.</p>
           <ul>
-            <li>Annual revalidation</li>
-            <li>Active Verification badge</li>
-            <li>Priority directory placement</li>
+            <li>Academy CPD library: {units} units a year keep you Active ALA Certified</li>
+            <li>Active badge, renewal date and priority directory placement</li>
+            <li>Needed after ALA Complete's included {months} months to stay Active</li>
           </ul>
-          <a class="btn btn-outline" href="/membership">Learn more</a>
-        </div>
+          <a class="btn btn-outline" href="/membership">About membership</a>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section bg-paper rule-top" aria-labelledby="cmp-h">
+  <section class="section bg-paper rule-top" id="active" aria-labelledby="active-h">
+    <div class="wrap">
+      <h2 id="active-h">Your qualification is permanent. Active status is renewed each year.</h2>
+      <div class="cm-two">
+        <div class="cm-card">
+          <p class="eyebrow">Earned once</p>
+          <h3>ALA Certified Legal Assistant</h3>
+          <p>Pass every module assessment, the certification simulations and the final examination, and the qualification is yours. It stays on your record and verification page as an earned, historical qualification, whether or not you remain a member.</p>
+        </div>
+        <div class="cm-card">
+          <p class="eyebrow">Renewed annually</p>
+          <h3>Active ALA Certified</h3>
+          <p>Shows employers your certification is current. Each annual certification period you need:</p>
+          <ol>
+            <li>an active membership ({monthly} a month or {annual} a year; included for the {monthsText} with ALA Complete), and</li>
+            <li>to complete <strong>{units} Academy CPD units</strong>, each marked automatically, before the period ends.</li>
+          </ol>
+          <p class="small muted">If a period ends without both, Active status lapses but your qualification remains. You can reinstate it by completing the requirement with an active membership.</p>
+        </div>
+      </div>
+      <p class="small muted mt-1">Academy CPD is the Academy's internal professional development standard. It is not externally accredited CPD. ALA certification is a private professional credential: it is not a regulated legal qualification and does not confer solicitor status.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cmp-h">
     <div class="wrap">
       <h2 id="cmp-h">Schedule of what is included.</h2>
       <div class="mk-sched-wrap">
         <table class="mk-sched mk-cmp">
-          <thead><tr><th scope="col">Feature</th><th scope="col" class="num" style="text-align:center">Free</th><th scope="col" class="num" style="text-align:center">Certified</th><th scope="col" class="num" style="text-align:center">Active</th></tr></thead>
+          <thead><tr><th scope="col">Feature</th><th scope="col" style="text-align:center">Free</th><th scope="col" style="text-align:center">ALA Certification</th><th scope="col" style="text-align:center">ALA Complete</th></tr></thead>
           <tbody>
-            {rows.map(([label, a, b, c]) => (
+            {rows.map(([label, ...cells]) => (
               <tr>
                 <th scope="row" style="font-weight:500;width:auto">{label}</th>
-                {[a, b, c].map((v) => <td style="text-align:center">{v ? <span aria-label="Included" style="color:var(--green-900);font-weight:700">●</span> : <span aria-label="Not included" style="color:var(--rule-strong)">—</span>}</td>)}
+                {cells.map((v) => <td style="text-align:center">{typeof v === "string" ? <span class="small">{v}</span> : v ? <span aria-label="Included" style="color:var(--green-900);font-weight:700">●</span> : <span aria-label="Not included" style="color:var(--rule-strong)">—</span>}</td>)}
               </tr>
             ))}
           </tbody>
@@ -135,15 +219,42 @@ const rows: [string, boolean, boolean, boolean][] = [
     </div>
   </section>
 
+  {canInstal && (
+    <section class="section bg-paper rule-top" aria-labelledby="inst-h">
+      <div class="wrap mk-cols">
+        <h2 id="inst-h" style="column-span:all">Paying for ALA Complete in instalments.</h2>
+        <p><strong>How it works.</strong> You pay {money(instQ.schedule[0])} at checkout, then {instQ.schedule.slice(1).map(money).join(" and ")} one and two months later{instQ.schedule.length > 3 ? ", and so on monthly" : ""}, automatically from the same card. The total is {money(instQ.total)}, exactly the upfront price. There is no interest and there are no fees.</p>
+        <p><strong>When it ends.</strong> The plan stops by itself after the final instalment. Nothing further is charged for your enrolment.</p>
+        <p><strong>If a payment fails.</strong> We email you and may try again. Your learning continues as normal, but the final certification examination and your certificate are available only once your instalments are up to date.</p>
+        <p><strong>Your included membership</strong> starts when you certify, whichever way you pay.</p>
+      </div>
+    </section>
+  )}
+
   <section class="section" aria-labelledby="terms-h">
     <div class="wrap mk-cols">
       <h2 id="terms-h" style="column-span:all">The small print, in plain English.</h2>
       <p><strong>Prices.</strong> Prices are shown in pounds sterling. The total, including any discount code you apply, is confirmed before you pay. Payments are processed securely by Stripe; we never see or store your full card details.</p>
-      <p><strong>Your right to cancel.</strong> As a consumer you normally have 14 days to cancel a purchase of digital content or services. For certification, you ask for immediate access at checkout and acknowledge that the right ends once you begin using the paid content; until then you can cancel for a full refund. The details are in our <a href="/refunds">refunds and cancellation policy</a>.</p>
-      <p><strong>Subscriptions.</strong> Active Verification renews automatically until you cancel. Cancelling stops the next renewal; you keep the benefits until the end of the period you have paid for.</p>
+      <p><strong>Your right to cancel.</strong> As a consumer you normally have 14 days to cancel a purchase of digital content or services. At checkout you ask for immediate access and acknowledge that the right ends once you begin using the paid content; until then you can cancel for a full refund. The details are in our <a href="/refunds">refunds and cancellation policy</a>.</p>
+      <p><strong>Membership.</strong> Paid membership renews automatically until you cancel. Cancelling stops the next renewal; you keep the benefits until the end of the period you have paid for. ALA Complete's included months do not renew by themselves: we remind you before they end, and you choose whether to continue.</p>
       <p><strong>Employers.</strong> If your firm is paying for a member of staff, the staff member should create the account in their own name — the credential is personal to them. <a href="/contact">Contact us</a> if you have a question about paying on someone else's behalf.</p>
     </div>
   </section>
 
   <ClosingCta />
+  <script>
+    // Upfront / instalments toggle for ALA Complete. Without JavaScript both options are shown.
+    const toggle = document.querySelector<HTMLElement>("[data-cplan-toggle]");
+    if (toggle) {
+      toggle.hidden = false;
+      const link = document.querySelector<HTMLAnchorElement>("[data-cplan-link]");
+      const sync = () => {
+        const plan = toggle.querySelector<HTMLInputElement>("input:checked")?.value ?? "upfront";
+        document.querySelectorAll<HTMLElement>("[data-cplan-panel]").forEach((el) => { el.hidden = el.dataset.cplanPanel !== plan; });
+        if (link) link.href = `/checkout/enrol?product=complete&plan=${plan}`;
+      };
+      toggle.addEventListener("change", sync);
+      sync();
+    }
+  </script>
 </Base>

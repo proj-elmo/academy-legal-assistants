@@ -15,10 +15,15 @@ import { londonDay } from "./time";
 export type TemplateId =
   | "magic-link" | "welcome" | "enrolment" | "course-start" | "learning-reminder" | "course-complete"
   | "assessment-result" | "certification" | "membership" | "renewal-reminder" | "payment-failed"
-  | "revalidation-invite" | "revalidation-complete" | "verification-expired" | "enquiry-received"
-  | "enquiry-confirmation" | "enquiry-reply" | "subscription-cancelled" | "admin-alert" | "support-received";
+  | "cpd-reminder" | "cpd-renewed" | "cpd-lapsed" | "cpd-reinstated" | "verification-expired" | "enquiry-received"
+  | "enquiry-confirmation" | "enquiry-reply" | "subscription-cancelled" | "admin-alert" | "support-received"
+  // Commerce and conversion funnel
+  | "instalment-receipt" | "instalment-failed" | "included-ending"
+  | "followup-recap" | "followup-certification" | "followup-complete" | "checkout-recovery";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
+/** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
+const CONSENTED: TemplateId[] = ["followup-recap", "followup-certification", "followup-complete", "checkout-recovery"];
 
 interface Rendered { subject: string; html: string; text: string }
 
@@ -90,6 +95,9 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         heading: "Your enrolment is confirmed",
         paragraphs: [
           `Thank you, ${e(d.name)}. Your payment of ${e(d.amount)} has been received and the full ALA Certified Legal Assistant programme is now unlocked.`,
+          ...(d.product ? [`You have enrolled in <strong>${e(d.product)}</strong>${d.total && d.total !== d.amount ? ` (total ${e(d.total)})` : ""}.`] : []),
+          ...(d.schedule ? [`Your interest-free instalments: ${e(d.schedule)}. They are collected automatically from the card you used, and stop after the final instalment. If a payment fails you can keep learning, but the final examination and your certificate wait until your payments are up to date.`] : []),
+          ...(d.includedMonths ? [`Your ${e(d.includedMonths)} months of active membership and Academy CPD access start on the day you are certified, not today.`] : []),
           "The programme comprises twenty modules, interactive lessons, virtual law firm simulations, graded module assessments and a final certification examination. Your progress saves automatically, so you can learn at your own pace.",
           "A receipt is available from your payment provider. Keep this email for your records.",
         ],
@@ -145,19 +153,21 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         preheader: "Your active verification membership is confirmed.",
         heading: "Your Active Verification membership is confirmed",
         paragraphs: [
-          `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA Active Verification membership is active.`,
+          d.startsOn
+            ? `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA membership is set up and starts on <strong>${e(d.startsOn)}</strong>, when your included membership ends. Nothing is charged before then.`
+            : `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA Active Verification membership is active.`,
           d.needsRevalidation === "yes"
-            ? "Complete your annual revalidation to display the active verification badge on your profile."
+            ? "Complete the CPD units required for your certification period to restore Active ALA Certified status on your profile."
             : `Your verification is current until <strong>${e(d.validUntil)}</strong>. Your profile now shows the active verification badge.`,
         ],
         cta: { label: "View membership", url: appUrl("/membership/manage") },
       });
     case "renewal-reminder":
-      return L(`Your ALA verification renews on ${d.date}`, {
-        preheader: "Annual revalidation is now open.",
-        heading: "Annual revalidation is open",
-        paragraphs: [`${e(d.name)}, your active verification is current until <strong>${e(d.date)}</strong>.`, "To keep your badge, confirm your profile, reaffirm the professional code of conduct and complete the short knowledge reassessment."],
-        cta: { label: "Start revalidation", url: appUrl("/revalidation") },
+      return L(`Your ALA certification period ends on ${d.date}`, {
+        preheader: "Complete your annual CPD to renew.",
+        heading: "Your certification period is ending",
+        paragraphs: [`${e(d.name)}, your Active ALA Certified status is current until <strong>${e(d.date)}</strong>.`, "To renew it, keep your membership active and complete the annual CPD units before that date."],
+        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
       });
     case "payment-failed":
       return L("Action needed: your membership payment failed", {
@@ -166,26 +176,55 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [`${e(d.name)}, your latest ALA Active Verification payment did not go through.`, "Update your payment details to keep your active verification badge. Your certification itself is not affected."],
         cta: { label: "Update payment details", url: appUrl("/membership/manage") },
       });
-    case "revalidation-invite":
-      return L("Your annual professional revalidation", {
-        preheader: "Keep your active verification current.",
-        heading: "Time for your annual revalidation",
-        paragraphs: [`${e(d.name)}, your annual revalidation window is open. Your verification is current until ${e(d.date)}.`],
-        cta: { label: "Begin revalidation", url: appUrl("/revalidation") },
+    case "cpd-reminder":
+      return L(`CPD due: your certification period ends on ${d.date}`, {
+        preheader: `${d.count} of ${d.required} CPD units completed this period.`,
+        heading: "Keep your certification active",
+        paragraphs: [
+          `${e(d.name)}, your current certification period ends on <strong>${e(d.date)}</strong>. You have completed <strong>${e(d.count)} of ${e(d.required)}</strong> CPD units this period, so ${e(d.remaining)} more ${Number(d.remaining) === 1 ? "is" : "are"} needed to renew your Active ALA Certified status.`,
+          "Each unit takes about half an hour and ends with a short, automatically marked assessment. You can retake an assessment if you do not pass first time.",
+          ...(d.membership ? [e(d.membership)] : []),
+        ],
+        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
+        footnote: "The Academy's CPD programme is an internal professional development standard. It is not externally accredited.",
       });
-    case "revalidation-complete":
-      return L("Revalidation complete — verification renewed", {
-        preheader: `Verified until ${d.date}`,
-        heading: "Your verification has been renewed",
-        paragraphs: [`Well done, ${e(d.name)}. You have completed your annual revalidation.`, `Your active verification is now current until <strong>${e(d.date)}</strong>.`],
-        cta: { label: "View verification history", url: appUrl("/membership/manage") },
+    case "cpd-renewed":
+      return L("Certification renewed — Active ALA Certified", {
+        preheader: `Active until ${d.date}`,
+        heading: "Your certification has been renewed",
+        paragraphs: [
+          `Well done, ${e(d.name)}. You completed your annual CPD requirement${d.count ? ` (${e(d.count)} units)` : ""} and your membership is active, so your certification has rolled over to a new period.`,
+          `You are Active ALA Certified until <strong>${e(d.date)}</strong>. Your badge, directory profile and verification page have been updated.`,
+        ],
+        cta: { label: "View your CPD record", url: appUrl("/cpd") },
+      });
+    case "cpd-lapsed":
+      return L("Your Active ALA Certified status has lapsed", {
+        preheader: "Your earned qualification is not affected.",
+        heading: "Your certification is no longer active",
+        paragraphs: [
+          `${e(d.name)}, your certification period ended on ${e(d.date)} without being renewed. ${e(d.reason)}`,
+          "Your ALA Certified qualification is permanent and still appears on your verification page as earned, but your badge and directory profile no longer show Active ALA Certified status.",
+          `To reinstate it, keep an active membership and complete ${e(d.required)} CPD units within any twelve-month window. Your certification becomes active again as soon as you do.`,
+        ],
+        cta: { label: "Reinstate my certification", url: appUrl("/cpd") },
+      });
+    case "cpd-reinstated":
+      return L("Certification reinstated — Active ALA Certified", {
+        preheader: `Active until ${d.date}`,
+        heading: "Your certification is active again",
+        paragraphs: [
+          `Welcome back, ${e(d.name)}. You have met the CPD requirement and your membership is active, so your Active ALA Certified status has been reinstated.`,
+          `Your new certification period runs until <strong>${e(d.date)}</strong>.`,
+        ],
+        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
       });
     case "verification-expired":
-      return L("Your active verification badge has expired", {
-        preheader: "Your certification remains valid.",
-        heading: "Your active verification has lapsed",
-        paragraphs: [`${e(d.name)}, your active verification badge is no longer displayed. ${e(d.reason)}`, "Your ALA certification itself remains valid and continues to appear on your profile."],
-        cta: { label: "Restore active verification", url: appUrl("/membership/manage") },
+      return L("Your Active ALA Certified status has lapsed", {
+        preheader: "Your earned qualification remains valid.",
+        heading: "Your certification is no longer active",
+        paragraphs: [`${e(d.name)}, your Active ALA Certified badge is no longer displayed. ${e(d.reason)}`, "Your ALA Certified qualification itself is permanent and continues to appear on your profile as earned."],
+        cta: { label: "Reinstate my certification", url: appUrl("/cpd") },
       });
     case "enquiry-received":
       return L("New professional enquiry via the Academy directory", {
@@ -226,6 +265,84 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         heading: "Thank you for contacting the Academy",
         paragraphs: [`We have received your ${e(d.category)} request (reference <strong>${e(d.ref)}</strong>).`, d.category === "data-request" ? "Statutory data protection requests are answered within one month as required by UK GDPR." : "We aim to reply within three working days."],
       });
+    case "instalment-receipt":
+      return L(d.final ? "Final instalment received — ALA Complete paid in full" : `Instalment ${d.n} of ${d.of} received`, {
+        preheader: d.final ? "Your instalment plan is complete. Nothing further will be charged." : `Payment of ${d.amount} received.`,
+        heading: d.final ? "Your instalment plan is complete" : `Instalment ${e(d.n)} of ${e(d.of)} received`,
+        paragraphs: [
+          `Thank you, ${e(d.name)}. We have received your instalment of <strong>${e(d.amount)}</strong> (${e(d.n)} of ${e(d.of)}, total ${e(d.total)}).`,
+          d.final
+            ? "You have now paid in full. The instalment plan has ended and nothing further will be charged for your enrolment."
+            : `Remaining balance: <strong>${e(d.remaining)}</strong>. Your next instalment is due on <strong>${e(d.next)}</strong> and will be collected automatically.`,
+          "A receipt is available from your payment provider. Instalments are interest-free and carry no fees.",
+        ],
+        cta: { label: "Continue learning", url: appUrl("/learn") },
+      });
+    case "instalment-failed":
+      return L("Action needed: your instalment payment did not go through", {
+        preheader: "Update your payment details to keep your certification on track.",
+        heading: "We could not take your instalment",
+        paragraphs: [
+          `${e(d.name)}, instalment ${e(d.n)} of ${e(d.of)} (${e(d.amount)}) for your enrolment did not go through.`,
+          "You can carry on learning as normal. The final certification examination and your certificate are available once your instalments are up to date.",
+          "Please check or update your card details. We may try the payment again automatically. If you are having difficulty paying, contact us and we will talk through the options with you.",
+        ],
+        cta: { label: "Review payment details", url: appUrl("/membership/manage") },
+        footnote: "No late fees or interest are charged on instalments.",
+      });
+    case "included-ending":
+      return L(`Your included membership ends on ${d.date}`, {
+        preheader: "Set up continuing membership to stay Active ALA Certified.",
+        heading: "Your included membership is ending",
+        paragraphs: [
+          `${e(d.name)}, the membership included with ALA Complete ends on <strong>${e(d.date)}</strong> (${e(d.days)} days from now).`,
+          `To keep Active ALA Certified status after that date you need an active membership (${e(d.monthly)} a month or ${e(d.annual)} a year) and to complete the annual Academy CPD requirement. If you set it up now, it starts when your included period ends and nothing is charged before then.`,
+          "If you do not continue, your earned ALA certification remains yours permanently; only the current Active status, its badge and CPD access end.",
+        ],
+        cta: { label: "Set up continuing membership", url: appUrl("/membership/manage") },
+      });
+    case "followup-recap":
+      return L("Your first day at a law firm: your results and what to do next", {
+        preheader: "A recap of your free lesson and three practical next steps.",
+        heading: "Your free lesson results",
+        paragraphs: [
+          `${e(d.name)}, thank you for completing <em>Your First Day at a Law Firm</em>.${d.score ? ` You scored <strong>${e(d.score)}%</strong>` : ""}${d.xp ? `${d.score ? " and earned" : " You earned"} <strong>${e(d.xp)} XP</strong>` : ""}${d.score || d.xp ? "." : ""}`,
+          "Three useful next steps: revisit your competency report to see which areas were strongest; try today's daily challenge on your dashboard; and read how the full programme is structured — twenty modules, each with interactive lessons, law-firm simulations and a graded assessment.",
+        ],
+        cta: { label: "See your results and dashboard", url: appUrl("/dashboard") },
+      });
+    case "followup-certification":
+      return L("What ALA certification involves", {
+        preheader: "Modules, simulations, assessments and the final examination — explained.",
+        heading: "What certification involves",
+        paragraphs: [
+          `${e(d.name)}, here is what the ALA Certified Legal Assistant programme asks of you.`,
+          "You work through twenty modules at your own pace. Each has interactive lessons, practical exercises and a graded module assessment. Certification simulations put you in a virtual law firm with realistic emails and documents. When every module assessment and simulation is passed, you sit the final certification examination.",
+          "Pass, and you receive a certificate, a unique credential ID with a public verification page, and an upgraded directory profile. ALA certification is a private professional credential. It is not a regulated legal qualification.",
+        ],
+        cta: { label: "Read about the qualification", url: appUrl("/qualification") },
+      });
+    case "followup-complete":
+      return L("ALA Complete: certification plus your first year of membership", {
+        preheader: `Pay ${d.complete} upfront or in ${d.instalments} interest-free monthly instalments.`,
+        heading: "Certification and your first year, together",
+        paragraphs: [
+          `${e(d.name)}, ALA Complete (${e(d.complete)}) includes the full certification programme and ${e(d.months)} months of active membership and Academy CPD access, starting on the day you certify. ALA Certification on its own is ${e(d.certification)}.`,
+          d.instalments && Number(d.instalments) > 1 ? `You can pay for ALA Complete upfront or in ${e(d.instalments)} interest-free monthly instalments of about ${e(d.instalment)}, totalling exactly ${e(d.complete)}. There are no fees.` : "",
+          `Keeping Active ALA Certified status requires an active membership and ${e(d.cpdUnits)} Academy CPD units in each annual certification period. Academy CPD is an internal professional development standard and is not externally accredited.`,
+        ].filter(Boolean),
+        cta: { label: "Compare options", url: appUrl("/pricing") },
+      });
+    case "checkout-recovery":
+      return L("Your enrolment is waiting", {
+        preheader: "You started enrolling but did not finish. No payment was taken.",
+        heading: "You did not finish enrolling",
+        paragraphs: [
+          `${e(d.name)}, you started enrolling in <strong>${e(d.product)}</strong> but did not complete the payment, so nothing was charged.`,
+          "If something went wrong or you have a question about the programme, the instalment option or anything else, reply through our contact page and we will help. Otherwise you can pick up where you left off.",
+        ],
+        cta: { label: "Return to checkout", url: String(d.url || appUrl("/checkout/enrol")) },
+      });
   }
 }
 
@@ -233,6 +350,12 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
   const envv = getEnv();
   const settings = await getSettings();
   let unsubscribeUrl: string | undefined;
+  if (CONSENTED.includes(t)) {
+    // Never send promotional follow-ups without recorded marketing consent.
+    const u = userId ? await first<{ marketing_opt_in: number; status: string; unsubscribe_token: string | null }>("SELECT marketing_opt_in, status, unsubscribe_token FROM users WHERE id = ?", userId) : null;
+    if (!u?.marketing_opt_in || u.status !== "active") return { status: "suppressed" };
+    if (u.unsubscribe_token) unsubscribeUrl = appUrl(`/unsubscribe?t=${u.unsubscribe_token}`);
+  }
   if (MARKETING.includes(t) && userId) {
     const u = await first<{ reminders_opt_in: number; unsubscribe_token: string | null }>("SELECT reminders_opt_in, unsubscribe_token FROM users WHERE id = ?", userId);
     if (!u?.reminders_opt_in) return { status: "suppressed" };
@@ -297,6 +420,7 @@ export function previewEmail(t: TemplateId, data: Data): Rendered {
 
 export const TEMPLATE_IDS: TemplateId[] = [
   "magic-link", "welcome", "enrolment", "course-start", "learning-reminder", "course-complete", "assessment-result", "certification",
-  "membership", "renewal-reminder", "payment-failed", "revalidation-invite", "revalidation-complete", "verification-expired",
+  "membership", "renewal-reminder", "payment-failed", "cpd-reminder", "cpd-renewed", "cpd-lapsed", "cpd-reinstated", "verification-expired",
   "enquiry-received", "enquiry-confirmation", "enquiry-reply", "subscription-cancelled", "admin-alert", "support-received",
+  "instalment-receipt", "instalment-failed", "included-ending", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery",
 ];

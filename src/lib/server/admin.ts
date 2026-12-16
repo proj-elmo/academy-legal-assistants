@@ -71,7 +71,8 @@ export async function periodKpis(since: number): Promise<PeriodKpis> {
 const ACTIVE_SUB = "status IN ('active','trialing','past_due')";
 
 export async function subscriptionKpis(s: Settings) {
-  const subs = await all<{ plan: string; amount_pence: number }>(`SELECT plan, amount_pence FROM subscriptions WHERE ${ACTIVE_SUB}`);
+  // Memberships included with ALA Complete are prepaid (zero-amount rows) and are not recurring revenue.
+  const subs = await all<{ plan: string; amount_pence: number }>(`SELECT plan, amount_pence FROM subscriptions WHERE ${ACTIVE_SUB} AND plan != 'included'`);
   let mrr = 0;
   for (const r of subs) {
     const amt = r.amount_pence > 0 ? r.amount_pence : r.plan === "annual" ? s.pricing.annualPence : s.pricing.monthlyPence;
@@ -293,9 +294,12 @@ export function londonMidnight(day = londonDay()): number {
 /** Representative sample data covering every placeholder the templates use. */
 export const EMAIL_SAMPLE: Record<string, string | number> = {
   name: "Alex Example", url: "https://example.com/sample-link", purpose: "login", credential: "ALA-2026-ABCD-EFGH", date: "16 December 2027",
-  amount: "£149.00", category: "general", com: "", contact: "alex@example.com", from: "Sam Sample", message: "Thank you for your enquiry. I would be happy to discuss.",
+  amount: "£149.00", total: "£179.00", product: "ALA Complete", schedule: "", includedMonths: 12, n: 2, of: 3, final: "", complete: "£179.00", days: 30,
+  monthly: "£9.99", annual: "£99.00", certification: "£149.00", instalments: 3, instalment: "£59.66", months: 12, cpdUnits: 4, xp: 120, startsOn: "",
+  category: "general", com: "", contact: "alex@example.com", from: "Sam Sample", message: "Thank you for your enquiry. I would be happy to discuss.",
   needsRevalidation: "", next: "Module 2 — Working within a law firm", org: "Example LLP", pass: 75, passed: "yes", plan: "annual", reason: "Your membership payment did not complete.",
   ref: "SR-SAMPLE", requirement: "Temporary cover for a conveyancing team", retake: "", score: 82, title: "Final examination", to: "Alex Example", until: "16 January 2027", validUntil: "16 December 2027",
+  count: 2, required: 4, remaining: 2, membership: "",
 };
 
 export function applyEmailOverride(r: { subject: string; html: string; text: string }, ov: { subject?: string; intro?: string } | undefined, esc: (s: string) => string) {

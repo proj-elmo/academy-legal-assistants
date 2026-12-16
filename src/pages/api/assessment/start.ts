@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { apiUser, bad, json, readBody } from "~/lib/web/http";
 import { examEligibility, moduleAssessmentEligibility, startAssessment } from "~/lib/server/assessment";
-import { revalidationEligibility } from "~/lib/server/assess-gate";
+import { cpdAccess, getEnabledCpdUnit } from "~/lib/server/cpd";
 import { first } from "~/lib/server/db";
 
 /** Start (or resume) a graded paper. Accepts JSON or a form post (then redirects). */
@@ -35,17 +35,15 @@ export const POST: APIRoute = async (ctx) => {
         const honour = body.honour === true || body.honour === "on" || body.honour === "1" || body.honour === "yes";
         if (!honour) return fail("Please confirm the candidate declaration before you begin.", back);
       }
-    } else if (kind === "revalidation") {
-      back = "/revalidation";
-      const open = await first<{ id: string }>("SELECT id FROM assessments WHERE user_id = ? AND kind = 'revalidation' AND status = 'in_progress'", u.id);
-      if (!open) {
-        const e = await revalidationEligibility(u.id);
-        if (!e.ok) return fail(e.reason, back);
-      }
+    } else if (kind === "cpd") {
+      back = ref ? `/cpd/${ref}` : "/cpd";
+      if (!ref || !(await getEnabledCpdUnit(ref))) return fail("Choose a CPD unit.", "/cpd");
+      const access = await cpdAccess(u);
+      if (!access.ok) return fail(access.message, back);
     } else {
       return bad("Unknown assessment type");
     }
-    const id = await startAssessment(u.id, kind as "module" | "exam" | "revalidation", kind === "module" ? ref : null);
+    const id = await startAssessment(u.id, kind as "module" | "exam" | "cpd", kind === "module" || kind === "cpd" ? ref : null);
     const url = `/assessment/take/${id}`;
     return isForm ? ctx.redirect(url, 303) : json({ ok: true, id, url });
   } catch (err) {

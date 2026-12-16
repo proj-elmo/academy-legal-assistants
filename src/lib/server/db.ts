@@ -1,11 +1,12 @@
 import { getEnv } from "./env";
 import m0001 from "../../../migrations/0001_initial.sql?raw";
 import m0002 from "../../../migrations/0002_cpd_funnel.sql?raw";
+import m0003 from "../../../migrations/0003_funnel_indexes.sql?raw";
 
 // Migrations are embedded in the bundle and applied once per isolate on first use.
 // Each statement is idempotent (IF NOT EXISTS). The applied set is recorded in
 // `app_migrations` so later, non-idempotent migrations run exactly once.
-const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002]];
+const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002], ["0003_funnel_indexes", m0003]];
 
 let ready: Promise<void> | null = null;
 

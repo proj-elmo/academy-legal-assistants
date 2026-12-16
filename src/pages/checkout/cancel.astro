@@ -4,6 +4,9 @@ import "~/styles/pro.css";
 
 const kind = Astro.url.searchParams.get("kind") === "subscription" ? "subscription" : "enrolment";
 const failed = Astro.url.searchParams.get("failed") === "1";
+const product = Astro.url.searchParams.get("product") === "certification" ? "certification" : Astro.url.searchParams.get("product") === "complete" ? "complete" : "";
+const plan = Astro.url.searchParams.get("plan") === "instalments" ? "instalments" : "upfront";
+const retry = product ? `/checkout/enrol?product=${product}&plan=${plan}` : "/checkout/enrol";
 ---
 <Base title={failed ? "Payment not completed" : "Checkout cancelled"} noindex>
   <section class="section-tight">
@@ -13,7 +16,7 @@ const failed = Astro.url.searchParams.get("failed") === "1";
         <h1 class="co-title">{failed ? "Your payment did not go through" : "No payment has been taken"}</h1>
         <p>{failed ? "Your card was not charged. Please check your details and try again, or use a different payment method." : "You left the checkout before paying, so nothing has been charged. You can return whenever you are ready."}</p>
         <div class="btn-row">
-          <a class="btn btn-lg" href={kind === "subscription" ? "/membership/manage" : "/checkout/enrol"}>Try again</a>
+          <a class="btn btn-lg" href={kind === "subscription" ? "/membership/manage" : retry}>Try again</a>
           <a class="btn btn-ghost" href="/contact">Contact us</a>
         </div>
       </div>

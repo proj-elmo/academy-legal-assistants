@@ -13,9 +13,9 @@ const slug = String(Astro.params.slug ?? "").toLowerCase();
 const found = /^[a-z0-9-]{3,80}$/.test(slug) ? await getPublicProfile(slug) : null;
 if (!found) Astro.response.status = 404;
 const p = found?.view;
-// verifications.last_revalidated_at starts at the issue date; only a completed revalidation counts here.
+// Last renewal or reinstatement of the annual certification period (through the CPD programme).
 const lastReval = found && p?.revalidatedAt
-  ? (await first<{ t: number | null }>("SELECT MAX(completed_at) AS t FROM revalidations WHERE user_id = ? AND passed = 1", found.row.user_id))?.t ?? null
+  ? (await first<{ t: number | null }>("SELECT MAX(starts_at) AS t FROM certification_periods WHERE user_id = ? AND reason IN ('renewed', 'reinstated')", found.row.user_id))?.t ?? null
   : null;
 const isOwner = !!found && Astro.locals.user?.id === found.row.user_id;
 const sent = Astro.url.searchParams.get("sent") === "1";
@@ -43,7 +43,7 @@ const person = certified
       },
     }
   : undefined;
-const tierLabel = { active: "Active verification", certified: "ALA certified", free: "Unverified" } as const;
+const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Unverified" } as const;
 const desc = p
   ? p.tier === "free"
     ? `${p.name} — legal assistant profile in the Academy of Legal Assistants directory.`
@@ -83,8 +83,9 @@ const desc = p
                 <span>
                   <strong>{COURSE.designation}</strong>
                   <span class="small">Credential {p.credentialId}</span>
-                  {p.tier === "active" && p.verifiedUntil && <span class="small">Verified until {fmtDate(p.verifiedUntil)}</span>}
-                  {lastReval && <span class="small">Last revalidated {fmtDate(lastReval)}</span>}
+                  {p.tier === "active" && p.verifiedUntil && <span class="small">Active ALA Certified — valid until {fmtDate(p.verifiedUntil)}</span>}
+                  {p.tier === "certified" && <span class="small">ALA Certified (earned {p.credentialId!.slice(4, 8)}) — certification not currently active</span>}
+                  {lastReval && <span class="small">Certification last renewed {fmtDate(lastReval)}</span>}
                   <span class="small pro-cred-link">Check verification →</span>
                 </span>
               </a>

@@ -1,34 +1,54 @@
 ---
 import Base from "~/layouts/Base.astro";
 import "~/styles/pro.css";
+import "~/styles/commerce.css";
 import { pageUser, readBody } from "~/lib/web/http";
 import { getSettings } from "~/lib/server/settings";
 import { getMemberStatus } from "~/lib/server/status";
-import { applyDiscount, createEnrolmentCheckout, validateDiscount } from "~/lib/server/payments";
+import {
+  createEnrolmentCheckout, instalmentsOffered, parsePayPlan, parseProduct, quoteEnrolment, scheduleDates, validateDiscount,
+  PRODUCT_NAMES, type PayPlan, type Product,
+} from "~/lib/server/payments";
 import { clean, rateLimit } from "~/lib/server/security";
-import { fmtMoney } from "~/lib/server/time";
+import { fmtDate, fmtMoney } from "~/lib/server/time";
 import { COURSE } from "~/lib/content";
 
+/**
+ * Enrolment checkout: choose ALA Certification or ALA Complete (recommended), and for Complete
+ * upfront or interest-free monthly instalments. Accepts ?product=&plan= (e.g. from the free lesson).
+ * Every amount comes from settings via quoteEnrolment(); the server re-prices on submit.
+ */
 const u = pageUser(Astro);
 if (u instanceof Response) return u;
 const s = await getSettings();
 const st = await getMemberStatus(u.id);
-let code = clean(Astro.url.searchParams.get("code"), 40);
+const sp = Astro.url.searchParams;
+// No pre-selection of the dearer package: without ?product= the one-off certification is selected,
+// and ALA Complete is shown first and marked as recommended.
+let product: Product = parseProduct(sp.get("product")) ?? "certification";
+let plan: PayPlan = parsePayPlan(sp.get("plan")) ?? "upfront";
+let code = clean(sp.get("code"), 40);
 let error = "";
-let terms = false, digital = false;
+let terms = false, digital = false, instalmentAck = false;
 if (Astro.request.method === "POST" && !st.enrolled) {
   const b = await readBody(Astro.request);
   code = clean(b.code, 40);
+  product = parseProduct(b.product) ?? product;
+  plan = parsePayPlan(b.plan) ?? plan;
   terms = b.terms === "on";
   digital = b.digital === "on";
+  instalmentAck = b.instalment_ack === "on";
+  const wantsInstalments = plan === "instalments" && instalmentsOffered(s.pricing, product);
   if (code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
   else if (b.action === "pay") {
     if (code && !(await validateDiscount(code))) error = "That discount code is not valid. Remove it or try another.";
     else if (!terms) error = "Please accept the terms to continue.";
     else if (!digital) error = "Please confirm the digital content acknowledgement to continue.";
+    else if (wantsInstalments && !instalmentAck) error = "Please confirm that you understand the instalment schedule.";
+    else if (!(await rateLimit(`checkout:${u.id}`, 30, 3600))) error = "Too many checkout attempts. Please wait a few minutes and try again.";
     else {
       try {
-        return Astro.redirect(await createEnrolmentCheckout(u, code || null), 303);
+        return Astro.redirect(await createEnrolmentCheckout(u, { product, plan, discountCode: code || null, visitor: Astro.locals.visitor }), 303);
       } catch (e) {
         console.error("checkout failed", e);
         error = "We could not start the payment. Please try again in a moment.";
@@ -37,10 +57,20 @@ if (Astro.request.method === "POST" && !st.enrolled) {
   }
 }
 const discount = code ? await validateDiscount(code) : null;
-const base = s.pricing.certificationPence;
-const total = applyDiscount(base, discount);
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : "That discount code is not valid.") : "";
+const canInstal = instalmentsOffered(s.pricing, "complete");
+if (product !== "complete" || !canInstal) plan = "upfront";
+const options = [
+  { key: "certification-upfront", q: quoteEnrolment(s.pricing, "certification", "upfront", discount) },
+  { key: "complete-upfront", q: quoteEnrolment(s.pricing, "complete", "upfront", discount) },
+  ...(canInstal ? [{ key: "complete-instalments", q: quoteEnrolment(s.pricing, "complete", "instalments", discount) }] : []),
+];
+const selected = `${product}-${plan}`;
+const dates = scheduleDates(Date.now(), s.pricing.completeInstalments);
+const completeQ = options[1].q;
+const instQ = options.find((o) => o.key === "complete-instalments")?.q;
+const months = s.pricing.completeIncludedMonths;
 ---
 <Base title="Enrol — checkout" noindex>
   <section class="section-tight">
@@ -53,10 +83,45 @@ const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : 
           <a class="btn" href="/learn">Go to your pathway</a>
         </div>
       ) : (
-        <div class="co-grid">
-          <form method="post" class="form-card co-form" novalidate>
+        <form method="post" class="co-grid" novalidate data-checkout>
+          <div class="form-card co-form">
             {error && <div class="notice notice-bad" role="alert">{error}</div>}
-            <h2 class="h3">Discount code</h2>
+
+            <fieldset class="cm-choice">
+              <legend class="h3">1. Choose your package</legend>
+              <label class="cm-opt cm-opt-rec" data-opt="complete">
+                <input type="radio" name="product" value="complete" checked={product === "complete"} />
+                <span class="cm-opt-body">
+                  <span class="cm-opt-top"><strong>{PRODUCT_NAMES.complete}</strong><span class="cm-badge">Recommended</span></span>
+                  <span class="cm-opt-price">{money(completeQ.total)}{canInstal && instQ && <span class="muted"> or {instQ.schedule.length} × about {money(instQ.schedule[instQ.schedule.length - 1])}</span>}</span>
+                  <span class="small muted">Certification plus {months} months of active membership and Academy CPD access, starting on the day you certify.</span>
+                </span>
+              </label>
+              <label class="cm-opt" data-opt="certification">
+                <input type="radio" name="product" value="certification" checked={product === "certification"} />
+                <span class="cm-opt-body">
+                  <span class="cm-opt-top"><strong>{PRODUCT_NAMES.certification}</strong></span>
+                  <span class="cm-opt-price">{money(options[0].q.total)} <span class="muted">one payment</span></span>
+                  <span class="small muted">The full programme, assessments, final examination and certificate. Membership can be added after you certify ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year).</span>
+                </span>
+              </label>
+            </fieldset>
+
+            {canInstal && (
+              <fieldset class="cm-choice" data-plan-group hidden={product !== "complete"}>
+                <legend class="h3">2. How would you like to pay for ALA Complete?</legend>
+                <label class="cm-opt cm-opt-sm">
+                  <input type="radio" name="plan" value="upfront" checked={plan === "upfront"} />
+                  <span class="cm-opt-body"><strong>Pay in full today</strong><span class="small muted">{money(completeQ.total)} in one payment.</span></span>
+                </label>
+                <label class="cm-opt cm-opt-sm">
+                  <input type="radio" name="plan" value="instalments" checked={plan === "instalments"} />
+                  <span class="cm-opt-body"><strong>{s.pricing.completeInstalments} interest-free monthly instalments</strong><span class="small muted">Same total, {money(instQ!.total)}. No interest and no fees.</span></span>
+                </label>
+              </fieldset>
+            )}
+
+            <h2 class="h3 mt-2">Discount code</h2>
             <div class="copy-row">
               <label for="code" class="sr-only">Discount code</label>
               <input id="code" name="code" type="text" value={code} autocomplete="off" autocapitalize="characters" placeholder="Optional" />
@@ -65,24 +130,79 @@ const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : 
             {codeMsg && <p class={`small ${discount ? "co-ok" : "co-bad"}`} role="status">{codeMsg}</p>}
 
             <h2 class="h3 mt-2">Before you pay</h2>
+            {canInstal && instQ && (
+              <div class="cm-disclose" data-show-for="complete-instalments" hidden={selected !== "complete-instalments"}>
+                <h3 class="h4">Your instalment schedule</h3>
+                <ol class="cm-schedule">
+                  {instQ.schedule.map((a, i) => <li><span>{i === 0 ? "Today" : fmtDate(dates[i])}</span><span>{money(a)}</span></li>)}
+                </ol>
+                <ul class="small cm-facts">
+                  <li>Total payable: <strong>{money(instQ.total)}</strong>, the same as paying upfront. No interest and no fees.</li>
+                  <li>Payments are taken automatically from the card you use today, one month apart. Nothing further is charged after the final instalment.</li>
+                  <li>If a payment fails we will email you and may retry it. You can keep learning, but the final examination and your certificate are available only once your instalments are up to date.</li>
+                  <li>Your {months} months of included membership start when you certify, whichever way you pay.</li>
+                </ul>
+                <div class="field"><label class="check"><input type="checkbox" name="instalment_ack" checked={instalmentAck} /> <span>I understand that I am agreeing to {instQ.schedule.length} monthly payments totalling {money(instQ.total)}, collected automatically from my card.</span></label></div>
+              </div>
+            )}
             <div class="field"><label class="check"><input type="checkbox" name="terms" checked={terms} required /> <span>I accept the <a href="/terms" target="_blank">terms</a> and have read the <a href="/refunds" target="_blank">refunds and cancellation policy</a>.</span></label></div>
             <div class="field"><label class="check"><input type="checkbox" name="digital" checked={digital} required /> <span>I ask for immediate access to the programme's digital content. I understand that I normally have 14 days to cancel, and that once I begin using the content (for example by starting a paid lesson or assessment) I lose that right to cancel.</span></label></div>
-            <button class="btn btn-gold btn-lg co-pay" type="submit" name="action" value="pay">{total === 0 ? "Enrol now" : `Continue to secure payment — ${money(total)}`}</button>
+            <button class="btn btn-gold btn-lg co-pay" type="submit" name="action" value="pay">
+              {options.map((o) => (
+                <span data-show-for={o.key} hidden={o.key !== selected}>{o.q.total === 0 ? "Enrol now" : o.q.plan === "instalments" ? `Continue to secure payment — ${money(o.q.schedule[0])} today` : `Continue to secure payment — ${money(o.q.total)}`}</span>
+              ))}
+            </button>
             <p class="small muted mt-1">Payments are processed securely by Stripe. The Academy never sees or stores your card details.</p>
-          </form>
+          </div>
 
-          <aside class="panel co-summary" aria-label="Order summary">
+          <aside class="panel co-summary" aria-label="Order summary" aria-live="polite">
             <h2 class="h3">Order summary</h2>
-            <dl class="co-lines">
-              <div><dt>{COURSE.designation} — programme enrolment</dt><dd>{money(base)}</dd></div>
-              {discount && <div class="co-discount"><dt>Discount ({discount.code})</dt><dd>−{money(base - total)}</dd></div>}
-              <div class="co-total"><dt>Total today</dt><dd data-testid="order-total">{money(total)}</dd></div>
-            </dl>
-            <p class="small muted">One-off payment. No subscription. Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination.</p>
-            <p class="small muted">Active Verification membership is optional and can be added after you are certified.</p>
+            {options.map((o) => (
+              <div data-show-for={o.key} hidden={o.key !== selected} data-testid={o.key === selected ? "order-summary" : undefined}>
+                <dl class="co-lines">
+                  <div><dt>{PRODUCT_NAMES[o.q.product]}</dt><dd>{money(o.q.list)}</dd></div>
+                  {discount && <div class="co-discount"><dt>Discount ({discount.code})</dt><dd>−{money(o.q.list - o.q.total)}</dd></div>}
+                  {o.q.plan === "instalments" ? (
+                    <>
+                      <div><dt>Total ({o.q.schedule.length} interest-free instalments)</dt><dd>{money(o.q.total)}</dd></div>
+                      <div class="co-total"><dt>Due today</dt><dd data-testid={o.key === selected ? "order-total" : undefined}>{money(o.q.schedule[0])}</dd></div>
+                    </>
+                  ) : (
+                    <div class="co-total"><dt>Total today</dt><dd data-testid={o.key === selected ? "order-total" : undefined}>{money(o.q.total)}</dd></div>
+                  )}
+                </dl>
+                {o.q.product === "complete" ? (
+                  <p class="small muted">Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination, plus {months} months of active membership and Academy CPD access from the day you certify. After that, membership continues only if you choose to renew.</p>
+                ) : (
+                  <p class="small muted">One-off payment. No subscription. Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination. Membership is optional and can be added after you certify.</p>
+                )}
+              </div>
+            ))}
+            <p class="small muted">Your earned certification is permanent. Active ALA Certified status additionally needs an active membership and {s.cpd.unitsRequired} Academy CPD units each year. <a href="/pricing#active">How this works</a>.</p>
           </aside>
-        </div>
+        </form>
       )}
     </div>
   </section>
+  <script>
+    // Progressive enhancement: keep the plan, disclosure, summary and button in step with the choice.
+    const form = document.querySelector<HTMLFormElement>("[data-checkout]");
+    if (form) {
+      const sync = () => {
+        const product = (form.querySelector<HTMLInputElement>('input[name="product"]:checked')?.value) ?? "certification";
+        const planGroup = form.querySelector<HTMLElement>("[data-plan-group]");
+        if (planGroup) planGroup.hidden = product !== "complete";
+        let plan = (form.querySelector<HTMLInputElement>('input[name="plan"]:checked')?.value) ?? "upfront";
+        if (product !== "complete" || !planGroup) plan = "upfront";
+        const key = `${product}-${plan}`;
+        form.querySelectorAll<HTMLElement>("[data-show-for]").forEach((el) => { el.hidden = el.dataset.showFor !== key; });
+        form.querySelectorAll<HTMLElement>("[data-opt]").forEach((el) => el.classList.toggle("is-on", el.dataset.opt === product));
+        const url = new URL(location.href);
+        url.searchParams.set("product", product); url.searchParams.set("plan", plan);
+        history.replaceState(null, "", url);
+      };
+      form.addEventListener("change", sync);
+      sync();
+    }
+  </script>
 </Base>

@@ -11,15 +11,19 @@ import { Invalid, intIn, poundsToPence, str, asList } from "./admin";
 export type FieldSpec =
   | { key: string; label: string; kind: "int"; min: number; max: number; hint?: string; suffix?: string }
   | { key: string; label: string; kind: "money"; min: number; max: number; hint?: string }
-  | { key: string; label: string; kind: "bool"; hint?: string };
+  | { key: string; label: string; kind: "bool"; hint?: string }
+  /** Comma-separated whole numbers (stored as number[]). */
+  | { key: string; label: string; kind: "intlist"; min: number; max: number; maxItems: number; order: "asc" | "desc"; hint?: string; suffix?: string };
 
-export const EDITABLE_SECTIONS = ["pricing", "assessment", "revalidation", "entitlements", "site", "limits"] as const;
+export const EDITABLE_SECTIONS = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits"] as const;
 export type EditableSection = (typeof EDITABLE_SECTIONS)[number];
 
 export const SECTION_TITLES: Record<EditableSection, string> = {
   pricing: "Pricing",
   assessment: "Assessment",
   revalidation: "Annual revalidation",
+  cpd: "Annual CPD",
+  funnel: "Conversion follow-ups",
   entitlements: "Directory entitlements",
   site: "Site copy",
   limits: "Limits & safeguards",
@@ -27,7 +31,10 @@ export const SECTION_TITLES: Record<EditableSection, string> = {
 
 export const FIELDS: Partial<Record<EditableSection, FieldSpec[]>> = {
   pricing: [
-    { key: "certificationPence", label: "Certification (one-off)", kind: "money", min: 1, max: 5000, hint: "Programme enrolment, including the final examination." },
+    { key: "certificationPence", label: "ALA Certification (one-off)", kind: "money", min: 1, max: 5000, hint: "Programme enrolment, including the final examination." },
+    { key: "completePence", label: "ALA Complete (total)", kind: "money", min: 1, max: 5000, hint: "Certification plus the included months of membership. Instalments always total this amount." },
+    { key: "completeInstalments", label: "ALA Complete instalments", kind: "int", min: 1, max: 12, hint: "Equal interest-free monthly payments; 1 turns instalments off." },
+    { key: "completeIncludedMonths", label: "Membership months included with ALA Complete", kind: "int", min: 0, max: 36, suffix: "months", hint: "Start on certification." },
     { key: "monthlyPence", label: "Active Verification — monthly", kind: "money", min: 1, max: 500 },
     { key: "annualPence", label: "Active Verification — annual", kind: "money", min: 1, max: 5000 },
   ],
@@ -50,6 +57,16 @@ export const FIELDS: Partial<Record<EditableSection, FieldSpec[]>> = {
     { key: "windowDays", label: "Window opens before expiry", kind: "int", min: 1, max: 365, suffix: "days" },
     { key: "pastDueGraceDays", label: "Past-due grace before badge hides", kind: "int", min: 0, max: 90, suffix: "days" },
   ],
+  cpd: [
+    { key: "unitsRequired", label: "CPD units required per annual period", kind: "int", min: 1, max: 20 },
+    { key: "passPercent", label: "CPD assessment pass mark", kind: "int", min: 1, max: 100, suffix: "%" },
+    { key: "questionCount", label: "Questions per CPD assessment", kind: "int", min: 3, max: 50 },
+    { key: "reminderDays", label: "Renewal reminders (days before period end)", kind: "intlist", min: 1, max: 365, maxItems: 6, order: "desc", hint: "Comma-separated, e.g. 90, 30, 7" },
+  ],
+  funnel: [
+    { key: "abandonedCheckoutHours", label: "Abandoned checkout email after", kind: "int", min: 1, max: 336, suffix: "hours", hint: "One email, marketing consent only." },
+    { key: "followUpDays", label: "Free-lesson follow-ups (days after completion)", kind: "intlist", min: 0, max: 90, maxItems: 3, order: "asc", hint: "Up to three, comma-separated, e.g. 1, 4, 10. Marketing consent only." },
+  ],
   limits: [
     { key: "emailsPerDay", label: "Outbound emails per day (hard cap)", kind: "int", min: 10, max: 1_000_000, hint: "Sign-in links are always sent." },
     { key: "enquiriesPerProfilePerDay", label: "Enquiries per profile per day", kind: "int", min: 1, max: 1000 },
@@ -62,6 +79,7 @@ export function fieldValue(s: Settings, section: EditableSection, f: FieldSpec):
   const v = (s[section] as Record<string, unknown>)[f.key];
   if (f.kind === "bool") return !!v;
   if (f.kind === "money") return (Number(v) / 100).toFixed(2);
+  if (f.kind === "intlist") return (Array.isArray(v) ? v : []).join(", ");
   return String(v);
 }
 
@@ -101,11 +119,19 @@ export function parseSection(section: EditableSection, b: Record<string, any>, c
   for (const f of specs) {
     if (f.kind === "bool") out[f.key] = b[f.key] === "on" || b[f.key] === "1" || b[f.key] === "true";
     else if (f.kind === "money") out[f.key] = poundsToPence(b[f.key], f.label, f.min, f.max);
+    else if (f.kind === "intlist") {
+      const parts = String(b[f.key] ?? "").split(/[\s,]+/).filter(Boolean);
+      if (!parts.length) throw new Invalid(`${f.label} needs at least one value.`);
+      if (parts.length > f.maxItems) throw new Invalid(`${f.label}: at most ${f.maxItems} values.`);
+      const nums = [...new Set(parts.map((x) => intIn(x, f.label, f.min, f.max)))];
+      out[f.key] = nums.sort((a, c) => (f.order === "asc" ? a - c : c - a));
+    }
     else out[f.key] = intIn(b[f.key], f.label, f.min, f.max);
   }
   if (section === "pricing") {
     out.currency = "gbp";
     if ((out.annualPence as number) > (out.monthlyPence as number) * 12) throw new Invalid("The annual price should not exceed twelve monthly payments.");
+    if ((out.completeInstalments as number) > 1 && (out.completePence as number) / (out.completeInstalments as number) < 100) throw new Invalid("Each ALA Complete instalment must be at least £1.00.");
   }
   if (section === "revalidation" && (out.questionCount as number) < 1) throw new Invalid("Revalidation needs questions.");
   return out as Settings[EditableSection];
