@@ -229,3 +229,26 @@ All CPD units were drafted and checked automatically. None has been reviewed by 
 - cpd-018: the requirement for regulatory details on letterhead is stated vaguely. Confirm the governing provision.
 - cpd-019: deemed service and email service are described without CPR 6.26 figures. ICO breach reporting is described as "a short time limit" (72 hours is not stated).
 - cpd-020: closed matters "normally remain" searchable on conflict systems. This is practice, not a rule.
+
+### cpd-031 to cpd-040
+- New URLs to verify:
+  - justice.gov.uk PI protocol (prot_pic);
+  - legislation.gov.uk/ukpga/2000/7/section/7.
+- cpd-031: the SDLT return is "currently 14 days"; charge registration is 21 days (CA 2006 s.859A); the Code for Completion by Post is cited without an edition.
+- cpd-032:
+  - PI protocol: 21 days to reply, then up to 3 months to investigate.
+  - The expert-objection period is described as "a short period".
+  - Limitation is 3 years (Limitation Act 1980 s.11).
+- cpd-033:
+  - Debt protocol: 30 days to reply; its scope and enclosures are stated from memory.
+  - "Many contract debts" have a 6-year limitation period.
+  - Late-payment amounts are omitted.
+- cpd-035: PD 32 witness statement formatting is described generally.
+- cpd-036: the e-bundle guidance is summarised from memory.
+- cpd-037:
+  - The Law Commission 2019 view is stated generally.
+  - Wills cannot be e-signed.
+  - HM Land Registry guidance is cited via the practice guides collection.
+- cpd-038: Art. 33 72-hour rule; descriptions of cloud sharing settings may date.
+- cpd-039: refers to courts criticising fictitious authorities without naming cases. No rules specific to AI are stated.
+- cpd-040: SRA Code 6.3 is paraphrased.
