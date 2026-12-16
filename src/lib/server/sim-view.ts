@@ -50,3 +50,11 @@ export async function simAttempt(userId: string, attemptId: string) {
   const sim = await simulationById(a.sim_id);
   return sim ? { a, sim } : null;
 }
+
+/** Keep only answer objects keyed by this simulation's task ids. */
+export function cleanSimAnswers(answers: unknown, taskIds: Set<string>) {
+  const out: Record<string, unknown> = {};
+  if (!answers || typeof answers !== "object") return out;
+  for (const [k, v] of Object.entries(answers as Record<string, unknown>)) if (taskIds.has(k) && v && typeof v === "object") out[k] = v;
+  return out;
+}

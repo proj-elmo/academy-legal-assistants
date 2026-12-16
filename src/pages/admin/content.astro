@@ -1,0 +1,211 @@
+---
+import { Marked } from "marked";
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { contentStats, allQuestions, revalidationQuestions, MODULES, simulations, competencyLabel, COURSE } from "~/lib/content";
+import { num, pct } from "~/lib/server/admin";
+import { fmtShort } from "~/lib/server/time";
+import reviewNotes from "../../../docs/CONTENT_REVIEW_NOTES.md?raw";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const tab = ["overview", "questions", "simulations", "notes"].includes(sp.get("tab") ?? "") ? sp.get("tab")! : "overview";
+const overrides = new Map((await all<{ item_id: string; disabled: number; note: string | null; updated_at: number }>("SELECT * FROM content_overrides")).map((r) => [r.item_id, r]));
+const isOff = (id: string) => overrides.get(id)?.disabled === 1;
+const MIN_ATTEMPTS = 20;
+const back = Astro.url.pathname + Astro.url.search;
+
+let stats: Awaited<ReturnType<typeof contentStats>> | null = null;
+let moduleRows: { id: string; number: number; title: string; lessons: number; practice: number; assessment: number; exam: number; sims: number; flashcards: number; disabled: number; reviewedOn: string }[] = [];
+let qRows: { id: string; module: string; competency: string; difficulty: number; format: string; pools: string; stem: string; attempts: number; correctPct: number | null; flag: string; off: boolean; q: any }[] = [];
+let qTotal = 0;
+let sims: Awaited<ReturnType<typeof simulations>> = [];
+let simPerf = new Map<string, { n: number; avg: number; passN: number }>();
+const f = { q: (sp.get("q") ?? "").trim().toLowerCase().slice(0, 100), module: sp.get("module") ?? "", pool: sp.get("pool") ?? "", difficulty: sp.get("difficulty") ?? "", format: sp.get("format") ?? "", flag: sp.get("flag") ?? "" };
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const PAGE = 50;
+
+if (tab === "overview") {
+  stats = await contentStats();
+  const qs = await allQuestions();
+  const ss = await simulations();
+  moduleRows = MODULES.map((m) => {
+    const mq = qs.filter((q) => q.module === m.id);
+    const pool = (p: string) => mq.filter((q) => (q.pools ?? ["practice"]).includes(p as never)).length;
+    return {
+      id: m.id, number: m.number, title: m.title, lessons: m.lessons.length, practice: pool("practice"), assessment: pool("assessment"), exam: pool("exam"),
+      sims: ss.filter((s) => s.module === m.id).length, flashcards: m.flashcards?.length ?? 0, disabled: mq.filter((q) => isOff(q.id)).length, reviewedOn: m.reviewedOn,
+    };
+  });
+}
+
+if (tab === "questions") {
+  const perf = new Map((await all<{ question_id: string; n: number; c: number }>("SELECT question_id, COUNT(*) AS n, SUM(correct) AS c FROM question_attempts GROUP BY question_id")).map((r) => [r.question_id, r]));
+  const bank = [...(await allQuestions()), ...(await revalidationQuestions()).map((q) => ({ ...q, module: "reval", pools: ["revalidation"] as any }))];
+  const rows = bank.map((q) => {
+    const p = perf.get(q.id);
+    const correctPct = p && p.n ? pct(p.c, p.n) : null;
+    const flag = !p || p.n < MIN_ATTEMPTS ? "" : correctPct! >= 95 ? "too-easy" : correctPct! <= 35 ? "too-hard" : "";
+    return { id: q.id, module: q.module ?? "", competency: q.competency, difficulty: q.difficulty, format: q.format, pools: (q.pools ?? ["practice"]).join(", "), stem: q.stem, attempts: p?.n ?? 0, correctPct, flag, off: isOff(q.id), q };
+  });
+  const filtered = rows.filter((r) =>
+    (!f.q || r.id.toLowerCase().includes(f.q) || r.stem.toLowerCase().includes(f.q)) &&
+    (!f.module || r.module === f.module) &&
+    (!f.pool || r.pools.split(", ").includes(f.pool)) &&
+    (!f.difficulty || String(r.difficulty) === f.difficulty) &&
+    (!f.format || r.format === f.format) &&
+    (!f.flag || (f.flag === "disabled" ? r.off : f.flag === "untested" ? r.attempts === 0 : r.flag === f.flag)),
+  );
+  const sort = sp.get("sort") ?? "";
+  if (sort === "attempts") filtered.sort((a, b) => b.attempts - a.attempts);
+  if (sort === "correct") filtered.sort((a, b) => (a.correctPct ?? 101) - (b.correctPct ?? 101));
+  qTotal = filtered.length;
+  qRows = filtered.slice((page - 1) * PAGE, page * PAGE);
+}
+
+if (tab === "simulations") {
+  sims = await simulations();
+  simPerf = new Map((await all<{ sim_id: string; n: number; avg: number; passN: number }>("SELECT sim_id, COUNT(*) AS n, AVG(score) AS avg, 0 AS passN FROM sim_attempts WHERE status = 'submitted' GROUP BY sim_id")).map((r) => [r.sim_id, r]));
+}
+
+const notesHtml = tab === "notes" ? (new Marked({ gfm: true }).parse(reviewNotes, { async: false }) as string) : "";
+const qs = (patch: Record<string, string>) => { const x = new URLSearchParams(sp); for (const [k, v] of Object.entries(patch)) v ? x.set(k, v) : x.delete(k); return `?${x}`; };
+const pages = Math.max(1, Math.ceil(qTotal / PAGE));
+const plain = (s: string) => s.replace(/[*_`#>\[\]]/g, "").slice(0, 220);
+---
+<Admin title="Content">
+  <div class="ad-head">
+    <div><h1>Content</h1><p>{COURSE.title} · version {COURSE.version} · reviewed {COURSE.reviewedOn}. Content is compiled from the repository; this page manages availability only.</p></div>
+  </div>
+  <nav class="ad-tabs" aria-label="Content views">
+    <a href="?tab=overview" aria-current={tab === "overview" ? "page" : undefined}>Inventory</a>
+    <a href="?tab=questions" aria-current={tab === "questions" ? "page" : undefined}>Question browser</a>
+    <a href="?tab=simulations" aria-current={tab === "simulations" ? "page" : undefined}>Simulations</a>
+    <a href="?tab=notes" aria-current={tab === "notes" ? "page" : undefined}>Review caveats</a>
+  </nav>
+
+  {tab === "overview" && stats && (
+    <>
+      <div class="ad-kpis">
+        {([["Modules", stats.modules], ["Lessons", stats.lessons], ["Bank questions", stats.questions], ["Revalidation questions", stats.revalidationQuestions], ["Simulations", stats.simulations], ["Diagrams", stats.diagrams], ["Activities", stats.activities], ["Flashcards", stats.flashcards], ["Daily items", stats.dailyItems], ["Resources", stats.resources], ["Achievements", stats.achievements], ["Learning hours", stats.hours]] as [string, number][]).map(([l, v]) => (
+          <div class="ad-kpi"><div class="l">{l}</div><div class="v">{num(v)}</div></div>
+        ))}
+        <div class={`ad-kpi ${overrides.size ? "warn" : ""}`}><div class="l">Disabled items</div><div class="v">{[...overrides.values()].filter((o) => o.disabled).length}</div></div>
+      </div>
+      <section class="ad-section">
+        <h2>Per module</h2>
+        <div class="ad-table-wrap"><table class="ad-table">
+          <thead><tr><th>#</th><th>Module</th><th class="num">Lessons</th><th class="num">Practice</th><th class="num">Assessment</th><th class="num">Exam</th><th class="num">Simulations</th><th class="num">Flashcards</th><th class="num">Disabled</th><th>Reviewed</th><th></th></tr></thead>
+          <tbody>
+            {moduleRows.map((m) => (
+              <tr>
+                <td class="num">{m.number}</td><td>{m.title} <span class="mono muted">{m.id}</span></td>
+                <td class="num">{m.lessons}</td><td class="num">{m.practice}</td><td class="num">{m.assessment}</td><td class="num">{m.exam}</td>
+                <td class="num">{m.sims}</td><td class="num">{m.flashcards}</td><td class="num">{m.disabled || "—"}</td><td class="nowrap">{m.reviewedOn}</td>
+                <td><a class="small" href={`?tab=questions&module=${m.id}`}>Questions</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+        <p class="hint">Pool counts include questions tagged for several pools. Module assessments draw from the assessment pool and top up from practice.</p>
+      </section>
+    </>
+  )}
+
+  {tab === "questions" && (
+    <>
+      <form class="ad-filters" method="get">
+        <input type="hidden" name="tab" value="questions" />
+        <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={f.q} placeholder="Id or stem text" /></div>
+        <div class="f"><label for="module">Module</label><select id="module" name="module"><option value="">All</option>{MODULES.map((m) => <option value={m.id} selected={f.module === m.id}>{m.number}. {m.title.slice(0, 28)}</option>)}<option value="reval" selected={f.module === "reval"}>Revalidation bank</option></select></div>
+        <div class="f"><label for="pool">Pool</label><select id="pool" name="pool"><option value="">Any</option>{["practice", "assessment", "exam", "revalidation"].map((p) => <option value={p} selected={f.pool === p}>{p}</option>)}</select></div>
+        <div class="f"><label for="difficulty">Difficulty</label><select id="difficulty" name="difficulty"><option value="">Any</option>{["1", "2", "3"].map((d) => <option value={d} selected={f.difficulty === d}>{d}</option>)}</select></div>
+        <div class="f"><label for="format">Format</label><select id="format" name="format"><option value="">Any</option>{["mcq", "msq", "tf", "order", "match", "fill"].map((d) => <option value={d} selected={f.format === d}>{d}</option>)}</select></div>
+        <div class="f"><label for="flag">Flag</label><select id="flag" name="flag"><option value="">Any</option>{[["too-easy", "Too easy"], ["too-hard", "Too hard"], ["disabled", "Disabled"], ["untested", "No attempts"]].map(([v, l]) => <option value={v} selected={f.flag === v}>{l}</option>)}</select></div>
+        <div class="f"><label for="sort">Sort</label><select id="sort" name="sort"><option value="">Bank order</option><option value="attempts" selected={sp.get("sort") === "attempts"}>Most attempted</option><option value="correct" selected={sp.get("sort") === "correct"}>Lowest % correct</option></select></div>
+        <button class="btn btn-sm" type="submit">Filter</button>
+        <span class="small muted">{num(qTotal)} question{qTotal === 1 ? "" : "s"}</span>
+      </form>
+      <p class="hint">Performance uses every recorded attempt (practice, checks, assessments, exam). Flags need at least {MIN_ATTEMPTS} attempts: ≥95% correct = too easy, ≤35% = too hard. Disabling removes a question from new assessment and exam papers.</p>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Id</th><th>Module</th><th>Stem</th><th>Competency</th><th class="num">Diff.</th><th>Format</th><th>Pools</th><th class="num">Attempts</th><th class="num">% correct</th><th>Status</th></tr></thead>
+        <tbody>
+          {qRows.map((r) => (
+            <tr class={r.off ? "dim" : r.flag ? "hl" : ""}>
+              <td class="mono nowrap">{r.id}</td>
+              <td class="nowrap">{r.module}</td>
+              <td style="min-width:22rem">
+                <details class="ad-details"><summary style="font-weight:400;color:inherit">{plain(r.stem)}</summary>
+                  {r.q.options && <ol class="small" style="margin:.3rem 0 .3rem 1.1rem;padding:0">{r.q.options.map((o: any) => <li>{r.q.answer.includes(o.id) ? <strong>{o.text} ✓</strong> : o.text}</li>)}</ol>}
+                  {!r.q.options && <p class="small mb-0">Answer: <span class="mono">{r.q.answer.join(", ")}</span></p>}
+                  <p class="small muted mb-0">{plain(r.q.explanation ?? "")}</p>
+                </details>
+              </td>
+              <td class="clip" title={competencyLabel(r.competency)}>{competencyLabel(r.competency)}</td>
+              <td class="num">{r.difficulty}</td>
+              <td>{r.format}</td>
+              <td class="nowrap small">{r.pools}</td>
+              <td class="num">{r.attempts}</td>
+              <td class="num">{r.correctPct === null ? "—" : `${r.correctPct}%`}{r.flag && <> <span class={`tag ${r.flag === "too-hard" ? "tag-bad" : "tag-warn"}`}>{r.flag}</span></>}</td>
+              <td>
+                <form method="post" action="/api/admin/content" class="ad-inline" data-confirm={r.off ? undefined : "Disable this question? It will no longer be drawn for new papers."}>
+                  <input type="hidden" name="item_id" value={r.id} /><input type="hidden" name="disabled" value={r.off ? "0" : "1"} /><input type="hidden" name="_back" value={back} />
+                  <button class={`btn btn-xs ${r.off ? "" : "btn-outline"}`} type="submit">{r.off ? "Enable" : "Disable"}</button>
+                </form>
+              </td>
+            </tr>
+          ))}
+          {!qRows.length && <tr><td colspan="10" class="ad-empty">No questions match.</td></tr>}
+        </tbody>
+      </table></div>
+      <div class="ad-pager">
+        {page > 1 && <a class="btn btn-outline btn-xs" href={qs({ page: String(page - 1) })}>Previous</a>}
+        <span class="muted">Page {page} of {pages}</span>
+        {page < pages && <a class="btn btn-outline btn-xs" href={qs({ page: String(page + 1) })}>Next</a>}
+      </div>
+    </>
+  )}
+
+  {tab === "simulations" && (
+    <>
+      <p class="hint">Disabling records an override for the simulation id. Overrides are honoured wherever the simulation engine reads <span class="mono">content_overrides</span>.</p>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Id</th><th>Title</th><th>Module</th><th class="num">Diff.</th><th>Certification</th><th class="num">Minutes</th><th class="num">Tasks</th><th class="num">Submitted</th><th class="num">Avg score</th><th>Status</th></tr></thead>
+        <tbody>
+          {sims.map((s) => { const p = simPerf.get(s.id); const off = isOff(s.id); return (
+            <tr class={off ? "dim" : ""}>
+              <td class="mono">{s.id}</td><td>{s.title}</td><td>{s.module}</td><td class="num">{s.difficulty}</td>
+              <td>{s.certification ? <span class="tag tag-gold">required</span> : "practice"}</td>
+              <td class="num">{s.estimatedMinutes}</td><td class="num">{s.tasks.length}</td>
+              <td class="num">{p?.n ?? 0}</td><td class="num">{p ? `${Math.round(p.avg * 100)}%` : "—"}</td>
+              <td>
+                <form method="post" action="/api/admin/content" class="ad-inline" data-confirm={off ? undefined : s.certification ? "This simulation is required for certification. Disable anyway?" : "Disable this simulation?"}>
+                  <input type="hidden" name="item_id" value={s.id} /><input type="hidden" name="disabled" value={off ? "0" : "1"} /><input type="hidden" name="_back" value={back} />
+                  <button class={`btn btn-xs ${off ? "" : "btn-outline"}`} type="submit">{off ? "Enable" : "Disable"}</button>
+                </form>
+              </td>
+            </tr>
+          ); })}
+          {!sims.length && <tr><td colspan="10" class="ad-empty">No simulations.</td></tr>}
+        </tbody>
+      </table></div>
+      {overrides.size > 0 && (
+        <section class="ad-section">
+          <h3>All overrides</h3>
+          <div class="ad-table-wrap tall"><table class="ad-table"><thead><tr><th>Item</th><th>Disabled</th><th>Note</th><th>Updated</th></tr></thead>
+            <tbody>{[...overrides.values()].map((o) => <tr><td class="mono">{o.item_id}</td><td>{o.disabled ? "yes" : "no"}</td><td>{o.note ?? ""}</td><td>{fmtShort(o.updated_at)}</td></tr>)}</tbody>
+          </table></div>
+        </section>
+      )}
+    </>
+  )}
+
+  {tab === "notes" && (
+    <section class="ad-card">
+      <p class="small muted">Read-only render of <span class="mono">docs/CONTENT_REVIEW_NOTES.md</span>. Edit the file in the repository.</p>
+      <div class="ad-prose" set:html={notesHtml} />
+    </section>
+  )}
+</Admin>
