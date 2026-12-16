@@ -109,7 +109,7 @@ export function toPublic(p: ProfileRow, settings: Settings): PublicProfile {
     headline: has("headline") ? p.headline ?? undefined : undefined,
     location: has("location") ? p.location ?? undefined : undefined,
     bio: has("bio") ? p.bio ?? undefined : undefined,
-    photoUrl: has("photo") && p.photo_key ? `/media/profile/${p.slug}?v=${p.updated_at}` : undefined,
+    photoUrl: has("photo") && p.photo_key ? `/media/photo/${p.photo_key}` : undefined,
     experienceSummary: has("experienceSummary") ? p.experience_summary ?? undefined : undefined,
     employment: has("employment") ? parseJson<EmploymentEntry[]>(p.employment_json, []) : undefined,
     practiceAreas: has("practiceAreas") ? arr(p.practice_areas_json) : undefined,
@@ -134,15 +134,22 @@ export async function getPublicProfile(slug: string) {
   return { row: p, view: toPublic(p, await getSettings()) };
 }
 
-export interface DirectoryQuery { q?: string; tier?: string; area?: string; software?: string; availability?: string; page?: number }
+export interface DirectoryQuery { q?: string; tier?: string; area?: string; software?: string; availability?: string; location?: string; page?: number }
 
 export async function searchDirectory(qy: DirectoryQuery) {
   const settings = await getSettings();
   const where = ["p.listed = 1", "p.hidden_by_admin = 0", "u.status = 'active'"];
   const params: unknown[] = [];
   if (qy.q) {
-    where.push("p.search_text LIKE ?");
-    params.push(`%${qy.q.toLowerCase().replace(/[%_]/g, "")}%`);
+    // Free profiles only expose their name, so free-text search must not match hidden fields.
+    const like = `%${qy.q.toLowerCase().replace(/[%_]/g, "")}%`;
+    where.push("((p.tier != 'free' AND p.search_text LIKE ?) OR (p.tier = 'free' AND lower(p.display_name) LIKE ?))");
+    params.push(like, like);
+  }
+  if (qy.location) {
+    const freeLoc = features(settings, "free").has("location");
+    where.push(`lower(p.location) LIKE ?${freeLoc ? "" : " AND p.tier != 'free'"}`);
+    params.push(`%${qy.location.toLowerCase().replace(/[%_]/g, "")}%`);
   }
   if (qy.tier === "certified") where.push("p.tier IN ('certified','active')");
   if (qy.tier === "active") where.push("p.tier = 'active'");

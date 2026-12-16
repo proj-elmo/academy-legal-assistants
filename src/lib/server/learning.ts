@@ -1,3 +1,4 @@
+import { srsNext } from "../engine/srs";
 import { all, batch, first, run } from "./db";
 import { addDaysToDay, dayDiff, londonDay, weekStart } from "./time";
 import { hashSeed, prng, shuffle } from "./crypto";
@@ -118,19 +119,8 @@ export async function weeklyGoalsMet(userId: string, goal: number): Promise<numb
 export async function updateSrs(userId: string, itemId: string, kind: "question" | "flashcard", correct: boolean, grade?: 0 | 1 | 2 | 3) {
   const t = Date.now();
   const cur = await first<{ ease: number; interval_days: number; reps: number; lapses: number }>("SELECT ease, interval_days, reps, lapses FROM srs_items WHERE user_id = ? AND item_id = ?", userId, itemId);
-  let ease = cur?.ease ?? 2.5, interval = cur?.interval_days ?? 0, reps = cur?.reps ?? 0, lapses = cur?.lapses ?? 0;
   const g = grade ?? (correct ? 2 : 0); // 0 again, 1 hard, 2 good, 3 easy
-  if (g === 0) {
-    reps = 0;
-    lapses++;
-    interval = 1;
-    ease = Math.max(1.3, ease - 0.2);
-  } else {
-    reps++;
-    interval = reps === 1 ? 1 : reps === 2 ? 3 : Math.round(interval * ease * (g === 1 ? 0.8 : g === 3 ? 1.3 : 1));
-    ease = Math.min(3, Math.max(1.3, ease + (g === 1 ? -0.15 : g === 3 ? 0.15 : 0.05)));
-  }
-  interval = Math.min(interval, 180);
+  const { ease, interval, reps, lapses } = srsNext(cur ? { ease: cur.ease, interval: cur.interval_days, reps: cur.reps, lapses: cur.lapses } : null, g);
   await run(
     `INSERT INTO srs_items (user_id, item_id, kind, ease, interval_days, reps, lapses, due_at, last_result, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
      ON CONFLICT(user_id, item_id) DO UPDATE SET ease = excluded.ease, interval_days = excluded.interval_days, reps = excluded.reps, lapses = excluded.lapses, due_at = excluded.due_at, last_result = excluded.last_result, updated_at = excluded.updated_at`,

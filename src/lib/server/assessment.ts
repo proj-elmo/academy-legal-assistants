@@ -85,7 +85,11 @@ export async function examEligibility(userId: string) {
   const exams = await all<{ started_at: number; submitted_at: number | null; passed: number | null; status: string }>("SELECT started_at, submitted_at, passed, status FROM assessments WHERE user_id = ? AND kind = 'exam' ORDER BY started_at DESC", userId);
   const lastFail = exams.find((e) => e.status === "submitted" && !e.passed);
   let availableAt: number | null = null;
-  if (lastFail?.submitted_at) {
+  // An administrator may waive the waiting period (recorded in the audit log by /admin).
+  const waived = lastFail?.submitted_at
+    ? await first("SELECT id FROM audit_log WHERE action = 'admin.exam_cooldown_reset' AND target = ? AND created_at > ? LIMIT 1", userId, lastFail.submitted_at)
+    : null;
+  if (lastFail?.submitted_at && !waived) {
     const at = lastFail.submitted_at + s.assessment.examCooldownDays * 86_400_000;
     if (at > Date.now()) { availableAt = at; reasons.push("A waiting period applies after an unsuccessful attempt so you can revise your weaker competencies."); }
   }
@@ -262,6 +266,10 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
       const { issueCertificate } = await import("./certification");
       await issueCertificate(userId, id, score);
     }
+  }
+  if (row.kind === "revalidation") {
+    const { completeRevalidation } = await import("./revalidation");
+    await completeRevalidation(userId, id);
   }
   if (row.kind !== "revalidation" && u) {
     const title = row.kind === "module" ? `Module ${moduleById(row.ref ?? "")?.number} assessment` : "Final certification examination";

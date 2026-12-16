@@ -110,14 +110,14 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         preheader: "Your next activity is ready.",
         heading: "Your next activity is waiting",
         paragraphs: [`${e(d.name)}, it has been a few days since your last session.`, `Next up: <strong>${e(d.next)}</strong>. A focused 20-minute session is enough to make progress.`],
-        cta: { label: "Resume learning", url: appUrl("/learn/resume") },
+        cta: { label: "Resume learning", url: appUrl("/dashboard") },
       });
     case "course-complete":
       return L("All lessons complete — you are ready for the final stage", {
         preheader: "The final certification examination is the last step.",
         heading: "Every lesson complete",
         paragraphs: [`Congratulations, ${e(d.name)}. You have completed every lesson in the programme.`, "Make sure each module assessment and the required certification simulations are passed, then sit the final certification examination when you are ready."],
-        cta: { label: "View certification requirements", url: appUrl("/learn/certification") },
+        cta: { label: "View certification requirements", url: appUrl("/exam") },
       });
     case "assessment-result":
       return L(`${d.title}: ${d.passed === "yes" ? "passed" : "result available"}`, {
@@ -138,7 +138,7 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
           `Your credential identifier is <strong>${e(d.credential)}</strong>. Your certificate, digital badge and public verification page are ready, and your directory profile has been upgraded.`,
           "Certification confirms successful completion of the Academy's programme and assessment. It is not a regulated legal qualification.",
         ],
-        cta: { label: "View your certificate", url: appUrl("/account/certificate") },
+        cta: { label: "View your certificate", url: appUrl("/certificate/mine") },
       });
     case "membership":
       return L("ALA Active Verification confirmed", {
@@ -150,42 +150,42 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
             ? "Complete your annual revalidation to display the active verification badge on your profile."
             : `Your verification is current until <strong>${e(d.validUntil)}</strong>. Your profile now shows the active verification badge.`,
         ],
-        cta: { label: "View membership", url: appUrl("/account/membership") },
+        cta: { label: "View membership", url: appUrl("/membership/manage") },
       });
     case "renewal-reminder":
       return L(`Your ALA verification renews on ${d.date}`, {
         preheader: "Annual revalidation is now open.",
         heading: "Annual revalidation is open",
         paragraphs: [`${e(d.name)}, your active verification is current until <strong>${e(d.date)}</strong>.`, "To keep your badge, confirm your profile, reaffirm the professional code of conduct and complete the short knowledge reassessment."],
-        cta: { label: "Start revalidation", url: appUrl("/account/revalidation") },
+        cta: { label: "Start revalidation", url: appUrl("/revalidation") },
       });
     case "payment-failed":
       return L("Action needed: your membership payment failed", {
         preheader: "Please update your payment method.",
         heading: "We could not take your membership payment",
         paragraphs: [`${e(d.name)}, your latest ALA Active Verification payment did not go through.`, "Update your payment details to keep your active verification badge. Your certification itself is not affected."],
-        cta: { label: "Update payment details", url: appUrl("/account/membership") },
+        cta: { label: "Update payment details", url: appUrl("/membership/manage") },
       });
     case "revalidation-invite":
       return L("Your annual professional revalidation", {
         preheader: "Keep your active verification current.",
         heading: "Time for your annual revalidation",
         paragraphs: [`${e(d.name)}, your annual revalidation window is open. Your verification is current until ${e(d.date)}.`],
-        cta: { label: "Begin revalidation", url: appUrl("/account/revalidation") },
+        cta: { label: "Begin revalidation", url: appUrl("/revalidation") },
       });
     case "revalidation-complete":
       return L("Revalidation complete — verification renewed", {
         preheader: `Verified until ${d.date}`,
         heading: "Your verification has been renewed",
         paragraphs: [`Well done, ${e(d.name)}. You have completed your annual revalidation.`, `Your active verification is now current until <strong>${e(d.date)}</strong>.`],
-        cta: { label: "View verification history", url: appUrl("/account/membership") },
+        cta: { label: "View verification history", url: appUrl("/membership/manage") },
       });
     case "verification-expired":
       return L("Your active verification badge has expired", {
         preheader: "Your certification remains valid.",
         heading: "Your active verification has lapsed",
         paragraphs: [`${e(d.name)}, your active verification badge is no longer displayed. ${e(d.reason)}`, "Your ALA certification itself remains valid and continues to appear on your profile."],
-        cta: { label: "Restore active verification", url: appUrl("/account/membership") },
+        cta: { label: "Restore active verification", url: appUrl("/membership/manage") },
       });
     case "enquiry-received":
       return L("New professional enquiry via the Academy directory", {
@@ -196,7 +196,7 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
           `<em>Requirement:</em> ${e(d.requirement)}`,
           "Your contact details have not been shared. Read the full message and choose whether to reply from your enquiries inbox.",
         ],
-        cta: { label: "Read and respond", url: appUrl("/account/enquiries") },
+        cta: { label: "Read and respond", url: appUrl("/inbox") },
       });
     case "enquiry-confirmation":
       return L("Your enquiry has been sent", {
@@ -216,7 +216,7 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         preheader: "Your certification is unaffected.",
         heading: "Membership cancelled",
         paragraphs: [`${e(d.name)}, your Active Verification membership has been cancelled${d.until ? ` and will end on ${e(d.until)}` : ""}.`, "Your ALA certification remains valid permanently. You can rejoin at any time."],
-        cta: { label: "Manage membership", url: appUrl("/account/membership") },
+        cta: { label: "Manage membership", url: appUrl("/membership/manage") },
       });
     case "admin-alert":
       return L(`[ALA alert] ${d.title}`, { preheader: String(d.title), heading: String(d.title), paragraphs: [e(d.message)], cta: { label: "Open admin", url: appUrl("/admin") } });
