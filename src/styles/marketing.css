@@ -356,3 +356,8 @@
 .mk-try aside li { margin: 0.45rem 0; }
 @media (max-width: 900px) { .mk-try { grid-template-columns: 1fr; } }
 .notice[hidden] { display: none; }
+.mk-legal table.wide { min-width: 34rem; }
+@media (max-width: 560px) {
+  .ex-tabs button { padding: 0.7rem 0.6rem; font-size: 0.84rem; }
+  .mk-radio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

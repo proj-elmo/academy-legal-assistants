@@ -69,7 +69,7 @@ const mod = sim ? moduleById(sim.module) : null;
           {chat && (
             <>
               <h4>Team chat</h4>
-              <div class="ws-chat"><b>{person(chat.from)}</b> · {when(chat.at)}<br />{plain(chat.text).slice(0, 140)}</div>
+              <div class="ws-chat"><b>{person(chat.from)}</b> · {when(chat.at)}<br />{plain(chat.text).length > 140 ? plain(chat.text).slice(0, 138).replace(/\s+\S*$/, "") + "…" : plain(chat.text)}</div>
             </>
           )}
         </div>
