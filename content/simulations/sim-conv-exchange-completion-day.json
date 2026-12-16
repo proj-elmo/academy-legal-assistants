@@ -1,0 +1,258 @@
+{
+  "id": "sim-conv-exchange-completion-day",
+  "title": "Completion day: figures, funds and a fake bank details email",
+  "summary": "Support a first-time buyer's completion: check the completion statement, run the completion steps in the right order, handle a change-of-bank-details fraud attempt and manage key release.",
+  "firm": "quillfield-property",
+  "module": "m13",
+  "competencies": ["transactions", "infosec", "finance", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Conveyancing assistant to Sana Chaudhry (Solicitor), responsible for the completion checklist on her matters.",
+  "briefing": "Sophie Dawson is buying **22 Kinross Crescent, Thurmaston** (matter **24102-001**), her first home. Contracts were exchanged a week ago with completion fixed for **today**, and the seller's solicitors are {{sellerFirm}}. Northfold Building Society's mortgage advance arrived on Friday. Sophie still needs to send her balance, and her removal van is booked for midday.\n\nSana is supervising three completions today and has asked you to run Sophie's completion checklist with Margaret Fenwick, the cashier. Before Sophie pays, you need to check the completion statement Bethany drafted on Friday. Then work through completion in the right order and keep Sophie informed.\n\nOne thing does not change on completion day: **nobody sends client money to bank details that have not been independently verified**, however urgent the email.",
+  "variables": {
+    "sellerFirm": ["Fernside Locke LLP", "Hamblin Cross Solicitors", "Tavener Shaw LLP"],
+    "sellerConveyancer": ["Rachel Odum", "Simon Petrakis", "Laura Whitfield"],
+    "removalFirm": ["Swift Van Removals", "Bellamy Moves", "Harbour & Sons Removals"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-chaudhry",
+        "to": "you",
+        "cc": ["p-fenwick"],
+        "received": "D+0 08:02",
+        "subject": "24102-001 Dawson – completion today",
+        "body": "Morning both,\n\nDawson completes today. Northfold's advance is in. Please check Bethany's completion statement before it goes to Sophie, as she's waiting to transfer her balance. Once her money has cleared, bring me the payment authority and I'll sign it.\n\nThe seller's bank details are on the completion information form (TA13 replies) we received at exchange, and Margaret verified them by phone last week. Usual rules apply.\n\nSana\n\n**Sana Chaudhry** | Solicitor | ext. 214",
+        "attachments": ["doc-1"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Sophie Dawson <sophie.dawson@greenpost.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:45",
+        "subject": "Final figure?",
+        "body": "Hi,\n\nCan you send me the exact amount I need to transfer? My bank says a same-day payment is fine if I do it by 10. {{removalFirm}} are coming at 12 and my landlord needs my keys back tomorrow!\n\nSophie\n07700 900733",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "{{sellerConveyancer}} <conveyancing@sellerfirm.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D-7 15:10",
+        "subject": "Exchange – 22 Kinross Crescent – your ref 24102-001",
+        "body": "Dear Sana,\n\nFurther to our telephone conversation, we confirm exchange of contracts today under Law Society formula B, with completion fixed for {{date:D+0}}. Our completion information and undertakings replies (TA13) are attached, including our client account details. Keys are with the selling agent, to be released on our confirmation of completion.\n\nKind regards,\n{{sellerConveyancer}}\n{{sellerFirm}} | Main switchboard 0116 496 0321",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "{{sellerConveyancer}} <conveyancing@sellerfirm-law.example>",
+        "to": "p-chaudhry",
+        "cc": [],
+        "received": "D+0 11:02",
+        "subject": "URGENT – 22 Kinross Crescent – updated bank details for completion",
+        "body": "Dear Sana,\n\nPlease note that, following our annual audit, our client account has moved to a new bank with effect from today. Please send the completion monies to the account below and NOT to the details in our TA13.\n\nAccount name: Client Account\nSort code: 04-00-75\nAccount number: 39018827\n\nOur phones are down this morning because of a system upgrade, so please reply by email only. Please send by 12 noon so the chain is not delayed.\n\nKind regards,\n{{sellerConveyancer}}\n{{sellerFirm}}",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e5",
+        "from": "Northfold Building Society <panelsupport@northfold.example>",
+        "to": "p-chaudhry",
+        "cc": [],
+        "received": "D-3 15:20",
+        "subject": "Advance released – Dawson – 22 Kinross Crescent",
+        "body": "Dear Conveyancer,\n\nWe confirm release of the mortgage advance of **£196,000.00** for completion on {{date:D+0}}. If completion does not take place on the stated date, you must return the funds in accordance with our instructions.\n\nNorthfold Building Society – Conveyancing Panel Support",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Completion statement – Dawson – draft v1",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-3 16:45",
+        "author": "p-taylor",
+        "body": "COMPLETION STATEMENT – Purchase of 22 Kinross Close, Thurmaston\nClient: Miss Sophie Dawson\nCompletion date: {{date:D+1}}\nPurchase price £245,000.00\nLess deposit paid on exchange (5%) £12,250.00\nBalance of purchase price due on completion £232,750.00\nLess mortgage advance – Northfold Building Society £186,000.00\nNet balance £36,750.00\nAdd our costs (including VAT) per estimate £1,260.00\nAdd disbursements per schedule £412.80\nTotal required £38,422.80\nLess paid on account £250.00\nBalance required from you £38,422.80\nOur bank details are on the attached sheet. They may change, so please check our latest email before paying.\nIf you have any questions, please call Sana Chaudhry on 0116 496 0214."
+      },
+      {
+        "id": "doc-2",
+        "title": "Disbursements schedule – Dawson",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-3 16:30",
+        "author": "p-taylor",
+        "body": "Local authority, drainage and environmental searches (per Search Desk invoice): paid from money on account\nOfficial search with priority and bankruptcy search: per invoice\nHM Land Registry registration fee: per current fee scale, checked by Sana\nElectronic transfer fee (per estimate)\n**Total disbursements: £412.80**\nStamp Duty Land Tax: none payable on Sana's calculation (file note {{date:D-9}}). A return is still to be filed after completion."
+      },
+      {
+        "id": "doc-3",
+        "title": "TA13 – Completion information and undertakings (seller's replies)",
+        "folder": "03 Contract and transfer",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-7 15:05",
+        "author": "{{sellerFirm}}",
+        "body": "**Keys:** held by the selling agent; released on our instruction once completion monies are received.\n**Completion:** by bank transfer to our client account (details in the attached sheet, verified by telephone on {{date:D-6}} by M Fenwick on the switchboard number listed for the firm in the Law Society's Find a Solicitor directory).\n**Mortgages to be discharged:** one charge in favour of Harbourne Bank plc. We undertake to redeem it on completion and to send you evidence of discharge as soon as we receive it.\n**Vacant possession:** will be given on completion."
+      },
+      {
+        "id": "doc-4",
+        "title": "Completion checklist – 24102-001",
+        "folder": "06 Completion and accounts",
+        "type": "checklist",
+        "version": "v2",
+        "modified": "D+0 08:00",
+        "author": "p-chaudhry",
+        "body": "- [x] Contracts exchanged ({{date:D-7}})\n- [x] Pre-completion searches clear (official search with priority and bankruptcy)\n- [x] Certificate of title sent; mortgage advance received\n- [x] Seller's bank details verified by telephone ({{date:D-6}})\n- [ ] Completion statement checked and sent\n- [ ] Client's balance cleared\n- [ ] Payment authority signed by SC\n- [ ] Completion monies sent\n- [ ] Completion confirmed by seller's solicitors\n- [ ] Client and agent informed; keys released\n- [ ] Mortgage deed dated; completion file note; post-completion started"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-chaudhry", "title": "Completions – three matters (Dawson, Hughes, Ellison)", "start": "D+0 09:00", "end": "D+0 15:00", "location": "Leicester office", "notes": "" },
+      { "id": "cal-2", "owner": "p-fenwick", "title": "CHAPS payment run", "start": "D+0 12:00", "end": "D+0 12:30", "location": "Accounts", "notes": "Payment authorities needed by 11:45" },
+      { "id": "cal-3", "owner": "you", "title": "Call Sophie Dawson – completion update", "start": "D+0 13:30", "end": "D+0 13:45", "location": "", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Check and send completion statement", "due": "D+0", "owner": "you", "matter": "mt-dawson-pur", "notes": "Before 09:00 so client can pay by 10:00" },
+      { "id": "tk-2", "title": "Payment authority for completion monies", "due": "D+0", "owner": "p-chaudhry", "matter": "mt-dawson-pur", "notes": "" },
+      { "id": "tk-3", "title": "Post-completion: SDLT return and registration", "due": "D+1", "owner": "p-brennan", "matter": "mt-dawson-pur", "notes": "Hand over on completion" }
+    ],
+    "matters": ["mt-dawson-pur"],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 11:02", "text": "Sana forwarded me an email from the seller's solicitors on Dawson changing their bank details. Shall I update the payee before the 12:00 run?" },
+      { "from": "p-chaudhry", "at": "D+0 11:20", "text": "In with a client for 15 mins. Message me if anything can't wait." }
+    ],
+    "billing": [
+      { "id": "te-1", "date": "D+0", "person": "p-chaudhry", "matter": "mt-dawson-pur", "units": 2, "narrative": "Reviewing completion statement and payment authority", "chargeable": true }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "proofread",
+      "title": "Check the completion statement before it goes to Sophie",
+      "instructions": "Check Bethany's draft completion statement (doc-1) against the emails, TA13 and schedule. Click every segment that contains an error.",
+      "weight": 3,
+      "document": "doc-1",
+      "segments": [
+        { "id": "g1", "text": "COMPLETION STATEMENT – Purchase of 22 Kinross Close, Thurmaston", "error": { "fix": "22 Kinross Crescent, Thurmaston", "why": "The property is Kinross Crescent (matter title, e3)." } },
+        { "id": "g2", "text": "Client: Miss Sophie Dawson" },
+        { "id": "g3", "text": "Completion date: {{date:D+1}}", "error": { "fix": "{{date:D+0}}", "why": "Completion was fixed for today on exchange (e3) and Northfold released funds for today (e5)." } },
+        { "id": "g4", "text": "Purchase price £245,000.00" },
+        { "id": "g5", "text": "Less deposit paid on exchange (5%) £12,250.00" },
+        { "id": "g6", "text": "Balance of purchase price due on completion £232,750.00" },
+        { "id": "g7", "text": "Less mortgage advance – Northfold Building Society £186,000.00", "error": { "fix": "£196,000.00", "why": "Northfold confirmed an advance of £196,000 (e5). The net balance line already uses the right figure, so this line is a typing error." } },
+        { "id": "g8", "text": "Net balance £36,750.00" },
+        { "id": "g9", "text": "Add our costs (including VAT) per estimate £1,260.00" },
+        { "id": "g10", "text": "Add disbursements per schedule £412.80" },
+        { "id": "g11", "text": "Total required £38,422.80" },
+        { "id": "g12", "text": "Less paid on account £250.00" },
+        { "id": "g13", "text": "Balance required from you £38,422.80", "error": { "fix": "£38,172.80", "why": "The £250 paid on account has not been deducted: £38,422.80 − £250.00 = £38,172.80." } },
+        { "id": "g14", "text": "Our bank details are on the attached sheet. They may change, so please check our latest email before paying.", "error": { "fix": "Our bank details will never change by email. Before paying, please call us on a number you already hold to confirm them.", "why": "This invites exactly the email fraud the firm warns clients about. The firm never changes bank details by email." } },
+        { "id": "g15", "text": "If you have any questions, please call Sana Chaudhry on 0116 496 0214." }
+      ],
+      "rubric": "Five errors. Score = (errors found − false flags × 0.5) ÷ 5, floored at 0.",
+      "modelAnswer": "Errors: the address (Crescent, not Close), the completion date (today), the advance (£196,000), the balance (£38,172.80) and the bank details warning, which must say details never change by email."
+    },
+    {
+      "id": "t2",
+      "kind": "sequence",
+      "title": "Completion in the right order",
+      "instructions": "Put Sophie's completion steps in the order they should happen today.",
+      "weight": 2,
+      "items": [
+        { "id": "s1", "text": "Send Sophie the corrected completion statement" },
+        { "id": "s2", "text": "Confirm with Margaret that Northfold's advance and Sophie's balance have both cleared in client account" },
+        { "id": "s3", "text": "Check the payee details against the verified TA13 details on file (not any later email)" },
+        { "id": "s4", "text": "Sana signs the payment authority and Margaret sends the completion monies in the payment run" },
+        { "id": "s5", "text": "Tell the seller's solicitors the funds have been sent, with the payment reference" },
+        { "id": "s6", "text": "Receive the seller's solicitors' confirmation of completion. They instruct the agent to release the keys" },
+        { "id": "s7", "text": "Tell Sophie completion has happened and she can collect the keys from the agent" },
+        { "id": "s8", "text": "Date the mortgage deed, record completion in a file note and hand over to the post-completion team" }
+      ],
+      "rubric": "Score = longest correctly ordered run ÷ 8.",
+      "modelAnswer": "Statement, then cleared funds, then payee check, then authorised payment, then notify the seller's side, then their confirmation and key release, then update the client, then the completion record and post-completion handover."
+    },
+    {
+      "id": "t3",
+      "kind": "branching",
+      "title": "The bank details email",
+      "instructions": "At 11:02 Margaret messages you about e4. Sana is with a client for 15 minutes. Work through what happens next.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Margaret Fenwick (chat)",
+          "text": "Sana forwarded me an email from the seller's solicitors on Dawson changing their bank details. It says their phones are down. Shall I update the payee before the 12:00 run?",
+          "choices": [
+            { "text": "No, please hold: don't change anything or send anything on Dawson. The email comes from a different domain to the one on the file. I'll get Sana now and we'll verify by phone on an independent number.", "next": "s2", "score": 2, "feedback": "Right. A changed domain, urgency, 'don't call' and a last-minute switch of bank details are classic signs of payment fraud." },
+            { "text": "Yes, it's from {{sellerConveyancer}}, so it must be genuine.", "next": "end-lost", "score": 0, "feedback": "The sender's name is easy to fake, and the domain differs from e3 (sellerfirm-law.example, not sellerfirm.example)." },
+            { "text": "Reply to the email asking them to confirm the new details are genuine.", "next": "s1b", "score": 0, "feedback": "Replying to a suspicious email only reaches the fraudster." }
+          ]
+        },
+        "s1b": {
+          "speaker": "Margaret Fenwick (chat)",
+          "text": "They replied straight away: 'Confirmed – these are our new details, please send by 12 to avoid delaying the chain.' Is that enough?",
+          "choices": [
+            { "text": "No. A reply from the same address proves nothing. Hold the payment. I'm telling Sana and we'll call their firm on a number from an independent source.", "next": "s2", "score": 1, "feedback": "You've recovered, but the earlier reply alerted the fraudster and wasted time." },
+            { "text": "Yes, that's written confirmation. Go ahead.", "next": "end-lost", "score": 0, "feedback": "Email confirmation of an email instruction is worthless." }
+          ]
+        },
+        "s2": {
+          "speaker": "Sana Chaudhry",
+          "text": "Good catch. Get the seller's solicitors on the phone. Which number are you going to use?",
+          "choices": [
+            { "text": "The switchboard number listed for the firm in the Law Society's Find a Solicitor directory, which Margaret used to verify the details last week.", "next": "s3", "score": 2, "feedback": "An independent source, consistent with the firm's procedure and the TA13 note." },
+            { "text": "The mobile number in the signature of the new email.", "next": "s3", "score": 0, "feedback": "Any number in the suspect email may belong to the fraudster." },
+            { "text": "Whatever comes up first if I search for the firm online.", "next": "s3", "score": 1, "feedback": "Better than the email, but search results can be manipulated. Use a trusted directory or the number already held on file." }
+          ]
+        },
+        "s3": {
+          "speaker": "{{sellerConveyancer}} (by phone)",
+          "text": "We definitely haven't changed banks and our phones are fine. Please use the details in our TA13. Separately, Sophie Dawson has been on to our agent asking for the keys now. Her van's arriving.",
+          "choices": [
+            { "text": "Thank you. We'll pay to the TA13 details in the 12:00 run. Please confirm completion as soon as the funds arrive. I'll tell Sophie the keys are released once you confirm.", "next": "s4", "score": 2, "feedback": "Keys are released only on the seller's solicitors' confirmation of completion. Managing the client's expectations protects everyone." },
+            { "text": "Could your agent just let her in now? We're definitely sending the money.", "next": "s4", "score": 0, "feedback": "Possession before completion isn't yours to agree and puts the seller at risk. Keys follow completion." }
+          ]
+        },
+        "s4": {
+          "speaker": "Sana Chaudhry",
+          "text": "Funds are sent. What do we do about the fake email itself?",
+          "choices": [
+            { "text": "Keep it unanswered and unclicked, report it under the firm's incident procedure to you and the COLP, and tell the seller's solicitors, who already know about the domain, so they can warn their own client.", "next": "end-good", "score": 2, "feedback": "Preserving evidence and reporting internally lets the firm check whether its own systems were compromised and alert others." },
+            { "text": "Delete it so nobody uses it by mistake.", "next": "end-ok", "score": 0, "feedback": "Deleting destroys evidence the firm needs to investigate and report." }
+          ]
+        },
+        "end-good": { "text": "Completion takes place at 12:40. Sophie collects her keys at 13:00. The incident report shows the fraudster had registered a lookalike domain, and the COLP issues a warning to all staff.", "end": true },
+        "end-ok": { "text": "Completion goes ahead safely, but with the email deleted the COLP can't fully investigate how the fraudster knew the completion date.", "end": true },
+        "end-lost": { "text": "£232,750 of client money goes to a fraudster's account. The firm must make good the shortfall, report to its regulator and insurer, and the chain collapses for the day.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Score = points ÷ 8 (best path). Full marks require holding the payment at once, verifying by an independent number, linking key release to confirmed completion and preserving and reporting the fraud email.",
+      "modelAnswer": "Hold the payment and escalate to Sana. Verify on an independently sourced number (Find a Solicitor or the number already on file). Pay to the verified TA13 details. Keys are released when the seller's solicitors confirm completion. Keep the email and report it under the incident procedure."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Sophie wants her keys now",
+      "instructions": "At 11:50 Sophie rings: the van is outside the property, the agent won't hand over keys, and she asks you to 'just tell them it's fine'. What do you say?",
+      "weight": 1,
+      "options": [
+        { "id": "o1", "text": "I'm sorry it's stressful. The agent can only release keys when the seller's solicitors confirm completion. Our payment goes in the 12:00 run, and I'll call you the moment completion is confirmed.", "correct": true, "why": "Honest, empathetic and accurate about who controls key release, with a clear next step." },
+        { "id": "o2", "text": "I'll ring the agent and authorise them to release the keys now.", "correct": false, "why": "The buyer's firm cannot authorise release. The keys belong to the seller until completion." },
+        { "id": "o3", "text": "Completion is done, go ahead and collect the keys.", "correct": false, "why": "Untrue. Completion depends on the funds being received and confirmed." },
+        { "id": "o4", "text": "That's between you and the agent. We can't help.", "correct": false, "why": "Unhelpful. Explaining the process and keeping her updated is part of client service." }
+      ],
+      "rubric": "Single best answer: 1 mark for o1.",
+      "modelAnswer": "o1. Explain that keys follow confirmed completion and promise a prompt call."
+    }
+  ],
+  "debrief": "Completion day rewards a calm checklist. The **completion statement** is the client's instruction on how much to pay. One wrong line (an advance of £186,000 instead of £196,000) or a forgotten payment on account means the client sends the wrong amount, and the wording on bank details must reinforce the fraud warning, not weaken it.\n\nCompletion follows a fixed order: cleared funds, payee details checked against **verified** details, authorised payment, notifying the seller's solicitors, their confirmation, then keys. Keys follow completion, not the removal van.\n\nThe change-of-bank-details email had every hallmark of conveyancing fraud: a lookalike domain, urgency tied to the chain, a convenient reason why you can't phone, and a switch away from details already verified. The right response is reflexive: **stop, escalate, verify by phone on an independently sourced number**, and never by replying to the email or using contact details in it. Afterwards, keep the email and report it so the firm can investigate and warn others.\n\nAn experienced assistant also keeps the client on side. Sophie's frustration was real, and a clear, kind explanation with a promised call back is what good service looks like under pressure."
+}

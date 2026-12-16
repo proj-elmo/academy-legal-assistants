@@ -1,0 +1,291 @@
+{
+  "module": "m17",
+  "items": [
+    {
+      "id": "m17-d001",
+      "competency": "infosec",
+      "title": "The clean-looking draft",
+      "scenario": "Solicitor Bethany Morgan asks you to email a draft settlement agreement to the other side's solicitors. On your screen the draft looks clean because Word is set to 'No Markup'. You know Bethany and a partner exchanged several internal comments in the margin yesterday, including one about the client's lowest acceptable figure. Bethany is now in a mediation and has said she only wants a clean version to go out.",
+      "question": {
+        "id": "m17-d001-q",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "What should you do before sending?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send it as it is, because it looks clean on screen."
+          },
+          {
+            "id": "b",
+            "text": "Change the comments' font colour to white."
+          },
+          {
+            "id": "c",
+            "text": "Convert it to PDF; that always removes comments."
+          },
+          {
+            "id": "d",
+            "text": "On a new version, accept or reject changes and delete comments as Bethany has authorised, run the Document Inspector, then check the result before sending."
+          }
+        ],
+        "answer": [
+          "d"
+        ],
+        "explanation": "Display views do not remove comments or changes, and converting to PDF can carry comments and markup across depending on settings. Removing them properly, then inspecting for hidden data, is the only reliable way. White text is still in the file."
+      }
+    },
+    {
+      "id": "m17-d002",
+      "competency": "technology",
+      "title": "The missing flat",
+      "scenario": "You are updating a completion tracker for twelve new-build houses on a development handled by solicitor Ibrahim Sesay. A colleague added two late sales at the bottom of the table yesterday, in rows 12 and 13. The total in row 15 still reads =SUM(D2:D11). Ibrahim is about to quote the total sale proceeds to the developer client in a report this afternoon.",
+      "question": {
+        "id": "m17-d002-q",
+        "competency": "technology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "What is the problem and the best fix?",
+        "options": [
+          {
+            "id": "a",
+            "text": "No problem: SUM automatically includes new rows."
+          },
+          {
+            "id": "b",
+            "text": "The total omits rows 12 and 13; correct the range (ideally use an Excel Table so totals extend automatically) and tell Ibrahim the figure has changed."
+          },
+          {
+            "id": "c",
+            "text": "Sort the table so the new rows move into the range."
+          },
+          {
+            "id": "d",
+            "text": "Type the correct total over the formula."
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "A fixed range does not grow when rows are added below it. Fix the formula, use a Table to prevent recurrence and alert the fee earner. Sorting would scramble data and typed totals go out of date immediately."
+      }
+    },
+    {
+      "id": "m17-d003",
+      "competency": "matters",
+      "title": "Two matters, one client",
+      "scenario": "Client Mrs Lucia Romano has two open matters with your firm: the sale of her late father's house (in which she is an executor) and her own divorce. She emails attaching estate agent particulars and a valuation of the father's house. Your email filing tool suggests the divorce matter, because that is where her last three emails were filed.",
+      "question": {
+        "id": "m17-d003-q",
+        "competency": "matters",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "Where should you file the email?",
+        "options": [
+          {
+            "id": "a",
+            "text": "The estate sale matter, chosen manually."
+          },
+          {
+            "id": "b",
+            "text": "The divorce matter, as suggested."
+          },
+          {
+            "id": "c",
+            "text": "Both matters."
+          },
+          {
+            "id": "d",
+            "text": "Neither, until the client confirms."
+          }
+        ],
+        "answer": [
+          "a"
+        ],
+        "explanation": "The content is plainly about the estate property sale. Suggestions are based on history and are often wrong for clients with several matters. Filing to the wrong matter can expose estate information to the family team; filing to both duplicates records."
+      }
+    },
+    {
+      "id": "m17-d004",
+      "competency": "infosec",
+      "title": "The black boxes",
+      "scenario": "A colleague, Tom Ellery, is leaving for the day and asks you to send a PDF of witness statements to the other side. He says he has 'already redacted' the home addresses of two witnesses. When you open the file, you see black rectangles over the addresses. Out of curiosity you click on one and find you can move it, and the address is visible underneath.",
+      "question": {
+        "id": "m17-d004-q",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Send it; the addresses look covered when printed."
+          },
+          {
+            "id": "b",
+            "text": "Flatten the PDF by printing to PDF and send it without telling anyone."
+          },
+          {
+            "id": "c",
+            "text": "Do not send it; tell the fee earner the redaction is not effective so that true redaction can be applied and verified before disclosure."
+          },
+          {
+            "id": "d",
+            "text": "Move the boxes back and send it, because the recipient is a solicitor."
+          }
+        ],
+        "answer": [
+          "c"
+        ],
+        "explanation": "Shapes drawn over text are not redaction. The fee earner must know, because disclosing the addresses could be a personal data breach. Workarounds such as printing to PDF may not remove the text layer and still need verification and sign-off."
+      }
+    },
+    {
+      "id": "m17-d005",
+      "competency": "technology",
+      "title": "Diary clash",
+      "scenario": "You manage the diary of partner Simon Achebe with Editor delegate access. He asks you to book a two-hour internal meeting with three colleagues next Tuesday afternoon. In the Scheduling Assistant, Simon's diary shows a block labelled 'Private appointment' from 2pm to 3pm, which you cannot open. All three colleagues are free from 2pm to 5pm.",
+      "question": {
+        "id": "m17-d005-q",
+        "competency": "technology",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Book 2pm to 4pm, since you cannot see what the private appointment is."
+          },
+          {
+            "id": "b",
+            "text": "Ask a colleague with IT rights to open the private appointment."
+          },
+          {
+            "id": "c",
+            "text": "Delete the private appointment, as Editor access allows it."
+          },
+          {
+            "id": "d",
+            "text": "Book 3pm to 5pm, which avoids Simon's private appointment and suits everyone else."
+          }
+        ],
+        "answer": [
+          "d"
+        ],
+        "explanation": "Private items are hidden from delegates by default but still show as busy time. Respect them: book around them, and ask Simon if no other slot works. Deleting or trying to view a private item breaches his trust."
+      }
+    },
+    {
+      "id": "m17-d006",
+      "competency": "infosec",
+      "title": "Guest in the channel",
+      "scenario": "Your firm runs the Kingsmere Holdings acquisition in a Teams team. You are about to post in the General channel: 'Kingsmere's FD keeps missing deadlines; we may need to warn the partner about fee overruns.' Scrolling the member list, you notice two guests: Kingsmere's in-house counsel and their finance director.",
+      "question": {
+        "id": "m17-d006-q",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "What is the best course of action?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Post it anyway; guests rarely read channel posts."
+          },
+          {
+            "id": "b",
+            "text": "Do not post it in that channel; raise the point privately with the fee earner by an internal-only route."
+          },
+          {
+            "id": "c",
+            "text": "Post it and delete it after the fee earner has seen it."
+          },
+          {
+            "id": "d",
+            "text": "Remove the guests from the team so you can post."
+          }
+        ],
+        "answer": [
+          "b"
+        ],
+        "explanation": "Channels with guests are visible to those guests, and deleted posts may already have been seen or notified. Internal commentary goes through internal channels. Changing team membership is not your decision."
+      }
+    },
+    {
+      "id": "m17-d007",
+      "competency": "deadlines",
+      "title": "Ten working days",
+      "scenario": "Solicitor Priyanka Desai asks you to add a column to a tracker showing the date ten working days after each notice date, for internal follow-up reminders. Your first attempt uses =C2+10. Priyanka mentions that several notices were dated just before Christmas and the New Year bank holidays.",
+      "question": {
+        "id": "m17-d007-q",
+        "competency": "deadlines",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "Which formula best fits the instruction?",
+        "options": [
+          {
+            "id": "a",
+            "text": "=WORKDAY(C2,10,BankHolidays), where BankHolidays lists dates from the GOV.UK bank holidays page"
+          },
+          {
+            "id": "b",
+            "text": "=C2+10"
+          },
+          {
+            "id": "c",
+            "text": "=C2+14"
+          },
+          {
+            "id": "d",
+            "text": "=TODAY()+10"
+          }
+        ],
+        "answer": [
+          "a"
+        ],
+        "explanation": "WORKDAY skips weekends and any listed holidays, so it handles the Christmas period correctly. Adding 10 or 14 counts calendar days, and TODAY() ignores the notice date. Priyanka still confirms how any legal deadline is calculated."
+      }
+    },
+    {
+      "id": "m17-d008",
+      "competency": "technology",
+      "title": "Monday morning bundle",
+      "scenario": "You are finalising a 420-page electronic hearing bundle for solicitor Grace Liu. The index says the witness statement of Ms Adaeze Obi starts at page 212, the bookmark for her statement jumps to page 216, and the page number stamped at the top of her statement reads 212. Several documents near the start were scanned letters.",
+      "question": {
+        "id": "m17-d008-q",
+        "competency": "technology",
+        "difficulty": 3,
+        "format": "msq",
+        "stem": "Which steps should you take before sending the bundle to Grace? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Correct the bookmark so it points to the page stamped 212."
+          },
+          {
+            "id": "b",
+            "text": "Check all other bookmarks against the index and stamped page numbers, as one mismatch suggests others."
+          },
+          {
+            "id": "c",
+            "text": "Confirm OCR was run on the scanned letters so the bundle is searchable."
+          },
+          {
+            "id": "d",
+            "text": "Renumber Ms Obi's statement to start at 216 so it matches the bookmark."
+          },
+          {
+            "id": "e",
+            "text": "Send it as it is; the judge can scroll."
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c"
+        ],
+        "explanation": "The index and stamped numbers agree, so the bookmark is wrong; fix it and check all the others. OCR makes scanned pages searchable. Renumbering would break the agreed index, and sending a faulty bundle is poor service to the court and the fee earner."
+      }
+    }
+  ]
+}

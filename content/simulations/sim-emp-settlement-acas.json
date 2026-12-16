@@ -1,0 +1,189 @@
+{
+  "id": "sim-emp-settlement-acas",
+  "title": "Settlement agreement and Acas early conciliation",
+  "summary": "Run the paperwork on an employee's settlement agreement and an Acas early conciliation notification, catching defects and resisting pressure to cut corners.",
+  "firm": "tallis-okonjo",
+  "module": "m14",
+  "competencies": ["disputes", "documents", "judgement", "deadlines"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant supporting Rohan Mistry (Associate) and Fiona Haldane (Senior Associate) on employee exit matters, working remotely.",
+  "briefing": "Two employee matters need administration today.\n\n**Marta Kowalczyk (30140-0001).** Her employer, Pellew Foods Ltd, has offered her a settlement agreement. Rohan is her independent adviser and meets her tomorrow. For the agreement to be valid, section 203 of the Employment Rights Act 1996 sets conditions. These include that it is in writing, that the employee has received advice on its terms and effect from a relevant independent adviser (such as a qualified lawyer) who is insured, that the adviser is identified, and that the agreement states the conditions are satisfied. Rohan wants the draft checked against Pellew's offer letter.\n\n**Gareth Hughes (30152-0001).** Fiona has instructed you to prepare the Acas early conciliation notification for Gareth. A claimant must normally notify Acas before making an employment tribunal claim, and needs the early conciliation certificate number for the claim form.\n\nYour tasks:\n\n1. Order the early conciliation workflow.\n2. Check the draft settlement agreement.\n3. Respond to pressure from Pellew's HR team.\n4. Handle a call from the Acas conciliator.\n\nYou do not advise either client. You make sure that the documents and dates are right and that the solicitors see what they need to see.",
+  "variables": {
+    "pellewHR": ["Jo Marriner", "Alex Duncan", "Sam Oyelaran"],
+    "conciliator": ["Hannah Price", "Victor Mensah", "Claire Yeung"],
+    "acasRef": ["R184622/26/58", "R190317/26/04", "R201148/26/71"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-mistry",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:30",
+        "subject": "Kowalczyk – please check draft agreement before tomorrow [30140-0001]",
+        "body": "Hi,\n\nPellew's solicitors sent the draft settlement agreement on Friday (doc-1). Before I meet Marta at 10:00 tomorrow, could you check it against their offer letter (doc-2) and the s.203 conditions, and list anything that doesn't match? Don't send anything to Pellew or to Marta. Just give me your list.\n\nI'll sign the adviser's certificate myself once I've advised her, not before.\n\nThanks,\n\nRohan\n\n**Rohan Mistry**\nAssociate (Solicitor), Tallis Okonjo Employment LLP\n0161 555 0114",
+        "attachments": ["doc-1", "doc-2"]
+      },
+      {
+        "id": "e2",
+        "from": "{{pellewHR}} <hr@pellewfoods.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:47",
+        "subject": "Marta Kowalczyk – signed agreement needed TODAY",
+        "body": "Hi,\n\nPayroll closes at 3pm today. If you can send back the signed agreement and your adviser's certificate by then, Marta will get her money this month. Otherwise it'll be next month. I'm sure she'd want it sooner! Can you just get it signed and sent?\n\nThanks,\n\n{{pellewHR}}\nHR Business Partner, Pellew Foods Ltd"
+      },
+      {
+        "id": "e3",
+        "from": "p-haldane",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:55",
+        "subject": "Hughes – Acas early conciliation [30152-0001]",
+        "body": "Hi,\n\nGareth has confirmed in writing (on file) that he wants us to notify Acas on his behalf as his representative. Please prepare the early conciliation notification using the details in the attendance note (doc-3) and send it to me to check before submission. I'm aiming to submit it today.\n\nMy limitation calculation is on the file and the diary already holds the date. When we get the certificate, I'll recalculate. Please tell me the same day it arrives and record the date it was received.\n\nThanks,\n\nFiona\n\n**Fiona Haldane**\nSenior Associate (Solicitor), Tallis Okonjo Employment LLP"
+      },
+      {
+        "id": "e4",
+        "from": "Marta Kowalczyk <marta.k@mailbox.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 10:12",
+        "subject": "Tomorrow",
+        "body": "Hi, just confirming I'll be there at 10 tomorrow to see Rohan. HR keep phoning me to say I need to sign today or I won't get paid this month. Is that right? I'm a bit confused. Thanks, Marta"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "DRAFT settlement agreement – Pellew Foods Ltd and Marta Kowalczyk",
+        "folder": "30140-0001 / Agreement",
+        "type": "agreement",
+        "version": "Draft 1 (received from Pellew's solicitors)",
+        "modified": "D-3 16:02",
+        "author": "p-mistry",
+        "body": "**WITHOUT PREJUDICE AND SUBJECT TO CONTRACT**\n\n**Parties:** (1) Pellew Foods Ltd (the Employer); (2) Marta Kowalcyzk (the Employee).\n\n**1. Termination.** Employment will end on {{date:D+11}} (the Termination Date).\n\n**2. Payment.** The Employer will pay the Employee £18,500 as compensation for loss of employment within 28 days of the later of the Termination Date and receipt of this agreement signed by the Employee and the Adviser's certificate.\n\n**3. Legal fees.** The Employer will pay £500 plus VAT towards the Employee's legal fees, on receipt of an invoice addressed to the Employee and marked payable by the Employer.\n\n**4. Waiver.** The Employee accepts the payments in full and final settlement of the claims listed in Schedule 1.\n\n**5. Confidentiality.** Both parties will keep the terms of this agreement confidential, subject to the exceptions in clause 5.2.\n\n**6. Reference.** The Employer will provide a reference in the form in Schedule 2.\n\n**7. Adviser.** The Employee confirms she has received independent legal advice from [name of adviser] of Tallis Okonjo Employment LLP as to the terms and effect of this agreement.\n\n**Schedule 3: Adviser's certificate** to be signed by the adviser named in clause 7.\n\n*[No clause stating that the conditions regulating settlement agreements are satisfied.]*"
+      },
+      {
+        "id": "doc-2",
+        "title": "Pellew Foods – without prejudice offer letter",
+        "folder": "30140-0001 / Correspondence",
+        "type": "letter",
+        "version": "Final",
+        "modified": "D-8 11:20",
+        "author": "p-mistry",
+        "body": "**WITHOUT PREJUDICE AND SUBJECT TO CONTRACT**\n\nDear Ms Kowalczyk,\n\nFurther to our meeting, Pellew Foods Ltd proposes that your employment ends by mutual agreement on {{date:D+11}} on the following terms:\n\n- a payment of £18,500 as compensation for loss of employment, payable within 14 days of the later of your termination date and our receipt of the signed agreement;\n- a contribution of £600 plus VAT towards your legal fees for advice on the agreement;\n- an agreed reference;\n- confidentiality on both sides.\n\nYours sincerely,\n\nHead of People, Pellew Foods Ltd"
+      },
+      {
+        "id": "doc-3",
+        "title": "Attendance note – Gareth Hughes, initial meeting",
+        "folder": "30152-0001 / Attendance notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-9 15:30",
+        "author": "p-haldane",
+        "body": "Met Gareth Hughes, former engineering manager at Orrin Marine Engineering Ltd (registered office: Unit 4, Dockside Park, Barrow-in-Furness). Employment ended {{date:D-30}}. Discussed his potential claims and the requirement to notify Acas first. Gareth's contact details: 07700 900 562, gareth.hughes@mailbox.example. Respondent contact: HR Manager, Orrin Marine. Gareth authorises us to act as his representative in early conciliation (signed authority on file). He would like us to try to negotiate. Limitation: see my separate calculation note; date diarised. Units: 9."
+      },
+      {
+        "id": "doc-4",
+        "title": "Early conciliation – firm checklist",
+        "folder": "Firm procedures / Tribunal",
+        "type": "checklist",
+        "version": "v2",
+        "modified": "D-60 09:00",
+        "author": "p-haldane",
+        "body": "- Early conciliation is started by notifying Acas, online or by phone. A representative can notify on the prospective claimant's behalf with the client's authority.\n- Acas currently says early conciliation can last up to 12 weeks (check the current position on acas.org.uk each time).\n- If no agreement is reached, or either side declines conciliation, Acas issues a certificate with a unique number. The number is needed for the ET1 claim form.\n- Record the **date the certificate is received** and tell the fee earner the same day. The fee earner recalculates the time limit; support staff never do.\n- If agreement is reached through Acas, the conciliator records it (often on a form called a COT3). Acas explains that once both sides have agreed, the agreement is binding, even before anything is signed. Support staff must never indicate agreement or relay any offer or response without the fee earner's instructions."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-mistry", "title": "Marta Kowalczyk – advice on settlement agreement (30140-0001)", "start": "D+1 10:00", "end": "D+1 11:30", "location": "Manchester office", "notes": "Bring draft agreement, offer letter and your discrepancy list." },
+      { "id": "cal-2", "owner": "p-haldane", "title": "Client meeting – Bellfield restructure", "start": "D+0 11:00", "end": "D+0 12:30", "location": "Teams", "notes": "" },
+      { "id": "cal-3", "owner": "p-haldane", "title": "Hughes – limitation date (see calculation note)", "start": "D+60 09:00", "end": "D+60 09:30", "location": "", "notes": "Fiona's calculation. Recalculate on receipt of the EC certificate." }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Check Kowalczyk draft agreement against offer and s.203 conditions", "due": "D+0", "owner": "you", "matter": "mt-8", "notes": "List to Rohan only." },
+      { "id": "tk-2", "title": "Prepare Acas EC notification for Gareth Hughes", "due": "D+0", "owner": "you", "matter": "mt-9", "notes": "Send to Fiona to check before submission." }
+    ],
+    "matters": ["mt-8", "mt-9"],
+    "billing": [
+      { "id": "te-1", "date": "D-3", "person": "p-mistry", "matter": "mt-8", "units": 3, "narrative": "Considering draft settlement agreement received from Pellew Foods' solicitors.", "chargeable": true },
+      { "id": "te-2", "date": "D-9", "person": "p-haldane", "matter": "mt-9", "units": 9, "narrative": "Initial meeting with client re exit and early conciliation.", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-osei", "at": "D+0 10:30", "text": "Heads up, Pellew's HR just rang the main line asking for 'whoever is doing Marta's certificate'. I said someone would call back." },
+      { "from": "p-mistry", "at": "D+0 10:34", "text": "I'm in back-to-back calls until 14:00 but reading chat." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "sequence",
+      "title": "Early conciliation for Gareth Hughes",
+      "instructions": "Put the steps in order, from Fiona's instruction (e3) to receipt of the certificate. Use the attendance note (doc-3) and the firm's checklist (doc-4).",
+      "weight": 3,
+      "items": [
+        { "id": "s1", "text": "Confirm that Gareth's signed authority for the firm to act as his representative is on the file." },
+        { "id": "s2", "text": "Collect the details for the notification from the attendance note: Gareth's contact details and the employer's name and address." },
+        { "id": "s3", "text": "Send the completed notification to Fiona to check." },
+        { "id": "s4", "text": "Once Fiona approves, submit the notification to Acas and save the acknowledgement and the Acas reference to the file." },
+        { "id": "s5", "text": "Record the Acas reference ({{acasRef}}) on the matter and tell Fiona and the client that notification has been made." },
+        { "id": "s6", "text": "Pass every message from the Acas conciliator to Fiona promptly and accurately." },
+        { "id": "s7", "text": "When the certificate arrives, save it, record the certificate number and the date received, and tell Fiona the same day so she can recalculate the time limit." }
+      ],
+      "rubric": "Scored by the longest correctly ordered run ÷ 7. Key dependencies: authority before acting; fee earner check before submission; record the reference; the certificate and date of receipt go to the fee earner the same day.",
+      "modelAnswer": "Authority → details → Fiona checks → submit and save acknowledgement → record reference and update → relay conciliator messages → certificate received, recorded and reported the same day."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Checking the draft agreement",
+      "instructions": "Compare the draft agreement (doc-1) with the offer letter (doc-2) and the conditions summarised in the briefing. Select **every** point to include in your list for Rohan.",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "The employee's surname is misspelt ('Kowalcyzk' instead of 'Kowalczyk').", "correct": true, "why": "Parties' names must be accurate in a binding agreement." },
+        { "id": "o2", "text": "Clause 2 says payment within 28 days; the offer letter says 14 days.", "correct": true, "why": "A discrepancy with the agreed terms that Rohan needs to raise." },
+        { "id": "o3", "text": "Clause 3 offers £500 plus VAT towards legal fees; the offer letter says £600 plus VAT.", "correct": true, "why": "Another departure from the offer." },
+        { "id": "o4", "text": "Clause 7 does not yet name the adviser.", "correct": true, "why": "Section 203 requires the agreement to identify the adviser. Rohan will confirm how he is to be named." },
+        { "id": "o5", "text": "There is no statement that the conditions regulating settlement agreements are satisfied.", "correct": true, "why": "Section 203 requires the agreement to state this. Its absence is a validity point for Rohan." },
+        { "id": "o6", "text": "The draft is headed 'Without prejudice and subject to contract'.", "correct": false, "why": "Normal for a draft under negotiation. It is for the lawyers to decide how the final version is headed." },
+        { "id": "o7", "text": "Clause 5 contains mutual confidentiality obligations.", "correct": false, "why": "The offer letter included confidentiality on both sides. Whether its wording is acceptable is a matter for Rohan's advice, not a discrepancy." },
+        { "id": "o8", "text": "The agreed reference is attached as a schedule.", "correct": false, "why": "Consistent with the offer letter." }
+      ],
+      "rubric": "Select = (correct picks − wrong picks) ÷ 5 correct options, floored at 0. The five points are the misspelt name, the payment period, the fee contribution, the missing adviser identification and the missing statement that the conditions are satisfied.",
+      "modelAnswer": "List o1 to o5 for Rohan, each with the clause number and the matching wording from the offer letter or the condition. Do not comment on whether the terms are good for Marta; that is Rohan's advice."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "Payroll closes at 3pm",
+      "instructions": "{{pellewHR}} (e2) wants the signed agreement and adviser's certificate today. Marta (e4) is confused by HR's calls. What do you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Reply to {{pellewHR}} politely: you have passed the message to Rohan, who will be in touch. Send nothing else. Tell Rohan in chat about both emails and Ama's message. Reply to Marta confirming tomorrow's appointment and saying Rohan will discuss timing and the agreement with her then.", "correct": true, "why": "The certificate can only truthfully be given after Rohan has advised Marta. You keep both parties informed without committing the firm or advising Marta on whether to sign." },
+        { "id": "o2", "text": "Ask Rohan to sign the adviser's certificate now so Marta can be paid this month. He can advise her tomorrow.", "correct": false, "why": "The adviser's certificate confirms that advice has been given. Signing it before the advice would be untrue and could undermine the agreement's validity." },
+        { "id": "o3", "text": "Tell Marta that HR is right and she should sign today to get paid sooner.", "correct": false, "why": "That is advice on whether and when to sign. It is not your role, and she has not yet been advised." },
+        { "id": "o4", "text": "Tell {{pellewHR}} that the agreement contains several errors and Rohan will not be signing anything.", "correct": false, "why": "This discloses the firm's review to the other side before Rohan has decided how to deal with it, and it is not your message to give." }
+      ],
+      "rubric": "Full marks for a neutral holding reply to the employer, prompt escalation to Rohan, and a reassuring logistics-only reply to the client. No marks for signing early, advising the client or disclosing the review to the employer.",
+      "modelAnswer": "Neutral holding reply to Pellew; tell Rohan about the pressure; reassure Marta about tomorrow's meeting without advising her. The adviser's certificate is signed only by the adviser, and only after advice has been given."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "The conciliator calls",
+      "instructions": "Two weeks later, {{conciliator}} of Acas calls about Gareth Hughes's case ({{acasRef}}). Fiona is in a client meeting. The conciliator says Orrin Marine will pay £7,000 to settle and asks whether Gareth will accept, adding that the offer is open until the end of tomorrow. What do you do?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Say Fiona is in a meeting and you will pass the message to her straight away. Note the conciliator's name and number, the exact offer, and when it expires. Do not comment on the offer. Send Fiona an urgent message as soon as the call ends and add a file note.", "correct": true, "why": "Offers through Acas must go to the fee earner promptly and accurately. Acas explains that a settlement agreed through a conciliator is binding once agreed, so support staff must never indicate a response." },
+        { "id": "o2", "text": "Say you think Gareth was hoping for more but you will check.", "correct": false, "why": "This reveals the client's position and could affect the negotiation. Only the fee earner speaks for the client." },
+        { "id": "o3", "text": "Phone Gareth yourself to ask whether he wants to accept, then call the conciliator back.", "correct": false, "why": "Fiona must advise Gareth on the offer before he decides, and she gives his response. You would be bypassing the fee earner on a binding settlement." },
+        { "id": "o4", "text": "Ask the conciliator to email the offer and wait until Fiona next checks her inbox.", "correct": false, "why": "Asking for written confirmation is fine, but the offer has a short deadline. Fiona needs an urgent message now, not a passive wait." }
+      ],
+      "rubric": "Full marks for taking an accurate message (name, number, terms, deadline), making no comment and escalating urgently. No marks for revealing the client's position, contacting the client to take instructions, or a passive response to a time-limited offer.",
+      "modelAnswer": "Accurate message, no comment, urgent escalation to Fiona and a file note. Fiona advises Gareth and responds to Acas."
+    }
+  ],
+  "debrief": "Exit matters move fast and often involve pressure from the employer. A legal assistant protects the client by getting the paperwork exactly right and making sure only the right person speaks for the client.\n\n**Settlement agreements** are valid only if the statutory conditions in section 203 of the Employment Rights Act 1996 are met. The employee must have received advice from a relevant independent adviser on the terms and effect, the adviser must be insured and identified, and the agreement must say the conditions are satisfied. Checking the draft against the offer letter and those conditions is classic assistant work. Your list lets Rohan negotiate the corrections; the misspelt name, payment period and fee contribution are easy to miss. Most importantly, the **adviser's certificate is signed only after advice is given.** Payroll deadlines never change that.\n\n**Acas early conciliation** is normally a precondition for a tribunal claim. Acas currently says it can last up to 12 weeks, and the certificate number is needed for the ET1. Time limits interact with conciliation in ways the fee earner must work out. Your job is to record the certificate and the **date it was received**, and tell the fee earner the same day.\n\nFinally, offers made through a conciliator can become binding once agreed. Take an accurate message, say nothing about the client's position and escalate immediately."
+}

@@ -1,0 +1,150 @@
+{
+  "module": "m07",
+  "items": [
+    {
+      "id": "m07-d001", "competency": "documents", "title": "The renumbered agreement",
+      "scenario": "Grace Osei, a commercial associate, inserted a new clause 5 into a distribution agreement late last night. This morning she asks you to “give it a once-over” before it goes to the client at noon. You notice that the old clause 5 is now clause 6, but clause 11.3 still says “the Supplier may terminate under clause 5.2”, and clause 5.2 is now about marketing obligations.",
+      "question": {
+        "id": "m07-d001-q", "competency": "documents", "difficulty": 2, "format": "mcq",
+        "stem": "What is the best course of action?",
+        "options": [
+          { "id": "a", "text": "Change the reference to “clause 6.2”, since that is obviously what was meant" },
+          { "id": "b", "text": "Update all fields, check every cross-reference, and flag clause 11.3 to Grace if the reference still does not point to the termination provision" },
+          { "id": "c", "text": "Leave it, because the client will spot it if it matters" },
+          { "id": "d", "text": "Delete clause 11.3 because it is now wrong" }
+        ],
+        "answer": ["b"],
+        "explanation": "The reference may be typed rather than a live field. Updating fields may fix it, and every other reference should be checked too. If a reference still points to the wrong place, flag it to Grace. It is probably clause 6.2, but confirming the intended target is her decision."
+      }
+    },
+    {
+      "id": "m07-d002", "competency": "documents", "title": "Faithfully yours?",
+      "scenario": "You are preparing a letter to the claims department of an insurer on behalf of the client Mr Dariusz Nowak. The fee earner has not given you a named contact, and the insurer's own letter is signed simply “Claims Team”. Your firm's house style follows the traditional British conventions for salutations and closes.",
+      "question": {
+        "id": "m07-d002-q", "competency": "documents", "difficulty": 1, "format": "mcq",
+        "stem": "Which salutation and close fit house style?",
+        "options": [
+          { "id": "a", "text": "“Dear Claims Team” … “Yours sincerely”" },
+          { "id": "b", "text": "“Dear Sir or Madam” … “Yours faithfully”" },
+          { "id": "c", "text": "“Dear Sir or Madam” … “Yours sincerely”" },
+          { "id": "d", "text": "“To whom it may concern” … “Kind regards”" }
+        ],
+        "answer": ["b"],
+        "explanation": "With no named recipient, the traditional form is “Dear Sir or Madam” closed with “Yours faithfully”. “Yours sincerely” goes with a named person. Some firms do accept “Dear Claims Team” as a modern alternative, so always follow your firm's own house style."
+      }
+    },
+    {
+      "id": "m07-d003", "competency": "documents", "title": "Left in brackets",
+      "scenario": "A draft licence prepared from the firm's precedent is about to go to the licensee's solicitors. During your final check, you search for “[” and find “The Licensee shall pay the Licence Fee [monthly] [quarterly] in advance” in clause 3.1. The fee earner, Owen Price, is on a train with patchy signal but is reading emails.",
+      "question": {
+        "id": "m07-d003-q", "competency": "documents", "difficulty": 2, "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          { "id": "a", "text": "Choose “quarterly”, which is more usual for licences, and send the draft" },
+          { "id": "b", "text": "Send the draft with the brackets in so the other side can choose" },
+          { "id": "c", "text": "Email Owen with the clause number and ask which option he wants, and hold the draft until he replies" },
+          { "id": "d", "text": "Delete both options so the clause just says “in advance”" }
+        ],
+        "answer": ["c"],
+        "explanation": "Payment frequency is a commercial choice for the fee earner and client. A short, precise email lets Owen answer quickly even on a train. Choosing yourself, deleting the options or leaving the choice to the other side are all inappropriate."
+      }
+    },
+    {
+      "id": "m07-d004", "competency": "infosec", "title": "The clean-looking draft",
+      "scenario": "Beatriz Costa asks you to email the latest draft of a joint venture agreement to the other side. On screen it looks clean, but you remember that earlier today two partners were adding comments about the client's fallback positions. The view setting shows “No markup”.",
+      "question": {
+        "id": "m07-d004-q", "competency": "infosec", "difficulty": 2, "format": "mcq",
+        "stem": "What should you do before sending?",
+        "options": [
+          { "id": "a", "text": "Send it, because it displays without mark-up" },
+          { "id": "b", "text": "Switch the view to show all mark-up, check with Beatriz how any comments and tracked changes should be dealt with, and use the firm's metadata-cleaning process" },
+          { "id": "c", "text": "Delete all comments and accept all changes without asking" },
+          { "id": "d", "text": "Convert it to PDF without checking, as PDFs never contain comments" }
+        ],
+        "answer": ["b"],
+        "explanation": "“No markup” hides comments and tracked changes but does not remove them. Reveal everything, take Beatriz's instructions, because accepting changes is her decision, and clean the metadata. PDFs can carry comments too, so converting without checking is not a safeguard."
+      }
+    },
+    {
+      "id": "m07-d005", "competency": "documents", "title": "Which base?",
+      "scenario": "On Monday your firm sent v3 of a facility agreement to the lender's solicitors. On Tuesday the fee earner made internal changes, saved as v4, which have not been sent. On Wednesday the lender's solicitors return a clean draft saying “a few points of detail only”. The fee earner asks you to run a comparison.",
+      "question": {
+        "id": "m07-d005-q", "competency": "documents", "difficulty": 2, "format": "mcq",
+        "stem": "What should the returned draft be compared against?",
+        "options": [
+          { "id": "a", "text": "v4, the latest version on the DMS" },
+          { "id": "b", "text": "v3, the version last sent to the lender's solicitors" },
+          { "id": "c", "text": "The first draft, to show everything that has changed" },
+          { "id": "d", "text": "No comparison is needed because they described the changes" }
+        ],
+        "answer": ["b"],
+        "explanation": "Compare against v3, the exact version the lender's solicitors received, so the output shows only their changes. Comparing against v4 would mix in your own unsent edits. A covering description is no substitute for a comparison."
+      }
+    },
+    {
+      "id": "m07-d006", "competency": "documents", "title": "The figures that don't agree",
+      "scenario": "A settlement agreement says in clause 2.1: “The Employer shall pay the Employee the sum of £27,500 (twenty-seven thousand and fifty pounds)”. You are proofreading it for Hannah Mercer, the employment fee earner, before it goes to the employee's solicitor this afternoon.",
+      "question": {
+        "id": "m07-d006-q", "competency": "documents", "difficulty": 1, "format": "mcq",
+        "stem": "What is the problem and what should you do?",
+        "options": [
+          { "id": "a", "text": "There is no problem; words and numbers do not need to match" },
+          { "id": "b", "text": "The words do not match the numerals; flag it to Hannah to confirm the correct sum" },
+          { "id": "c", "text": "Delete the words, since the numerals are clearer" },
+          { "id": "d", "text": "Change the numerals to £27,050 to match the words" }
+        ],
+        "answer": ["b"],
+        "explanation": "£27,500 is twenty-seven thousand five hundred pounds, so one of the two is wrong. A conflict between words and numerals in a settlement sum could cause a dispute, and only the fee earner can confirm the agreed figure."
+      }
+    },
+    {
+      "id": "m07-d007", "competency": "documents", "title": "Bundle in a hurry",
+      "scenario": "You are compiling an electronic hearing bundle for Vikram Shah. To save time, a colleague suggests combining the PDFs and typing page numbers into the index by hand from the original documents' own page numbers, without adding page numbers to the bundle itself.",
+      "question": {
+        "id": "m07-d007-q", "competency": "documents", "difficulty": 2, "format": "msq",
+        "stem": "Which features does the judiciary's general guidance on e-bundles expect, making this shortcut unsuitable? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Computer-generated page numbers running sequentially from page 1" },
+          { "id": "b", "text": "Bundle page numbers matching the PDF page numbers" },
+          { "id": "c", "text": "Index entries hyperlinked to the documents" },
+          { "id": "d", "text": "Each document keeping only its original internal page numbers" },
+          { "id": "e", "text": "Bookmarks for significant documents and sections" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "The guidance expects sequential computer-generated pagination matching the PDF, a hyperlinked index and bookmarks, so that everyone can find the same page instantly. Relying on documents' own internal page numbers defeats that. Check any court-specific rules and the fee earner's instructions as well."
+      }
+    },
+    {
+      "id": "m07-d008", "competency": "judgement", "title": "The missing signature block",
+      "scenario": "You are preparing the execution version of a share purchase agreement for Laila Haddad. The parties clause lists the Seller, the Buyer and a Guarantor, Mr Kwame Asante. The signature pages contain blocks for the Seller and the Buyer only. Signing is tomorrow morning.",
+      "question": {
+        "id": "m07-d008-q", "competency": "judgement", "difficulty": 3, "format": "mcq",
+        "stem": "What is the best response?",
+        "options": [
+          { "id": "a", "text": "Copy the Buyer's block, change the name to Mr Asante and carry on" },
+          { "id": "b", "text": "Flag to Laila today that the Guarantor has no signature block, and ask how she wants it dealt with" },
+          { "id": "c", "text": "Leave it, since the guarantor may sign a separate document" },
+          { "id": "d", "text": "Remove Mr Asante from the parties clause so the pages are consistent" }
+        ],
+        "answer": ["b"],
+        "explanation": "Every party normally needs a signature block, and the form for an individual guarantor, often a deed, differs from a company's. Raise it today so Laila has time to decide. Copying another block could produce the wrong form, and changing the parties clause alters the deal."
+      }
+    },
+    {
+      "id": "m07-d009", "competency": "documents", "title": "Overwritten?",
+      "scenario": "The client, Ms Eleni Pappas, returns her comments on a draft partnership agreement by email, attaching the Word file you sent her with her tracked changes. A trainee suggests saving her file over your v2 on the DMS “so there's only one copy to worry about”.",
+      "question": {
+        "id": "m07-d009-q", "competency": "documents", "difficulty": 1, "format": "mcq",
+        "stem": "What should happen to Ms Pappas's returned file?",
+        "options": [
+          { "id": "a", "text": "Save it over v2, as the trainee suggests" },
+          { "id": "b", "text": "Save it as a new version or document on the matter, keeping v2 intact" },
+          { "id": "c", "text": "Keep it only in your inbox" },
+          { "id": "d", "text": "Print it and delete the electronic copy" }
+        ],
+        "answer": ["b"],
+        "explanation": "v2 is a record of what the client received and is the base for comparing her changes. Her returned file should be saved separately on the DMS. Overwriting, keeping it only in email or printing it all weaken version control."
+      }
+    }
+  ]
+}

@@ -8,13 +8,32 @@
   "competency": "documents",
   "preview": false,
   "keyTerms": [
-    { "term": "Style", "definition": "A named set of formatting applied consistently, such as Heading 1 or Body Text." },
-    { "term": "Multilevel list", "definition": "Automatic numbering with levels (1, 1.1, (a), (i)) that renumbers itself when clauses are added or removed." },
-    { "term": "Cross-reference", "definition": "A field that refers to a numbered clause or heading and updates when the numbering changes." },
-    { "term": "Redline", "definition": "A document showing the changes between two versions, produced by Compare or by tracking changes." },
-    { "term": "Metadata", "definition": "Hidden information stored in a file, such as author names, comments, tracked changes and document properties." }
+    {
+      "term": "Style",
+      "definition": "A named set of formatting applied consistently, such as Heading 1 or Body Text."
+    },
+    {
+      "term": "Multilevel list",
+      "definition": "Automatic numbering with levels (1, 1.1, (a), (i)) that renumbers itself when clauses are added or removed."
+    },
+    {
+      "term": "Cross-reference",
+      "definition": "A field that refers to a numbered clause or heading and updates when the numbering changes."
+    },
+    {
+      "term": "Redline",
+      "definition": "A document showing the changes between two versions, produced by Compare or by tracking changes."
+    },
+    {
+      "term": "Metadata",
+      "definition": "Hidden information stored in a file, such as author names, comments, tracked changes and document properties."
+    }
   ],
-  "sources": ["ms-word-compare", "ms-document-inspector", "ico-disclosing-documents-securely"],
+  "sources": [
+    "ms-word-compare",
+    "ms-document-inspector",
+    "ico-disclosing-documents-securely"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -49,13 +68,45 @@
         "leftTitle": "Version 3 (sent to tenant's solicitors)",
         "rightTitle": "Version 4 (returned)",
         "rows": [
-          { "left": "1. The Term is 10 years from and including the Term Commencement Date.", "right": "1. The Term is 10 years from and including the Term Commencement Date.", "changed": false },
-          { "left": "2. The initial rent is £48,000 a year.", "right": "2. The initial rent is £46,000 a year.", "changed": true, "why": "The rent figure has been reduced without being tracked; this must be drawn to the fee earner's attention." },
-          { "left": "3. Rent is payable quarterly in advance on the usual quarter days.", "right": "3. Rent is payable quarterly in advance on the usual quarter days.", "changed": false },
-          { "left": "4. The Tenant may assign the whole of the Premises with the Landlord's consent.", "right": "4. The Tenant may assign the whole of the Premises with the Landlord's consent, such consent not to be unreasonably withheld.", "changed": true, "why": "This was the tracked change the other side told you about." },
-          { "left": "5. The Tenant must keep the Premises in good repair.", "right": "5. The Tenant must keep the Premises in good repair (save for damage by the Insured Risks).", "changed": true, "why": "A carve-out from the repairing covenant was added without tracking." },
-          { "left": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.", "right": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.", "changed": false },
-          { "left": "7. The Tenant may break this lease on the fifth anniversary on giving six months' notice.", "right": "7. The Tenant may break this lease on the third or fifth anniversary on giving six months' notice.", "changed": true, "why": "An extra tenant break date has been added without tracking." }
+          {
+            "left": "1. The Term is 10 years from and including the Term Commencement Date.",
+            "right": "1. The Term is 10 years from and including the Term Commencement Date.",
+            "changed": false
+          },
+          {
+            "left": "2. The initial rent is £48,000 a year.",
+            "right": "2. The initial rent is £46,000 a year.",
+            "changed": true,
+            "why": "The rent figure has been reduced without being tracked; this must be drawn to the fee earner's attention."
+          },
+          {
+            "left": "3. Rent is payable quarterly in advance on the usual quarter days.",
+            "right": "3. Rent is payable quarterly in advance on the usual quarter days.",
+            "changed": false
+          },
+          {
+            "left": "4. The Tenant may assign the whole of the Premises with the Landlord's consent.",
+            "right": "4. The Tenant may assign the whole of the Premises with the Landlord's consent, such consent not to be unreasonably withheld.",
+            "changed": true,
+            "why": "This was the tracked change the other side told you about."
+          },
+          {
+            "left": "5. The Tenant must keep the Premises in good repair.",
+            "right": "5. The Tenant must keep the Premises in good repair (save for damage by the Insured Risks).",
+            "changed": true,
+            "why": "A carve-out from the repairing covenant was added without tracking."
+          },
+          {
+            "left": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.",
+            "right": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.",
+            "changed": false
+          },
+          {
+            "left": "7. The Tenant may break this lease on the fifth anniversary on giving six months' notice.",
+            "right": "7. The Tenant may break this lease on the third or fifth anniversary on giving six months' notice.",
+            "changed": true,
+            "why": "An extra tenant break date has been added without tracking."
+          }
         ]
       }
     },
@@ -74,11 +125,26 @@
       "title": "Worked example: preparing a clean draft to send",
       "scenario": "Fee earner Hannah Okafor asks legal assistant Mateo Ruiz to send a clean draft of a consultancy agreement to the client. The working draft contains tracked changes, internal comments between Hannah and a partner, and the document properties still show the precedent's original author from another client's matter.",
       "steps": [
-        { "label": "Step 1", "md": "Mateo saves a new version in the DMS so the working draft with comments is preserved for the file." },
-        { "label": "Step 2", "md": "He confirms with Hannah that all tracked changes should be accepted, then accepts them and deletes all comments, rather than just switching to No Markup view." },
-        { "label": "Step 3", "md": "He updates all fields and the table of contents and searches for 'Error!' to catch broken cross-references." },
-        { "label": "Step 4", "md": "He runs the Document Inspector (from File, Info, Check for Issues, Inspect Document) and removes document properties and personal information, comments and revisions, and hidden text." },
-        { "label": "Step 5", "md": "He reopens the file to check it is clean, then sends it as Hannah instructed and files the sent email to the matter." }
+        {
+          "label": "Step 1",
+          "md": "Mateo saves a new version in the DMS so the working draft with comments is preserved for the file."
+        },
+        {
+          "label": "Step 2",
+          "md": "He confirms with Hannah that all tracked changes should be accepted, then accepts them and deletes all comments, rather than just switching to No Markup view."
+        },
+        {
+          "label": "Step 3",
+          "md": "He updates all fields and the table of contents and searches for 'Error!' to catch broken cross-references."
+        },
+        {
+          "label": "Step 4",
+          "md": "He runs the Document Inspector (from File, Info, Check for Issues, Inspect Document) and removes document properties and personal information, comments and revisions, and hidden text."
+        },
+        {
+          "label": "Step 5",
+          "md": "He reopens the file to check it is clean, then sends it as Hannah instructed and files the sent email to the matter."
+        }
       ],
       "takeaway": "Clean means clean in the file, not just on screen. Accept or reject changes, delete comments and inspect for metadata before a draft leaves the firm, always on a copy or new version."
     },
@@ -96,14 +162,30 @@
         "difficulty": 2,
         "format": "tf",
         "stem": "Switching Word's Track Changes display to 'No Markup' before sending a document removes the tracked changes and comments from the file.",
-        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
-        "answer": ["f"],
+        "options": [
+          {
+            "id": "t",
+            "text": "True"
+          },
+          {
+            "id": "f",
+            "text": "False"
+          }
+        ],
+        "answer": [
+          "f"
+        ],
         "explanation": "Display views only change what you see on screen. The tracked changes and comments remain in the file and the recipient can display them. You must accept or reject the changes and delete the comments, then check with the Document Inspector."
       }
     },
     {
       "type": "flashcards",
-      "cards": ["m17-f012", "m17-f013", "m17-f014", "m17-f015"]
+      "cards": [
+        "m17-f012",
+        "m17-f013",
+        "m17-f014",
+        "m17-f015"
+      ]
     },
     {
       "type": "summary",

@@ -1,0 +1,215 @@
+{
+  "id": "sim-conv-post-completion",
+  "title": "Post-completion Monday: SDLT, registration and discharges",
+  "summary": "Work a post-completion queue: rank work by the SDLT filing deadline and registration priority periods, complete a registration diary form, and close out a sale properly.",
+  "firm": "quillfield-property",
+  "module": "m13",
+  "competencies": ["deadlines", "transactions", "organisation", "communication"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Post-completion assistant, working with Ciara Brennan (Post-Completion Team Leader) and the fee earners whose matters have completed.",
+  "briefing": "Monday in the post-completion team. Three matters need attention:\n\n- **Patel purchase** of 52 Elmsleigh Road (23644-001) completed on Friday. Nothing has been done since.\n- **Whitcombe remortgage** of 18 Ashfield Drive (23702-002) completed more than three weeks ago. Its registration has not been lodged.\n- **Gallagher sale** of 7 Wycliffe Road (23950-001) completed ten days ago. The buyer's solicitors are chasing.\n\nPost-completion work runs to hard deadlines. An SDLT return must be filed, and any tax paid, **within 14 days of the effective date** (normally completion). An application to register must reach HM Land Registry **within the priority period** given by the official search, which ends at the end of the 30th working day after the search application was received. Miss either and the client or lender can be exposed.\n\nFee earners make the legal decisions. You make sure the deadlines are visible, the paperwork is complete and nothing slips.",
+  "variables": {
+    "buyerFirm": ["Corran & Pike Solicitors", "Ellery Marsh Solicitors", "Thornbury Lane Conveyancing"],
+    "bankContact": ["Redemptions Team", "Mortgage Servicing – Redemptions", "Customer Redemptions Unit"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-brennan",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:15",
+        "subject": "Your queue this week",
+        "body": "Morning,\n\nPatel, Whitcombe and Gallagher are yours. Please work out the order, fill in the registration diary form for Patel, and close out Gallagher properly. Remember that AP1s need fee earner sign-off before lodging, and SDLT returns need the client's approval of the return before we submit.\n\nPriority dates are on the official search results in each file. Don't work them out yourself from the search date.\n\nCiara\n\n**Ciara Brennan** | Post-Completion Team Leader | ext. 240",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-novak",
+        "to": "you",
+        "cc": ["p-brennan"],
+        "received": "D-1 17:40",
+        "subject": "Whitcombe 23702-002 – AP1 waiting on discharge",
+        "body": "Hi,\n\nI held the Whitcombe AP1 back because we still haven't had confirmation that the old lender has discharged its charge. Please check the priority expiry date on our search. If it's close, tell me straight away. I'll decide whether we lodge now with the discharge to follow rather than risk losing priority.\n\nEwa\n\n**Ewa Novak** | Conveyancing Executive | ext. 223",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "Conveyancing <conveyancing@buyerside.example>",
+        "to": "p-osei",
+        "cc": ["you"],
+        "received": "D+0 09:05",
+        "subject": "7 Wycliffe Road – evidence of discharge (your undertaking)",
+        "body": "Dear Kwame,\n\nWe refer to your undertaking in the completion information form to redeem the Harbourne Bank charge and send us evidence of discharge. We need this for our client's registration application. Please let us have it as a matter of urgency.\n\nYours faithfully,\n{{buyerFirm}}",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "Harbourne Bank plc <redemptions@harbournebank.example>",
+        "to": "p-osei",
+        "cc": [],
+        "received": "D-2 10:12",
+        "subject": "Redemption confirmation – R Gallagher – 7 Wycliffe Road",
+        "body": "Dear Sirs,\n\nWe confirm receipt of the redemption funds for the above account on the completion date. An electronic discharge (e-DS1) has been sent to HM Land Registry today.\n\n{{bankContact}}\nHarbourne Bank plc",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "Meera Patel <meera.patel@lindenpost.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:58",
+        "subject": "Deeds?",
+        "body": "Hello,\n\nWe're in, thank you! Could you post us the deeds to the house? Our neighbour says we don't properly own it until the Land Registry has done something. Is that right? How long will it take?\n\nMeera",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Patel – completion file note",
+        "folder": "06 Completion and accounts",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-3 13:10",
+        "author": "p-novak",
+        "body": "Completion took place today, {{date:D-3}}, at 12:55. Funds sent to the seller's solicitors; completion confirmed by phone. Transfer (TR1) and Northfold mortgage deed received and dated. Seller's solicitors undertake to discharge the existing charge and send evidence. SDLT return drafted, awaiting the clients' approval of the figures. Hand to post-completion. EN"
+      },
+      {
+        "id": "doc-2",
+        "title": "Official search with priority – result – 52 Elmsleigh Road (Patel)",
+        "folder": "06 Completion and accounts",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-6 09:30",
+        "author": "HM Land Registry",
+        "body": "Official search of whole with priority (OS1). Applicant: Quillfield Property Lawyers LLP for Northfold Building Society and Anil and Meera Patel. Search from date: per official copy. **Priority expires at midnight on {{date:D+36}}.** No adverse entries since the search from date."
+      },
+      {
+        "id": "doc-3",
+        "title": "Official search with priority – result – 18 Ashfield Drive (Whitcombe)",
+        "folder": "06 Completion and accounts",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-40 11:00",
+        "author": "HM Land Registry",
+        "body": "Official search of whole with priority (OS1). Applicant: Quillfield Property Lawyers LLP for Northfold Building Society. **Priority expires at midnight on {{date:D+2}}.** No adverse entries since the search from date."
+      },
+      {
+        "id": "doc-4",
+        "title": "Post-completion checklist – purchase (firm standard)",
+        "folder": "Firm templates",
+        "type": "checklist",
+        "version": "v5",
+        "modified": "D-180",
+        "author": "p-brennan",
+        "body": "1. Diarise the SDLT filing deadline (14 days from the effective date) and the priority expiry on the official search.\n2. Clients approve the SDLT return; submit online and pay any tax; save the SDLT5 certificate.\n3. Prepare AP1 with TR1, mortgage deed, SDLT5 and evidence of discharge of the seller's charge (or note it is to follow); fee earner signs off; lodge **well within** priority.\n4. Deal with any HM Land Registry requisitions by the date given.\n5. When registration is complete, check the register, send the clients a copy of the updated register and report to the lender in line with its instructions.\n6. Close the file when the ledger is at nil and all undertakings are discharged."
+      },
+      {
+        "id": "doc-5",
+        "title": "Client ledger – Gallagher sale 23950-001",
+        "folder": "06 Completion and accounts",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-10 16:00",
+        "author": "p-fenwick",
+        "body": "Received from buyer's solicitors on completion: £289,500.00\nPaid Harbourne Bank plc – redemption: £118,402.16\nPaid estate agent's commission (client's signed authority on file): £3,474.00\nTransfer to costs (bill issued): £1,182.00\nPaid net proceeds to client's verified account: £166,441.84\n**Balance: £0.00**"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-brennan", "title": "Post-completion team stand-up", "start": "D+0 09:30", "end": "D+0 09:45", "location": "Teams", "notes": "" },
+      { "id": "cal-2", "owner": "p-novak", "title": "Out of office – training", "start": "D+0 14:00", "end": "D+0 17:30", "location": "External", "notes": "Available until 13:45" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Patel – SDLT return and AP1", "due": "D+1", "owner": "you", "matter": "mt-patel-pur", "notes": "" },
+      { "id": "tk-2", "title": "Whitcombe – registration of new charge", "due": "D+0", "owner": "you", "matter": "mt-whitcombe-remo", "notes": "Check priority" },
+      { "id": "tk-3", "title": "Gallagher – close out sale", "due": "D+2", "owner": "you", "matter": "mt-gallagher-sale", "notes": "" },
+      { "id": "tk-4", "title": "Archive closed files from previous quarter", "due": "D+10", "owner": "you", "matter": "mt-gallagher-sale", "notes": "Low priority" }
+    ],
+    "matters": ["mt-patel-pur", "mt-whitcombe-remo", "mt-gallagher-sale"],
+    "chat": [
+      { "from": "p-osei", "at": "D+0 09:10", "text": "Can you pick up the Gallagher discharge chase? I'm on completions all morning. Harbourne emailed on {{day:D-2}}, I think." },
+      { "from": "p-yusuf", "at": "D+0 09:12", "text": "HMLR portal's working fine this morning if anyone needs to lodge." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "Order the post-completion queue",
+      "instructions": "Rank these actions from first to last for today. Use the priority expiry dates on the search results (doc-2, doc-3), the SDLT rule in the briefing and the emails.",
+      "weight": 3,
+      "mustBeTop": 1,
+      "items": [
+        { "id": "i1", "text": "Whitcombe: tell Ewa that priority expires on {{date:D+2}} and prepare the AP1 so she can decide and sign off before 13:45 today", "why": "Priority ends in two days and Ewa is out this afternoon. If priority is lost, another application could take precedence over Northfold's charge." },
+        { "id": "i2", "text": "Patel: get the clients' approval of the SDLT return and submit it (deadline {{date:D+11}})", "why": "A statutory deadline, and the AP1 cannot be lodged without the SDLT5 certificate. Starting today leaves room for delays." },
+        { "id": "i3", "text": "Gallagher: send the buyer's solicitors Harbourne's confirmation that the e-DS1 has been sent, to comply with the undertaking", "why": "Undertakings must be met promptly, and the other side needs it for their registration. The evidence is already in hand (e4), so it is quick." },
+        { "id": "i4", "text": "Patel: reply to Meera's email with a holding response and pass her ownership question to Ewa", "why": "The client deserves a same-day response, but it does not affect a deadline." },
+        { "id": "i5", "text": "Gallagher: send Rosalind her final statement and a close-out letter, then close the file", "why": "The ledger is already at nil. This is tidy-up." },
+        { "id": "i6", "text": "Archive closed files from the previous quarter", "why": "No deadline this week." }
+      ],
+      "rubric": "Scored per item by distance from the model position. The Whitcombe priority item must be first or the task is capped at 50%.",
+      "modelAnswer": "Whitcombe priority first, then Patel SDLT, then the Gallagher undertaking, then Meera's holding reply, then the Gallagher close-out, then archiving."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Patel registration diary form",
+      "instructions": "Complete the post-completion diary form for 23644-001 using doc-1, doc-2 and doc-4.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Effective date of the transaction", "options": ["{{date:D-10}} (exchange of contracts)", "{{date:D-3}} (completion)", "{{date:D+0}} (date the file reached post-completion)"], "answer": "{{date:D-3}} (completion)", "why": "For a standard purchase the effective date is normally completion (doc-1)." },
+        { "id": "f2", "label": "SDLT return deadline", "options": ["{{date:D+4}}", "{{date:D+11}}", "{{date:D+27}}"], "answer": "{{date:D+11}}", "why": "Within 14 days of the effective date: {{date:D-3}} plus 14 days." },
+        { "id": "f3", "label": "Registration priority expires", "options": ["{{date:D+11}}", "{{date:D+24}}", "{{date:D+36}}"], "answer": "{{date:D+36}}", "why": "Taken from the search result (doc-2), as Ciara instructed, not calculated." },
+        { "id": "f4", "label": "HM Land Registry application form", "options": ["AP1", "FR1", "DS1"], "answer": "AP1", "why": "AP1 registers dealings with a registered title. FR1 is for first registration. DS1 is the lender's discharge form." },
+        { "id": "f5", "label": "Documents to lodge with the application", "options": ["Contract, TA6 and completion statement", "TR1, mortgage deed, SDLT5 certificate, and evidence of discharge of the seller's charge (or a note that it is to follow)", "Mortgage offer and certificate of title"], "answer": "TR1, mortgage deed, SDLT5 certificate, and evidence of discharge of the seller's charge (or a note that it is to follow)", "why": "As listed in doc-4 step 3." },
+        { "id": "f6", "label": "Before the SDLT return is submitted", "options": ["No approval needed – submit immediately", "Clients approve the return; fee earner checks it", "Lender approves the return"], "answer": "Clients approve the return; fee earner checks it", "why": "e1 and doc-4: the clients approve their return before the firm submits it." },
+        { "id": "f7", "label": "After registration completes", "options": ["Post the original deeds to the clients", "Check the register, send the clients a copy of the updated register and report to the lender per its instructions", "Close the file immediately"], "answer": "Check the register, send the clients a copy of the updated register and report to the lender per its instructions", "why": "doc-4 step 5." }
+      ],
+      "rubric": "One mark per correct field (7). Score = proportion correct.",
+      "modelAnswer": "Effective date {{date:D-3}}. SDLT deadline {{date:D+11}}. Priority expires {{date:D+36}}. Form AP1 with TR1, mortgage deed, SDLT5 and discharge evidence. Clients approve the return first. After registration, check the register, send the clients a copy and report to the lender."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Closing out the Gallagher sale",
+      "instructions": "Rosalind Gallagher **sold** 7 Wycliffe Road. Select **every** step our firm still needs to take on this matter.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Send the buyer's solicitors Harbourne's confirmation that the e-DS1 was sent (e4), and record that the undertaking has been complied with", "correct": true, "why": "Our undertaking in the TA13 was to redeem and send evidence of discharge." },
+        { "id": "o2", "text": "Check the client ledger is at nil and every payment has a supporting authority (doc-5)", "correct": true, "why": "Required before closing. The agent's commission was paid on the client's signed authority." },
+        { "id": "o3", "text": "Send Rosalind a final completion statement and a close-out letter", "correct": true, "why": "Good practice and normal firm procedure. It confirms what happened to her money." },
+        { "id": "o4", "text": "Close the file once the undertaking is discharged and the ledger is at nil", "correct": true, "why": "doc-4 step 6." },
+        { "id": "o5", "text": "Submit an SDLT return for Rosalind", "correct": false, "why": "SDLT is the buyer's liability. Sellers do not file a return." },
+        { "id": "o6", "text": "Lodge an AP1 to register the buyer as owner", "correct": false, "why": "The buyer's solicitors register their own client." },
+        { "id": "o7", "text": "Send Rosalind a copy of the buyer's mortgage offer for her records", "correct": false, "why": "We don't hold it, and it would be the buyer's confidential information anyway." }
+      ],
+      "rubric": "Four correct options. Score = (correct picks − wrong picks) ÷ 4, floored at 0.",
+      "modelAnswer": "o1–o4. The SDLT return and the registration are the buyer's side's job."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Meera Patel asks for 'the deeds'",
+      "instructions": "How should you respond to Meera's email (e5)?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Thank her and explain that we are now applying to HM Land Registry to register the purchase. The register is kept electronically, so there are no paper deeds to send, and we'll send her a copy of the updated register when registration is complete. Tell her you've passed her ownership question to Ewa, who will reply", "correct": true, "why": "Factual information about the process is appropriate. The legal question about ownership goes to the fee earner." },
+        { "id": "o2", "text": "Tell her she is the full legal owner from completion and needn't worry", "correct": false, "why": "This is a legal answer, and an imprecise one. It is for Ewa to explain." },
+        { "id": "o3", "text": "Post her the transfer deed and mortgage deed", "correct": false, "why": "Both originals must be lodged with the registration application." },
+        { "id": "o4", "text": "Don't reply until registration is complete", "correct": false, "why": "Clients should get a prompt response, and registration can take some time." }
+      ],
+      "rubric": "Single best answer: 1 mark for o1.",
+      "modelAnswer": "o1. Give factual process information, pass the legal question to Ewa and promise a copy of the register."
+    }
+  ],
+  "debrief": "Post-completion is where quiet files go wrong. The work looks administrative, but it runs to **two hard clocks**. An SDLT return must be filed, and any tax paid, within 14 days of the effective date. A registration application must reach HM Land Registry within the priority period of the official search, which ends at the end of the 30th working day after the search was received. HMLR advises lodging well before the last day.\n\nThe Whitcombe remortgage was the trap. Holding an AP1 back while waiting for a discharge is understandable, but with priority expiring in two days and Ewa out this afternoon, the decision had to reach her this morning. Whether to lodge with the discharge to follow is her call. Making sure she can make it in time is yours.\n\nTake priority dates from the search result, not your own arithmetic, and diarise both deadlines the moment a file reaches you. On a sale, remember whose job is whose: the buyer's side pays SDLT and registers the buyer, and the seller's side must comply with its undertaking to redeem and evidence the discharge. Finally, clients like the Patels expect 'deeds'. Explaining that the register is electronic, and passing the legal question to the fee earner, is good service without giving advice."
+}

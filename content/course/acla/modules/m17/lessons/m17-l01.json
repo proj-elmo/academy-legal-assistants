@@ -8,13 +8,31 @@
   "competency": "technology",
   "preview": true,
   "keyTerms": [
-    { "term": "Practice management system (PMS)", "definition": "The firm's central matter database: clients, matters, contacts, key dates, tasks, time, templates and often accounts." },
-    { "term": "Matter number", "definition": "The unique reference the firm gives each piece of client work; almost every record in every system hangs off it." },
-    { "term": "Workflow", "definition": "An automated series of tasks, reminders and documents triggered by an event on a matter." },
-    { "term": "Client portal", "definition": "A secure online area where clients can see and exchange documents and messages about their matter." },
-    { "term": "Single source of truth", "definition": "The principle that each piece of information is kept up to date in one authoritative place, rather than in scattered copies." }
+    {
+      "term": "Practice management system (PMS)",
+      "definition": "The firm's central matter database: clients, matters, contacts, key dates, tasks, time, templates and often accounts."
+    },
+    {
+      "term": "Matter number",
+      "definition": "The unique reference the firm gives each piece of client work; almost every record in every system hangs off it."
+    },
+    {
+      "term": "Workflow",
+      "definition": "An automated series of tasks, reminders and documents triggered by an event on a matter."
+    },
+    {
+      "term": "Client portal",
+      "definition": "A secure online area where clients can see and exchange documents and messages about their matter."
+    },
+    {
+      "term": "Single source of truth",
+      "definition": "The principle that each piece of information is kept up to date in one authoritative place, rather than in scattered copies."
+    }
   ],
-  "sources": ["ncsc-small-business-guide", "sra-code-solicitors"],
+  "sources": [
+    "ncsc-small-business-guide",
+    "sra-code-solicitors"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -37,11 +55,31 @@
       "title": "The legal technology stack",
       "caption": "Work arrives at the top, is produced in the middle and is stored, billed and protected below. Select each layer for detail.",
       "nodes": [
-        { "id": "n1", "label": "Communication tools", "detail": "Outlook, Teams, telephony, client portals and dictation. Where instructions arrive and where you reply. Messages must not stay only here: they are filed to the matter." },
-        { "id": "n2", "label": "Productivity tools", "detail": "Word, Excel, PDF and e-signature software. Where documents, schedules and bundles are produced. Files are saved into the system of record, not to the desktop." },
-        { "id": "n3", "label": "Practice management system", "detail": "The matter record: client details, key dates, tasks, time, templates and the link to the accounts ledger. Examples include Clio, LEAP and Actionstep." },
-        { "id": "n4", "label": "Document management", "detail": "A DMS such as iManage or NetDocuments, or SharePoint libraries, holding versioned documents and filed emails in matter workspaces with access controls." },
-        { "id": "n5", "label": "Security and identity", "detail": "Accounts, multi-factor authentication, permissions, ethical walls, backups and audit logs. Invisible on a good day; essential on a bad one." }
+        {
+          "id": "n1",
+          "label": "Communication tools",
+          "detail": "Outlook, Teams, telephony, client portals and dictation. Where instructions arrive and where you reply. Messages must not stay only here: they are filed to the matter."
+        },
+        {
+          "id": "n2",
+          "label": "Productivity tools",
+          "detail": "Word, Excel, PDF and e-signature software. Where documents, schedules and bundles are produced. Files are saved into the system of record, not to the desktop."
+        },
+        {
+          "id": "n3",
+          "label": "Practice management system",
+          "detail": "The matter record: client details, key dates, tasks, time, templates and the link to the accounts ledger. Examples include Clio, LEAP and Actionstep."
+        },
+        {
+          "id": "n4",
+          "label": "Document management",
+          "detail": "A DMS such as iManage or NetDocuments, or SharePoint libraries, holding versioned documents and filed emails in matter workspaces with access controls."
+        },
+        {
+          "id": "n5",
+          "label": "Security and identity",
+          "detail": "Accounts, multi-factor authentication, permissions, ethical walls, backups and audit logs. Invisible on a good day; essential on a bad one."
+        }
       ]
     },
     {
@@ -59,11 +97,26 @@
       "title": "Worked example: opening a new matter",
       "scenario": "Sophie Achterberg, a legal assistant at the fictional firm Hartwell & Oduya LLP, is asked by Rahul Menon, a residential conveyancing solicitor, to open a new purchase matter for clients Grace and Tomasz Nowicki. The firm's PMS has a conveyancing purchase workflow.",
       "steps": [
-        { "label": "Step 1", "md": "Sophie searches the PMS for existing records for both clients before creating anything, to avoid duplicates and so the conflict search covers any past matters." },
-        { "label": "Step 2", "md": "She creates the matter with the correct practice area, fee earner (Rahul), supervising partner and fee arrangement, and links the estate agent and the seller's solicitors as contacts." },
-        { "label": "Step 3", "md": "Starting the purchase workflow generates a task list: identity and source of funds checks, the client care letter from a template, and searches to order. Sophie checks each automatically assigned task has the right owner." },
-        { "label": "Step 4", "md": "She invites the clients to the client portal so the signed client care letter and identity documents come back securely rather than by ordinary email." },
-        { "label": "Step 5", "md": "She records her own time against the new matter number with a clear narrative: 'Opening matter and setting up workflow'." }
+        {
+          "label": "Step 1",
+          "md": "Sophie searches the PMS for existing records for both clients before creating anything, to avoid duplicates and so the conflict search covers any past matters."
+        },
+        {
+          "label": "Step 2",
+          "md": "She creates the matter with the correct practice area, fee earner (Rahul), supervising partner and fee arrangement, and links the estate agent and the seller's solicitors as contacts."
+        },
+        {
+          "label": "Step 3",
+          "md": "Starting the purchase workflow generates a task list: identity and source of funds checks, the client care letter from a template, and searches to order. Sophie checks each automatically assigned task has the right owner."
+        },
+        {
+          "label": "Step 4",
+          "md": "She invites the clients to the client portal so the signed client care letter and identity documents come back securely rather than by ordinary email."
+        },
+        {
+          "label": "Step 5",
+          "md": "She records her own time against the new matter number with a clear narrative: 'Opening matter and setting up workflow'."
+        }
       ],
       "takeaway": "The PMS did much of the routine work, but Sophie still checked for duplicates, confirmed task owners and chose the secure channel. Automation prompts people; it does not take responsibility for them."
     },
@@ -86,12 +139,26 @@
         "format": "mcq",
         "stem": "A PMS workflow automatically creates a task 'Send client care letter' and assigns it to a fee earner who left the firm last month. What is the best response?",
         "options": [
-          { "id": "a", "text": "Leave it, because the workflow is configured centrally and must not be changed." },
-          { "id": "b", "text": "Reassign the task to the current fee earner (or ask them who should own it) and report the outdated template assignment so it can be fixed." },
-          { "id": "c", "text": "Delete the task, since the system generated it in error." },
-          { "id": "d", "text": "Complete the task yourself and send the letter without review." }
+          {
+            "id": "a",
+            "text": "Leave it, because the workflow is configured centrally and must not be changed."
+          },
+          {
+            "id": "b",
+            "text": "Delete the task, since the system generated it in error."
+          },
+          {
+            "id": "c",
+            "text": "Reassign the task to the current fee earner (or ask them who should own it) and report the outdated template assignment so it can be fixed."
+          },
+          {
+            "id": "d",
+            "text": "Complete the task yourself and send the letter without review."
+          }
         ],
-        "answer": ["b"],
+        "answer": [
+          "c"
+        ],
         "explanation": "Workflows prompt people; you still check that each task has a real, current owner. Leaving it means nobody does the task, deleting it loses the step, and sending a client care letter without fee-earner review skips a required check. Reporting the fault stops it recurring on other matters."
       }
     },
@@ -108,12 +175,30 @@
         "instructions": "Match each piece of information or task to the system that is normally its authoritative home in a firm running a PMS, a DMS and Microsoft 365.",
         "competency": "technology",
         "pairs": [
-          { "left": "The client's limitation date and assigned reminder", "right": "Practice management system key dates" },
-          { "left": "Version 4 of the draft lease", "right": "Document management system matter workspace" },
-          { "left": "Forty minutes spent preparing a completion statement", "right": "Time entry against the matter in the PMS" },
-          { "left": "An email from the other side's solicitors", "right": "Filed from Outlook to the matter in the DMS" },
-          { "left": "A quick question to a colleague about printer access", "right": "Teams chat" },
-          { "left": "Signed identity documents uploaded by a client", "right": "Client portal, then saved to the matter" }
+          {
+            "left": "The client's limitation date and assigned reminder",
+            "right": "Practice management system key dates"
+          },
+          {
+            "left": "Version 4 of the draft lease",
+            "right": "Document management system matter workspace"
+          },
+          {
+            "left": "Forty minutes spent preparing a completion statement",
+            "right": "Time entry against the matter in the PMS"
+          },
+          {
+            "left": "An email from the other side's solicitors",
+            "right": "Filed from Outlook to the matter in the DMS"
+          },
+          {
+            "left": "A quick question to a colleague about printer access",
+            "right": "Teams chat"
+          },
+          {
+            "left": "Signed identity documents uploaded by a client",
+            "right": "Client portal, then saved to the matter"
+          }
         ],
         "feedback": "Each kind of information has one authoritative home. Keeping it there, and attached to the correct matter, is what lets anyone in the team find it, secure it and bill for it."
       }
@@ -126,7 +211,12 @@
     },
     {
       "type": "flashcards",
-      "cards": ["m17-f001", "m17-f002", "m17-f003", "m17-f004"]
+      "cards": [
+        "m17-f001",
+        "m17-f002",
+        "m17-f003",
+        "m17-f004"
+      ]
     },
     {
       "type": "summary",

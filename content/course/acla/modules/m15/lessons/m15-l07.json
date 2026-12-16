@@ -1,0 +1,163 @@
+{
+  "id": "m15-l07",
+  "module": "m15",
+  "number": 7,
+  "title": "Sensitive communication and practical workflows",
+  "summary": "How to communicate with bereaved, separating and at-risk clients with care and safety, and how to run the checklists, schedules and court forms that keep private client and family matters moving.",
+  "estimatedMinutes": 27,
+  "competency": "communication",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Safe contact arrangements", "definition": "Recorded instructions on how, when and where a client at risk can be contacted safely." },
+    { "term": "Safety flag", "definition": "A prominent alert on the matter record warning everyone that special contact or disclosure rules apply." },
+    { "term": "Estate checklist", "definition": "A standard list of the tasks in an estate administration, used to track progress and make sure nothing is missed." },
+    { "term": "Form version check", "definition": "Confirming that a court or HMRC form is the latest version on gov.uk before it is completed." }
+  ],
+  "sources": ["sra-code-solicitors", "ico-special-category-data", "gov-after-a-death", "gov-probate-forms", "gov-injunction-domestic-abuse", "gov-child-arrangements"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Private client and family clients often contact the firm at moments of loss, conflict or fear. The quality of your communication can make a real difference to how they experience the process, and in domestic abuse cases it can affect their safety. At the same time, these matters depend on careful administration: long checklists, detailed schedules and court forms that must be current and correct.\n\nThis lesson brings those two strands together. It builds on the general skills in earlier modules (vulnerable clients are covered in Module 05) and applies them to the particular situations you will meet in this area."
+    },
+    {
+      "type": "text",
+      "md": "### Communicating with bereaved clients\n\nExecutors and family members dealing with an estate are often grieving, tired and overwhelmed with tasks. Good practice includes:\n\n- **Acknowledge the loss** simply and sincerely at the start of the first contact: 'I was very sorry to hear of your mother's death.' Avoid clichés and avoid saying you know how they feel.\n- **Use the deceased's name** correctly and consistently. Getting a name or title wrong in a letter is painful for families and undermines confidence.\n- **Explain terms plainly.** 'The grant of probate is the court document that confirms the executors can deal with the estate.' Avoid unexplained jargon such as 'residue' or 'PRs' in client letters.\n- **Give a realistic picture of timing** without promising dates that depend on others, such as HMRC or the Probate Service.\n- **Check who you are talking to.** The firm's clients are normally the personal representatives. Beneficiaries and other relatives may ask for information they are not entitled to, or which the executors have not agreed to share. Take a message and refer to the fee earner rather than disclosing details.\n\nBe alert to emotional triggers in routine correspondence. Standard letters to institutions should not be copied to grieving relatives without thought, and the deceased's post may continue to arrive at the family home: suggest a redirection where appropriate."
+    },
+    {
+      "type": "text",
+      "md": "### Communicating with separating clients\n\nClients going through divorce or separation may be angry, distressed or anxious about their children and their finances. They may want you to agree that the other party is behaving badly, or ask what you think they will 'get'. Stay professional and neutral:\n\n- Listen, acknowledge their feelings, and record accurately what they tell you.\n- Do not comment on the other party, predict outcomes or give views on what is fair. Those questions go to the solicitor.\n- Be careful with tone in writing. Anything you write may be read at a difficult moment, and some correspondence may later be seen by the other party or the court.\n- Never contact the other party directly unless the solicitor has instructed you to and it is appropriate. If they are represented, communication normally goes through their solicitors."
+    },
+    {
+      "type": "text",
+      "md": "### Keeping clients safe: domestic abuse\n\nWhere a client is or may be at risk of domestic abuse, the way the firm contacts them can put them in danger. An abusive partner may open post, read emails, check phone call logs or listen to voicemails. Before any contact:\n\n- **Agree safe contact methods** at the outset: which phone number, whether texts or voicemails are safe, whether email is private, and the best times to call. Record these as **safe contact arrangements**.\n- **Never send letters to a shared address** without first checking with the client that it is safe. A letter headed with a family law firm's name can itself trigger danger.\n- **Check email addresses carefully.** Some clients use shared family accounts or devices. Use the address the client confirmed as safe.\n- **Do not leave detailed voicemails** unless the client has agreed. If you must leave one, give only your first name and a neutral reason for the call, as agreed with the client.\n- **Agree what to do if the client cannot talk**: for example, a phrase they will use if someone walks in, and how you will end the call neutrally.\n- **Flag the file** so that everyone, including receptionists and accounts staff, follows the arrangements. Invoices and payment requests are common culprits.\n\nInformation about domestic abuse, health and children is often **special category data** or otherwise highly sensitive. Share it only with those who need it and follow your firm's data protection procedures."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The default address trap",
+      "md": "Case management systems often generate letters to the address held on the client record. If a client has moved to a refuge or a friend's home, or has asked for no post at all, make sure the address on the record is changed or suppressed as your firm's system allows, and that a clear safety flag appears whenever the matter is opened. Do not rely on remembering."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m15-a09",
+        "kind": "branching",
+        "title": "Calling a client with a safety flag",
+        "instructions": "The matter for Mrs Sana Iqbal carries a safety flag: call her mobile only, between 10 am and 12 noon, and do not leave voicemails. The solicitor asks you to call her to arrange a meeting. Choose your responses.",
+        "competency": "communication",
+        "start": "s1",
+        "nodes": {
+          "s1": { "speaker": "Narrator", "text": "It is 10:20 am. You call the mobile number on the safety flag. A man answers: 'Hello, who's this?'", "choices": [
+            { "text": "'Sorry, I think I may have the wrong number.' End the call politely and note it on the file.", "next": "s2", "score": 2, "feedback": "Good. You disclosed nothing, and a neutral explanation avoids raising suspicion." },
+            { "text": "'This is Westbrook Family Law calling for Mrs Iqbal about her case.'", "next": "s3", "score": 0, "feedback": "This discloses the firm and the existence of a family case to someone who may be the person she needs protection from." },
+            { "text": "'Is Sana there? It's about an appointment.'", "next": "s4", "score": 1, "feedback": "Better than naming the firm, but asking for her and mentioning an appointment still reveals more than necessary." }
+          ] },
+          "s2": { "speaker": "Narrator", "text": "You make a file note. What next?", "choices": [
+            { "text": "Tell the solicitor straight away that an unknown man answered the safe number, and do not call again until the solicitor decides how to proceed.", "next": "end-good", "score": 2, "feedback": "Right. The safe contact arrangement may be compromised, which is a matter for the solicitor." },
+            { "text": "Send Mrs Iqbal a text saying 'Please call your solicitor urgently'.", "next": "end-mixed", "score": 0, "feedback": "A text from or about a solicitor could be seen by the man who answered. Escalate instead." }
+          ] },
+          "s3": { "speaker": "Man", "text": "'Her case? What case? Put me through to whoever is dealing with it.'", "choices": [
+            { "text": "'I'm sorry, I can't discuss anything. Goodbye.' Then report what happened to the solicitor immediately.", "next": "end-mixed", "score": 1, "feedback": "Ending the call and reporting at once is the right recovery, but the earlier disclosure may already have caused harm." },
+            { "text": "Transfer him to the solicitor so they can explain.", "next": "end-bad", "score": 0, "feedback": "Never put a third party through on a safety-flagged matter. The solicitor must decide how to respond to a possible risk." }
+          ] },
+          "s4": { "speaker": "Man", "text": "'She's busy. What appointment? I'll pass it on.'", "choices": [
+            { "text": "'No problem, I'll try another time. Thank you.' End the call and report to the solicitor.", "next": "end-mixed", "score": 1, "feedback": "Good recovery: nothing further disclosed and the solicitor is told." },
+            { "text": "'It's at our office on Friday at 2 pm.'", "next": "end-bad", "score": 0, "feedback": "This tells a possibly abusive person where the client will be and when." }
+          ] },
+          "end-good": { "text": "The solicitor contacts Mrs Iqbal through a backup route she had agreed. She confirms her husband had taken her phone. A new safe number is recorded and the meeting is arranged safely.", "end": true },
+          "end-mixed": { "text": "The solicitor is informed and takes steps, but some information may have reached the wrong person. Review the safe contact arrangements on the file.", "end": true },
+          "end-bad": { "text": "Information about the client's legal matter has been disclosed to a third party who may pose a risk to her. This would be escalated as a serious incident and could put the client in danger.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Workflow tools: checklists and schedules\n\nPrivate client and family teams rely on standard tools to keep complex matters under control:\n\n- **Estate checklists** list every task in an administration: obtaining the death certificate and will, onboarding the personal representatives, each institution letter, the IHT position, the probate application, the statutory notices, the accounts and distribution. Each task has a date started, date completed and the person responsible.\n- **Schedules of assets and liabilities** (Lesson 2) record each item with its value, source document and status. In family finance matters, a similar **schedule of assets** summarises both parties' disclosed property, savings, pensions and debts for the solicitor.\n- **Key dates lists** record diary dates: the 20-week and 43-day divorce dates, hearing dates, the end of a section 27 claims period, and the date six months after a grant.\n\n### Court and HMRC forms\n\nForms for probate, divorce, financial remedy, children and domestic abuse cases are published on **gov.uk**, and many processes are now online through HMCTS services. Forms are revised regularly. Before completing any form, download it fresh from gov.uk or confirm that your firm's precedent is the current version (the version date is usually printed on the form). Never adapt an old completed form from another file: outdated versions may be rejected and old client data can be carried across by mistake."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the first letter to a bereaved executor",
+      "scenario": "Mr Kofi Asante's father, Samuel, has died. Kofi is the sole executor and has asked the firm to deal with the estate. The fee earner, Joanna Clarke, asks you to draft the first letter confirming instructions and asking for documents.",
+      "steps": [
+        { "label": "Step 1", "md": "Open with a brief, sincere acknowledgement: 'I was very sorry to learn of the death of your father, Mr Samuel Asante.'" },
+        { "label": "Step 2", "md": "Explain in plain English what happens next, for example that the firm will contact the banks and other organisations to find out what the estate holds, before applying for the court document that confirms Kofi's authority as executor." },
+        { "label": "Step 3", "md": "List the documents needed in a short numbered list: death certificate, any bank statements, pension and insurance details, and recent bills." },
+        { "label": "Step 4", "md": "Explain how Kofi can contact the team and who to ask for. Avoid promising a timescale for the grant; say that you will update him as each stage completes." },
+        { "label": "Step 5", "md": "Pass the draft to Joanna for approval. Check the name spellings against the death certificate before it is sent." }
+      ],
+      "takeaway": "A short, warm and clear first letter sets the tone for the whole matter and reduces anxious follow-up calls."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m15-a10",
+        "kind": "email-compose",
+        "title": "Update a grieving executor",
+        "instructions": "Build an email to the executor by choosing the best option for each part.",
+        "competency": "communication",
+        "brief": "You support **Joanna Clarke** on the estate of the late **Mr Samuel Asante**. His son and executor, **Kofi Asante**, has emailed asking 'when will this be over?' and mentioning he is finding the paperwork hard. Joanna asks you to reply with a short update: all the bank values are in, the probate application will be submitted this week once Kofi approves the draft, and Joanna will call him on Thursday to talk through the next steps.",
+        "parts": [
+          { "label": "Subject", "options": [
+            { "text": "Estate of Mr Samuel Asante: update and next steps", "correct": true, "why": "Clear and respectful, using the deceased's full name." },
+            { "text": "RE: Asante probate PA app + IHT", "correct": false, "why": "Abbreviations and jargon are unhelpful to a lay client who is struggling." },
+            { "text": "URGENT: action needed", "correct": false, "why": "Creates alarm unnecessarily." }
+          ] },
+          { "label": "Opening", "options": [
+            { "text": "Dear Kofi, thank you for your email. I am sorry this is such a difficult time, and I hope this update helps.", "correct": true, "why": "Acknowledges his feelings briefly and moves to helpful information." },
+            { "text": "Dear Mr Asante, as previously advised, estates take time.", "correct": false, "why": "Sounds defensive and dismissive." },
+            { "text": "Hi Kofi, don't worry, it'll be over before you know it!", "correct": false, "why": "Overly casual and makes an unrealistic promise." }
+          ] },
+          { "label": "Key content", "multi": true, "options": [
+            { "text": "We now have the values from all of your father's banks.", "correct": true, "why": "Concrete progress, in plain English." },
+            { "text": "The application to the court for the document confirming your authority as executor is ready for your approval, and we aim to submit it this week once you approve it.", "correct": true, "why": "Explains the grant without jargon and states the next action." },
+            { "text": "You will definitely have the grant within four weeks.", "correct": false, "why": "Timing depends on the Probate Service; do not promise dates." },
+            { "text": "Joanna will call you on Thursday to talk through the next steps.", "correct": true, "why": "Gives a personal point of contact and reassurance." },
+            { "text": "Your sister has been asking about her share and we told her the figures.", "correct": false, "why": "Disclosing estate information to a beneficiary without the executor's agreement is inappropriate, and this would alarm the client." }
+          ] },
+          { "label": "Close", "options": [
+            { "text": "Please do contact me if you have any questions before then. Kind regards, Nadia Brooks, Legal Assistant to Joanna Clarke", "correct": true, "why": "Warm, professional and clear about your role." },
+            { "text": "Regards", "correct": false, "why": "Too abrupt in the circumstances and gives no route for questions." }
+          ] }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m15-l07-c1",
+        "competency": "communication",
+        "difficulty": 3,
+        "format": "mcq",
+        "stem": "A family client, Ms Erin Doyle, has a safety flag stating 'No post to home address; email only to the address on the flag'. The accounts team asks you to confirm her address so they can post an invoice. What should you do?",
+        "options": [
+          { "id": "a", "text": "Give accounts the home address on the client record, as invoices are not about the case." },
+          { "id": "b", "text": "Tell accounts about the safety flag and that the invoice must go only by email to the flagged address, then make sure the record prevents posting." },
+          { "id": "c", "text": "Post the invoice in a plain envelope without the firm's name." },
+          { "id": "d", "text": "Hold the invoice indefinitely so nothing is sent." }
+        ],
+        "answer": ["b"],
+        "explanation": "Safe contact arrangements apply to every communication, including invoices, and a plain envelope still risks being opened. The right step is to follow the flag and make sure accounts and the system respect it. Holding the invoice indefinitely does not solve the problem and may cause other difficulties; if unsure, check with the solicitor."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to involve the solicitor",
+      "md": "Escalate when a bereaved relative who is not the client asks for information; when a separating client asks what they should do or what they will get; when anyone other than the client answers a safe contact number; when a client discloses a risk to themselves or a child; and whenever you are unsure whether a contact method is safe. Escalating early is always better than an uncomfortable conversation later."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m15-f026"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "With bereaved clients: acknowledge the loss, use names correctly, explain terms plainly, avoid promising dates, and remember that the clients are normally the personal representatives.",
+        "With separating clients: stay neutral, record accurately, never predict outcomes, and do not contact the other party unless instructed.",
+        "Where there is a risk of domestic abuse, agree and record safe contact arrangements, never post to a shared address without checking, avoid detailed voicemails, and flag the file for everyone, including accounts.",
+        "Use estate checklists, schedules and key dates lists to control complex matters.",
+        "Always use the current version of court and HMRC forms from gov.uk, and escalate any doubt to the solicitor."
+      ]
+    }
+  ]
+}

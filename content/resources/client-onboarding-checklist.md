@@ -1,4 +1,5 @@
 ---
+
 title: Client onboarding checklist
 summary: A step-by-step checklist for the administrative side of taking on a new client, from first enquiry to the engagement letter being signed.
 module: m06

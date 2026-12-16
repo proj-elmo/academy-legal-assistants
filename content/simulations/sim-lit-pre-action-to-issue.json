@@ -1,0 +1,203 @@
+{
+  "id": "sim-lit-pre-action-to-issue",
+  "title": "Before the claim: protocol letters and the issue pack",
+  "summary": "Check a draft Letter of Claim against the Professional Negligence Pre-Action Protocol, put the protocol steps in order, build a claim issue pack for a debt claim and spot a limitation warning sign.",
+  "firm": "halberd-row",
+  "module": "m11",
+  "competencies": ["disputes", "documents", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Litigation assistant supporting Marcus Lindqvist (Partner) and Sophie Harlow (Associate) on professional negligence, and Daniel Mwangi (Associate) on commercial claims.",
+  "briefing": "Two matters need you today, both before proceedings have started.\n\n**Sable & Finch Interiors Ltd v Gresham Tull LLP** (24044-0002) is a potential claim against the client's former accountants. Sophie has drafted the Letter of Claim under the **Pre-Action Protocol for Professional Negligence** and wants it checked against the protocol before Marcus approves it.\n\n**Corvane Logistics Ltd v Tarnbrook Freight Ltd** (24017-0004) is a business-to-business debt claim. A letter before claim was sent under the **Practice Direction – Pre-Action Conduct and Protocols** and there has been no substantive reply. Daniel wants the issue pack ready for his review.\n\nYou are not deciding whether claims should be brought or when. You are making sure the paperwork is complete and that the fee earners hear about any risk in time.",
+  "variables": {
+    "tarnbrookContact": ["Graham Whitby", "Sunita Kaur", "Leon Marsh"],
+    "gtPartner": ["Philip Gresham", "Andrea Tull"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-harlow",
+        "to": "you",
+        "cc": ["p-lindqvist"],
+        "received": "D+0 08:30",
+        "subject": "Sable & Finch (24044-0002) – draft Letter of Claim – protocol check",
+        "body": "Hi,\n\nMy draft Letter of Claim to Gresham Tull is attached. Before it goes to Marcus, please check it against paragraph 6.2 of the Professional Negligence Pre-Action Protocol (the protocol extract is in Know-how). List anything the protocol says a Letter of Claim should cover that my draft doesn't. I'll do the drafting.\n\nSophie\n\n**Sophie Harlow** | Associate | Halberd Row LLP\next. 222 | s.harlow@halberdrow.example",
+        "attachments": ["doc-1", "doc-2"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Jonah Sable <jonah@sablefinch.example>",
+        "to": "p-harlow",
+        "cc": ["you"],
+        "received": "D+0 07:15",
+        "subject": "Accounts – some dates for you",
+        "body": "Hi Sophie,\n\nYou asked for the key dates. The accounts that Gresham Tull prepared, with the tax mistake, were signed off at our board meeting on {{date:D-2150}}. The HMRC enquiry letter came much later, last spring.\n\nNo rush on our side. I'm away skiing from {{day:D+4}} for a week anyway.\n\nJonah Sable\nManaging Director, Sable & Finch Interiors Ltd"
+      },
+      {
+        "id": "e3",
+        "from": "p-mwangi",
+        "to": "you",
+        "received": "D+0 09:05",
+        "subject": "Corvane v Tarnbrook (24017-0004) – issue pack",
+        "body": "Hi,\n\nThe response period in our letter before claim has passed and Tarnbrook has only sent a holding email. The client has instructed us to issue. Please put together the issue pack for my review by {{day:D+1}} 12:00. The draft particulars are in the folder; I'll settle them. Don't file anything. I'll sign off and file once I've checked it all.\n\nDaniel\n\n**Daniel Mwangi** | Associate | Halberd Row LLP\next. 221",
+        "attachments": ["doc-3", "doc-4"]
+      },
+      {
+        "id": "e4",
+        "from": "{{tarnbrookContact}} <finance@tarnbrookfreight.example>",
+        "to": "p-mwangi",
+        "received": "D-6 16:20",
+        "subject": "WITHOUT PREJUDICE – Corvane invoices",
+        "body": "Without prejudice\n\nDaniel,\n\nWe accept some of the invoices are due but dispute the storage surcharges. Could we pay the undisputed part in instalments? Please don't issue anything while we look at it.\n\n{{tarnbrookContact}}\nFinancial Controller, Tarnbrook Freight Ltd"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Draft Letter of Claim – Gresham Tull LLP",
+        "folder": "Drafts",
+        "type": "letter",
+        "version": "v2",
+        "modified": "D-1 18:40",
+        "author": "p-harlow",
+        "body": "**DRAFT – NOT FOR SENDING**\n\nFor the attention of {{gtPartner}}, Gresham Tull LLP\n\n**Letter of Claim under the Pre-Action Protocol for Professional Negligence**\n\n**Our client: Sable & Finch Interiors Ltd**\n\n1. **Parties.** We act for Sable & Finch Interiors Ltd. Your firm acted as its accountants under an engagement letter. No other parties are involved.\n2. **Background.** Your firm prepared the company's statutory accounts and corporation tax computations. Those accounts treated a large design-fee receipt as capital rather than income.\n3. **Allegations.** A reasonably competent accountant would have treated the receipt as income and advised the board accordingly. HMRC has since opened an enquiry.\n4. **Causation.** As a result, the company faces a tax liability, interest and the costs of the enquiry, none of which it would have incurred if the accounts had been prepared correctly.\n5. **Documents.** Please provide your complete working papers and correspondence file for the relevant year.\n\nWe look forward to your Letter of Acknowledgment within 21 days.\n\nHalberd Row LLP"
+      },
+      {
+        "id": "doc-2",
+        "title": "Know-how: Pre-Action Protocol for Professional Negligence – extract and timeline",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-120 10:00",
+        "author": "p-lindqvist",
+        "body": "Source: Pre-Action Protocol for Professional Negligence (justice.gov.uk). Always check the current text.\n\n- **Para 4.1:** the protocol does not change statutory time limits. If limitation is close, the parties may agree a standstill, or the claimant may issue and ask the court to stay proceedings.\n- **Para 5:** the claimant is encouraged to send a Preliminary Notice once a claim seems reasonably likely, asking the professional to inform its insurers. It should be acknowledged within 21 days.\n- **Para 6.2:** the Letter of Claim should cover: (a) any other parties involved; (b) a clear chronological summary, with key dates, of the facts, enclosing key documents; (c) reasonable requests for documents; (d) the allegations and what should have been done; (e) how the error caused the loss; (f) an estimate of the financial loss and how it is calculated; (g) whether an expert has been appointed; (h) a request that the letter be forwarded to insurers; (i) whether adjudication or another form of ADR is proposed.\n- **Para 7.1:** Letter of Acknowledgment within 21 days of receipt.\n- **Paras 8.2 and 9.1:** the professional has three months from the date of the Letter of Acknowledgment to investigate and send a Letter of Response and/or a Letter of Settlement, unless an extension is agreed.\n- **Para 9.4:** the parties should aim to conclude negotiations within 6 months of the date of the Letter of Acknowledgment. If they have not, they should agree within 14 days whether to extend; failing that, the claimant may issue proceedings.\n- **Para 12:** court proceedings should be a last resort; the parties should consider ADR."
+      },
+      {
+        "id": "doc-3",
+        "title": "Letter before claim – Corvane v Tarnbrook (sent)",
+        "folder": "Correspondence",
+        "type": "letter",
+        "version": "FINAL",
+        "modified": "D-40 11:00",
+        "author": "p-mwangi",
+        "body": "**Letter before claim**\n\nDear Sirs\n\nWe act for Corvane Logistics Ltd. Your company owes our client for warehousing and freight services under the Services Agreement, as shown in the enclosed schedule of 11 unpaid invoices. Copies of the invoices and the agreement are enclosed.\n\nIn accordance with the Practice Direction – Pre-Action Conduct and Protocols, please respond within 14 days, stating whether you accept the claim and, if not, why not. We also invite you to consider alternative dispute resolution. If we do not hear from you, our client may issue proceedings without further notice, which may increase your liability for costs.\n\nYours faithfully\n\nHalberd Row LLP\n\n(Proof of delivery: tracked delivery confirmation and email delivery receipt on file.)"
+      },
+      {
+        "id": "doc-4",
+        "title": "Draft Particulars of Claim – Corvane v Tarnbrook",
+        "folder": "Drafts",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-2 17:00",
+        "author": "p-nakamura",
+        "body": "**PARTICULARS OF CLAIM (draft)**\n\n1. The Claimant provides warehousing and freight services. The Defendant is a freight forwarder.\n2. By a Services Agreement the Claimant agreed to provide storage and onward freight services to the Defendant at the rates in Schedule 2.\n3. The Claimant rendered the invoices listed in the Schedule to these Particulars. Each was payable within 30 days. None has been paid.\n4. The Claimant claims the sums due and interest [basis to be confirmed by Daniel Mwangi].\n\n**Statement of truth** – to be completed in the form required by Practice Direction 22 and signed by the Claimant or its legal representative once the particulars are settled."
+      },
+      {
+        "id": "doc-5",
+        "title": "Attendance note – call with Jonah Sable",
+        "folder": "Privileged – internal",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-14 15:20",
+        "author": "p-harlow",
+        "body": "Jonah Sable called. HMRC enquiry has led to an assessment. He believes Gresham Tull got the treatment of the design-fee receipt wrong. Asked him for key dates and documents. Not yet discussed limitation in detail; need the date the accounts were signed off and the date the tax return was filed."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-lindqvist", "title": "Marcus – in court (other matter)", "start": "D+0 10:30", "end": "D+0 16:00", "location": "Rolls Building", "notes": "Reachable at lunch adjournment by phone or email." },
+      { "id": "cal-2", "owner": "p-harlow", "title": "Sophie – client meeting (Ormsby)", "start": "D+0 11:00", "end": "D+0 12:30", "location": "Meeting room 2" },
+      { "id": "cal-3", "owner": "p-mwangi", "title": "Daniel – review Tarnbrook issue pack", "start": "D+1 12:00", "end": "D+1 13:00", "location": "Desk" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Protocol check of draft Letter of Claim", "due": "D+0", "owner": "you", "matter": "mt-4" },
+      { "id": "tk-2", "title": "Issue pack for Daniel's review", "due": "D+1", "owner": "you", "matter": "mt-2" },
+      { "id": "tk-3", "title": "Obtain key dates from client (accounts sign-off, tax return filing)", "due": "D+0", "owner": "p-harlow", "matter": "mt-4", "notes": "From attendance note D-14." }
+    ],
+    "matters": ["mt-4", "mt-2"],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 09:20", "text": "For the Tarnbrook pack, shall I sign a certificate of service now so it's ready? Saves time later." },
+      { "from": "p-fairweather", "at": "D+0 09:40", "text": "FYI Marcus is in court all day but checks email at lunch." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "What is missing from the Letter of Claim?",
+      "instructions": "Compare Sophie's draft (doc-1) with paragraph 6.2 of the protocol (summarised in doc-2). Select every item the protocol says a Letter of Claim should cover that the draft **does not** cover.",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "A clear chronological summary with key dates, enclosing key documents", "correct": true, "why": "The draft gives background but no dates and no enclosures, for example the engagement letter, the accounts and the HMRC correspondence (para 6.2(b))." },
+        { "id": "o2", "text": "An estimate of the financial loss and how it is calculated", "correct": true, "why": "Paragraph 4 lists the heads of loss but gives no figure and no calculation (para 6.2(f))." },
+        { "id": "o3", "text": "Whether an expert has been appointed", "correct": true, "why": "The draft is silent on experts (para 6.2(g)). In an accountancy negligence claim this matters to the professional's investigation." },
+        { "id": "o4", "text": "A request that the letter be forwarded to the professional's insurers", "correct": true, "why": "Missing (para 6.2(h)). Insurers usually handle the response, so this request matters in practice." },
+        { "id": "o5", "text": "Whether adjudication or another form of ADR is proposed", "correct": true, "why": "Missing (para 6.2(i)). Paragraph 12 of the protocol treats proceedings as a last resort." },
+        { "id": "o6", "text": "The identity of any other parties involved", "correct": false, "why": "Covered: paragraph 1 says no other parties are involved." },
+        { "id": "o7", "text": "The allegations against the professional", "correct": false, "why": "Covered in paragraph 3 of the draft." },
+        { "id": "o8", "text": "Reasonable requests for documents", "correct": false, "why": "Covered in paragraph 5 of the draft (working papers and correspondence file)." },
+        { "id": "o9", "text": "A sealed copy of the claim form", "correct": false, "why": "No claim has been issued. A Letter of Claim comes before proceedings." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 5, floored at 0. Five items from para 6.2 are missing: chronology with key dates and documents, loss estimate and calculation, expert, insurers, ADR/adjudication.",
+      "modelAnswer": "Missing: (b) chronology with key dates and enclosures, (f) loss estimate with calculation, (g) expert, (h) forward to insurers, (i) adjudication/ADR. Covered: other parties, allegations, causation, document requests. Report these to Sophie as a list keyed to the protocol paragraph numbers, so she can add them quickly. Do not redraft the letter yourself."
+    },
+    {
+      "id": "t2",
+      "kind": "sequence",
+      "title": "Put the protocol steps in order",
+      "instructions": "Sophie wants a simple timeline for the client. Using doc-2, put the steps of the Professional Negligence Pre-Action Protocol in order.",
+      "weight": 3,
+      "items": [
+        { "id": "s1", "text": "Claimant sends a Preliminary Notice asking the professional to inform its insurers" },
+        { "id": "s2", "text": "Professional acknowledges the Preliminary Notice within 21 days" },
+        { "id": "s3", "text": "Claimant sends the detailed Letter of Claim" },
+        { "id": "s4", "text": "Professional sends a Letter of Acknowledgment within 21 days of receipt" },
+        { "id": "s5", "text": "Professional investigates: three months from the date of the Letter of Acknowledgment, unless extended by agreement" },
+        { "id": "s6", "text": "Professional sends a Letter of Response and/or Letter of Settlement" },
+        { "id": "s7", "text": "Parties negotiate and consider ADR, aiming to conclude within 6 months of the Letter of Acknowledgment" },
+        { "id": "s8", "text": "If not resolved, parties agree within 14 days whether to extend; failing that, the claimant may issue proceedings" }
+      ],
+      "rubric": "Score = longest correctly ordered subsequence / 8.",
+      "modelAnswer": "Preliminary Notice, acknowledgment (21 days), Letter of Claim, Letter of Acknowledgment (21 days), investigation (three months), Letter of Response/Settlement, negotiation and ADR (aim: 6 months from the Letter of Acknowledgment), then agree an extension or issue. Remember protocol paragraph 4.1: the protocol does **not** stop time running for limitation. If limitation is close, the fee earner may need a standstill agreement or a protective issue followed by a stay."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Build the issue pack for Corvane v Tarnbrook",
+      "instructions": "Daniel wants the issue pack ready for his review (e3). Select everything that **should** be in the pack or on its checklist at this stage. Leave out anything that is premature or must not be filed.",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Claim form (N1) completed from the file, for Daniel to check", "correct": true, "why": "The claim form starts Part 7 proceedings. You prepare it; Daniel checks and approves." },
+        { "id": "o2", "text": "Particulars of Claim (doc-4) flagged for Daniel to settle, with a statement of truth in the Practice Direction 22 form", "correct": true, "why": "Daniel will settle the draft. The statement of truth must be in the PD 22 wording and signed by the right person once the particulars are final." },
+        { "id": "o3", "text": "Copies of the Services Agreement and the 11 invoices relied on", "correct": true, "why": "The documents the claim is based on. Daniel will decide which are annexed to the particulars." },
+        { "id": "o4", "text": "The letter before claim, proof of delivery and Tarnbrook's holding email, to show pre-action compliance", "correct": true, "why": "Daniel needs these to confirm the Practice Direction on pre-action conduct has been followed. The court can take non-compliance into account on costs." },
+        { "id": "o5", "text": "Note to check the current issue fee on gov.uk and arrange payment", "correct": true, "why": "Court fees change. Never copy a figure from an old file." },
+        { "id": "o6", "text": "Response pack (forms for admitting, defending and acknowledging the claim) to go with the particulars when served", "correct": true, "why": "CPR 7.8 requires these forms to accompany the particulars of claim when they are served on the defendant." },
+        { "id": "o7", "text": "Holding diary entry: once the claim is issued, Daniel to confirm the CPR 7.5 service deadline (step required before midnight on the calendar day four months after issue)", "correct": true, "why": "The deadline runs from the date of issue, which is not known yet. Set a holding task so the date is diarised as soon as the sealed claim form arrives." },
+        { "id": "o8", "text": "Certificate of service, signed now to save time", "correct": false, "why": "A certificate of service records service that has actually happened. Signing one before issue, let alone before service, would be untrue. Ellen's suggestion in chat should be politely declined." },
+        { "id": "o9", "text": "Tarnbrook's without prejudice email (e4), to show the court they admit part of the debt", "correct": false, "why": "Without prejudice correspondence is not put before the court on the merits. Flag the instalment proposal to Daniel, but do not put it in a filing pack." },
+        { "id": "o10", "text": "A request for default judgment, to file with the claim form", "correct": false, "why": "Default judgment is only possible after the defendant fails to respond within the time allowed after service. Preparing it now is premature." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 7, floored at 0. Seven correct items, three traps (premature certificate of service, WP email, premature default judgment).",
+      "modelAnswer": "Include o1 to o7. Exclude the certificate of service (untrue if signed now), the WP email (must not go to court) and a default judgment request (premature). Mention Tarnbrook's WP instalment proposal to Daniel separately. Whether to hold off issuing is his decision and the client's, not yours."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Jonah Sable's dates",
+      "instructions": "Read Jonah Sable's email (e2), the attendance note (doc-5) and paragraph 4.1 of the protocol (doc-2). The accounts were signed off on {{date:D-2150}}, nearly six years ago. Marcus is in court and Sophie is in a client meeting until 12:30. What do you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Nothing yet. Jonah says there is no rush, and the protocol gives Gresham Tull three months to respond anyway.", "correct": false, "why": "The protocol does not stop time running for limitation (para 4.1). The client's 'no rush' is not a legal view. This is exactly the risk the fee earner must assess." },
+        { "id": "o2", "text": "Reply to Jonah that the claim is probably time-barred and he should consider whether it is worth pursuing.", "correct": false, "why": "That is legal advice, and it may well be wrong, because limitation in negligence claims can turn on several dates and rules. Only the fee earner advises." },
+        { "id": "o3", "text": "Email Marcus and Sophie now, marked urgent: the sign-off date from e2, that it is close to six years ago, protocol para 4.1, and that Jonah is away from {{day:D+4}}. Ask Grace to make sure Marcus sees it at the lunch adjournment. Make a note on the file.", "correct": true, "why": "This gets a possible limitation risk to the people who can act (standstill agreement or protective issue) while there is still time, including time to take instructions before the client goes away." },
+        { "id": "o4", "text": "Calculate the six-year date yourself and put it in the diary as the limitation date.", "correct": false, "why": "Limitation is a legal judgement that can depend on several dates and rules. A wrong date entered with apparent authority is dangerous. Flag it and let the fee earner confirm what is diarised." }
+      ],
+      "rubric": "Full marks for o3 only. The judgement point: a possible limitation issue is always escalated immediately, in writing, to the supervising fee earner and partner, with the source of the dates. Support staff do not calculate limitation or advise the client about it.",
+      "modelAnswer": "**o3.** A missed limitation period is one of the most serious risks in litigation and a common source of negligence claims against law firms. Your job is to notice the warning sign (a date close to six years ago in a claim that has not yet been issued) and make sure the fee earner knows the same day, by a route they will actually see while in court."
+    }
+  ],
+  "debrief": "Pre-action work is where claims are won or lost before anyone goes near a court. An experienced litigation assistant uses the protocol as a **checklist**. Paragraph 6.2 of the Professional Negligence Protocol lists what a Letter of Claim should contain, and a draft can be checked against it line by line. Sophie's draft had the allegations and the causation, but no chronology, loss figure, expert position, insurer request or ADR proposal.\n\nThe issue pack is about completeness and honesty. Everything the fee earner needs to check is in one place: claim form, particulars with a PD 22 statement of truth, the contract and invoices, and evidence of pre-action compliance. It also flags what comes next: a response pack to accompany the particulars, a current fee from gov.uk, and a holding diary entry for the CPR 7.5 service deadline. Nothing goes in that is untrue (a pre-signed certificate of service) or must not be filed (without prejudice correspondence).\n\nThe most important moment was a date in a client's email. Accounts signed off nearly six years ago, in a claim not yet issued, is a limitation warning sign. The protocol does not stop the clock. You don't calculate it and you don't advise on it. You escalate it that day, in writing, by a route the partner will see between court sessions."
+}

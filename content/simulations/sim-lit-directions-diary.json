@@ -1,0 +1,194 @@
+{
+  "id": "sim-lit-directions-diary",
+  "title": "From order to diary: directions in Kestrel Ridge v Amberline",
+  "summary": "Diarise the directions from a sealed costs and case management order, find the errors in a colleague's draft entries, schedule the follow-up and escalate a deadline clash.",
+  "firm": "halberd-row",
+  "module": "m09",
+  "competencies": ["deadlines", "disputes", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Litigation assistant in the commercial disputes team, supporting Rehana Chaudhry (Senior Associate) and Folasade Adeyemi (supervising Senior Partner).",
+  "briefing": "The sealed order from the costs and case management conference (CCMC) in **Kestrel Ridge Foods Ltd v Amberline Packaging Ltd** (matter 24058-0001) arrived this morning. We act for the Claimant.\n\nEllen Nakamura, the trainee, has made a first pass at the diary entries. Under the firm's two-key rule, every court deadline goes into **both** the matter diary and the central key dates diary, with 7-day and 2-day warnings, and a second person checks it the same day.\n\nRehana has asked you to:\n\n- complete the key diary entry for exchange of witness statements;\n- check Ellen's draft entries;\n- book the follow-up meetings;\n- tell her about anything that puts a deadline at risk.\n\nThe order states every date you need except one. Do not calculate dates yourself. Where the order does not give a date, flag it.",
+  "variables": {
+    "oppContact": ["Martin Achebe", "Sarah Whitlock", "Joel Haddad"],
+    "expertName": ["Dr Frances Lowe", "Dr Arun Mehra"],
+    "trialEstimate": ["4 days", "5 days"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-chaudhry",
+        "to": "you",
+        "cc": ["p-nakamura"],
+        "received": "D+0 08:26",
+        "subject": "Kestrel v Amberline (24058-0001) – CCMC order – diary please",
+        "body": "Hi,\n\nSealed CCMC order attached. Ellen has drafted the diary entries (in the Diary folder). Please check them against the order, complete the witness statement entry properly, and book the follow-ups.\n\nI'm on a call with counsel 15:00–16:00 today and then in the Mirrorfield arbitration hearing from {{day:D+1}} to {{day:D+3}}. As you know, I'm on annual leave from {{date:D+42}} to {{date:D+53}}.\n\nRehana\n\n**Rehana Chaudhry** | Senior Associate | Halberd Row LLP\next. 214 | r.chaudhry@halberdrow.example",
+        "attachments": ["doc-1", "doc-2"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Owen Tremlett <o.tremlett@kestrelridge.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D-1 19:30",
+        "subject": "Re: witness statement – availability",
+        "body": "Rehana,\n\nI'm at the packaging trade fair in Lyon until {{day:D+2}} and back in the office on {{day:D+3}}. Please note I'll also be on a site visit at our Valencia supplier for the two weeks from {{date:D+40}}, with patchy email.\n\nOwen\n\nOwen Tremlett | Finance Director | Kestrel Ridge Foods Ltd"
+      },
+      {
+        "id": "e3",
+        "from": "{{oppContact}} <litigation@thackeraymoss.example>",
+        "to": "you",
+        "received": "D+0 11:05",
+        "subject": "Kestrel v Amberline – BL-2025-000877 – witness statements",
+        "body": "Hello,\n\nI understand you are dealing with the diary on this one. Our client's witnesses are going to struggle with the date for witness statements. Could you just confirm by return that your side is happy for us both to have an extra 14 days? I'm sure it's a formality.\n\nKind regards\n\n{{oppContact}}\nAssociate, Thackeray Moss LLP\nSolicitors for the Defendant",
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "{{expertName}} <consulting@packtechexperts.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D+0 09:15",
+        "subject": "Kestrel Ridge – expert report timetable",
+        "body": "Dear Ms Chaudhry\n\nThank you for sending the order. I have noted that expert reports are due on {{date:D+74}}. I will need the laboratory test results from the client by {{date:D+40}} at the latest to meet that date.\n\nKind regards\n\n{{expertName}}\nPackaging Technologist"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Order following Costs and Case Management Conference (sealed)",
+        "folder": "Court documents",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D+0 08:05",
+        "author": "Court",
+        "body": "**IN THE HIGH COURT OF JUSTICE**\n**BUSINESS AND PROPERTY COURTS OF ENGLAND AND WALES**\n**BUSINESS LIST (ChD)**\nClaim No. BL-2025-000877\n\n**KESTREL RIDGE FOODS LIMITED** – Claimant\n**AMBERLINE PACKAGING LIMITED** – Defendant\n\n**ORDER**\n\nUPON the Costs and Case Management Conference held on {{date:D-4}}\n\n**IT IS ORDERED THAT:**\n\n1. The parties shall give Extended Disclosure in accordance with Model C, as set out in the agreed Disclosure Review Document, by 4pm on {{date:D+25}}.\n2. Signed witness statements of fact shall be exchanged by 4pm on {{date:D+46}}. Witness statements shall comply with Practice Direction 57AC.\n3. Each party has permission to rely on the evidence of one expert in packaging technology. Expert reports shall be exchanged by 4pm on {{date:D+74}}.\n4. The experts shall discuss and file a joint statement identifying the issues on which they agree and disagree by 4pm on {{date:D+95}}.\n5. A Pre-Trial Review shall be listed on the first available date after {{date:D+130}}. The Claimant shall file the PTR bundle not less than 3 days before the PTR.\n6. The trial shall be listed in a window to be fixed, time estimate {{trialEstimate}}.\n7. The parties' costs budgets are approved in the sums set out in the Schedule.\n8. Costs in the case.\n9. The Claimant's solicitors shall draw up this order and serve it on the Defendant."
+      },
+      {
+        "id": "doc-2",
+        "title": "Draft diary entries – Ellen Nakamura",
+        "folder": "Diary",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 09:30",
+        "author": "p-nakamura",
+        "body": "**Draft entries for checking – Kestrel v Amberline**\n\n| # | Event | Date and time entered | Matter | Diaries | Warnings |\n|---|---|---|---|---|---|\n| 1 | Extended Disclosure (Model C) | {{date:D+52}} 4pm | 24058-0001 | Matter + central | 7-day, 2-day |\n| 2 | Exchange witness statements | {{date:D+46}} 11:59pm | 24058-0001 | Matter only | none |\n| 3 | Exchange expert reports | {{date:D+74}} 4pm | 24052-0001 | Matter + central | 7-day, 2-day |\n| 4 | Experts' joint statement | {{date:D+95}} 4pm | 24058-0001 | Matter + central | 7-day, 2-day |\n| 5 | PTR bundle | not entered – PTR not yet listed | – | – | – |\n| 6 | Draw up and serve order | {{date:D+0}} | 24058-0001 | Matter + central | none |"
+      },
+      {
+        "id": "doc-3",
+        "title": "Halberd Row – key dates procedure (extract)",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v4",
+        "modified": "D-300 10:00",
+        "author": "p-rahman",
+        "body": "1. Enter every court deadline in the matter diary AND the central key dates diary.\n2. Enter the time exactly as the order states (orders usually say 'by 4pm'). Never default to midnight.\n3. Set 7-day and 2-day warnings to the responsible fee earner and their supervising partner.\n4. A second person checks every entry against the sealed order the same day (two-key rule).\n5. If a date depends on a future event (e.g. a hearing not yet listed) or needs calculating, enter a holding task and ask the fee earner to confirm the date. Periods are calculated under CPR 2.8 (clear days; for periods of 5 days or less, Saturdays, Sundays and bank holidays are not counted). Support staff do not calculate court deadlines alone.\n6. Any request from another party to extend time goes to the fee earner. Never agree or refuse an extension yourself."
+      },
+      {
+        "id": "doc-4",
+        "title": "Attendance note – CCMC",
+        "folder": "Privileged – internal",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-4 17:30",
+        "author": "p-chaudhry",
+        "body": "Attended CCMC. Directions largely as agreed in the draft order. Judge emphasised that the trial window must be kept and the parties should not expect extensions that put it at risk. Budgets approved with small reductions on the disclosure and witness statement phases."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-chaudhry", "title": "Call with counsel – Mirrorfield", "start": "D+0 15:00", "end": "D+0 16:00", "location": "Teams" },
+      { "id": "cal-2", "owner": "p-chaudhry", "title": "Mirrorfield arbitration hearing", "start": "D+1 09:30", "end": "D+3 17:00", "location": "International Dispute Resolution Centre" },
+      { "id": "cal-3", "owner": "p-chaudhry", "title": "ANNUAL LEAVE", "start": "D+42 09:00", "end": "D+53 17:30", "location": "Out of office" },
+      { "id": "cal-4", "owner": "p-fairweather", "title": "Grace – leaves early (appointment)", "start": "D+0 16:00", "end": "D+0 17:30", "location": "Out of office" },
+      { "id": "cal-5", "owner": "p-adeyemi", "title": "Folasade – available for supervision slots", "start": "D+4 10:00", "end": "D+4 12:00", "location": "Office" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Diarise CCMC directions (two-key)", "due": "D+0", "owner": "you", "matter": "mt-6" },
+      { "id": "tk-2", "title": "Draw up CCMC order and serve on Thackeray Moss", "due": "D+1", "owner": "p-nakamura", "matter": "mt-6", "notes": "Rehana to approve before service." },
+      { "id": "tk-3", "title": "Obtain lab test results from client for expert", "due": "D+35", "owner": "p-chaudhry", "matter": "mt-6" }
+    ],
+    "matters": ["mt-6", "mt-5"],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 09:35", "text": "Draft diary entries done. I wasn't sure what time to use for witness statements, so I put end of day to be safe." },
+      { "from": "p-fairweather", "at": "D+0 10:10", "text": "Happy to be your second key on the Kestrel dates. I'm free 15:00–15:30 but I have to leave at 4 today." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "fields",
+      "title": "Complete the diary entry for exchange of witness statements",
+      "instructions": "Complete the central key dates entry for paragraph 2 of the order (doc-1), following the key dates procedure (doc-3).",
+      "weight": 4,
+      "fields": [
+        { "id": "f1", "label": "Matter reference", "options": ["24058-0001", "24052-0001", "24017-0003"], "answer": "24058-0001", "why": "Kestrel Ridge Foods Ltd v Amberline is 24058-0001. 24052-0001 is Mirrorfield, the matter Ellen mistakenly used for the expert reports entry." },
+        { "id": "f2", "label": "Deadline date", "options": ["{{date:D+45}}", "{{date:D+46}}", "{{date:D+47}}", "{{date:D+53}}"], "answer": "{{date:D+46}}", "why": "Paragraph 2 states the date. Copy it exactly. Do not adjust it." },
+        { "id": "f3", "label": "Deadline time", "options": ["4pm", "11:59pm", "5:30pm", "No time – all day"], "answer": "4pm", "why": "The order says 'by 4pm'. The procedure forbids defaulting to midnight. Ellen's 'end of day to be safe' is in fact unsafe." },
+        { "id": "f4", "label": "Diaries", "options": ["Matter diary only", "Central key dates diary only", "Matter diary and central key dates diary"], "answer": "Matter diary and central key dates diary", "why": "Two-key rule, procedure point 1." },
+        { "id": "f5", "label": "Warnings", "options": ["None", "2-day only", "7-day and 2-day, to fee earner and supervising partner"], "answer": "7-day and 2-day, to fee earner and supervising partner", "why": "Procedure point 3. Sending the warnings to the supervising partner as well matters here, because Rehana will be on leave on the deadline day." },
+        { "id": "f6", "label": "Second-person check by", "options": ["You (re-check your own entry)", "Grace Fairweather, today 15:00", "Ellen Nakamura, next week"], "answer": "Grace Fairweather, today 15:00", "why": "The second key must be another person, on the same day. Grace offered 15:00–15:30 before she leaves at 4pm." }
+      ],
+      "rubric": "One mark per field; score = proportion correct. Dates and times must be copied from the sealed order, not adjusted.",
+      "modelAnswer": "24058-0001 | Exchange of signed witness statements (PD 57AC compliant) | {{date:D+46}} by 4pm | Matter and central diaries | 7-day and 2-day warnings to Rehana Chaudhry and Folasade Adeyemi | Checked by Grace Fairweather today at 15:00 against the sealed order."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Check Ellen's draft entries",
+      "instructions": "Compare Ellen's draft entries (doc-2) with the sealed order (doc-1) and the procedure (doc-3). Select every entry that is wrong or needs action.",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Entry 1: the disclosure date has been entered as {{date:D+52}}; the order says {{date:D+25}}.", "correct": true, "why": "The two digits have been swapped (25 became 52). The entry would show disclosure four weeks late. This is the most dangerous kind of diary error, because the warnings would also fire too late." },
+        { "id": "o2", "text": "Entry 2: time entered as 11:59pm instead of 4pm.", "correct": true, "why": "The order says 'by 4pm'. Midnight is never the default." },
+        { "id": "o3", "text": "Entry 2: in the matter diary only, with no warnings.", "correct": true, "why": "Every court deadline goes in both diaries with 7-day and 2-day warnings." },
+        { "id": "o4", "text": "Entry 3: filed under matter 24052-0001 (Mirrorfield).", "correct": true, "why": "Wrong matter. The warning would go to the wrong file, and the Kestrel diary would show no expert deadline at all." },
+        { "id": "o5", "text": "Entry 4: the joint statement entry is correct.", "correct": false, "why": "This entry matches the order: correct date, 4pm, correct matter, both diaries, warnings set. Do not flag it." },
+        { "id": "o6", "text": "Entry 5: nothing is diarised for the PTR bundle. A holding task should be set, and Rehana asked to confirm the date once the PTR is listed.", "correct": true, "why": "Procedure point 5. 'Not less than 3 days before the PTR' is a period of 5 days or less, so under CPR 2.8 it is counted in clear days and weekends and bank holidays are excluded. It is not simply three calendar days. The fee earner confirms the date." },
+        { "id": "o7", "text": "Entry 6: the draw-up task has no warnings, so it should be removed from the diary.", "correct": false, "why": "It is an internal task due today, already on the task list with Rehana's approval step. A missing warning on a same-day task is not a reason to delete it." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 5, floored at 0. Five genuine issues: swapped digits on the disclosure date, the midnight time, the missing diary and warnings, the wrong matter, and the missing PTR bundle holding task.",
+      "modelAnswer": "Flag entries 1, 2 (two problems), 3 and 5. Entry 4 is correct. When you send corrections back, give the order paragraph for each one so that Ellen and Grace can check them against the sealed order quickly."
+    },
+    {
+      "id": "t3",
+      "kind": "schedule",
+      "title": "Book the follow-ups",
+      "instructions": "Place each item in the best slot. Check the calendar: Rehana's call and arbitration, Grace leaving at 4pm, Owen Tremlett's travel (e2) and Folasade's supervision slots.",
+      "weight": 3,
+      "slots": [
+        { "id": "sl1", "label": "{{day:D+0}} 15:00–15:30" },
+        { "id": "sl2", "label": "{{day:D+0}} 16:30–17:00" },
+        { "id": "sl3", "label": "{{day:D+4}} 10:00–11:00" },
+        { "id": "sl4", "label": "{{day:D+7}} 14:00–15:00" },
+        { "id": "sl5", "label": "{{day:D+45}} 10:00–11:00" }
+      ],
+      "items": [
+        { "id": "r1", "text": "Two-key check of all CCMC diary entries with Grace Fairweather", "valid": ["sl1"], "best": "sl1", "why": "It must be done today and Grace is only free 15:00–15:30." },
+        { "id": "r2", "text": "Brief Rehana on the deadline risks (leave clash, client's availability, Thackeray Moss request)", "valid": ["sl2", "sl3"], "best": "sl2", "why": "Rehana is free after her 15:00–16:00 call and before three days in an arbitration hearing. Deadline risks should be raised the same day. Send an email too, so there is a written record." },
+        { "id": "r3", "text": "Call with Owen Tremlett and Rehana to plan his witness statement", "valid": ["sl3", "sl4"], "best": "sl3", "why": "Owen is back on {{day:D+3}} and Rehana is free after the arbitration. The earliest joint slot gives the most time before Owen leaves on {{date:D+40}}." },
+        { "id": "r4", "text": "Final check that signed witness statements are ready for exchange (with Folasade covering)", "valid": ["sl5"], "best": "sl5", "why": "The day before the deadline, while Rehana is on leave. Folasade, as supervising partner, receives the warnings and covers." }
+      ],
+      "rubric": "Per item: best slot = 1, other valid slot = 0.7, invalid = 0. Score = average across items.",
+      "modelAnswer": "r1 → sl1 (today with Grace); r2 → sl2 (today after Rehana's call); r3 → sl3 ({{day:D+4}}, the first slot both Owen and Rehana can make); r4 → sl5 (day before exchange, with Folasade covering)."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Escalate the deadline risk",
+      "instructions": "Exchange of witness statements ({{date:D+46}}) falls during Rehana's leave and while the key witness, Owen Tremlett, is at a supplier site abroad (e2). Thackeray Moss has asked you directly to 'just confirm' a 14-day extension (e3). What is the best response?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Reply to Thackeray Moss agreeing the 14 days, since it helps our client too, then tell Rehana.", "correct": false, "why": "You have no authority to agree an extension. Whether the parties can agree one in writing, and whether it would put a hearing date at risk (CPR 3.8(4)), is for the fee earner. The CCMC note shows the judge is keen to protect the trial window." },
+        { "id": "o2", "text": "Move the diary date to 14 days later so the warnings fit Rehana's return.", "correct": false, "why": "The diary must reflect the order. Moving a court deadline in the diary without an agreed or ordered variation is how deadlines get missed." },
+        { "id": "o3", "text": "Reply politely to Thackeray Moss that you have passed the request to Rehana. Today, email Rehana, copying Folasade: the exchange date, her leave dates, Owen's travel dates, the Thackeray Moss request and the expert's {{date:D+40}} lab results deadline (e4). Ask how she wants it handled. Keep the diary as ordered.", "correct": true, "why": "This passes every risk to the people with authority, in writing and on time, without committing the firm. The diary stays accurate." },
+        { "id": "o4", "text": "Say nothing yet. There are six weeks to go and Rehana is busy with the arbitration.", "correct": false, "why": "Deadline risks are easiest to manage early. Rehana is in a hearing for three days and then has only a few weeks before her leave." }
+      ],
+      "rubric": "Full marks for o3 only. The judgement points: never agree or refuse time on behalf of the firm, never move a diary date to fit an informal arrangement, and escalate early in writing with all the relevant dates in one place.",
+      "modelAnswer": "**o3.** A good escalation email sets out the order paragraph and deadline, the two clashes (fee earner on leave, witness abroad), the other side's request, and the related expert dependency. Copying the supervising partner makes sure someone with authority covers the deadline during Rehana's leave. Your reply to Thackeray Moss should be neutral and non-committal: 'I've passed your request to Rehana Chaudhry, who will respond.'"
+    }
+  ],
+  "debrief": "The diary is the firm's memory, and an order is only useful once it is accurately in the diary. An experienced litigation assistant copies dates and times **exactly** as the sealed order states them ('by 4pm', never midnight by default), puts every court deadline in both the matter and central diaries, sets warnings to the fee earner *and* the supervising partner, and has a second person check it the same day.\n\nEllen's draft shows the classic errors: swapped digits, a default time, the wrong matter, missing warnings, and a gap where a date depends on a future event. For 'not less than 3 days before the PTR', you do not count back on your fingers. CPR 2.8 uses clear days and leaves out weekends and bank holidays for short periods, so you set a holding task and the fee earner confirms the date once the PTR is listed.\n\nThe judgement point is the deadline risk. When the fee earner will be on leave and the witness abroad, and the other side asks you to 'just confirm' an extension, the right response is the same every time: don't commit the firm, keep the diary as ordered, and escalate in writing, early, with every relevant date in one email."
+}

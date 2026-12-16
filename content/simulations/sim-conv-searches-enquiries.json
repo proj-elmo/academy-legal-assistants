@@ -1,0 +1,239 @@
+{
+  "id": "sim-conv-searches-enquiries",
+  "title": "Searches and enquiries on a leasehold flat purchase",
+  "summary": "Check a purchase file's searches against firm policy, plan the chase for outstanding replies, prioritise a busy inbox and work out what still blocks the report on title.",
+  "firm": "quillfield-property",
+  "module": "m13",
+  "competencies": ["transactions", "organisation", "deadlines", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Conveyancing assistant to Gareth Whitlock (Licensed Conveyancer, leasehold specialist) in the Leicester office.",
+  "briefing": "Tomas Ferreira is buying **Flat 4, Granary Court, Canal Street, Leicester**, a leasehold flat in a converted Victorian mill beside the canal, with a Northfold Building Society mortgage (matter **24011-001**). Searches were ordered eleven days ago by a colleague. Some results have come back, the seller's solicitors {{sellerFirm}} have replied to part of the pre-contract enquiries, and Tomas is keen to exchange quickly.\n\nGareth wants you to check the searches against the firm's search policy, organise the chasing and get the report on title checklist ready for him. You do not interpret search results or advise the client. Gareth does. You make sure nothing is missing, nothing is out of date and every point needing his judgement reaches him promptly.",
+  "variables": {
+    "sellerFirm": ["Pellow Raine Solicitors", "Ashcombe Fry LLP", "Marlow Okafor Conveyancing"],
+    "managingAgent": ["Brookvale Estates", "Canalside Block Management", "Penhallow Property Management"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-whitlock",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:10",
+        "subject": "24011-001 Ferreira – searches and report prep",
+        "body": "Morning,\n\nCould you take Ferreira forward today please?\n\n- Check what was ordered against our search policy and fix any gaps.\n- Chase whatever is outstanding from the other side and the managing agent.\n- Start the report on title checklist so I can write the report once everything is in.\n\nAnything in a search result marked 'further action' or anything the client asks that needs advice comes to me. I'm in the office all day.\n\nThanks,\nGareth\n\n**Gareth Whitlock** | Licensed Conveyancer\nQuillfield Property Lawyers LLP | ext. 218",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Search Desk <results@searchdesk.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-2 14:22",
+        "subject": "Results available: Flat 4 Granary Court – environmental and drainage",
+        "body": "Your search results for Flat 4, Granary Court, Canal Street, Leicester are available.\n\n- **Drainage and water search (CON29DW):** complete. Property connected to public foul and surface water sewers; mains water.\n- **Environmental search:** complete. Contaminated land: PASSED. **Flood: FURTHER ACTION** – the property is within 50 metres of a canal and the area has moderate surface water flood risk. A specialist flood report is recommended.\n- **Coal mining search (CON29M):** complete. Property not affected.\n- **Local authority search (LLC1 and CON29):** in progress. The council's current turnaround is about 15 working days; we expect results by {{date:D+5}}.\n\nSearch Desk Customer Services",
+        "attachments": ["doc-4"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "Conveyancing Team <conveyancing@sellerside.example>",
+        "to": "p-whitlock",
+        "cc": ["you"],
+        "received": "D-1 16:05",
+        "subject": "RE: Flat 4 Granary Court – replies to pre-contract enquiries (your ref 24011-001)",
+        "body": "Dear Sirs,\n\nWe attach our client's replies to your enquiries 1 to 14. Enquiries 9 (service charge accounts for the last three years), 10 (planned major works) and 11 (buildings insurance schedule) depend on the management pack. Our client has now paid {{managingAgent}}'s fee and we expect the pack within their stated turnaround. We will forward it on receipt.\n\nYours faithfully,\n{{sellerFirm}}",
+        "attachments": ["doc-5"],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "Tomas Ferreira <tomas.ferreira@quaymail.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:12",
+        "subject": "Exchange date and a worry about cladding",
+        "body": "Hi,\n\nMy tenancy ends in about three weeks, so is there any way we can exchange by {{date:D+11}}?\n\nAlso, a neighbour in the block told me there were questions about the outside walls a few years ago, something about cladding and a form for mortgages. Should I be worried? Does the bank know?\n\nThanks,\nTomas",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "Northfold Building Society <panelsupport@northfold.example>",
+        "to": "p-whitlock",
+        "cc": [],
+        "received": "D-4 11:30",
+        "subject": "Mortgage offer issued – Ferreira – Flat 4 Granary Court",
+        "body": "Dear Conveyancer,\n\nPlease find attached the mortgage offer for the above. Please note the special conditions, and that you must report to us any matter that would affect our security, in line with our instructions and Part 2 of the UK Finance Mortgage Lenders' Handbook.\n\nSpecial condition 2: the conveyancer must confirm that the building's external wall system has been assessed and that our valuer's requirements regarding external wall fire safety are met before requesting funds.\n\nNorthfold Building Society – Conveyancing Panel Support",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Search policy – residential purchases (extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-120",
+        "author": "p-adeyemi",
+        "body": "**Always order:** local authority search (LLC1 and CON29); drainage and water search (CON29DW); environmental desktop search.\n\n**Order when indicated:**\n- *Flood report* – where the environmental search recommends further action on flood, where the property is next to a river, canal or other watercourse, or where the lender requires it.\n- *Coal mining search (CON29M)* – only where the Coal Authority's interactive map shows the property in a coal mining reporting area.\n- *Index map search* – only for unregistered land.\n- *Commons registration (CON29O question 22)* – only where the property adjoins common land or a village green.\n- *Chancel repair liability* – only on the fee earner's instruction.\n\n**Leasehold:** ask the seller's solicitors for the management pack (LPE1 or the managing agent's equivalent). This is not a search and is chased through the seller's solicitors.\n\nRecord every search ordered, its date and its result on the search tracker. Search results are reviewed by the fee earner, never summarised to the client by support staff."
+      },
+      {
+        "id": "doc-2",
+        "title": "Search order confirmation – 24011-001",
+        "folder": "04 Searches and enquiries",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-11 10:40",
+        "author": "p-taylor",
+        "body": "Ordered from Search Desk on {{date:D-11}}:\n1. Local authority search (LLC1 and CON29) – ordered\n2. Drainage and water search (CON29DW) – ordered\n3. Environmental desktop search – ordered\n4. Coal mining search (CON29M) – ordered\n\nNot ordered: flood report, chancel, commons, index map."
+      },
+      {
+        "id": "doc-3",
+        "title": "Coal Authority interactive map check – Flat 4 Granary Court",
+        "folder": "04 Searches and enquiries",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-11 10:32",
+        "author": "p-taylor",
+        "body": "Map check result: property is **outside** the coal mining reporting area. No coal mining search required under firm policy."
+      },
+      {
+        "id": "doc-4",
+        "title": "Environmental search – summary page",
+        "folder": "04 Searches and enquiries",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-2 14:20",
+        "author": "Search Desk",
+        "body": "**Contaminated land:** Passed\n**Flood:** Further action – the property is within 50 m of a canal; modelled surface water flood risk is moderate. A specialist flood report is recommended, and the buyer should consider the availability of buildings insurance.\n**Ground stability:** Low\n**Radon:** Not in a radon affected area\n**Planning:** No major projects within 500 m"
+      },
+      {
+        "id": "doc-5",
+        "title": "Replies to pre-contract enquiries 1–14",
+        "folder": "04 Searches and enquiries",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-1 16:00",
+        "author": "{{sellerFirm}}",
+        "body": "1–8: answered (boundaries, disputes, alterations, guarantees).\n9. Service charge accounts (last three years): *awaiting management pack*.\n10. Planned major works and section 20 consultations: *awaiting management pack*.\n11. Buildings insurance schedule: *awaiting management pack*.\n12. Parking: one allocated space, demised under the lease plan.\n13. Ground rent paid to date: yes, receipt to follow.\n14. External wall system / EWS1: *the seller believes a form was obtained in 2021 and will ask the managing agent*."
+      },
+      {
+        "id": "doc-6",
+        "title": "Lease review note – Gareth Whitlock",
+        "folder": "02 Title and property information",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-6 15:10",
+        "author": "p-whitlock",
+        "body": "Lease reviewed. 125 years from 1999. Ground rent, service charge and repair provisions noted for the report. Pets with landlord's consent; no short-term letting. Lender's Part 2 requirements on unexpired term checked: acceptable. Points for report drafted. GW"
+      },
+      {
+        "id": "doc-7",
+        "title": "Report on title checklist – 24011-001",
+        "folder": "06 Report",
+        "type": "checklist",
+        "version": "v1",
+        "modified": "D+0 08:00",
+        "author": "p-whitlock",
+        "body": "- [x] Official copies (freehold and leasehold titles) reviewed\n- [x] Lease reviewed (doc-6)\n- [x] Mortgage offer received and special conditions noted\n- [ ] Local authority search received and reviewed\n- [x] Drainage and water search received and reviewed\n- [ ] Environmental search: flood further action resolved\n- [ ] Management pack received (service charge, works, insurance)\n- [ ] Replies to enquiries complete\n- [ ] Lender special condition 2 (external wall) satisfied\n- [ ] Report drafted and approved by GW"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-whitlock", "title": "Leasehold team review", "start": "D+0 15:00", "end": "D+0 16:00", "location": "Room 3", "notes": "Bring Ferreira update" },
+      { "id": "cal-2", "owner": "you", "title": "Chase: Ferreira local search", "start": "D+5 09:30", "end": "D+5 09:45", "location": "", "notes": "Search Desk ETA" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Search tracker review against policy", "due": "D+0", "owner": "you", "matter": "mt-ferreira-pur", "notes": "" },
+      { "id": "tk-2", "title": "Chase management pack", "due": "D+2", "owner": "you", "matter": "mt-ferreira-pur", "notes": "Via seller's solicitors" },
+      { "id": "tk-3", "title": "Draft report on title", "due": "D+8", "owner": "p-whitlock", "matter": "mt-ferreira-pur", "notes": "Once checklist complete" }
+    ],
+    "matters": ["mt-ferreira-pur"],
+    "chat": [
+      { "from": "p-taylor", "at": "D+0 08:40", "text": "I ordered Ferreira's searches before I'd done the Coal Authority check, sorry. Then I did the check and forgot to cancel the coal search." },
+      { "from": "p-whitlock", "at": "D+0 08:44", "text": "No harm done on coal, it came back clear. Just make sure the file note explains it." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "Which searches does this matter need?",
+      "instructions": "Using the search policy (doc-1), the order confirmation (doc-2), the coal map check (doc-3) and the environmental result (doc-4), select **every** search or report the policy requires for this property.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Local authority search (LLC1 and CON29)", "correct": true, "why": "Always required, and already ordered." },
+        { "id": "o2", "text": "Drainage and water search (CON29DW)", "correct": true, "why": "Always required, and already received." },
+        { "id": "o3", "text": "Environmental desktop search", "correct": true, "why": "Always required, and already received." },
+        { "id": "o4", "text": "Specialist flood report", "correct": true, "why": "Required on two policy grounds: the environmental result recommends further action, and the property is beside a canal. This is the gap to fix today." },
+        { "id": "o5", "text": "Coal mining search (CON29M)", "correct": false, "why": "The map check shows the property is outside the reporting area, so the policy does not require it. It was ordered in error." },
+        { "id": "o6", "text": "Index map search", "correct": false, "why": "Only for unregistered land. Both titles here are registered." },
+        { "id": "o7", "text": "Chancel repair liability search", "correct": false, "why": "Only on the fee earner's instruction, and Gareth has not instructed one." },
+        { "id": "o8", "text": "Commons registration enquiry (CON29O q22)", "correct": false, "why": "Nothing suggests the property adjoins common land or a village green." }
+      ],
+      "rubric": "Four correct options. Score = (correct picks − wrong picks) ÷ 4, floored at 0.",
+      "modelAnswer": "o1–o4. Order the flood report today and update the tracker. File-note that the coal search was not required but came back clear."
+    },
+    {
+      "id": "t2",
+      "kind": "sequence",
+      "title": "From today to the report on title",
+      "instructions": "Put these steps in the order they should happen so that Gareth can write and send the report on title.",
+      "weight": 2,
+      "items": [
+        { "id": "s1", "text": "Order the flood report and update the search tracker" },
+        { "id": "s2", "text": "Chase the seller's solicitors for the management pack and the reply to enquiry 14, and diarise the next chase" },
+        { "id": "s3", "text": "Log each search result and management pack document as it arrives and pass it to Gareth for review" },
+        { "id": "s4", "text": "Send the further enquiries Gareth drafts on the results to the seller's solicitors" },
+        { "id": "s5", "text": "Complete the report on title checklist with results, replies and the lender's conditions" },
+        { "id": "s6", "text": "Gareth approves and sends the report to Tomas" },
+        { "id": "s7", "text": "Arrange for Tomas to sign the contract and mortgage deed after he has considered the report" }
+      ],
+      "rubric": "Score = longest correctly ordered run of steps ÷ 7.",
+      "modelAnswer": "Fix the gap (flood report), chase what is outstanding, log and pass on results as they arrive, raise Gareth's further enquiries, complete the checklist, then Gareth reports and signing follows."
+    },
+    {
+      "id": "t3",
+      "kind": "prioritise",
+      "title": "Prioritise this morning's Ferreira work",
+      "instructions": "Rank these items from first to last for this morning.",
+      "weight": 2,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Tell Gareth about the environmental 'further action' result (doc-4) and order the flood report", "why": "Flood risk affects the report, the lender's security and the client's ability to insure, and the report takes time to arrive." },
+        { "id": "i2", "text": "Pass Tomas's cladding question (e4) to Gareth, together with lender special condition 2 and enquiry 14", "why": "This needs advice and may stop funds being released. Gareth must see all three together." },
+        { "id": "i3", "text": "Send Tomas a holding reply: his questions have gone to Gareth, who will come back to him, and exchange timing depends on outstanding information", "why": "Keeps the client informed without giving advice or promising a date." },
+        { "id": "i4", "text": "Chase the seller's solicitors for the management pack and enquiry 14", "why": "Important, but the pack was only paid for recently, so one chase today is enough." },
+        { "id": "i5", "text": "Update the report on title checklist with today's position", "why": "Useful housekeeping once the actions above are under way." },
+        { "id": "i6", "text": "File-note why the coal search was ordered and that it was not required", "why": "A record matter with no deadline." }
+      ],
+      "rubric": "Scored per item by distance from the model position. The flood result and the cladding question must be your top two (any order), otherwise the task is capped at 50%.",
+      "modelAnswer": "Flood result to Gareth and order the report. Cladding question to Gareth with the lender's condition. Holding reply to Tomas. Chase the pack. Update the checklist. File note."
+    },
+    {
+      "id": "t4",
+      "kind": "select",
+      "title": "What still blocks the report on title?",
+      "instructions": "Using the checklist (doc-7) and the workspace, select **every** item still outstanding before Gareth can finalise the report.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Local authority search result", "correct": true, "why": "Expected around {{date:D+5}} (e2)." },
+        { "id": "o2", "text": "Management pack: service charge accounts, planned works and insurance (enquiries 9–11)", "correct": true, "why": "Still awaited from the managing agent (e3, doc-5)." },
+        { "id": "o3", "text": "Flood report and Gareth's review of the flood issue", "correct": true, "why": "Not yet ordered. The further action result is unresolved." },
+        { "id": "o4", "text": "Evidence on the external wall system to satisfy lender special condition 2 and answer enquiry 14", "correct": true, "why": "The seller believes a form exists but hasn't produced it. Gareth must be satisfied before funds are requested." },
+        { "id": "o5", "text": "Gareth's review of the lease", "correct": false, "why": "Done (doc-6)." },
+        { "id": "o6", "text": "Drainage and water search", "correct": false, "why": "Received and reviewed." },
+        { "id": "o7", "text": "Coal mining search", "correct": false, "why": "Not required, and returned clear anyway." },
+        { "id": "o8", "text": "Mortgage offer", "correct": false, "why": "Received on {{date:D-4}} (e5)." }
+      ],
+      "rubric": "Four correct options. Score = (correct picks − wrong picks) ÷ 4, floored at 0.",
+      "modelAnswer": "o1–o4 are outstanding. Tell Tomas, through Gareth, that exchange by his target date depends on these arriving."
+    }
+  ],
+  "debrief": "On a purchase, the search policy is a minimum, not a menu. An experienced assistant checks what was *ordered* against what the policy *requires for this property*. Here that showed one unnecessary search (coal, harmless but worth a file note) and one missing report (flood), which the environmental result and the canal-side location both called for.\n\nThe assistant does not interpret results. A 'further action' flag, a client's worry about cladding and a lender special condition about external walls all go to Gareth, ideally **together**, because they are connected. A lender condition that can't be satisfied stops funds being requested, so it threatens the client's timetable as much as any slow search.\n\nChasing is about the right channel and the right rhythm. Leasehold management information comes through the seller's solicitors, not straight from the managing agent, and a chase should always come with a diarised follow-up. Keep the client informed honestly: their wish to exchange by a date is passed on to Gareth, and you don't promise a date while key information is missing. A well-kept report on title checklist means Gareth can see the true position at a glance and write the report as soon as the last item arrives."
+}

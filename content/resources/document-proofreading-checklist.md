@@ -1,4 +1,5 @@
 ---
+
 title: Document proofreading checklist
 summary: A systematic proofreading checklist for legal documents and correspondence, with techniques for catching errors that spell checkers miss.
 module: m07

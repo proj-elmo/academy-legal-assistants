@@ -8,14 +8,37 @@
   "competency": "terminology",
   "preview": false,
   "keyTerms": [
-    { "term": "Freehold", "definition": "Ownership of the land and buildings on it for an unlimited period." },
-    { "term": "Leasehold", "definition": "Ownership of a property for a fixed term granted by a lease from the landlord, subject to the lease terms such as ground rent and service charge." },
-    { "term": "Title number", "definition": "The unique reference HM Land Registry gives to each registered title, for example a set of letters followed by numbers." },
-    { "term": "Official copies", "definition": "Copies of the register, title plan or documents issued by HM Land Registry that are admissible in evidence to the same extent as the originals." },
-    { "term": "Title plan", "definition": "The plan showing the general position of the boundaries of the registered land, usually edged in red." },
-    { "term": "Restriction", "definition": "An entry in the proprietorship register that limits how the owner can deal with the land, for example requiring a particular consent before a transfer is registered." }
+    {
+      "term": "Freehold",
+      "definition": "Ownership of the land and buildings on it for an unlimited period."
+    },
+    {
+      "term": "Leasehold",
+      "definition": "Ownership of a property for a fixed term granted by a lease from the landlord, subject to the lease terms such as ground rent and service charge."
+    },
+    {
+      "term": "Title number",
+      "definition": "The unique reference HM Land Registry gives to each registered title, for example a set of letters followed by numbers."
+    },
+    {
+      "term": "Official copies",
+      "definition": "Copies of the register, title plan or documents issued by HM Land Registry that are admissible in evidence to the same extent as the originals."
+    },
+    {
+      "term": "Title plan",
+      "definition": "The plan showing the general position of the boundaries of the registered land, usually edged in red."
+    },
+    {
+      "term": "Restriction",
+      "definition": "An entry in the proprietorship register that limits how the owner can deal with the land, for example requiring a particular consent before a transfer is registered."
+    }
   ],
-  "sources": ["hmlr-guidance", "hmlr-search-property", "hmlr-oc1", "legislation-lra-2002"],
+  "sources": [
+    "hmlr-guidance",
+    "hmlr-search-property",
+    "hmlr-oc1",
+    "legislation-lra-2002"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -36,12 +59,41 @@
       "title": "What official copies of a registered title contain",
       "caption": "The official copy of the register is divided into three parts, A, B and C, and is accompanied by the title plan.",
       "nodes": [
-        { "id": "root", "label": "Official copies of a title", "detail": "Issued by HM Land Registry, usually requested through the HM Land Registry portal or by form OC1. They show the register as at a stated date and time." },
-        { "id": "reg", "label": "The register", "parent": "root", "detail": "The written record of the title, identified by the title number and divided into the property, proprietorship and charges registers." },
-        { "id": "plan", "label": "Title plan", "parent": "root", "detail": "Shows the general extent of the land, usually edged in red. Boundaries shown are general boundaries, not precise legal boundaries." },
-        { "id": "a", "label": "A: Property register", "parent": "reg", "detail": "Describes the land and its tenure and refers to the title plan. It can include rights that benefit the land, such as easements, and, for leasehold titles, details of the lease." },
-        { "id": "b", "label": "B: Proprietorship register", "parent": "reg", "detail": "States the class of title, the name and address for service of the registered proprietor, sometimes the price paid, and any restrictions on dealing with the land." },
-        { "id": "c", "label": "C: Charges register", "parent": "reg", "detail": "Records burdens on the land, such as registered charges (mortgages), notices and restrictive covenants." }
+        {
+          "id": "root",
+          "label": "Official copies of a title",
+          "detail": "Issued by HM Land Registry, usually requested through the HM Land Registry portal or by form OC1. They show the register as at a stated date and time."
+        },
+        {
+          "id": "reg",
+          "label": "The register",
+          "parent": "root",
+          "detail": "The written record of the title, identified by the title number and divided into the property, proprietorship and charges registers."
+        },
+        {
+          "id": "plan",
+          "label": "Title plan",
+          "parent": "root",
+          "detail": "Shows the general extent of the land, usually edged in red. Boundaries shown are general boundaries, not precise legal boundaries."
+        },
+        {
+          "id": "a",
+          "label": "A: Property register",
+          "parent": "reg",
+          "detail": "Describes the land and its tenure and refers to the title plan. It can include rights that benefit the land, such as easements, and, for leasehold titles, details of the lease."
+        },
+        {
+          "id": "b",
+          "label": "B: Proprietorship register",
+          "parent": "reg",
+          "detail": "States the class of title, the name and address for service of the registered proprietor, sometimes the price paid, and any restrictions on dealing with the land."
+        },
+        {
+          "id": "c",
+          "label": "C: Charges register",
+          "parent": "reg",
+          "detail": "Records burdens on the land, such as registered charges (mortgages), notices and restrictive covenants."
+        }
       ]
     },
     {
@@ -53,10 +105,22 @@
       "title": "Worked example: checking official copies for a sale",
       "scenario": "You act for Graham and Lucy Pemberton on the sale of a freehold house. You download official copies through the HM Land Registry portal. Section B lists the proprietors as Graham Pemberton and Lucy Anne Harding. Section C shows two registered charges: one to a high-street bank and one to a second-charge lender. Section C also refers to restrictive covenants contained in a 1962 conveyance, a copy of which was not supplied.",
       "steps": [
-        { "label": "Step 1", "md": "**Name discrepancy.** Lucy's surname differs from the register. You ask her for her marriage certificate or other evidence of the change of name, because the buyer's conveyancer and HM Land Registry will need to see the link." },
-        { "label": "Step 2", "md": "**Two charges.** You note both lenders and ask the clients for account numbers so redemption statements can be requested from each. You flag the second charge to the fee earner, because the sale proceeds must clear both." },
-        { "label": "Step 3", "md": "**Missing deed.** You order an official copy of the 1962 conveyance (form OC2 or through the portal) so the covenants can be included in the contract pack." },
-        { "label": "Step 4", "md": "You record all three points in a file note for the fee earner, Marcus Lindqvist, who will consider whether the covenants raise any issue for the sale." }
+        {
+          "label": "Step 1",
+          "md": "**Name discrepancy.** Lucy's surname differs from the register. You ask her for her marriage certificate or other evidence of the change of name, because the buyer's conveyancer and HM Land Registry will need to see the link."
+        },
+        {
+          "label": "Step 2",
+          "md": "**Two charges.** You note both lenders and ask the clients for account numbers so redemption statements can be requested from each. You flag the second charge to the fee earner, because the sale proceeds must clear both."
+        },
+        {
+          "label": "Step 3",
+          "md": "**Missing deed.** You order an official copy of the 1962 conveyance (form OC2 or through the portal) so the covenants can be included in the contract pack."
+        },
+        {
+          "label": "Step 4",
+          "md": "You record all three points in a file note for the fee earner, Marcus Lindqvist, who will consider whether the covenants raise any issue for the sale."
+        }
       ],
       "takeaway": "A careful read of the official copies at the start of a sale prevents late surprises: name changes, extra mortgages and missing documents are easy to fix early and very hard to fix on the eve of exchange."
     },
@@ -75,12 +139,26 @@
         "format": "mcq",
         "stem": "Which part of the register would you look at to find out whether the property is subject to a mortgage?",
         "options": [
-          { "id": "a", "text": "The property register (Section A)" },
-          { "id": "b", "text": "The proprietorship register (Section B)" },
-          { "id": "c", "text": "The charges register (Section C)" },
-          { "id": "d", "text": "The title plan" }
+          {
+            "id": "a",
+            "text": "The property register (Section A)"
+          },
+          {
+            "id": "b",
+            "text": "The proprietorship register (Section B)"
+          },
+          {
+            "id": "c",
+            "text": "The charges register (Section C)"
+          },
+          {
+            "id": "d",
+            "text": "The title plan"
+          }
         ],
-        "answer": ["c"],
+        "answer": [
+          "c"
+        ],
         "explanation": "Registered charges (mortgages) appear in Section C, the charges register, along with notices and restrictive covenants. Section A describes the land and Section B records the owners, the class of title and any restrictions. The title plan shows the extent of the land but not financial burdens."
       }
     },
@@ -105,15 +183,42 @@
         "instructions": "Match each piece of information to where you would normally find it in the official copies.",
         "competency": "terminology",
         "pairs": [
-          { "left": "Names of the registered owners", "right": "Proprietorship register (Section B)" },
-          { "left": "A mortgage to a building society", "right": "Charges register (Section C)" },
-          { "left": "Description of the land and whether it is freehold or leasehold", "right": "Property register (Section A)" },
-          { "left": "The general extent of the land edged in red", "right": "Title plan" },
-          { "left": "A restriction requiring a management company certificate", "right": "Proprietorship register (Section B)" },
-          { "left": "Restrictive covenants in an old conveyance", "right": "Charges register (Section C)" }
+          {
+            "left": "Names of the registered owners",
+            "right": "Proprietorship register (Section B)"
+          },
+          {
+            "left": "A mortgage to a building society",
+            "right": "Charges register (Section C)"
+          },
+          {
+            "left": "Description of the land and whether it is freehold or leasehold",
+            "right": "Property register (Section A)"
+          },
+          {
+            "left": "The general extent of the land edged in red",
+            "right": "Title plan"
+          },
+          {
+            "left": "A restriction requiring a management company certificate",
+            "right": "Proprietorship register (Section B)"
+          },
+          {
+            "left": "Restrictive covenants in an old conveyance",
+            "right": "Charges register (Section C)"
+          }
         ],
         "feedback": "Section A describes the land, Section B records who owns it and any limits on their power to deal with it, and Section C records burdens such as mortgages and covenants. The title plan shows general boundaries only."
       }
+    },
+    {
+      "type": "flashcards",
+      "cards": [
+        "m13-f010",
+        "m13-f011",
+        "m13-f012",
+        "m13-f013"
+      ]
     },
     {
       "type": "summary",

@@ -1,0 +1,224 @@
+{
+  "id": "sim-reg-infosec-incidents",
+  "title": "Information security incidents: phishing, a wrong recipient and a subject access request",
+  "summary": "Handle a morning of information security events: spot a phishing email and a bank-detail fraud attempt, respond to an attachment you sent to the wrong person, and recognise a subject access request.",
+  "firm": "thewlis-corrigan",
+  "module": "m18",
+  "competencies": ["infosec", "judgement", "conduct"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the Preston office supporting the family, private client and dispute resolution teams.",
+  "briefing": "It is a busy Monday. Within an hour, four things land on your desk:\n\n- an email that says your mailbox password is about to expire\n- an email from an executor client asking for her estate money to go to a new bank account\n- a reply from a stranger saying they have received a client's financial statement **that you sent**\n- a client telling you he wants \"everything you hold about me\"\n\nThe firm's **Information security and data protection procedure** says what to do and who to tell. Priya Shah is the Data Protection Lead and Neil Whitworth is the IT Manager. Under UK GDPR, the firm must report a notifiable personal data breach to the ICO within 72 hours of becoming aware of it, and it must normally answer a subject access request within one month. Those decisions belong to Priya, but they only work if you report promptly and accurately.\n\nRead the inbox and procedure, then deal with each event.",
+  "variables": {
+    "wrongRecipient": ["abena.mensah-hall@inboxmail.example", "a.mensah@inbox-mail.example", "abena.m@inboxmail.example"],
+    "fraudAccountEnding": ["4471", "8820", "3015"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "IT Service Desk <it-support@thewliscorrigan-secure.example>",
+        "to": "you",
+        "received": "D+0 07:58",
+        "subject": "ACTION REQUIRED: Your mailbox password expires today",
+        "body": "Dear User,\n\nYour mailbox password will **expire in 2 hours**. To avoid losing access to your emails and files, you must verify your account now.\n\n[Keep my current password](https://thewliscorrigan.login-verify.example/auth)\n\nFailure to verify will result in your mailbox being suspended.\n\nRegards,\n\nNeill Whitwort\nIT Service Desk\nThewlis Corrigan LLP",
+        "attachments": []
+      },
+      {
+        "id": "e2",
+        "from": "Susan Barker <susan.barker@homeline-mail.example>",
+        "to": "you",
+        "received": "D+0 08:44",
+        "subject": "Re: Estate of Frank Barker – distribution (29988-0001)",
+        "body": "Hello,\n\nFurther to Margaret's letter about the interim distribution, please note I've changed banks. Please send my share to my new account, sort code 40-11-62, account ending {{fraudAccountEnding}}. I'm abroad and can't take calls this week, so please just confirm by email when it's sent. It's urgent as I have bills to pay.\n\nThanks,\nSusan",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "you",
+        "to": "{{wrongRecipient}}",
+        "received": "D+0 09:26",
+        "subject": "Mensah – Form E for your approval (31002-0001)",
+        "body": "Dear Ms Mensah,\n\nAs requested by Tom Fielding, please find attached your draft Form E (financial statement) for your review and approval before it is filed.\n\nKind regards\n\nLegal Assistant\nThewlis Corrigan LLP",
+        "attachments": ["doc-2"]
+      },
+      {
+        "id": "e4",
+        "from": "{{wrongRecipient}}",
+        "to": "you",
+        "received": "D+0 10:02",
+        "subject": "Re: Mensah – Form E for your approval",
+        "body": "Hi, I think this has come to me by mistake. I'm not your client. It looks like someone's financial details. What do you want me to do with it?",
+        "attachments": []
+      },
+      {
+        "id": "e5",
+        "from": "Paul Greenhalgh <paul.greenhalgh@northmail.example>",
+        "to": "you",
+        "received": "D+0 10:20",
+        "subject": "My data",
+        "body": "I want a copy of all the information your firm holds about me, including your internal emails about me. I'll be ringing you about this shortly.\n\nPaul Greenhalgh",
+        "attachments": []
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Information security and data protection procedure",
+        "folder": "Office procedures",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-60 09:00",
+        "author": "p-shah",
+        "body": "## Information security and data protection procedure\n\n**1. Suspicious emails.** Do not click links, open attachments or reply. Use the **Report phishing** button, or forward the email as an attachment to Neil Whitworth. If you have already clicked or entered details, tell Neil **immediately** by phone.\n\n**2. Bank details.** We never accept a change of bank details by email. Verify any change by telephone using a number already on our file, not one in the email. Tell the fee earner and Carol Dunn (Cashier) before any payment.\n\n**3. Personal data incidents** (sent to the wrong person, lost, stolen or seen by someone who should not see it):\n- try to recall the email straight away\n- tell Priya Shah (Data Protection Lead) **and** the fee earner straight away, in person or by phone\n- with Priya's agreement, ask the recipient to delete the item and confirm in writing that they have done so, without forwarding or keeping copies\n- record the facts in the breach log: what, when, who, which data and what has been done\n- Priya assesses the risk and decides whether the ICO must be told (within 72 hours of the firm becoming aware) and whether the client must be told\n- do not try to hide or fix an incident on your own\n\n**4. Subject access requests (SARs).** A person can ask for their personal data in any way: in writing, by email, by phone or in person. They do not have to use the words \"subject access request\". Log the date received and pass it to Priya **the same day**. Do not send any documents or say what the person will or will not receive. Priya will confirm identity, scope and the deadline, which is normally one month from receipt."
+      },
+      {
+        "id": "doc-2",
+        "title": "Mensah – Form E (draft) – v3",
+        "folder": "31002-0001 / Court documents",
+        "type": "form",
+        "version": "v3",
+        "modified": "D-1 16:40",
+        "author": "p-fielding",
+        "body": "**Form E – Financial Statement (draft)**\n\n**Applicant:** Abena Mensah\n\n**Part 2.1 Property:** Family home, 9 Bowland View, Lancaster. Estimated value and mortgage details redacted in this extract.\n\n**Part 2.3 Bank accounts:** Three accounts listed with sort codes, account numbers and balances.\n\n**Part 2.13 Income:** Employment income and benefits.\n\n**Part 4 Other information:** Health details relevant to future needs.\n\nDraft for client approval. Not yet filed."
+      },
+      {
+        "id": "doc-3",
+        "title": "Breach log – template entry",
+        "folder": "Compliance",
+        "type": "form",
+        "version": "v2",
+        "modified": "D-60 09:05",
+        "author": "p-shah",
+        "body": "| Field | Entry |\n|---|---|\n| Date and time of incident | |\n| Date and time discovered | |\n| Reported by | |\n| Matter / data subject | |\n| Data involved | |\n| Recipient / who had access | |\n| Containment steps taken | |\n| Reported to DPL at | |\n| ICO notification decision (DPL) | |\n| Client informed (DPL / fee earner) | |"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-shah", "title": "In office – Preston", "start": "D+0 09:00", "end": "D+0 17:30", "location": "Preston", "notes": "" },
+      { "id": "cal-2", "owner": "p-fielding", "title": "Client meetings", "start": "D+0 10:00", "end": "D+0 12:00", "location": "Lancaster", "notes": "Can be interrupted for urgent matters" },
+      { "id": "cal-3", "owner": "p-thewlis", "title": "Estate distribution – sign off payments with Carol", "start": "D+0 15:00", "end": "D+0 15:30", "location": "Preston", "notes": "Barker estate interim distribution" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Send Form E draft to Abena Mensah for approval", "due": "D+0", "owner": "you", "matter": "mt-5", "notes": "Tom asked for it to go first thing." },
+      { "id": "tk-2", "title": "Complete annual data protection e-learning", "due": "D+5", "owner": "you" }
+    ],
+    "matters": ["mt-5", "mt-8", "mt-10"],
+    "chat": [
+      { "from": "p-whitworth", "at": "D+0 08:15", "text": "Heads up, everyone. We're seeing fake \"password expiry\" emails across the region today. Don't click. Report them with the button." },
+      { "from": "p-thewlis", "at": "D+0 08:50", "text": "Carol and I are signing off the Barker interim distribution at 3pm. Please pass on anything from Susan Barker before then." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "Is the password email genuine?",
+      "instructions": "Look closely at e1. Select **every** feature that indicates phishing.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "The sender's domain is thewliscorrigan-secure.example, not the firm's domain thewliscorrigan.example", "correct": true, "why": "Lookalike domains are a classic sign. The firm's own IT would use the real domain." },
+        { "id": "o2", "text": "The link goes to login-verify.example, which is not the firm's domain", "correct": true, "why": "Hover over a link before clicking. A link that leads somewhere other than where it claims is a strong warning sign." },
+        { "id": "o3", "text": "It creates urgency and threatens suspension (\"expire in 2 hours\")", "correct": true, "why": "Pressure is used to stop you thinking." },
+        { "id": "o4", "text": "Generic greeting (\"Dear User\")", "correct": true, "why": "The firm's IT team knows your name." },
+        { "id": "o5", "text": "The IT manager's name is misspelt (\"Neill Whitwort\")", "correct": true, "why": "Small errors in names and signatures are common in phishing." },
+        { "id": "o6", "text": "It arrived before 8am", "correct": false, "why": "The time on its own means nothing. Legitimate system emails arrive at all hours." },
+        { "id": "o7", "text": "It mentions Thewlis Corrigan LLP by name", "correct": false, "why": "Using the firm's name is not a warning sign in itself, and it is not reassuring either. Attackers easily copy names and logos." }
+      ],
+      "rubric": "Score = (correct selections − incorrect selections) ÷ 5, floored at zero. All five genuine indicators can be seen in the email itself. Neil's chat message confirms the campaign.",
+      "modelAnswer": "Select o1–o5. Do not click. Report it with the Report phishing button (or forward it as an attachment to Neil) and delete it. If you had clicked or entered your password, you would ring Neil immediately."
+    },
+    {
+      "id": "t2",
+      "kind": "choose",
+      "title": "Susan Barker's new bank account",
+      "instructions": "Read e2 and Margaret's chat message. What should you do?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Reply asking Susan to confirm the new details by return email, then update the payment instruction.", "correct": false, "why": "If the email account is fake or compromised, the fraudster will simply confirm. The procedure says never to accept bank changes by email." },
+        { "id": "o2", "text": "Do not reply or act on it. Tell Margaret and Carol before the 3pm sign-off that the request is suspicious: a different email domain, urgency, and refusal to take calls. Any change must be verified by phone on the number already on file. Report the email to Neil.", "correct": true, "why": "This follows the procedure exactly. The sender domain (homeline-mail.example) differs from Susan's known address (homeline.example), which is typical of payment diversion fraud." },
+        { "id": "o3", "text": "Ring the number in Susan's email signature to check.", "correct": false, "why": "There isn't one, and even if there were, a number given in the suspicious email cannot be trusted. Use the number on file." },
+        { "id": "o4", "text": "Ignore it. Margaret will handle the distribution at 3pm.", "correct": false, "why": "Margaret and Carol need to know about an attempted fraud before they approve payments." }
+      ],
+      "rubric": "Full marks for not engaging, alerting the fee earner and cashier before the payment sign-off, verifying only through known contact details, and reporting the email to IT.",
+      "modelAnswer": "Do not reply. Tell Margaret and Carol straight away that the email came from a different domain, pushes urgency and refuses calls. Margaret can verify with Susan using the telephone number on file. Report the email to Neil. No change to payment details without verified confirmation."
+    },
+    {
+      "id": "t3",
+      "kind": "sequence",
+      "title": "You sent the Form E to the wrong person",
+      "instructions": "At 09:26 you emailed Abena Mensah's draft Form E (doc-2) to {{wrongRecipient}} (e3). Autocomplete picked the wrong address. At 10:02 the recipient replied (e4). Put the steps in the right order, following the procedure (doc-1).",
+      "weight": 4,
+      "items": [
+        { "id": "s1", "text": "Try to recall the email immediately" },
+        { "id": "s2", "text": "Tell Priya Shah (Data Protection Lead) and Tom Fielding by phone or in person straight away" },
+        { "id": "s3", "text": "With Priya's agreement, reply to the recipient asking them to delete the email and attachment, not forward or keep copies, and confirm deletion in writing" },
+        { "id": "s4", "text": "Record the facts in the breach log: time sent, time discovered, data involved, recipient and steps taken" },
+        { "id": "s5", "text": "Priya assesses the risk and decides whether to notify the ICO within 72 hours of the firm becoming aware" },
+        { "id": "s6", "text": "Tom tells Ms Mensah what has happened, as agreed with Priya, and sends the Form E to her correct address" },
+        { "id": "s7", "text": "Review what caused it (for example, autocomplete) and agree how to prevent it" }
+      ],
+      "rubric": "Score = longest run in the correct relative order ÷ 7. Containment and reporting come first. Then the recipient is contacted with the Data Protection Lead's agreement. The facts are recorded, the notification decision is made, and the client is told. Lessons learned come last.",
+      "modelAnswer": "Recall → tell Priya and Tom → ask the recipient to delete and confirm (with Priya's agreement) → breach log → Priya's ICO decision within 72 hours → client told and Form E re-sent correctly → root cause review. Form E contains bank details, income and health information, so the risk is real. Speed and honesty matter more than embarrassment."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "Mr Greenhalgh rings about \"his data\"",
+      "instructions": "Shortly after e5 arrives, Mr Greenhalgh rings you. Handle the call.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Paul Greenhalgh",
+          "text": "I've emailed you. I want everything you hold about me, including your internal emails. I'm entitled to it under data protection, aren't I?",
+          "choices": [
+            { "text": "\"Thank you, Mr Greenhalgh. I've got your email. I'll log your request today and pass it straight to our Data Protection Lead, Priya Shah, who handles these requests. She'll be in touch to confirm the next steps.\"", "next": "s2", "score": 2, "feedback": "You have recognised it as a subject access request, logged it and committed to the correct route without promising what he will get." },
+            { "text": "\"You'd need to fill in our formal SAR form before we can do anything.\"", "next": "s2", "score": 0, "feedback": "A SAR does not need a particular form or wording, and an email is enough. Insisting on a form can delay a valid request." },
+            { "text": "\"I'm sure we can't give you internal emails, those are confidential.\"", "next": "s2", "score": 0, "feedback": "Whether any exemption applies is for Priya (and possibly the fee earner) to decide. Don't prejudge it." }
+          ]
+        },
+        "s2": {
+          "speaker": "Paul Greenhalgh",
+          "text": "Can't you just email me the file now? You've got access to it.",
+          "choices": [
+            { "text": "\"I'm sorry, I can't send anything myself. Requests like this go through Priya so that everything is checked and sent securely. She'll confirm the timescale, which is normally within one month.\"", "next": "s3", "score": 2, "feedback": "Correct. The general one-month timescale is accurate and public. Sending documents yourself could disclose third-party data or privileged material." },
+            { "text": "\"OK, I'll send the correspondence folder over now.\"", "next": "s3", "score": 0, "feedback": "This bypasses the procedure. The file may contain other people's personal data, which has to be checked before anything is released." }
+          ]
+        },
+        "s3": {
+          "speaker": "Paul Greenhalgh",
+          "text": "Fine. And make sure Rehana knows I've asked.",
+          "choices": [
+            { "text": "\"I will. I'll let Rehana know as well. Is the email address you used the best one for Priya to reach you?\"", "next": "end-good", "score": 2, "feedback": "Good. You confirm contact details and keep the fee earner informed." },
+            { "text": "\"Rehana doesn't need to know, it's an admin thing.\"", "next": "end-mid", "score": 0, "feedback": "The fee earner should know about a SAR from her client. It may signal dissatisfaction or a possible complaint." }
+          ]
+        },
+        "end-good": { "text": "You log the request with today's date and time, forward e5 to Priya with a short note of the call, and let Rehana know. Priya acknowledges the request the same afternoon and starts the clock.", "end": true },
+        "end-mid": { "text": "The request reaches Priya, but Rehana is caught off guard when Mr Greenhalgh mentions it on their next call. Keep the fee earner informed.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Score = points earned ÷ 6. Full marks need you to recognise the SAR without requiring a form, send it to the Data Protection Lead the same day, avoid prejudging exemptions or releasing documents, and keep the fee earner informed.",
+      "modelAnswer": "Recognise e5 and the call as a subject access request. No special form or words are required (UK GDPR Article 15, with the response time in Article 12(3): normally one month, extendable in some cases). Log the date, pass it to Priya the same day, don't send anything or comment on what he will receive, and tell Rehana."
+    },
+    {
+      "id": "t5",
+      "kind": "classify",
+      "title": "Who needs to know?",
+      "instructions": "Classify each event by where it must go first, according to the procedure (doc-1).",
+      "weight": 2,
+      "categories": ["Data Protection Lead today", "IT Manager now", "Fee earner and cashier before payment", "Normal handling – no incident"],
+      "items": [
+        { "id": "i1", "text": "Form E sent to the wrong email address", "category": "Data Protection Lead today", "why": "A personal data incident. Priya (and the fee earner) must be told straight away." },
+        { "id": "i2", "text": "Mr Greenhalgh's request for all his data", "category": "Data Protection Lead today", "why": "A subject access request. It goes to Priya the same day." },
+        { "id": "i3", "text": "The password expiry email, not clicked", "category": "IT Manager now", "why": "A phishing attempt. Report it with the button or to Neil." },
+        { "id": "i4", "text": "A colleague says they clicked the link in the password email and typed their password", "category": "IT Manager now", "why": "Possible account compromise. Neil needs a phone call immediately to reset the account and check for access." },
+        { "id": "i5", "text": "Susan Barker \"change of bank details\" email", "category": "Fee earner and cashier before payment", "why": "Payment diversion risk. Margaret and Carol must know before the 3pm sign-off. It should also be reported to IT as a suspicious email." },
+        { "id": "i6", "text": "A client emails a scan of her own passport for ID checks, as requested", "category": "Normal handling – no incident", "why": "An expected document from the client. Save it to the matter's compliance folder and handle it securely." }
+      ],
+      "rubric": "One mark per item. Score is the proportion correct. The first destination depends on the type of risk: personal data goes to the Data Protection Lead, systems go to IT, and payments go to the fee earner and cashier.",
+      "modelAnswer": "Data Protection Lead: Form E misdirection, Greenhalgh SAR. IT Manager: phishing email, colleague who clicked. Fee earner and cashier: Barker bank change. Normal: client's own passport scan."
+    }
+  ],
+  "debrief": "Information security incidents rarely arrive one at a time. What matters is recognising each one, routing it correctly and acting fast.\n\n**Phishing.** Read the sender's domain, hover over links, and notice pressure and generic greetings. Report the email. Don't just delete it, because IT can then block the campaign for everyone. If you click, say so immediately. A fast report limits the damage.\n\n**Payment diversion.** Executors and buyers receiving money are prime targets. A slightly different domain, urgency and \"I can't take calls\" are the classic pattern. Bank details are only ever verified by phone on a number already on file, and the people approving the payment must know before the money moves.\n\n**Misdirected email.** Everyone makes this mistake eventually. What matters is what you do next: recall it, tell the Data Protection Lead and the fee earner at once, and let them lead the clean-up and the 72-hour ICO decision. A Form E contains bank details, income and health information, so this is a high-risk disclosure. Hiding it would turn a mistake into a conduct issue.\n\n**Subject access requests** need no form and no magic words. An email or a phone call is enough. Log the date, pass it on the same day, don't send anything and don't predict what will be disclosed. Tell the fee earner: a SAR from a current client is often a sign of an unhappy relationship."
+}

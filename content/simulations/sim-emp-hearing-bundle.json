@@ -1,0 +1,408 @@
+{
+  "id": "sim-emp-hearing-bundle",
+  "title": "Three weeks to the final hearing: bundle and witnesses",
+  "summary": "Finalise the respondent's tribunal bundle, catch the documents that must not go in, proofread the witness letter and deal with a witness who wants to give evidence from abroad.",
+  "firm": "tallis-okonjo",
+  "module": "m14",
+  "competencies": [
+    "disputes",
+    "documents",
+    "judgement"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant in the tribunal litigation team, supporting Miranda Tallis (Senior Partner) and Fiona Haldane (Senior Associate) on Nwosu v Meridale Care Homes Ltd.",
+  "briefing": "The firm acts for the respondent, **Meridale Care Homes Ltd**, in *Nwosu v Meridale Care Homes Ltd* (20533-0003), a disability discrimination claim. The three-day final hearing starts on **{{date:D+21}}** at Manchester Employment Tribunal, in person.\n\nUnder the case management order, the respondent prepares the file of documents (the bundle). It must be agreed with the claimant's representatives, {{claimantRep}}, by **{{date:D+4}}** and sent electronically to the tribunal by **{{date:D+14}}**. Imran Rahman has built a draft index and drafted a letter to the respondent's witnesses. He is now on leave, and Fiona has asked you to pick it up.\n\nYour tasks:\n\n1. Put the remaining bundle steps in order.\n2. Review the draft index for problems.\n3. Proofread the witness letter.\n4. Deal with a witness's request to give evidence from abroad.\n\nWhat goes into the bundle, and any application to the tribunal, are decisions for the fee earners. You make sure nothing wrong goes out and that they hear about problems early.",
+  "variables": {
+    "claimantRep": [
+      "Brennan Shaw Solicitors",
+      "Castlegate Law LLP",
+      "Ridley & Amis Solicitors"
+    ],
+    "witnessAbroad": [
+      "Karen Ashworth",
+      "Lorraine Pugh",
+      "Suzanne Kirby"
+    ],
+    "country": [
+      "Spain",
+      "Portugal",
+      "Cyprus"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-haldane",
+        "to": "you",
+        "cc": [
+          "p-tallis"
+        ],
+        "received": "D+0 08:40",
+        "subject": "Nwosu – bundle and witnesses, over to you [20533-0003]",
+        "body": "Hi,\n\nImran's on leave until next week. His draft index (doc-2) and witness letter (doc-3) are on the file. Please:\n\n- check the index before anything goes to {{claimantRep}}. I need to approve the draft index first;\n- proofread the witness letter so I can sign it off;\n- let me know about anything odd.\n\nWe must agree the bundle by {{date:D+4}}.\n\nThanks,\n\nFiona\n\n**Fiona Haldane**\nSenior Associate (Solicitor), Tallis Okonjo Employment LLP\n0161 555 0110",
+        "attachments": [
+          "doc-2",
+          "doc-3"
+        ]
+      },
+      {
+        "id": "e2",
+        "from": "Daniel Achterberg <d.achterberg@meridalecare.example>",
+        "to": "p-tallis",
+        "cc": [
+          "you"
+        ],
+        "received": "D-3 17:52",
+        "subject": "Nwosu – found another document",
+        "body": "Miranda,\n\nWhile clearing a filing cabinet at Oakfield House we found the handwritten notes of the return-to-work meeting with Mr Nwosu held on {{date:D-500}}. I've scanned them in and attached them. Can these go in the bundle?\n\nDaniel\n\n**Daniel Achterberg**\nOperations Director, Meridale Care Homes Ltd",
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "{{witnessAbroad}} <manager.oakfield@meridalecare.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:26",
+        "subject": "Hearing dates – I'll be away",
+        "body": "Hello,\n\nI've just realised the hearing clashes with a family trip to {{country}} that was booked last year. I'm away from {{date:D+19}} for two weeks. Could I just do my evidence by video from there? I'm happy to go somewhere quiet. Can you send me the link?\n\nThanks,\n\n{{witnessAbroad}}\nHome Manager, Oakfield House"
+      },
+      {
+        "id": "e4",
+        "from": "Ruth Kamau <r.kamau@claimantlaw.example>",
+        "to": "p-haldane",
+        "cc": [],
+        "received": "D-1 16:15",
+        "subject": "Nwosu v Meridale – bundle",
+        "body": "Dear Ms Haldane,\n\nWe look forward to receiving the draft index. As a reminder, our client's position is that the bundle should include his GP letter of {{date:D-480}}, disclosed with our list.\n\nYours sincerely,\n\nRuth Kamau\nSolicitor, {{claimantRep}}\nRepresentatives for the claimant"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Case management order – extract (Nwosu v Meridale Care Homes Ltd)",
+        "folder": "20533-0003 / Tribunal / Orders",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D-150 10:00",
+        "author": "p-tallis",
+        "body": "**5. File of documents.** The respondent must prepare a single file of documents relevant to the issues, containing documents disclosed by both parties, with an index and page numbers, in chronological order within sections. The parties must try to agree its contents by **{{date:D+4}}**.\n\n**7. Documents for the tribunal.** The respondent must send the tribunal the electronic file of documents and witness statements by **{{date:D+14}}**.\n\n**9. Final hearing.** In person at Manchester Employment Tribunal for 3 days starting at 10:00 on **{{date:D+21}}**. Witnesses must attend by 09:30 on the first day unless the parties are told otherwise."
+      },
+      {
+        "id": "doc-2",
+        "title": "DRAFT index to file of documents – Nwosu v Meridale Care Homes Ltd",
+        "folder": "20533-0003 / Tribunal / Bundle",
+        "type": "schedule",
+        "version": "v3 (draft)",
+        "modified": "D-2 17:10",
+        "author": "p-rahman",
+        "body": "| Tab | Document | Date | Pages |\n|---|---|---|---|\n| **A** | **Pleadings and orders** | | |\n| 1 | Claim form (ET1) and particulars | {{date:D-420}} | 1–14 |\n| 2 | Response (ET3) and grounds of resistance | {{date:D-385}} | 15–27 |\n| 3 | Case management order | {{date:D-150}} | 28–35 |\n| **B** | **Contract and policies** | | |\n| 4 | Contract of employment | {{date:D-1600}} | 36–44 |\n| 5 | Sickness absence policy | {{date:D-1000}} | 45–52 |\n| 6 | Contract of employment | {{date:D-1600}} | 53–61 |\n| **C** | **Chronological documents** | | |\n| 7 | GP letter re claimant's condition | {{date:D-480}} | 62–63 |\n| 8 | Occupational health report | {{date:D-520}} | 64–68 |\n| 9 | Email chain: Miranda Tallis to Daniel Achterberg, 'Our view on prospects' | {{date:D-380}} | 69–71 |\n| 10 | Letter from respondent's solicitors marked 'Without prejudice save as to costs' (settlement offer) | {{date:D-300}} | 72–73 |\n| 11 | Handwritten notes of return-to-work meeting (found {{date:D-3}}) | {{date:D-500}} | 74–76 |\n| 12 | Grievance outcome letter | {{date:D-440}} | 77–80 |\n\n*Note from Imran: added Daniel's notes at 11 so we don't forget them.*"
+      },
+      {
+        "id": "doc-3",
+        "title": "DRAFT letter to respondent's witnesses",
+        "folder": "20533-0003 / Witnesses",
+        "type": "letter",
+        "version": "v1 (draft)",
+        "modified": "D-2 16:30",
+        "author": "p-rahman",
+        "body": "Dear [witness name],\n\nNwosu v Meridale Care Homes Ltd – final hearing\n\nThank you for agreeing to give evidence on behalf of Meridale Care Homes Ltd.\n\nThe hearing will take place at the Employment Appeal Tribunal in London.\n\nIt starts on {{date:D+28}} and is listed for three days.\n\nPlease arrive by 09:30 on the first day and bring photo identification.\n\nYour signed witness statement will be your main evidence, and you will be asked questions about it.\n\nIt is a good idea to talk through your evidence with the other witnesses beforehand so that your accounts match.\n\nTo help you prepare, I attach the full bundle, including Mr Nwosu's medical records, which you may print and take home.\n\nIf you have any difficulty with the dates, please tell me as soon as possible.\n\nYours sincerely,\nFiona Haldane\nSenior Associate, Tallis Okonjo Employment LLP"
+      },
+      {
+        "id": "doc-4",
+        "title": "Witness logistics schedule",
+        "folder": "20533-0003 / Witnesses",
+        "type": "schedule",
+        "version": "v2",
+        "modified": "D-2 16:45",
+        "author": "p-rahman",
+        "body": "| Witness | Role | Statement signed | Availability | Needs |\n|---|---|---|---|---|\n| Daniel Achterberg | Operations Director | Yes | All days | None |\n| {{witnessAbroad}} | Home Manager, Oakfield House | Yes | **To check** | None known |\n| Priya Nair | HR Adviser | Yes | Days 1–2 only | Leaves at 15:00 on day 2 (school run) |\n\nTribunal: Manchester Employment Tribunal, Alexandra House, 14–22 The Parsonage, Manchester. Attend by 09:30 on day 1."
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-tallis",
+        "title": "Nwosu v Meridale – FINAL HEARING (day 1 of 3)",
+        "start": "D+21 10:00",
+        "end": "D+21 16:00",
+        "location": "Manchester Employment Tribunal",
+        "notes": "Fiona conducting; Miranda supervising."
+      },
+      {
+        "id": "cal-2",
+        "owner": "p-haldane",
+        "title": "Nwosu – deadline to agree bundle",
+        "start": "D+4 09:00",
+        "end": "D+4 09:30",
+        "location": "",
+        "notes": "Order para 5."
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-haldane",
+        "title": "Nwosu – electronic bundle and statements to tribunal",
+        "start": "D+14 09:00",
+        "end": "D+14 09:30",
+        "location": "",
+        "notes": "Order para 7."
+      },
+      {
+        "id": "cal-4",
+        "owner": "p-rahman",
+        "title": "Annual leave",
+        "start": "D+0 09:00",
+        "end": "D+4 17:30",
+        "location": "",
+        "notes": ""
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Finalise Nwosu bundle index for Fiona's approval",
+        "due": "D+1",
+        "owner": "you",
+        "matter": "mt-3",
+        "notes": "Then send to claimant's representatives once approved."
+      },
+      {
+        "id": "tk-2",
+        "title": "Send witness letters",
+        "due": "D+2",
+        "owner": "you",
+        "matter": "mt-3",
+        "notes": "After Fiona signs off."
+      }
+    ],
+    "matters": [
+      "mt-3"
+    ],
+    "chat": [
+      {
+        "from": "p-tallis",
+        "at": "D+0 09:05",
+        "text": "Fiona, I've seen Daniel's email about the handwritten notes. Let's talk about them before they go anywhere."
+      },
+      {
+        "from": "p-haldane",
+        "at": "D+0 09:07",
+        "text": "Agreed. Will pick up after my 11:00."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "sequence",
+      "title": "Finishing the bundle",
+      "instructions": "Put the steps for finalising the Nwosu bundle in the right order, starting from where Imran left off. Use the order (doc-1) and Fiona's email (e1).",
+      "weight": 3,
+      "items": [
+        {
+          "id": "s1",
+          "text": "Re-read the bundle directions in the order (doc-1) and check the draft against them."
+        },
+        {
+          "id": "s2",
+          "text": "Check every document against both parties' disclosure lists; flag anything not disclosed, privileged or without prejudice to Fiona."
+        },
+        {
+          "id": "s3",
+          "text": "Remove duplicates and arrange the documents chronologically within their sections."
+        },
+        {
+          "id": "s4",
+          "text": "Re-paginate, update the index and add bookmarks to the electronic file."
+        },
+        {
+          "id": "s5",
+          "text": "Send the revised draft index to Fiona for approval."
+        },
+        {
+          "id": "s6",
+          "text": "Once approved, send the draft index to {{claimantRep}} to try to agree it by {{date:D+4}}."
+        },
+        {
+          "id": "s7",
+          "text": "Make the agreed changes, finalise and run a page-by-page check of the electronic file."
+        },
+        {
+          "id": "s8",
+          "text": "Send the electronic bundle and witness statements to the tribunal by {{date:D+14}}, as directed, and file proof of sending."
+        }
+      ],
+      "rubric": "Scored by the longest correctly ordered run ÷ 8. Key dependencies: check before rearranging; fee earner approval before anything goes to the other side; agreement before finalising; sending to the tribunal last.",
+      "modelAnswer": "Order directions → disclosure and privilege check → de-duplicate and order → paginate, index and bookmark → Fiona approves → send to claimant's representatives → finalise and check → send to tribunal by the order date."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Problems in the draft index",
+      "instructions": "Review Imran's draft index (doc-2) with Daniel's email (e2), Ruth Kamau's email (e4) and the chat. Select **every** entry that needs to be raised with Fiona before the index goes anywhere.",
+      "weight": 4,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tab 9: email chain between Miranda Tallis and the client headed 'Our view on prospects'.",
+          "correct": true,
+          "why": "Communications between solicitor and client giving legal advice are normally protected by legal advice privilege. Including them in a bundle could waive privilege. It must come out unless Fiona decides otherwise."
+        },
+        {
+          "id": "o2",
+          "text": "Tab 10: letter marked 'Without prejudice save as to costs' containing a settlement offer.",
+          "correct": true,
+          "why": "Without prejudice settlement correspondence is normally kept away from the tribunal deciding the claim. Flag it to Fiona, who will decide."
+        },
+        {
+          "id": "o3",
+          "text": "Tab 11: the handwritten notes Daniel found on {{date:D-3}}.",
+          "correct": true,
+          "why": "These have not been disclosed. Whether and how to disclose them late is a decision for the fee earners, and Miranda has asked to discuss them first. They should not appear in a draft sent to the other side yet."
+        },
+        {
+          "id": "o4",
+          "text": "Tab 6 duplicates Tab 4 (contract of employment).",
+          "correct": true,
+          "why": "Duplicates make bundles longer and confuse page references. Remove one copy unless the two versions differ."
+        },
+        {
+          "id": "o5",
+          "text": "Section C is not in date order: Tab 7 ({{date:D-480}}) comes before Tabs 8 and 11, which are earlier.",
+          "correct": true,
+          "why": "The order requires chronological order within sections."
+        },
+        {
+          "id": "o6",
+          "text": "Tab 7: the claimant's GP letter, which contains health information.",
+          "correct": false,
+          "why": "Disclosed by the claimant and relevant to a disability claim; the claimant's solicitors have asked for it to be included. Handle it securely, but it belongs in the bundle."
+        },
+        {
+          "id": "o7",
+          "text": "Tab 8: the occupational health report.",
+          "correct": false,
+          "why": "A relevant, disclosed document in a disability discrimination claim. Nothing suggests a problem."
+        },
+        {
+          "id": "o8",
+          "text": "Section A contains the ET1, ET3 and the case management order.",
+          "correct": false,
+          "why": "Putting the claim, response and orders at the front is the usual structure."
+        }
+      ],
+      "rubric": "Select = (correct picks − wrong picks) ÷ 5 correct options, floored at 0. The five issues are the privileged advice, without prejudice correspondence, the undisclosed late document, the duplicate and the chronology error. Sensitive but relevant disclosed documents are not errors.",
+      "modelAnswer": "Raise o1, o2, o3, o4 and o5. Keep the GP letter, OH report and Section A as they are, handling health data securely."
+    },
+    {
+      "id": "t3",
+      "kind": "proofread",
+      "title": "The witness letter",
+      "instructions": "Proofread Imran's draft letter to the respondent's witnesses (doc-3) against the order (doc-1) and the logistics schedule (doc-4). Click every segment that contains an error.",
+      "weight": 3,
+      "document": "doc-3",
+      "segments": [
+        {
+          "id": "g1",
+          "text": "Dear [witness name],"
+        },
+        {
+          "id": "g2",
+          "text": "Nwosu v Meridale Care Homes Ltd – final hearing"
+        },
+        {
+          "id": "g3",
+          "text": "Thank you for agreeing to give evidence on behalf of Meridale Care Homes Ltd."
+        },
+        {
+          "id": "g4",
+          "text": "The hearing will take place at the Employment Appeal Tribunal in London.",
+          "error": {
+            "fix": "Manchester Employment Tribunal, Alexandra House, 14–22 The Parsonage, Manchester.",
+            "why": "The final hearing is in the Employment Tribunal in Manchester (doc-1, doc-4). The Employment Appeal Tribunal hears appeals; it is a different body."
+          }
+        },
+        {
+          "id": "g5",
+          "text": "It starts on {{date:D+28}} and is listed for three days.",
+          "error": {
+            "fix": "It starts on {{date:D+21}} and is listed for three days.",
+            "why": "The order lists the hearing from {{date:D+21}}."
+          }
+        },
+        {
+          "id": "g6",
+          "text": "Please arrive by 09:30 on the first day and bring photo identification."
+        },
+        {
+          "id": "g7",
+          "text": "Your signed witness statement will be your main evidence, and you will be asked questions about it."
+        },
+        {
+          "id": "g8",
+          "text": "It is a good idea to talk through your evidence with the other witnesses beforehand so that your accounts match.",
+          "error": {
+            "fix": "Please do not discuss your evidence with other witnesses before or during the hearing.",
+            "why": "Witnesses must give their own evidence. Rehearsing accounts together can undermine their credibility and is improper."
+          }
+        },
+        {
+          "id": "g9",
+          "text": "To help you prepare, I attach the full bundle, including Mr Nwosu's medical records, which you may print and take home.",
+          "error": {
+            "fix": "Fiona will arrange for you to review the relevant documents securely before the hearing.",
+            "why": "Sending a third party's health data to every witness to print at home is excessive and insecure. Only share what each witness needs, and only in the way the fee earner approves."
+          }
+        },
+        {
+          "id": "g10",
+          "text": "If you have any difficulty with the dates, please tell me as soon as possible."
+        },
+        {
+          "id": "g11",
+          "text": "Yours sincerely,\nFiona Haldane\nSenior Associate, Tallis Okonjo Employment LLP"
+        }
+      ],
+      "rubric": "Proofread = (errors found − false flags × 0.5) ÷ 4 errors, floored at 0. Errors: wrong tribunal and venue, wrong start date, inappropriate advice to discuss evidence, and over-sharing of special category data.",
+      "modelAnswer": "Flag g4 (Employment Tribunal in Manchester, not the EAT in London), g5 (start date {{date:D+21}}), g8 (witnesses must not discuss their evidence) and g9 (do not circulate medical records; arrange secure review). '[witness name]' is a mail-merge field, not an error."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Evidence from {{country}}?",
+      "instructions": "{{witnessAbroad}} (e3) will be in {{country}} for the hearing and asks for a video link. What do you do?",
+      "weight": 3,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reply thanking her and saying the solicitors will be in touch shortly, without promising anything. Then tell Fiona and Miranda today: the Employment Tribunals' Presidential Guidance requires permission before evidence can be given from abroad, and this can take time. Update the logistics schedule (doc-4).",
+          "correct": true,
+          "why": "It is not your decision. The fee earners must decide quickly whether to ask the tribunal for permission or make other arrangements, and early notice matters."
+        },
+        {
+          "id": "o2",
+          "text": "Send her the tribunal's video hearing link and instructions so she can join from {{country}}.",
+          "correct": false,
+          "why": "This is an in-person hearing, and evidence from abroad needs permission under the Presidential Guidance. Sending a link would set her up to give evidence the tribunal may refuse to hear."
+        },
+        {
+          "id": "o3",
+          "text": "Tell her that witnesses must attend in person, so she will need to change her holiday.",
+          "correct": false,
+          "why": "You do not know what the fee earners or the tribunal will decide. Telling her what she must do is premature and may damage the relationship with a key witness."
+        },
+        {
+          "id": "o4",
+          "text": "Take her off the witness list, as she will not be available.",
+          "correct": false,
+          "why": "Whether to call a witness is a decision for the fee earners and the client. Her evidence may be central."
+        }
+      ],
+      "rubric": "Full marks for a holding reply plus same-day escalation that names the permission issue and updates the logistics schedule. No marks for sending a link, instructing the witness or changing the witness list.",
+      "modelAnswer": "Send a neutral holding reply, escalate to Fiona and Miranda the same day, and record the issue on the witness schedule. Note the deadline pressure: the hearing is three weeks away, and permission for evidence from abroad can take time."
+    }
+  ],
+  "debrief": "A tribunal bundle is a public-facing document. Once it reaches the other side and the tribunal, mistakes cannot be taken back. That is why the fee earner approves the index before it leaves the firm.\n\nImran's draft had the classic dangers. **Privileged advice** (Miranda's 'view on prospects' email) and **without prejudice** settlement correspondence normally have no place in front of the tribunal deciding the claim. Including them could waive privilege or put an offer before the judge. **The late document** may be helpful or harmful, and late disclosure needs a fee earner's decision; Miranda has already said so in the chat. **Duplicates and dating errors** look small, but the hearing will run on page references, so they matter.\n\nThe witness letter shows how a routine document can cause real harm. A wrong venue or date sends witnesses to the wrong place. Encouraging witnesses to 'make their accounts match' undermines their evidence. Circulating a claimant's medical records to print at home is a data protection failure.\n\nFinally, **evidence from abroad**. The Employment Tribunals' Presidential Guidance requires permission before a witness can give evidence remotely from another country. It is not a matter of sending a link. Your job is a neutral holding reply and same-day escalation, so the fee earners have as much time as possible to decide."
+}

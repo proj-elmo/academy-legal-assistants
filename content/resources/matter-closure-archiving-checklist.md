@@ -1,4 +1,5 @@
 ---
+
 title: Matter closure and archiving checklist
 summary: A checklist for closing a matter properly, covering final billing, client money, original documents, retention and archiving.
 module: m08

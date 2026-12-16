@@ -1,0 +1,212 @@
+{
+  "id": "sim-intl-deadlines-renewals-production",
+  "title": "Hard deadlines: trade mark renewals and a regulator's production",
+  "summary": "Run the monthly trade mark renewal docket for a pharmaceutical client, find two missed renewals, and quality-check a document production to the FCA that is due in three days.",
+  "firm": "cardew-lindqvist",
+  "module": "m16",
+  "competencies": ["deadlines", "judgement", "documents", "conduct"],
+  "difficulty": 3,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant shared between the intellectual property team (Imran Hussain) and the regulatory team (Folasade Adeyemi) in London.",
+  "briefing": "Two workstreams with deadlines that cannot move land on your desk this Monday.\n\n**Trade marks (27760-0031).** You run the monthly renewal docket for Veltro Pharmaceuticals' UK trade marks (doc-1). A UK registration lasts 10 years and can be renewed. Under the UK Intellectual Property Office's guidance, you can renew in the **6 months before** expiry, or **up to 6 months after** expiry if you pay an additional late fee. After that the mark is removed from the register, and the owner can only apply to have it **restored**. Restoration is not guaranteed and requires an explanation of why the mark was not renewed. Check current fees on gov.uk. Never rely on figures in old emails.\n\n**Regulatory (35590-0003).** Quillon Payments Ltd must produce documents to the FCA under an information requirement by **{{date:D+3}} at 17:00** (doc-3). The review team has sent a QC report on the production set (doc-4).\n\nImran is {{imranLocation}} today but answering email at lunchtime. Folasade signs off everything that goes to the regulator.",
+  "variables": {
+    "imranLocation": ["at a mediation", "teaching on the firm's trainee programme", "at a client's offices in Reading"],
+    "fcaCaseOfficer": ["Daniel Price", "Amara Nwosu", "Kieran Walsh"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-hussain",
+        "to": "you",
+        "received": "D+0 07:45",
+        "subject": "27760-0031 Veltro – monthly renewals docket",
+        "body": "Hi,\n\nPlease run the monthly docket check on the Veltro UK portfolio (doc-1) against Elin's annual instruction letter (doc-2) and let me know where each mark stands.\n\nAs always, **nothing is filed at the UKIPO without my OK**, and anything that looks like a missed deadline comes to me straight away, not at the end of the day. I'm {{imranLocation}} but checking email at 12:30.\n\nThanks\nImran\n\nImran Hussain\nSenior Associate, Intellectual Property\nCardew Lindqvist LLP | London\nT +44 20 7946 0555",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Dr Elin Sørensen <e.sorensen@veltropharma.example>",
+        "to": "you",
+        "cc": ["p-hussain"],
+        "received": "D+0 08:20",
+        "subject": "Renewals – all in order?",
+        "body": "Good morning\n\nOur auditors are asking for confirmation that all our UK trade mark renewals due this year are in order. Could you confirm by return? I don't think we ever received a renewal reminder for CALMIRA or NOVELLE, but I assume you have those in hand.\n\nKind regards\n\nDr Elin Sørensen\nHead of Legal, Veltro Pharmaceuticals Ltd"
+      },
+      {
+        "id": "e3",
+        "from": "p-adeyemi",
+        "to": "you",
+        "received": "D+0 08:05",
+        "subject": "35590-0003 Quillon – FCA production due {{day:D+3}} 17:00",
+        "body": "Hi,\n\nThe Quillon production is due to the FCA by **17:00 on {{date:D+3}}**, through the secure transfer method set out in the information requirement (doc-3). The case officer is {{fcaCaseOfficer}}.\n\nTomasz in the review team has sent his QC report (doc-4). Please go through it and tell me today **exactly** what needs fixing before I sign off. I will sign the cover letter and approve the final set. Nothing goes to the FCA without that.\n\nFolasade\n\nFolasade Adeyemi\nPartner, Regulatory | COLP\nCardew Lindqvist LLP | London\nT +44 20 7946 0702",
+        "attachments": ["doc-3"],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "Tomasz Lewandowski <t.lewandowski@cardewlindqvist.example>",
+        "to": "you",
+        "cc": ["p-adeyemi"],
+        "received": "D+0 09:10",
+        "subject": "Quillon production set – QC report",
+        "body": "Hi,\n\nThe QC report on the draft production set is attached (doc-4). I've listed everything the automated checks flagged. Some items are just for information.\n\nTomasz Lewandowski\nE-disclosure Analyst, Litigation Support\nCardew Lindqvist LLP",
+        "attachments": ["doc-4"]
+      },
+      {
+        "id": "e5",
+        "from": "Bethany Kerr <b.kerr@quillonpay.example>",
+        "to": "you",
+        "received": "D+0 09:40",
+        "subject": "More emails found",
+        "body": "Hi\n\nWe've found about 40 more emails on our CEO's phone that may be relevant. To save time, shall we just send them straight to {{fcaCaseOfficer}} at the FCA ourselves?\n\nBethany Kerr\nChief Compliance Officer, Quillon Payments Ltd"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Renewal docket report – Veltro UK trade marks",
+        "folder": "27760-0031 / Docket",
+        "type": "schedule",
+        "version": "monthly run",
+        "modified": "D+0 06:00",
+        "author": "p-hussain",
+        "body": "| Mark | UK number | Expiry date | Docket status | Notes |\n|---|---|---|---|---|\n| VELTRAZYN | UK00003511842 | {{date:D+9}} | Reminder sent | Not yet filed |\n| KELVORA | UK00003577310 | {{date:D+120}} | Reminder sent | Not yet filed |\n| CALMIRA | UK00003290517 | {{date:D-40}} | **No reminder generated** | Expiry was entered one year late when the mark was imported into the docket |\n| NOVELLE | UK00003188264 | {{date:D-230}} | **No reminder generated** | Same import error. Register now shows the mark as removed |\n| ORVENTA | UK00003690021 | {{date:D+260}} | Not due | |\n| PRAXILO | UK00003402276 | {{date:D+60}} | Reminder sent | See client instruction letter |"
+      },
+      {
+        "id": "doc-2",
+        "title": "Veltro – annual renewal instruction letter",
+        "folder": "27760-0031 / 01 Correspondence",
+        "type": "letter",
+        "version": "signed",
+        "modified": "D-60 10:00",
+        "author": "Dr Elin Sørensen",
+        "body": "Dear Imran\n\nThis letter confirms our renewal instructions for the coming year. Please **renew all UK registrations as they fall due**, except **PRAXILO (UK00003402276)**. That product has been discontinued and the mark should be **allowed to lapse**.\n\nPlease continue to seek our approval of costs for anything outside routine renewals.\n\nKind regards\nDr Elin Sørensen\nHead of Legal, Veltro Pharmaceuticals Ltd"
+      },
+      {
+        "id": "doc-3",
+        "title": "FCA information requirement – Quillon Payments Ltd (extract)",
+        "folder": "35590-0003 / 02 Regulator correspondence",
+        "type": "letter",
+        "version": "as received",
+        "modified": "D-21 15:00",
+        "author": "{{fcaCaseOfficer}}",
+        "body": "**Information requirement under section 165 of the Financial Services and Markets Act 2000**\n\nThe Authority requires Quillon Payments Ltd to provide the documents described in the Annex (safeguarding reconciliations, board and risk committee papers, and internal emails about safeguarding breaches in the review period) **by 17:00 on {{date:D+3}}**.\n\nDocuments must be provided through the secure transfer method in the Annex, with a production index. Any documents withheld on grounds of legal privilege must be listed in a schedule. If you cannot meet the deadline, contact the case officer before it passes."
+      },
+      {
+        "id": "doc-4",
+        "title": "QC report – Quillon production set (draft)",
+        "folder": "35590-0003 / 04 Production",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 09:05",
+        "author": "Tomasz Lewandowski",
+        "body": "| # | Check | Result |\n|---|---|---|\n| Q1 | Documents tagged 'Privileged – withhold' found in production set | **3 documents** (QPL-000588, QPL-000590, QPL-000731) |\n| Q2 | Production numbering continuity | Gap: QPL-000413 to QPL-000414 missing, with no withheld-documents entry |\n| Q3 | Index count against set count | Index lists 1,206 documents; set contains 1,208 |\n| Q4 | Redactions | 14 documents have redactions applied as a removable annotation layer, not burnt in |\n| Q5 | Documents outside review period | 6 documents. Reviewer note: 'responsive per Annex para 3, inclusion approved by FA' |\n| Q6 | Cover letter | Draft v2 awaiting partner signature (expected at this stage) |\n| Q7 | Export folder name | 'Quillon_FCA_Production_01' (meets firm convention) |"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-adeyemi", "title": "Quillon: production sign-off", "start": "D+2 15:00", "end": "D+2 16:00", "location": "Room 4.10", "notes": "Final set must be ready for sign-off" },
+      { "id": "cal-2", "owner": "you", "title": "FCA production deadline, 17:00", "start": "D+3 17:00", "end": "D+3 17:00", "location": "", "notes": "Hard deadline set by the regulator" },
+      { "id": "cal-3", "owner": "p-hussain", "title": "Out of office", "start": "D+0 09:00", "end": "D+0 17:30", "location": "", "notes": "Email at 12:30" },
+      { "id": "cal-4", "owner": "you", "title": "VELTRAZYN expiry", "start": "D+9 09:00", "end": "D+9 09:15", "location": "", "notes": "UK00003511842" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Monthly docket check: Veltro", "due": "D+0", "owner": "you", "matter": "mt-6", "notes": "" },
+      { "id": "tk-2", "title": "QC findings to Folasade", "due": "D+0", "owner": "you", "matter": "mt-8", "notes": "" },
+      { "id": "tk-3", "title": "Production transfer and record of what was sent", "due": "D+3", "owner": "you", "matter": "mt-8", "notes": "Keep an exact copy of the set and the transfer receipt" }
+    ],
+    "matters": ["mt-6", "mt-8"],
+    "chat": [
+      { "from": "p-bailey", "at": "D+0 08:30", "text": "If you find a docket error, don't try to fix it quietly. Tell the fee earner the same day. It might affect more than one client." },
+      { "from": "p-fenwick", "at": "D+0 09:45", "text": "Quillon's CCO just rang me asking whether they can send the extra emails to the FCA themselves. I said I'd ask you. What do we tell her?" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "Triage the renewal docket",
+      "instructions": "Using the docket report (doc-1), Elin's instruction letter (doc-2) and the renewal rules in the briefing, decide the correct next step for each mark.",
+      "weight": 4,
+      "categories": ["Renew now: in window and instructed (with Imran's OK)", "Late renewal: escalate to Imran today", "Restoration: escalate to Imran urgently", "Not yet renewable: diarise reminder", "Do not renew: record client's instruction"],
+      "items": [
+        { "id": "m1", "text": "VELTRAZYN: expires {{date:D+9}}", "category": "Renew now: in window and instructed (with Imran's OK)", "why": "Within the 6 months before expiry, and instructed. Renewing before the expiry date avoids the late fee." },
+        { "id": "m2", "text": "KELVORA: expires {{date:D+120}}", "category": "Renew now: in window and instructed (with Imran's OK)", "why": "About four months away, so inside the 6-month window. Instructed." },
+        { "id": "m3", "text": "CALMIRA: expired {{date:D-40}}", "category": "Late renewal: escalate to Imran today", "why": "Still within 6 months after expiry, so it can be renewed with the additional fee. The docket error and the extra cost must go to Imran today." },
+        { "id": "m4", "text": "NOVELLE: expired {{date:D-230}}, shown as removed", "category": "Restoration: escalate to Imran urgently", "why": "More than 6 months after expiry, so the mark has been removed. Only restoration is possible. It needs a statement of reasons and is not guaranteed. A fee-earner matter, and an urgent one." },
+        { "id": "m5", "text": "ORVENTA: expires {{date:D+260}}", "category": "Not yet renewable: diarise reminder", "why": "More than 6 months away, so it cannot yet be renewed. Diarise a reminder for when the window opens." },
+        { "id": "m6", "text": "PRAXILO: expires {{date:D+60}}", "category": "Do not renew: record client's instruction", "why": "The client has instructed in writing that this mark should lapse (doc-2). Record it on the docket so no reminder triggers a renewal." }
+      ],
+      "rubric": "One mark per mark correctly triaged (6 items). Scored as the proportion correct.",
+      "modelAnswer": "Renew now (with Imran's OK): VELTRAZYN and KELVORA. Late renewal: CALMIRA. Restoration: NOVELLE. Diarise: ORVENTA. Let lapse and record: PRAXILO. CALMIRA and NOVELLE share the same import error, so ask Imran whether other clients' marks imported at the same time need checking."
+    },
+    {
+      "id": "t2",
+      "kind": "choose",
+      "title": "Answering Elin's 'please confirm by return'",
+      "instructions": "Read Elin's email (e2). Imran is out but checking email at 12:30. What do you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Reply confirming that all renewals are in hand, as she assumes. You can sort out CALMIRA and NOVELLE with Imran later.", "correct": false, "why": "This would be a false statement to the client, which her auditors would rely on. A serious conduct failure." },
+        { "id": "o2", "text": "Reply explaining the docket import error, that NOVELLE has been removed from the register, and the options for late renewal and restoration.", "correct": false, "why": "Accurate, but explaining a firm error and giving advice on the options is the fee earner's job. The firm may also need to consider its own position before that conversation." },
+        { "id": "o3", "text": "Send Elin a short holding reply that Imran will respond today, without confirming anything. Email Imran now, marked urgent, setting out the docket findings, the import error, and Elin's request for confirmation for her auditors.", "correct": true, "why": "Truthful, prompt, and puts a possible firm error in front of the fee earner on the same day, as both Imran and Grace require." },
+        { "id": "o4", "text": "Wait until Imran is back tomorrow and let him reply. He's out today.", "correct": false, "why": "Imran asked for possible missed deadlines straight away. He is available at 12:30, and the client is waiting." }
+      ],
+      "rubric": "Full marks for the single best response (o3).",
+      "modelAnswer": "**o3.** Never confirm something you know to be untrue, and do not explain a firm error to the client yourself. Send a holding reply ('Imran will come back to you today') and give Imran the full picture straight away. He will decide what to tell the client and whether to involve the COLP or the firm's risk team."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "QC the FCA production set",
+      "instructions": "Review Tomasz's QC report (doc-4) against the information requirement (doc-3). Select **every** item that must be fixed or explained before Folasade can sign off.",
+      "weight": 4,
+      "options": [
+        { "id": "q1", "text": "Q1: three documents tagged 'Privileged – withhold' are in the production set", "correct": true, "why": "Producing privileged documents risks waiving privilege. They must be removed and listed on the privilege schedule." },
+        { "id": "q2", "text": "Q2: unexplained gap in production numbering (QPL-000413 and 000414)", "correct": true, "why": "Gaps must be explained, for example by a withheld-documents entry, or the numbering corrected. An unexplained gap invites questions from the regulator." },
+        { "id": "q3", "text": "Q3: the index (1,206) does not match the set (1,208)", "correct": true, "why": "The requirement asks for a production index, so it must match the set exactly." },
+        { "id": "q4", "text": "Q4: 14 redactions applied as a removable annotation layer", "correct": true, "why": "Redactions that can be removed are not redactions. They must be burnt in, then checked." },
+        { "id": "q5", "text": "Q5: six documents outside the review period", "correct": false, "why": "The fee earner has already approved their inclusion as responsive. This is a recorded decision, not a defect." },
+        { "id": "q6", "text": "Q6: cover letter awaiting partner signature", "correct": false, "why": "This is expected at this stage. Folasade signs at sign-off." },
+        { "id": "q7", "text": "Q7: export folder name", "correct": false, "why": "It meets the convention." }
+      ],
+      "rubric": "Scored as (correct selections − incorrect selections) ÷ 4, floored at zero.",
+      "modelAnswer": "Fix Q1 (remove the privileged documents and schedule them), Q2 (explain or correct the gap), Q3 (reconcile the index with the set) and Q4 (burn in the redactions and re-check them). Q5 to Q7 need no action, but mention Q5's recorded approval so Folasade can see it was considered."
+    },
+    {
+      "id": "t4",
+      "kind": "sequence",
+      "title": "Order the production workflow to the deadline",
+      "instructions": "Put the remaining production steps in order, ending with delivery to the FCA by {{date:D+3}} 17:00.",
+      "weight": 3,
+      "items": [
+        { "id": "s1", "text": "Send Folasade the QC findings (Q1 to Q4) and Bethany Kerr's email about the extra emails" },
+        { "id": "s2", "text": "Collect the extra 40 emails from Quillon through the firm, logging receipt (not sent to the FCA by the client directly unless Folasade decides otherwise)" },
+        { "id": "s3", "text": "Fee-earner relevance and privilege review of the new emails; update tags" },
+        { "id": "s4", "text": "Remove withheld documents, burn in redactions and re-number; update the privilege schedule" },
+        { "id": "s5", "text": "Regenerate the index and re-run QC until counts and numbering reconcile" },
+        { "id": "s6", "text": "Folasade signs off the final set and signs the cover letter (sign-off meeting {{day:D+2}} 15:00)" },
+        { "id": "s7", "text": "Transfer by the secure method in the requirement before 17:00 on {{date:D+3}}, keep an exact copy and the transfer receipt, and file a note of the time sent" }
+      ],
+      "rubric": "Scored as the longest run of steps in the correct relative order ÷ 7.",
+      "modelAnswer": "Escalate first, bring the new material in through the firm, review it, then fix, re-number, re-index and re-QC. Partner sign-off comes before transfer, and you keep evidence of exactly what was sent and when. If it ever looks as though the deadline will be missed, Folasade must contact the case officer **before** it passes, as the requirement says."
+    },
+    {
+      "id": "t5",
+      "kind": "fields",
+      "title": "Docket entries",
+      "instructions": "Complete the docket entries for two marks. Use the dates in doc-1.",
+      "weight": 2,
+      "fields": [
+        { "id": "f1", "label": "VELTRAZYN: action", "options": ["Prepare renewal for Imran's approval today; file before {{date:D+9}}", "File renewal at the UKIPO now without waiting", "Diarise for after expiry and pay the late fee"], "answer": "Prepare renewal for Imran's approval today; file before {{date:D+9}}", "why": "Instructed and in the window. Imran approves all filings, and renewing before expiry avoids the late fee." },
+        { "id": "f2", "label": "VELTRAZYN: internal deadline", "options": ["{{date:D+7}} (two working days before expiry)", "{{date:D+9}} (expiry date)", "Six months after expiry"], "answer": "{{date:D+7}} (two working days before expiry)", "why": "Working to an internal deadline ahead of the real one leaves a margin for problems. Never plan to file on the last day." },
+        { "id": "f3", "label": "ORVENTA: reminder", "options": ["Set a reminder for when the renewal window opens (6 months before the {{date:D+260}} expiry), plus follow-ups", "No reminder needed until the expiry date", "Renew today to get it out of the way"], "answer": "Set a reminder for when the renewal window opens (6 months before the {{date:D+260}} expiry), plus follow-ups", "why": "It cannot be renewed yet. The reminder must fire when the window opens, with follow-ups." },
+        { "id": "f4", "label": "PRAXILO: docket status", "options": ["Lapse per client instruction (doc-2); reminders switched off; instruction letter linked", "Renew: all marks are renewed by default", "Delete the mark from the docket"], "answer": "Lapse per client instruction (doc-2); reminders switched off; instruction letter linked", "why": "Record the instruction and its source. Do not delete the record, because the history matters." }
+      ],
+      "rubric": "One mark per correct field (4 fields). Scored as the proportion correct.",
+      "modelAnswer": "VELTRAZYN: prepare for Imran's approval today, with an internal deadline of {{date:D+7}}. ORVENTA: reminder for when the window opens. PRAXILO: lapse per the written instruction, with reminders off and the letter linked."
+    }
+  ],
+  "debrief": "Both workstreams turn on the same discipline: **know the real deadline, work to an earlier one, and escalate the moment something looks wrong.**\n\nOn the renewals, the docket did its job for four marks and failed for two because of a data-entry error made when the marks were imported. An experienced legal assistant spots the pattern (two marks, same import), gets the facts to the fee earner the same day, and never tells the client 'all in order' to be helpful. CALMIRA can still be renewed late, with an additional fee. NOVELLE has been removed and can only be restored, which is discretionary and needs an explanation. These are fee-earner conversations, and the firm may need to consider its own position. Your job is accurate facts, a truthful holding reply and speed.\n\nOn the FCA production, a privileged document produced by mistake can lose its protection, and a removable redaction is no redaction at all. Index and numbering mismatches undermine the credibility of the whole set. The client's offer to send material directly is well meant but must go through Folasade, so that everything produced has been reviewed and recorded. Keep an exact copy of what was sent and evidence of when. If the deadline is at risk, the time to contact the regulator is before it passes, not after."
+}

@@ -1,0 +1,204 @@
+{
+  "id": "sim-pc-m15-farrow-estate",
+  "title": "The Farrow estate: building the schedule and setting the course",
+  "summary": "Sort Harold Farrow's assets and liabilities, prepare a bank notification and put the main steps of the estate administration in order.",
+  "firm": "quayle-ashworth",
+  "module": "m15",
+  "competencies": ["personal", "documents", "deadlines", "matters"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant to Eleanor Quayle (Senior Partner), working on the Farrow estate with Graham Fairbairn (Estates Accounts Manager).",
+  "briefing": "Harold Farrow died on {{date:D-38}}. His widow, **Joan Farrow**, is his sole executor and sole beneficiary. Eleanor is acting for her (FAR1088/001).\n\nJoan came in on Friday with a carrier bag of paperwork. Eleanor has asked you to turn it into a working **schedule of assets and liabilities**, prepare the first institution notification and set up the matter plan so nothing is missed.\n\nYou are not deciding questions of law or tax. Where an asset's treatment depends on documents, such as how a house is held or whether a policy is in trust, the fee earner confirms it. But a good assistant sorts the information so that the fee earner can see the questions at a glance. Work from Eleanor's email, the asset information sheet and the estates procedure note.",
+  "variables": {
+    "accountEnding": ["4471", "8823", "1906"],
+    "carModel": ["Skoda Octavia", "Honda Jazz", "Ford Focus"],
+    "utilityShares": ["Severn Valley Water plc", "Midshire Power plc"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-quayle",
+        "to": "you",
+        "cc": ["p-fairbairn"],
+        "received": "D+0 08:15",
+        "subject": "FAR1088/001 – schedule, notifications and plan",
+        "body": "Morning,\n\nThank you for sorting Joan's papers. Today please could you:\n\n1. Classify everything on the asset information sheet (doc-2) into the schedule headings I use – I'll confirm anything doubtful.\n2. Prepare the notification letter to Wenham & District Building Society for Harold's sole account – for my signature.\n3. Put the main stages of the administration in order for the matter plan so Graham and I can diary them.\n\nNote: the house title shows Harold and Joan as joint owners with no restriction on the register, and the life policy schedule says it is written in trust for Joan. I've confirmed both.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201 | e.quayle@quayleashworth.example",
+        "attachments": ["doc-2", "doc-3"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Wenham & District Building Society <bereavement@wenhamdistrict.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-5 11:20",
+        "subject": "Bereavement notification process",
+        "body": "Thank you for your enquiry. To register a death with us, please write to the Bereavement Services Team quoting the account number(s), the full name of the deceased and the date of death, and enclose an original or certified copy of the death certificate, which we will return. Please tell us who is dealing with the estate and where to send correspondence. We will then confirm balances at the date of death.\n\nBereavement Services Team\nWenham & District Building Society",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "Michael Farrow <michael.farrow@quillbox.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 19:02",
+        "subject": "Mum – Dad's car",
+        "body": "Hello,\n\nMum asked me to say that Dad's {{carModel}} is still on the drive and the insurance is due for renewal next month. She's not sure if she can drive it on his policy. Also, is it OK if I sell it for her? I've had an offer from a neighbour.\n\nThanks,\nMichael Farrow",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "p-fairbairn",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:05",
+        "subject": "RE: FAR1088/001 – schedule",
+        "body": "Hi,\n\nWhen you do the schedule, please list the funeral account and Harold's credit card as liabilities so I can set up the estate ledger correctly. The council tax was in Harold's sole name until his death – that's a liability up to the date of death too.\n\nGraham Fairbairn\nEstates Accounts Manager | ext. 220",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Death certificate (official copy) – summary of details",
+        "folder": "FAR1088/001 / Identity and certificates",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-24 15:00",
+        "author": "p-novak",
+        "body": "**Name:** Harold James Farrow\n**Date of death:** {{date:D-38}}\n**Place of death:** Wenham Community Hospital\n**Usual address:** Orchard End, Wenham St Clere\n**Informant:** Joan Farrow, widow\n\nNumber of official copies held: 3 (originals in matter wallet). Tell Us Once reference provided by the registrar – noted on the file."
+      },
+      {
+        "id": "doc-2",
+        "title": "Asset information sheet – Harold Farrow",
+        "folder": "FAR1088/001 / Estate information",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-3 16:40",
+        "author": "p-novak",
+        "body": "| Item | Details from papers |\n|---|---|\n| Orchard End (house) | Registered in the names of Harold and Joan Farrow; no restriction on register (EQ confirmed) |\n| Wenham & District BS account ending {{accountEnding}} | Harold sole name |\n| Ludbury Bank current account | Harold and Joan joint names |\n| Premium Bonds | Harold sole holder |\n| Shares in {{utilityShares}} | Harold sole name, share certificate found |\n| {{carModel}} | Registered keeper Harold |\n| Life policy – Corn Valley Assurance | Written in trust for Joan (policy schedule, EQ confirmed) |\n| Wenham Pensions – death benefit | Paid at the discretion of the scheme trustees; nomination form in Joan's favour |\n| Funeral director's account | Invoice received |\n| Credit card | Balance outstanding at death |\n| Council tax | Harold sole name until death |"
+      },
+      {
+        "id": "doc-3",
+        "title": "Estates procedure note – stages of administration (firm guide)",
+        "folder": "Precedents / Probate",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-150 10:00",
+        "author": "p-oconnell",
+        "body": "This is our standard outline. Firms differ in detail and each estate is different. The fee earner sets the plan.\n\n- Secure the original will and obtain death certificates.\n- Notify institutions and ask for date-of-death valuations.\n- Prepare the schedule of assets and liabilities for the fee earner.\n- Inheritance tax: the fee earner decides whether the estate is excepted or a full account (IHT400) is needed. Where IHT is payable, it must be paid by the end of the sixth month after the month of death, and interest is charged after that. A payment towards any IHT due is usually needed before a grant can be obtained. If an IHT400 is submitted, wait for HMRC's code before applying for probate.\n- Apply for the grant (online or on form PA1P where there is a will). Send the original will as HMCTS directs.\n- On grant: register it with institutions and collect in assets.\n- Pay debts, liabilities and expenses.\n- Fee earner considers the time limit for claims under the Inheritance (Provision for Family and Dependants) Act 1975 before final distribution.\n- Prepare estate accounts for the executor's approval, then distribute.\n\nCheck current HMRC and HMCTS guidance on gov.uk for forms and processes."
+      },
+      {
+        "id": "doc-4",
+        "title": "Draft – notification letter to Wenham & District BS",
+        "folder": "FAR1088/001 / Correspondence",
+        "type": "letter",
+        "version": "v0",
+        "modified": "D+0 09:30",
+        "author": "you",
+        "body": "Draft started from precedent. Details to be completed – see task."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-quayle", "title": "Joan Farrow – home visit (progress)", "start": "D+3 11:00", "end": "D+3 12:00", "location": "Orchard End", "notes": "Take draft schedule." },
+      { "id": "cal-2", "owner": "p-fairbairn", "title": "Estate ledgers – month-end", "start": "D+4 14:00", "end": "D+4 16:00", "location": "Accounts", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Schedule of assets and liabilities – first draft", "due": "D+1", "owner": "you", "matter": "mt-far-1", "notes": "For EQ review before home visit." },
+      { "id": "tk-2", "title": "Notification letters to all institutions", "due": "D+2", "owner": "you", "matter": "mt-far-1", "notes": "Start with Wenham & District BS." },
+      { "id": "tk-3", "title": "Reply to Michael Farrow re car", "due": "D+1", "owner": "p-quayle", "matter": "mt-far-1", "notes": "EQ to advise Joan as executor." }
+    ],
+    "matters": ["mt-far-1"],
+    "billing": [
+      { "id": "te-1", "date": "D-3", "person": "p-quayle", "matter": "mt-far-1", "units": 6, "narrative": "Attendance on Mrs Farrow reviewing estate papers and taking instructions", "chargeable": true },
+      { "id": "te-2", "date": "D-3", "person": "p-novak", "matter": "mt-far-1", "units": 4, "narrative": "Preparing asset information sheet from papers provided", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-novak", "at": "D+0 09:12", "text": "I've put the three official death certificates in the matter wallet. Remember to ask institutions to return them – we'll need them for the others." },
+      { "from": "p-adeyemi", "at": "D+0 09:20", "text": "Re Michael's email – don't answer the car question. Joan is the executor, and Eleanor needs to advise her on selling estate assets." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "Building the schedule",
+      "weight": 4,
+      "instructions": "Classify each item on the asset information sheet (doc-2) under Eleanor's schedule headings. Use Eleanor's confirmations in e1 and Graham's email (e4).",
+      "categories": ["Estate asset (sole name – collected by the executor)", "Passes to Joan by survivorship (joint)", "Outside the estate (trust or scheme rules)", "Liability of the estate"],
+      "items": [
+        { "id": "i1", "text": "Wenham & District BS account ending {{accountEnding}} (Harold sole name)", "category": "Estate asset (sole name – collected by the executor)", "why": "A sole-name account forms part of Harold's estate and is collected by his executor." },
+        { "id": "i2", "text": "Ludbury Bank current account (joint names)", "category": "Passes to Joan by survivorship (joint)", "why": "Joint accounts normally pass to the surviving holder. They may still need including in figures for IHT purposes – the fee earner decides." },
+        { "id": "i3", "text": "Orchard End (registered in joint names, no restriction)", "category": "Passes to Joan by survivorship (joint)", "why": "Eleanor confirmed a joint ownership with no restriction on the register (e1), consistent with a joint tenancy. The house passes to Joan by survivorship, although its value may still be relevant for IHT." },
+        { "id": "i4", "text": "Premium Bonds (Harold sole holder)", "category": "Estate asset (sole name – collected by the executor)", "why": "A sole holding is part of the estate." },
+        { "id": "i5", "text": "Shares in {{utilityShares}} (sole name)", "category": "Estate asset (sole name – collected by the executor)", "why": "Sole-name shares are part of the estate. They will need a date-of-death valuation." },
+        { "id": "i6", "text": "{{carModel}} (registered keeper Harold)", "category": "Estate asset (sole name – collected by the executor)", "why": "Harold's personal possessions, including his car, are part of his estate. Whether it can be sold, and when, is a question for Eleanor to advise Joan on (see chat)." },
+        { "id": "i7", "text": "Corn Valley Assurance life policy (written in trust for Joan)", "category": "Outside the estate (trust or scheme rules)", "why": "Eleanor confirmed the policy is written in trust. Proceeds are paid under the trust, not through the will." },
+        { "id": "i8", "text": "Wenham Pensions death benefit (trustees' discretion)", "category": "Outside the estate (trust or scheme rules)", "why": "A discretionary scheme benefit is paid by the scheme trustees under the scheme rules, not under the will. The nomination guides their discretion." },
+        { "id": "i9", "text": "Funeral director's account", "category": "Liability of the estate", "why": "Funeral expenses are paid from the estate (e4)." },
+        { "id": "i10", "text": "Credit card balance at death", "category": "Liability of the estate", "why": "A debt owed at death (e4)." },
+        { "id": "i11", "text": "Council tax (Harold's sole name, to date of death)", "category": "Liability of the estate", "why": "Graham confirms this is a liability up to the date of death (e4)." }
+      ],
+      "rubric": "One mark per item correctly classified. Score = proportion correct. Where treatment depends on documents (house, life policy), the workspace tells you what the fee earner has confirmed. Use it.",
+      "modelAnswer": "**Estate assets:** BS account, Premium Bonds, shares, car. **Survivorship:** joint bank account, Orchard End. **Outside the estate:** life policy in trust, discretionary pension death benefit. **Liabilities:** funeral account, credit card, council tax to date of death. Add a note for Eleanor that joint assets may still need to be included in IHT figures."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Notification letter to the building society",
+      "weight": 3,
+      "instructions": "Complete the key details of the notification letter (doc-4), following the building society's own instructions (e2) and Eleanor's email (e1).",
+      "fields": [
+        { "id": "f1", "label": "Addressee", "options": ["Branch Manager, Wenham High Street branch", "Bereavement Services Team, Wenham & District Building Society", "HM Revenue & Customs"], "answer": "Bereavement Services Team, Wenham & District Building Society", "why": "The society told us to write to its Bereavement Services Team (e2)." },
+        { "id": "f2", "label": "Account(s) to quote", "options": ["Account ending {{accountEnding}} (Harold's sole account)", "Ludbury Bank joint account", "All of Harold's accounts at every bank"], "answer": "Account ending {{accountEnding}} (Harold's sole account)", "why": "This letter is to Wenham & District BS about the sole account. The joint account is with a different bank." },
+        { "id": "f3", "label": "Enclosure", "options": ["One official copy of the death certificate, with a request that it is returned", "All three official death certificates", "Harold's original will"], "answer": "One official copy of the death certificate, with a request that it is returned", "why": "The society will accept an original or certified copy and return it (e2). Keep the others for other institutions (chat). Never send the original will to a bank." },
+        { "id": "f4", "label": "What we ask for", "options": ["Close the account and send the balance to Joan's personal account", "Note the death, confirm the balance and any interest at the date of death, and send all correspondence to us", "Transfer the balance to the firm's client account immediately"], "answer": "Note the death, confirm the balance and any interest at the date of death, and send all correspondence to us", "why": "At this stage we need date-of-death valuations for the schedule and IHT. Closing or transferring the account comes after the grant, on the fee earner's instructions." },
+        { "id": "f5", "label": "Who is dealing with the estate", "options": ["Quayle Ashworth Solicitors, acting for Joan Farrow as executor (ref FAR1088/001)", "Michael Farrow, son", "Wenham Pensions Administration"], "answer": "Quayle Ashworth Solicitors, acting for Joan Farrow as executor (ref FAR1088/001)", "why": "The society asks who is dealing (e2). Joan is the executor and we act for her." },
+        { "id": "f6", "label": "Signed by", "options": ["You, without review", "Eleanor Quayle, as requested in e1", "Joan Farrow"], "answer": "Eleanor Quayle, as requested in e1", "why": "Eleanor asked for the letter to be prepared for her signature." }
+      ],
+      "rubric": "Each field scores 1 if correct. Score = proportion correct.",
+      "modelAnswer": "Address the letter to the Bereavement Services Team, quoting account ending {{accountEnding}}, Harold's full name and date of death. Enclose one official death certificate and ask for it back. Ask the society to note the death, confirm the date-of-death balance and interest, and correspond with the firm as solicitors for the executor, under ref FAR1088/001. Prepare it for Eleanor's signature."
+    },
+    {
+      "id": "t3",
+      "kind": "sequence",
+      "title": "The matter plan",
+      "weight": 4,
+      "instructions": "Put these stages of the Farrow administration into the order in which they would normally happen, using the estates procedure note (doc-3).",
+      "items": [
+        { "id": "s1", "text": "Secure the original will in the strongroom and obtain official death certificates" },
+        { "id": "s2", "text": "Notify banks and other institutions and ask for date-of-death valuations" },
+        { "id": "s3", "text": "Prepare the schedule of assets and liabilities for Eleanor" },
+        { "id": "s4", "text": "Eleanor decides the IHT position; any IHT account is submitted and any IHT due is paid" },
+        { "id": "s5", "text": "Apply for the grant of probate and send the original will as HMCTS directs" },
+        { "id": "s6", "text": "Grant issued: register it with institutions and collect in the estate assets" },
+        { "id": "s7", "text": "Pay the estate's debts, liabilities and expenses" },
+        { "id": "s8", "text": "Prepare estate accounts and send them to Joan for approval" },
+        { "id": "s9", "text": "Distribute the estate once Eleanor confirms it is safe to do so" }
+      ],
+      "rubric": "Score = longest correctly ordered run of steps ÷ 9. The order follows the firm's procedure note. In real estates some steps overlap, but the dependencies shown here do not change.",
+      "modelAnswer": "1 secure will and certificates → 2 notify and value → 3 schedule → 4 IHT position, account and payment → 5 apply for grant and send will → 6 register grant and collect → 7 pay debts → 8 estate accounts → 9 distribute. The key dependencies: you cannot schedule before you have valuations; IHT must be dealt with before a grant can be obtained; assets generally cannot be collected until the grant is registered; and distribution comes last, after the fee earner has considered the time limit for 1975 Act claims."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Diarying the IHT payment date",
+      "weight": 2,
+      "instructions": "Graham asks you to diary the key inheritance tax date for the Farrow estate. Eleanor has said she will decide whether any IHT is payable. **Which diary entry correctly reflects the rule in the procedure note (doc-3)?**",
+      "options": [
+        { "id": "o1", "text": "\"IHT (if payable) due by the end of the sixth month after the month of Harold's death – interest charged after that. Reminder to EQ six weeks before.\"", "correct": true, "why": "This matches doc-3 and gov.uk guidance. A lead-in reminder gives Eleanor time to act." },
+        { "id": "o2", "text": "\"IHT due 12 months after date of death – no reminder needed.\"", "correct": false, "why": "This confuses the payment date with other time limits. Payment is due by the end of the sixth month after the month of death." },
+        { "id": "o3", "text": "\"IHT due when the grant is issued.\"", "correct": false, "why": "It's the other way round: a payment towards any IHT due is usually needed **before** a grant can be obtained." },
+        { "id": "o4", "text": "\"No diary entry – the estate passes to the widow so there won't be any IHT.\"", "correct": false, "why": "That's a tax judgement for Eleanor, not an assumption for the assistant. Diary the date. If no IHT is due, the entry is simply closed." }
+      ],
+      "rubric": "One mark for the single correct option.",
+      "modelAnswer": "**Option o1.** Diary the statutory payment date with a lead-in reminder to the fee earner, and let Eleanor decide whether tax is actually payable."
+    }
+  ],
+  "debrief": "Estate administration rewards an assistant who organises information so the fee earner can make decisions quickly.\n\n**The schedule** is the backbone of the file. Sorting each item by *how it passes* (through the estate, by survivorship, or outside the estate under a trust or scheme rules) shows Eleanor straight away what Joan needs a grant for and what she can claim directly. Don't guess where the answer depends on documents. Here Eleanor confirmed the house and the policy, and you used her confirmation. Flag that joint assets can still matter for IHT.\n\n**Notifications** should follow each institution's own process. Send one official death certificate and ask for it back. Ask for date-of-death balances. Never send the original will to a bank, and don't ask for accounts to be closed or paid out before the grant unless the fee earner instructs you to.\n\n**The matter plan** follows real dependencies: valuations → schedule → IHT → grant → collection → debts → accounts → distribution. IHT is due by the end of the sixth month after the month of death, and a payment is usually needed before the grant. Diary it whether or not you think tax is due.\n\nFinally, Michael's question about selling the car was a red herring for you. Joan is the executor, and selling an estate asset is a question for Eleanor to advise her on."
+}

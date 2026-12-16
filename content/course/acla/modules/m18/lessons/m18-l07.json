@@ -1,0 +1,168 @@
+{
+  "id": "m18-l07",
+  "module": "m18",
+  "number": 7,
+  "title": "Data breaches and escalation",
+  "summary": "Recognise a personal data breach, report it internally at once, take the right first steps after a misdirected email, and understand who decides on notifying the ICO, clients and the SRA.",
+  "estimatedMinutes": 26,
+  "competency": "judgement",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Personal data breach", "definition": "A breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data." },
+    { "term": "Breach log", "definition": "The controller's internal record of every personal data breach, including the facts, effects and remedial action, whether or not it was reported to the ICO." },
+    { "term": "Containment", "definition": "Immediate steps to stop a breach getting worse, such as recalling a message, disabling a sharing link or locking a compromised account." },
+    { "term": "COLP", "definition": "Compliance Officer for Legal Practice: responsible for the firm's regulatory compliance and for reporting serious breaches to the SRA." },
+    { "term": "COFA", "definition": "Compliance Officer for Finance and Administration: responsible for compliance with the SRA Accounts Rules, and closely involved where client money is at risk." }
+  ],
+  "sources": ["ico-data-breaches", "legislation-uk-gdpr", "sra-code-firms", "sra-code-solicitors", "sra-cybersecurity-advice"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Sooner or later, almost everyone who handles client information makes a mistake or discovers one. An email goes to the wrong \"James\". A bundle is posted with another client's letter inside. A laptop is stolen from a car. A ransomware attack locks the file server. What matters most is not that the mistake happened but **what happens in the next hour**.\n\nThis lesson explains what a personal data breach is, why the firm needs to hear about it immediately, what the law requires of the firm, and exactly what your role is."
+    },
+    {
+      "type": "text",
+      "md": "### What is a personal data breach?\n\nThe UK GDPR defines a personal data breach as a breach of security leading to the accidental or unlawful **destruction, loss, alteration, unauthorised disclosure of, or access to,** personal data. The ICO stresses that a breach is more than just losing data, and that it can be **accidental or deliberate**. It helps to think of three types:\n\n- **Confidentiality breaches**: personal data is disclosed to or accessed by someone who should not have it. Examples: an email or letter sent to the wrong recipient, the wrong enclosure in an envelope, a colleague browsing a file they have no need to see, a sharing link left open to anyone.\n- **Integrity breaches**: personal data is altered without authority. Example: a fraudster changes a client's bank details in the case management system.\n- **Availability breaches**: personal data is lost or cannot be accessed. Examples: a lost unencrypted USB stick, a ransomware attack that locks files, the only copy of a will destroyed in error.\n\nNotice that most of these are not sophisticated cyber attacks. They are everyday slips, and that is why every member of staff is part of the breach response."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l07-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "Which of the following are personal data breaches? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "A completion statement for one client is emailed to a different client" },
+          { "id": "b", "text": "Ransomware encrypts the file server and client files cannot be opened for two days" },
+          { "id": "c", "text": "A colleague in the property team opens a celebrity divorce file out of curiosity" },
+          { "id": "d", "text": "A fee earner reads a client's file to prepare for a meeting with that client" },
+          { "id": "e", "text": "A fraudster alters a client's bank details in the case management system" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "Options a, c and e are breaches of confidentiality or integrity, and b is an availability breach. Reading a file you are working on is authorised processing, so d is not a breach."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### What the law requires of the firm\n\nThe obligations fall on the **controller**, which for client data is the firm:\n\n- The firm must **record every personal data breach** internally, with its facts, effects and remedial action, whether or not it is reported to anyone.\n- If the breach is **likely to result in a risk** to people's rights and freedoms, the firm must notify the **ICO without undue delay and, where feasible, within 72 hours of becoming aware of it**. If it notifies later, it must give reasons for the delay. Information can be provided in phases if the investigation is still under way.\n- If the breach is **likely to result in a high risk**, the firm must also tell the affected individuals without undue delay.\n- A **processor** that suffers a breach must tell the controller without undue delay.\n\nThe 72 hours run from when the firm becomes aware, and the law speaks in hours, not working days. A breach discovered at 4pm on a Friday cannot sit until Monday. Every hour a breach waits in someone's inbox is an hour taken from the firm's ability to investigate, contain and decide.\n\nDeciding whether a breach is notifiable, and making any report to the ICO, is the job of the DPO or privacy lead with senior management. **It is not your decision, and you should never contact the ICO, the client or the recipient on your own initiative** unless the firm's procedure tells you to."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Never try to cover it up",
+      "md": "Deleting the sent email, quietly re-sending the right document, asking the recipient to keep it between you, or waiting to see if anyone notices can turn a manageable incident into a serious one. It destroys evidence the firm needs, wastes notification time, and may itself be a conduct matter: the SRA Code of Conduct requires honesty and cooperation with the firm's compliance arrangements. Firms with healthy cultures treat prompt self-reporting as the right thing to do, not as a disciplinary offence."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g06",
+      "kind": "cycle",
+      "title": "The breach response cycle",
+      "caption": "Click each stage. Your part is the first stage, done immediately, and helping with the others when asked.",
+      "nodes": [
+        { "id": "n1", "label": "Report internally", "detail": "Tell your supervisor and the DPO or privacy team straight away, using the firm's breach procedure. Include what happened, when, what data and whose." },
+        { "id": "n2", "label": "Contain", "detail": "Under instruction: recall or request deletion of a message, disable a link, lock an account, retrieve a document, change a password." },
+        { "id": "n3", "label": "Assess risk", "detail": "The privacy team considers the type and sensitivity of the data, the number of people affected, who received it and the likely consequences." },
+        { "id": "n4", "label": "Notify if required", "detail": "The firm decides whether to notify the ICO within 72 hours, tell affected individuals, inform insurers, and whether the COLP must report to the SRA." },
+        { "id": "n5", "label": "Record and learn", "detail": "The breach log is completed and the cause addressed: training, a process change or a technical control, so it does not happen again." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Responding to a misdirected email\n\nThe misdirected email is the breach you are most likely to cause or discover. The ICO consistently identifies data sent to the wrong recipient as one of the most common types of breach reported to it. A good response is calm and quick:\n\n1. **Stop and do not send anything else** to the wrong address.\n2. **Try to recall** the message if your email system and firm policy allow it, but do not assume the recall worked.\n3. **Report immediately** to your supervising fee earner and the DPO or privacy team, using the breach procedure.\n4. **Record the facts**: time sent, wrong recipient's address, what was attached, which clients and individuals are affected, and when you noticed.\n5. **Preserve evidence**: do not delete the sent email.\n6. **Follow instructions on contacting the recipient.** Typically the fee earner or privacy team will ask the recipient not to open, forward or use the email, to delete it, and to confirm deletion in writing.\n7. **Help with the follow-up**, such as identifying the affected people for the risk assessment."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the wrong James",
+      "scenario": "At 16:10 on a Friday, Bethany Clarke, a legal assistant in the family team at Wren & Osei Solicitors, emails a draft financial statement for client Mrs Laura Tennant to the client's husband's solicitor, James Holt. The firm's autocomplete chose James Holden, a client in an unrelated conveyancing matter. Bethany notices the mistake at 16:25 when Mr Holden's out-of-office reply arrives.",
+      "steps": [
+        { "label": "Step 1: contain", "md": "Bethany immediately tries to recall the email. The recall report shows it failed, because Mr Holden uses an external email service." },
+        { "label": "Step 2: report", "md": "At 16:30 she rings her supervisor, Ibrahim Osei, and emails the privacy team mailbox under the breach procedure, attaching the sent email and noting the times and the data involved: Mrs Tennant's income, bank balances, pension and children's school fees." },
+        { "label": "Step 3: follow instructions", "md": "The DPO asks Ibrahim to phone Mr Holden on his known number. Mr Holden is on leave until Monday. Ibrahim leaves a message and sends a short email asking him not to open or forward the misdirected message, to delete it and to confirm deletion." },
+        { "label": "Step 4: assess and decide", "md": "Over the weekend the DPO assesses the risk. The data is detailed financial and family information, so she decides the breach is notifiable, files the ICO report within 72 hours of the firm becoming aware, and agrees with Ibrahim how and when to tell Mrs Tennant." },
+        { "label": "Step 5: learn", "md": "On Monday, Mr Holden confirms deletion. The firm records the breach, reminds the team about autocomplete and considers turning on a warning for external recipients." }
+      ],
+      "takeaway": "Because Bethany reported within twenty minutes on a Friday afternoon, the firm had almost the full 72 hours to contain, assess and notify. Had she waited until Monday, much of that time would have been lost."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a10",
+        "kind": "prioritise",
+        "title": "First moves after a misdirected email",
+        "instructions": "You have just realised an email attaching a client's medical report has gone to the wrong external recipient. Rank these actions from first to last.",
+        "competency": "judgement",
+        "context": "It is 11:45 on a Wednesday. The email went out at 11:40. Your supervisor is in the office.",
+        "items": [
+          { "text": "Attempt to recall the email if the system allows", "why": "Takes seconds and may prevent the recipient seeing it, although success is not guaranteed." },
+          { "text": "Tell your supervising fee earner and report to the DPO or privacy team under the breach procedure", "why": "Starts the firm's response and its 72-hour assessment as early as possible." },
+          { "text": "Write down the facts: times, recipient address, attachment, individuals affected", "why": "The privacy team needs accurate facts to assess the risk; record them while they are fresh." },
+          { "text": "Contact the recipient as instructed to request deletion and confirmation", "why": "Done under the fee earner's or privacy team's direction so the message is correct and consistent." },
+          { "text": "Help the privacy team identify everyone whose data was in the report", "why": "Supports the risk assessment and any notification to individuals." },
+          { "text": "Agree with your supervisor any change to your own sending habits", "why": "Learning comes last, once the breach is contained and assessed." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Who to escalate to\n\nDifferent people own different parts of the response, and in a serious incident several will be involved. Your firm's procedure will name them, but typically:\n\n- **Your supervising fee earner or line manager**: the first person to tell about anything affecting a matter. They know the client and can make matter decisions.\n- **The DPO or privacy team**: owns breach assessment, the breach log, ICO notification decisions, SARs and data protection complaints.\n- **IT or the information security team**: owns technical incidents such as suspected phishing clicks, compromised accounts, malware, lost devices and suspicious MFA prompts. Call them immediately; for a live attack, minutes matter.\n- **The COLP**: owns regulatory compliance and decides whether a matter must be reported to the SRA. Serious data or cyber incidents usually reach the COLP.\n- **The COFA**: involved whenever client money may have been lost or misdirected, such as payment diversion fraud.\n\nIf you do not know who to tell, tell your supervisor and say clearly that it may be a data breach. Never let uncertainty about the right person delay the report."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms use an online incident form; others want a phone call followed by an email. Some combine the DPO, COLP and risk roles in one person; larger firms have separate risk, privacy and security teams with out-of-hours rotas. Some ask the person who made the error to contact the recipient; others insist this is done by the fee earner. Learn your firm's breach procedure now, including how to report outside office hours."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a11",
+        "kind": "match",
+        "title": "Who owns this?",
+        "instructions": "Match each incident to the person or team who should lead on it (you will usually also tell your supervisor).",
+        "competency": "judgement",
+        "pairs": [
+          { "left": "You clicked a link in a suspicious email and entered your password", "right": "IT or information security team" },
+          { "left": "A former client emails asking for all the data the firm holds about her", "right": "DPO or privacy team" },
+          { "left": "Completion monies may have been sent to a fraudster's account", "right": "COFA, with the fee earner and COLP" },
+          { "left": "The firm may need to report a serious regulatory breach to the SRA", "right": "COLP" },
+          { "left": "A client asks you a question about the progress of their matter", "right": "Supervising fee earner" }
+        ],
+        "feedback": "In a real incident several of these people may be involved at once. What matters is that you report immediately and say clearly what you think has happened."
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l07-c2",
+        "competency": "judgement",
+        "difficulty": 3,
+        "format": "mcq",
+        "stem": "You discover on Monday that a colleague sent a client's passport scan to the wrong solicitor last Thursday, and has not told anyone because \"it's probably fine\". What should you do?",
+        "options": [
+          { "id": "a", "text": "Leave it, because it is your colleague's mistake and not yours to report" },
+          { "id": "b", "text": "Encourage your colleague to report it, and make sure it is reported to the supervisor and DPO today, if necessary by reporting it yourself" },
+          { "id": "c", "text": "Email the wrong recipient yourself asking them to delete it, then close the matter" },
+          { "id": "d", "text": "Wait to see whether the client complains before raising it" }
+        ],
+        "answer": ["b"],
+        "explanation": "The firm's 72-hour window may already be running out, so the breach must reach the DPO today. Encouraging the colleague to self-report is best, but if they will not, you must report it. Contacting the recipient yourself, or waiting, bypasses the firm's procedure."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f023", "m18-f024", "m18-f025", "m18-f026"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "A personal data breach is any security incident affecting the confidentiality, integrity or availability of personal data, accidental or deliberate.",
+        "The firm must record every breach; it must notify the ICO without undue delay and, where feasible, within 72 hours of becoming aware if there is a risk to individuals, and tell individuals if the risk is high.",
+        "Your role is to report internally immediately, record the facts, preserve evidence and follow instructions, not to decide notifiability.",
+        "After a misdirected email: stop, try to recall, report, record, preserve, and contact the recipient only as instructed.",
+        "Never cover up a breach or delay reporting; it wastes the firm's limited time and can become a conduct issue.",
+        "Escalate to your supervisor, the DPO, IT, the COLP or COFA as appropriate, and if unsure, tell your supervisor at once."
+      ]
+    }
+  ]
+}

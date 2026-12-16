@@ -1,0 +1,202 @@
+{
+  "id": "sim-pc-m18-strongroom",
+  "title": "The strongroom keys: original wills, secure sending and third-party requests",
+  "summary": "Deal with a relative who wants to collect a client's will, send an original will to HMCTS properly, answer a council request for information and respond to a misdirected email.",
+  "firm": "quayle-ashworth",
+  "module": "m18",
+  "competencies": ["infosec", "matters", "conduct", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the private client team, with responsibility this month for the strongroom and the Strongroom Register. You support Eleanor Quayle and Rosalind Hartley.",
+  "briefing": "Quayle Ashworth holds several thousand original wills, LPAs and deeds in the basement strongroom of the Old Corn Exchange. Some go back fifty years. An original will is often irreplaceable, and losing one can cause serious problems for the family when the client dies. Client information, including medical reports and financial details, is personal data, and some of it is special category data.\n\nThis morning four things land on your desk: a relative at reception asking to take a client's will away; a request from HMCTS for an original will; an email from a council social worker; and a message from Tom, who thinks he has sent an email to the wrong person.\n\nWork from the **Strongroom and Original Documents Procedure** (doc-1) and the **Data Breach Procedure** (doc-2). In each case, ask yourself who the client is, who has authority, and who needs to know.",
+  "variables": {
+    "daughterName": ["Karen Hughes-Bell", "Karen Bell"],
+    "socialWorker": ["Liam Doherty", "Ayesha Rahman", "Gemma Price"],
+    "wrongRecipient": ["Rita Castle <rita.castle@brightpost.example>", "Rita Castleton <r.castleton@brightpost.example>"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Reception <reception@quayleashworth.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:10",
+        "subject": "Visitor for strongroom – Hughes",
+        "body": "Hi,\n\n{{daughterName}} is in reception. She has a handwritten note which she says is signed by her father, Owen Hughes, saying: *\"Please give my will to my daughter. O. Hughes.\"* She says he's not well enough to come in and she needs to take it today. She's quite insistent.\n\nShe's in the waiting area – can you come up?\n\nReception",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-quayle",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:30",
+        "subject": "FAR1088/001 – original will to HMCTS",
+        "body": "Hi,\n\nI submitted Joan Farrow's probate application online on Friday. HMCTS has now asked us to send Harold's original will, quoting the application reference shown on the cover sheet (doc-4). My written authority to remove it from the strongroom is attached.\n\nPlease follow the procedure in doc-1 to the letter – this is the only original.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201",
+        "attachments": ["doc-3", "doc-4"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "{{socialWorker}} <adult.care@wenhamcounty.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:45",
+        "subject": "Enzo Castellano – financial assessment",
+        "body": "Dear Sir or Madam,\n\nI am the social worker for Mr Enzo Castellano, who is now in residential care. We are carrying out a financial assessment. I understand your firm holds Mr Castellano's will and is helping his daughter Rita with his finances.\n\nPlease send me a copy of his will and details of his bank accounts and property by the end of the week. Rita has said she is happy for you to share these.\n\nKind regards,\n\n{{socialWorker}}\nAdult Social Care, Wenham County Council",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "p-whitlock",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 10:02",
+        "subject": "Help – think I've sent something to the wrong Rita",
+        "body": "Hi,\n\nI've just realised that the email I sent at 9:51 with Dr Osei's capacity report on Enzo Castellano went to **{{wrongRecipient}}** instead of Rita Castellano. Autocomplete picked the wrong one. I think she's a client on a completely different matter.\n\nShould I just send another email asking her to delete it and not mention it? I don't want to get anyone into trouble.\n\nTom",
+        "attachments": [],
+        "important": true
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Strongroom and Original Documents Procedure (extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-180 10:00",
+        "author": "p-shah",
+        "body": "### Release of originals\n\n1. Original wills and LPAs belong to the client. They are released only (a) to the client in person, or (b) to someone the client has authorised in writing, **after the fee earner has confirmed that authority directly with the client** using the contact details on file.\n2. A note brought in by a third party is never enough on its own. Do not release; refer to the fee earner.\n3. After the client's death, a will is released only on the fee earner's instructions (normally to the executors' solicitors or HMCTS).\n\n### Removing an original from the strongroom\n\n4. Written authority from the fee earner is required. Sign the document out in the Strongroom Register (date, matter, reason, your initials).\n5. Check the document is the correct original, including any codicils. **Never remove staples, clips or anything attached to a will**, and never mark or unfold it unnecessarily.\n6. Scan a complete copy to the matter file before it leaves the building.\n\n### Sending originals\n\n7. Send with a covering letter quoting the recipient's reference, and any cover sheet the recipient requires.\n8. Use a tracked, signed-for service.\n9. Update the Strongroom Register with the date, method and tracking number.\n10. Diary a check to confirm receipt."
+      },
+      {
+        "id": "doc-2",
+        "title": "Data Breach Procedure (extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v3",
+        "modified": "D-180 10:05",
+        "author": "p-shah",
+        "body": "1. A personal data breach includes sending personal data to the wrong recipient.\n2. **Report every actual or suspected breach to the Data Protection Lead (Nadia Shah) immediately**, by phone and email. Do not wait until you have all the facts.\n3. Do not try to deal with it yourself, delete records, or contact the recipient until the Data Protection Lead has told you what to do.\n4. The Data Protection Lead decides whether the breach must be reported to the ICO. Where it must, UK GDPR requires this without undue delay and, where feasible, within 72 hours of becoming aware of it. She also decides whether the affected individual must be told.\n5. Tell the fee earner for the matter.\n6. Everything is recorded in the breach log. Mistakes reported promptly are treated as a learning opportunity."
+      },
+      {
+        "id": "doc-3",
+        "title": "Strongroom authority – FAR1088/001",
+        "folder": "FAR1088/001 / Strongroom",
+        "type": "form",
+        "version": "v1",
+        "modified": "D+0 08:28",
+        "author": "p-quayle",
+        "body": "**Authority to remove original document**\n\nMatter: FAR1088/001 – Estate of Harold Farrow\nDocument: Original will of Harold James Farrow (packet SR-1988-0412), no codicils recorded\nReason: To be sent to HMCTS following online probate application\nAuthorised by: Eleanor Quayle (signed)\nDate: {{date:D+0}}"
+      },
+      {
+        "id": "doc-4",
+        "title": "HMCTS probate – document cover sheet (printed from application)",
+        "folder": "FAR1088/001 / Probate application",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-3 16:10",
+        "author": "p-quayle",
+        "body": "Cover sheet for documents relating to probate application.\n\nDeceased: Harold James Farrow\nApplication reference: shown on printed sheet (retained on file)\n\nSend this cover sheet with the original will and any other documents requested, to the address shown on the sheet."
+      },
+      {
+        "id": "doc-5",
+        "title": "Strongroom Register – extract",
+        "folder": "Strongroom",
+        "type": "schedule",
+        "version": "live",
+        "modified": "D-1 17:00",
+        "author": "p-adeyemi",
+        "body": "| Packet | Client | Document | Location | Last movement |\n|---|---|---|---|---|\n| SR-1988-0412 | Harold Farrow (deceased) | Will | Bay 3 | Deposited – no movement |\n| SR-2009-0771 | Enzo Castellano | Will | Bay 7 | Deposited – no movement |\n| SR-2026-1131 | Owen Hughes | Will | Bay 9 | Deposited after signing ({{date:D-38}}) |\n| SR-2026-1127 | Peter Trent | Will | Bay 9 | Awaiting signing |"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-quayle", "title": "Client meeting", "start": "D+0 09:00", "end": "D+0 10:00", "location": "Meeting Room 1", "notes": "Can be interrupted for strongroom queries." },
+      { "id": "cal-2", "owner": "p-hartley", "title": "Working on CAS1115/001 deputyship application", "start": "D+0 09:00", "end": "D+0 13:00", "location": "Office", "notes": "" },
+      { "id": "cal-3", "owner": "p-shah", "title": "In office", "start": "D+0 08:30", "end": "D+0 17:30", "location": "Practice manager's office", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Send Farrow original will to HMCTS", "due": "D+0", "owner": "you", "matter": "mt-far-1", "notes": "Authority attached (doc-3)." },
+      { "id": "tk-2", "title": "Monthly strongroom audit – Bay 9", "due": "D+4", "owner": "you", "matter": "mt-hug-1", "notes": "" }
+    ],
+    "matters": ["mt-far-1", "mt-hug-1", "mt-cas-1"],
+    "chat": [
+      { "from": "p-adeyemi", "at": "D+0 09:12", "text": "If that's the Hughes daughter in reception again – she rang last week asking about the will too. Eleanor knows." },
+      { "from": "p-shah", "at": "D+0 10:05", "text": "Reminder to everyone: if something goes to the wrong person, ring me first. No need to panic, but don't fix it yourself." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "choose",
+      "title": "The daughter at reception",
+      "weight": 4,
+      "instructions": "Read reception's email (e1), the release rules in doc-1 and Funmi's chat message. **What do you do?**",
+      "options": [
+        { "id": "o1", "text": "Release the will, because the note appears to be signed by Mr Hughes and his daughter is family.", "correct": false, "why": "Doc-1, paragraph 2: a note brought by a third party is never enough on its own. The signature hasn't been verified and the authority hasn't been confirmed with the client." },
+        { "id": "o2", "text": "Go to reception and politely explain that the firm can't release original documents without first speaking to the client. Take a copy of the note, don't confirm what the firm holds, and ask Eleanor (who can be interrupted) to contact Mr Hughes directly using the details on file. Record what happened.", "correct": true, "why": "Courteous, protects the client, and follows doc-1. The fee earner confirms authority directly with Mr Hughes, who has asked that family are not told about his will." },
+        { "id": "o3", "text": "Ring Mr Hughes yourself on the number {{daughterName}} gives you, to check he's happy.", "correct": false, "why": "Use only the contact details on file, and the fee earner confirms authority (doc-1, paragraph 1). A number supplied by the person collecting is not independent." },
+        { "id": "o4", "text": "Give her a photocopy of the will instead, as a compromise.", "correct": false, "why": "This discloses the contents of the will. It is a serious breach of confidentiality, and the opposite of what Mr Hughes instructed." }
+      ],
+      "rubric": "One mark for the single best option: no release, nothing disclosed, the fee earner confirms authority directly with the client using the details on file, and the event is recorded.",
+      "modelAnswer": "**Option o2.** For example: *\"I'm sorry, I'm not able to release or discuss any documents without speaking to the client first. I'll make sure the right person contacts your father today.\"* Note that this is a repeat approach (see chat). Eleanor needs the full picture, including the possibility of pressure on an older client."
+    },
+    {
+      "id": "t2",
+      "kind": "sequence",
+      "title": "Sending Harold Farrow's original will to HMCTS",
+      "weight": 4,
+      "instructions": "Using Eleanor's email (e2), her authority (doc-3), the cover sheet (doc-4) and the procedure (doc-1), put the steps in the correct order.",
+      "items": [
+        { "id": "s1", "text": "Check Eleanor's signed authority (doc-3) matches the matter and packet number" },
+        { "id": "s2", "text": "Sign the will out in the Strongroom Register (date, matter, reason, initials)" },
+        { "id": "s3", "text": "Check it is the correct original and that there are no codicils, without removing staples or anything attached" },
+        { "id": "s4", "text": "Scan a complete copy to the FAR1088/001 file" },
+        { "id": "s5", "text": "Prepare the covering letter quoting the application reference and enclose the HMCTS cover sheet" },
+        { "id": "s6", "text": "Send by a tracked, signed-for service to the address on the cover sheet" },
+        { "id": "s7", "text": "Update the Strongroom Register with the date, method and tracking number" },
+        { "id": "s8", "text": "Diary a check to confirm HMCTS has received it" }
+      ],
+      "rubric": "Score = longest correctly ordered run of steps ÷ 8.",
+      "modelAnswer": "Authority → sign out → check (no unstapling) → scan → covering letter and cover sheet → tracked send → update register → diary receipt check. Removing staples can raise questions about whether something was once attached to the will, which can cause delay at the registry. Leave the will exactly as it is."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "The council's request",
+      "weight": 3,
+      "instructions": "Read {{socialWorker}}'s email (e3) and the Strongroom Register (doc-5). Rosalind acts for Rita on her deputyship application, which has not been decided yet. Enzo's will (SR-2009-0771) is held for him as a former client. **What is the best response?**",
+      "options": [
+        { "id": "o1", "text": "Send the will and financial information, as Rita has agreed and the council has a legitimate reason.", "correct": false, "why": "Enzo's will and his affairs are confidential to Enzo. Rita is not yet his deputy, and her reported agreement is not his consent. Whether any disclosure is lawful is for the fee earner." },
+        { "id": "o2", "text": "Send a neutral acknowledgement saying the request has been passed to the appropriate person. Don't confirm what the firm holds. Forward the email to Rosalind for her to decide.", "correct": true, "why": "Keeps the duty of confidentiality to Enzo, makes no assumptions about Rita's authority, and puts the decision with the fee earner who knows the deputyship position." },
+        { "id": "o3", "text": "Reply refusing outright and saying the firm never shares information with councils.", "correct": false, "why": "Too absolute. There may be lawful routes, for example once a deputy is appointed. That is Rosalind's decision, and a blanket refusal is unhelpful." },
+        { "id": "o4", "text": "Ask Rita to confirm by email and then send everything.", "correct": false, "why": "Rita can't consent on Enzo's behalf to disclosure of his will and affairs simply because she is his daughter. Refer to Rosalind." }
+      ],
+      "rubric": "One mark for the single best option.",
+      "modelAnswer": "**Option o2.** Remember who the information belongs to. Enzo is the person whose will and finances are in question. His daughter's wishes, however reasonable, do not give anyone authority until the court appoints a deputy, or unless there is another lawful basis that the fee earner identifies."
+    },
+    {
+      "id": "t4",
+      "kind": "select",
+      "title": "Tom's misdirected email",
+      "weight": 4,
+      "instructions": "Read Tom's email (e4), Nadia's chat message and the Data Breach Procedure (doc-2). **Select every action that is right.**",
+      "options": [
+        { "id": "o1", "text": "Tell Tom not to contact the recipient himself yet, and to ring Nadia Shah immediately, then follow up by email.", "correct": true, "why": "Doc-2, paragraphs 2 and 3: report immediately, and don't contact the recipient until the Data Protection Lead directs." },
+        { "id": "o2", "text": "Make sure Rosalind, as fee earner for CAS1115/001, is told.", "correct": true, "why": "Doc-2, paragraph 5. She needs to consider the impact on her clients." },
+        { "id": "o3", "text": "Delete the sent email from Tom's mailbox so there is no record.", "correct": false, "why": "Deleting records is prohibited (doc-2, paragraph 3) and would hide what happened." },
+        { "id": "o4", "text": "Note that a medical capacity report is health data, which makes the breach more serious and makes quick reporting important.", "correct": true, "why": "Health information is special category data. This affects Nadia's assessment of the risk and whether the ICO must be notified." },
+        { "id": "o5", "text": "Tell Tom to wait until the end of the week to see if the recipient replies before reporting it.", "correct": false, "why": "Where a report to the ICO is required, it must be made within 72 hours where feasible. Waiting wastes that time. Report now." },
+        { "id": "o6", "text": "Accept that the decision on reporting to the ICO and telling Mr Castellano's representatives is for Nadia, not for you or Tom.", "correct": true, "why": "Doc-2, paragraph 4." },
+        { "id": "o7", "text": "Suggest switching off email address autocomplete or slowing down before sending sensitive attachments in future.", "correct": true, "why": "A sensible lesson to record in the breach log. The cause matters for prevention." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) ÷ 5 correct options, floored at zero.",
+      "modelAnswer": "Select **o1, o2, o4, o6 and o7**. Reassure Tom: reporting promptly is exactly what the firm wants, and it is how a mistake stays small."
+    }
+  ],
+  "debrief": "Original documents and personal data share a principle: **they belong to the client, and the firm is the custodian**.\n\nWith {{daughterName}} at reception, it was tempting to accept the note, especially as she was family and insistent. But the procedure exists for exactly this moment. Unverified notes, repeated approaches and an older client who asked that his family not be told are reasons to stop politely and involve the fee earner. Eleanor confirms authority **directly with the client**, using the details on file.\n\nSending an original will is a chain of custody. Get the authority, sign it out, check it without disturbing anything attached, scan it, send it with the right cover sheet by a tracked service, update the register and diary a receipt check. If the will goes missing, the register and tracking show where it went.\n\nThe council's request shows that confidentiality outlasts capacity. Enzo's affairs remain his. Until Rita is appointed deputy, or the fee earner identifies another lawful basis, nothing goes out.\n\nTom's email is the most common data breach in small firms. The right response is fast and unglamorous: ring the Data Protection Lead, tell the fee earner, don't delete anything and don't contact the recipient until you're told to. Nadia decides about the ICO, and the clock is running."
+}

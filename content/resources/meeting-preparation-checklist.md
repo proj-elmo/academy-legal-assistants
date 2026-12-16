@@ -1,4 +1,5 @@
 ---
+
 title: Meeting preparation checklist
 summary: A checklist for arranging and preparing client, internal and multi-party meetings, in person or by video, from booking to follow-up.
 module: m09

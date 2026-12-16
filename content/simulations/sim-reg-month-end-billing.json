@@ -1,0 +1,204 @@
+{
+  "id": "sim-reg-month-end-billing",
+  "title": "Month-end billing for the commercial and employment teams",
+  "summary": "Reconcile a month of time entries, sort disbursements from overheads, correct a draft bill and spot two client account problems before the bills go out.",
+  "firm": "thewlis-corrigan",
+  "module": "m10",
+  "competencies": ["finance", "compliance", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Billing and accounts assistant in the Preston office, working with Carol Dunn (Cashier) and reporting client account issues to Daniel Corrigan (COFA).",
+  "briefing": "It is the last week of the month. Bills must be approved and sent by Thursday. Carol Dunn has exported the unbilled time and disbursements for the commercial, commercial property and employment teams. She has asked you to review them before the fee earners approve their draft bills.\n\nRead the **Billing guide**, the time entries in the billing panel, the disbursement list and the emails. Then:\n\n- decide what needs correcting in each time entry\n- sort the disbursements into what can be recharged and what cannot\n- correct the draft Lunecraft bill\n- deal with two client account issues\n\nYou are not approving bills or moving client money yourself. Corrections go back to the fee earner, and client account problems go to Carol and the COFA.",
+  "variables": {
+    "reviewBy": ["tomorrow lunchtime", "11:00 tomorrow"],
+    "parkAmount": ["£40,000", "£38,500", "£42,750"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-dunn",
+        "to": "you",
+        "received": "D+0 08:40",
+        "subject": "Month-end – unbilled time review",
+        "body": "Morning,\n\nAttached are the unbilled time export and the disbursement list for Daniel, Gareth and Kwame. Please check each entry against the billing guide and give me the corrections by {{reviewBy}}. Bills go out on **{{date:D+3}}**.\n\nAlso, the client ledger reconciliation for this month has thrown up a debit balance on Pendle 25640-0008. Can you look at it and tell me what you think needs to happen?\n\nThanks,\nCarol\n\n**Carol Dunn**\nCashier and Accounts Manager\nThewlis Corrigan LLP | Preston ext. 212",
+        "attachments": ["doc-1", "doc-2", "doc-3"]
+      },
+      {
+        "id": "e2",
+        "from": "Craig Holden <c.holden@pendlefab.example>",
+        "to": "c.dunn@thewliscorrigan.example",
+        "cc": ["you"],
+        "received": "D+0 09:15",
+        "subject": "Favour – temporary funds",
+        "body": "Hi Carol,\n\nWe're moving our business banking and there will be a three-week gap before the new account is fully live. Could we transfer {{parkAmount}} into your client account and have you pay our three main steel suppliers from it as invoices fall due? Happy to pay an admin fee. Daniel knows us well, so I'm sure it's fine.\n\nCraig\n\n**Craig Holden**\nFinance Director, Pendle Fabrication Ltd",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "p-corrigan",
+        "to": "you",
+        "received": "D+0 09:40",
+        "subject": "Lunecraft – draft bill",
+        "body": "Hi,\n\nCan you sanity-check the Lunecraft draft bill (doc-4) before I approve it? I want it out this week. The time on the shareholders' agreement was about two and a half hours in one sitting on {{date:D-4}}, not two sessions.\n\nThanks,\nDaniel\n\n**Daniel Corrigan**\nManaging Partner and COFA\nThewlis Corrigan LLP",
+        "attachments": ["doc-4"]
+      },
+      {
+        "id": "e4",
+        "from": "p-osei",
+        "to": "you",
+        "received": "D-1 17:55",
+        "subject": "Ribble – call with Helen",
+        "body": "Hi,\n\nFor billing: my call with Helen Ashcroft about the hearing arrangements on {{date:D-15}} was short, the phone log says 12 minutes. Can you make sure the entry matches?\n\nKwame",
+        "attachments": []
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Billing guide – time and disbursements",
+        "folder": "Accounts procedures",
+        "type": "memo",
+        "version": "v7",
+        "modified": "D-180 10:00",
+        "author": "p-dunn",
+        "body": "## Billing guide\n\n**Time**\n- Time is recorded in 6-minute units (1 unit = 6 minutes; 10 units = 1 hour). Round up to the next unit.\n- Narratives must say **what was done and why** in words the client will understand. \"Work on file\" or \"Attendances\" are not acceptable.\n- Record time against the correct matter. Two matters for the same client are still separate matters with separate bills.\n- **Non-chargeable**: internal training, firm administration, correcting the firm's own errors, preparing or correcting the firm's bills, and supervision not specific to the client's work.\n\n**Disbursements**\n- Recharge payments made to third parties on the client's behalf, such as Companies House or Land Registry fees, searches, and couriers the client asked for.\n- Counsel's and experts' fees are recharged only if the client approved the instruction in advance. If there is no approval on file, query with the fee earner.\n- **Overheads, not recharged**: ordinary postage, photocopying and printing, telephone, refreshments, and travel within Lancashire unless the engagement letter says otherwise.\n\n**Client account**\n- Client account is only for money relating to legal work we are doing for the client. We do not hold money for clients as a bank would.\n- Any debit balance on a client ledger must be reported to Carol and the COFA on the day it is found."
+      },
+      {
+        "id": "doc-2",
+        "title": "Disbursement list – unbilled",
+        "folder": "Accounts / Month end",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 08:30",
+        "author": "p-dunn",
+        "body": "| Ref | Matter | Item | Amount | Notes |\n|---|---|---|---|---|\n| d1 | 27311-0002 Lunecraft | Companies House filing fee – share allotment return | Paid by firm | Paid online on the client's behalf |\n| d2 | 27311-0002 Lunecraft | Same-day courier – signed documents to Lancaster | £38.00 | Mark Jessop asked for same-day delivery by email |\n| d3 | 27311-0002 Lunecraft | Photocopying – 140 pages | £14.00 | |\n| d4 | 20114-0012 Ribble lease | Land Registry official copies – landlord's title | Paid by firm | |\n| d5 | 25640-0008 Pendle terms | Counsel's opinion on limitation clauses | £950.00 | No client approval on file |\n| d6 | 20114-0013 Ribble employment | Taxi Preston to Longridge – Kwame's site visit | £31.50 | Engagement letter silent on travel |\n| d7 | 27311-0002 Lunecraft | Refreshments – completion meeting | £22.40 | |"
+      },
+      {
+        "id": "doc-3",
+        "title": "Client ledger extract – 25640-0008 Pendle Fabrication (terms review)",
+        "folder": "Accounts / Ledgers",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 08:20",
+        "author": "p-dunn",
+        "body": "| Date | Detail | Client account Dr | Client account Cr | Balance |\n|---|---|---|---|---|\n| D-15 | Matter opened | | | £0.00 |\n| D-9 | Payment to process server (Pendle claim) | £180.00 | | **£180.00 Dr** |\n\n**Note:** The process server's invoice relates to matter 25640-0007 (debt claim), not 25640-0008. No money has been received from the client on 25640-0008."
+      },
+      {
+        "id": "doc-4",
+        "title": "Draft bill – Lunecraft Joinery Ltd – 27311-0002",
+        "folder": "Accounts / Draft bills",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 09:30",
+        "author": "p-dunn",
+        "body": "**Profit costs:** Daniel Corrigan, £310 per hour\n\n| Entry | Units | Amount |\n|---|---|---|\n| te-2 | 4 | £124.00 |\n| te-7 | 3 | £93.00 |\n| te-10 | 25 | £775.00 |\n| te-11 | 25 | £775.00 |\n| **Total** | **57 units (5.7 hours)** | **£1,767.00** |\n\nDisbursements: d1, d2, d3, d7 (all included).\nVAT to be added where applicable."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-dunn", "title": "Month-end client account reconciliation sign-off", "start": "D+1 14:00", "end": "D+1 15:00", "location": "Preston", "notes": "With Daniel Corrigan (COFA)" },
+      { "id": "cal-2", "owner": "p-corrigan", "title": "Bill approval session", "start": "D+2 09:00", "end": "D+2 10:00", "location": "Preston", "notes": "" },
+      { "id": "cal-3", "owner": "p-osei", "title": "Bill approval session", "start": "D+2 10:00", "end": "D+2 10:30", "location": "Preston", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Time entry corrections to Carol", "due": "D+1", "owner": "you" },
+      { "id": "tk-2", "title": "Disbursement review", "due": "D+1", "owner": "you" },
+      { "id": "tk-3", "title": "Ledger debit balance – 25640-0008", "due": "D+0", "owner": "you", "matter": "mt-11" }
+    ],
+    "matters": ["mt-1", "mt-2", "mt-6", "mt-7", "mt-9", "mt-11"],
+    "billing": [
+      { "id": "te-1", "date": "D-20", "person": "p-corrigan", "matter": "mt-11", "units": 15, "narrative": "Reviewing Pendle's current terms of sale; marking up limitation of liability and retention of title clauses", "chargeable": true },
+      { "id": "te-2", "date": "D-18", "person": "p-corrigan", "matter": "mt-9", "units": 4, "narrative": "Work on file", "chargeable": true },
+      { "id": "te-3", "date": "D-17", "person": "p-lowe", "matter": "mt-11", "units": 8, "narrative": "Drafting response to landlord's solicitors on rent proposal for Unit 3, Brockholes Business Park", "chargeable": true },
+      { "id": "te-4", "date": "D-15", "person": "p-osei", "matter": "mt-2", "units": 20, "narrative": "Telephone call with Helen Ashcroft re disciplinary hearing arrangements", "chargeable": true },
+      { "id": "te-5", "date": "D-14", "person": "p-corrigan", "matter": "mt-11", "units": 5, "narrative": "Correcting typographical errors in our interim invoice to Pendle", "chargeable": true },
+      { "id": "te-6", "date": "D-12", "person": "p-osei", "matter": "mt-7", "units": 10, "narrative": "Meeting Dr Okoro to take instructions on settlement agreement terms and reference wording", "chargeable": true },
+      { "id": "te-7", "date": "D-10", "person": "p-corrigan", "matter": "mt-9", "units": 3, "narrative": "Internal training on new time recording system", "chargeable": true },
+      { "id": "te-8", "date": "D-8", "person": "p-lowe", "matter": "mt-1", "units": 6, "narrative": "Reviewing landlord's draft renewal lease and preparing schedule of amendments", "chargeable": true },
+      { "id": "te-9", "date": "D-6", "person": "p-osei", "matter": "mt-2", "units": 6, "narrative": "Drafting letter inviting employee to disciplinary hearing, for client to send", "chargeable": true },
+      { "id": "te-10", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement – reserved matters, pre-emption and leaver provisions", "chargeable": true },
+      { "id": "te-11", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement – reserved matters, pre-emption and leaver provisions", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-dunn", "at": "D+0 10:05", "text": "Did you see Craig Holden's email? He's a good client and it's only for three weeks. What do you reckon?" },
+      { "from": "p-lowe", "at": "D+0 10:20", "text": "If any of my time has gone on the wrong file, just tell me which and I'll move it." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "reconcile",
+      "title": "Review the unbilled time",
+      "instructions": "For each time entry in the billing panel, pick the correct action. Use the **Billing guide** (doc-1) and the emails from Daniel (e3) and Kwame (e4).",
+      "weight": 4,
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague", "Duplicate – delete"],
+      "entries": [
+        { "id": "te-1", "answer": "Correct as recorded", "why": "Right matter, clear narrative, and a plausible 1.5 hours for a clause-by-clause review." },
+        { "id": "te-2", "answer": "Narrative too vague", "why": "\"Work on file\" is expressly unacceptable under the guide. Daniel needs to say what he did." },
+        { "id": "te-3", "answer": "Wrong matter", "why": "The rent proposal for Unit 3 Brockholes belongs to the Ribble Valley Bakery lease renewal (20114-0012), not Pendle's terms review." },
+        { "id": "te-4", "answer": "Units incorrect", "why": "Kwame says the call lasted 12 minutes, which is 2 units, not 20. Twenty units would bill two hours." },
+        { "id": "te-5", "answer": "Should be non-chargeable", "why": "Correcting the firm's own invoice is firm administration and fixing our own error. Both are non-chargeable under the guide." },
+        { "id": "te-6", "answer": "Correct as recorded", "why": "Right matter, clear narrative, one hour for an instructions meeting." },
+        { "id": "te-7", "answer": "Should be non-chargeable", "why": "Internal training is never chargeable to a client, and it should not be on a client matter at all." },
+        { "id": "te-8", "answer": "Correct as recorded", "why": "Right matter, clear narrative." },
+        { "id": "te-9", "answer": "Correct as recorded", "why": "Right matter, clear narrative." },
+        { "id": "te-10", "answer": "Correct as recorded", "why": "Daniel confirms about two and a half hours in one session on that day, which is 25 units." },
+        { "id": "te-11", "answer": "Duplicate – delete", "why": "Identical date, units and narrative, and Daniel confirms it was one session. Billing it would charge the client twice." }
+      ],
+      "rubric": "One mark per entry. Score is the proportion correct. Each answer is supported by the billing guide or by information from the fee earner.",
+      "modelAnswer": "te-1 correct; te-2 vague narrative; te-3 wrong matter (move to 20114-0012); te-4 units incorrect (2 units); te-5 non-chargeable; te-6 correct; te-7 non-chargeable; te-8 correct; te-9 correct; te-10 correct; te-11 duplicate, delete."
+    },
+    {
+      "id": "t2",
+      "kind": "classify",
+      "title": "Sort the disbursements",
+      "instructions": "Classify each item on the disbursement list (doc-2) using the **Billing guide**.",
+      "weight": 3,
+      "categories": ["Recharge to client", "Overhead – do not recharge", "Query with fee earner before billing"],
+      "items": [
+        { "id": "i1", "text": "d1 – Companies House filing fee (Lunecraft)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
+        { "id": "i2", "text": "d2 – Same-day courier requested by Mark Jessop", "category": "Recharge to client", "why": "The guide allows couriers the client asked for, and the request is on file." },
+        { "id": "i3", "text": "d3 – Photocopying, 140 pages", "category": "Overhead – do not recharge", "why": "Photocopying is listed as an overhead." },
+        { "id": "i4", "text": "d4 – Land Registry official copies (Ribble lease)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
+        { "id": "i5", "text": "d5 – Counsel's opinion, no client approval on file", "category": "Query with fee earner before billing", "why": "The guide recharges counsel's fees only if the client approved the instruction in advance. Daniel needs to confirm whether approval was given." },
+        { "id": "i6", "text": "d6 – Taxi to Longridge, engagement letter silent on travel", "category": "Overhead – do not recharge", "why": "Travel within Lancashire is an overhead unless the engagement letter says otherwise." },
+        { "id": "i7", "text": "d7 – Refreshments at the completion meeting", "category": "Overhead – do not recharge", "why": "Refreshments are listed as an overhead." }
+      ],
+      "rubric": "One mark per item. Score is the proportion correct. The billing guide decides each one. The counsel's fee needs a query, not an assumption either way.",
+      "modelAnswer": "Recharge: d1, d2, d4. Overhead: d3, d6, d7. Query: d5 (counsel's fee with no approval on file)."
+    },
+    {
+      "id": "t3",
+      "kind": "fields",
+      "title": "Correct the Lunecraft draft bill and the Pendle ledger",
+      "instructions": "Using your review, complete Carol's month-end correction sheet for the Lunecraft draft bill (doc-4) and the ledger debit on 25640-0008 (doc-3).",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Corrected chargeable time on 27311-0002 (assuming Daniel fixes the te-2 narrative)", "options": ["29 units (2.9 hours) – £899.00", "57 units (5.7 hours) – £1,767.00", "32 units (3.2 hours) – £992.00", "25 units (2.5 hours) – £775.00"], "answer": "29 units (2.9 hours) – £899.00", "why": "Remove te-7 (training, non-chargeable) and te-11 (duplicate). That leaves te-2 (4) and te-10 (25) = 29 units × £31 per unit = £899.00. te-2 stays chargeable once its narrative is fixed." },
+        { "id": "f2", "label": "Disbursements to remove from the Lunecraft bill", "options": ["d3 photocopying and d7 refreshments", "d1 Companies House fee", "None"], "answer": "d3 photocopying and d7 refreshments", "why": "Both are overheads under the billing guide." },
+        { "id": "f3", "label": "What the debit balance on 25640-0008 means", "options": ["Client account money belonging to other clients has been used to pay a cost on a matter with no funds, so client account is short by £180", "It is a timing difference and will clear when the bill is paid", "It is not a problem because the client will pay eventually"], "answer": "Client account money belonging to other clients has been used to pay a cost on a matter with no funds, so client account is short by £180", "why": "A client ledger can never be in debit. Payment was made from client account for a client with no money held, so other clients' money was used." },
+        { "id": "f4", "label": "Action on the debit balance", "options": ["Report today to Carol and Daniel Corrigan (COFA); the shortfall should be replaced from office money promptly and the posting corrected to the right matter", "Wait for month-end sign-off tomorrow", "Ask Pendle to send £180 so the ledger balances"], "answer": "Report today to Carol and Daniel Corrigan (COFA); the shortfall should be replaced from office money promptly and the posting corrected to the right matter", "why": "The guide requires same-day reporting. The SRA Accounts Rules 2019 (rule 6.1) require breaches to be corrected promptly and money improperly withdrawn to be replaced. The invoice also belongs on 25640-0007." }
+      ],
+      "rubric": "One mark per field. Score is the proportion correct. The arithmetic must reflect the reconciliation decisions. The ledger answers must recognise a client account shortfall and the need for prompt, same-day escalation.",
+      "modelAnswer": "Lunecraft profit costs: 29 units, £899.00 (te-2 with an improved narrative, plus te-10). Remove d3 and d7. Pendle 25640-0008: a £180 debit means other clients' money was used. Report today to Carol and the COFA, replace the shortfall from office money promptly, and re-post the invoice to 25640-0007 if that matter has funds or as an office account payment."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Craig Holden's \"favour\"",
+      "instructions": "Read e2 and Carol's chat message. What should you recommend?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Agree, as Pendle is a long-standing client and Daniel knows them. Charge the admin fee.", "correct": false, "why": "Under rule 3.3 of the SRA Accounts Rules 2019, a firm must not use client account to provide banking facilities. Payments through client account must relate to the legal services the firm is providing. Paying a client's suppliers during a bank switch has nothing to do with any legal matter. An admin fee makes it worse." },
+        { "id": "o2", "text": "Agree, but only for one week.", "correct": false, "why": "The rule is not about how long the money is held. It is about whether there is an underlying legal transaction." },
+        { "id": "o3", "text": "Recommend that Carol declines and that the request is referred to Daniel Corrigan as COFA. Holding money and paying suppliers unconnected to any legal work would be using client account as a banking facility, which is prohibited. It is also a money laundering risk indicator.", "correct": true, "why": "Correct rule and correct escalation. The COFA should know the request was made and can decide how the firm responds to the client." },
+        { "id": "o4", "text": "Ask Craig to route the payments through the debt claim matter so they relate to legal work.", "correct": false, "why": "Disguising a banking facility as matter money would be a serious breach and dishonest." }
+      ],
+      "rubric": "Full marks for identifying the banking facility prohibition and escalating to the COFA. Zero for agreeing in any form or disguising the arrangement.",
+      "modelAnswer": "Recommend that Carol declines, and pass the request to Daniel Corrigan (COFA). Client account cannot be used as a banking facility (SRA Accounts Rules 2019, rule 3.3). It may only hold money connected with legal services the firm is delivering. Daniel can reply to Craig courteously, and the request should be noted in case it forms part of a wider pattern."
+    }
+  ],
+  "debrief": "Month-end billing is where small inaccuracies become client complaints or regulatory problems. A good billing assistant reads every entry as the client would.\n\n**Time entries.** Check that each entry is on the right matter, has the right number of units, a narrative that says what was done and why, and is genuinely chargeable. A call logged at 12 minutes cannot be billed as two hours. Internal training and correcting the firm's own invoices are never the client's cost. Duplicates are easy to miss when two entries sit side by side, so compare dates, units and narratives.\n\n**Disbursements.** Recharge payments to third parties on the client's behalf. Absorb overheads. Query anything that needs client approval you cannot see. Assuming approval for counsel's fees is a classic cause of complaints.\n\n**The draft bill.** Recalculate after every correction. The Lunecraft bill dropped from £1,767 to £899 once the training entry and duplicate were removed. Sending the original would have overcharged by nearly double.\n\n**Client account.** Two red flags appeared. A **debit balance** on a ledger means other clients' money has been used. It must be reported the same day, replaced promptly and posted correctly. A request to **park money and pay suppliers** is a request to use client account as a bank. The SRA Accounts Rules prohibit this however good the client is, and it is a recognised money laundering warning sign. Your role is to recognise it, recommend declining, and make sure the COFA knows."
+}

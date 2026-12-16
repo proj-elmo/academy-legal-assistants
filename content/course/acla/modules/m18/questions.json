@@ -1,0 +1,722 @@
+{
+  "module": "m18",
+  "questions": [
+    {
+      "id": "m18-q001", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which statement best describes personal data under the UK GDPR?",
+      "options": [
+        { "id": "a", "text": "Any information that a client has asked the firm to keep private" },
+        { "id": "b", "text": "Any information relating to an identified or identifiable living individual" },
+        { "id": "c", "text": "Only information that includes a person's full name and address" },
+        { "id": "d", "text": "Any information stored electronically on the firm's systems" }
+      ],
+      "answer": ["b"],
+      "explanation": "Personal data is any information relating to an identified or identifiable living individual, directly or indirectly, and it includes opinions. It need not include a name, and it covers paper records as well as electronic ones. Information a client wants kept private is confidential, which is a wider and different concept.",
+      "sources": ["ico-what-is-personal-data", "legislation-uk-gdpr"], "version": 1
+    },
+    {
+      "id": "m18-q002", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 1, "format": "msq", "pools": ["practice"],
+      "stem": "Which of the following are special category data under Article 9 of the UK GDPR? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A client's diagnosis of multiple sclerosis" },
+        { "id": "b", "text": "A client's bank account number" },
+        { "id": "c", "text": "An employee's trade union membership" },
+        { "id": "d", "text": "A witness's previous conviction for fraud" },
+        { "id": "e", "text": "A claimant's religious beliefs" }
+      ],
+      "answer": ["a", "c", "e"],
+      "explanation": "Health, trade union membership and religious beliefs are all listed special categories. Bank details are ordinary (though high-risk) personal data. Convictions are criminal offence data, which is protected separately under Article 10 and the Data Protection Act 2018 rather than being a special category.",
+      "sources": ["ico-special-category-data", "ico-criminal-offence-data"], "version": 1
+    },
+    {
+      "id": "m18-q003", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Brightwell Solicitors uses a confidential waste company to collect and shred its paper files under a written contract. What is the waste company's role?",
+      "options": [
+        { "id": "a", "text": "Controller, because it physically handles the documents" },
+        { "id": "b", "text": "Processor, because it processes the data on the firm's behalf and instructions" },
+        { "id": "c", "text": "Data subject, because it receives the information" },
+        { "id": "d", "text": "It has no data protection role because it destroys the data" }
+      ],
+      "answer": ["b"],
+      "explanation": "Destruction is a form of processing. The waste company acts only on Brightwell's instructions, which makes it a processor; the firm remains the controller. That is why firms use vetted contractors under written contracts and obtain certificates of destruction.",
+      "sources": ["ico-controllers-processors"], "version": 1
+    },
+    {
+      "id": "m18-q004", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "A firm instructs an independent barrister and sends her the trial papers, which contain the client's personal data. How is the barrister most likely to be classified for data protection purposes?",
+      "options": [
+        { "id": "a", "text": "As the firm's processor, because she was instructed by the firm" },
+        { "id": "b", "text": "As a separate controller, because she decides for herself how to use the information in giving advice and representation" },
+        { "id": "c", "text": "As an employee of the firm for the duration of the instruction" },
+        { "id": "d", "text": "As a data subject, because her name appears on the papers" }
+      ],
+      "answer": ["b"],
+      "explanation": "Professionals such as barristers and experts exercise their own judgement about how to use the information they receive, so they are generally separate controllers rather than processors. A processor simply follows the controller's instructions, as an IT or typing provider does. The precise classification is for the DPO, but the distinction explains why such recipients carry their own obligations.",
+      "sources": ["ico-controllers-processors"], "version": 1
+    },
+    {
+      "id": "m18-q005", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 1, "format": "match", "pools": ["practice"],
+      "stem": "Match each data protection principle to the practice that reflects it.",
+      "options": [
+        { "id": "a", "text": "Data minimisation" },
+        { "id": "b", "text": "Accuracy" },
+        { "id": "c", "text": "Storage limitation" },
+        { "id": "d", "text": "Integrity and confidentiality" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Updating a client's address on the system as soon as she tells you she has moved" },
+        { "id": "x", "text": "Asking only for the documents the matter actually needs" },
+        { "id": "y", "text": "Destroying closed files when the retention period ends" },
+        { "id": "z", "text": "Sending medical records through an encrypted platform" }
+      ],
+      "answer": ["a:x", "b:w", "c:y", "d:z"],
+      "explanation": "Minimisation is about collecting only what is necessary; accuracy is keeping data correct and up to date; storage limitation is not keeping data longer than needed; integrity and confidentiality is the security principle. Everyday administrative tasks are often data protection tasks.",
+      "sources": ["ico-principles"], "version": 1
+    },
+    {
+      "id": "m18-q006", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Mr Okonkwo, a client in a straightforward commercial lease renewal, emails a 40-page bundle including his full medical history and a psychiatric report, saying \"in case you need anything\". What is the best response?",
+      "options": [
+        { "id": "a", "text": "Save the whole bundle to the matter file, as clients are entitled to send what they wish" },
+        { "id": "b", "text": "Delete the email immediately without telling anyone" },
+        { "id": "c", "text": "Flag it to the fee earner, who can decide what is needed and how unnecessary special category data should be handled, rather than filing it all" },
+        { "id": "d", "text": "Forward the bundle to the landlord's solicitors so that nothing is withheld" }
+      ],
+      "answer": ["c"],
+      "explanation": "Holding detailed health data that has no relevance to a lease would conflict with data minimisation and increase risk. But deleting client correspondence unilaterally is also wrong: the fee earner should decide what is needed and how the rest is dealt with, in line with firm policy. Forwarding it to the other side would be a serious breach.",
+      "sources": ["ico-principles", "ico-special-category-data"], "version": 1
+    },
+    {
+      "id": "m18-q007", "module": "m18", "lesson": "m18-l01", "competency": "infosec", "difficulty": 1, "format": "tf", "pools": ["assessment"],
+      "stem": "Information relating solely to a person who has died is personal data protected by the UK GDPR.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "The UK GDPR protects only living individuals. However, the solicitor's duty of confidentiality continues after death, and probate files contain plenty of personal data about living executors and beneficiaries, so the same care is still required.",
+      "sources": ["ico-what-is-personal-data"], "version": 1
+    },
+    {
+      "id": "m18-q008", "module": "m18", "lesson": "m18-l01", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "A fee earner is in a hurry and asks you to paste five witness statements from an employment tribunal claim into a free public AI chatbot to produce summaries. The firm has not approved that tool. What should you do?",
+      "options": [
+        { "id": "a", "text": "Do it, because the fee earner has authority to instruct you" },
+        { "id": "b", "text": "Remove the claimant's name first and then paste the statements" },
+        { "id": "c", "text": "Explain that you cannot put client data into an unapproved tool, offer to prepare the summaries another way, and suggest checking with IT or the DPO whether an approved tool exists" },
+        { "id": "d", "text": "Use your personal account for the chatbot so the firm's systems are not affected" }
+      ],
+      "answer": ["c"],
+      "explanation": "Uploading client data to an unapproved external service puts it in the hands of an unvetted third party with no contract, which breaches the security and accountability principles and the duty of confidentiality. Removing one name rarely anonymises a witness statement, and a personal account makes things worse. Offer an alternative and refer the tool question to IT or the DPO.",
+      "sources": ["ico-controllers-processors", "ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q009", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "A subject access request is only valid if it is made in writing and refers to the UK GDPR or the Data Protection Act 2018.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "ICO guidance confirms a SAR can be made verbally or in writing, including through social media, and need not use any particular words or mention the legislation. The question is simply whether the person is asking for their own personal information.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q010", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A valid SAR arrives on 3 September. No ID or clarification is needed and there is no extension. By when must the firm respond at the latest?",
+      "options": [
+        { "id": "a", "text": "17 September" },
+        { "id": "b", "text": "1 October" },
+        { "id": "c", "text": "3 October" },
+        { "id": "d", "text": "3 November" }
+      ],
+      "answer": ["c"],
+      "explanation": "The ICO calculates the month from the day of receipt to the corresponding calendar date in the next month, so 3 September gives 3 October. The duty is to respond without undue delay, so earlier is better, but 3 October is the outer limit (moving to the next working day if it falls on a weekend or bank holiday).",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q011", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "A SAR is received on Sunday 31 January 2027. There is no ID check, clarification or extension. When is the response due at the latest, applying ICO guidance?",
+      "options": [
+        { "id": "a", "text": "Friday 26 February 2027" },
+        { "id": "b", "text": "Monday 1 March 2027" },
+        { "id": "c", "text": "Wednesday 3 March 2027" },
+        { "id": "d", "text": "The deadline does not start until Monday 1 February, so 1 March 2027" }
+      ],
+      "answer": ["b"],
+      "explanation": "The clock starts on the day of receipt, even a weekend. As February has no 31st, the deadline is the last day of February, 28 February 2027, which is a Sunday, so it moves to the next working day, Monday 1 March. Option d reaches the same date by the wrong reasoning: receipt on a non-working day does not delay the start.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q012", "module": "m18", "lesson": "m18-l02", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "In a bitter boundary dispute, the opposing party, Mr Fenwick, emails your fee earner directly: \"Under data protection law I want every document your firm holds that mentions me.\" Your fee earner says it is a tactical stunt and asks you to file it for now. What should you do?",
+      "options": [
+        { "id": "a", "text": "File it as instructed, since tactical requests can be ignored" },
+        { "id": "b", "text": "Reply to Mr Fenwick that he must route all communications through his own solicitors" },
+        { "id": "c", "text": "Point out that it appears to be a SAR with a running deadline and, in line with firm procedure, ensure it is logged and passed to the DPO or privacy team today" },
+        { "id": "d", "text": "Send Mr Fenwick copies of the correspondence that mentions him to avoid a complaint" }
+      ],
+      "answer": ["c"],
+      "explanation": "A SAR's motive does not change the one-month deadline, and only the privacy team can decide whether it is manifestly unfounded or whether exemptions such as legal professional privilege apply. Raising it politely with the fee earner and routing it under the procedure protects the firm. Disclosing documents yourself could release privileged material.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q013", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "A request by an individual for a copy of their own personal data is known as a subject ____ request.",
+      "answer": ["access"],
+      "explanation": "A subject access request (SAR) exercises the right of access under Article 15 of the UK GDPR. Recognising one, whatever words are used, is the key skill for a legal assistant.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q014", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 2, "format": "msq", "pools": ["assessment"],
+      "stem": "Which of the following could be valid subject access requests? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A phone call to a secretary asking for copies of all notes made about the caller" },
+        { "id": "b", "text": "A direct message on the firm's social media page asking for the information held about the sender" },
+        { "id": "c", "text": "An email to reception that does not mention data protection but asks for \"everything you have on me\"" },
+        { "id": "d", "text": "A request from a man for all information the firm holds about his adult sister, without her authority" },
+        { "id": "e", "text": "A letter from a client's new solicitors, enclosing the client's signed authority, asking for the client's personal data" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "SARs can be verbal, on social media or in any written form, and can be made by a third party with authority. A request for another adult's data without authority is a third-party disclosure request, not a SAR, and nothing should be released.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q015", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "A former employee makes a very broad SAR covering ten years of emails. The DPO considers it complex. Which statement about extending the deadline is correct?",
+      "options": [
+        { "id": "a", "text": "The firm may extend by up to two further months, but must tell the requester and explain why within the first month" },
+        { "id": "b", "text": "The firm may extend indefinitely until the searches are complete" },
+        { "id": "c", "text": "The firm may extend by one further month without telling the requester" },
+        { "id": "d", "text": "Extensions are only available if the requester agrees in writing" }
+      ],
+      "answer": ["a"],
+      "explanation": "ICO guidance allows an extension of up to two further months where a request is complex or the person has made a number of requests. The requester must be told within the first month, with reasons. Their agreement is not required, but silence is not an option.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q016", "module": "m18", "lesson": "m18-l02", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "A caller says she is a police officer investigating a fraud and asks you to confirm whether the firm acts for Mr Desai and to give his current address. She sounds professional and gives a collar number. What should you do?",
+      "options": [
+        { "id": "a", "text": "Give the address, as the police always have a right to personal data" },
+        { "id": "b", "text": "Confirm only that Mr Desai is a client, but not his address" },
+        { "id": "c", "text": "Confirm nothing, take her name, station and contact details, and pass the request promptly to the supervising fee earner and DPO" },
+        { "id": "d", "text": "Tell her to submit a subject access request" }
+      ],
+      "answer": ["c"],
+      "explanation": "This is a third-party disclosure request, and even confirming that someone is a client discloses confidential information. Any disclosure must be considered by the fee earner and DPO, who will verify the request and consider the legal basis and confidentiality. A SAR is for a person's own data, so d is wrong.",
+      "sources": ["ico-individual-rights", "sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m18-q017", "module": "m18", "lesson": "m18-l02", "competency": "infosec", "difficulty": 2, "format": "order", "pools": ["assessment"],
+      "stem": "Put these steps for handling a subject access request you receive into the correct order.",
+      "options": [
+        { "id": "a", "text": "Recognise that the message is a request for the person's own data" },
+        { "id": "b", "text": "Note the date and time it was received, the channel and the exact wording" },
+        { "id": "c", "text": "Log it on the firm's SAR register" },
+        { "id": "d", "text": "Pass it to the DPO or privacy team the same day" },
+        { "id": "e", "text": "Follow the privacy team's instructions about any acknowledgement or further contact" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Recognition comes first, then an accurate record of when and how it arrived (the clock runs from receipt), logging and immediate referral. After that, the privacy team leads; you do not search, disclose or decide the response yourself.",
+      "sources": ["ico-subject-access"], "version": 1
+    },
+    {
+      "id": "m18-q018", "module": "m18", "lesson": "m18-l03", "competency": "infosec", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "What does a clear desk policy require?",
+      "options": [
+        { "id": "a", "text": "Desks must be tidied once a week" },
+        { "id": "b", "text": "Confidential papers and media are put away whenever you leave your desk and locked away at the end of the day" },
+        { "id": "c", "text": "Only one matter file may be on a desk at a time" },
+        { "id": "d", "text": "All paper must be scanned and shredded on the day it arrives" }
+      ],
+      "answer": ["b"],
+      "explanation": "A clear desk policy prevents casual exposure of confidential information to cleaners, visitors and colleagues by ensuring papers are put away whenever you are away from your desk, and locked away overnight. Its electronic twin is locking your screen.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q019", "module": "m18", "lesson": "m18-l03", "competency": "documents", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "You have drawn black rectangles over a third party's name in a PDF using the shape tool. What is the problem?",
+      "options": [
+        { "id": "a", "text": "There is no problem as long as the rectangles are fully black" },
+        { "id": "b", "text": "The underlying text remains in the file and can be searched, copied or revealed by removing the shapes" },
+        { "id": "c", "text": "The rectangles will make the PDF too large to email" },
+        { "id": "d", "text": "Redaction must always be done on paper with a marker pen" }
+      ],
+      "answer": ["b"],
+      "explanation": "Covering text hides it on screen but leaves it in the file. Proper redaction tools permanently remove the text, and the output must then be tested by searching and copying. Marker pen on paper is also unreliable, as text can often be read through ink.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q020", "module": "m18", "lesson": "m18-l03", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "You are sending a password-protected file of financial disclosure to a client. What is the best way to give her the password?",
+      "options": [
+        { "id": "a", "text": "In the body of the covering email" },
+        { "id": "b", "text": "In the subject line, so it is easy to find" },
+        { "id": "c", "text": "By telephone or text message to the number held on file for her" },
+        { "id": "d", "text": "In a follow-up email sent a few minutes later" }
+      ],
+      "answer": ["c"],
+      "explanation": "The password should travel by a different channel from the file, to contact details already verified on the file. If the email is misdirected or her account is compromised, a password in the same or a follow-up email would give the reader both the file and the key.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q021", "module": "m18", "lesson": "m18-l03", "competency": "documents", "difficulty": 2, "format": "msq", "pools": ["exam"],
+      "stem": "Before a draft agreement in Word is sent to the other side, which hidden items should be checked and dealt with as instructed? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Tracked changes showing earlier drafting" },
+        { "id": "b", "text": "Internal comments in the margin" },
+        { "id": "c", "text": "Document properties such as author and the name of a previous client" },
+        { "id": "d", "text": "The page numbering in the footer" },
+        { "id": "e", "text": "The firm's standard font" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "Tracked changes, comments and document properties can reveal negotiating positions, internal views or another client's identity. Page numbering and fonts reveal nothing confidential. Use the firm's metadata cleaning tool and follow the fee earner's instructions on tracked changes.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q022", "module": "m18", "lesson": "m18-l03", "competency": "infosec", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "Old drafts of client letters can safely go in the ordinary recycling because they are not the final version.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Drafts contain the same personal and confidential information as final versions, and sometimes more. They must go into confidential waste or be cross-cut shredded.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q023", "module": "m18", "lesson": "m18-l03", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Collecting your printing from a shared printer, you find a psychiatric report for a client of another team that has clearly been there since yesterday. What is the most appropriate action?",
+      "options": [
+        { "id": "a", "text": "Leave it where it is, as it is not your matter" },
+        { "id": "b", "text": "Read it to work out who it belongs to, then leave it on their desk" },
+        { "id": "c", "text": "Without reading it, secure it and return it to the owner or their supervisor, mentioning that it was left overnight so the team can consider whether anyone else could have seen it" },
+        { "id": "d", "text": "Put it straight into confidential waste" }
+      ],
+      "answer": ["c"],
+      "explanation": "Sensitive printing left overnight in a shared area may have been seen by others, so it should be secured and returned with the facts reported; the team or privacy lead can then decide whether it is a breach. Reading it is unnecessary, leaving it prolongs the risk, and destroying it could lose a document the fee earner needs.",
+      "sources": ["ico-data-security", "ico-data-breaches"], "version": 1
+    },
+    {
+      "id": "m18-q024", "module": "m18", "lesson": "m18-l03", "competency": "infosec", "difficulty": 1, "format": "fill", "pools": ["assessment"],
+      "stem": "Printing that holds your job until you authenticate at the printer with a card or PIN is called ____ print.",
+      "answer": ["secure", "follow-me", "follow me"],
+      "explanation": "Secure print (also called follow-me printing) prevents confidential pages sitting unattended in an output tray, one of the commonest causes of minor office breaches.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q025", "module": "m18", "lesson": "m18-l03", "competency": "technology", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "Your work smartphone is being replaced. It contains client emails and contacts. What should you do with the old phone?",
+      "options": [
+        { "id": "a", "text": "Perform a factory reset and give it to a family member" },
+        { "id": "b", "text": "Delete the email app and put the phone in a drawer at home" },
+        { "id": "c", "text": "Return it to IT so it can be securely wiped or destroyed under the firm's procedure" },
+        { "id": "d", "text": "Sell it online after deleting your photos" }
+      ],
+      "answer": ["c"],
+      "explanation": "Devices that have held client data must be returned to IT for secure wiping or destruction and to be removed from the firm's records. A reset or deletion may not remove all data, and keeping or passing on the device takes it outside the firm's control.",
+      "sources": ["ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q026", "module": "m18", "lesson": "m18-l04", "competency": "infosec", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which approach to creating a strong password does the NCSC recommend?",
+      "options": [
+        { "id": "a", "text": "Eight characters mixing upper case, numbers and symbols, changed every month" },
+        { "id": "b", "text": "Combining three random words" },
+        { "id": "c", "text": "Using your name followed by the current year" },
+        { "id": "d", "text": "Using the same strong password everywhere so you never forget it" }
+      ],
+      "answer": ["b"],
+      "explanation": "The NCSC recommends three random words: long enough to be hard to crack and easy to remember. Short complex passwords are hard to remember and encourage predictable patterns, personal information is guessable, and reusing even a strong password exposes every account if one site is breached.",
+      "sources": ["ncsc-three-random-words"], "version": 1
+    },
+    {
+      "id": "m18-q027", "module": "m18", "lesson": "m18-l04", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A shopping website you use is breached and its customers' email addresses and passwords are leaked. Why is this a risk to your firm if you used the same password at work?",
+      "options": [
+        { "id": "a", "text": "It is not a risk, because the shopping site has nothing to do with work" },
+        { "id": "b", "text": "Criminals routinely try leaked credentials on other services, including email and corporate logins" },
+        { "id": "c", "text": "The shopping site will forward your password to your employer" },
+        { "id": "d", "text": "Leaked passwords automatically expire on all other systems" }
+      ],
+      "answer": ["b"],
+      "explanation": "Credential stuffing uses leaked combinations against many other services. It succeeds only where passwords are reused, which is why every account needs a unique password, ideally stored in a password manager. Change the reused password at once and tell IT.",
+      "sources": ["ncsc-password-managers", "ncsc-three-random-words"], "version": 1
+    },
+    {
+      "id": "m18-q028", "module": "m18", "lesson": "m18-l04", "competency": "infosec", "difficulty": 1, "format": "tf", "pools": ["assessment"],
+      "stem": "If you receive an MFA approval request you did not start, it is safe to approve it as long as you change your password the next day.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "An unexpected prompt means someone else has your password. Approving it gives them immediate access to your account. Deny the request and report it to IT straight away so the password can be reset and the account checked.",
+      "sources": ["ncsc-2sv"], "version": 1
+    },
+    {
+      "id": "m18-q029", "module": "m18", "lesson": "m18-l04", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Partner Helen Marsh is on holiday and texts you her password, asking you to log in as her to watch her inbox for an urgent reply. What should you do?",
+      "options": [
+        { "id": "a", "text": "Log in as her, because she has given permission" },
+        { "id": "b", "text": "Log in as her but only read emails about the urgent matter" },
+        { "id": "c", "text": "Politely explain that you cannot use her login, ask IT to set up delegated access or an alternative, and suggest she changes the password she has shared" },
+        { "id": "d", "text": "Ignore the text" }
+      ],
+      "answer": ["c"],
+      "explanation": "Using another person's credentials destroys the audit trail and may expose matters you have no need to see, whatever the permission. Delegated access set up by IT solves the business problem properly. Because the password has been shared by text, it should be changed.",
+      "sources": ["ico-data-security", "ncsc-password-managers"], "version": 1
+    },
+    {
+      "id": "m18-q030", "module": "m18", "lesson": "m18-l04", "competency": "infosec", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "Logging in with a password plus a code from an authenticator app is an example of multi-factor ____.",
+      "answer": ["authentication"],
+      "explanation": "Multi-factor authentication (MFA), which the NCSC also calls 2-step verification, requires a second independent proof of identity, so a stolen password alone is not enough.",
+      "sources": ["ncsc-2sv"], "version": 1
+    },
+    {
+      "id": "m18-q031", "module": "m18", "lesson": "m18-l04", "competency": "infosec", "difficulty": 2, "format": "msq", "pools": ["exam"],
+      "stem": "Which are good practice for the master password of a work password manager? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Make it a long passphrase, such as three random words" },
+        { "id": "b", "text": "Protect the password manager account with MFA" },
+        { "id": "c", "text": "Use the same password as your email so you only remember one" },
+        { "id": "d", "text": "Do not store the master password inside the password manager itself" },
+        { "id": "e", "text": "Give it to your team leader in case you are off sick" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "The master password protects everything else, so it must be strong, unique and backed by MFA, and it cannot sensibly be stored inside the manager it unlocks. Reusing it or sharing it with anyone undermines the whole system.",
+      "sources": ["ncsc-password-managers"], "version": 1
+    },
+    {
+      "id": "m18-q032", "module": "m18", "lesson": "m18-l04", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "A caller who knows your name and team says he is from the IT service desk, that your account is under attack, and that he needs the six-digit code just sent to your phone to secure it. He says you will lose all your work if you delay. What should you do?",
+      "options": [
+        { "id": "a", "text": "Read out the code, because he already knows your details" },
+        { "id": "b", "text": "Ask for his staff number and read out the code if he gives one" },
+        { "id": "c", "text": "Refuse to give the code, end the call and report it to IT using the number you already know" },
+        { "id": "d", "text": "Give the first three digits only, to test whether he is genuine" }
+      ],
+      "answer": ["c"],
+      "explanation": "One-time codes should never be shared with anyone. The pressure and threat are classic social engineering signs, and details such as your name are easy to find. Verify through a channel you control, such as the service desk number on the intranet, and report the call.",
+      "sources": ["ncsc-2sv", "ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q033", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 1, "format": "msq", "pools": ["practice"],
+      "stem": "Which of the following are common warning signs of a phishing email? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A sender address that does not match the display name" },
+        { "id": "b", "text": "Pressure to act urgently or face consequences" },
+        { "id": "c", "text": "A request to keep the matter secret from colleagues" },
+        { "id": "d", "text": "The firm's usual email disclaimer at the bottom" },
+        { "id": "e", "text": "An unexpected attachment asking you to log in to view it" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "Mismatched addresses, urgency, secrecy and unexpected attachments that ask for credentials are classic signs highlighted by the NCSC. A standard disclaimer proves nothing either way: fraudsters copy them easily.",
+      "sources": ["ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q034", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "The other side's solicitors have always emailed from @kestonlaw.co.uk. Today an email about completion arrives from @keston-law.co.uk. What does this most likely indicate?",
+      "options": [
+        { "id": "a", "text": "The firm has opened a second office" },
+        { "id": "b", "text": "A lookalike domain, a common spoofing technique used in payment diversion fraud" },
+        { "id": "c", "text": "A harmless typing error by the sender" },
+        { "id": "d", "text": "The email has been forwarded by the client" }
+      ],
+      "answer": ["b"],
+      "explanation": "Fraudsters register domains that differ by a hyphen, a letter or a different ending so that the address looks right at a glance. Treat it as suspicious, do not act on any instructions, and report it through the firm's process.",
+      "sources": ["ncsc-phishing", "sra-cybersecurity-advice"], "version": 1
+    },
+    {
+      "id": "m18-q035", "module": "m18", "lesson": "m18-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "On completion day, an email from your seller client's usual address asks you to send the sale proceeds to a new account because her bank has \"frozen\" the old one. The fee earner is in a meeting for an hour and the client says she needs the money today. What should you do?",
+      "options": [
+        { "id": "a", "text": "Update the payee details so the money is not delayed, then tell the fee earner" },
+        { "id": "b", "text": "Reply to the email asking her to confirm the new details are correct" },
+        { "id": "c", "text": "Make no change, flag it urgently to the fee earner (interrupting if necessary) or their supervisor, and ensure the details are verified by phone on the number held from the start of the matter" },
+        { "id": "d", "text": "Call the number in the signature of today's email to confirm" }
+      ],
+      "answer": ["c"],
+      "explanation": "A genuine address proves nothing, because the client's account may be compromised. A late change of bank details is the classic sign of payment diversion fraud, so it must be escalated at once and verified on a known number before anything is paid. Replies and numbers in the email may reach the fraudster.",
+      "sources": ["sra-cybersecurity-advice", "ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q036", "module": "m18", "lesson": "m18-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "You receive an email that appears to come from the managing partner: \"I'm tied up in a client meeting. I need you to buy six £200 gift cards for a client event and send me the codes. Keep this between us for now; it's a surprise.\" What should you do?",
+      "options": [
+        { "id": "a", "text": "Buy the cards on your own card and claim the expense later" },
+        { "id": "b", "text": "Reply asking whether the managing partner is sure" },
+        { "id": "c", "text": "Do nothing further on the request, verify with the managing partner by phone on a known number or via your supervisor, and report the email through the firm's process" },
+        { "id": "d", "text": "Forward the email to the whole team to ask whether anyone else has received it" }
+      ],
+      "answer": ["c"],
+      "explanation": "Authority, urgency, secrecy and gift cards are hallmarks of CEO fraud. Replying may reach the fraudster, and forwarding to the team spreads the risk. Verify independently and report it so IT can warn others and block the sender.",
+      "sources": ["ncsc-phishing", "ncsc-suspicious-email-actions"], "version": 1
+    },
+    {
+      "id": "m18-q037", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "When verifying bank details by telephone, what is meant by calling on a known number?",
+      "options": [
+        { "id": "a", "text": "Any number that has a UK area code" },
+        { "id": "b", "text": "The number given in the email containing the bank details" },
+        { "id": "c", "text": "A number obtained independently of the message, such as from the original client care documents or the other firm's official website" },
+        { "id": "d", "text": "The number that appears on caller display when the person rings you" }
+      ],
+      "answer": ["c"],
+      "explanation": "Verification only works if the number cannot have been supplied by the fraudster. Numbers in the suspicious email and caller display can both be controlled or faked by criminals.",
+      "sources": ["sra-cybersecurity-advice"], "version": 1
+    },
+    {
+      "id": "m18-q038", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 1, "format": "fill", "pools": ["assessment"],
+      "stem": "Suspicious emails can be forwarded to the NCSC's Suspicious Email Reporting Service at report@____.gov.uk.",
+      "answer": ["phishing"],
+      "explanation": "The address is report@phishing.gov.uk, and suspicious texts can be forwarded to 7726. At work, always use your firm's internal reporting route as well or instead, as its policy directs.",
+      "sources": ["gov-report-phishing", "ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q039", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 2, "format": "tf", "pools": ["exam"],
+      "stem": "If the bank's Confirmation of Payee check shows a full name match, there is no need to verify new bank details by telephone.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "The SRA has warned firms not to rely on Confirmation of Payee alone. Fraudsters can open accounts in plausible names, so telephone verification on a known number remains essential.",
+      "sources": ["sra-cybersecurity-advice"], "version": 1
+    },
+    {
+      "id": "m18-q040", "module": "m18", "lesson": "m18-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["practice"],
+      "stem": "You clicked a link in what looked like a document-sharing notification and entered your work password before realising the page was fake. You feel embarrassed. What should you do?",
+      "options": [
+        { "id": "a", "text": "Change your password quietly and say nothing, as no harm seems to have been done" },
+        { "id": "b", "text": "Report it to IT or security immediately, following the firm's procedure, so they can secure your account and check for misuse" },
+        { "id": "c", "text": "Wait to see whether anything unusual happens to your account" },
+        { "id": "d", "text": "Email the sender to ask whether the link was genuine" }
+      ],
+      "answer": ["b"],
+      "explanation": "Criminals can use stolen credentials within minutes, for example to set up forwarding rules or send fraudulent emails. IT needs to know at once to reset passwords, revoke sessions and check activity. The NCSC encourages organisations not to blame staff who report, and early reporting is always valued.",
+      "sources": ["ncsc-suspicious-email-actions", "ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q041", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 1, "format": "match", "pools": ["exam"],
+      "stem": "Match each type of fraud to its description.",
+      "options": [
+        { "id": "a", "text": "Phishing" },
+        { "id": "b", "text": "CEO fraud" },
+        { "id": "c", "text": "Payment diversion fraud" },
+        { "id": "d", "text": "Spoofing" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Telling a payer that bank details have changed so money goes to the criminal" },
+        { "id": "x", "text": "Impersonating a senior person to pressure staff into an urgent payment" },
+        { "id": "y", "text": "Disguising a message so it appears to come from a trusted sender" },
+        { "id": "z", "text": "A message designed to trick you into clicking, giving credentials or paying" }
+      ],
+      "answer": ["a:z", "b:x", "c:w", "d:y"],
+      "explanation": "Phishing is the umbrella term for deceptive messages. CEO fraud relies on impersonated authority, payment diversion on changed bank details, and spoofing is the technique of disguising the sender, which is often used in the other three.",
+      "sources": ["ncsc-phishing"], "version": 1
+    },
+    {
+      "id": "m18-q042", "module": "m18", "lesson": "m18-l06", "competency": "conduct", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "What does the need-to-know principle mean?",
+      "options": [
+        { "id": "a", "text": "Everyone in the firm may see any file because they are all bound by confidentiality" },
+        { "id": "b", "text": "Information is shared only with people who need it for their role on the matter, and only as much as they need" },
+        { "id": "c", "text": "Clients must be told everything the firm knows about them" },
+        { "id": "d", "text": "Information may be shared with anyone who asks politely" }
+      ],
+      "answer": ["b"],
+      "explanation": "Need-to-know applies inside and outside the firm. Being bound by confidentiality does not entitle a colleague to read a file they are not working on, and ethical walls exist to enforce this.",
+      "sources": ["ico-principles", "sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m18-q043", "module": "m18", "lesson": "m18-l06", "competency": "organisation", "difficulty": 2, "format": "msq", "pools": ["practice"],
+      "stem": "Which are secure remote working practices? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Connecting through the firm's VPN as instructed" },
+        { "id": "b", "text": "Changing the home router's default password" },
+        { "id": "c", "text": "Working on client files over a café's free Wi-Fi without the VPN" },
+        { "id": "d", "text": "Locking your laptop whenever you step away, even at home" },
+        { "id": "e", "text": "Letting a family member use your work laptop when theirs is broken" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "The VPN protects data in transit, the NCSC recommends replacing default router passwords, and locking your screen is a basic habit. Public Wi-Fi without protection exposes traffic to interception or fake hotspots, and no one else should use a work device.",
+      "sources": ["ncsc-home-working"], "version": 1
+    },
+    {
+      "id": "m18-q044", "module": "m18", "lesson": "m18-l06", "competency": "organisation", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Your firm permits you to print a contract at home to proofread it. When you have finished, what should you do with the printout?",
+      "options": [
+        { "id": "a", "text": "Put it in the household recycling, torn in half" },
+        { "id": "b", "text": "Keep it securely and bring it back to the office for confidential disposal, unless the firm has given you an approved way to destroy it at home" },
+        { "id": "c", "text": "Leave it on the kitchen table in case you need it again" },
+        { "id": "d", "text": "Give it to a neighbour with a shredder" }
+      ],
+      "answer": ["b"],
+      "explanation": "Household waste is not secure, and tearing paper does little. Printouts should be kept secure and destroyed through the firm's confidential waste process or an approved method. Passing them to anyone else is a disclosure.",
+      "sources": ["ncsc-home-working", "ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q045", "module": "m18", "lesson": "m18-l06", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "You need to give a client's accountant access to one valuation report held in the matter's cloud folder, which also contains privileged advice. Which is the best approach?",
+      "options": [
+        { "id": "a", "text": "Share the whole folder, view-only, so the accountant can find the report" },
+        { "id": "b", "text": "Share just the report with the accountant's verified address, view-only, with an expiry date" },
+        { "id": "c", "text": "Create an anyone-with-the-link share so the accountant's colleagues can also see it" },
+        { "id": "d", "text": "Copy the report to your personal cloud account and share from there" }
+      ],
+      "answer": ["b"],
+      "explanation": "Sharing only the document needed, with the named recipient, view-only and time-limited, applies need-to-know and minimisation. Folder links expose privileged material and any later additions; open links can be forwarded; personal accounts are outside the firm's control.",
+      "sources": ["ico-data-security", "ico-principles"], "version": 1
+    },
+    {
+      "id": "m18-q046", "module": "m18", "lesson": "m18-l06", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "A woman phones saying she is the sister of a divorce client, Mrs Aziz, and asks for an update because Mrs Aziz is \"too upset to call\". There is no authority on the file for the sister. What should you do?",
+      "options": [
+        { "id": "a", "text": "Give a brief general update, as family members are usually trusted" },
+        { "id": "b", "text": "Confirm that the firm acts for Mrs Aziz but say you cannot give details" },
+        { "id": "c", "text": "Without confirming whether the firm acts for anyone, take the caller's details and pass the message to the fee earner, who can contact the client directly" },
+        { "id": "d", "text": "Ask the caller to verify Mrs Aziz's date of birth and then give an update" }
+      ],
+      "answer": ["c"],
+      "explanation": "Even confirming that the firm acts is a disclosure of confidential information. Knowing a client's personal details does not give a relative authority. The fee earner can check with the client and, if she wishes, obtain written authority for her sister.",
+      "sources": ["sra-code-solicitors", "ico-principles"], "version": 1
+    },
+    {
+      "id": "m18-q047", "module": "m18", "lesson": "m18-l06", "competency": "infosec", "difficulty": 2, "format": "tf", "pools": ["assessment"],
+      "stem": "Forwarding a client document to your personal email account so you can print it at home is acceptable if you delete the email afterwards.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Personal email is outside the firm's security, audit and retention controls, and deleted emails may remain in backups or synced devices. It is likely to breach firm policy and may itself be a personal data breach. Use the firm's approved remote access and printing arrangements.",
+      "sources": ["ico-data-security", "ncsc-home-working"], "version": 1
+    },
+    {
+      "id": "m18-q048", "module": "m18", "lesson": "m18-l06", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["practice"],
+      "stem": "A medical expert asks you to email him \"the whole file\" for a personal injury client so he can prepare his report. What is the best response?",
+      "options": [
+        { "id": "a", "text": "Email the whole file to save time" },
+        { "id": "b", "text": "Check with the fee earner what the expert actually needs, then send only those documents through the firm's secure platform" },
+        { "id": "c", "text": "Refuse to send anything because medical data is special category data" },
+        { "id": "d", "text": "Send the whole file but password-protect it with the client's surname" }
+      ],
+      "answer": ["b"],
+      "explanation": "The expert legitimately needs medical evidence, so refusing outright is wrong. But the whole file will contain privileged advice and unrelated personal data. The fee earner decides what is sent, and the secure platform protects it in transit. A guessable password gives little protection.",
+      "sources": ["ico-principles", "ico-data-security"], "version": 1
+    },
+    {
+      "id": "m18-q049", "module": "m18", "lesson": "m18-l07", "competency": "infosec", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which of the following is a personal data breach even though no one outside the firm has seen any information?",
+      "options": [
+        { "id": "a", "text": "A ransomware attack that leaves client files unavailable for several days" },
+        { "id": "b", "text": "A fee earner reviewing a client's file before a meeting" },
+        { "id": "c", "text": "A secretary filing correspondence on the correct matter" },
+        { "id": "d", "text": "Closed files being destroyed at the end of the retention period" }
+      ],
+      "answer": ["a"],
+      "explanation": "A personal data breach includes loss of availability, not just disclosure. Ransomware that locks files is an availability breach. The other options are normal, authorised processing.",
+      "sources": ["ico-data-breaches", "legislation-uk-gdpr"], "version": 1
+    },
+    {
+      "id": "m18-q050", "module": "m18", "lesson": "m18-l07", "competency": "infosec", "difficulty": 2, "format": "tf", "pools": ["practice"],
+      "stem": "A controller must keep an internal record of every personal data breach, even those it decides not to report to the ICO.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "The UK GDPR requires controllers to document all personal data breaches, including the facts, effects and remedial action. This supports accountability and lets the firm justify its decisions not to notify.",
+      "sources": ["ico-data-breaches", "legislation-uk-gdpr"], "version": 1
+    },
+    {
+      "id": "m18-q051", "module": "m18", "lesson": "m18-l07", "competency": "infosec", "difficulty": 1, "format": "mcq", "pools": ["assessment"],
+      "stem": "Where a personal data breach is likely to result in a risk to individuals, who must notify the ICO, and within what period?",
+      "options": [
+        { "id": "a", "text": "The member of staff who caused it, within 24 hours" },
+        { "id": "b", "text": "The controller, without undue delay and where feasible within 72 hours of becoming aware" },
+        { "id": "c", "text": "The affected individual, within one month" },
+        { "id": "d", "text": "The processor, within seven working days" }
+      ],
+      "answer": ["b"],
+      "explanation": "Notification is the controller's duty, normally handled by the DPO or privacy lead. It must be made without undue delay and, where feasible, within 72 hours of becoming aware, with reasons if later. Processors must tell the controller, and individual staff should report internally rather than to the ICO.",
+      "sources": ["ico-data-breaches", "legislation-uk-gdpr"], "version": 1
+    },
+    {
+      "id": "m18-q052", "module": "m18", "lesson": "m18-l07", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "At 5.15pm on Friday you realise that, an hour earlier, you sent a client's will and asset schedule to the wrong external email address. Your supervisor has left for the weekend. What should you do?",
+      "options": [
+        { "id": "a", "text": "Wait until Monday and tell your supervisor first thing" },
+        { "id": "b", "text": "Email the recipient yourself asking them to delete it, and only mention it if they reply" },
+        { "id": "c", "text": "Report it now through the firm's breach procedure, including any out-of-hours contact for the DPO or privacy team, and record the facts" },
+        { "id": "d", "text": "Delete the sent email so there is no record of the error" }
+      ],
+      "answer": ["c"],
+      "explanation": "The 72-hour period is measured in hours, not working days, and runs from when the firm becomes aware. Waiting until Monday would use most of it. The breach procedure, including out-of-hours routes, exists for exactly this. Contacting the recipient should follow the firm's instructions, and deleting evidence is never acceptable.",
+      "sources": ["ico-data-breaches"], "version": 1
+    },
+    {
+      "id": "m18-q053", "module": "m18", "lesson": "m18-l07", "competency": "judgement", "difficulty": 2, "format": "order", "pools": ["exam"],
+      "stem": "Put these responses to a misdirected email into the most appropriate order.",
+      "options": [
+        { "id": "a", "text": "Stop and send nothing further to the wrong address" },
+        { "id": "b", "text": "Attempt to recall the message if possible" },
+        { "id": "c", "text": "Report to your supervisor and the DPO or privacy team" },
+        { "id": "d", "text": "Record the facts and preserve the sent email" },
+        { "id": "e", "text": "Contact the recipient as instructed to request deletion and confirmation" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Containment starts with not making it worse, then a quick recall attempt. Reporting must not wait for anything except those few seconds. Facts and evidence support the risk assessment, and contact with the recipient follows the firm's instructions so the message is correct.",
+      "sources": ["ico-data-breaches"], "version": 1
+    },
+    {
+      "id": "m18-q054", "module": "m18", "lesson": "m18-l07", "competency": "conduct", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "Your colleague Ryan sent a client's bank statements to the wrong client. He deleted the sent email, re-sent the documents to the right person and asked the wrong recipient by phone to \"forget about it\". He has told no one else. What is the main problem with his response?",
+      "options": [
+        { "id": "a", "text": "Nothing; he has contained the breach himself" },
+        { "id": "b", "text": "He should have recalled the email before phoning" },
+        { "id": "c", "text": "He has concealed a breach, destroyed evidence and denied the firm the chance to assess and, if needed, notify within 72 hours, which may also be a conduct issue" },
+        { "id": "d", "text": "He should have sent the documents to the right client by post instead" }
+      ],
+      "answer": ["c"],
+      "explanation": "Only the controller, through its DPO or privacy lead, can assess whether a breach must be notified and whether the client must be told. Concealment wastes the 72-hour window, removes evidence and conflicts with the honesty expected of everyone working in a regulated firm. Ryan should report it immediately, and if he will not, a colleague who knows should.",
+      "sources": ["ico-data-breaches", "sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m18-q055", "module": "m18", "lesson": "m18-l07", "competency": "judgement", "difficulty": 2, "format": "match", "pools": ["exam"],
+      "stem": "Match each situation to the person or team who should lead the response (you would usually also tell your supervisor).",
+      "options": [
+        { "id": "a", "text": "You approved an MFA prompt you did not start" },
+        { "id": "b", "text": "A data protection complaint from a former client" },
+        { "id": "c", "text": "Client money may have been paid to a fraudster" },
+        { "id": "d", "text": "A possible serious breach that may need reporting to the SRA" }
+      ],
+      "targets": [
+        { "id": "w", "text": "IT or information security team" },
+        { "id": "x", "text": "DPO or privacy team" },
+        { "id": "y", "text": "COFA, with the fee earner" },
+        { "id": "z", "text": "COLP" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Technical compromise goes to IT immediately; data protection rights and complaints go to the privacy team; client money issues involve the COFA; regulatory reporting decisions sit with the COLP. In a serious incident several will be involved together.",
+      "sources": ["sra-code-firms", "ico-data-breaches"], "version": 1
+    },
+    {
+      "id": "m18-q056", "module": "m18", "lesson": "m18-l07", "competency": "infosec", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "When must a controller tell the individuals affected by a personal data breach?",
+      "options": [
+        { "id": "a", "text": "Whenever any breach occurs, however minor" },
+        { "id": "b", "text": "When the breach is likely to result in a high risk to their rights and freedoms" },
+        { "id": "c", "text": "Only if the ICO orders it" },
+        { "id": "d", "text": "Never, because notifying the ICO is enough" }
+      ],
+      "answer": ["b"],
+      "explanation": "Individuals must be told without undue delay where the breach is likely to result in a high risk to them, so they can protect themselves. The threshold is higher than for ICO notification. The decision, and how the client is told, belongs to the firm, not to the person who discovered the breach.",
+      "sources": ["ico-data-breaches", "legislation-uk-gdpr"], "version": 1
+    },
+    {
+      "id": "m18-q057", "module": "m18", "lesson": "m18-l07", "competency": "infosec", "difficulty": 1, "format": "tf", "pools": ["exam"],
+      "stem": "Something only counts as a personal data breach if it is caused by a deliberate cyber attack.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Breaches can be accidental or deliberate. Misdirected emails, wrong enclosures, lost files and accidental deletion are all personal data breaches, and they are far more common in law firms than sophisticated attacks.",
+      "sources": ["ico-data-breaches"], "version": 1
+    },
+    {
+      "id": "m18-q058", "module": "m18", "lesson": "m18-l05", "competency": "infosec", "difficulty": 2, "format": "order", "pools": ["practice"],
+      "stem": "Put these steps for dealing with bank details received by email into the correct order.",
+      "options": [
+        { "id": "a", "text": "Treat the details as unverified and make no change or payment" },
+        { "id": "b", "text": "Tell the supervising fee earner" },
+        { "id": "c", "text": "Find a known number for the person from the file or an independent official source" },
+        { "id": "d", "text": "Call and confirm the details with the person you know" },
+        { "id": "e", "text": "Record who verified the details, when and on which number" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Verification starts by stopping any action, then involves the fee earner and a call on a number that the fraudster cannot have supplied. Recording the verification provides the audit trail the firm's procedure requires before authorised staff make any payment.",
+      "sources": ["sra-cybersecurity-advice"], "version": 1
+    }
+  ]
+}

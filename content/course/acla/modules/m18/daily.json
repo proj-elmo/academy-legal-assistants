@@ -1,0 +1,167 @@
+{
+  "module": "m18",
+  "items": [
+    {
+      "id": "m18-d001", "competency": "infosec", "title": "The SAR in the review",
+      "scenario": "You manage the firm's online reviews inbox. A one-star review from a former family client, Mr Lewin, complains about delays and ends: \"And I want copies of every note and email you lot wrote about me.\" The review was posted on Saturday; you are reading it on Monday morning. Your firm has a privacy team mailbox and a SAR register. Nobody else appears to have noticed the review.",
+      "question": {
+        "id": "m18-d001-q", "competency": "infosec", "difficulty": 2, "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          { "id": "a", "text": "Reply publicly to the review asking Mr Lewin to submit a formal SAR form" },
+          { "id": "b", "text": "Treat it as a potential SAR received on Saturday, log it and pass it to the privacy team this morning, flagging the complaint to the relevant supervisor too" },
+          { "id": "c", "text": "Ignore it, because reviews are not an official channel" },
+          { "id": "d", "text": "Treat it as received on Monday, as the office was closed at the weekend" }
+        ],
+        "answer": ["b"],
+        "explanation": "A SAR can be made through social media and needs no particular wording. The clock generally runs from receipt, including weekends, so the Saturday date should be recorded and the privacy team told at once. A public reply would disclose that he is a client."
+      }
+    },
+    {
+      "id": "m18-d002", "competency": "infosec", "title": "Completion day email",
+      "scenario": "It is 12:30 on a Friday. You support a conveyancing team. An email arrives that appears to be from the buyer's solicitors, apologising that their client account details have changed \"due to a bank merger\" and asking you to update the details for the return of a deposit. The email quotes the correct property address and file reference. The sender adds that their phones are down, so please reply by email.",
+      "question": {
+        "id": "m18-d002-q", "competency": "infosec", "difficulty": 2, "format": "msq",
+        "stem": "Which warning signs are present? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "A change of bank details by email" },
+          { "id": "b", "text": "A plausible excuse for the change" },
+          { "id": "c", "text": "An attempt to discourage telephone contact" },
+          { "id": "d", "text": "The correct property address and reference" },
+          { "id": "e", "text": "Friday timing around a completion" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "Changed bank details, a convenient excuse, discouraging calls and Friday completion pressure are hallmarks of payment diversion. Correct references are not a warning sign, but they are not reassurance either: fraudsters with access to a compromised mailbox know them."
+      }
+    },
+    {
+      "id": "m18-d003", "competency": "judgement", "title": "The 4.50pm slip",
+      "scenario": "At 4.50pm on a Thursday you notice that an email you sent at 4.30pm attaching a client's tenancy references went to Adam Price at another firm instead of Adam Pryce, the client. The references include the client's salary and previous landlord's comments. Your supervisor is still in the office. The firm has a breach reporting form on the intranet.",
+      "question": {
+        "id": "m18-d003-q", "competency": "judgement", "difficulty": 2, "format": "mcq",
+        "stem": "What is the best first course of action?",
+        "options": [
+          { "id": "a", "text": "Re-send to the correct Adam and hope the other recipient ignores it" },
+          { "id": "b", "text": "Try to recall the email, then immediately tell your supervisor and report it under the breach procedure, recording the facts" },
+          { "id": "c", "text": "Phone Adam Price at the other firm yourself before telling anyone" },
+          { "id": "d", "text": "Wait until tomorrow to see whether Adam Price replies" }
+        ],
+        "answer": ["b"],
+        "explanation": "A quick recall attempt costs seconds, but the essential step is immediate internal reporting so the firm can contain, assess and decide on notification within 72 hours. Contact with the recipient should follow instructions."
+      }
+    },
+    {
+      "id": "m18-d004", "competency": "infosec", "title": "Can you just log me in?",
+      "scenario": "Your colleague Femi has been locked out after too many password attempts and has a court bundle to finish by noon. He asks if he can use your login for an hour while IT sorts his account out. He promises to log out afterwards and says your team leader would be fine with it.",
+      "question": {
+        "id": "m18-d004-q", "competency": "infosec", "difficulty": 1, "format": "mcq",
+        "stem": "How should you respond?",
+        "options": [
+          { "id": "a", "text": "Let him use your login, as long as you sit with him" },
+          { "id": "b", "text": "Decline, and help him contact IT urgently explaining the deadline, or ask your team leader to reallocate the work" },
+          { "id": "c", "text": "Tell him your password but change it afterwards" },
+          { "id": "d", "text": "Log in for him and let him work under your account until lunch" }
+        ],
+        "answer": ["b"],
+        "explanation": "Sharing credentials breaks the audit trail and the need-to-know controls on your account. The real problem is the locked account, which IT can fix, and the deadline, which a supervisor can manage."
+      }
+    },
+    {
+      "id": "m18-d005", "competency": "documents", "title": "Ready to release?",
+      "scenario": "A fee earner asks you to redact a client's National Insurance number and two bank account numbers from a disclosure document. You used the PDF editor's highlighter set to black and saved the file. It looks perfect on screen. The fee earner wants it sent to the other side in ten minutes.",
+      "question": {
+        "id": "m18-d005-q", "competency": "documents", "difficulty": 2, "format": "mcq",
+        "stem": "What should you do before it is sent?",
+        "options": [
+          { "id": "a", "text": "Send it, as the numbers cannot be seen" },
+          { "id": "b", "text": "Print it and scan it back in so the highlighting is flattened" },
+          { "id": "c", "text": "Redact properly with the approved redaction tool, apply the redactions, remove hidden data, and test by searching and copying before giving it back to the fee earner" },
+          { "id": "d", "text": "Add a password to the PDF" }
+        ],
+        "answer": ["c"],
+        "explanation": "Highlighting hides text visually but leaves it in the file. Only applied redactions permanently remove it, and testing confirms they worked. Printing and rescanning is unreliable and loses quality, and a password does not stop the recipient reading what is underneath."
+      }
+    },
+    {
+      "id": "m18-d006", "competency": "organisation", "title": "Working from the train",
+      "scenario": "You are travelling to a client meeting with a fee earner on a busy train. You have a work laptop with a privacy screen and the VPN. The fee earner asks you to review the client's draft witness statement on the way and to phone the client to check two dates. The carriage is full and the train's free Wi-Fi is available.",
+      "question": {
+        "id": "m18-d006-q", "competency": "organisation", "difficulty": 2, "format": "msq",
+        "stem": "Which actions are appropriate? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Review the statement on the laptop with the privacy screen fitted, connecting only through the VPN" },
+          { "id": "b", "text": "Call the client from your seat and read out the dates and names from the statement" },
+          { "id": "c", "text": "Sit where your screen cannot easily be seen and lock the laptop if you leave your seat" },
+          { "id": "d", "text": "Arrange to call the client once you can speak privately" },
+          { "id": "e", "text": "Print the statement at the station so you can read it more easily" }
+        ],
+        "answer": ["a", "c", "d"],
+        "explanation": "Screen privacy, the VPN and locking the device manage the risks of reading on the move. A phone call in a full carriage would broadcast confidential details, and printing at a public kiosk creates uncontrolled copies."
+      }
+    },
+    {
+      "id": "m18-d007", "competency": "infosec", "title": "The invoice attachment",
+      "scenario": "An email arrives from an address you do not recognise, with the subject \"Overdue invoice: final notice\". It says legal action will begin within 24 hours unless you open the attached invoice and log in to the supplier portal to confirm payment. The attachment is called Invoice_0423.pdf.html. You do not deal with supplier payments.",
+      "question": {
+        "id": "m18-d007-q", "competency": "infosec", "difficulty": 1, "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          { "id": "a", "text": "Open the attachment to check whether the invoice is genuine" },
+          { "id": "b", "text": "Forward it to the accounts team so they can pay it" },
+          { "id": "c", "text": "Do not open it; report it using the firm's phishing reporting process and then delete it as instructed" },
+          { "id": "d", "text": "Reply asking the sender to post a paper copy" }
+        ],
+        "answer": ["c"],
+        "explanation": "Urgency, a threat, an unknown sender, a login request and a double file extension are all strong phishing signs. Opening, forwarding or replying increases the risk. Reporting lets IT block it for everyone."
+      }
+    },
+    {
+      "id": "m18-d008", "competency": "judgement", "title": "Who should hear first?",
+      "scenario": "While working from home, you realise that a box of original deeds and a client's identity documents you were taking to the office for a fee earner has been stolen from your car overnight. The car was locked. It is 7.30am and the office opens at 9am. Your firm's breach procedure lists an out-of-hours number for the IT and privacy on-call contact.",
+      "question": {
+        "id": "m18-d008-q", "competency": "judgement", "difficulty": 3, "format": "mcq",
+        "stem": "What should you do first?",
+        "options": [
+          { "id": "a", "text": "Wait until 9am and tell the fee earner in person" },
+          { "id": "b", "text": "Use the out-of-hours contact to report the loss under the breach procedure now, then tell your supervisor and fee earner as soon as possible, and report the theft to the police as the firm directs" },
+          { "id": "c", "text": "Contact the client directly to warn them about their identity documents" },
+          { "id": "d", "text": "Search nearby streets first and only report it if the box cannot be found" }
+        ],
+        "answer": ["b"],
+        "explanation": "Identity documents and original deeds are high-risk, and the firm's 72-hour assessment starts when it becomes aware. The out-of-hours route exists for this. The firm, not you, decides how and when the client is told."
+      }
+    },
+    {
+      "id": "m18-d009", "competency": "infosec", "title": "Who decides?",
+      "scenario": "After a misdirected email, the DPO tells you she has assessed the breach and decided it is unlikely to result in a risk to the client, because the recipient was another solicitor who confirmed deletion within ten minutes. A colleague says you should report it to the ICO anyway, just to be safe, using the ICO's online form.",
+      "question": {
+        "id": "m18-d009-q", "competency": "infosec", "difficulty": 2, "format": "mcq",
+        "stem": "Which statement is correct?",
+        "options": [
+          { "id": "a", "text": "You should file your own ICO report because every breach must be notified" },
+          { "id": "b", "text": "Notification decisions belong to the controller; the breach should be recorded in the firm's breach log, and you should not report to the ICO yourself" },
+          { "id": "c", "text": "No record is needed because the breach is not being notified" },
+          { "id": "d", "text": "The client must be notified because all breaches require individual notification" }
+        ],
+        "answer": ["b"],
+        "explanation": "Only breaches likely to result in a risk must be notified to the ICO, and individuals must be told only where the risk is high. The controller decides, but every breach must still be recorded internally."
+      }
+    },
+    {
+      "id": "m18-d010", "competency": "organisation", "title": "The family laptop",
+      "scenario": "You work from home two days a week on a firm laptop. Your teenage daughter's laptop has broken the night before her coursework deadline, and she asks to borrow yours for an hour to type her essay. She promises not to open any of your work files and says she will use a browser only.",
+      "question": {
+        "id": "m18-d010-q", "competency": "organisation", "difficulty": 1, "format": "mcq",
+        "stem": "What should you do?",
+        "options": [
+          { "id": "a", "text": "Lend it to her, but log out of email first" },
+          { "id": "b", "text": "Lend it to her while you watch" },
+          { "id": "c", "text": "Decline, because work devices must not be used by anyone else, and find another option such as a family or library computer" },
+          { "id": "d", "text": "Create a guest account on the laptop for her" }
+        ],
+        "answer": ["c"],
+        "explanation": "Work devices give access to client information and are configured and monitored by the firm. Anyone else using them, even briefly, risks exposure and malware, and creating accounts would breach IT policy."
+      }
+    }
+  ]
+}

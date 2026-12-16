@@ -1,0 +1,439 @@
+{
+  "id": "sim-pc-m15-signing-day",
+  "title": "Signing day: wills and LPAs done properly",
+  "summary": "Check an execution checklist, spot problems with witnesses and certificate providers, and book signing appointments in the right order for two sets of clients.",
+  "firm": "quayle-ashworth",
+  "module": "m15",
+  "competencies": [
+    "documents",
+    "personal",
+    "deadlines",
+    "judgement"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant to Rosalind Hartley (Solicitor, LPAs and Court of Protection), working with Tom Whitlock (Trainee Solicitor).",
+  "briefing": "This week Rosalind has two sets of documents ready for signing.\n\n- **Peter and Sylvia Trent** (TRE1127/001): mirror wills and four LPAs (property and financial affairs, and health and welfare, for each of them). Their children, Hannah and James, are the attorneys and also benefit under the wills.\n- **Grace Okoro** (OKO1102/001): two LPAs, signed at home. Her niece is a proposed attorney.\n\nA will that is not signed and witnessed properly may be invalid. An LPA signed in the wrong order, or witnessed by the wrong person, will not be registered by the Office of the Public Guardian (OPG). Tom has drafted an execution checklist. Rosalind wants you to check it against the firm's guidance note, flag problems with the proposed arrangements, and book the appointments.\n\nThe legal requirements are summarised in the guidance note (doc-1), taken from section 9 of the Wills Act 1837 and OPG guidance. Where something is a judgement call, flag it to Rosalind.",
+  "variables": {
+    "receptionistName": [
+      "Dawn Ellis",
+      "Priya Kaur"
+    ],
+    "trentAddress": [
+      "Oakmoor Lane",
+      "Bell Meadow"
+    ],
+    "okoroAttorney2": [
+      "Daniel Mensah-Brown",
+      "Ruth Calloway"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-hartley",
+        "to": "you",
+        "cc": [
+          "p-whitlock"
+        ],
+        "received": "D+0 08:25",
+        "subject": "Signings this week – TRE1127/001 and OKO1102/001",
+        "body": "Hi,\n\nPlease could you:\n\n1. Check Tom's execution checklist for the Trents (doc-2) against our guidance note (doc-1) and mark anything wrong.\n2. Look through the arrangements emails and tell me what needs fixing for Grace.\n3. Book the signing appointments. Availability is in doc-3 and the calendar.\n\nI'm the certificate provider for all six LPAs – I've known none of them personally, but I sign as a professional.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\nQuayle Ashworth Solicitors\next. 204 | r.hartley@quayleashworth.example",
+        "attachments": [
+          "doc-1",
+          "doc-2",
+          "doc-3"
+        ],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Peter Trent <trents@oakmoor.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 17:30",
+        "subject": "Signing – who should come?",
+        "body": "Hello,\n\nWe're keen to get everything signed. We can only do afternoons – Sylvia has hospital appointments most mornings this month.\n\nWe thought Hannah could come along and witness our wills, as she's local. Hannah and James can't take time off together until Friday morning, but they could both come in then to sign as attorneys.\n\nPeter Trent\n{{trentAddress}}, Wenham St Clere",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "Bisi Adebayo <bisi.adebayo@corncrake.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 12:10",
+        "subject": "Auntie Grace – signing",
+        "body": "Hi,\n\nI'll be at Auntie's on Wednesday when Rosalind comes. I can witness Auntie's signature on the LPA forms, which saves finding anyone else. My husband Kola could also witness her new will if that's being signed – he's very reliable.\n\nThe other attorney, {{okoroAttorney2}}, can come to your office on Tuesday or Thursday morning to sign.\n\nThanks,\nBisi",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "p-whitlock",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:40",
+        "subject": "RE: Execution checklist",
+        "body": "Hi – sorry, I drafted the checklist in a rush on Friday. I think the Okoro will isn't ready to sign this week anyway, Rosalind is still waiting for Grace to confirm her final instructions. Let me know what you find!\n\nTom Whitlock\nTrainee Solicitor | Private Client\next. 207",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "Grace Okoro (telephone message taken by reception)",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 09:15",
+        "subject": "Message – Mrs Okoro",
+        "body": "Mrs Okoro rang. She would like the signing at home on Wednesday morning as planned. She has asked whether her neighbour from next door, Mrs Allardyce, could be her witness, as she trusts her. Please call back slowly and clearly – she is hard of hearing.",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Guidance note – executing wills and LPAs",
+        "folder": "Precedents / Execution",
+        "type": "memo",
+        "version": "v4",
+        "modified": "D-60 10:00",
+        "author": "p-hartley",
+        "body": "### Wills – Wills Act 1837, section 9\n\nA will is valid only if:\n\n- it is in writing, and signed by the testator (or by another person in the testator's presence and by their direction);\n- it appears the testator intended by the signature to give effect to the will;\n- the signature is made or acknowledged by the testator in the presence of **two or more witnesses present at the same time**; and\n- each witness either attests and signs, or acknowledges their signature, **in the presence of the testator** (but not necessarily in the presence of any other witness).\n\n**Beneficiary witnesses:** under section 15 of the Act, a gift to a witness, or to a witness's spouse or civil partner, is void (the will itself stays valid). Never use a beneficiary or a beneficiary's spouse or civil partner as a witness.\n\n**Firm practice:** use two independent adult members of staff where possible; record the signing in an attendance note; originals to the strongroom and the Strongroom Register.\n\n### LPAs – OPG guidance\n\n- Everyone signs the **same original** document. Copies and digital signatures are not accepted.\n- **Order:** the donor signs first (including section 5 of the health and welfare LPA, if applicable), then section 9, witnessed. Then the **certificate provider** signs section 10. Then the attorneys and replacement attorneys sign section 11. LPAs signed in the wrong order will not be registered.\n- **Witnesses** must be 18 or over and impartial. An attorney or replacement attorney **cannot** witness the donor's signature. The certificate provider **can** witness the donor's signature. Attorneys can witness each other's signatures. The donor cannot witness the attorneys' signatures.\n- **Certificate provider:** 18 or over, either someone who has known the donor well for at least two years or a professional with relevant skills (such as a solicitor). Cannot be an attorney or replacement attorney, a family member of the donor or of an attorney, a business partner or employee of the donor or an attorney, or a care home owner or employee (or their family).\n- An LPA must be registered with the OPG before it can be used. Check the current process and fees on gov.uk."
+      },
+      {
+        "id": "doc-2",
+        "title": "Execution checklist – Trent mirror wills and LPAs (draft)",
+        "folder": "TRE1127/001 / Execution",
+        "type": "checklist",
+        "version": "v1",
+        "modified": "D-3 17:55",
+        "author": "p-whitlock",
+        "body": "**Execution checklist – TRE1127/001 – DRAFT v1 (TW) – for checking**\n\n1. WILLS – Peter and Sylvia Trent (mirror wills; each leaves everything to the other, then to Hannah and James).\n2. Each will must be in writing and signed by the testator, or by someone else in the testator's presence and by their direction.\n3. The testator signs, or acknowledges their signature, in the presence of two witnesses who are present at the same time.\n4. To save the clients' time, the witnesses may sign later at reception after Peter and Sylvia have left.\n5. Proposed witnesses: Hannah Trent (daughter) and {{receptionistName}} (receptionist).\n6. Witnesses must not be beneficiaries or the spouse or civil partner of a beneficiary.\n7. Peter and Sylvia must not witness each other's wills.\n8. Firm practice: complete an attendance note of the signing; originals to the strongroom and recorded in the Strongroom Register.\n9. LPAs – property and financial affairs and health and welfare, for each of Peter and Sylvia (four LPAs).\n10. The donor signs first, including section 5 of the health and welfare LPA, with an impartial adult witness.\n11. Next, Hannah and James sign section 11 as attorneys; Rosalind then signs section 10 as certificate provider.\n12. Certificate provider: Sylvia's brother, Gordon Hale, who has known them both for over 20 years.\n13. Rosalind may witness the donors' signatures.\n14. Hannah and James may witness each other's signatures as attorneys.\n15. James may also witness his father's signature as donor, to save time.\n16. If a page is spoiled, print a photocopy of the blank page and have it signed instead.\n17. Once signed, the LPAs must be registered with the OPG before they can be used.\n18. Give Peter and Sylvia a strongroom receipt for their original wills."
+      },
+      {
+        "id": "doc-3",
+        "title": "Availability – signing week",
+        "folder": "TRE1127/001 / Execution",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 08:20",
+        "author": "p-hartley",
+        "body": "| Person | Availability |\n|---|---|\n| Rosalind Hartley | Free all week except {{day:D+1}} afternoon (Court of Protection hearing) and {{day:D+2}} 10:00–12:00 (Okoro home visit) |\n| {{receptionistName}} (witness) | Office every day |\n| Marta Novak (witness) | Office every day except {{day:D+1}} afternoon (leave) |\n| Peter and Sylvia Trent | Afternoons only |\n| Hannah and James Trent | {{day:D+4}} morning only |\n| Grace Okoro | Mornings; home visit preferred (already booked {{day:D+2}} 10:00) |\n| {{okoroAttorney2}} | {{day:D+1}} or {{day:D+3}} morning, office |\n\nMeeting Room 2 is free at all the slots listed in the booking task."
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-hartley",
+        "title": "Court of Protection hearing – CAS1115/001",
+        "start": "D+1 13:30",
+        "end": "D+1 17:00",
+        "location": "Court",
+        "notes": ""
+      },
+      {
+        "id": "cal-2",
+        "owner": "p-hartley",
+        "title": "Home visit – Grace Okoro – LPA signing",
+        "start": "D+2 10:00",
+        "end": "D+2 12:00",
+        "location": "Abbey Row",
+        "notes": "Certificate provider: RH. See Grace alone first."
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-novak",
+        "title": "Annual leave (half day)",
+        "start": "D+1 13:00",
+        "end": "D+1 17:30",
+        "location": "",
+        "notes": ""
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Check execution checklist (Trents)",
+        "due": "D+0",
+        "owner": "you",
+        "matter": "mt-tre-1",
+        "notes": "Against doc-1."
+      },
+      {
+        "id": "tk-2",
+        "title": "Book signings and confirm to clients",
+        "due": "D+0",
+        "owner": "you",
+        "matter": "mt-tre-1",
+        "notes": "Confirm to Grace by large-print letter."
+      },
+      {
+        "id": "tk-3",
+        "title": "Strongroom: book in Trent original wills after signing",
+        "due": "D+3",
+        "owner": "you",
+        "matter": "mt-tre-1",
+        "notes": "Register entry and receipt to clients."
+      }
+    ],
+    "matters": [
+      "mt-tre-1",
+      "mt-oko-1",
+      "mt-oko-2"
+    ],
+    "chat": [
+      {
+        "from": "p-whitlock",
+        "at": "D+0 09:02",
+        "text": "Did I get the LPA signing order right? I always mix up whether the attorneys or the certificate provider go first."
+      },
+      {
+        "from": "p-adeyemi",
+        "at": "D+0 09:20",
+        "text": "Golden rule for wills: two independent witnesses, both in the room with the client at the same time. Never a beneficiary or a beneficiary's husband or wife."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "proofread",
+      "title": "Check Tom's execution checklist",
+      "weight": 4,
+      "document": "doc-2",
+      "instructions": "Here is Tom's draft checklist for the Trents (doc-2). Check every line against the guidance note (doc-1) and the facts in the workspace. **Click each line that is wrong.** Lines that are correct should be left alone.",
+      "segments": [
+        {
+          "id": "g1",
+          "text": "WILLS – Peter and Sylvia Trent (mirror wills; each leaves everything to the other, then to Hannah and James)."
+        },
+        {
+          "id": "g2",
+          "text": "Each will must be in writing and signed by the testator, or by someone else in the testator's presence and by their direction."
+        },
+        {
+          "id": "g3",
+          "text": "The testator signs, or acknowledges their signature, in the presence of two witnesses who are present at the same time."
+        },
+        {
+          "id": "g4",
+          "text": "To save the clients' time, the witnesses may sign later at reception after Peter and Sylvia have left.",
+          "error": {
+            "fix": "Each witness must sign (or acknowledge their signature) in the presence of the testator, so the witnesses sign while Peter and Sylvia are still in the room.",
+            "why": "Wills Act 1837 s.9(d) requires each witness to sign or acknowledge in the testator's presence."
+          }
+        },
+        {
+          "id": "g5",
+          "text": "Proposed witnesses: Hannah Trent (daughter) and {{receptionistName}} (receptionist).",
+          "error": {
+            "fix": "Two independent staff witnesses, for example {{receptionistName}} and Marta Novak.",
+            "why": "Hannah benefits under both wills. Under s.15 a gift to a witness is void. Never use a beneficiary as a witness."
+          }
+        },
+        {
+          "id": "g6",
+          "text": "Witnesses must not be beneficiaries or the spouse or civil partner of a beneficiary."
+        },
+        {
+          "id": "g7",
+          "text": "Peter and Sylvia must not witness each other's wills."
+        },
+        {
+          "id": "g8",
+          "text": "Firm practice: complete an attendance note of the signing; originals to the strongroom and recorded in the Strongroom Register."
+        },
+        {
+          "id": "g9",
+          "text": "LPAs – property and financial affairs and health and welfare, for each of Peter and Sylvia (four LPAs)."
+        },
+        {
+          "id": "g10",
+          "text": "The donor signs first, including section 5 of the health and welfare LPA, with an impartial adult witness."
+        },
+        {
+          "id": "g11",
+          "text": "Next, Hannah and James sign section 11 as attorneys; Rosalind then signs section 10 as certificate provider.",
+          "error": {
+            "fix": "The certificate provider (Rosalind) signs section 10 after the donor and before the attorneys; Hannah and James sign section 11 afterwards.",
+            "why": "OPG guidance: donor → certificate provider → attorneys. An LPA signed in the wrong order will not be registered."
+          }
+        },
+        {
+          "id": "g12",
+          "text": "Certificate provider: Sylvia's brother, Gordon Hale, who has known them both for over 20 years.",
+          "error": {
+            "fix": "Rosalind Hartley, acting as a professional certificate provider (as stated in e1).",
+            "why": "A family member of the donor cannot be a certificate provider, however long they have known the donor."
+          }
+        },
+        {
+          "id": "g13",
+          "text": "Rosalind may witness the donors' signatures."
+        },
+        {
+          "id": "g14",
+          "text": "Hannah and James may witness each other's signatures as attorneys."
+        },
+        {
+          "id": "g15",
+          "text": "James may also witness his father's signature as donor, to save time.",
+          "error": {
+            "fix": "An independent witness (for example {{receptionistName}} or Rosalind) witnesses the donor's signature.",
+            "why": "An attorney cannot witness the donor's signature."
+          }
+        },
+        {
+          "id": "g16",
+          "text": "If a page is spoiled, print a photocopy of the blank page and have it signed instead.",
+          "error": {
+            "fix": "Stop and refer to Rosalind. Everyone must sign the same original document; copies are not accepted.",
+            "why": "OPG guidance: copies and digital signatures are not accepted."
+          }
+        },
+        {
+          "id": "g17",
+          "text": "Once signed, the LPAs must be registered with the OPG before they can be used."
+        },
+        {
+          "id": "g18",
+          "text": "Give Peter and Sylvia a strongroom receipt for their original wills."
+        }
+      ],
+      "rubric": "Score = (errors found − false flags × 0.5) ÷ 6 errors, floored at zero. Each error is a point where the will could be invalid or a gift fail, or where the OPG would refuse to register the LPA.",
+      "modelAnswer": "The six errors are **g4** (witnesses must sign in the testator's presence), **g5** (Hannah is a beneficiary), **g11** (wrong signing order), **g12** (a family member cannot be the certificate provider), **g15** (an attorney cannot witness the donor) and **g16** (no photocopies). Everything else accurately reflects doc-1. Send Tom a marked-up copy and copy Rosalind."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Grace Okoro's arrangements – what needs fixing?",
+      "weight": 3,
+      "instructions": "Read Bisi's email (e3), Grace's telephone message (e5), Tom's note (e4) and the guidance note (doc-1). **Select every point you should raise with Rosalind as a problem or a decision for her.**",
+      "options": [
+        {
+          "id": "o1",
+          "text": "Bisi cannot witness Grace's signature on the LPAs, because she is a proposed attorney.",
+          "correct": true,
+          "why": "An attorney cannot witness the donor's signature (doc-1)."
+        },
+        {
+          "id": "o2",
+          "text": "Bisi's husband should not witness any will under which Bisi benefits, because a gift to a witness's spouse is void under s.15.",
+          "correct": true,
+          "why": "Doc-1. Tom also notes the will isn't ready to sign this week, so Rosalind needs to deal with both points."
+        },
+        {
+          "id": "o3",
+          "text": "Mrs Allardyce, the neighbour, cannot witness Grace's signature because she is not a member of staff.",
+          "correct": false,
+          "why": "An LPA witness must be 18 or over and impartial. It need not be a member of staff. Using staff is firm practice for wills, not a legal requirement. Rosalind can witness, as the certificate provider, or Mrs Allardyce can if she is suitable."
+        },
+        {
+          "id": "o4",
+          "text": "Bisi has said she will be present on Wednesday, but Rosalind needs to see Grace alone for part of the visit.",
+          "correct": true,
+          "why": "This is recorded in the calendar and on file. Rosalind should know in advance so she can manage it."
+        },
+        {
+          "id": "o5",
+          "text": "{{okoroAttorney2}} can only sign after Rosalind has signed as certificate provider on Wednesday.",
+          "correct": true,
+          "why": "Attorneys sign after the certificate provider. {{day:D+1}} would be too early."
+        },
+        {
+          "id": "o6",
+          "text": "Rosalind cannot be certificate provider because she is a solicitor at the firm preparing the LPAs.",
+          "correct": false,
+          "why": "A professional with relevant skills, such as a solicitor, can be a certificate provider, provided they are not an attorney or otherwise excluded."
+        },
+        {
+          "id": "o7",
+          "text": "Grace's call should be returned slowly and clearly, and the arrangements confirmed in a large-print letter.",
+          "correct": true,
+          "why": "The reasonable adjustments on file and the reception message."
+        }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) ÷ 5 correct options, floored at zero.",
+      "modelAnswer": "Raise **o1, o2, o4, o5 and o7**. Mrs Allardyce may be a perfectly suitable LPA witness if she is impartial, so let Rosalind decide. Rosalind can be the certificate provider as a professional."
+    },
+    {
+      "id": "t3",
+      "kind": "schedule",
+      "title": "Book the signings",
+      "weight": 4,
+      "instructions": "Using the availability sheet (doc-3), the calendar and the signing order in doc-1, place each appointment in the best slot. Each slot may be used once.",
+      "slots": [
+        {
+          "id": "sl1",
+          "label": "{{day:D+1}} 10:00–11:30 – Meeting Room 2"
+        },
+        {
+          "id": "sl2",
+          "label": "{{day:D+1}} 14:00–15:30 – Meeting Room 2"
+        },
+        {
+          "id": "sl3",
+          "label": "{{day:D+2}} 10:00–12:00 – Home visit, Abbey Row"
+        },
+        {
+          "id": "sl4",
+          "label": "{{day:D+3}} 10:00–11:00 – Meeting Room 2"
+        },
+        {
+          "id": "sl5",
+          "label": "{{day:D+3}} 14:00–15:30 – Meeting Room 2"
+        },
+        {
+          "id": "sl6",
+          "label": "{{day:D+4}} 10:00–11:00 – Meeting Room 2"
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "text": "Peter and Sylvia Trent sign their wills (two staff witnesses) and their LPAs as donors, with Rosalind signing as certificate provider",
+          "valid": [
+            "sl5"
+          ],
+          "best": "sl5",
+          "why": "The Trents can only do afternoons. On {{day:D+1}} afternoon Rosalind is at court and Marta is on leave, so {{day:D+3}} afternoon is the only slot that works."
+        },
+        {
+          "id": "r2",
+          "text": "Hannah and James Trent sign section 11 of the Trent LPAs as attorneys",
+          "valid": [
+            "sl6"
+          ],
+          "best": "sl6",
+          "why": "They are only free on {{day:D+4}} morning, which is after the donors and certificate provider sign on {{day:D+3}}, so the order is correct."
+        },
+        {
+          "id": "r3",
+          "text": "Grace Okoro signs her LPAs as donor; Rosalind signs as certificate provider",
+          "valid": [
+            "sl3",
+            "sl1"
+          ],
+          "best": "sl3",
+          "why": "Grace prefers a morning home visit, and it is already booked. An office morning would work but ignores her recorded preference."
+        },
+        {
+          "id": "r4",
+          "text": "{{okoroAttorney2}} signs section 11 of Grace's LPAs as attorney",
+          "valid": [
+            "sl4"
+          ],
+          "best": "sl4",
+          "why": "Available {{day:D+1}} or {{day:D+3}} morning. {{day:D+1}} is before Rosalind signs as certificate provider, which would be the wrong order. {{day:D+3}} morning is correct."
+        }
+      ],
+      "rubric": "Best slot = full marks; another valid slot = 70%; invalid = 0. A slot is invalid if a required person is unavailable or if it would put the LPA signing order wrong.",
+      "modelAnswer": "**r1 → sl5** ({{day:D+3}} pm), **r2 → sl6** ({{day:D+4}} am), **r3 → sl3** ({{day:D+2}} home visit), **r4 → sl4** ({{day:D+3}} am). Note the trap in r4: {{day:D+1}} morning suits {{okoroAttorney2}} but comes before the certificate provider signs. Confirm the Trent appointments by email and Grace's by large-print letter, and diary each with the matter reference."
+    }
+  ],
+  "debrief": "Execution is where months of careful drafting can be undone in five minutes, and assistants often run the logistics.\n\n**Wills (Wills Act 1837 s.9):** the testator signs or acknowledges in front of two witnesses present together, and each witness signs in the testator's presence. Never use a beneficiary or a beneficiary's spouse or civil partner as a witness. Section 15 makes their gift void even though the will survives. That is why Hannah, and Bisi's husband, were the wrong choices, however convenient.\n\n**LPAs (OPG guidance):** the order is fixed: donor, then certificate provider, then attorneys, all on the same original. Attorneys can't witness the donor. The certificate provider can. A family member can't be certificate provider, however long they've known the donor. A professional such as Rosalind can.\n\n**Scheduling** is where the order bites. An attorney appointment that suits everyone's diary but falls *before* the certificate provider signs produces an LPA the OPG will not register. Always work out the dependency first, then match the diaries.\n\nFinally, Grace's adjustments apply to the logistics too: a morning home visit, a slow call back and a large-print confirmation. Mrs Allardyce may well be a suitable witness. Don't over-correct. Put it to Rosalind."
+}

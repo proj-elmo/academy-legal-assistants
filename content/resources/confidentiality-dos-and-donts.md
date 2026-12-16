@@ -1,4 +1,5 @@
 ---
+
 title: Confidentiality do's and don'ts
 summary: Practical do's and don'ts for protecting client confidentiality in the office, on the phone, online and when working away from the office.
 module: m04

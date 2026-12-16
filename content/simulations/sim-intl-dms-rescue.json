@@ -1,0 +1,197 @@
+{
+  "id": "sim-intl-dms-rescue",
+  "title": "Rescuing the Tessellate deal file",
+  "summary": "A week before completion, the electronic file for a share acquisition is a mess. File documents correctly, identify the latest versions, apply the naming convention and deal with a document saved to the wrong client's folder.",
+  "firm": "cardew-lindqvist",
+  "module": "m08",
+  "competencies": ["matters", "documents", "conduct", "technology"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the London corporate team, supporting Helena Marsden on Oriel Capital Partners' acquisition of Tessellate Software Ltd (matter 20417-0012).",
+  "briefing": "Completion of Oriel's acquisition of **Tessellate Software Ltd** is planned for {{date:D+4}}. Helena has noticed that the matter workspace in the document management system (DMS) is a mess. Documents have been dumped in an unprofiled **_Inbox** folder, versions are hard to tell apart and file names ignore the firm's convention.\n\nOne subfolder, **Shared with Oriel**, syncs automatically to the client extranet ({{extranetName}}). Thomas Achterberg, Oriel's General Counsel, and two of his colleagues can see everything in it.\n\nUsing the **transaction file template and DMS rules** (doc-1), the unfiled items export (doc-2) and the SPA version history (doc-3), you will:\n\n1. classify the unfiled documents into the right folders\n2. identify the current latest versions\n3. rename documents to the convention\n4. decide what to do about a document that does not belong on this matter at all.\n\nHelena wants the file tidy by {{cleanupDeadline}} today.",
+  "variables": {
+    "extranetName": ["Oriel Deal Room", "Project Tessera site", "Oriel Client Hub"],
+    "cleanupDeadline": ["16:00", "17:00"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-marsden",
+        "to": "you",
+        "cc": ["p-bailey"],
+        "received": "D+0 08:50",
+        "subject": "20417-0012 Tessellate – please sort out the DMS before completion",
+        "body": "Hi,\n\nThe Tessellate workspace is a mess, and I can't find the latest disclosure letter without trawling emails. Before completion on {{date:D+4}}, please:\n\n- file everything in **_Inbox** into the template folders (doc-1)\n- make sure we can see which are the **latest** versions of the SPA, disclosure letter and Bidco board minutes\n- rename anything that doesn't follow the convention.\n\nPlease have it done by {{cleanupDeadline}}. Remember that **Shared with Oriel** goes straight to the {{extranetName}}, so only put things there that I've approved for the client.\n\nThanks\nHelena\n\nHelena Marsden\nPartner, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0410",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Nikhil Bose <n.bose@lyleashcombe.example>",
+        "to": "p-marsden",
+        "cc": ["you"],
+        "received": "D-1 18:22",
+        "subject": "Project Tessera – Disclosure Letter v3",
+        "body": "Dear Helena\n\nPlease find attached version 3 of the Disclosure Letter, which reflects your comments of last Wednesday and adds specific disclosures against warranties 9.3 and 14.2. It replaces v2 in full.\n\nKind regards\n\nNikhil Bose\nSenior Associate\nLyle Ashcombe LLP (for the Sellers)"
+      },
+      {
+        "id": "e3",
+        "from": "p-fenwick",
+        "to": "you",
+        "received": "D+0 09:12",
+        "subject": "Tessellate – things I saved last week",
+        "body": "Hi,\n\nSorry, some of the _Inbox mess is mine. Two things that might help:\n\n- The **Bidco board minutes v2** (saved {{day:D-1}}) is the latest. It includes Helena's comments from Friday. v1 is the original.\n- The file called *SPA_Tessellate_v6_CL (2)* is just my copy of our v6 with my own notes for Helena. It isn't a new draft.\n\nI was also working on Marta's Lacombe matter at the same time last week, so I may have dragged something into the wrong place.\n\nSophie\n\nSophie Fenwick\nTrainee Solicitor\nCardew Lindqvist LLP"
+      },
+      {
+        "id": "e4",
+        "from": "DMS Administration <dms-admin@cardewlindqvist.example>",
+        "to": "you",
+        "received": "D+0 07:00",
+        "subject": "Weekly DMS hygiene report – 20417-0012",
+        "body": "Matter 20417-0012 (Oriel / Tessellate)\n\n- 11 documents in _Inbox without a completed profile\n- 7 file names do not follow the naming convention\n- 1 document in **Shared with Oriel** was last modified by a user who is not on the matter team list (S. Fenwick was added to the team on {{day:D-1}}, after the save)\n\nPlease correct the profiles. Shared folders are synced to the client extranet every 15 minutes.\n\nDMS Administration\nIT and Information Security"
+      },
+      {
+        "id": "e5",
+        "from": "p-kowalski",
+        "to": "p-fenwick",
+        "cc": ["you"],
+        "received": "D+0 09:20",
+        "subject": "41870-0001 Lacombe – where is SHA v2?",
+        "body": "Sophie, I can't find the Lacombe Studio shareholders' agreement v2 in 41870-0001. Mirelle is expecting it tomorrow and it has her personal and family shareholding details in it. Do you know where it went?\n\nMarta"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Corporate transaction file template and DMS rules",
+        "folder": "Team knowledge / DMS",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-200 10:00",
+        "author": "p-bailey",
+        "body": "## Folder template (corporate transactions)\n- **01 Correspondence**: emails and letters to and from clients, other side and third parties\n- **02 Transaction documents**: heads of terms, SPA, disclosure letter, ancillary agreements (all drafts and versions)\n- **03 Due diligence**: data room downloads, DD reports, Q&A\n- **04 Corporate approvals**: board minutes, written resolutions, shareholder approvals\n- **05 Completion**: completion agenda, signed and undated completion deliverables, stock transfer forms, completion bible\n- **06 Engagement and compliance**: engagement letter, CDD and ID documents (restricted access), conflict clearance\n- **07 Billing**: bills, estimates, WIP reports\n- **Shared with Oriel**: client extranet sync. Partner-approved items only.\n\n## Naming convention\nMatterRef_DocumentType_ShortDescription_vN_STATUS (DRAFT / AGREED / EXECUTION / SIGNED / COMPLETED). Use the date only for correspondence: MatterRef_YYYYMMDD_Correspondence_From-To_Subject.\n\n## Versions\nSave new versions of the same document as a **new version** (do not copy and rename). A later 'modified' date does **not** mean a later draft: opening and re-saving an old file changes the date. Check the version number, the covering email and the version history.\n\n## Wrong-matter documents\nIf you find a document on the wrong matter, **do not delete it**. Use DMS *Move* so the audit trail is kept. If it was in a folder visible outside the firm, or was visible to people not allowed to see it, report it **immediately** to the fee earners on both matters and to the COLP using the incident form, and tell IT security so the extranet access log can be checked."
+      },
+      {
+        "id": "doc-2",
+        "title": "Export: unfiled items in 20417-0012 / _Inbox",
+        "folder": "20417-0012 / _Inbox",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D+0 07:00",
+        "author": "p-novak",
+        "body": "| # | Current name | Saved by | Modified | Notes from preview |\n|---|---|---|---|---|\n| 1 | scan0047.pdf | Reception | D-40 | Heads of terms signed by Oriel and the Sellers |\n| 2 | Engagement letter Oriel signed.pdf | H Marsden | D-72 | Countersigned engagement letter |\n| 3 | Bidco CDD – passports and PSC.zip | G Bailey | D-70 | ID documents for Oriel Bidco's beneficial owners |\n| 4 | employee census FINAL.xlsx | S Fenwick | D-20 | Downloaded from data room: names, salaries, dates of birth of Tessellate staff |\n| 5 | RE timetable (Lyle Ashcombe).msg | M Kowalski | D-8 | Email from sellers' counsel about the signing timetable |\n| 6 | minutes bidco v2.docx | S Fenwick | D-1 | Draft board minutes of Oriel Bidco approving the acquisition |\n| 7 | Inv 88213.pdf | Finance | D-14 | Interim bill to Oriel |\n| 8 | DD report IP section v3.docx | S Fenwick | D-5 | Legal due diligence report, IP section |\n| 9 | SPA v7 seller.docx | H Marsden | D-3 | Sellers' draft SPA v7 |\n| 10 | completion agenda.docx | G Bailey | D-2 | Draft completion agenda and deliverables list |\n| 11 | STF – Sellers signed undated.pdf | Reception | D-1 | Signed, undated stock transfer forms from the Sellers (held to order) |\n\nAlso found in **Shared with Oriel**: *Lacombe Studio SHA draft v2.docx* (saved by S Fenwick, D-6)."
+      },
+      {
+        "id": "doc-3",
+        "title": "Version history: transaction documents (20417-0012)",
+        "folder": "20417-0012 / 02 Transaction documents",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 07:00",
+        "author": "p-novak",
+        "body": "| File | Version | Last modified | Origin |\n|---|---|---|---|\n| SPA_Tessellate_v5_DRAFT | v5 | D-1 16:02 (opened and re-saved by a reader) | CL draft sent to sellers' counsel D-21 |\n| SPA_Tessellate_v6_DRAFT | v6 | D-10 | CL draft sent to sellers' counsel D-10 |\n| SPA_Tessellate_v6_CL (2) | copy of v6 | D-2 | Internal copy annotated by S Fenwick |\n| SPA v7 seller | v7 | D-3 | Received from Lyle Ashcombe on {{day:D-3}} |\n| DisclosureLetter_v2 | v2 | D-12 | Received from Lyle Ashcombe |\n| DisclosureLetter_v3 | v3 | D-1 18:22 | Attached to Lyle Ashcombe's email of {{day:D-1}} (e2) |\n| BoardMinutes_Bidco_v1 | v1 | D-9 | First draft (S Fenwick) |\n| minutes bidco v2 | v2 | D-1 | Revised with HM comments (S Fenwick) |"
+      },
+      {
+        "id": "doc-4",
+        "title": "Lacombe Studio Ltd – Shareholders' Agreement – draft v2 (preview)",
+        "folder": "20417-0012 / Shared with Oriel",
+        "type": "agreement",
+        "version": "v2",
+        "modified": "D-6 17:48",
+        "author": "p-fenwick",
+        "body": "SHAREHOLDERS' AGREEMENT relating to LACOMBE STUDIO LTD\n\nParties: (1) Mirelle Lacombe; (2) Étienne Lacombe; (3) Lacombe Studio Ltd.\n\nSchedule 1, Shareholdings: Mirelle Lacombe, 7,000 ordinary shares; Étienne Lacombe (father), 3,000 ordinary shares, held subject to the family loan arrangements described in clause 6.\n\nMatter: 41870-0001. Fee earner: Marta Kowalski."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-marsden", "title": "Tessellate: completion", "start": "D+4 10:00", "end": "D+4 13:00", "location": "Cardew Lindqvist, Meeting room 7.01", "notes": "Completion bible to follow within 2 weeks" },
+      { "id": "cal-2", "owner": "you", "title": "Blocked out: DMS clean-up", "start": "D+0 13:30", "end": "D+0 15:30", "location": "", "notes": "Helena's deadline: {{cleanupDeadline}}" },
+      { "id": "cal-3", "owner": "p-kowalski", "title": "Call with Mirelle Lacombe: SHA v2", "start": "D+1 11:00", "end": "D+1 11:30", "location": "Phone", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "File _Inbox items into template folders", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "" },
+      { "id": "tk-2", "title": "Rename documents to convention", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "" },
+      { "id": "tk-3", "title": "Start completion bible index", "due": "D+5", "owner": "you", "matter": "mt-1", "notes": "" }
+    ],
+    "matters": ["mt-1", "mt-11"],
+    "chat": [
+      { "from": "p-bailey", "at": "D+0 09:25", "text": "Tip: sort by version number, not by modified date. People open old drafts and re-save them all the time." },
+      { "from": "p-novak", "at": "D+0 09:31", "text": "FYI, the extranet access log keeps 90 days of download history, so if anything was in the wrong shared folder we can see who opened it. Just don't delete anything before we've looked." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "File the _Inbox documents",
+      "instructions": "Using the folder template in doc-1, file each item from the _Inbox export (doc-2) into the right folder.",
+      "weight": 3,
+      "categories": ["01 Correspondence", "02 Transaction documents", "03 Due diligence", "04 Corporate approvals", "05 Completion", "06 Engagement and compliance", "07 Billing"],
+      "items": [
+        { "id": "i1", "text": "#1 scan0047.pdf: signed heads of terms", "category": "02 Transaction documents", "why": "Heads of terms are a transaction document under the template." },
+        { "id": "i2", "text": "#2 Engagement letter Oriel signed.pdf", "category": "06 Engagement and compliance", "why": "The engagement letter belongs in the engagement and compliance folder." },
+        { "id": "i3", "text": "#3 Bidco CDD – passports and PSC.zip", "category": "06 Engagement and compliance", "why": "CDD and ID documents go in folder 06, with access restricted." },
+        { "id": "i4", "text": "#4 employee census FINAL.xlsx (from data room)", "category": "03 Due diligence", "why": "This is a data room download. It contains employees' personal data, so restrict access to the deal team." },
+        { "id": "i5", "text": "#5 RE timetable (Lyle Ashcombe).msg", "category": "01 Correspondence", "why": "An email from the other side." },
+        { "id": "i6", "text": "#6 minutes bidco v2.docx", "category": "04 Corporate approvals", "why": "Board minutes are corporate approvals." },
+        { "id": "i7", "text": "#7 Inv 88213.pdf", "category": "07 Billing", "why": "A bill." },
+        { "id": "i8", "text": "#8 DD report IP section v3.docx", "category": "03 Due diligence", "why": "A due diligence report." },
+        { "id": "i9", "text": "#9 SPA v7 seller.docx", "category": "02 Transaction documents", "why": "An SPA draft. It should be saved as v7 in the existing SPA document's version history." },
+        { "id": "i10", "text": "#10 completion agenda.docx", "category": "05 Completion", "why": "The completion agenda belongs in the completion folder." },
+        { "id": "i11", "text": "#11 STF – signed undated stock transfer forms", "category": "05 Completion", "why": "Signed completion deliverables held to order belong in the completion folder. Make sure the original paper copies are also logged and secure." }
+      ],
+      "rubric": "One mark per correctly filed item (11 items). Scored as the proportion correct.",
+      "modelAnswer": "01: #5. 02: #1, #9. 03: #4, #8. 04: #6. 05: #10, #11. 06: #2, #3. 07: #7. Restrict access to #3 and #4 because they contain personal data. Nothing goes into Shared with Oriel without Helena's approval."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Which are the latest versions?",
+      "instructions": "Helena wants to see the latest version of the SPA, the disclosure letter and the Bidco board minutes. Using the version history (doc-3), Nikhil Bose's email (e2) and Sophie's email (e3), select **every** document that is the current latest version.",
+      "weight": 3,
+      "options": [
+        { "id": "v1", "text": "SPA_Tessellate_v5_DRAFT (last modified D-1)", "correct": false, "why": "This is the most recently modified file but the oldest draft. Someone opened it and re-saved it." },
+        { "id": "v2", "text": "SPA_Tessellate_v6_DRAFT", "correct": false, "why": "This is our last draft, but the sellers have since sent v7." },
+        { "id": "v3", "text": "SPA_Tessellate_v6_CL (2)", "correct": false, "why": "Sophie's annotated internal copy of v6, not a new draft (e3)." },
+        { "id": "v4", "text": "SPA v7 seller", "correct": true, "why": "The latest negotiated draft, received {{day:D-3}}." },
+        { "id": "v5", "text": "DisclosureLetter_v2", "correct": false, "why": "Replaced in full by v3 (e2)." },
+        { "id": "v6", "text": "DisclosureLetter_v3", "correct": true, "why": "Sent {{day:D-1}} and replaces v2 in full." },
+        { "id": "v7", "text": "BoardMinutes_Bidco_v1", "correct": false, "why": "Superseded by v2." },
+        { "id": "v8", "text": "minutes bidco v2", "correct": true, "why": "The latest version, including Helena's comments (e3). It needs renaming and saving as v2 of the same document." }
+      ],
+      "rubric": "Scored as (correct selections − incorrect selections) ÷ 3, floored at zero.",
+      "modelAnswer": "SPA v7 (sellers), Disclosure Letter v3 and Bidco minutes v2. Rely on version numbers, covering emails and version history, never on the 'last modified' date alone. Link each latest version back into its document's version history so there is one document with several versions, not several loose files."
+    },
+    {
+      "id": "t3",
+      "kind": "fields",
+      "title": "Apply the naming convention",
+      "instructions": "Choose the correct new name for each file under the convention in doc-1.",
+      "weight": 2,
+      "fields": [
+        { "id": "f1", "label": "SPA v7 seller.docx", "options": ["20417-0012_SPA_Tessellate_v7_DRAFT", "20417-0012_SPA_Tessellate_v7_FINAL", "SPA_Tessellate_v7_seller_DRAFT"], "answer": "20417-0012_SPA_Tessellate_v7_DRAFT", "why": "Matter reference first, a recognised status, and v7. It is still a draft because nothing is agreed." },
+        { "id": "f2", "label": "minutes bidco v2.docx", "options": ["20417-0012_BoardMinutes_Bidco_v2_DRAFT", "20417-0012_BoardMinutes_Bidco_v2_AGREED", "BoardMinutes_Bidco_v2"], "answer": "20417-0012_BoardMinutes_Bidco_v2_DRAFT", "why": "The minutes are still in draft and need the matter reference and status." },
+        { "id": "f3", "label": "RE timetable (Lyle Ashcombe).msg", "options": ["20417-0012_YYYYMMDD_Correspondence_LyleAshcombe-CL_Timetable (with the email's date)", "20417-0012_Correspondence_Timetable_v1_DRAFT", "Timetable email from other side"], "answer": "20417-0012_YYYYMMDD_Correspondence_LyleAshcombe-CL_Timetable (with the email's date)", "why": "Correspondence uses the date-based pattern, not version and status." },
+        { "id": "f4", "label": "employee census FINAL.xlsx", "options": ["20417-0012_DD_EmployeeCensus_v1_DRAFT (restricted access)", "20417-0012_DD_EmployeeCensus_v1_FINAL", "employee census FINAL (copy to Shared with Oriel)"], "answer": "20417-0012_DD_EmployeeCensus_v1_DRAFT (restricted access)", "why": "'FINAL' is not a status in the convention. The file contains personal data, so access must be restricted and it must not go to the extranet without approval." }
+      ],
+      "rubric": "One mark per correct name (4 fields). Scored as the proportion correct.",
+      "modelAnswer": "20417-0012_SPA_Tessellate_v7_DRAFT; 20417-0012_BoardMinutes_Bidco_v2_DRAFT; the date-based correspondence pattern for the email; 20417-0012_DD_EmployeeCensus_v1_DRAFT with restricted access."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "The Lacombe agreement in the Oriel extranet folder",
+      "instructions": "doc-2 shows that *Lacombe Studio SHA draft v2* (doc-4) has been sitting in **Shared with Oriel** since {{day:D-6}}. That folder syncs to the {{extranetName}}. Read Marta's email (e5), Petra's chat message and the wrong-matter rule in doc-1. What should you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Delete it from Shared with Oriel straight away and save a fresh copy to 41870-0001. No harm is done if nobody mentions it.", "correct": false, "why": "Deleting destroys the audit trail, which the rules forbid. Staying quiet about a possible disclosure of another client's personal data to a third party is a conduct failure." },
+        { "id": "o2", "text": "Use DMS Move to put it back in 41870-0001 so it stops syncing, then report immediately to Marta and Helena (the fee earners on both matters) and to the COLP using the incident form, and tell IT security so the extranet access log can be checked.", "correct": true, "why": "This contains the problem without losing the audit trail, and puts the possible breach in front of the people who must assess it, including whether anything needs reporting." },
+        { "id": "o3", "text": "Leave it where it is and email Sophie asking her to sort it out, since she saved it there.", "correct": false, "why": "The document stays visible to another client while you wait. Anyone who finds a possible breach must act and report, whoever caused it." },
+        { "id": "o4", "text": "Email Thomas Achterberg at Oriel asking him to confirm he hasn't opened the Lacombe document.", "correct": false, "why": "Contacting the recipient is a decision for the fee earners and the COLP. Doing it yourself could make things worse." }
+      ],
+      "rubric": "Full marks for the single best response (o2).",
+      "modelAnswer": "**o2.** Contain the problem without destroying evidence: use Move, not Delete. Then report at once to both fee earners and the COLP, and ask IT to check the extranet log. Helena and Marta, with the COLP, decide whether Oriel needs to be contacted and whether the incident must be reported outside the firm."
+    }
+  ],
+  "debrief": "A well-organised matter file does more than look tidy. It lets a partner find the latest disclosure letter in seconds, it produces an accurate completion bible, and it lets the firm show who saw what and when.\n\nThree habits matter most. First, **file by function, not by convenience**. Use the template folders, and restrict access to documents containing personal data, such as CDD packs and employee censuses. Second, **identify versions from evidence**: the version number, the covering email and the version history. The 'last modified' date only tells you someone opened the file. Third, **follow the naming convention**, because search, completion bibles and other people's work all depend on it.\n\nThe most important finding was the Lacombe shareholders' agreement in a folder synced to another client's extranet. It contains a private individual's and her family's shareholding details. An experienced legal assistant would move it (not delete it) to stop the sync, then report straight away to both fee earners and the COLP, and ask IT security to check the access log. Whether anything has to be reported outside the firm is for the COLP to decide. Your job is to make sure they know at once, with the evidence intact."
+}

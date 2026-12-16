@@ -8,13 +8,33 @@
   "competency": "technology",
   "preview": false,
   "keyTerms": [
-    { "term": "Formula", "definition": "A calculation in a cell that starts with an equals sign, such as =SUM(C2:C20)." },
-    { "term": "Range", "definition": "A block of cells referred to by its corners, such as C2:C20." },
-    { "term": "Date serial number", "definition": "Excel stores dates as whole numbers counting days, which is why you can add and subtract days from a date." },
-    { "term": "Conditional formatting", "definition": "Formatting that changes automatically when a cell meets a rule, such as turning red when a date has passed." },
-    { "term": "Data validation", "definition": "Rules limiting what can be typed in a cell, such as a drop-down list of allowed values." }
+    {
+      "term": "Formula",
+      "definition": "A calculation in a cell that starts with an equals sign, such as =SUM(C2:C20)."
+    },
+    {
+      "term": "Range",
+      "definition": "A block of cells referred to by its corners, such as C2:C20."
+    },
+    {
+      "term": "Date serial number",
+      "definition": "Excel stores dates as whole numbers counting days, which is why you can add and subtract days from a date."
+    },
+    {
+      "term": "Conditional formatting",
+      "definition": "Formatting that changes automatically when a cell meets a rule, such as turning red when a date has passed."
+    },
+    {
+      "term": "Data validation",
+      "definition": "Rules limiting what can be typed in a cell, such as a drop-down list of allowed values."
+    }
   ],
-  "sources": ["ms-excel-xlookup", "ms-excel-workday", "gov-bank-holidays", "cpr"],
+  "sources": [
+    "ms-excel-xlookup",
+    "ms-excel-workday",
+    "gov-bank-holidays",
+    "cpr"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -38,10 +58,42 @@
         "competency": "technology",
         "text": "To total the deposits in rows 2 to 30, use =[[1]](E2:E30). To show 'Overdue' when the completion date in F2 is earlier than today, use =IF(F2<[[2]],\"Overdue\",\"\"). To find a buyer's solicitor exactly with VLOOKUP, the last argument must be [[3]]. To calculate the date 10 working days after the date in B2, skipping the bank holidays listed in a range named Holidays, use =[[4]](B2,10,Holidays).",
         "blanks": [
-          { "id": "1", "options": ["SUM", "COUNT", "IF"], "answer": "SUM" },
-          { "id": "2", "options": ["TODAY()", "NOW", "DATE"], "answer": "TODAY()" },
-          { "id": "3", "options": ["FALSE", "TRUE", "1"], "answer": "FALSE" },
-          { "id": "4", "options": ["WORKDAY", "NETWORKDAYS", "EDATE"], "answer": "WORKDAY" }
+          {
+            "id": "1",
+            "options": [
+              "SUM",
+              "COUNT",
+              "IF"
+            ],
+            "answer": "SUM"
+          },
+          {
+            "id": "2",
+            "options": [
+              "TODAY()",
+              "NOW",
+              "DATE"
+            ],
+            "answer": "TODAY()"
+          },
+          {
+            "id": "3",
+            "options": [
+              "FALSE",
+              "TRUE",
+              "1"
+            ],
+            "answer": "FALSE"
+          },
+          {
+            "id": "4",
+            "options": [
+              "WORKDAY",
+              "NETWORKDAYS",
+              "EDATE"
+            ],
+            "answer": "WORKDAY"
+          }
         ]
       }
     },
@@ -67,21 +119,70 @@
         "title": "Audit the completion tracker",
         "instructions": "Isla Fraser has asked you to check this tracker before she relies on it for a client report. Click each segment that contains an error.",
         "competency": "technology",
-        "document": { "heading": "Completion tracker: Riverside Court, 8 flats", "meta": "Matter 7731-0002 | Data in rows 2 to 9 | Today's date: 16 March 2026" },
+        "document": {
+          "heading": "Completion tracker: Riverside Court, 8 flats",
+          "meta": "Matter 7731-0002 | Data in rows 2 to 9 | Today's date: 16 March 2026"
+        },
         "segments": [
-          { "text": "Row 2: Flat 1 | Buyer: Adeyemi | Price £245,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
-          { "text": "Row 3: Flat 2 | Buyer: Kowalczyk | Price £238,500 | Exchanged 06/03/2026 | Completion 31/02/2026 | Status: In progress", "error": { "fix": "Check the correct completion date with the fee earner and enter a valid date", "why": "February never has 31 days. Excel will treat this as text, so any formula using it will fail or mislead." } },
-          { "text": "Row 4: Flat 3 | Buyer: Byrne | Price £251,000 | Exchanged 17/04/2026 | Completion 10/04/2026 | Status: Not started", "error": { "fix": "Query the dates: completion cannot precede exchange", "why": "Completion follows exchange of contracts, so one of these dates has been entered wrongly." } },
-          { "text": "Row 5: Flat 4 | Buyer: Siddiqui | Price £244,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
-          { "text": "Row 6: Flat 5 | Buyer: Mensah | Price £262,500 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress" },
-          { "text": "Row 7: Flat 6 | Buyer: Laurent | Price £239,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: complete ", "error": { "fix": "Use a drop-down list so status reads exactly 'Complete'", "why": "The lower-case entry with a trailing space will not match an IF or filter looking for 'Complete'; it is also inconsistent with a completion date still in the future." } },
-          { "text": "Row 8: Flat 7 | Buyer: Petrov | Price £248,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
-          { "text": "Row 9: Flat 8 | Buyer: Osei | Price £270,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress" },
-          { "text": "Total of prices: =SUM(D2:D8)", "error": { "fix": "=SUM(D2:D9)", "why": "The data runs to row 9, so the total omits Flat 8's price of £270,000." } },
-          { "text": "Days to completion for Flat 1: =F2-TODAY(), formatted as a number, showing 4" },
-          { "text": "Buyer's solicitor for Flat 4: =VLOOKUP(B5,Solicitors!A:C,3)", "error": { "fix": "=VLOOKUP(B5,Solicitors!A:C,3,FALSE) or an XLOOKUP", "why": "Without FALSE, VLOOKUP performs an approximate match and can silently return the wrong solicitor." } },
-          { "text": "Conditional formatting: completion dates within 7 days of today shown in amber" },
-          { "text": "Data validation: price column accepts whole numbers only" }
+          {
+            "text": "Row 2: Flat 1 | Buyer: Adeyemi | Price £245,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress"
+          },
+          {
+            "text": "Row 3: Flat 2 | Buyer: Kowalczyk | Price £238,500 | Exchanged 06/03/2026 | Completion 31/02/2026 | Status: In progress",
+            "error": {
+              "fix": "Check the correct completion date with the fee earner and enter a valid date",
+              "why": "February never has 31 days. Excel will treat this as text, so any formula using it will fail or mislead."
+            }
+          },
+          {
+            "text": "Row 4: Flat 3 | Buyer: Byrne | Price £251,000 | Exchanged 17/04/2026 | Completion 10/04/2026 | Status: Not started",
+            "error": {
+              "fix": "Query the dates: completion cannot precede exchange",
+              "why": "Completion follows exchange of contracts, so one of these dates has been entered wrongly."
+            }
+          },
+          {
+            "text": "Row 5: Flat 4 | Buyer: Siddiqui | Price £244,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress"
+          },
+          {
+            "text": "Row 6: Flat 5 | Buyer: Mensah | Price £262,500 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress"
+          },
+          {
+            "text": "Row 7: Flat 6 | Buyer: Laurent | Price £239,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: complete ",
+            "error": {
+              "fix": "Use a drop-down list so status reads exactly 'Complete'",
+              "why": "The lower-case entry with a trailing space will not match an IF or filter looking for 'Complete'; it is also inconsistent with a completion date still in the future."
+            }
+          },
+          {
+            "text": "Row 8: Flat 7 | Buyer: Petrov | Price £248,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress"
+          },
+          {
+            "text": "Row 9: Flat 8 | Buyer: Osei | Price £270,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress"
+          },
+          {
+            "text": "Total of prices: =SUM(D2:D8)",
+            "error": {
+              "fix": "=SUM(D2:D9)",
+              "why": "The data runs to row 9, so the total omits Flat 8's price of £270,000."
+            }
+          },
+          {
+            "text": "Days to completion for Flat 1: =F2-TODAY(), formatted as a number, showing 4"
+          },
+          {
+            "text": "Buyer's solicitor for Flat 4: =VLOOKUP(B5,Solicitors!A:C,3)",
+            "error": {
+              "fix": "=VLOOKUP(B5,Solicitors!A:C,3,FALSE) or an XLOOKUP",
+              "why": "Without FALSE, VLOOKUP performs an approximate match and can silently return the wrong solicitor."
+            }
+          },
+          {
+            "text": "Conditional formatting: completion dates within 7 days of today shown in amber"
+          },
+          {
+            "text": "Data validation: price column accepts whole numbers only"
+          }
         ]
       }
     },
@@ -90,11 +191,26 @@
       "title": "Worked example: a schedule of documents for a client report",
       "scenario": "Trainee legal assistant Oluwaseun Bello is asked by solicitor Marcus Lindqvist to prepare a schedule listing 60 leases in a property portfolio, with lease dates, term lengths and expiry dates, so Marcus can report to the buyer client.",
       "steps": [
-        { "label": "Step 1", "md": "Oluwaseun sets up one row per lease and columns for property, tenant, lease date, term in years and expiry date, formatted as a Table." },
-        { "label": "Step 2", "md": "He uses a formula to calculate the expiry date from the lease date and term, then notices some leases define the term as starting on a different date from the lease date. He flags these rows for Marcus rather than adjusting them himself." },
-        { "label": "Step 3", "md": "He adds conditional formatting to highlight leases expiring within two years and data validation on a 'Reviewed by MJL' column." },
-        { "label": "Step 4", "md": "He spot-checks five rows against the original leases, sorts by expiry date (selecting the whole table) and checks the totals." },
-        { "label": "Step 5", "md": "He protects the formula cells, saves the schedule to the matter in the DMS and emails Marcus a note of what he checked and which rows need his review." }
+        {
+          "label": "Step 1",
+          "md": "Oluwaseun sets up one row per lease and columns for property, tenant, lease date, term in years and expiry date, formatted as a Table."
+        },
+        {
+          "label": "Step 2",
+          "md": "He uses a formula to calculate the expiry date from the lease date and term, then notices some leases define the term as starting on a different date from the lease date. He flags these rows for Marcus rather than adjusting them himself."
+        },
+        {
+          "label": "Step 3",
+          "md": "He adds conditional formatting to highlight leases expiring within two years and data validation on a 'Reviewed by MJL' column."
+        },
+        {
+          "label": "Step 4",
+          "md": "He spot-checks five rows against the original leases, sorts by expiry date (selecting the whole table) and checks the totals."
+        },
+        {
+          "label": "Step 5",
+          "md": "He protects the formula cells, saves the schedule to the matter in the DMS and emails Marcus a note of what he checked and which rows need his review."
+        }
       ],
       "takeaway": "Build simply, check against the source documents, highlight exceptions, and tell the fee earner exactly what you have and have not verified."
     },
@@ -107,18 +223,36 @@
         "format": "mcq",
         "stem": "You need to sort a tracker by completion date. What is the safest approach?",
         "options": [
-          { "id": "a", "text": "Select only the completion date column and sort it, so the other columns are not disturbed." },
-          { "id": "b", "text": "Select any cell in the table (or the whole table) and use Sort, confirming the header row and choosing the completion date column." },
-          { "id": "c", "text": "Cut and paste rows manually into date order." },
-          { "id": "d", "text": "Filter the completion date column so later dates are hidden." }
+          {
+            "id": "a",
+            "text": "Select only the completion date column and sort it, so the other columns are not disturbed."
+          },
+          {
+            "id": "b",
+            "text": "Select any cell in the table (or the whole table) and use Sort, confirming the header row and choosing the completion date column."
+          },
+          {
+            "id": "c",
+            "text": "Cut and paste rows manually into date order."
+          },
+          {
+            "id": "d",
+            "text": "Filter the completion date column so later dates are hidden."
+          }
         ],
-        "answer": ["b"],
+        "answer": [
+          "b"
+        ],
         "explanation": "Sorting the whole table keeps each row's data together. Sorting a single column scrambles the rows, manual cutting and pasting is slow and error-prone, and filtering hides rows rather than reordering them."
       }
     },
     {
       "type": "flashcards",
-      "cards": ["m17-f016", "m17-f017", "m17-f018"]
+      "cards": [
+        "m17-f016",
+        "m17-f017",
+        "m17-f018"
+      ]
     },
     {
       "type": "summary",

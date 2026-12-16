@@ -1,0 +1,704 @@
+{
+  "module": "m11",
+  "questions": [
+    {
+      "id": "m11-q001", "module": "m11", "lesson": "m11-l01", "competency": "terminology", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "In a civil claim, what is the party who starts the proceedings called?",
+      "options": [
+        { "id": "a", "text": "The defendant" },
+        { "id": "b", "text": "The claimant" },
+        { "id": "c", "text": "The appellant" },
+        { "id": "d", "text": "The respondent" }
+      ],
+      "answer": ["b"],
+      "explanation": "The claimant starts a civil claim and the defendant is the party sued. Appellant and respondent are the labels used on appeal (and respondent is also used for the other party to an application). The older word 'plaintiff' was replaced by 'claimant' when the CPR came into force.",
+      "sources": ["cpr"], "version": 1
+    },
+    {
+      "id": "m11-q002", "module": "m11", "lesson": "m11-l01", "competency": "terminology", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "To 'file' a document means to deliver it formally to the other party to the proceedings.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Filing means delivering a document to the court. Formally delivering a document to another party is service. Many directions require a document to be both filed and served, so mixing the two up can mean a step is only half done.",
+      "sources": ["cpr"], "version": 1
+    },
+    {
+      "id": "m11-q003", "module": "m11", "lesson": "m11-l01", "competency": "terminology", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "Civil proceedings in the County Court, High Court and Court of Appeal (Civil Division) are governed by the Civil ____ Rules.",
+      "answer": ["Procedure"],
+      "explanation": "The Civil Procedure Rules (CPR), together with their practice directions and the pre-action protocols, govern civil procedure in these courts. The current text is published on justice.gov.uk and is updated several times a year.",
+      "sources": ["cpr"], "version": 1
+    },
+    {
+      "id": "m11-q004", "module": "m11", "lesson": "m11-l01", "competency": "terminology", "difficulty": 2, "format": "match", "pools": ["practice"],
+      "stem": "Match each term to its meaning.",
+      "options": [
+        { "id": "a", "text": "Counterclaim" },
+        { "id": "b", "text": "Reply" },
+        { "id": "c", "text": "Appellant" },
+        { "id": "d", "text": "Counsel" }
+      ],
+      "targets": [
+        { "id": "w", "text": "A claim brought by the defendant against the claimant in the same proceedings" },
+        { "id": "x", "text": "The claimant's statement of case responding to the defence" },
+        { "id": "y", "text": "The party bringing an appeal" },
+        { "id": "z", "text": "A barrister instructed by the solicitor" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "A counterclaim is a Part 20 claim by the defendant against the claimant. A reply answers the defence. The appellant brings an appeal and the respondent opposes it. Counsel is a barrister, usually instructed through their clerk.",
+      "sources": ["cpr"], "version": 1
+    },
+    {
+      "id": "m11-q005", "module": "m11", "lesson": "m11-l02", "competency": "documents", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "What is form N1?",
+      "options": [
+        { "id": "a", "text": "The response pack sent to a defendant" },
+        { "id": "b", "text": "The claim form used to start a claim under CPR Part 7" },
+        { "id": "c", "text": "The directions questionnaire for the small claims track" },
+        { "id": "d", "text": "The application notice for interim orders" }
+      ],
+      "answer": ["b"],
+      "explanation": "N1 is the Part 7 claim form, published on GOV.UK. The response pack is N9, the small claims directions questionnaire is N180 and the general application notice is N244. Always download the current version rather than reusing an old copy.",
+      "sources": ["gov-form-n1", "cpr-part-07"], "version": 1
+    },
+    {
+      "id": "m11-q006", "module": "m11", "lesson": "m11-l02", "competency": "disputes", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "The Pre-Action Protocol for Debt Claims applies to a debt owed by one limited company to another.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "The Debt Claims protocol applies where a business claims a debt from an individual, including a sole trader. It does not apply to business-to-business debts unless the debtor is a sole trader. A company-to-company debt claim is governed instead by the Practice Direction – Pre-Action Conduct.",
+      "sources": ["pap-debt-claims"], "version": 1
+    },
+    {
+      "id": "m11-q007", "module": "m11", "lesson": "m11-l02", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "No specific pre-action protocol applies to a straightforward contract dispute. What does the Practice Direction – Pre-Action Conduct describe as a reasonable time for the defendant to reply to the letter before claim?",
+      "options": [
+        { "id": "a", "text": "7 days" },
+        { "id": "b", "text": "14 days" },
+        { "id": "c", "text": "30 days" },
+        { "id": "d", "text": "3 months" }
+      ],
+      "answer": ["b"],
+      "explanation": "The Practice Direction describes a reasonable time as 14 days in a straightforward case and no more than 3 months in a very complex one. Thirty days is the reply period under the Debt Claims protocol. The fee earner confirms the period for each matter.",
+      "sources": ["cpr-pd-pre-action-conduct"], "version": 1
+    },
+    {
+      "id": "m11-q008", "module": "m11", "lesson": "m11-l02", "competency": "documents", "difficulty": 2, "format": "msq", "pools": ["practice"],
+      "stem": "Under the Practice Direction – Pre-Action Conduct, what should a claimant's letter before claim include? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The basis on which the claim is made" },
+        { "id": "b", "text": "A summary of the facts" },
+        { "id": "c", "text": "What the claimant wants from the defendant" },
+        { "id": "d", "text": "How any sum claimed is calculated" },
+        { "id": "e", "text": "The claimant's solicitor's private assessment of the prospects of success" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "The letter should give concise details of the claim: its basis, a summary of the facts, what the claimant wants and, for money, how the sum is calculated. A private assessment of prospects is privileged advice to the client and would never be sent to the other side.",
+      "sources": ["cpr-pd-pre-action-conduct"], "version": 1
+    },
+    {
+      "id": "m11-q009", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "Under CPR 6.14, a claim form served within the UK is deemed served on the ____ business day after the step required by CPR 7.5(1) is completed.",
+      "answer": ["second", "2nd", "2"],
+      "explanation": "CPR 6.14 deems a claim form served on the second business day after the relevant step, such as posting or sending, is completed. Deemed service is the date from which the defendant's time to respond is calculated.",
+      "sources": ["cpr-part-06"], "version": 1
+    },
+    {
+      "id": "m11-q010", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A claim form states that particulars of claim will follow. Under CPR 7.4, when must the particulars be served?",
+      "options": [
+        { "id": "a", "text": "Within 14 days after service of the claim form, and no later than the latest time for serving the claim form" },
+        { "id": "b", "text": "Within 28 days after issue of the claim form" },
+        { "id": "c", "text": "At any time before the directions questionnaire is filed" },
+        { "id": "d", "text": "Within four months after service of the claim form" }
+      ],
+      "answer": ["a"],
+      "explanation": "CPR 7.4 requires particulars served separately to be served within 14 days after service of the claim form, and in any event no later than the latest time for serving the claim form. The other options misstate the rule. The fee earner confirms the date for each matter.",
+      "sources": ["cpr-part-07"], "version": 1
+    },
+    {
+      "id": "m11-q011", "module": "m11", "lesson": "m11-l03", "competency": "disputes", "difficulty": 2, "format": "order", "pools": ["practice"],
+      "stem": "Put these stages of a defended Part 7 claim into the order in which they normally occur.",
+      "options": [
+        { "id": "a", "text": "The court issues the claim form" },
+        { "id": "b", "text": "The claimant completes the step required for service" },
+        { "id": "c", "text": "The claim form is deemed served" },
+        { "id": "d", "text": "The defendant files an acknowledgment of service" },
+        { "id": "e", "text": "The defendant files a defence" },
+        { "id": "f", "text": "The parties file directions questionnaires" }
+      ],
+      "answer": ["a", "b", "c", "d", "e", "f"],
+      "explanation": "A claim is issued, then served (the step for service, then deemed service two business days later). A defendant who needs more time acknowledges service and then files a defence. Directions questionnaires follow the defence, once the court serves its notice of proposed allocation.",
+      "sources": ["cpr-part-07", "cpr-part-10", "cpr-part-15", "cpr-part-26"], "version": 1
+    },
+    {
+      "id": "m11-q012", "module": "m11", "lesson": "m11-l03", "competency": "disputes", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "A claim form may always be served by email on a defendant's solicitors, because email is a recognised method of service.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Electronic service is permitted only in accordance with Practice Direction 6A, which requires the party or its solicitor to have previously indicated in writing that it will accept service by that method. Without that written indication, emailing a claim form may not be valid service.",
+      "sources": ["cpr-part-06"], "version": 1
+    },
+    {
+      "id": "m11-q013", "module": "m11", "lesson": "m11-l04", "competency": "documents", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which directions questionnaire is used for a claim likely to be allocated to the small claims track?",
+      "options": [
+        { "id": "a", "text": "N180" },
+        { "id": "b", "text": "N181" },
+        { "id": "c", "text": "N244" },
+        { "id": "d", "text": "N265" }
+      ],
+      "answer": ["a"],
+      "explanation": "N180 is the small claims track directions questionnaire. N181 covers the fast, intermediate and multi-tracks. N244 is an application notice and N265 is a list of documents for standard disclosure.",
+      "sources": ["gov-form-n180", "gov-form-n181"], "version": 1
+    },
+    {
+      "id": "m11-q014", "module": "m11", "lesson": "m11-l04", "competency": "disputes", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "Under standard disclosure in CPR Part 31, which documents must a party disclose?",
+      "options": [
+        { "id": "a", "text": "Only the documents that support its own case" },
+        { "id": "b", "text": "The documents it relies on and those that adversely affect its own or another party's case, or support another party's case" },
+        { "id": "c", "text": "Every document it holds about the client, whether relevant or not" },
+        { "id": "d", "text": "Only documents created after the claim was issued" }
+      ],
+      "answer": ["b"],
+      "explanation": "Standard disclosure covers documents a party relies on and documents that adversely affect its own case, adversely affect another party's case or support another party's case. It is not limited to helpful documents, and it is not a disclosure of everything regardless of relevance.",
+      "sources": ["cpr-part-31"], "version": 1
+    },
+    {
+      "id": "m11-q015", "module": "m11", "lesson": "m11-l04", "competency": "disputes", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "Under CPR Part 35, an expert's duty to help the court overrides any obligation to the person who instructs or pays them.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "CPR 35.3 provides that an expert's duty is to help the court on matters within their expertise, and that this duty overrides any obligation to the person instructing or paying them. This is why experts must be independent, even when instructed by one side.",
+      "sources": ["cpr-part-35"], "version": 1
+    },
+    {
+      "id": "m11-q016", "module": "m11", "lesson": "m11-l05", "competency": "communication", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which type of correspondence can normally be shown to the court?",
+      "options": [
+        { "id": "a", "text": "Open correspondence" },
+        { "id": "b", "text": "Without prejudice correspondence" },
+        { "id": "c", "text": "Without prejudice save as to costs correspondence, at any stage" },
+        { "id": "d", "text": "Privileged advice from the solicitor to the client" }
+      ],
+      "answer": ["a"],
+      "explanation": "Open correspondence can be shown to the court. Without prejudice communications generally cannot be used as evidence of an admission, and 'save as to costs' material can only be shown when the court decides costs. Legal advice to the client is privileged.",
+      "sources": ["cpr-part-36"], "version": 1
+    },
+    {
+      "id": "m11-q017", "module": "m11", "lesson": "m11-l05", "competency": "communication", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "A settlement letter that may be shown to the court only once it comes to decide who pays the costs is marked 'without prejudice save as to ____'.",
+      "answer": ["costs"],
+      "explanation": "'Without prejudice save as to costs' letters are kept from the court while it decides the main issues but can be shown when it decides costs. They should be stored with the other without prejudice material and kept out of trial bundles.",
+      "sources": ["cpr-part-44"], "version": 1
+    },
+    {
+      "id": "m11-q018", "module": "m11", "lesson": "m11-l06", "competency": "documents", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Unless the court orders otherwise, which party must file the trial bundle under CPR 39.5?",
+      "options": [
+        { "id": "a", "text": "The defendant" },
+        { "id": "b", "text": "The claimant" },
+        { "id": "c", "text": "Whichever party has more documents" },
+        { "id": "d", "text": "The court prepares it from the court file" }
+      ],
+      "answer": ["b"],
+      "explanation": "CPR 39.5(1) places the obligation on the claimant unless the court orders otherwise. In practice the parties should try to agree the contents, and the court's order may set out further requirements.",
+      "sources": ["cpr-part-39"], "version": 1
+    },
+    {
+      "id": "m11-q019", "module": "m11", "lesson": "m11-l06", "competency": "documents", "difficulty": 2, "format": "msq", "pools": ["practice"],
+      "stem": "According to Practice Direction 32 paragraph 27, which of these are features of a properly prepared trial bundle? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Paginated continuously throughout" },
+        { "id": "b", "text": "Indexed with a description of each document and its page number" },
+        { "id": "c", "text": "Identical bundles supplied to all parties" },
+        { "id": "d", "text": "Without prejudice letters included so the judge sees the full history" },
+        { "id": "e", "text": "Documents arranged alphabetically by author" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "PD 32 requires continuous pagination, an index with descriptions and page numbers, and identical bundles for all parties. Contemporaneous documents are normally arranged chronologically, not alphabetically, and without prejudice material should not be placed before the trial judge.",
+      "sources": ["cpr-pd-32"], "version": 1
+    },
+    {
+      "id": "m11-q020", "module": "m11", "lesson": "m11-l07", "competency": "finance", "difficulty": 3, "format": "mcq", "pools": ["practice"],
+      "stem": "Mr Kowalski, a client on a low income, mentions that he is worried about paying the court fees for his claim and a later application. What should you do?",
+      "options": [
+        { "id": "a", "text": "Tell him he qualifies for Help with Fees and submit one application to cover both fees" },
+        { "id": "b", "text": "Tell the fee earner, who can discuss Help with Fees with him; note that a separate application is needed for each fee" },
+        { "id": "c", "text": "Tell him court fees are fixed by law and cannot be reduced" },
+        { "id": "d", "text": "Quote the fee you used on a similar claim last year so he can budget" }
+      ],
+      "answer": ["b"],
+      "explanation": "Help with Fees may reduce or remove court fees for eligible individuals, but eligibility depends on current rules about savings, income and benefits, and a separate application is required for each fee. Assessing eligibility is for the fee earner and client. Fees change, so always check the current figure on GOV.UK.",
+      "sources": ["gov-help-with-fees", "gov-court-fees"], "version": 1
+    },
+    {
+      "id": "m11-q021", "module": "m11", "lesson": "m11-l01", "competency": "disputes", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Which statement best describes the overriding objective in CPR 1.1 as it now stands?",
+      "options": [
+        { "id": "a", "text": "Ensuring that the party with the strongest case always recovers its full costs" },
+        { "id": "b", "text": "Enabling the court to deal with cases justly and at proportionate cost, which includes promoting or using alternative dispute resolution" },
+        { "id": "c", "text": "Ensuring every claim reaches a full trial so that the facts are tested" },
+        { "id": "d", "text": "Allowing the parties to set their own timetable without court involvement" }
+      ],
+      "answer": ["b"],
+      "explanation": "CPR 1.1 sets the overriding objective of dealing with cases justly and at proportionate cost. Since October 2024 it expressly includes promoting or using ADR. The court actively manages cases and does not aim to send every claim to trial or leave the timetable to the parties.",
+      "sources": ["cpr-part-01"], "version": 1
+    },
+    {
+      "id": "m11-q022", "module": "m11", "lesson": "m11-l01", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "Ms Haddad, a claimant client, calls while her solicitor is in a meeting. She asks: 'Be honest, am I going to win, and should I accept their offer of £12,000?' What is the best response?",
+      "options": [
+        { "id": "a", "text": "Tell her that, from what you have seen on the file, she has a strong case and should hold out for more" },
+        { "id": "b", "text": "Explain that you cannot advise on her prospects or the offer, take a full note of her questions and arrange for the solicitor to call her back promptly" },
+        { "id": "c", "text": "Tell her to accept, because settling is always cheaper than going to trial" },
+        { "id": "d", "text": "Tell her to put her questions in writing and wait for the next scheduled update" }
+      ],
+      "answer": ["b"],
+      "explanation": "Advising on prospects or whether to accept an offer is legal advice for the fee earner, and offers may carry deadlines or costs consequences. The assistant should be helpful but stay within their role: record the questions accurately and arrange a prompt call back. Delaying until the next update could prejudice her if the offer is time-limited.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m11-q023", "module": "m11", "lesson": "m11-l02", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "While opening a new litigation file transferred from another team, you notice that no limitation date has been recorded. The events complained of happened over five years ago. What should you do?",
+      "options": [
+        { "id": "a", "text": "Calculate six years from the events and diarise that date" },
+        { "id": "b", "text": "Tell the fee earner the same day so they can identify and confirm the limitation date" },
+        { "id": "c", "text": "Wait until the next file review, as limitation only matters once a claim is issued" },
+        { "id": "d", "text": "Ask the client when they think the claim must be brought" }
+      ],
+      "answer": ["b"],
+      "explanation": "Limitation is decided by the fee earner because start dates and exceptions can be complex. A file more than five years after the events could be close to a six-year limit, so the issue is urgent. Calculating it yourself or relying on the client risks a wrong date, and waiting could be fatal to the claim.",
+      "sources": ["legislation-limitation-act-1980"], "version": 1
+    },
+    {
+      "id": "m11-q024", "module": "m11", "lesson": "m11-l02", "competency": "documents", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "You are preparing an N1 for issue. The particulars of claim drafted by the fee earner claim £18,240, but the three invoices on the file total £18,420. What should you do?",
+      "options": [
+        { "id": "a", "text": "Change the particulars to £18,420 to match the invoices" },
+        { "id": "b", "text": "Use £18,240 on the claim form because the fee earner drafted the particulars" },
+        { "id": "c", "text": "Raise the discrepancy with the fee earner before anything is issued, showing both figures" },
+        { "id": "d", "text": "Issue the claim and correct the figure later by letter to the court" }
+      ],
+      "answer": ["c"],
+      "explanation": "Figures in statements of case must be accurate and are verified by a statement of truth. The difference could be a typing error or a deliberate deduction, such as a partial payment, so only the fee earner can decide. Changing it yourself or issuing with a known discrepancy risks inaccuracy and a later amendment.",
+      "sources": ["cpr-part-07", "cpr-pd-22"], "version": 1
+    },
+    {
+      "id": "m11-q025", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Under the general rule in CPR 10.3, when must a defendant file an acknowledgment of service where the particulars of claim were served with the claim form?",
+      "options": [
+        { "id": "a", "text": "7 days after service of the claim form" },
+        { "id": "b", "text": "14 days after service of the claim form" },
+        { "id": "c", "text": "28 days after service of the claim form" },
+        { "id": "d", "text": "14 days after the date of issue" }
+      ],
+      "answer": ["b"],
+      "explanation": "Under CPR 10.3, the general rule is 14 days after service of the particulars of claim where they are to follow, and 14 days after service of the claim form in any other case, including where particulars are served with it. The period runs from service, not issue. The fee earner confirms the date.",
+      "sources": ["cpr-part-10"], "version": 1
+    },
+    {
+      "id": "m11-q026", "module": "m11", "lesson": "m11-l03", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "You work for the defendant. The claimant's solicitors email agreeing to your fee earner's request for a 28-day extension for the defence. The fee earner asks what needs to happen next under CPR 15.5. Which answer is correct?",
+      "options": [
+        { "id": "a", "text": "Nothing: an agreement between the parties is enough on its own" },
+        { "id": "b", "text": "The defendant must notify the court in writing of the agreed extension, and the new date must be confirmed and diarised" },
+        { "id": "c", "text": "The claimant must apply to the court for an order approving the extension" },
+        { "id": "d", "text": "The parties may agree a further 28 days later without telling the court" }
+      ],
+      "answer": ["b"],
+      "explanation": "CPR 15.5 allows the parties to agree an extension of up to 28 days, and the defendant must notify the court in writing. Any extension beyond that needs a court order. The fee earner should confirm the new date, and you diarise it with reminders.",
+      "sources": ["cpr-part-15"], "version": 1
+    },
+    {
+      "id": "m11-q027", "module": "m11", "lesson": "m11-l03", "competency": "disputes", "difficulty": 2, "format": "tf", "pools": ["assessment"],
+      "stem": "Default judgment may be available where a defendant has filed an acknowledgment of service but has not filed a defence and the time for doing so has expired.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "CPR 12.3(2) allows default judgment where an acknowledgment has been filed but no defence has been filed by the date judgment is entered and the relevant time has expired. Filing an acknowledgment buys time; it does not protect a defendant who then fails to defend.",
+      "sources": ["cpr-part-12"], "version": 1
+    },
+    {
+      "id": "m11-q028", "module": "m11", "lesson": "m11-l04", "competency": "disputes", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "A defended claim between one claimant and one defendant is valued at £68,000. The trial is expected to last two days and each party needs one expert. Which track is the normal starting point, assuming no special rules apply?",
+      "options": [
+        { "id": "a", "text": "Small claims track" },
+        { "id": "b", "text": "Fast track" },
+        { "id": "c", "text": "Intermediate track" },
+        { "id": "d", "text": "Multi-track" }
+      ],
+      "answer": ["c"],
+      "explanation": "The intermediate track generally covers claims above the fast track limit and up to £100,000 that meet its conditions, including a trial of no more than three days and no more than two experts per party. The fast track limit is £25,000, and the multi-track is for claims outside the other tracks. The court decides allocation.",
+      "sources": ["cpr-part-26"], "version": 1
+    },
+    {
+      "id": "m11-q029", "module": "m11", "lesson": "m11-l04", "competency": "documents", "difficulty": 2, "format": "msq", "pools": ["assessment"],
+      "stem": "You are gathering information so the fee earner can complete form N181. Which of these should you collect? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Names of the client's proposed witnesses and dates they are unavailable" },
+        { "id": "b", "text": "Details of any expert evidence the fee earner proposes" },
+        { "id": "c", "text": "The client's preferred hearing centre, if different" },
+        { "id": "d", "text": "The amounts of any without prejudice offers made by either side" },
+        { "id": "e", "text": "The client's dates to avoid for a hearing" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "The directions questionnaire asks about witnesses, experts, hearing centre, hearing length and dates to avoid, as well as whether the parties have considered settlement and mediation. The terms of without prejudice offers must never be disclosed to the court in a questionnaire.",
+      "sources": ["gov-form-n181", "cpr-part-26"], "version": 1
+    },
+    {
+      "id": "m11-q030", "module": "m11", "lesson": "m11-l04", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "During disclosure, the client's office manager emails you an old internal email that seems to undermine the client's case. She writes: 'I assume we can just leave this one out, or should I delete it?' What should you do?",
+      "options": [
+        { "id": "a", "text": "Tell her it can be left out because it is only an internal email" },
+        { "id": "b", "text": "Tell her not to delete or alter anything, and pass the email and her message to the fee earner straight away" },
+        { "id": "c", "text": "Delete the email from your own inbox so the firm does not hold it" },
+        { "id": "d", "text": "Send it directly to the other side to show good faith" }
+      ],
+      "answer": ["b"],
+      "explanation": "Standard disclosure includes documents that adversely affect a party's own case, and destroying documents can have serious consequences. The fee earner must decide how the document is dealt with. Sending it straight to the other side is also wrong, because disclosure is managed by the fee earner.",
+      "sources": ["cpr-part-31"], "version": 1
+    },
+    {
+      "id": "m11-q031", "module": "m11", "lesson": "m11-l05", "competency": "documents", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "A solicitor signs the statement of truth on the claimant's particulars of claim on the client's behalf. Whose belief does the statement of truth refer to?",
+      "options": [
+        { "id": "a", "text": "The solicitor's own belief" },
+        { "id": "b", "text": "The client's belief" },
+        { "id": "c", "text": "The firm's belief" },
+        { "id": "d", "text": "The court's belief" }
+      ],
+      "answer": ["b"],
+      "explanation": "Practice Direction 22 provides that a statement of truth signed by a legal representative refers to the client's belief, not the representative's. The representative signs in their own name, states their capacity and firm, and confirms that the client authorised the signature after the consequences were explained.",
+      "sources": ["cpr-pd-22"], "version": 1
+    },
+    {
+      "id": "m11-q032", "module": "m11", "lesson": "m11-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "Preparing a hearing bundle, you find a letter headed 'Without prejudice' in which the defendant proposes a payment plan to settle the claim. The bundle is due to be filed tomorrow. What is the best course of action?",
+      "options": [
+        { "id": "a", "text": "Leave it in because the judge should see that the defendant has admitted owing money" },
+        { "id": "b", "text": "Remove it, check the rest of the correspondence for similar material, store it with the without prejudice papers and tell the fee earner" },
+        { "id": "c", "text": "Remove the heading so the letter can be included as open correspondence" },
+        { "id": "d", "text": "Ask the defendant's solicitors whether they mind it being included" }
+      ],
+      "answer": ["b"],
+      "explanation": "A genuine settlement proposal is protected by without prejudice privilege and should not go before the judge unless the fee earner decides otherwise. Altering the heading would be improper. Checking the rest of the correspondence and telling the fee earner prevents a repeat and lets them check nothing protected has already been sent.",
+      "sources": ["cpr-pd-32"], "version": 1
+    },
+    {
+      "id": "m11-q033", "module": "m11", "lesson": "m11-l05", "competency": "documents", "difficulty": 1, "format": "match", "pools": ["assessment"],
+      "stem": "Match each court form to its purpose.",
+      "options": [
+        { "id": "a", "text": "N1" },
+        { "id": "b", "text": "N9" },
+        { "id": "c", "text": "N180" },
+        { "id": "d", "text": "N244" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Claim form under CPR Part 7" },
+        { "id": "x", "text": "Response pack served on a defendant" },
+        { "id": "y", "text": "Directions questionnaire for the small claims track" },
+        { "id": "z", "text": "Application notice asking the court for an order" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "N1 starts a Part 7 claim, N9 is the response pack, N180 is the small claims directions questionnaire and N244 is the general application notice. All are published on GOV.UK, and the current version should always be used.",
+      "sources": ["gov-court-forms", "gov-form-n1", "gov-form-n9", "gov-form-n180"], "version": 1
+    },
+    {
+      "id": "m11-q034", "module": "m11", "lesson": "m11-l06", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Judgment is given against your client at trial. Unless the lower court directs a different period, how long does CPR 52.12 allow for filing an appellant's notice?",
+      "options": [
+        { "id": "a", "text": "7 days after the decision" },
+        { "id": "b", "text": "14 days after the decision" },
+        { "id": "c", "text": "21 days after the decision" },
+        { "id": "d", "text": "Four months after the decision" }
+      ],
+      "answer": ["c"],
+      "explanation": "CPR 52.12(2) sets a default of 21 days after the date of the lower court's decision, unless that court directs otherwise. Permission to appeal is usually required. Because the time is short, any instruction about an appeal must reach the fee earner immediately.",
+      "sources": ["cpr-part-52"], "version": 1
+    },
+    {
+      "id": "m11-q035", "module": "m11", "lesson": "m11-l07", "competency": "disputes", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "Your client's opponent has twice ignored proposals to mediate a contract claim. The fee earner asks you to summarise the court's current approach for a client update. Which summary is accurate?",
+      "options": [
+        { "id": "a", "text": "The court cannot require parties to engage in ADR, so refusal has no consequences" },
+        { "id": "b", "text": "The court can order parties to engage in ADR, and may take an unreasonable failure to engage into account when deciding costs" },
+        { "id": "c", "text": "A party that refuses mediation automatically loses the claim" },
+        { "id": "d", "text": "ADR is only relevant to small claims" }
+      ],
+      "answer": ["b"],
+      "explanation": "In Churchill v Merthyr Tydfil CBC [2023] the Court of Appeal held that the court can order, or stay proceedings for, non-court-based dispute resolution, if proportionate and without impairing the right to a judicial hearing. From October 2024 the CPR give the court power to order ADR and allow unreasonable failure to engage to be considered on costs. Refusal does not automatically lose a claim.",
+      "sources": ["judiciary-churchill", "cpr-part-01", "cpr-part-44"], "version": 1
+    },
+    {
+      "id": "m11-q036", "module": "m11", "lesson": "m11-l07", "competency": "deadlines", "difficulty": 3, "format": "order", "pools": ["assessment"],
+      "stem": "A sealed order arrives containing several directions. Put the diary control steps in the correct order.",
+      "options": [
+        { "id": "a", "text": "Read the order on the day it arrives" },
+        { "id": "b", "text": "Identify each step, who must take it and when" },
+        { "id": "c", "text": "Ask the fee earner to calculate or confirm each date" },
+        { "id": "d", "text": "Diarise the confirmed dates with their source and reminders" },
+        { "id": "e", "text": "Complete each step and keep proof of filing or service" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Diary control starts by reading the document promptly and identifying every step. The fee earner confirms the dates before they are relied on, then they are diarised with the source and reminders, and each step is completed in good time with proof retained.",
+      "sources": ["cpr-part-02"], "version": 1
+    },
+    {
+      "id": "m11-q037", "module": "m11", "lesson": "m11-l01", "competency": "disputes", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Which court deals with the large majority of civil claims in England and Wales, including small claims and fast track cases?",
+      "options": [
+        { "id": "a", "text": "The County Court" },
+        { "id": "b", "text": "The High Court" },
+        { "id": "c", "text": "The Court of Appeal (Civil Division)" },
+        { "id": "d", "text": "The magistrates' courts" }
+      ],
+      "answer": ["a"],
+      "explanation": "The County Court is a single national court sitting in hearing centres across England and Wales and deals with most civil claims. The High Court handles larger and specialist claims, the Court of Appeal hears appeals, and magistrates' courts deal mainly with criminal matters.",
+      "sources": ["cpr"], "version": 1
+    },
+    {
+      "id": "m11-q038", "module": "m11", "lesson": "m11-l01", "competency": "profession", "difficulty": 1, "format": "tf", "pools": ["exam"],
+      "stem": "From 1 October 2026, the High Court's Business and Property Division replaced the Chancery Division.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "The Business and Property Division came into effect on 1 October 2026, replacing the Chancery Division and bringing together specialist business and property courts and lists. Older files and templates may still use previous headings, so check the current court guide before preparing a heading.",
+      "sources": ["judiciary-high-court-modernisation"], "version": 1
+    },
+    {
+      "id": "m11-q039", "module": "m11", "lesson": "m11-l01", "competency": "terminology", "difficulty": 2, "format": "match", "pools": ["exam"],
+      "stem": "Match each litigation term to its meaning.",
+      "options": [
+        { "id": "a", "text": "Issue" },
+        { "id": "b", "text": "Deemed service" },
+        { "id": "c", "text": "Directions" },
+        { "id": "d", "text": "Statements of case" }
+      ],
+      "targets": [
+        { "id": "w", "text": "The court formally starting a claim and allocating a claim number" },
+        { "id": "x", "text": "The date on which the rules treat a document as served" },
+        { "id": "y", "text": "The court's timetable and instructions for preparing a case" },
+        { "id": "z", "text": "The claim form, particulars, defence, Part 20 claims and reply" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Issue is the court starting the claim. Deemed service is the date the rules treat a document as served, which may differ from actual receipt. Directions are the court's case management timetable. Statements of case are the formal documents setting out each party's case.",
+      "sources": ["cpr", "cpr-part-06"], "version": 1
+    },
+    {
+      "id": "m11-q040", "module": "m11", "lesson": "m11-l02", "competency": "deadlines", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Under the Pre-Action Protocol for Debt Claims, how long should the debtor normally be given to reply to the Letter of Claim?",
+      "options": [
+        { "id": "a", "text": "7 days" },
+        { "id": "b", "text": "14 days" },
+        { "id": "c", "text": "30 days" },
+        { "id": "d", "text": "3 months" }
+      ],
+      "answer": ["c"],
+      "explanation": "The Debt Claims protocol gives the debtor 30 days to reply, using the Reply Form enclosed with the Letter of Claim. Fourteen days and three months are the indicative range in the general Practice Direction – Pre-Action Conduct.",
+      "sources": ["pap-debt-claims"], "version": 1
+    },
+    {
+      "id": "m11-q041", "module": "m11", "lesson": "m11-l02", "competency": "disputes", "difficulty": 3, "format": "msq", "pools": ["exam"],
+      "stem": "Leeward Office Supplies Ltd instructs your firm to recover £4,800 from Ms Brennan, a self-employed graphic designer trading as a sole trader. The fee earner asks you to prepare the pre-action stage. Which actions are appropriate? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Prepare a Letter of Claim for the fee earner that encloses the protocol's Information Sheet and Reply Form" },
+        { "id": "b", "text": "Diarise the 30-day reply period once the fee earner confirms it" },
+        { "id": "c", "text": "Ask the fee earner to confirm the limitation position and record it on the file" },
+        { "id": "d", "text": "Issue the claim immediately, as the protocol does not apply to sole traders" },
+        { "id": "e", "text": "Head the Letter of Claim 'without prejudice' to encourage settlement" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "The Debt Claims protocol applies to a business claiming from a sole trader, so the Letter of Claim must enclose the Information Sheet and Reply Form and allow 30 days for a reply. Limitation should always be confirmed and recorded. Issuing at once ignores the protocol, and a letter of claim is open correspondence.",
+      "sources": ["pap-debt-claims", "legislation-limitation-act-1980"], "version": 1
+    },
+    {
+      "id": "m11-q042", "module": "m11", "lesson": "m11-l02", "competency": "deadlines", "difficulty": 2, "format": "tf", "pools": ["exam"],
+      "stem": "Once a letter before claim has been sent under a pre-action protocol, the limitation period is automatically suspended until the protocol steps are complete.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Following a protocol does not stop the limitation clock. Unless the parties have formally agreed otherwise, a claim must still be issued within the limitation period. That is why the fee earner monitors limitation throughout the pre-action stage.",
+      "sources": ["legislation-limitation-act-1980", "cpr-pd-pre-action-conduct"], "version": 1
+    },
+    {
+      "id": "m11-q043", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Under CPR 7.5, where a claim form is to be served within the jurisdiction, by when must the claimant complete the step required for service?",
+      "options": [
+        { "id": "a", "text": "Before midnight on the calendar day four months after the date of issue" },
+        { "id": "b", "text": "Within 14 days after the date of issue" },
+        { "id": "c", "text": "Within six months after the date of issue" },
+        { "id": "d", "text": "Before the defendant's defence is due" }
+      ],
+      "answer": ["a"],
+      "explanation": "CPR 7.5(1) requires the step for service to be completed before 12.00 midnight on the calendar day four months after the date of issue. Six months applies to service out of the jurisdiction. Fourteen days is the period in CPR 7.4 for serving separate particulars after the claim form.",
+      "sources": ["cpr-part-07"], "version": 1
+    },
+    {
+      "id": "m11-q044", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "A claim form is posted by first class post to a defendant in England on Monday 1 February 2027. Assuming no bank holidays and that this is a permitted method, when is it deemed served under CPR 6.14?",
+      "options": [
+        { "id": "a", "text": "Monday 1 February 2027" },
+        { "id": "b", "text": "Tuesday 2 February 2027" },
+        { "id": "c", "text": "Wednesday 3 February 2027" },
+        { "id": "d", "text": "Monday 15 February 2027" }
+      ],
+      "answer": ["c"],
+      "explanation": "For first class post, the step under CPR 7.5(1) is posting. CPR 6.14 deems the claim form served on the second business day after that step, which is Wednesday 3 February 2027. The fee earner confirms the date before it is used to calculate the defendant's deadlines.",
+      "sources": ["cpr-part-06", "cpr-part-07"], "version": 1
+    },
+    {
+      "id": "m11-q045", "module": "m11", "lesson": "m11-l03", "competency": "deadlines", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "You act for a claimant. The particulars of claim were deemed served on Wednesday 3 February 2027. The defendant filed an acknowledgment of service in time. No extension has been agreed or ordered. Under the general rule in CPR 15.4, which date should you propose to the fee earner as the last day for the defence?",
+      "options": [
+        { "id": "a", "text": "Wednesday 17 February 2027" },
+        { "id": "b", "text": "Wednesday 3 March 2027" },
+        { "id": "c", "text": "Wednesday 31 March 2027" },
+        { "id": "d", "text": "Thursday 3 June 2027" }
+      ],
+      "answer": ["b"],
+      "explanation": "Where an acknowledgment of service has been filed, the defence is generally due 28 days after service of the particulars of claim, which is 3 March 2027. Seventeen February would be the 14-day period without an acknowledgment, and 31 March would include a further agreed 28-day extension. You propose the date; the fee earner confirms it before it is diarised.",
+      "sources": ["cpr-part-15"], "version": 1
+    },
+    {
+      "id": "m11-q046", "module": "m11", "lesson": "m11-l04", "competency": "disputes", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Which track was introduced by the CPR reforms that took effect on 1 October 2023?",
+      "options": [
+        { "id": "a", "text": "The small claims track" },
+        { "id": "b", "text": "The fast track" },
+        { "id": "c", "text": "The intermediate track" },
+        { "id": "d", "text": "The multi-track" }
+      ],
+      "answer": ["c"],
+      "explanation": "The intermediate track was introduced for claims issued on or after 1 October 2023, generally covering claims up to £100,000 that meet its conditions on trial length, experts and parties. The small claims, fast and multi-tracks already existed.",
+      "sources": ["cpr-part-26"], "version": 1
+    },
+    {
+      "id": "m11-q047", "module": "m11", "lesson": "m11-l04", "competency": "disputes", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "The client wants to rely on a report from a surveyor it has instructed. Under CPR Part 35, what is needed before the report can be put in as evidence?",
+      "options": [
+        { "id": "a", "text": "Nothing, provided the report is signed" },
+        { "id": "b", "text": "The court's permission" },
+        { "id": "c", "text": "The other party's written consent only" },
+        { "id": "d", "text": "A statement of truth signed by the client" }
+      ],
+      "answer": ["b"],
+      "explanation": "CPR 35.4 provides that no party may call an expert or put in an expert's report without the court's permission, and the court restricts expert evidence to what is reasonably required. The expert's report does carry its own statement of truth, but that does not replace the need for permission.",
+      "sources": ["cpr-part-35"], "version": 1
+    },
+    {
+      "id": "m11-q048", "module": "m11", "lesson": "m11-l04", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "You are typing up a witness statement from the fee earner's interview notes with Mr Lindqvist. You notice that an invoice on the file shows a delivery date that Mr Lindqvist did not mention. It would strengthen the client's case. What should you do?",
+      "options": [
+        { "id": "a", "text": "Add the date to his statement, as it is clearly correct from the invoice" },
+        { "id": "b", "text": "Leave the statement as the notes record and point out the invoice to the fee earner, who can raise it with the witness" },
+        { "id": "c", "text": "Phone Mr Lindqvist and tell him to include the date" },
+        { "id": "d", "text": "Add the date in square brackets and send the draft to the other side" }
+      ],
+      "answer": ["b"],
+      "explanation": "Practice Direction 32 requires a witness statement to be, if practicable, in the witness's own words, and the witness confirms its truth under a statement of truth. Adding facts the witness has not given, or prompting them yourself, is inappropriate. The fee earner can properly ask the witness about the document.",
+      "sources": ["cpr-pd-32"], "version": 1
+    },
+    {
+      "id": "m11-q049", "module": "m11", "lesson": "m11-l05", "competency": "communication", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "Under CPR 39.8, what may happen to a written communication to the court on a matter of procedure that does not state on its face who it has been copied to?",
+      "options": [
+        { "id": "a", "text": "It will be passed to the judge with a note of the omission" },
+        { "id": "b", "text": "Unless the court directs otherwise, it will be returned to the sender without being considered" },
+        { "id": "c", "text": "The court will copy it to the other parties itself" },
+        { "id": "d", "text": "Nothing, because the rule applies only to emails" }
+      ],
+      "answer": ["b"],
+      "explanation": "CPR 39.8(5) provides that, unless the court directs otherwise, a written communication that does not comply with paragraph (4) will be returned without being considered, with a brief explanation. The rule applies to paper and electronic communications, and the court may also impose sanctions for failing to copy.",
+      "sources": ["cpr-part-39"], "version": 1
+    },
+    {
+      "id": "m11-q050", "module": "m11", "lesson": "m11-l05", "competency": "technology", "difficulty": 2, "format": "msq", "pools": ["exam"],
+      "stem": "According to GOV.UK, which of these courts use the CE-File electronic filing system? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The Business and Property Courts" },
+        { "id": "b", "text": "The Court of Appeal (Civil Division)" },
+        { "id": "c", "text": "The Senior Courts Costs Office" },
+        { "id": "d", "text": "The magistrates' courts" },
+        { "id": "e", "text": "Every County Court hearing centre for small claims" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "GOV.UK lists courts using CE-File including the Business and Property Courts, the Court of Appeal (Civil Division), the King's Bench Division in the Royal Courts of Justice and the Senior Courts Costs Office. Magistrates' courts and County Court small claims do not use CE-File; many County Court money claims use other HMCTS online services.",
+      "sources": ["gov-ce-file"], "version": 1
+    },
+    {
+      "id": "m11-q051", "module": "m11", "lesson": "m11-l05", "competency": "documents", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "You are preparing a defence for signature using a precedent from a 2018 file. Its statement of truth reads only: 'The Defendant believes that the facts stated in this Defence are true.' What should you do?",
+      "options": [
+        { "id": "a", "text": "Leave it, because the meaning is the same" },
+        { "id": "b", "text": "Replace it with the current Practice Direction 22 wording, including the contempt of court warning, and mention the change to the fee earner" },
+        { "id": "c", "text": "Delete the statement of truth because defences do not need one" },
+        { "id": "d", "text": "Add the words 'to the best of our knowledge' to soften it" }
+      ],
+      "answer": ["b"],
+      "explanation": "Since April 2020 the prescribed wording includes a statement that proceedings for contempt of court may be brought for a false statement made without an honest belief in its truth. A defence is a statement of case and must be verified. Old precedents should be updated and the fee earner told so they know the template needs correcting.",
+      "sources": ["cpr-pd-22"], "version": 1
+    },
+    {
+      "id": "m11-q052", "module": "m11", "lesson": "m11-l06", "competency": "deadlines", "difficulty": 1, "format": "tf", "pools": ["exam"],
+      "stem": "Under CPR 40.11, unless the judgment or order specifies otherwise or the court has stayed it, a party must generally comply with a judgment for payment of money within 14 days.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "CPR 40.11 sets a general 14-day period for complying with a money judgment or order, unless a different date is specified, the rules specify otherwise, or the proceedings are stayed. If payment is not made, the fee earner may consider enforcement.",
+      "sources": ["cpr-part-40"], "version": 1
+    },
+    {
+      "id": "m11-q053", "module": "m11", "lesson": "m11-l06", "competency": "documents", "difficulty": 2, "format": "order", "pools": ["exam"],
+      "stem": "Put these trial bundle tasks into a sensible order.",
+      "options": [
+        { "id": "a", "text": "Read the latest order and diarise the filing window confirmed by the fee earner" },
+        { "id": "b", "text": "Propose an index to the other side and try to agree the contents" },
+        { "id": "c", "text": "Assemble and paginate the bundle and generate the index" },
+        { "id": "d", "text": "Obtain the fee earner's approval of the final bundle" },
+        { "id": "e", "text": "File the bundle and serve identical copies on the other parties" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "Start with the order and the deadline, then try to agree contents as PD 32 encourages. Build and paginate the bundle, have the fee earner approve it, and only then file and serve identical copies, keeping a record of what was sent.",
+      "sources": ["cpr-part-39", "cpr-pd-32"], "version": 1
+    },
+    {
+      "id": "m11-q054", "module": "m11", "lesson": "m11-l06", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "At 8.40am on the day before a fast track trial, the client's key witness texts you to say she has tested positive for an infectious illness and has been told not to travel. The fee earner is due in the office at 9.30am. What should you do?",
+      "options": [
+        { "id": "a", "text": "Reply that the trial will be adjourned and she need not worry" },
+        { "id": "b", "text": "Phone or message the fee earner immediately with the details, reply to the witness that the solicitor will be in touch, and keep a note" },
+        { "id": "c", "text": "Email the court yourself asking to adjourn the trial" },
+        { "id": "d", "text": "Wait until the fee earner arrives, as there is still a day before trial" }
+      ],
+      "answer": ["b"],
+      "explanation": "A witness's unavailability the day before trial may need an urgent decision, such as a request to give evidence remotely or an application to adjourn. Only the fee earner can decide, so contact them at once. Promising an adjournment or writing to the court yourself oversteps your role, and waiting wastes valuable time.",
+      "sources": ["cpr-part-39"], "version": 1
+    },
+    {
+      "id": "m11-q055", "module": "m11", "lesson": "m11-l07", "competency": "disputes", "difficulty": 2, "format": "msq", "pools": ["exam"],
+      "stem": "Which of these are forms of alternative dispute resolution mentioned in the Practice Direction – Pre-Action Conduct? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Mediation" },
+        { "id": "b", "text": "Arbitration" },
+        { "id": "c", "text": "Early neutral evaluation" },
+        { "id": "d", "text": "Ombudsman schemes" },
+        { "id": "e", "text": "Default judgment" },
+        { "id": "f", "text": "A trial in the County Court" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "The Practice Direction lists mediation, arbitration, early neutral evaluation and ombudsman schemes, alongside negotiation, as ways of resolving disputes without litigation. Default judgment and trial are court processes, not ADR.",
+      "sources": ["cpr-pd-pre-action-conduct"], "version": 1
+    },
+    {
+      "id": "m11-q056", "module": "m11", "lesson": "m11-l07", "competency": "disputes", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "In arbitration in England and Wales, what is the arbitral tribunal's binding decision called, and which Act principally governs the process?",
+      "options": [
+        { "id": "a", "text": "A judgment, under the Civil Procedure Act 1997" },
+        { "id": "b", "text": "An award, under the Arbitration Act 1996 as amended by the Arbitration Act 2025" },
+        { "id": "c", "text": "A settlement agreement, under the Limitation Act 1980" },
+        { "id": "d", "text": "A consent order, under the Legal Services Act 2007" }
+      ],
+      "answer": ["b"],
+      "explanation": "An arbitral tribunal's binding decision is an award. Arbitration in England and Wales is governed by the Arbitration Act 1996, amended by the Arbitration Act 2025 for proceedings begun on or after 1 August 2025. Judgments are made by courts, and settlement agreements and consent orders record agreed outcomes.",
+      "sources": ["legislation-arbitration-act-1996", "legislation-arbitration-act-2025"], "version": 1
+    }
+  ]
+}

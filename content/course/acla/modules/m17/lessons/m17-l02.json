@@ -8,13 +8,31 @@
   "competency": "matters",
   "preview": false,
   "keyTerms": [
-    { "term": "Workspace", "definition": "The DMS container for a client or matter, holding its folders, documents and filed emails." },
-    { "term": "Profile", "definition": "The metadata recorded for a document: client, matter, document type, author, description and similar fields." },
-    { "term": "Version", "definition": "A saved iteration of the same document (v1, v2, v3) kept under one document number, so the history is preserved." },
-    { "term": "Check-out", "definition": "Locking a document so that only you can edit it until you check it back in." },
-    { "term": "Ethical wall", "definition": "Access restrictions that stop specified people seeing a matter, used to protect confidentiality where a conflict risk exists." }
+    {
+      "term": "Workspace",
+      "definition": "The DMS container for a client or matter, holding its folders, documents and filed emails."
+    },
+    {
+      "term": "Profile",
+      "definition": "The metadata recorded for a document: client, matter, document type, author, description and similar fields."
+    },
+    {
+      "term": "Version",
+      "definition": "A saved iteration of the same document (v1, v2, v3) kept under one document number, so the history is preserved."
+    },
+    {
+      "term": "Check-out",
+      "definition": "Locking a document so that only you can edit it until you check it back in."
+    },
+    {
+      "term": "Ethical wall",
+      "definition": "Access restrictions that stop specified people seeing a matter, used to protect confidentiality where a conflict risk exists."
+    }
   ],
-  "sources": ["sra-code-solicitors", "ncsc-small-business-guide"],
+  "sources": [
+    "sra-code-solicitors",
+    "ncsc-small-business-guide"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -27,13 +45,47 @@
       "title": "A typical matter workspace",
       "caption": "Folder structures vary between firms and practice areas, but most follow a client, matter, folder pattern. Select a node for detail.",
       "nodes": [
-        { "id": "n1", "label": "Client: Kestrel Foods Ltd", "detail": "The client-level container. Client-wide documents such as terms of business and identity records may sit here, depending on firm policy." },
-        { "id": "n2", "label": "Matter 004512-0003", "parent": "n1", "detail": "One workspace per matter, named with the matter number and a short description, for example 'Supply dispute with Ardent Logistics'." },
-        { "id": "n3", "label": "Correspondence", "parent": "n2", "detail": "Filed emails and letters in and out. Many DMSs file emails here automatically when you use the email filing tool." },
-        { "id": "n4", "label": "Drafts", "parent": "n2", "detail": "Working documents with full version history. Each draft keeps one document number while its versions increase." },
-        { "id": "n5", "label": "Executed documents", "parent": "n2", "detail": "Signed and dated final documents. Often restricted so they cannot be edited." },
-        { "id": "n6", "label": "Court documents", "parent": "n2", "detail": "Statements of case, orders, witness statements and bundles in a litigation matter." },
-        { "id": "n7", "label": "Attendance notes", "parent": "n2", "detail": "Records of calls and meetings, profiled with the date and people involved." }
+        {
+          "id": "n1",
+          "label": "Client: Kestrel Foods Ltd",
+          "detail": "The client-level container. Client-wide documents such as terms of business and identity records may sit here, depending on firm policy."
+        },
+        {
+          "id": "n2",
+          "label": "Matter 004512-0003",
+          "parent": "n1",
+          "detail": "One workspace per matter, named with the matter number and a short description, for example 'Supply dispute with Ardent Logistics'."
+        },
+        {
+          "id": "n3",
+          "label": "Correspondence",
+          "parent": "n2",
+          "detail": "Filed emails and letters in and out. Many DMSs file emails here automatically when you use the email filing tool."
+        },
+        {
+          "id": "n4",
+          "label": "Drafts",
+          "parent": "n2",
+          "detail": "Working documents with full version history. Each draft keeps one document number while its versions increase."
+        },
+        {
+          "id": "n5",
+          "label": "Executed documents",
+          "parent": "n2",
+          "detail": "Signed and dated final documents. Often restricted so they cannot be edited."
+        },
+        {
+          "id": "n6",
+          "label": "Court documents",
+          "parent": "n2",
+          "detail": "Statements of case, orders, witness statements and bundles in a litigation matter."
+        },
+        {
+          "id": "n7",
+          "label": "Attendance notes",
+          "parent": "n2",
+          "detail": "Records of calls and meetings, profiled with the date and people involved."
+        }
       ]
     },
     {
@@ -55,10 +107,22 @@
       "title": "Worked example: which version went to the other side?",
       "scenario": "Kwame Asante, a trainee legal assistant, is asked by solicitor Isabel Ferreira to send the other side 'the latest draft' of a distribution agreement. The DMS shows the document at version 6, last edited by Isabel this morning. Version 5 was the one sent to the client for comments last week.",
       "steps": [
-        { "label": "Step 1", "md": "Kwame opens the version history. Version 6 contains Isabel's internal comments and a highlighted clause marked 'check with client'." },
-        { "label": "Step 2", "md": "He does not assume 'latest' means 'ready to send'. He asks Isabel: 'Version 6 still has internal comments and a query for the client. Should I send v6 clean, or is there another version you want to go out?'" },
-        { "label": "Step 3", "md": "Isabel confirms she will remove the comments and save v7 for sending. Kwame waits for v7, runs a metadata check, converts it to PDF as instructed and sends it." },
-        { "label": "Step 4", "md": "He files the sent email to the matter so the DMS records exactly which version left the firm and when." }
+        {
+          "label": "Step 1",
+          "md": "Kwame opens the version history. Version 6 contains Isabel's internal comments and a highlighted clause marked 'check with client'."
+        },
+        {
+          "label": "Step 2",
+          "md": "He does not assume 'latest' means 'ready to send'. He asks Isabel: 'Version 6 still has internal comments and a query for the client. Should I send v6 clean, or is there another version you want to go out?'"
+        },
+        {
+          "label": "Step 3",
+          "md": "Isabel confirms she will remove the comments and save v7 for sending. Kwame waits for v7, runs a metadata check, converts it to PDF as instructed and sends it."
+        },
+        {
+          "label": "Step 4",
+          "md": "He files the sent email to the matter so the DMS records exactly which version left the firm and when."
+        }
       ],
       "takeaway": "The version history is a record of what happened. Use it to confirm exactly which version is approved for sending, and file the outgoing email so the trail is complete."
     },
@@ -85,13 +149,32 @@
         "format": "msq",
         "stem": "You are saving a new letter into the DMS. Which of these are good profiling practice? Select all that apply.",
         "options": [
-          { "id": "a", "text": "Save from within the correct matter workspace so the client and matter fields are pre-filled correctly." },
-          { "id": "b", "text": "Describe it as 'Letter to HMRC enclosing signed form for Mrs Abara's estate'." },
-          { "id": "c", "text": "Describe it as 'Letter v1' so everyone knows it is the first version." },
-          { "id": "d", "text": "Choose the correct document type, such as Letter rather than Agreement." },
-          { "id": "e", "text": "Leave the author field blank to save time, as the system records who saved it." }
+          {
+            "id": "a",
+            "text": "Save from within the correct matter workspace so the client and matter fields are pre-filled correctly."
+          },
+          {
+            "id": "b",
+            "text": "Describe it as 'Letter to HMRC enclosing signed form for Mrs Abara's estate'."
+          },
+          {
+            "id": "c",
+            "text": "Describe it as 'Letter v1' so everyone knows it is the first version."
+          },
+          {
+            "id": "d",
+            "text": "Choose the correct document type, such as Letter rather than Agreement."
+          },
+          {
+            "id": "e",
+            "text": "Leave the author field blank to save time, as the system records who saved it."
+          }
         ],
-        "answer": ["a", "b", "d"],
+        "answer": [
+          "a",
+          "b",
+          "d"
+        ],
         "explanation": "Saving from the right workspace, using a specific description and choosing the right document type make the document findable and correctly secured. Version numbers belong to the DMS's version control, not the description, and the author field is part of the record the firm relies on, so it should be completed accurately."
       }
     },
@@ -105,18 +188,84 @@
         "competency": "matters",
         "start": "q1",
         "nodes": {
-          "q1": { "text": "Are you creating a genuinely different document (different matter, different deal, or a new document type)?", "options": [{ "label": "Yes", "next": "o1" }, { "label": "No", "next": "q2" }] },
-          "q2": { "text": "Has the current version been sent outside the firm or relied on by anyone else?", "options": [{ "label": "Yes", "next": "o2" }, { "label": "No", "next": "q3" }] },
-          "q3": { "text": "Is your change a substantive amendment rather than a trivial correction to your own unsent work?", "options": [{ "label": "Yes", "next": "o2" }, { "label": "No", "next": "q4" }] },
-          "q4": { "text": "Does your firm's policy permit replacing the current version for trivial corrections?", "options": [{ "label": "Yes", "next": "o3" }, { "label": "No or not sure", "next": "o2" }] },
-          "o1": { "outcome": "Save as a new document, profiled to the correct matter with its own description. Never edit another matter's document in place to reuse it.", "tone": "ok" },
-          "o2": { "outcome": "Save as a new version, so the earlier version stays intact as a record of what was sent or relied on.", "tone": "ok" },
-          "o3": { "outcome": "Replacing the current version is acceptable here, but if in any doubt choose a new version: it costs nothing and preserves the history.", "tone": "caution" }
+          "q1": {
+            "text": "Are you creating a genuinely different document (different matter, different deal, or a new document type)?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o1"
+              },
+              {
+                "label": "No",
+                "next": "q2"
+              }
+            ]
+          },
+          "q2": {
+            "text": "Has the current version been sent outside the firm or relied on by anyone else?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o2"
+              },
+              {
+                "label": "No",
+                "next": "q3"
+              }
+            ]
+          },
+          "q3": {
+            "text": "Is your change a substantive amendment rather than a trivial correction to your own unsent work?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o2"
+              },
+              {
+                "label": "No",
+                "next": "q4"
+              }
+            ]
+          },
+          "q4": {
+            "text": "Does your firm's policy permit replacing the current version for trivial corrections?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o3"
+              },
+              {
+                "label": "No or not sure",
+                "next": "o2"
+              }
+            ]
+          },
+          "o1": {
+            "outcome": "Save as a new document, profiled to the correct matter with its own description. Never edit another matter's document in place to reuse it.",
+            "tone": "ok"
+          },
+          "o2": {
+            "outcome": "Save as a new version, so the earlier version stays intact as a record of what was sent or relied on.",
+            "tone": "ok"
+          },
+          "o3": {
+            "outcome": "Replacing the current version is acceptable here, but if in any doubt choose a new version: it costs nothing and preserves the history.",
+            "tone": "caution"
+          }
         },
         "scenarios": [
-          { "text": "You fix a typo in a letter you drafted ten minutes ago that nobody else has seen, and your firm allows replacing versions for this.", "expected": "o3" },
-          { "text": "The fee earner marks up the share purchase agreement that went to the buyer's solicitors yesterday.", "expected": "o2" },
-          { "text": "You want to use a completed lease from one client's matter as the starting point for a different client's lease.", "expected": "o1" }
+          {
+            "text": "You fix a typo in a letter you drafted ten minutes ago that nobody else has seen, and your firm allows replacing versions for this.",
+            "expected": "o3"
+          },
+          {
+            "text": "The fee earner marks up the share purchase agreement that went to the buyer's solicitors yesterday.",
+            "expected": "o2"
+          },
+          {
+            "text": "You want to use a completed lease from one client's matter as the starting point for a different client's lease.",
+            "expected": "o1"
+          }
         ]
       }
     },
@@ -128,7 +277,12 @@
     },
     {
       "type": "flashcards",
-      "cards": ["m17-f005", "m17-f006", "m17-f007", "m17-f008"]
+      "cards": [
+        "m17-f005",
+        "m17-f006",
+        "m17-f007",
+        "m17-f008"
+      ]
     },
     {
       "type": "summary",

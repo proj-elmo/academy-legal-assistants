@@ -1,0 +1,258 @@
+{
+  "id": "sim-intl-closing-checklist",
+  "title": "Countdown to completion: CP tracker and signing arrangements",
+  "summary": "Four days before completion of a share acquisition: update the conditions precedent tracker, prioritise and draft chasers, schedule signings across time zones, and check the signing arrangements.",
+  "firm": "cardew-lindqvist",
+  "module": "m12",
+  "competencies": ["transactions", "deadlines", "organisation", "communication"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant in the London corporate team, running the closing checklist for Helena Marsden on Oriel Bidco Ltd's acquisition of Tessellate Software Ltd (matter 20417-0012).",
+  "briefing": "The share purchase agreement (SPA) for Oriel Bidco Ltd's acquisition of **Tessellate Software Ltd** was signed two weeks ago. Completion is conditional on a list of **conditions precedent (CPs)** and is planned for **{{date:D+4}}**.\n\nYou own the **CP tracker** (doc-1) and the signing logistics. Several emails arrived over the weekend and first thing this morning. Some CPs have moved and some have not, and the buyer has suggested waiving one. Bidco's directors are in London and New York (New York is 5 hours behind London this week). The sellers' virtual data room on {{dataRoom}} closes at completion.\n\nUsing the inbox, the **signing protocol** (doc-2) and the calendar, you will:\n\n1. update each CP's status\n2. put today's actions in order\n3. draft the chaser to the sellers' counsel\n4. check the signing and completion arrangements\n5. schedule the board meeting, the signing and the calls.",
+  "variables": {
+    "dataRoom": ["Kestrel VDR", "Arcwell VDR"],
+    "witnessName": ["Ellen Park", "Joseph Mwangi", "Ruth Calloway"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-marsden",
+        "to": "you",
+        "cc": ["p-kowalski", "p-fenwick"],
+        "received": "D+0 08:05",
+        "subject": "20417-0012 Tessellate – completion {{day:D+4}}: tracker, chasers, signing",
+        "body": "Morning,\n\nWe're on for completion on {{date:D+4}}. Today please:\n\n1. Update the CP tracker (doc-1) from the weekend's emails and send it to me by 12:00.\n2. Chase anything outstanding on the sellers' side. Draft the chaser to Nikhil and send it to me before it goes.\n3. Set up Bidco's **board meeting** (Claire Dunmore in London, Anders Holm in New York) to approve the completion documents, then Claire's **signing of the loan note instrument as a deed**. Follow the signing protocol (doc-2).\n4. Book a CP review with me, and the Westmere payoff call.\n\nAny suggested **waiver** comes to me. We don't record a CP as waived until I've confirmed it in writing.\n\nThanks\nHelena\n\nHelena Marsden\nPartner, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0410",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Nikhil Bose <n.bose@lyleashcombe.example>",
+        "to": "p-marsden",
+        "cc": ["you"],
+        "received": "D-2 11:40",
+        "subject": "Project Tessera – customer consent (CP2) and resignations",
+        "body": "Dear Helena\n\nPlease find attached the signed change of control consent from Pemberly Insurance Group plc (CP2).\n\nThe resignation letters from the two sellers' directors (CP5) will follow. Our clients are travelling, but we expect them this week.\n\nKind regards\n\nNikhil Bose\nSenior Associate\nLyle Ashcombe LLP",
+        "attachments": ["doc-3"]
+      },
+      {
+        "id": "e3",
+        "from": "Sarah Okonjo <loan.ops@westmerebank.example>",
+        "to": "you",
+        "received": "D-1 16:10",
+        "subject": "Tessellate Software Ltd – payoff letter",
+        "body": "Hello\n\nAttached is the payoff letter in the form agreed with Helena last week (doc-4). We will issue the signed final letter with the exact redemption amount and daily interest figure on the business day before completion. Our loan operations desk can take calls until **17:00 UK time**.\n\nKind regards\nSarah Okonjo\nLoan Operations, Westmere Bank plc"
+      },
+      {
+        "id": "e4",
+        "from": "Thomas Achterberg <t.achterberg@orielcapital.example>",
+        "to": "p-marsden",
+        "cc": ["you"],
+        "received": "D+0 07:30",
+        "subject": "RE: Tessera CPs",
+        "body": "Helena\n\nW&I: the policy was bound on Friday and the certificate is in the data room (CP4). Copy attached for your file.\n\nCP6 (new service agreement for Tessellate's CTO): he's on holiday and won't sign until next week. We're relaxed about it, so let's waive it and get it signed after completion.\n\nThomas\n\nThomas Achterberg\nGeneral Counsel, Oriel Capital Partners LLP"
+      },
+      {
+        "id": "e5",
+        "from": "Maya Feldman <m.feldman@orielcapital.example>",
+        "to": "you",
+        "received": "D+0 08:40",
+        "subject": "Anders Holm availability (New York)",
+        "body": "Hi\n\nAnders is in our New York office all week and is available between **09:00 and 17:00 New York time** on {{day:D+2}} and {{day:D+3}}. Claire is in London and tells me she isn't free after 17:00 London time either day.\n\nBest\nMaya Feldman\nExecutive Assistant to Anders Holm\nOriel Capital Partners"
+      },
+      {
+        "id": "e6",
+        "from": "{{dataRoom}} Notifications <no-reply@vdr-notify.example>",
+        "to": "you",
+        "received": "D+0 06:00",
+        "subject": "Project Tessera data room: archive and closure",
+        "body": "This data room is scheduled to close on {{date:D+4}}. Archive copies (encrypted USB or secure download) must be ordered by the administrator by {{date:D+3}} 12:00. After closure, documents cannot be retrieved."
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "CP tracker – Tessellate acquisition",
+        "folder": "20417-0012 / 05 Completion",
+        "type": "checklist",
+        "version": "v9",
+        "modified": "D-3 18:00",
+        "author": "you",
+        "body": "| CP | Item | Responsible | Status (as at {{day:D-3}}) |\n|---|---|---|---|\n| CP1 | Oriel Bidco board minutes approving completion documents | CL (buyer) | Draft v2 with HM |\n| CP2 | Change of control consent from Pemberly Insurance Group plc | Sellers | Outstanding |\n| CP3 | Payoff letter from Westmere Bank (release of Tessellate debt and security) | Sellers / bank | Outstanding |\n| CP4 | W&I insurance policy bound | Buyer | Outstanding |\n| CP5 | Resignation letters of the two sellers' directors | Sellers | Outstanding |\n| CP6 | New service agreement signed by Tessellate's CTO | Sellers | Outstanding |\n\nUnder SPA clause 4.4, the Buyer may waive any CP in whole or in part by written notice to the Sellers."
+      },
+      {
+        "id": "doc-2",
+        "title": "Cardew Lindqvist signing protocol (corporate)",
+        "folder": "Team knowledge / Signings",
+        "type": "memo",
+        "version": "v5",
+        "modified": "D-300 10:00",
+        "author": "p-bailey",
+        "body": "## Signing protocol\n\n1. Signatories receive the **final agreed version** of each document, in full, together with its signature page. Never send a signature page alone, and never one taken from an earlier draft.\n2. **Company deeds** (Companies Act 2006, s.44): signed by two authorised signatories (two directors, or a director and the company secretary), **or** by one director in the presence of a witness who attests the signature.\n3. **Witnesses** must be **physically present** when the signatory signs. A video call is not enough. The witness should be an independent adult and not a party to the document. Record the witness's full name, address and occupation.\n4. E-signatures through the firm's e-signing platform are acceptable only where the supervising partner has approved it for the document and the other side has agreed.\n5. Signed pages are **held to order**. Only the supervising partner authorises dating and release.\n6. Board meetings approving completion documents must take place **before** signatories sign those documents.\n7. After completion, diary Companies House filings. A change of directors must be notified within 14 days."
+      },
+      {
+        "id": "doc-3",
+        "title": "Pemberly Insurance Group plc – change of control consent (signed)",
+        "folder": "20417-0012 / 05 Completion",
+        "type": "letter",
+        "version": "signed",
+        "modified": "D-2 11:40",
+        "author": "Nikhil Bose",
+        "body": "To: Tessellate Software Ltd\n\nMaster Services Agreement between Pemberly Insurance Group plc and Tessellate Software Ltd: change of control\n\nWe consent to the proposed change of control of Tessellate Software Ltd resulting from its acquisition by Oriel Bidco Ltd, and confirm that the acquisition will not give rise to any right of termination under clause 21.2 of the Master Services Agreement.\n\nSigned: Gordon Achebe, Director, for and on behalf of Pemberly Insurance Group plc"
+      },
+      {
+        "id": "doc-4",
+        "title": "Westmere Bank – payoff letter (agreed form)",
+        "folder": "20417-0012 / 05 Completion",
+        "type": "letter",
+        "version": "agreed form",
+        "modified": "D-1 16:10",
+        "author": "Sarah Okonjo",
+        "body": "On receipt of the Redemption Amount of £[final amount to be confirmed on the business day before completion] plus daily interest of £[to be confirmed], into the account specified in the final signed letter, we will release all security granted by Tessellate Software Ltd and deliver the deed of release and the Companies House satisfaction filings."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-marsden", "title": "Client pitch (out of office)", "start": "D+1 11:00", "end": "D+1 17:30", "location": "Canary Wharf", "notes": "Free 09:00–10:30" },
+      { "id": "cal-2", "owner": "p-marsden", "title": "Partners' meeting", "start": "D+3 09:00", "end": "D+3 17:30", "location": "Offsite", "notes": "Available from 18:00" },
+      { "id": "cal-3", "owner": "p-marsden", "title": "Tessellate: completion", "start": "D+4 10:00", "end": "D+4 13:00", "location": "Meeting room 7.01", "notes": "" },
+      { "id": "cal-4", "owner": "you", "title": "Order data room archive (deadline {{day:D+3}} 12:00)", "start": "D+1 10:00", "end": "D+1 10:15", "location": "", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "CP tracker v10 to Helena", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "By 12:00" },
+      { "id": "tk-2", "title": "Signing and witness arrangements for Bidco deed", "due": "D+2", "owner": "you", "matter": "mt-1", "notes": "{{witnessName}} (Legal Assistant, Real estate) has offered to witness" },
+      { "id": "tk-3", "title": "Diary post-completion Companies House filings", "due": "D+4", "owner": "you", "matter": "mt-1", "notes": "" }
+    ],
+    "matters": ["mt-1"],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 09:02", "text": "Thomas has said waive CP6, so shall I just mark it 'Waived' on the tracker?" },
+      { "from": "p-bailey", "at": "D+0 09:05", "text": "Not until Helena has signed off and the written waiver notice has gone. Clause 4.4 requires written notice." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "fields",
+      "title": "Update the CP tracker",
+      "instructions": "Using the emails received since {{day:D-3}}, choose the correct current status for each CP in the tracker (doc-1).",
+      "weight": 4,
+      "fields": [
+        { "id": "f1", "label": "CP1: Bidco board minutes", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Outstanding – our side, in hand", "why": "This is the buyer's own item. The board meeting is being scheduled (task 5), so there is nobody else to chase." },
+        { "id": "f2", "label": "CP2: Pemberly change of control consent", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Satisfied – evidence on file", "why": "The signed consent was received (e2, doc-3), signed by a director, and it covers the right agreement and the right transaction." },
+        { "id": "f3", "label": "CP3: Westmere payoff letter", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Agreed form received – final due at completion", "why": "The agreed form is in (doc-4). The signed final letter with figures comes on the business day before completion (e3)." },
+        { "id": "f4", "label": "CP4: W&I policy bound", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Satisfied – evidence on file", "why": "Bound on Friday, with the certificate supplied (e4). Save a copy to the file." },
+        { "id": "f5", "label": "CP5: directors' resignation letters", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Outstanding – chase", "why": "'Will follow' is not delivery. With completion four days away, this needs chasing today." },
+        { "id": "f6", "label": "CP6: CTO service agreement", "options": ["Satisfied – evidence on file", "Agreed form received – final due at completion", "Outstanding – chase", "Outstanding – our side, in hand", "Waiver proposed – refer to Helena"], "answer": "Waiver proposed – refer to Helena", "why": "The client has suggested a waiver. Under clause 4.4 a waiver needs written notice, and Helena has said it is her decision. It is not 'waived' until that is done." }
+      ],
+      "rubric": "One mark per correct status (6 CPs). Scored as the proportion correct.",
+      "modelAnswer": "CP1 our side, in hand. CP2 satisfied. CP3 agreed form received, final due at completion. CP4 satisfied. CP5 outstanding, chase. CP6 waiver proposed, refer to Helena. Note on the tracker the source for each change (email and date) so Helena can rely on it."
+    },
+    {
+      "id": "t2",
+      "kind": "prioritise",
+      "title": "Order today's closing actions",
+      "instructions": "Rank these actions for today, most urgent first. The **top two** must be the two most urgent, in any order.",
+      "weight": 3,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "a1", "text": "Draft the chaser to Nikhil Bose for the CP5 resignation letters and send it to Helena for approval", "why": "This is a sellers' deliverable with nothing yet received, the clients are travelling, and completion is four days away. It is the biggest risk to the timetable." },
+        { "id": "a2", "text": "Send Thomas's CP6 waiver suggestion to Helena, flagging that clause 4.4 needs written notice", "why": "A decision only Helena can make. If she refuses, the CTO's agreement needs organising this week." },
+        { "id": "a3", "text": "Update the CP tracker to v10 and send it to Helena by 12:00", "why": "Has a deadline today, and depends on the first two items being clear." },
+        { "id": "a4", "text": "Arrange the Bidco board meeting and Claire's witnessed signing", "why": "Needed on {{day:D+2}}. Book it today while the diaries have space." },
+        { "id": "a5", "text": "Ask the deal team whether to order the data room archive, and diary the {{day:D+3}} 12:00 ordering deadline", "why": "Hard deadline, but not until {{day:D+3}}. It is already diarised for tomorrow." },
+        { "id": "a6", "text": "Start the completion bible index", "why": "This is post-completion work and can wait." }
+      ],
+      "rubric": "Scored on how close each action is to its model position. If a1 and a2 are not both in the top two (in any order), the task is capped at 50%.",
+      "modelAnswer": "1. CP5 chaser. 2. CP6 waiver to Helena. 3. Tracker by 12:00. 4. Board meeting and signing. 5. Data room archive. 6. Completion bible. Work on whatever could stop completion first: outstanding third-party deliverables and decisions only the partner can make."
+    },
+    {
+      "id": "t3",
+      "kind": "compose",
+      "title": "Draft the chaser to the sellers' counsel",
+      "instructions": "Build the chaser to Nikhil Bose for Helena to approve. It must be clear and courteous, specific about what is needed and by when, and say nothing it should not.",
+      "weight": 3,
+      "to": "Nikhil Bose, Lyle Ashcombe LLP (draft for Helena's approval)",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Project Tessera – outstanding completion deliverables (CP5) – completion {{date:D+4}} [CL ref 20417-0012]", "correct": true, "why": "Gives the project, what is outstanding, the timing and our reference." },
+            { "text": "URGENT!!! resignations", "correct": false, "why": "Unprofessional and vague." },
+            { "text": "Quick question", "correct": false, "why": "Says nothing about the subject or the urgency." }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            { "text": "Dear Nikhil, thank you for the signed Pemberly consent (CP2) received on {{day:D-2}}.", "correct": true, "why": "A courteous opening that confirms receipt, so both sides' trackers agree." },
+            { "text": "Dear Nikhil, we are very concerned that your clients are holding up completion.", "correct": false, "why": "Accusatory and unsupported. The tone of the chaser is Helena's call, not yours." },
+            { "text": "Hi, chasing again.", "correct": false, "why": "Too curt for correspondence with the other side." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "We have not yet received the resignation letters from the two sellers' directors (CP5). Please could you send signed, undated copies by 12:00 on {{date:D+2}}, so that they can be held to order before completion.", "correct": true, "why": "Specific item, format and deadline, with a reason." },
+            { "text": "Please let us know if there is any difficulty with your clients' availability, so that we can discuss alternatives in good time.", "correct": true, "why": "Brings any problem to light early without proposing anything you have no authority to offer." },
+            { "text": "Our client has said it is relaxed about the CTO service agreement (CP6) and will waive it.", "correct": false, "why": "This discloses client instructions and a waiver Helena has not approved. It must not go to the other side." },
+            { "text": "For your information, the W&I policy has been bound and Westmere's payoff letter is in agreed form.", "correct": false, "why": "Unnecessary. Disclosing the buyer's position is for Helena to decide." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "Kind regards, Helena Marsden, Partner (sent on Helena's approval)", "correct": true, "why": "Goes out in the fee earner's name after she has approved it." },
+            { "text": "Kind regards, [your name], Legal Assistant, sent without review to save time", "correct": false, "why": "Helena asked to approve the chaser before it is sent." }
+          ]
+        }
+      ],
+      "rubric": "Each part is scored separately. Single-choice parts: 1 if correct. Key content (multi-choice): (correct picks − wrong picks) ÷ 2, floored at zero.",
+      "modelAnswer": "Subject naming the project, CP5, the completion date and our reference. A courteous opening confirming receipt of CP2. A specific request for signed, undated resignation letters by 12:00 on {{date:D+2}}, plus an invitation to raise any difficulty early. Signed off in Helena's name after her approval. Never mention the CP6 waiver: it is a client confidence and an undecided point."
+    },
+    {
+      "id": "t4",
+      "kind": "select",
+      "title": "Check the signing and completion arrangements",
+      "instructions": "Using the signing protocol (doc-2), select **every** statement that correctly describes how you will run Bidco's signing and completion.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Claire receives the full final agreed loan note instrument together with its signature page.", "correct": true, "why": "Protocol para 1." },
+        { "id": "o2", "text": "Claire can sign the deed alone, provided a witness who is physically present attests her signature.", "correct": true, "why": "Companies Act 2006 s.44 allows one director to sign in the presence of a witness who attests the signature. Protocol paras 2–3." },
+        { "id": "o3", "text": "{{witnessName}} can watch Claire sign over Teams from home and add their signature later.", "correct": false, "why": "The protocol requires the witness to be physically present." },
+        { "id": "o4", "text": "The Bidco board meeting must approve the completion documents before Claire signs.", "correct": true, "why": "Protocol para 6." },
+        { "id": "o5", "text": "If Claire has a signature page from last week's draft, she can use it because the changes since were minor.", "correct": false, "why": "Signature pages must be from the final agreed version (para 1)." },
+        { "id": "o6", "text": "Once Claire has signed, you date the deed and send it to the sellers' counsel straight away.", "correct": false, "why": "Signed pages are held to order. Only Helena authorises dating and release (para 5)." },
+        { "id": "o7", "text": "After completion, you diary the Companies House notification of Tessellate's director changes, which is due within 14 days.", "correct": true, "why": "Protocol para 7. The Companies Act 2006 requires a company to notify the registrar of a change of directors within 14 days." }
+      ],
+      "rubric": "Scored as (correct selections − incorrect selections) ÷ 4, floored at zero.",
+      "modelAnswer": "Correct: o1, o2, o4 and o7. Incorrect: o3 (remote witnessing is not allowed under the protocol), o5 (signature pages from an earlier draft) and o6 (release is the partner's decision)."
+    },
+    {
+      "id": "t5",
+      "kind": "schedule",
+      "title": "Schedule the board meeting, signing and calls",
+      "instructions": "Place each item in the best London-time slot. Check Anders's New York hours (e5, with New York 5 hours behind London), Claire's limits, Helena's calendar, Westmere's desk hours (e3) and the protocol's ordering rule.",
+      "weight": 3,
+      "slots": [
+        { "id": "sl1", "label": "{{day:D+1}} 09:00–09:30 (London)" },
+        { "id": "sl2", "label": "{{day:D+2}} 14:00–15:00 (London)" },
+        { "id": "sl3", "label": "{{day:D+2}} 16:00–16:30 (London)" },
+        { "id": "sl4", "label": "{{day:D+3}} 15:00–15:30 (London)" },
+        { "id": "sl5", "label": "{{day:D+3}} 18:00–18:30 (London)" }
+      ],
+      "items": [
+        { "id": "r1", "text": "Bidco board meeting by video (Claire in London, Anders in New York)", "valid": ["sl2", "sl3", "sl4"], "best": "sl2", "why": "Anders is available 14:00–22:00 London time. Claire is not free after 17:00. The earliest slot leaves time to fix any problems before signing and completion. Before 14:00 is too early for New York, and 18:00 is too late for Claire." },
+        { "id": "r2", "text": "Claire signs the loan note instrument as a deed, with the witness physically present", "valid": ["sl3", "sl4"], "best": "sl3", "why": "Must come after the board meeting and before 17:00. Signing the same afternoon leaves a full day's margin." },
+        { "id": "r3", "text": "Call with Westmere Loan Operations to confirm the final redemption figure", "valid": ["sl4"], "best": "sl4", "why": "The final figure comes on the business day before completion ({{day:D+3}}), and the desk closes at 17:00." },
+        { "id": "r4", "text": "CP review with Helena", "valid": ["sl1", "sl5"], "best": "sl1", "why": "Helena is free on {{day:D+1}} morning and from 18:00 on {{day:D+3}}. The earlier slot leaves time to act on what comes out of it." }
+      ],
+      "rubric": "Per item: best slot = 1, another valid slot = 0.7, invalid slot = 0.",
+      "modelAnswer": "Board meeting {{day:D+2}} 14:00. Signing {{day:D+2}} 16:00. Westmere {{day:D+3}} 15:00. CP review {{day:D+1}} 09:00. Record each time in both London and New York time in the invitations."
+    }
+  ],
+  "debrief": "Completions rarely fail because of law. They fail because a deliverable that was 'to follow' never arrived, a signature page came from the wrong draft, or a waiver was assumed rather than given. The legal assistant who owns the CP tracker is the deal's early-warning system.\n\nAn experienced assistant updates every status from **evidence**: a signed consent, a bound certificate, an agreed-form letter. They record the source of each change. 'Will follow' stays outstanding and gets chased with a specific deadline. A client's suggestion to waive a CP goes to the partner, because the SPA requires written notice and only the partner can decide. It must never leak into correspondence with the other side, which is why the chaser leaves it out.\n\nSigning logistics are about order and evidence. The board approves before the director signs. A company deed signed by one director needs a witness who is physically present and attests the signature (Companies Act 2006, s.44). Signed pages are held to order until the partner releases them. Time zones turn diary management into a puzzle: write every invitation in both cities' times and check each person's real availability. Finally, diary the post-completion filings and the data room archive deadline now. Both are easy to forget once the champagne is open."
+}

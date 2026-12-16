@@ -8,14 +8,41 @@
   "competency": "deadlines",
   "preview": false,
   "keyTerms": [
-    { "term": "SDLT", "definition": "Stamp Duty Land Tax, the tax on land transactions in England, administered by HMRC. A return must be filed and any tax paid within 14 days of the effective date." },
-    { "term": "Effective date", "definition": "For SDLT purposes usually the completion date, from which the 14-day deadline runs." },
-    { "term": "LTT", "definition": "Land Transaction Tax, which replaced SDLT in Wales and is administered by the Welsh Revenue Authority, with a 30-day return and payment period." },
-    { "term": "AP1", "definition": "HM Land Registry form used to apply to change the register, for example to register a transfer and new mortgage of a registered title." },
-    { "term": "Requisition", "definition": "A request from HM Land Registry for further information or documents needed to complete an application; if not answered in time the application may be cancelled." },
-    { "term": "DS1", "definition": "HM Land Registry form used by a lender to confirm the discharge of a registered charge; many lenders instead discharge electronically." }
+    {
+      "term": "SDLT",
+      "definition": "Stamp Duty Land Tax, the tax on land transactions in England, administered by HMRC. A return must be filed and any tax paid within 14 days of the effective date."
+    },
+    {
+      "term": "Effective date",
+      "definition": "For SDLT purposes usually the completion date, from which the 14-day deadline runs."
+    },
+    {
+      "term": "LTT",
+      "definition": "Land Transaction Tax, which replaced SDLT in Wales and is administered by the Welsh Revenue Authority, with a 30-day return and payment period."
+    },
+    {
+      "term": "AP1",
+      "definition": "HM Land Registry form used to apply to change the register, for example to register a transfer and new mortgage of a registered title."
+    },
+    {
+      "term": "Requisition",
+      "definition": "A request from HM Land Registry for further information or documents needed to complete an application; if not answered in time the application may be cancelled."
+    },
+    {
+      "term": "DS1",
+      "definition": "HM Land Registry form used by a lender to confirm the discharge of a registered charge; many lenders instead discharge electronically."
+    }
   ],
-  "sources": ["hmrc-sdlt-returns", "gov-sdlt", "gov-wales-ltt", "hmlr-ap1", "hmlr-pg50-requisitions", "hmlr-pg12-official-searches", "ukfinance-lenders-handbook", "legislation-lra-2002"],
+  "sources": [
+    "hmrc-sdlt-returns",
+    "gov-sdlt",
+    "gov-wales-ltt",
+    "hmlr-ap1",
+    "hmlr-pg50-requisitions",
+    "hmlr-pg12-official-searches",
+    "ukfinance-lenders-handbook",
+    "legislation-lra-2002"
+  ],
   "blocks": [
     {
       "type": "text",
@@ -28,12 +55,42 @@
       "title": "Post-completion deadlines on a purchase in England",
       "caption": "The two key clocks are the 14-day SDLT deadline and the 30-working-day priority period from the OS1 search, which began before completion.",
       "nodes": [
-        { "id": "p1", "label": "Completion", "meta": "Day 0", "detail": "Usually the effective date for SDLT. Confirm completion to the client and lender, and update the diary with the post-completion deadlines." },
-        { "id": "p2", "label": "SDLT return and payment", "meta": "Within 14 days", "detail": "File the SDLT return and pay any tax within 14 days of the effective date. A return may be required even where no tax is payable." },
-        { "id": "p3", "label": "Evidence of discharge", "meta": "As soon as received", "detail": "The seller's conveyancer sends evidence that the seller's mortgage has been discharged, or confirms the lender is discharging it electronically." },
-        { "id": "p4", "label": "Apply to register", "meta": "Before priority expires", "detail": "Lodge the application, usually through the HM Land Registry portal, before the OS1 priority period ends at midnight on the 30th working day." },
-        { "id": "p5", "label": "Requisitions", "meta": "By the stated date", "detail": "Reply to any HM Land Registry requisition by the date given, or the application may be cancelled." },
-        { "id": "p6", "label": "Registration and closure", "meta": "When completed", "detail": "Check the updated register, deal with documents as the lender requires, report to the client and close the file." }
+        {
+          "id": "p1",
+          "label": "Completion",
+          "meta": "Day 0",
+          "detail": "Usually the effective date for SDLT. Confirm completion to the client and lender, and update the diary with the post-completion deadlines."
+        },
+        {
+          "id": "p2",
+          "label": "SDLT return and payment",
+          "meta": "Within 14 days",
+          "detail": "File the SDLT return and pay any tax within 14 days of the effective date. A return may be required even where no tax is payable."
+        },
+        {
+          "id": "p3",
+          "label": "Evidence of discharge",
+          "meta": "As soon as received",
+          "detail": "The seller's conveyancer sends evidence that the seller's mortgage has been discharged, or confirms the lender is discharging it electronically."
+        },
+        {
+          "id": "p4",
+          "label": "Apply to register",
+          "meta": "Before priority expires",
+          "detail": "Lodge the application, usually through the HM Land Registry portal, before the OS1 priority period ends at midnight on the 30th working day."
+        },
+        {
+          "id": "p5",
+          "label": "Requisitions",
+          "meta": "By the stated date",
+          "detail": "Reply to any HM Land Registry requisition by the date given, or the application may be cancelled."
+        },
+        {
+          "id": "p6",
+          "label": "Registration and closure",
+          "meta": "When completed",
+          "detail": "Check the updated register, deal with documents as the lender requires, report to the client and close the file."
+        }
       ]
     },
     {
@@ -59,10 +116,22 @@
       "title": "Worked example: a requisition arrives",
       "scenario": "Three weeks after completing Gareth and Mei Lin Howell's purchase, the HM Land Registry portal shows a requisition on the application. It says the TR1 describes the buyers as 'Gareth Howell and Meilin Howell', but the mortgage deed names 'Mei Lin Howell'. A reply date is given.",
       "steps": [
-        { "label": "Step 1", "md": "You diarise the reply date immediately, with a reminder well before it, and tell the fee earner, Olumide Fashola." },
-        { "label": "Step 2", "md": "You check the file: the identity documents and mortgage offer say 'Mei Lin'. The error is in the TR1, which the firm prepared." },
-        { "label": "Step 3", "md": "Olumide decides how to resolve it, for example by providing evidence that both names refer to the same person, in line with HM Land Registry's guidance. You prepare the documents and the portal reply for Olumide to approve." },
-        { "label": "Step 4", "md": "You record the cause in the file note so the team can learn from it, and keep checking the portal until the application completes." }
+        {
+          "label": "Step 1",
+          "md": "You diarise the reply date immediately, with a reminder well before it, and tell the fee earner, Olumide Fashola."
+        },
+        {
+          "label": "Step 2",
+          "md": "You check the file: the identity documents and mortgage offer say 'Mei Lin'. The error is in the TR1, which the firm prepared."
+        },
+        {
+          "label": "Step 3",
+          "md": "Olumide decides how to resolve it, for example by providing evidence that both names refer to the same person, in line with HM Land Registry's guidance. You prepare the documents and the portal reply for Olumide to approve."
+        },
+        {
+          "label": "Step 4",
+          "md": "You record the cause in the file note so the team can learn from it, and keep checking the portal until the application completes."
+        }
       ],
       "takeaway": "Requisitions often trace back to small inconsistencies in names or documents. Diarise the reply date, escalate promptly and treat each requisition as a lesson in checking documents before they are signed."
     },
@@ -75,12 +144,26 @@
         "format": "mcq",
         "stem": "A purchase of a house in Leeds completed on Friday 5 March. By when must the SDLT return be filed and any tax paid?",
         "options": [
-          { "id": "a", "text": "Within 14 days of 5 March" },
-          { "id": "b", "text": "Within 30 days starting with 6 March" },
-          { "id": "c", "text": "Within 30 working days of the OS1 search" },
-          { "id": "d", "text": "Before the end of the tax year" }
+          {
+            "id": "a",
+            "text": "Within 14 days of 5 March"
+          },
+          {
+            "id": "b",
+            "text": "Within 30 days starting with 6 March"
+          },
+          {
+            "id": "c",
+            "text": "Within 30 working days of the OS1 search"
+          },
+          {
+            "id": "d",
+            "text": "Before the end of the tax year"
+          }
         ],
-        "answer": ["a"],
+        "answer": [
+          "a"
+        ],
         "explanation": "For property in England, the SDLT return and payment are due within 14 days of the effective date, usually the completion date. The 30-day period applies to Land Transaction Tax for property in Wales. The 30-working-day period is the OS1 priority period, which governs registration, not tax."
       }
     },
@@ -98,12 +181,30 @@
         "competency": "deadlines",
         "context": "You support a busy purchase team. Today is Monday. Some files completed on Friday; others completed earlier.",
         "items": [
-          { "text": "Reply to an HM Land Registry requisition on the Bello file whose reply date is tomorrow.", "why": "If it is not answered, the application may be cancelled and priority lost. The deadline is the closest of all." },
-          { "text": "Submit the SDLT return for the Nakamura purchase, which completed 12 days ago.", "why": "The 14-day deadline is two days away and penalties apply for lateness." },
-          { "text": "Lodge the AP1 for the Ferreira purchase, where the OS1 priority period expires on Thursday.", "why": "Priority must not be lost, but there are a few days left, so it follows the two tighter deadlines." },
-          { "text": "Diarise post-completion deadlines for the three purchases that completed on Friday.", "why": "Quick to do and prevents later misses. It should be done today, after the urgent deadlines are protected." },
-          { "text": "Send the client a copy of the updated register on the Dube file, where registration finished last week.", "why": "Good service, but no deadline attaches to it." },
-          { "text": "Archive a matter where all undertakings are discharged and the client account balance is nil.", "why": "Important housekeeping, but the least time-sensitive item." }
+          {
+            "text": "Reply to an HM Land Registry requisition on the Bello file whose reply date is tomorrow.",
+            "why": "If it is not answered, the application may be cancelled and priority lost. The deadline is the closest of all."
+          },
+          {
+            "text": "Submit the SDLT return for the Nakamura purchase, which completed 12 days ago.",
+            "why": "The 14-day deadline is two days away and penalties apply for lateness."
+          },
+          {
+            "text": "Lodge the AP1 for the Ferreira purchase, where the OS1 priority period expires on Thursday.",
+            "why": "Priority must not be lost, but there are a few days left, so it follows the two tighter deadlines."
+          },
+          {
+            "text": "Diarise post-completion deadlines for the three purchases that completed on Friday.",
+            "why": "Quick to do and prevents later misses. It should be done today, after the urgent deadlines are protected."
+          },
+          {
+            "text": "Send the client a copy of the updated register on the Dube file, where registration finished last week.",
+            "why": "Good service, but no deadline attaches to it."
+          },
+          {
+            "text": "Archive a matter where all undertakings are discharged and the client account balance is nil.",
+            "why": "Important housekeeping, but the least time-sensitive item."
+          }
         ]
       }
     },
@@ -112,6 +213,15 @@
       "variant": "variation",
       "title": "Firms differ: who does post-completion",
       "md": "Some firms have a dedicated **post-completion team** that takes over every file the day after completion; others leave post-completion with the original team. Some send SDLT returns on the day of completion; others batch them over the following days. Whatever the structure, the statutory deadlines and the priority period are the same, and the file must show who is responsible."
+    },
+    {
+      "type": "flashcards",
+      "cards": [
+        "m13-f026",
+        "m13-f027",
+        "m13-f028",
+        "m13-f029"
+      ]
     },
     {
       "type": "summary",

@@ -1,4 +1,5 @@
 ---
+
 title: Law firm roles and escalation map
 summary: Who does what in a typical law firm and who to escalate common issues to, with a simple decision path for when you are unsure.
 module: m02
