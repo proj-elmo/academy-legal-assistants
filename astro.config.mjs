@@ -7,7 +7,7 @@ export default defineConfig({
   output: "server",
   session: false,
   trailingSlash: "ignore",
-  integrations: [sitemap({ customPages: ["", "/qualification", "/curriculum", "/learning-experience", "/assessment", "/membership", "/pricing", "/directory", "/verify", "/about", "/faq", "/contact", "/code-of-conduct", "/terms", "/privacy", "/cookies", "/refunds", "/register"].map((p) => "https://academyoflegalassistants.com" + p), filter: (page) => !/\/(dashboard|learn|admin|account|checkout|api|dev|auth|inbox|profile\/edit|exam|simulations|revision|flashcards|daily|achievements|skills|leaderboard|membership\/manage|revalidation|certificate|badge|media|unsubscribe|login|assessment\/)/.test(new URL(page).pathname) })],
+  integrations: [sitemap({ filter: (page) => !/^\/(dashboard|learn|admin|account|checkout|api|dev|auth|inbox|profile\/edit|exam|simulations|revision|flashcards|daily|achievements|skills|leaderboard|membership\/manage|revalidation|certificate|badge|media|unsubscribe|login|assessment\/.+|404|500)(\/|$)/.test(new URL(page).pathname), serialize: (item) => ({ ...item, url: item.url.replace(/(.)\/$/, "$1") }) })],
   adapter: cloudflare({ imageService: "passthrough" }),
   security: { checkOrigin: true },
   devToolbar: { enabled: false },

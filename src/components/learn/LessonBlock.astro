@@ -31,7 +31,7 @@ const cards = b.type === "flashcards" ? b.cards.map((id) => flashcards.find((f) 
   {b.type === "example" && (
     <section class="example" aria-label={b.title}>
       <span class="example-kicker">Worked example</span>
-      <h2 class="example-title">{b.title.replace(/^Worked example:\s*/i, "")}</h2>
+      <h2 class="example-title">{((t) => t.charAt(0).toUpperCase() + t.slice(1))(b.title.replace(/^Worked example:\s*/i, ""))}</h2>
       <div class="prose example-scenario" set:html={md(b.scenario)} />
       {b.steps && b.steps.length > 0 && (
         <ol class="example-steps">

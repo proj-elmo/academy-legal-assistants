@@ -52,7 +52,7 @@ const checkNumbers = lesson.blocks.map((b) => (b.type === "check" ? ++checkN : 0
 const outline = lesson.blocks.flatMap((b, i) => {
   if (b.type === "text") { const h = b.md.match(/^#{2,4}\s+(.+)$/m); return h ? [{ i, label: h[1].replace(/[*_`]/g, ""), kind: "text" }] : []; }
   if (b.type === "diagram") return [{ i, label: b.title, kind: "diagram" }];
-  if (b.type === "example") return [{ i, label: b.title.replace(/^Worked example:\s*/i, ""), kind: "example" }];
+  if (b.type === "example") { const t = b.title.replace(/^Worked example:\s*/i, ""); return [{ i, label: t.charAt(0).toUpperCase() + t.slice(1), kind: "example" }]; }
   if (b.type === "activity") return [{ i, label: b.activity.title, kind: "activity" }];
   if (b.type === "check") return [{ i, label: `Knowledge check ${checkNumbers[i]}`, kind: "check" }];
   if (b.type === "summary") return [{ i, label: "Key points", kind: "summary" }];
@@ -144,7 +144,7 @@ lesson.blocks.forEach((b, i) => {
                   <ul class="finish-missing" data-finish-missing></ul>
                   <div class="btn-row">
                     <button class="btn btn-gold" type="button" data-complete disabled={completed || required.checks.length + required.activities.length > done.checks.length + done.activities.length}>{completed ? "Completed" : "Mark lesson complete"}</button>
-                    {nav.next && <a class="btn btn-outline" href={nav.next.url} data-next-link>Next lesson: {nav.next.title} <span class="arrow"></span></a>}
+                    {nav.next && <a class="btn btn-outline" href={nav.next.url} data-next-link hidden={!completed}>Next lesson: {nav.next.title} <span class="arrow"></span></a>}
                   </div>
                 </>
               ) : (

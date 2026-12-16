@@ -1,4 +1,4 @@
-import { announce, emitAttempted, h, postJson, reducedMotion, type Attempted } from "./util";
+import { announce, h, postJson, reducedMotion, type Attempted } from "./util";
 import { initChecks } from "./checks";
 import { initActivities } from "./activities";
 import { initDiagrams } from "./diagrams";
@@ -146,7 +146,6 @@ function init(root: HTMLElement) {
     celebrate(root, r);
   });
 
-  void emitAttempted; // re-exported for kinds
 }
 
 function celebrate(root: HTMLElement, r: any) {
@@ -177,7 +176,7 @@ function celebrate(root: HTMLElement, r: any) {
   const h2 = root.querySelector("#finish-h");
   if (h2) h2.textContent = "Lesson completed";
   const nextLink = root.querySelector<HTMLAnchorElement>("[data-next-link]");
-  if (nextLink) { nextLink.classList.remove("btn-outline"); nextLink.classList.add("btn"); }
+  if (nextLink) { nextLink.hidden = false; nextLink.classList.remove("btn-outline"); }
 }
 
 function initFlashcards(root: HTMLElement) {
