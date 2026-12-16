@@ -1,0 +1,96 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime } from "~/lib/server/time";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const STATUSES = ["new", "viewed", "responded", "declined", "closed", "spam"];
+const status = STATUSES.includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const q = (sp.get("q") ?? "").trim().slice(0, 120);
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const PAGE = 50;
+const w: string[] = ["1=1"]; const p: unknown[] = [];
+if (status) { w.push("e.status = ?"); p.push(status); }
+if (q) { w.push("(e.email LIKE ? OR e.name LIKE ? OR e.organisation LIKE ? OR pr.display_name LIKE ?)"); p.push(`%${q}%`, `%${q}%`, `%${q}%`, `%${q}%`); }
+const where = w.join(" AND ");
+const total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM enquiries e LEFT JOIN profiles pr ON pr.user_id = e.profile_user_id WHERE ${where}`, ...p))?.n ?? 0;
+const rows = await all<Record<string, any>>(
+  `SELECT e.*, pr.display_name, pr.slug FROM enquiries e LEFT JOIN profiles pr ON pr.user_id = e.profile_user_id WHERE ${where} ORDER BY e.created_at DESC LIMIT ? OFFSET ?`,
+  ...p, PAGE, (page - 1) * PAGE,
+);
+const counts = new Map((await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM enquiries GROUP BY status")).map((r) => [r.status, r.n]));
+const ipCounts = new Map((await all<{ ip_hash: string; n: number }>("SELECT ip_hash, COUNT(*) AS n FROM enquiries WHERE created_at > ? AND ip_hash IS NOT NULL GROUP BY ip_hash HAVING n > 3", Date.now() - 86_400_000)).map((r) => [r.ip_hash, r.n]));
+const back = Astro.url.pathname + Astro.url.search;
+const pages = Math.max(1, Math.ceil(total / PAGE));
+const pageQs = (n: number) => { const x = new URLSearchParams(sp); x.set("page", String(n)); return `?${x}`; };
+const tag = (s: string) => (s === "spam" ? "tag-bad" : s === "new" ? "tag-gold" : s === "responded" ? "tag-ok" : "tag-muted");
+---
+<Admin title="Enquiries">
+  <div class="ad-head">
+    <div><h1>Directory enquiries</h1><p>Enquiries are routed through the platform; members' contact details are never published.</p></div>
+    <a class="btn btn-outline btn-sm" href="/api/admin/export/enquiries">Export CSV</a>
+  </div>
+  <nav class="ad-tabs" aria-label="Filter by status">
+    <a href="?" aria-current={!status ? "page" : undefined}>All ({num([...counts.values()].reduce((a, b) => a + b, 0))})</a>
+    {STATUSES.map((s) => <a href={`?status=${s}`} aria-current={status === s ? "page" : undefined}>{s} ({counts.get(s) ?? 0})</a>)}
+  </nav>
+  <form class="ad-filters" method="get">
+    {status && <input type="hidden" name="status" value={status} />}
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Sender, organisation, email or member" /></div>
+    <button class="btn btn-sm" type="submit">Search</button>
+    <span class="small muted">{num(total)} result{total === 1 ? "" : "s"}</span>
+  </form>
+  <div class="ad-table-wrap"><table class="ad-table">
+    <thead><tr><th>Received</th><th>To member</th><th>From</th><th>Requirement / message</th><th>Status</th><th>Moderation</th></tr></thead>
+    <tbody>
+      {rows.map((e) => (
+        <tr class={e.status === "spam" ? "dim" : ipCounts.has(e.ip_hash) ? "hl" : ""}>
+          <td class="nowrap">{fmtDateTime(e.created_at)}</td>
+          <td><a href={`/admin/users/${e.profile_user_id}`}>{e.display_name ?? e.profile_user_id}</a></td>
+          <td>
+            <strong>{e.name}</strong>{e.organisation ? `, ${e.organisation}` : ""}<br />
+            <span class="small">{e.email}{e.phone ? ` · ${e.phone}` : ""}</span>
+            {ipCounts.has(e.ip_hash) && <><br /><span class="tag tag-warn" title="Same hashed IP sent several enquiries in 24h">{ipCounts.get(e.ip_hash)} from this source / 24h</span></>}
+          </td>
+          <td class="wrap-text">
+            <strong>{e.requirement}</strong>
+            <details class="ad-details"><summary class="small">Message ({String(e.message).length} chars)</summary><div class="small">{e.message}</div>{e.response_text && <div class="small mt-1"><em>Member reply:</em> {e.response_text}</div>}</details>
+          </td>
+          <td><span class={`tag ${tag(e.status)}`}>{e.status}</span>{e.shared_contact ? <div class="small muted">contact shared</div> : null}</td>
+          <td>
+            <div class="ad-actions">
+              {e.status !== "spam" ? (
+                <form method="post" action="/api/admin/enquiries" class="ad-inline">
+                  <input type="hidden" name="id" value={e.id} /><input type="hidden" name="status" value="spam" /><input type="hidden" name="_back" value={back} />
+                  <button class="btn btn-outline btn-xs" type="submit">Mark spam</button>
+                </form>
+              ) : (
+                <form method="post" action="/api/admin/enquiries" class="ad-inline">
+                  <input type="hidden" name="id" value={e.id} /><input type="hidden" name="status" value="new" /><input type="hidden" name="_back" value={back} />
+                  <button class="btn btn-outline btn-xs" type="submit">Not spam</button>
+                </form>
+              )}
+              {!["closed", "spam"].includes(e.status) && (
+                <form method="post" action="/api/admin/enquiries" class="ad-inline">
+                  <input type="hidden" name="id" value={e.id} /><input type="hidden" name="status" value="closed" /><input type="hidden" name="_back" value={back} />
+                  <button class="btn btn-ghost btn-xs" type="submit">Close</button>
+                </form>
+              )}
+            </div>
+          </td>
+        </tr>
+      ))}
+      {!rows.length && <tr><td colspan="6" class="ad-empty">No enquiries.</td></tr>}
+    </tbody>
+  </table></div>
+  <div class="ad-pager">
+    {page > 1 && <a class="btn btn-outline btn-xs" href={pageQs(page - 1)}>Previous</a>}
+    <span class="muted">Page {page} of {pages}</span>
+    {page < pages && <a class="btn btn-outline btn-xs" href={pageQs(page + 1)}>Next</a>}
+  </div>
+  <p class="hint">Highlighted rows come from a source (hashed IP) that sent more than three enquiries in the last 24 hours. Marking spam hides the enquiry from the member's inbox where the inbox filters on status.</p>
+</Admin>

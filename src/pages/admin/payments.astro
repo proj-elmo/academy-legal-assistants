@@ -77,26 +77,26 @@ const payTag = (s: string) => (s === "paid" ? "tag-ok" : s === "failed" || s ===
 
   {tab === "payments" && (
     <div class="ad-table-wrap"><table class="ad-table">
-      <thead><tr><th>Date</th><th>Customer</th><th>Kind</th><th class="num">Amount</th><th class="num">Refunded</th><th>Status</th><th>Provider</th><th>Reference</th><th>Action</th></tr></thead>
+      <thead><tr><th>Date</th><th>Customer</th><th>Kind</th><th class="num">Amount</th><th class="num">Refunded</th><th>Status</th><th>Action</th><th>Provider</th><th>Reference</th></tr></thead>
       <tbody>
         {rows.map((p) => (
           <tr>
             <td class="nowrap">{fmtDateTime(p.created_at)}</td>
-            <td>{p.user_id ? <a href={`/admin/users/${p.user_id}`}>{p.email ?? p.user_id}</a> : "—"}</td>
-            <td>{p.kind}{p.plan ? ` · ${p.plan}` : ""}</td>
+            <td class="clip" title={p.email ?? ""}>{p.user_id ? <a href={`/admin/users/${p.user_id}`}>{p.email ?? p.user_id}</a> : "—"}</td>
+            <td class="nowrap">{p.kind}{p.plan ? ` · ${p.plan}` : ""}</td>
             <td class="num">{fmtMoney(p.amount_pence, p.currency)}</td>
             <td class="num">{p.refunded_pence ? fmtMoney(p.refunded_pence, p.currency) : "—"}</td>
             <td><span class={`tag ${payTag(p.status)}`}>{p.status}</span></td>
-            <td>{p.provider}</td>
-            <td class="mono clip" title={p.provider_ref ?? ""}>{p.provider_ref ?? "—"}</td>
             <td>
-              {["paid", "partially_refunded"].includes(p.status) ? (
+              {["paid", "partially_refunded"].includes(p.status) && p.amount_pence > 0 ? (
                 <form method="post" action="/api/admin/payments" class="ad-inline" data-confirm={`Refund ${fmtMoney(p.amount_pence, p.currency)} in full to ${p.email ?? "this customer"}?${p.kind === "enrolment" ? " Their enrolment will be marked refunded." : ""}${p.provider === "stripe" ? " This issues a real Stripe refund." : ""}`}>
                   <input type="hidden" name="action" value="refund" /><input type="hidden" name="payment_id" value={p.id} /><input type="hidden" name="_back" value={back} />
                   <button class="btn btn-outline btn-xs" type="submit">Refund</button>
                 </form>
               ) : <span class="muted">—</span>}
             </td>
+            <td>{p.provider}</td>
+            <td class="mono clip" style="max-width:16ch" title={p.provider_ref ?? ""}>{p.provider_ref ?? "—"}</td>
           </tr>
         ))}
         {!rows.length && <tr><td colspan="9" class="ad-empty">No payments.</td></tr>}
@@ -110,7 +110,7 @@ const payTag = (s: string) => (s === "paid" ? "tag-ok" : s === "failed" || s ===
       <tbody>
         {rows.map((s) => (
           <tr>
-            <td><a href={`/admin/users/${s.user_id}`}>{s.email ?? s.user_id}</a></td>
+            <td class="clip" title={s.email ?? ""}><a href={`/admin/users/${s.user_id}`}>{s.email ?? s.user_id}</a></td>
             <td>{s.plan}</td>
             <td><span class={`tag ${subTag(s.status)}`}>{s.status}</span></td>
             <td class="num">{fmtMoney(s.amount_pence)}</td>

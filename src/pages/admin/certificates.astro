@@ -1,0 +1,97 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { fmtShort, DAY_MS } from "~/lib/server/time";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const sp = Astro.url.searchParams;
+const status = ["valid", "revoked"].includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const ver = sp.get("ver") ?? "";
+const q = (sp.get("q") ?? "").trim().slice(0, 120);
+const now = Date.now();
+const w: string[] = ["1=1"]; const p: unknown[] = [];
+if (status) { w.push("c.status = ?"); p.push(status); }
+if (q) { w.push("(c.credential_id LIKE ? OR c.holder_name LIKE ? OR u.email LIKE ?)"); p.push(`%${q}%`, `%${q}%`, `%${q}%`); }
+if (ver === "current") { w.push("v.valid_until > ?"); p.push(now); }
+if (ver === "lapsed") { w.push("v.valid_until IS NOT NULL AND v.valid_until <= ?"); p.push(now); }
+if (ver === "never") w.push("v.valid_until IS NULL");
+const rows = await all<Record<string, any>>(
+  `SELECT c.*, u.email, v.valid_until, v.last_revalidated_at, pr.tier,
+     (SELECT status FROM subscriptions sb WHERE sb.user_id = c.user_id ORDER BY sb.updated_at DESC LIMIT 1) AS sub_status
+   FROM certificates c LEFT JOIN users u ON u.id = c.user_id LEFT JOIN verifications v ON v.user_id = c.user_id LEFT JOIN profiles pr ON pr.user_id = c.user_id
+   WHERE ${w.join(" AND ")} ORDER BY c.issued_at DESC LIMIT 500`,
+  ...p,
+);
+const windowMs = s.revalidation.windowDays * DAY_MS;
+const upcoming = await all<Record<string, any>>(
+  `SELECT v.user_id, v.valid_until, v.last_revalidated_at, c.credential_id, c.holder_name, u.email
+   FROM verifications v JOIN certificates c ON c.user_id = v.user_id AND c.status = 'valid' LEFT JOIN users u ON u.id = v.user_id
+   WHERE v.valid_until BETWEEN ? AND ? ORDER BY v.valid_until ASC LIMIT 200`,
+  now - 30 * DAY_MS, now + windowMs,
+);
+const verState = (r: Record<string, any>) => (!r.valid_until ? ["never verified", "tag-muted"] : r.valid_until > now ? ["current", "tag-ok"] : ["lapsed", "tag-warn"]);
+const back = Astro.url.pathname + Astro.url.search;
+---
+<Admin title="Certificates">
+  <div class="ad-head">
+    <div><h1>Certificates</h1><p>{num(rows.length)} shown. Certification is permanent unless revoked; active verification depends on subscription and annual revalidation.</p></div>
+    <a class="btn btn-outline btn-sm" href="/api/admin/export/certificates">Export CSV</a>
+  </div>
+
+  <section class="ad-card mb-1">
+    <div class="ad-card-head"><h2>Upcoming and recently lapsed revalidations</h2><span class="small muted">window: {s.revalidation.windowDays} days ahead, 30 days back</span></div>
+    <div class="ad-table-wrap" style="max-height:18rem"><table class="ad-table">
+      <thead><tr><th>Holder</th><th>Credential</th><th>Verification until</th><th>Days</th><th>Last revalidated</th></tr></thead>
+      <tbody>
+        {upcoming.map((r) => { const d = Math.ceil((r.valid_until - now) / DAY_MS); return (
+          <tr class={d < 0 ? "hl" : ""}>
+            <td><a href={`/admin/users/${r.user_id}`}>{r.holder_name}</a> <span class="small muted">{r.email}</span></td>
+            <td class="mono">{r.credential_id}</td><td class="nowrap">{fmtShort(r.valid_until)}</td>
+            <td class={`ad-clock ${d < 0 ? "bad" : d <= 14 ? "warn" : "ok"}`}>{d < 0 ? `${-d} overdue` : `${d}`}</td>
+            <td class="nowrap">{fmtShort(r.last_revalidated_at)}</td>
+          </tr>
+        ); })}
+        {!upcoming.length && <tr><td colspan="5" class="ad-empty">No revalidations due in the window.</td></tr>}
+      </tbody>
+    </table></div>
+  </section>
+
+  <form class="ad-filters" method="get">
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Credential id, holder or email" /></div>
+    <div class="f"><label for="status">Certificate</label><select id="status" name="status"><option value="">Any</option><option value="valid" selected={status === "valid"}>valid</option><option value="revoked" selected={status === "revoked"}>revoked</option></select></div>
+    <div class="f"><label for="ver">Verification</label><select id="ver" name="ver"><option value="">Any</option>{[["current", "current"], ["lapsed", "lapsed"], ["never", "never verified"]].map(([v, l]) => <option value={v} selected={ver === v}>{l}</option>)}</select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+  </form>
+  <div class="ad-table-wrap"><table class="ad-table">
+    <thead><tr><th>Credential</th><th>Holder</th><th>Issued</th><th class="num">Exam</th><th>Status</th><th>Verification</th><th>Subscription</th><th>Tier</th><th>Public check</th><th>Action</th></tr></thead>
+    <tbody>
+      {rows.map((c) => { const [vl, vc] = verState(c); return (
+        <tr class={c.status === "revoked" ? "dim" : ""}>
+          <td class="mono nowrap">{c.credential_id}</td>
+          <td><a href={`/admin/users/${c.user_id}`}>{c.holder_name}</a><br /><span class="small muted">{c.email}</span></td>
+          <td class="nowrap">{fmtShort(c.issued_at)}</td>
+          <td class="num">{c.exam_score === null ? "—" : `${Math.round(c.exam_score * 100)}%`}</td>
+          <td>{c.status === "valid" ? <span class="tag tag-ok">valid</span> : <span class="tag tag-bad" title={c.revoked_reason ?? ""}>revoked</span>}{c.status === "revoked" && <div class="small muted">{fmtShort(c.revoked_at)} · {c.revoked_reason}</div>}</td>
+          <td><span class={`tag ${vc}`}>{vl}</span>{c.valid_until && <div class="small muted">until {fmtShort(c.valid_until)}</div>}</td>
+          <td>{c.sub_status ?? "—"}</td>
+          <td>{c.tier ?? "—"}</td>
+          <td><a class="small" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Verify page</a></td>
+          <td>
+            <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={c.status === "valid" ? `Revoke ${c.credential_id}? Public verification will show it as revoked.` : `Reinstate ${c.credential_id}?`}>
+              <input type="hidden" name="credential_id" value={c.credential_id} /><input type="hidden" name="_back" value={back} />
+              <input type="hidden" name="action" value={c.status === "valid" ? "revoke" : "reinstate"} />
+              {c.status === "valid" && <><label class="sr-only" for={`r-${c.credential_id}`}>Reason</label><input id={`r-${c.credential_id}`} name="reason" type="text" required maxlength="300" placeholder="Reason" style="width:9rem" /></>}
+              <button class={`btn btn-xs ${c.status === "valid" ? "btn-danger" : "btn-outline"}`} type="submit">{c.status === "valid" ? "Revoke" : "Reinstate"}</button>
+            </form>
+          </td>
+        </tr>
+      ); })}
+      {!rows.length && <tr><td colspan="10" class="ad-empty">No certificates match.</td></tr>}
+    </tbody>
+  </table></div>
+</Admin>

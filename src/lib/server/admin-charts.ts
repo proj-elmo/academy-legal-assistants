@@ -7,11 +7,14 @@ import { escapeHtml } from "./security";
 
 const C = { bar: "#2a4a3d", barAlt: "#b5933f", grid: "#e2dccd", axis: "#5a6360", line: "#14261f", fill: "rgba(42,74,61,0.12)" };
 
-function niceMax(v: number): number {
-  if (v <= 0) return 1;
-  const p = Math.pow(10, Math.floor(Math.log10(v)));
-  const n = v / p;
-  return (n <= 1 ? 1 : n <= 2 ? 2 : n <= 5 ? 5 : 10) * p;
+/** Axis maximum with four "nice" steps (1, 2, 2.5, 5 × 10^k); integer series use whole steps. */
+function niceMax(v: number, integer = true): number {
+  const raw = Math.max(v, integer ? 4 : 1e-9) / 4;
+  const p = Math.pow(10, Math.floor(Math.log10(raw)));
+  const n = raw / p;
+  let step = (n <= 1 ? 1 : n <= 2 ? 2 : n <= 2.5 ? 2.5 : n <= 5 ? 5 : 10) * p;
+  if (integer) step = Math.max(1, Math.ceil(step));
+  return step * 4;
 }
 
 const shortDay = (d: string) => {
@@ -19,13 +22,13 @@ const shortDay = (d: string) => {
   return `${Number(day)} ${["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"][Number(m) - 1]}`;
 };
 
-export interface ChartOpts { width?: number; height?: number; title: string; format?: (n: number) => string; color?: string }
+export interface ChartOpts { width?: number; height?: number; title: string; format?: (n: number) => string; color?: string; integer?: boolean }
 
 /** Daily bar chart with gridlines, first/last day labels and per-bar <title> tooltips. */
 export function barChart(days: string[], values: number[], o: ChartOpts): string {
   const W = o.width ?? 560, H = o.height ?? 160, L = 44, R = 8, T = 10, B = 22;
   const fmt = o.format ?? ((n: number) => String(n));
-  const max = niceMax(Math.max(0, ...values));
+  const max = niceMax(Math.max(0, ...values), o.integer ?? true);
   const iw = W - L - R, ih = H - T - B;
   const bw = values.length ? iw / values.length : iw;
   const gap = bw > 6 ? Math.min(2, bw * 0.2) : 0;
@@ -51,7 +54,7 @@ export function barChart(days: string[], values: number[], o: ChartOpts): string
 export function lineChart(days: string[], values: number[], o: ChartOpts): string {
   const W = o.width ?? 560, H = o.height ?? 160, L = 44, R = 8, T = 10, B = 22;
   const fmt = o.format ?? ((n: number) => String(n));
-  const max = niceMax(Math.max(0, ...values));
+  const max = niceMax(Math.max(0, ...values), o.integer ?? true);
   const iw = W - L - R, ih = H - T - B;
   const step = values.length > 1 ? iw / (values.length - 1) : 0;
   const pts = values.map((v, i) => [L + i * step, T + ih - (max ? (ih * v) / max : 0)] as const);
@@ -72,7 +75,7 @@ export function lineChart(days: string[], values: number[], o: ChartOpts): strin
 /** Tiny sparkline for KPI tiles. */
 export function sparkline(values: number[], w = 120, h = 28): string {
   if (!values.length) return "";
-  const max = Math.max(1, ...values);
+  const max = Math.max(1e-9, ...values);
   const step = values.length > 1 ? w / (values.length - 1) : 0;
   const d = values.map((v, i) => `${i ? "L" : "M"}${(i * step).toFixed(1)} ${(h - 2 - ((h - 4) * v) / max).toFixed(1)}`).join(" ");
   return `<svg class="ad-spark" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" aria-hidden="true" focusable="false"><path d="${d}" fill="none" stroke="${C.barAlt}" stroke-width="1.5"/></svg>`;

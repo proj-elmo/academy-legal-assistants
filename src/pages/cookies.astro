@@ -1,0 +1,65 @@
+---
+import LegalPage from "~/components/marketing/LegalPage.astro";
+const sections: [string, string][] = [
+  ["summary", "In short"],
+  ["list", "The cookies we set"],
+  ["storage", "Browser storage"],
+  ["third", "Third parties"],
+  ["choices", "Your choices"],
+];
+---
+<LegalPage
+  title="Cookie policy"
+  description="Exactly which cookies the Academy of Legal Assistants sets, why, and for how long: ala_session, ala_consent, ala_vid (analytics, only with consent) and ala_flash. No advertising cookies."
+  h1="Cookie policy"
+  lede="We use a very small number of first-party cookies. Here is every one of them."
+  updated="16 December 2026"
+  sections={sections}
+  motif="ledger"
+>
+  <section id="summary">
+    <h2>In short</h2>
+    <ul>
+      <li>We set three essential cookies that make the site work, and one optional analytics cookie that we set only if you allow it.</li>
+      <li>All our cookies are first-party: they are set by academyoflegalassistants.com and read only by us.</li>
+      <li>We do not use advertising, social media or cross-site tracking cookies.</li>
+      <li>Stripe sets its own cookies on its own checkout pages when you pay.</li>
+    </ul>
+  </section>
+
+  <section id="list">
+    <h2>The cookies we set</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Name</th><th scope="col">Purpose</th><th scope="col">Type</th><th scope="col">Duration</th></tr></thead>
+        <tbody>
+          <tr><td><code>ala_session</code></td><td>Keeps you signed in. Contains a random token; the matching record on our server identifies your account.</td><td>Essential</td><td>30 days, or until you sign out</td></tr>
+          <tr><td><code>ala_consent</code></td><td>Remembers your cookie choice (“analytics” or “essential”) so we do not ask again on every page.</td><td>Essential</td><td>180 days</td></tr>
+          <tr><td><code>ala_flash</code></td><td>Carries a one-off confirmation or error message to the next page you see, then is deleted.</td><td>Essential</td><td>60 seconds at most</td></tr>
+          <tr><td><code>ala_vid</code></td><td>A random visitor identifier that lets us count returning visitors and understand which pages are useful. Set <strong>only if you choose “Allow analytics”</strong>, and deleted if you later choose “Essential only”. Used only by us; never shared or used for advertising.</td><td>Analytics (optional)</td><td>12 months</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>If you do not allow analytics, we still count page views, but without any cookie: each visit is linked only to a one-way hash of your IP address and browser details combined with a secret that changes every day, so visits cannot be linked across days and the hash cannot be reversed to identify you.</p>
+  </section>
+
+  <section id="storage">
+    <h2>Browser storage</h2>
+    <p>While you take an assessment or work through a simulation, the platform uses your browser's local storage to remember small things on your own device — such as which questions you have flagged for review, which simulated emails you have opened and your position in the paper — so that a page refresh does not lose them. This information is not sent to us for tracking and is cleared when you submit.</p>
+  </section>
+
+  <section id="third">
+    <h2>Third parties</h2>
+    <h3>Stripe (payments)</h3>
+    <p>When you buy certification or Active Verification, you are taken to a secure checkout page hosted by Stripe. Stripe sets its own cookies on its own domain, which are needed to process payment and prevent fraud. They are governed by Stripe's cookie and privacy policies, not this one. Stripe does not set cookies on our pages.</p>
+    <h3>Cloudflare Turnstile (forms)</h3>
+    <p>Some forms, such as registration and contact, may use Cloudflare Turnstile to check that a person rather than a bot is submitting them. Turnstile processes information about your browser for that purpose only. It is part of keeping the service secure and is not used for analytics or advertising.</p>
+  </section>
+
+  <section id="choices">
+    <h2>Your choices</h2>
+    <p>You can change your mind at any time using <strong>Cookie settings</strong> at the foot of every page. Choosing “Essential only” deletes the analytics cookie.</p>
+    <p>You can also block or delete cookies in your browser settings. If you block essential cookies, you will not be able to sign in.</p>
+    <p>For more about how we handle personal data, see our <a href="/privacy">privacy notice</a>.</p>
+  </section>
+</LegalPage>

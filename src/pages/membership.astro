@@ -1,0 +1,89 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import "~/styles/marketing.css";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+const s = await getSettings();
+const r = s.revalidation;
+const cur = s.pricing.currency;
+const monthly = fmtMoney(s.pricing.monthlyPence, cur);
+const annual = fmtMoney(s.pricing.annualPence, cur);
+const saving = s.pricing.monthlyPence * 12 - s.pricing.annualPence;
+const user = Astro.locals.user;
+---
+<Base
+  title="ALA Active Verification"
+  description={`Active Verification for ALA Certified Legal Assistants: annual revalidation, the Active Verification badge and priority directory placement. ${monthly} a month or ${annual} a year.`}
+>
+  <PageHead
+    eyebrow="Membership"
+    title="ALA Active Verification"
+    lede="Certification shows what you knew when you qualified. Active Verification shows that your knowledge has been checked again this year — and tells employers so, publicly."
+    crumbs={[["", "Membership"]]}
+    motif="arches"
+  >
+    <p class="mk-head-meta"><span><strong>{monthly}</strong> a month</span><span>or <strong>{annual}</strong> a year</span><span>For certified holders</span></p>
+    <div class="btn-row mt-2">
+      {user ? <a class="btn btn-lg" href="/membership/manage"><span class="arrow">Manage Active Verification</span></a> : <a class="btn btn-lg" href="/login?next=/membership/manage"><span class="arrow">Sign in to subscribe</span></a>}
+      <a class="btn btn-outline btn-lg" href="/qualification">Not certified yet?</a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="adds-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="adds-h">What Active Verification adds.</h2>
+        <p>Available to holders of the ALA Certified Legal Assistant credential. It adds to your certification; it does not replace it.</p>
+      </div>
+      <ol class="mk-rows">
+        <li><span class="n">i.</span><h3>Annual revalidation</h3><p>Once a year you take a short revalidation check — {r.questionCount} questions in {r.minutes} minutes, pass mark {r.passPercent}% — covering current practice across the programme — and reaffirm your commitment to the <a href="/code-of-conduct">code of conduct</a>. It opens {r.windowDays} days before your verification is due to lapse.</p></li>
+        <li><span class="n">ii.</span><h3>The Active Verification badge</h3><p>A distinct gold badge on your directory profile and verification page, and a badge image you can use in your email signature, showing that your verification is current.</p></li>
+        <li><span class="n">iii.</span><h3>Your revalidation date, shown publicly</h3><p>Employers can see when your knowledge was last revalidated, on your profile and when they check your credential ID.</p></li>
+        <li><span class="n">iv.</span><h3>Priority directory placement</h3><p>Actively verified profiles appear ahead of others in directory search results.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="ind-h">
+    <div class="wrap split split-top">
+      <div>
+        <h2 id="ind-h">Three independent facts.</h2>
+        <p>We keep your certification, your subscription and your annual verification separate, so the public record is always accurate:</p>
+        <ul class="mk-rows" style="margin-top:1.5rem">
+          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Certified</h3><p>You passed the programme. This does not lapse if you never subscribe or later cancel.</p></li>
+          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Subscribed</h3><p>Your Active Verification subscription is paid up.</p></li>
+          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Verified this year</h3><p>You have passed revalidation within the last twelve months.</p></li>
+        </ul>
+        <p class="mt-1">The Active Verification badge is shown only when all three are true. If any one stops being true, the badge is withdrawn and your profile returns to showing your certification alone.</p>
+      </div>
+      <div>
+        <h3>Renewal and lapses</h3>
+        <p>Your verification is valid for a year from each successful revalidation. You can revalidate during the {r.windowDays}-day window before it is due, and if you do not pass first time you can revise and try again.</p>
+        <p>If a subscription payment fails, the badge stays visible for a grace period of {r.pastDueGraceDays} days while the payment is retried. After that it is hidden until payment succeeds.</p>
+        <h3 class="mt-2">Cancelling</h3>
+        <p>You can cancel at any time from your account. Cancellation takes effect at the end of the period you have paid for; the badge remains until then. Your certification is unaffected. See our <a href="/refunds">refunds and cancellation policy</a>.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 id="price-h">Price.</h2>
+      <div class="mk-sched-wrap">
+        <table class="mk-sched stack-sm" style="max-width:760px">
+          <thead><tr><th scope="col">Plan</th><th scope="col">Billing</th><th scope="col" class="num">Price</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Monthly</th><td>Renews each month until cancelled</td><td class="num"><span class="amt">{monthly}</span></td></tr>
+            <tr><th scope="row">Annual</th><td>Renews each year until cancelled{saving > 0 && <><br /><span class="small muted">{fmtMoney(saving, cur)} less than twelve monthly payments</span></>}</td><td class="num"><span class="amt">{annual}</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mk-aside-note">Payments are taken securely by Stripe. Active Verification is optional; it is not required to hold or use your certification.</p>
+    </div>
+  </section>
+
+  <ClosingCta eyebrow="For employers" title="Check whether a verification is current." text="Enter a credential ID to see its status and, where the holder subscribes, the date of their last revalidation." primary={["/verify", "Verify a certificate"]} secondary={["/directory", "Search the directory"]} />
+</Base>

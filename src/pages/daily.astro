@@ -1,0 +1,85 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { dailyState } from "~/lib/server/engagement";
+import { XP } from "~/lib/server/learning";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const s = await dailyState(u.id);
+const t = s.today;
+const data = JSON.stringify({ question: t && !t.result ? t.question : null }).replace(/</g, "\\u003c");
+const dateLine = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", weekday: "long", day: "numeric", month: "long" }).format(new Date());
+const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "short", day: "numeric", month: "short" });
+---
+<App title="Daily challenge">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">{dateLine}</p>
+      <h1>Daily challenge</h1>
+      <p>One realistic workplace scenario a day. Read it carefully — you have one attempt, and the explanation follows. Taking part earns +{XP.daily} XP, with +{XP.dailyCorrect} more for the best answer.</p>
+    </div>
+  </header>
+
+  <div class="en-grid en-g-main" data-daily>
+    <div>
+      {t ? (
+        <section class="en-q" aria-labelledby="dc-title">
+          <div class="en-q-meta"><span>{t.competency}</span>{t.result ? <span class={`tag ${t.result.correct ? "tag-ok" : "tag-bad"}`}>{t.result.correct ? "Answered well" : "Answered"}</span> : <span>One attempt</span>}</div>
+          <h2 id="dc-title" class="en-h2">{t.title}</h2>
+          <p class="en-scenario">{t.scenario}</p>
+          {t.result ? (
+            <>
+              <p class="en-q-stem">{t.question.stem}</p>
+              <div class={`en-feedback ${t.result.correct ? "ok" : "bad"}`}>
+                <h3>{t.result.correct ? "You chose the best response" : "Not the best response"}</h3>
+                <p><strong>Best answer:</strong></p>
+                <ul>{t.result.answerText.map((a) => <li>{a}</li>)}</ul>
+                <p>{t.result.explanation}</p>
+              </div>
+            </>
+          ) : (
+            <div data-q><noscript><p class="notice notice-warn">The daily challenge needs JavaScript.</p></noscript></div>
+          )}
+        </section>
+      ) : (
+        <section class="en-card"><p class="muted">There is no challenge scheduled today.</p></section>
+      )}
+
+      {s.yesterday && (
+        <section class="en-card en-section" aria-labelledby="y-h">
+          <div class="en-card-head"><span class="en-label" id="y-h">Yesterday's challenge</span>{s.yesterday.attempted ? <span class={`tag ${s.yesterday.correct ? "tag-ok" : "tag-muted"}`}>{s.yesterday.correct ? "You answered well" : "You took part"}</span> : <span class="tag tag-muted">Missed</span>}</div>
+          <h3>{s.yesterday.title}</h3>
+          <details class="en-more"><summary>Read the scenario and explanation</summary>
+            <p class="en-scenario" style="margin-top:.6rem">{s.yesterday.scenario}</p>
+            <p><strong>{s.yesterday.stem}</strong></p>
+            <p><strong>Best answer:</strong> {s.yesterday.answerText.join("; ")}</p>
+            <p>{s.yesterday.explanation}</p>
+          </details>
+        </section>
+      )}
+    </div>
+
+    <aside class="en-grid" style="align-content:start">
+      <section class="en-card">
+        <span class="en-label">Next challenge in</span>
+        <div class="en-countdown" data-countdown data-ms={s.nextInMs}>--:--:--</div>
+        <p class="small muted" style="margin:.3rem 0 0">A new scenario appears at midnight UK time.</p>
+      </section>
+      <section class="en-card">
+        <div class="en-card-head"><span class="en-label">Last 14 days</span><span class="small muted">Streak {s.streak}</span></div>
+        <div class="en-hist" role="img" aria-label={`Daily challenges in the last 14 days: ${s.history.filter((h) => h.state === "correct" || h.state === "incorrect").length} taken`}>
+          {s.history.map((h) => <i class={h.state} data-today-dot={h.state === "today" ? "" : undefined} title={`${dayFmt.format(new Date(`${h.day}T12:00:00Z`))}: ${h.state === "correct" ? "best answer" : h.state === "incorrect" ? "taken" : h.state === "today" ? "today" : "not taken"}`}></i>)}
+        </div>
+        <p class="small muted" style="margin:.8rem 0 0">{s.total} challenge{s.total === 1 ? "" : "s"} taken · {s.totalCorrect} best answer{s.totalCorrect === 1 ? "" : "s"}</p>
+        <div class="en-legend" style="margin-top:.6rem"><span><i style="background:var(--green-700)"></i>Best answer</span><span><i style="background:#c9a38f"></i>Taken</span></div>
+      </section>
+      <section class="en-card en-card-quiet">
+        <p class="small muted" style="margin:0">Daily scenarios are practice only — they never count towards graded assessments. Missed a day? Any learning activity keeps your streak, and a streak freeze covers a single missed day.</p>
+      </section>
+    </aside>
+  </div>
+  <script type="application/json" id="daily-data" set:html={data}></script>
+  <script>import "~/scripts/engage/daily.ts";</script>
+</App>

@@ -1,0 +1,74 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { FLASHCARD_SESSION_MIN, NEW_CARDS_PER_DAY, availableDecks, flashcardOverview, flashcardQueue } from "~/lib/server/engagement";
+import { XP } from "~/lib/server/learning";
+import { moduleById } from "~/lib/content";
+import { fmtDateTime } from "~/lib/server/time";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const { enrolled, moduleIds } = await availableDecks(u.id);
+const only = Astro.url.searchParams.get("module") ?? undefined;
+const deck = only && moduleIds.includes(only) ? moduleById(only) : null;
+const [ov, q] = await Promise.all([flashcardOverview(u.id, moduleIds), flashcardQueue(u.id, moduleIds, deck?.id)]);
+const totalDue = ov.modules.reduce((a, m) => a + m.due, 0);
+const data = JSON.stringify({ cards: q.cards, sessionMin: FLASHCARD_SESSION_MIN, xpSession: XP.flashcardSession, reviewedToday: ov.reviewed }).replace(/</g, "\\u003c");
+const nDue = q.cards.filter((c) => !c.isNew).length;
+const nNew = q.cards.length - nDue;
+---
+<App title="Flashcards">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Spaced repetition</p>
+      <h1>{deck ? `Module ${deck.number} flashcards` : "Flashcards"}</h1>
+      <p>Recall the answer before you turn the card, then grade yourself honestly. Cards you find hard come back sooner; cards you know well wait longer.</p>
+    </div>
+    {deck && <a class="btn btn-ghost btn-sm" href="/flashcards">All decks</a>}
+  </header>
+
+  <div data-flashcards>
+    <section class="en-card en-fc-stage" data-intro style="max-width:720px;margin-inline:0">
+      <div class="row" style="gap:2rem;align-items:flex-end">
+        <div><span class="en-num">{nDue}</span><div class="small muted">due for review</div></div>
+        <div><span class="en-num">{nNew}</span><div class="small muted">new today (limit {NEW_CARDS_PER_DAY})</div></div>
+        <div><span class="en-num">{ov.reviewed}</span><div class="small muted">reviewed today</div></div>
+      </div>
+      {q.cards.length ? (
+        <>
+          <div class="btn-row" style="margin-top:1.25rem"><button class="btn" type="button" data-start>Start session ({q.cards.length} card{q.cards.length === 1 ? "" : "s"})</button></div>
+          <p class="small muted" style="margin:.9rem 0 0">Keyboard: <kbd>Space</kbd> turns the card, <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy. Review {FLASHCARD_SESSION_MIN} cards in a day for +{XP.flashcardSession} XP (once daily).</p>
+        </>
+      ) : (
+        <p class="muted" style="margin:1rem 0 0">
+          {moduleIds.length === 0 ? "Flashcard decks unlock with the modules you study." : q.freshTotal && !q.newLeft ? `You have introduced today's ${NEW_CARDS_PER_DAY} new cards. ` : "You are up to date. "}
+          {ov.nextDueAt && <>Next card due {fmtDateTime(ov.nextDueAt)}.</>}
+        </p>
+      )}
+    </section>
+    <div class="en-fc-stage" data-stage hidden style="margin-inline:0"></div>
+  </div>
+
+  {!deck && (
+    <section class="en-section" aria-labelledby="decks-h" data-decks>
+      <h2 id="decks-h" class="en-h2">Decks</h2>
+      {ov.modules.length ? (
+        <div class="en-decks">
+          {ov.modules.map((m) => (
+            <a class="en-deck" href={`/flashcards?module=${m.id}`}>
+              <span class="n">Module {m.number}</span>
+              <strong>{m.title}</strong>
+              <span class="c"><span><b>{m.due}</b> due</span><span><b>{m.fresh}</b> new</span><span><b>{m.learned}</b>/{m.total} learned</span></span>
+              <div class="progress" aria-hidden="true"><span style={`width:${Math.round((m.learned / Math.max(1, m.total)) * 100)}%`}></span></div>
+            </a>
+          ))}
+        </div>
+      ) : <p class="muted">No decks are available yet.</p>}
+      {!enrolled && <p class="small muted mt-1">Preview decks are available to every account. <a href="/checkout/enrol">Enrol</a> to unlock flashcards for every module as you progress.</p>}
+      {totalDue > 0 && <p class="small muted">“Learned” means a card's review interval has reached a week or more.</p>}
+    </section>
+  )}
+  <script type="application/json" id="flashcard-data" set:html={data}></script>
+  <script>import "~/scripts/engage/flashcards.ts";</script>
+</App>

@@ -1,0 +1,86 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { leaderboard } from "~/lib/server/learning";
+import { suggestedPseudonym } from "~/lib/server/engagement";
+import { all } from "~/lib/server/db";
+import { londonDay, weekStart } from "~/lib/server/time";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const scope = Astro.url.searchParams.get("scope") === "all" ? "all" : "week";
+const rows = await leaderboard(scope);
+const optedIn = u.leaderboard_opt_in === 1;
+const pseudo = u.pseudonym ?? suggestedPseudonym(u.id);
+const meIdx = rows.findIndex((r) => r.user_id === u.id);
+// The learner's own XP for the period (shown even when outside the top 25 or opted out).
+const since = scope === "week" ? Date.parse(`${weekStart(londonDay())}T00:00:00Z`) : 0;
+const mine = (await all<{ x: number }>("SELECT COALESCE(SUM(amount), 0) AS x FROM xp_events WHERE user_id = ? AND created_at >= ?", u.id, since))[0]?.x ?? 0;
+---
+<App title="Leaderboard">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Optional · pseudonymous</p>
+      <h1>Leaderboard</h1>
+      <p>A friendly view of XP among learners who have chosen to take part. It shows pseudonyms only — never names, emails or employers — and has no bearing on assessment or certification.</p>
+    </div>
+    <nav class="en-tabs" aria-label="Period">
+      <a href="/leaderboard" aria-current={scope === "week" ? "page" : undefined}>This week</a>
+      <a href="/leaderboard?scope=all" aria-current={scope === "all" ? "page" : undefined}>All time</a>
+    </nav>
+  </header>
+
+  <div class="en-grid en-g-main" style="align-items:start">
+    <section class="en-card" aria-labelledby="lb-h">
+      <h2 id="lb-h" class="sr-only">{scope === "week" ? "This week" : "All time"}</h2>
+      {rows.length ? (
+        <table class="en-lb">
+          <thead><tr><th scope="col">Rank</th><th scope="col">Learner</th><th scope="col" class="x">XP</th></tr></thead>
+          <tbody>
+            {rows.map((r, i) => (
+              <tr class={r.user_id === u.id ? "me" : undefined}>
+                <td class="r">{i + 1}</td>
+                <td>{r.pseudonym}{r.user_id === u.id && <span class="small muted"> (you)</span>}</td>
+                <td class="x">{Number(r.xp).toLocaleString("en-GB")}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : <p class="muted">No one has XP on the leaderboard {scope === "week" ? "this week" : "yet"}.</p>}
+      {scope === "week" && <p class="small muted" style="margin:1rem 0 0">The weekly board resets each Monday (UK time).</p>}
+    </section>
+
+    <aside class="en-grid" style="align-content:start">
+      <section class="en-card" aria-labelledby="you-h">
+        <span class="en-label" id="you-h">You</span>
+        <p style="margin:.4rem 0 0"><span class="en-num">{mine.toLocaleString("en-GB")}</span> <span class="muted">XP {scope === "week" ? "this week" : "in total"}</span></p>
+        <p class="small muted" style="margin:.4rem 0 0">{optedIn ? (meIdx >= 0 ? `Shown as “${pseudo}”, rank ${meIdx + 1}.` : `Shown as “${pseudo}” once you are in the top 25.`) : "You are not on the leaderboard. Only you can see this figure."}</p>
+      </section>
+
+      <section class="en-card" aria-labelledby="opt-h">
+        <h2 class="en-h2" id="opt-h" style="font-size:1.2rem">{optedIn ? "Your leaderboard settings" : "Take part"}</h2>
+        <form method="post" action="/api/account/preferences" class="stack">
+          <input type="hidden" name="_redirect" value={`/leaderboard${scope === "all" ? "?scope=all" : ""}`} />
+          <div class="field" style="margin:0">
+            <label for="pseudonym">Pseudonym</label>
+            <input id="pseudonym" name="pseudonym" type="text" value={pseudo} minlength="3" maxlength="24" pattern="[A-Za-z0-9_ .\-]{3,24}" required aria-describedby="pseudo-hint" />
+            <p class="hint" id="pseudo-hint">3–24 letters, numbers, spaces, dots or hyphens. Please don't use your real name.</p>
+          </div>
+          <input type="hidden" name="leaderboard_opt_in" value="1" />
+          <button class="btn btn-sm" type="submit">{optedIn ? "Save pseudonym" : "Join the leaderboard"}</button>
+        </form>
+        {optedIn && (
+          <form method="post" action="/api/account/preferences" style="margin-top:.75rem">
+            <input type="hidden" name="_redirect" value="/leaderboard" />
+            <input type="hidden" name="leaderboard_opt_in" value="0" />
+            <button class="linklike small" type="submit">Leave the leaderboard</button>
+          </form>
+        )}
+      </section>
+      <section class="en-card en-card-quiet">
+        <p class="small muted" style="margin:0">XP can only be earned once per lesson, question or activity, and once a day for revision, flashcards and the daily challenge, so the board reflects steady study rather than repetition. You can leave at any time; your XP and progress are unaffected.</p>
+      </section>
+    </aside>
+  </div>
+</App>

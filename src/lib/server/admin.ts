@@ -287,3 +287,23 @@ export function londonMidnight(day = londonDay()): number {
   while (londonDay(ts) !== day) ts += 900_000;
   return ts;
 }
+
+// ------------------------------------------------------------------ email previews
+
+/** Representative sample data covering every placeholder the templates use. */
+export const EMAIL_SAMPLE: Record<string, string | number> = {
+  name: "Alex Example", url: "https://example.com/sample-link", purpose: "login", credential: "ALA-2026-ABCD-EFGH", date: "16 December 2027",
+  amount: "£149.00", category: "general", com: "", contact: "alex@example.com", from: "Sam Sample", message: "Thank you for your enquiry. I would be happy to discuss.",
+  needsRevalidation: "", next: "Module 2 — Working within a law firm", org: "Example LLP", pass: 75, passed: "yes", plan: "annual", reason: "Your membership payment did not complete.",
+  ref: "SR-SAMPLE", requirement: "Temporary cover for a conveyancing team", retake: "", score: 82, title: "Final examination", to: "Alex Example", until: "16 January 2027", validUntil: "16 December 2027",
+};
+
+export function applyEmailOverride(r: { subject: string; html: string; text: string }, ov: { subject?: string; intro?: string } | undefined, esc: (s: string) => string) {
+  const out = { ...r };
+  if (ov?.subject) out.subject = ov.subject;
+  if (ov?.intro) {
+    out.html = out.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 Georgia,serif;color:#1C2321">${esc(ov.intro)}</p>`);
+    out.text = ov.intro + "\n\n" + out.text;
+  }
+  return out;
+}

@@ -3,10 +3,18 @@ import type { DiagramNode } from "~/lib/content/types";
 import Node from "./Node.astro";
 interface Props { nodes: DiagramNode[]; did: string }
 const { nodes, did } = Astro.props;
+const n = nodes.length;
+// Wide layout: a 2n-column grid. Item i's dot spans columns 2i-1..2i; its label spans two
+// items' width (alternating above/below the line), clamped at the ends.
+const cols = 2 * n;
+const span = (i: number) => {
+  const s = Math.max(1, 2 * i - 2), e = Math.min(cols + 1, 2 * i + 2);
+  return `${s} / ${e}`;
+};
 ---
-<ol class="dg-timeline" style={`--n:${nodes.length}`}>
+<ol class="dg-timeline" style={`--cols:${cols};--n:${n}`}>
   {nodes.map((node, i) => (
-    <li class={i % 2 ? "is-below" : "is-above"} style={`--i:${i + 1}`}>
+    <li class={i % 2 ? "is-below" : "is-above"} style={`--dot:${2 * i + 1} / span 2;--lab:${span(i + 1)};--i:${i + 1}`}>
       <span class="dg-dot" aria-hidden="true"></span>
       <Node node={node} did={did} meta />
     </li>

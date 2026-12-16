@@ -127,7 +127,7 @@ export function renderQuestion(q: EQ, uid: string): Rendered {
 
 export async function post<T = any>(url: string, body: unknown): Promise<T> {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" });
-  const j = await r.json().catch(() => ({ ok: false, error: "Unexpected response" }));
+  const j: any = await r.json().catch(() => ({ ok: false, error: "Unexpected response" }));
   if (!r.ok || j.ok === false) throw new Error(j.error || "Something went wrong. Please try again.");
   return j as T;
 }

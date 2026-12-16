@@ -1,0 +1,140 @@
+---
+import LegalPage from "~/components/marketing/LegalPage.astro";
+import { COURSE } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+const s = await getSettings();
+const cur = s.pricing.currency;
+const sections: [string, string][] = [
+  ["who", "About these terms"],
+  ["accounts", "Your account"],
+  ["services", "What we provide"],
+  ["status", "Status of the credential"],
+  ["fees", "Fees and payment"],
+  ["subscriptions", "Active Verification subscriptions"],
+  ["cancellation", "Cancellation and refunds"],
+  ["assessments", "Assessments and integrity"],
+  ["directory", "The directory and enquiries"],
+  ["use", "Acceptable use"],
+  ["content", "Our content"],
+  ["availability", "Availability and changes"],
+  ["liability", "Our responsibility to you"],
+  ["ending", "Suspension and closure"],
+  ["law", "Law, disputes and contact"],
+];
+---
+<LegalPage
+  title="Terms of use"
+  description="The terms that apply when you use the Academy of Legal Assistants website, study the programme, take assessments, buy certification or subscribe to Active Verification."
+  h1="Terms of use"
+  lede="The agreement between you and the Academy of Legal Assistants when you use this website and our services. Please read it before you buy."
+  updated="16 December 2026"
+  sections={sections}
+>
+  <section id="who">
+    <h2>About these terms</h2>
+    <p>These terms apply to your use of academyoflegalassistants.com and the services we provide through it. “We”, “us” and “the Academy” mean the Academy of Legal Assistants, operated by <span class="mk-placeholder">[legal entity name, company number and registered address to be confirmed]</span>. “You” means the person using the site.</p>
+    <p>By creating an account or buying anything from us, you agree to these terms, our <a href="/privacy">privacy notice</a>, our <a href="/refunds">refunds and cancellation policy</a> and, if you are certified, our <a href="/code-of-conduct">code of conduct</a>. If you are a consumer, nothing in these terms affects your statutory rights.</p>
+  </section>
+
+  <section id="accounts">
+    <h2>Your account</h2>
+    <ul>
+      <li>You must give accurate information, including your real full name: it appears on your certificate and verification page.</li>
+      <li>You must be 18 or over to make a purchase.</li>
+      <li>Your account is personal to you. Do not share it, and do not let anyone else study or take assessments in your name.</li>
+      <li>We sign you in with single-use links sent to your email address. Keep access to that email account secure and tell us at once if you think someone else has used your account.</li>
+    </ul>
+  </section>
+
+  <section id="services">
+    <h2>What we provide</h2>
+    <p>A free account gives access to preview lessons and a basic directory listing. Enrolling in the {COURSE.title} programme gives access to the full programme, graded module assessments, certification simulations, the final examination and, if you pass, the {COURSE.designation} credential. Active Verification is an optional subscription for certified holders.</p>
+    <p>What each option includes is described on our <a href="/pricing">pricing</a>, <a href="/qualification">qualification</a> and <a href="/membership">membership</a> pages at the time you buy. The programme is delivered online; there are no physical goods.</p>
+  </section>
+
+  <section id="status">
+    <h2>Status of the credential</h2>
+    <p>The {COURSE.designation} is a private professional credential awarded by the Academy. It is not a regulated qualification, is not accredited by any regulator, and does not entitle the holder to use any protected title or to carry out reserved legal activities or give legal advice. You must not describe it otherwise.</p>
+    <p>Our programme is training material. It is not legal advice and should not be relied on as such, and it does not replace your employer's procedures or your supervising lawyer's instructions.</p>
+  </section>
+
+  <section id="fees">
+    <h2>Fees and payment</h2>
+    <ul>
+      <li>Current fees are shown on our <a href="/pricing">pricing page</a>. At the date above they are: certification {fmtMoney(s.pricing.certificationPence, cur)} (one-off); Active Verification {fmtMoney(s.pricing.monthlyPence, cur)} a month or {fmtMoney(s.pricing.annualPence, cur)} a year.</li>
+      <li>The price you pay is the price shown at checkout when you place your order. If we change our prices, the change does not affect orders already placed.</li>
+      <li>Payments are processed by Stripe. We do not receive or store your full card details.</li>
+      <li>A contract is formed when we confirm your payment. We email you a confirmation; a receipt is available from Stripe.</li>
+    </ul>
+  </section>
+
+  <section id="subscriptions">
+    <h2>Active Verification subscriptions</h2>
+    <ul>
+      <li>Subscriptions renew automatically at the end of each monthly or annual period, at the price then in force, until you cancel. We will tell you in advance of any price change to an existing subscription, and you may cancel before it takes effect.</li>
+      <li>You can cancel at any time from your account. Cancellation stops the next renewal; your benefits continue until the end of the period you have paid for.</li>
+      <li>If a renewal payment fails, your Active Verification badge remains visible for a grace period of {s.revalidation.pastDueGraceDays} days while payment is retried, and is then hidden until payment succeeds.</li>
+      <li>The Active Verification badge is shown only while your certification is valid, your subscription is active and you have passed revalidation within the past year.</li>
+    </ul>
+  </section>
+
+  <section id="cancellation">
+    <h2>Cancellation and refunds</h2>
+    <p>Your rights to cancel and to a refund are set out in our <a href="/refunds">refunds and cancellation policy</a>, which forms part of these terms.</p>
+  </section>
+
+  <section id="assessments">
+    <h2>Assessments and integrity</h2>
+    <ul>
+      <li>Assessments must be your own unaided work. You must not have anyone else sit an assessment for you, help you during one, or use another person's answers.</li>
+      <li>You must not copy, record, share or publish assessment questions or answers.</li>
+      <li>Assessment rules — question numbers, pass marks, time limits and waiting periods — are published on our <a href="/assessment">assessment page</a> and may be updated. The rules in force when you start an attempt apply to that attempt.</li>
+      <li>If we have reasonable grounds to believe an assessment result was obtained improperly, we may void the result and, where a credential has been issued, suspend or revoke it under the <a href="/code-of-conduct">code of conduct</a>, after giving you an opportunity to respond.</li>
+    </ul>
+  </section>
+
+  <section id="directory">
+    <h2>The directory and enquiries</h2>
+    <ul>
+      <li>Your directory profile is shown only if you choose to be listed, and you can remove it at any time. What appears depends on what you enter and on your tier.</li>
+      <li>You are responsible for the accuracy of your profile. We may edit or remove content that is inaccurate, unlawful or in breach of these terms.</li>
+      <li>We never publish members' email addresses or phone numbers. Enquiries are passed on through the platform. Firms using the directory must use enquiries only for genuine employment or engagement purposes and must not send marketing or spam.</li>
+      <li>We do not employ, place or recommend members, and we are not a party to any arrangement made between a member and a firm. Firms should carry out their own checks before engaging anyone.</li>
+    </ul>
+  </section>
+
+  <section id="use">
+    <h2>Acceptable use</h2>
+    <p>You must not misuse the site. In particular you must not: attempt to gain unauthorised access to any account or system; interfere with the site's operation or security; scrape, harvest or bulk-download content or directory data; use automated means to take assessments or submit forms; upload anything unlawful, defamatory or that infringes others' rights; or use the site to harass anyone.</p>
+  </section>
+
+  <section id="content">
+    <h2>Our content</h2>
+    <p>The programme, assessments, simulations, text, designs and software on the site belong to the Academy or our licensors. We give you a personal, non-transferable licence to use the materials you have access to for your own learning and professional reference. You may print or download resources such as checklists and templates for your own use at work. You must not resell, republish or redistribute our content, or use it to train others commercially, without our written permission.</p>
+    <p>The firms, people, clients and matters in our simulations and examples are fictional. Any resemblance to real organisations or people is unintended.</p>
+  </section>
+
+  <section id="availability">
+    <h2>Availability and changes</h2>
+    <p>We aim to keep the site available and the content accurate and up to date, but we cannot guarantee uninterrupted access. We may update the programme, assessments and features to keep them current; we will not make changes that materially reduce what you have paid for during the period you have paid for it. We may update these terms; if a change materially affects you, we will tell you in advance.</p>
+  </section>
+
+  <section id="liability">
+    <h2>Our responsibility to you</h2>
+    <p>If you are a consumer, we provide our services with reasonable care and skill, and digital content that is as described, of satisfactory quality and fit for purpose. If we fail to do so, you may have remedies under the Consumer Rights Act 2015.</p>
+    <p>We are not liable for losses that were not reasonably foreseeable, or for business losses (such as loss of profit, earnings or opportunity) if you use our services for business purposes. Nothing in these terms limits our liability for death or personal injury caused by negligence, for fraud, or for anything else that cannot lawfully be limited.</p>
+  </section>
+
+  <section id="ending">
+    <h2>Suspension and closure</h2>
+    <p>You can close your account at any time from your account settings or by contacting us. If you close your account, we anonymise your account and directory profile. We keep a record of any credential already issued so that its verification status stays accurate; see our <a href="/privacy">privacy notice</a>.</p>
+    <p>We may suspend or close an account if you seriously or repeatedly break these terms, after giving notice where it is reasonable to do so. If we close your account without good reason, we will refund any amount you have paid for services you have not received.</p>
+  </section>
+
+  <section id="law">
+    <h2>Law, disputes and contact</h2>
+    <p>These terms are governed by the law of England and Wales. If you are a consumer, you may bring proceedings in the courts of England and Wales, or in Scotland or Northern Ireland if you live there.</p>
+    <p>If you have a complaint, please <a href="/contact?category=complaint">contact us</a> first so we can try to put it right. You can also email <a href={`mailto:${s.site.supportEmail}`}>{s.site.supportEmail}</a>.</p>
+  </section>
+</LegalPage>

@@ -1,0 +1,73 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import Motif from "~/components/marketing/Motif.astro";
+import "~/styles/marketing.css";
+import { COURSE } from "~/lib/content";
+---
+<Base title="About the Academy" description="The Academy of Legal Assistants sets a clear, assessable standard for the people who support solicitors in England and Wales, and makes that standard checkable by employers.">
+  <PageHead
+    eyebrow="About"
+    title="A clear standard for the people who support solicitors."
+    lede="The Academy of Legal Assistants educates, certifies and verifies legal assistants in England and Wales. We exist to make good legal support visible, teachable and checkable."
+    crumbs={[["", "About"]]}
+    motif="arches"
+  />
+
+  <section class="section" aria-labelledby="why-h">
+    <div class="wrap split split-top">
+      <div>
+        <h2 id="why-h">Why the Academy exists.</h2>
+        <p>Legal assistants, legal secretaries, paralegals and virtual assistants do much of the work that keeps a law firm safe and responsive: opening matters, managing diaries and limitation dates, preparing and checking documents, handling client money paperwork, answering calls and protecting confidential information.</p>
+        <p>That work is skilled, and mistakes in it are costly. Yet there has been no common, practical way for an assistant to show what they can do, or for a firm to check it.</p>
+        <p>The Academy offers one: a programme that teaches the work as it is actually done, an assessment that tests it in realistic conditions, and a credential that anyone can verify.</p>
+      </div>
+      <div class="mk-statement" style="margin-top:0.5rem">
+        <p>We teach people to support solicitors — to prepare, organise, check and escalate. We do not teach, or certify, the giving of legal advice.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="prin-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="prin-h">Our principles.</h2>
+        <p>These shape what we publish, how we assess and what we say about our credential.</p>
+      </div>
+      <ol class="mk-rows">
+        <li><span class="n">01</span><h3>Practical over theoretical</h3><p>Every module is built around tasks a legal assistant actually performs, and competence is shown in simulated firms, not only in recall questions.</p></li>
+        <li><span class="n">02</span><h3>Honest about status</h3><p>ALA certification is a private professional credential. It is not regulated, it is not accredited by a regulator, and it confers no title such as solicitor or paralegal. We say so plainly, wherever the credential is described.</p></li>
+        <li><span class="n">03</span><h3>Fair and consistent marking</h3><p>Assessments are marked by fixed, published rules. No human discretion or AI judgement decides a pass. Answers to graded questions never leave our servers.</p></li>
+        <li><span class="n">04</span><h3>Checkable by anyone</h3><p>Every credential has a public verification page. Employers should never have to take a certificate on trust.</p></li>
+        <li><span class="n">05</span><h3>Careful with personal data</h3><p>We publish only what members choose to show. Contact details are never displayed; enquiries pass through the platform.</p></li>
+        <li><span class="n">06</span><h3>Kept current</h3><p>Content is written for the law and practice of {COURSE.jurisdiction}, dated and versioned, and reviewed as practice changes. Active Verification lets holders show their knowledge has been checked again within the year.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-h">
+    <div class="wrap split">
+      <div style="max-width:340px;color:var(--green-900)"><Motif kind="colonnade" /></div>
+      <div>
+        <h2 id="what-h">What we do.</h2>
+        <dl class="mk-dl">
+          <dt>Educate</dt><dd>The <a href="/curriculum">{COURSE.title}</a> programme: interactive lessons, activities and law-firm simulations.</dd>
+          <dt>Certify</dt><dd>Graded assessments and a final examination leading to the <a href="/qualification">{COURSE.designation}</a> credential.</dd>
+          <dt>Verify</dt><dd>Public <a href="/verify">credential verification</a> and optional annual <a href="/membership">Active Verification</a>.</dd>
+          <dt>Connect</dt><dd>A <a href="/directory">directory</a> where firms can find certified legal assistants, with enquiries routed through the platform.</dd>
+          <dt>Uphold</dt><dd>A <a href="/code-of-conduct">code of conduct</a> for credential holders, with a fair process for complaints.</dd>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="section-tight rule-top" aria-labelledby="acc-h">
+    <div class="wrap">
+      <h2 id="acc-h" style="font-size:1.4rem">A note on accuracy</h2>
+      <p style="max-width:70ch">Our content is prepared carefully and dated, but the law and professional rules change. The programme is training material, not legal advice, and it is not a substitute for a firm's own procedures or a supervising solicitor's instructions. If you spot something that is out of date or wrong, please <a href="/contact">tell us</a>.</p>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

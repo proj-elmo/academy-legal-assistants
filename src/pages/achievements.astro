@@ -1,0 +1,67 @@
+---
+import App from "~/layouts/App.astro";
+import Badge from "~/components/engage/Badge.astro";
+import { pageUser } from "~/lib/web/http";
+import { achievementViews } from "~/lib/server/engagement";
+import { evaluateAchievements, unseenAchievements } from "~/lib/server/learning";
+import { fmtDate } from "~/lib/server/time";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+await evaluateAchievements(u.id).catch(() => []);
+const fresh = new Set((await unseenAchievements(u.id)).map((a) => a.id));
+const all = await achievementViews(u.id);
+const order = ["Progress", "Competency", "Assessment", "Simulation", "Habit", "Milestone"];
+const cats = [...new Set([...order.filter((c) => all.some((a) => a.category === c)), ...all.map((a) => a.category)])];
+const earned = all.filter((a) => a.unlockedAt).length;
+const tierLabel = { bronze: "Bronze", silver: "Silver", gold: "Gold" };
+const blurb: Record<string, string> = {
+  Progress: "Working through the programme.",
+  Competency: "Sustained mastery in a competency, backed by a passed module assessment.",
+  Assessment: "Graded module assessments.",
+  Simulation: "Workplace simulations at the case-study firms.",
+  Habit: "Steady, regular practice.",
+  Milestone: "Professional credentials.",
+};
+---
+<App title="Achievements">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Recognition</p>
+      <h1>Achievements</h1>
+      <p>Markers of genuine progress — each is earned once. They are a record of your learning, not part of the certification criteria.</p>
+    </div>
+    <div><span class="en-num">{earned}</span> <span class="muted">of {all.length} earned</span></div>
+  </header>
+
+  {cats.map((cat) => {
+    const list = all.filter((a) => a.category === cat).sort((a, b) => (b.unlockedAt ? 1 : 0) - (a.unlockedAt ? 1 : 0));
+    return (
+      <section class="en-ach-cat" aria-labelledby={`cat-${cat}`}>
+        <h2 id={`cat-${cat}`}>{cat} <small>{list.filter((a) => a.unlockedAt).length}/{list.length} · {blurb[cat] ?? ""}</small></h2>
+        <div class="en-ach-grid">
+          {list.map((a) => {
+            const hidden = !!a.secret && !a.unlockedAt;
+            return (
+              <article class={`en-ach ${a.unlockedAt ? "" : "is-locked"}`} aria-label={`${hidden ? "Hidden achievement" : a.title}: ${a.unlockedAt ? "earned" : "not yet earned"}`}>
+                <Badge category={a.category} tier={a.tier} icon={a.icon} locked={!a.unlockedAt} secret={hidden} />
+                <div>
+                  <h3>{hidden ? "Hidden achievement" : a.title} {fresh.has(a.id) && <span class="tag tag-gold">New</span>}</h3>
+                  <p>{hidden ? "Revealed when you earn it." : a.description}</p>
+                  {a.progress && !hidden && (
+                    <>
+                      <div class="progress" role="img" aria-label={`${a.progress.current} of ${a.progress.target} ${a.progress.unit}`}><span style={`width:${Math.round((a.progress.current / Math.max(1, a.progress.target)) * 100)}%`}></span></div>
+                      <div class="meta"><span>{a.progress.unit === "% mastery" ? `${a.progress.current}% of ${a.progress.target}% mastery` : `${a.progress.current.toLocaleString("en-GB")} / ${a.progress.target.toLocaleString("en-GB")} ${a.progress.unit}`}</span></div>
+                    </>
+                  )}
+                  <div class="meta"><span>{[tierLabel[a.tier], a.xp > 0 ? `${a.xp} XP` : "", a.unlockedAt ? `Earned ${fmtDate(a.unlockedAt)}` : ""].filter(Boolean).join(" · ")}</span></div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+    );
+  })}
+</App>

@@ -1,0 +1,134 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { COURSE, competencyLabel, moduleBySlug, stageOf } from "~/lib/content";
+import { pathState } from "~/lib/server/learning";
+import { getMemberStatus } from "~/lib/server/status";
+import { getSettings } from "~/lib/server/settings";
+import { lessonUrl } from "~/lib/server/progress";
+import "~/styles/learn.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const mod = moduleBySlug(Astro.params.module ?? "");
+if (!mod) return new Response("Not found", { status: 404 });
+if (Astro.params.module !== mod.id) return Astro.redirect(`/learn/${mod.id}`);
+const status = await getMemberStatus(u.id);
+const enrolled = status.enrolled;
+const path = await pathState(u.id, enrolled);
+const pm = path.modules.find((m) => m.id === mod.id)!;
+const settings = await getSettings();
+const stage = stageOf(mod.id);
+const frac = pm.lessons.length ? pm.completedLessons / pm.lessons.length : 0;
+const minutes = pm.lessons.reduce((a, l) => a + l.minutes, 0);
+const stateText: Record<string, string> = { completed: "Completed", current: "Up next", available: "Available", locked: "Locked" };
+const canOpen = (l: (typeof pm.lessons)[number]) => l.state !== "locked" || l.preview;
+const isFoundation = COURSE.foundationModules.includes(mod.id);
+---
+<App title={`Module ${mod.number}`}>
+  <p class="breadcrumb"><a href="/learn">Pathway</a> / {stage?.title}</p>
+  <header class="mod-head">
+    <div>
+      <span class="eyebrow">Module {mod.number} · {stage?.title}</span>
+      <h1>{mod.title}</h1>
+      <p class="mod-desc">{mod.description}</p>
+      <div class="row small muted" style="gap:.5rem 1.5rem">
+        <span>{pm.lessons.length} lessons · about {Math.round(minutes / 6) / 10} hours</span>
+        <span>{mod.competencies.map(competencyLabel).join(" · ")}</span>
+        <span>Reviewed {mod.reviewedOn} · {mod.jurisdiction}</span>
+      </div>
+      <div style="max-width:26rem;margin-top:1.1rem">
+        <div class="row between small muted"><span>{pm.completedLessons} of {pm.lessons.length} lessons complete</span><span>{Math.round(frac * 100)}%</span></div>
+        <div class="progress"><span style={`width:${Math.round(frac * 100)}%`}></span></div>
+      </div>
+    </div>
+    <div class="mod-num" aria-hidden="true">{String(mod.number).padStart(2, "0")}</div>
+  </header>
+
+  {!enrolled && (
+    <div class="notice notice-warn"><p>You are viewing this module as a guest learner. Preview lessons are open to you; <a href="/checkout/enrol">enrol in the programme</a> to unlock every lesson, the graded assessment and simulations.</p></div>
+  )}
+  {enrolled && !pm.unlocked && (
+    <div class="notice"><p>{isFoundation ? "Foundations modules are taken in order. Complete the previous module to open this one." : "This module unlocks when you have completed every lesson in the Foundations stage."}</p></div>
+  )}
+
+  <div class="mod-grid">
+    <div>
+      <section class="mod-section" aria-labelledby="out-h">
+        <h2 id="out-h">What you will be able to do</h2>
+        <ul class="outcomes">{mod.outcomes.map((o) => <li>{o}</li>)}</ul>
+      </section>
+
+      <section class="mod-section" aria-labelledby="les-h">
+        <h2 id="les-h">Lessons</h2>
+        <ol class="lessons">
+          {pm.lessons.map((l, i) => (
+            <li class={`lsn is-${l.state}`}>
+              <span class="lsn-ico" aria-hidden="true">{l.state === "completed" ? "✓" : i + 1}</span>
+              <div>
+                {canOpen(l) ? <a class="lsn-t" href={lessonUrl(mod.id, l.id)}>{l.title}</a> : <span class="lsn-t">{l.title}</span>}
+                <div class="lsn-m">Lesson {i + 1} · {l.minutes} min</div>
+              </div>
+              <div class="row" style="gap:.4rem;justify-content:flex-end">
+                {l.preview && !enrolled && <span class="tag tag-gold">Free preview</span>}
+                <span class={`tag ${l.state === "completed" ? "tag-ok" : l.state === "current" ? "tag-gold" : l.state === "locked" ? "tag-muted" : ""}`}>{stateText[l.state]}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      {mod.sources.length > 0 && (
+        <section class="mod-section" aria-labelledby="src-h">
+          <h2 id="src-h">Sources</h2>
+          <p class="small muted">Lessons in this module draw on these official and authoritative sources. Always check the current version.</p>
+          <ul class="src-list">
+            {mod.sources.map((s) => (
+              <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<span class="sr-only"> (opens in a new tab)</span></a><br /><span class="small muted">{s.publisher}{s.accessed ? ` · accessed ${s.accessed}` : ""}</span></li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </div>
+
+    <aside class="mod-aside" aria-label="Module tools">
+      <div class="panel">
+        <h3>Module assessment</h3>
+        {pm.assessment.passed ? (
+          <p class="small">Passed{pm.assessment.best !== null ? ` with ${Math.round(pm.assessment.best * 100)}%` : ""}. You can retake it to improve your score.</p>
+        ) : pm.assessment.unlocked ? (
+          <p class="small">{pm.assessment.attempts ? `Best so far ${Math.round((pm.assessment.best ?? 0) * 100)}%. ` : ""}A graded assessment of {settings.assessment.moduleQuestionCount} questions. The pass mark is {settings.assessment.modulePassPercent}%.</p>
+        ) : (
+          <p class="small muted">Unlocks when every lesson in this module is complete. The pass mark is {settings.assessment.modulePassPercent}%.</p>
+        )}
+        {pm.assessment.unlocked ? <a class="btn btn-sm btn-gold" href={`/assessment/${mod.id}`}>{pm.assessment.passed ? "Retake assessment" : pm.assessment.attempts ? "Try again" : "Start assessment"}</a> : <span class="tag tag-muted">Locked</span>}
+      </div>
+
+      <div class="panel">
+        <h3>Flashcards</h3>
+        <p class="small">{mod.flashcards.length} cards covering the key terms and rules in this module, scheduled with spaced repetition.</p>
+        <a class="btn btn-sm btn-outline" href={`/flashcards?module=${mod.id}`}>Review flashcards</a>
+      </div>
+
+      {pm.sims.length > 0 && (
+        <div class="panel">
+          <h3>Simulations</h3>
+          <ul class="sim-list">
+            {pm.sims.map((s) => (
+              <li>
+                {s.unlocked ? <a href={`/simulations/${s.id}`}>{s.title}</a> : <span>{s.title}</span>}
+                <span class="small muted">{s.minutes} min · difficulty {s.difficulty}/3{s.certification ? " · certification" : ""}</span>
+                <span>
+                  {s.passed ? <span class="tag tag-ok">Passed · {Math.round((s.best ?? 0) * 100)}%</span>
+                    : s.best !== null ? <span class="tag tag-gold">Best {Math.round(s.best * 100)}%</span>
+                    : s.unlocked ? <span class="tag">Open</span>
+                    : <span class="tag tag-muted">{s.certification && mod.id === "m20" ? "Unlocks after all assessments" : "Unlocks halfway through the module"}</span>}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </aside>
+  </div>
+</App>

@@ -1,0 +1,122 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import Turnstile from "~/components/Turnstile.astro";
+import "~/styles/marketing.css";
+import { getSettings } from "~/lib/server/settings";
+
+const s = await getSettings();
+const sent = Astro.url.searchParams.get("sent") === "1";
+const user = Astro.locals.user;
+const cats: [string, string, string][] = [
+  ["general", "General enquiry", "Questions about the programme or the platform"],
+  ["billing", "Billing", "Payments, receipts, subscriptions and refunds"],
+  ["data-request", "Data protection request", "Access, correction, deletion or other rights under UK GDPR"],
+  ["complaint", "Complaint", "About our service, or about a credential holder"],
+  ["security", "Security", "Report a vulnerability or suspected misuse"],
+  ["accessibility", "Accessibility", "Barriers to using the site, or assessment adjustments"],
+  ["press", "Press", "Media enquiries"],
+];
+const pre = Astro.url.searchParams.get("category");
+const selected = cats.some(([v]) => v === pre) ? pre : "general";
+---
+<Base title="Contact us" description="Contact the Academy of Legal Assistants about the programme, billing, data protection, complaints, security, accessibility or press enquiries.">
+  <PageHead eyebrow="Help" title="Contact us" lede="Send us a message and we will reply by email. Please do not include confidential client information." crumbs={[["", "Contact"]]} motif="folio" />
+  <section class="section-tight" style="padding-bottom:clamp(3rem,7vw,5rem)">
+    <div class="wrap mk-contact">
+      <div id="form">
+        {sent ? (
+          <div class="form-card" role="status" data-testid="contact-sent">
+            <p class="eyebrow">Message received</p>
+            <h2>Thank you — we have your message.</h2>
+            <p>We have logged your request and will reply to the email address you gave. If your message is about a data protection request, a complaint or a security issue, it has been flagged for priority attention.</p>
+            <p class="small muted">You do not need to send it again. If you think you made a mistake in your email address, please send a new message.</p>
+            <div class="btn-row mt-1"><a class="btn btn-outline" href="/">Return home</a><a class="btn btn-ghost" href="/faq">Read the FAQ</a></div>
+          </div>
+        ) : (
+          <form class="form-card" method="post" action="/api/contact" data-contact novalidate>
+            <div class="notice notice-bad" role="alert" tabindex="-1" data-error hidden></div>
+            <fieldset class="mk-radio-grid">
+              <legend>What is your message about?</legend>
+              {cats.map(([v, l]) => (
+                <label class="ex-chip" style="border-radius:var(--r);justify-content:flex-start"><input type="radio" name="category" value={v} checked={v === selected} />{l}</label>
+              ))}
+            </fieldset>
+            <p class="hint" data-cat-hint style="margin:-0.6rem 0 1.15rem">{cats.find(([v]) => v === selected)?.[2]}</p>
+            <div class="grid g-2" style="gap:0 1rem">
+              <div class="field"><label for="c-name">Your name</label><input id="c-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="120" value={user?.name ?? ""} /></div>
+              <div class="field"><label for="c-email">Email address</label><input id="c-email" name="email" type="email" autocomplete="email" required maxlength="254" value={user?.email ?? ""} /></div>
+            </div>
+            <div class="field">
+              <label for="c-message">Message</label>
+              <textarea id="c-message" name="message" required minlength="10" maxlength="5000" rows="7" aria-describedby="c-message-hint"></textarea>
+              <p class="hint" id="c-message-hint">If you are reporting a concern about a credential holder, include their credential ID if you have it.</p>
+            </div>
+            <div class="hp" aria-hidden="true"><label for="c-website">Website</label><input id="c-website" name="website" tabindex="-1" autocomplete="off" /></div>
+            <Turnstile />
+            <p class="small muted">We use what you send only to deal with your message, as described in our <a href="/privacy">privacy notice</a>.</p>
+            <button class="btn btn-lg" type="submit" data-submit>Send message</button>
+          </form>
+        )}
+      </div>
+      <aside aria-labelledby="other-h">
+        <h2 id="other-h">Other ways to reach us</h2>
+        <p>Email <a href={`mailto:${s.site.supportEmail}`}>{s.site.supportEmail}</a>.</p>
+        <h3 style="font-size:1.05rem;margin-top:1.5rem">Before you write</h3>
+        <ul style="padding-left:1.1rem">
+          <li>Many questions are answered in the <a href="/faq">FAQ</a>.</li>
+          <li>To check a certificate, use <a href="/verify">verification</a> — no need to contact us.</li>
+          <li>To contact a legal assistant, use the enquiry form on their <a href="/directory">directory profile</a>.</li>
+        </ul>
+        <h3 style="font-size:1.05rem;margin-top:1.5rem">We cannot give legal advice</h3>
+        <p class="small">The Academy is an education and certification body. We cannot advise on legal matters. If you need legal advice, contact a solicitor; the Law Society's “Find a Solicitor” service can help.</p>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("[data-contact]");
+  if (form) {
+    const hintEl = form.querySelector<HTMLElement>("[data-cat-hint]");
+    const texts: Record<string, string> = {
+      general: "Questions about the programme or the platform",
+      billing: "Payments, receipts, subscriptions and refunds",
+      "data-request": "Access, correction, deletion or other rights under UK GDPR",
+      complaint: "About our service, or about a credential holder",
+      security: "Report a vulnerability or suspected misuse",
+      accessibility: "Barriers to using the site, or assessment adjustments",
+      press: "Media enquiries",
+    };
+    form.addEventListener("change", (e) => {
+      const t = e.target as HTMLInputElement;
+      if (t.name === "category" && hintEl) hintEl.textContent = texts[t.value] ?? "";
+    });
+    const err = form.querySelector<HTMLElement>("[data-error]")!;
+    const btn = form.querySelector<HTMLButtonElement>("[data-submit]")!;
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      err.hidden = true;
+      const fd = new FormData(form);
+      const name = String(fd.get("name") || "").trim(), email = String(fd.get("email") || "").trim(), message = String(fd.get("message") || "").trim();
+      const problem = name.length < 2 ? ["c-name", "Please enter your name."] : !/^\S+@\S+\.\S+$/.test(email) ? ["c-email", "Please enter a valid email address so we can reply."] : message.length < 10 ? ["c-message", "Please tell us a little more in your message."] : null;
+      if (problem) { err.textContent = problem[1]; err.hidden = false; document.getElementById(problem[0])?.focus(); return; }
+      btn.disabled = true;
+      btn.textContent = "Sending…";
+      try {
+        const r = await fetch(form.action, { method: "POST", body: fd, headers: { accept: "application/json" } });
+        const j = await r.json().catch(() => ({}));
+        if (r.ok && j.ok) { location.href = "/contact?sent=1"; return; }
+        err.textContent = j.error || "Your message could not be sent. Please try again.";
+      } catch {
+        err.textContent = "Your message could not be sent. Please check your connection and try again.";
+      }
+      err.hidden = false;
+      err.focus();
+      btn.disabled = false;
+      btn.textContent = "Send message";
+      const w = (window as any).turnstile;
+      if (w?.reset) w.reset();
+    });
+  }
+</script>

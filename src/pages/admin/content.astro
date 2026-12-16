@@ -73,7 +73,7 @@ if (tab === "simulations") {
 const notesHtml = tab === "notes" ? (new Marked({ gfm: true }).parse(reviewNotes, { async: false }) as string) : "";
 const qs = (patch: Record<string, string>) => { const x = new URLSearchParams(sp); for (const [k, v] of Object.entries(patch)) v ? x.set(k, v) : x.delete(k); return `?${x}`; };
 const pages = Math.max(1, Math.ceil(qTotal / PAGE));
-const plain = (s: string) => s.replace(/[*_`#>\[\]]/g, "").slice(0, 220);
+const plain = (s: string) => { const t = s.replace(/[*_`#>\[\]]/g, ""); return t.length > 200 ? t.slice(0, 200) + "…" : t; };
 ---
 <Admin title="Content">
   <div class="ad-head">
@@ -130,20 +130,19 @@ const plain = (s: string) => s.replace(/[*_`#>\[\]]/g, "").slice(0, 220);
       </form>
       <p class="hint">Performance uses every recorded attempt (practice, checks, assessments, exam). Flags need at least {MIN_ATTEMPTS} attempts: ≥95% correct = too easy, ≤35% = too hard. Disabling removes a question from new assessment and exam papers.</p>
       <div class="ad-table-wrap"><table class="ad-table">
-        <thead><tr><th>Id</th><th>Module</th><th>Stem</th><th>Competency</th><th class="num">Diff.</th><th>Format</th><th>Pools</th><th class="num">Attempts</th><th class="num">% correct</th><th>Status</th></tr></thead>
+        <thead><tr><th>Id</th><th>Stem</th><th>Competency</th><th class="num">Diff.</th><th>Format</th><th>Pools</th><th class="num">Attempts</th><th class="num">% correct</th><th>Status</th></tr></thead>
         <tbody>
           {qRows.map((r) => (
             <tr class={r.off ? "dim" : r.flag ? "hl" : ""}>
               <td class="mono nowrap">{r.id}</td>
-              <td class="nowrap">{r.module}</td>
-              <td style="min-width:22rem">
+              <td style="min-width:18rem">
                 <details class="ad-details"><summary style="font-weight:400;color:inherit">{plain(r.stem)}</summary>
                   {r.q.options && <ol class="small" style="margin:.3rem 0 .3rem 1.1rem;padding:0">{r.q.options.map((o: any) => <li>{r.q.answer.includes(o.id) ? <strong>{o.text} ✓</strong> : o.text}</li>)}</ol>}
                   {!r.q.options && <p class="small mb-0">Answer: <span class="mono">{r.q.answer.join(", ")}</span></p>}
                   <p class="small muted mb-0">{plain(r.q.explanation ?? "")}</p>
                 </details>
               </td>
-              <td class="clip" title={competencyLabel(r.competency)}>{competencyLabel(r.competency)}</td>
+              <td class="clip" style="max-width:15ch" title={competencyLabel(r.competency)}>{competencyLabel(r.competency)}</td>
               <td class="num">{r.difficulty}</td>
               <td>{r.format}</td>
               <td class="nowrap small">{r.pools}</td>
@@ -157,7 +156,7 @@ const plain = (s: string) => s.replace(/[*_`#>\[\]]/g, "").slice(0, 220);
               </td>
             </tr>
           ))}
-          {!qRows.length && <tr><td colspan="10" class="ad-empty">No questions match.</td></tr>}
+          {!qRows.length && <tr><td colspan="9" class="ad-empty">No questions match.</td></tr>}
         </tbody>
       </table></div>
       <div class="ad-pager">

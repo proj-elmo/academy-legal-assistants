@@ -1,0 +1,123 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parseRange, dailySeries, funnel, num, pct } from "~/lib/server/admin";
+import { lineChart, barChart } from "~/lib/server/admin-charts";
+import { londonDay, addDaysToDay } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const r = parseRange(Astro.url, 30);
+const s = await getSettings();
+const series = await dailySeries(r.from, r.to);
+const [topPages, referrers, events, utm, consent] = await Promise.all([
+  all<{ path: string; pv: number; v: number }>("SELECT path, COUNT(*) AS pv, COUNT(DISTINCT visitor) AS v FROM analytics_events WHERE name = 'pageview' AND day BETWEEN ? AND ? GROUP BY path ORDER BY pv DESC LIMIT 25", r.from, r.to),
+  all<{ referrer: string; n: number }>("SELECT referrer, COUNT(*) AS n FROM analytics_events WHERE name = 'pageview' AND referrer IS NOT NULL AND day BETWEEN ? AND ? GROUP BY referrer ORDER BY n DESC LIMIT 200", r.from, r.to),
+  all<{ name: string; n: number; u: number }>("SELECT name, COUNT(*) AS n, COUNT(DISTINCT COALESCE(user_id, visitor)) AS u FROM analytics_events WHERE name != 'pageview' AND day BETWEEN ? AND ? GROUP BY name ORDER BY n DESC", r.from, r.to),
+  all<{ src: string; n: number }>("SELECT json_extract(props_json, '$.utm') AS src, COUNT(*) AS n FROM analytics_events WHERE name = 'pageview' AND props_json LIKE '%utm%' AND day BETWEEN ? AND ? GROUP BY src ORDER BY n DESC LIMIT 20", r.from, r.to),
+  all<{ choice: string; n: number }>("SELECT choice, COUNT(*) AS n FROM consent_records WHERE created_at >= ? AND created_at < ? GROUP BY choice", r.fromTs, r.toTs),
+]);
+// Group referrers by host.
+const refHosts = new Map<string, number>();
+for (const x of referrers) {
+  let h = x.referrer;
+  try { h = new URL(x.referrer).hostname.replace(/^www\./, ""); } catch { /* keep raw */ }
+  refHosts.set(h, (refHosts.get(h) ?? 0) + x.n);
+}
+const refRows = [...refHosts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 20);
+const f = await funnel(r.fromTs, r.toTs, r.from, r.to);
+const totalPv = series.pageviews.reduce((a, b) => a + b, 0);
+const totalV = series.visitors.reduce((a, b) => a + b, 0);
+const consentTotal = consent.reduce((a, b) => a + b.n, 0);
+const consentOf = (c: string) => consent.find((x) => x.choice === c)?.n ?? 0;
+const maxPv = Math.max(1, ...topPages.map((p) => p.pv));
+const maxEv = Math.max(1, ...events.map((e) => e.n));
+const today = londonDay();
+const presets: [string, number][] = [["7 days", 7], ["30 days", 30], ["90 days", 90], ["12 months", 365]];
+const top = Math.max(1, f[0].n, f[1].n);
+const exportQs = `from=${r.from}&to=${r.to}`;
+---
+<Admin title="Analytics">
+  <div class="ad-head">
+    <div><h1>Analytics</h1><p>First-party, cookieless by default (daily-rotating hashed visitor ids unless analytics consent was given). Admin pages are excluded. Retention: {s.limits.analyticsRetentionDays} days.</p></div>
+    <a class="btn btn-outline btn-sm" href={`/api/admin/export/analytics?${exportQs}`}>Export CSV</a>
+  </div>
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={today} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={today} /></div>
+    <button class="btn btn-sm" type="submit">Apply</button>
+    <span class="ad-actions">{presets.map(([l, d]) => <a class="btn btn-ghost btn-xs" href={`?from=${addDaysToDay(today, -(d - 1))}&to=${today}`}>{l}</a>)}</span>
+  </form>
+
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Pageviews</div><div class="v">{num(totalPv)}</div></div>
+    <div class="ad-kpi"><div class="l">Visitor-days</div><div class="v">{num(totalV)}</div><div class="s">distinct visitors summed per day</div></div>
+    <div class="ad-kpi"><div class="l">Pages / visitor-day</div><div class="v">{totalV ? (totalPv / totalV).toFixed(1) : "—"}</div></div>
+    <div class="ad-kpi"><div class="l">Registrations</div><div class="v">{num(series.registrations.reduce((a, b) => a + b, 0))}</div></div>
+    <div class="ad-kpi"><div class="l">Enrolments</div><div class="v">{num(series.enrolments.reduce((a, b) => a + b, 0))}</div></div>
+    <div class="ad-kpi gold"><div class="l">Analytics consent rate</div><div class="v">{consentTotal ? `${pct(consentOf("analytics"), consentTotal)}%` : "—"}</div><div class="s">{num(consentTotal)} choices recorded</div></div>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card"><div class="ad-card-head"><h3>Pageviews per day</h3></div><Fragment set:html={lineChart(series.days, series.pageviews, { title: "Pageviews per day", format: (n) => String(Math.round(n)) })} /></section>
+    <section class="ad-card"><div class="ad-card-head"><h3>Distinct visitors per day</h3></div><Fragment set:html={barChart(series.days, series.visitors, { title: "Distinct visitors per day", format: (n) => String(Math.round(n)) })} /></section>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card">
+      <h2>Top pages</h2>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Path</th><th class="num">Views</th><th class="num">Visitors</th><th style="width:30%"></th></tr></thead>
+        <tbody>
+          {topPages.map((p) => <tr><td class="mono clip" title={p.path}>{p.path}</td><td class="num">{num(p.pv)}</td><td class="num">{num(p.v)}</td><td><span class="ad-bar" style={`width:${(p.pv / maxPv) * 100}%`}></span></td></tr>)}
+          {!topPages.length && <tr><td colspan="4" class="ad-empty">No pageviews in range.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Conversion funnel</h2>
+      <div class="ad-funnel">
+        {f.map((st, i) => (
+          <div class="ad-funnel-row">
+            <span>{st.label}</span>
+            <span class="ad-funnel-bar" aria-hidden="true"><span style={`width:${Math.max(st.n ? 1 : 0, (st.n / top) * 100)}%`}></span></span>
+            <span class="num">{num(st.n)}</span>
+            <span class="num small muted">{i === 0 || !f[i - 1].n ? "" : `${pct(st.n, f[i - 1].n)}%`}</span>
+          </div>
+        ))}
+      </div>
+      <p class="small muted mt-1 mb-0">Visitors = distinct visitor-days with a pageview. Later stages follow the cohort of non-admin users who registered in range, to date.</p>
+    </section>
+    <section class="ad-card">
+      <h2>Referrers</h2>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Source</th><th class="num">Views</th></tr></thead>
+        <tbody>
+          {refRows.map(([h, n]) => <tr><td class="clip">{h}</td><td class="num">{num(n)}</td></tr>)}
+          {!refRows.length && <tr><td colspan="2" class="ad-empty">No external referrers.</td></tr>}
+        </tbody>
+      </table></div>
+      {utm.length > 0 && <>
+        <h3 class="mt-1">UTM sources</h3>
+        <div class="ad-table-wrap tall"><table class="ad-table"><thead><tr><th>utm_source</th><th class="num">Views</th></tr></thead><tbody>{utm.map((u) => <tr><td>{u.src}</td><td class="num">{num(u.n)}</td></tr>)}</tbody></table></div>
+      </>}
+    </section>
+    <section class="ad-card">
+      <h2>Events</h2>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Event</th><th class="num">Count</th><th class="num">Unique</th><th style="width:30%"></th></tr></thead>
+        <tbody>
+          {events.map((e) => <tr><td class="mono">{e.name}</td><td class="num">{num(e.n)}</td><td class="num">{num(e.u)}</td><td><span class="ad-bar" style={`width:${(e.n / maxEv) * 100}%;background:var(--gold-500)`}></span></td></tr>)}
+          {!events.length && <tr><td colspan="4" class="ad-empty">No events in range.</td></tr>}
+        </tbody>
+      </table></div>
+      <h3 class="mt-1">Consent choices</h3>
+      <dl class="ad-dl">
+        <dt>Analytics accepted</dt><dd>{num(consentOf("analytics"))} ({pct(consentOf("analytics"), consentTotal)}%)</dd>
+        <dt>Essential only</dt><dd>{num(consentOf("essential"))} ({pct(consentOf("essential"), consentTotal)}%)</dd>
+      </dl>
+    </section>
+  </div>
+</Admin>

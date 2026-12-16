@@ -1,0 +1,141 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getSettings, clearSettingsCache } from "~/lib/server/settings";
+import { TEMPLATE_IDS, previewEmail, type TemplateId } from "~/lib/server/email";
+import { escapeHtml } from "~/lib/server/security";
+import { EMAIL_SAMPLE, applyEmailOverride, num, pct } from "~/lib/server/admin";
+import { fmtDateTime, londonDay } from "~/lib/server/time";
+import { getEnv } from "~/lib/server/env";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+clearSettingsCache();
+const s = await getSettings();
+const sp = Astro.url.searchParams;
+const tab = sp.get("tab") === "outbox" ? "outbox" : "templates";
+const t = (TEMPLATE_IDS.includes(sp.get("t") as TemplateId) ? sp.get("t") : TEMPLATE_IDS[0]) as TemplateId;
+const ov = s.emailOverrides[t] ?? {};
+const base = previewEmail(t, { ...EMAIL_SAMPLE });
+const preview = applyEmailOverride(base, ov, escapeHtml);
+const usage = new Map((await all<{ template: string; n: number; last: number }>("SELECT template, COUNT(*) AS n, MAX(created_at) AS last FROM email_outbox WHERE created_at > ? GROUP BY template", Date.now() - 30 * 86_400_000)).map((r) => [r.template, r]));
+const today = (await first<{ value: number }>("SELECT value FROM usage_counters WHERE day = ? AND metric = 'emails'", londonDay()))?.value ?? 0;
+
+// Outbox
+const STATUSES = ["sent", "logged", "failed", "suppressed"];
+const status = STATUSES.includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const tf = TEMPLATE_IDS.includes(sp.get("template") as TemplateId) ? sp.get("template")! : "";
+const q = (sp.get("q") ?? "").trim().slice(0, 120);
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const PAGE = 100;
+let rows: Record<string, any>[] = [];
+let total = 0;
+let viewing: Record<string, any> | null = null;
+let statusCounts = new Map<string, number>();
+if (tab === "outbox") {
+  const w: string[] = ["1=1"]; const p: unknown[] = [];
+  if (status) { w.push("status = ?"); p.push(status); }
+  if (tf) { w.push("template = ?"); p.push(tf); }
+  if (q) { w.push("(to_email LIKE ? OR subject LIKE ?)"); p.push(`%${q}%`, `%${q}%`); }
+  total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM email_outbox WHERE ${w.join(" AND ")}`, ...p))?.n ?? 0;
+  rows = await all(`SELECT id, user_id, to_email, template, subject, status, provider, error, created_at FROM email_outbox WHERE ${w.join(" AND ")} ORDER BY created_at DESC LIMIT ? OFFSET ?`, ...p, PAGE, (page - 1) * PAGE);
+  statusCounts = new Map((await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM email_outbox WHERE created_at > ? GROUP BY status", Date.now() - 7 * 86_400_000)).map((r) => [r.status, r.n]));
+  const v = sp.get("view");
+  if (v) viewing = await first("SELECT * FROM email_outbox WHERE id = ?", v);
+}
+const pages = Math.max(1, Math.ceil(total / PAGE));
+const pageQs = (n: number) => { const x = new URLSearchParams(sp); x.set("page", String(n)); x.delete("view"); return `?${x}`; };
+const viewQs = (id: string) => { const x = new URLSearchParams(sp); x.set("view", id); return `?${x}`; };
+const provider = getEnv().EMAIL_PROVIDER || "log";
+---
+<Admin title="Emails">
+  <div class="ad-head">
+    <div><h1>Emails</h1><p>Provider: <strong>{provider}</strong>. Today: {num(today)} of {num(s.limits.emailsPerDay)} daily cap ({pct(today, s.limits.emailsPerDay)}%).</p></div>
+  </div>
+  <nav class="ad-tabs" aria-label="Email views">
+    <a href="?tab=templates" aria-current={tab === "templates" ? "page" : undefined}>Templates</a>
+    <a href="?tab=outbox" aria-current={tab === "outbox" ? "page" : undefined}>Outbox log</a>
+  </nav>
+
+  {tab === "templates" && (
+    <div class="ad-grid" style="grid-template-columns: minmax(220px, 300px) minmax(0, 1fr)">
+      <section>
+        <div class="ad-table-wrap tall"><table class="ad-table">
+          <thead><tr><th>Template</th><th class="num">30d</th><th></th></tr></thead>
+          <tbody>
+            {TEMPLATE_IDS.map((id) => (
+              <tr class={id === t ? "hl" : ""}>
+                <td><a href={`?tab=templates&t=${id}`} aria-current={id === t ? "true" : undefined}>{id}</a></td>
+                <td class="num">{usage.get(id)?.n ?? 0}</td>
+                <td>{s.emailOverrides[id]?.subject || s.emailOverrides[id]?.intro ? <span class="tag tag-gold">edited</span> : ""}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table></div>
+      </section>
+      <section class="stack">
+        <div class="ad-card">
+          <div class="ad-card-head"><h2 class="mono" style="font-family:var(--mono);font-size:1.05rem">{t}</h2><span class="small muted">Last sent {fmtDateTime(usage.get(t)?.last)}</span></div>
+          <form method="post" action="/api/admin/emails">
+            <input type="hidden" name="template" value={t} /><input type="hidden" name="_back" value={`/admin/emails?tab=templates&t=${t}`} />
+            <div class="field"><label for="subject">Subject override</label><input id="subject" name="subject" type="text" maxlength="160" value={ov.subject ?? ""} placeholder={base.subject} /><p class="hint">Blank keeps the built-in subject. Plain text, up to 160 characters.</p></div>
+            <div class="field"><label for="intro">Intro paragraph</label><textarea id="intro" name="intro" maxlength="600" rows="3" placeholder="Optional paragraph inserted under the heading">{ov.intro ?? ""}</textarea><p class="hint">Inserted below the heading of every message using this template. Plain text (HTML is escaped).</p></div>
+            <div class="btn-row"><button class="btn btn-sm" type="submit" name="action" value="save">Save override</button>{(ov.subject || ov.intro) && <button class="btn btn-ghost btn-sm" type="submit" name="action" value="clear" formnovalidate>Remove override</button>}</div>
+          </form>
+        </div>
+        <div class="ad-card">
+          <div class="ad-card-head"><h3>Preview</h3><span class="small muted">sample data · links are inert</span></div>
+          <p class="small mb-1"><strong>Subject:</strong> {preview.subject}</p>
+          <iframe class="ad-preview" title={`Preview of ${t} email`} sandbox="" srcdoc={preview.html}></iframe>
+          <details class="ad-details mt-1"><summary>Plain-text version</summary><pre class="mono small" style="white-space:pre-wrap">{preview.text}</pre></details>
+        </div>
+      </section>
+    </div>
+  )}
+
+  {tab === "outbox" && (
+    <>
+      <div class="ad-kpis mb-1">
+        {STATUSES.map((st) => <div class={`ad-kpi ${st === "failed" && statusCounts.get(st) ? "bad" : st === "suppressed" && statusCounts.get(st) ? "warn" : ""}`}><div class="l">{st} · 7d</div><div class="v">{num(statusCounts.get(st) ?? 0)}</div></div>)}
+      </div>
+      <form class="ad-filters" method="get">
+        <input type="hidden" name="tab" value="outbox" />
+        <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Recipient or subject" /></div>
+        <div class="f"><label for="status">Status</label><select id="status" name="status"><option value="">Any</option>{STATUSES.map((x) => <option value={x} selected={status === x}>{x}</option>)}</select></div>
+        <div class="f"><label for="template">Template</label><select id="template" name="template"><option value="">Any</option>{TEMPLATE_IDS.map((x) => <option value={x} selected={tf === x}>{x}</option>)}</select></div>
+        <button class="btn btn-sm" type="submit">Filter</button>
+        <span class="small muted">{num(total)} message{total === 1 ? "" : "s"}</span>
+      </form>
+      {viewing && (
+        <section class="ad-card mb-1">
+          <div class="ad-card-head"><h3>{viewing.subject}</h3><a class="small" href={pageQs(page)}>Close</a></div>
+          <p class="small">To {viewing.to_email} · {viewing.template} · {viewing.status} · {fmtDateTime(viewing.created_at)}{viewing.error ? ` · ${viewing.error}` : ""}</p>
+          <iframe class="ad-preview" style="height:480px" title="Sent message" sandbox="" srcdoc={viewing.html}></iframe>
+        </section>
+      )}
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>When</th><th>To</th><th>Template</th><th>Subject</th><th>Status</th><th>Provider</th><th>Error</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class={r.status === "failed" ? "hl" : ""}>
+              <td class="nowrap">{fmtDateTime(r.created_at)}</td>
+              <td class="clip">{r.user_id ? <a href={`/admin/users/${r.user_id}`}>{r.to_email}</a> : r.to_email}</td>
+              <td class="mono">{r.template}</td>
+              <td class="clip"><a href={viewQs(r.id)}>{r.subject}</a></td>
+              <td><span class={`tag ${r.status === "sent" ? "tag-ok" : r.status === "failed" ? "tag-bad" : r.status === "suppressed" ? "tag-warn" : "tag-muted"}`}>{r.status}</span></td>
+              <td>{r.provider ?? ""}</td>
+              <td class="wrap-text small">{r.error ?? ""}</td>
+            </tr>
+          ))}
+          {!rows.length && <tr><td colspan="7" class="ad-empty">No messages.</td></tr>}
+        </tbody>
+      </table></div>
+      <div class="ad-pager">
+        {page > 1 && <a class="btn btn-outline btn-xs" href={pageQs(page - 1)}>Previous</a>}
+        <span class="muted">Page {page} of {pages}</span>
+        {page < pages && <a class="btn btn-outline btn-xs" href={pageQs(page + 1)}>Next</a>}
+      </div>
+    </>
+  )}
+</Admin>

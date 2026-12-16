@@ -13,7 +13,6 @@ export const POST: APIRoute = async (ctx) => {
     if (b.action === "refund") {
       const id = clean(b.payment_id, 64);
       await refundPayment(id, me.id); // records audit 'admin.refund'
-      await audit(me.id, "admin.refund_request", id, { via: "admin/payments" }, ctx.request);
       return backTo(ctx, b, "Refund issued. The payment and any enrolment have been updated.", "ok", "/admin/payments");
     }
     if (b.action === "reconcile") {

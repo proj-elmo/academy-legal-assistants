@@ -1,0 +1,68 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { parseRange, num } from "~/lib/server/admin";
+import { fmtDateTime, londonDay } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const r = parseRange(Astro.url, 30);
+const action = (sp.get("action") ?? "").trim().slice(0, 80);
+const actor = (sp.get("actor") ?? "").trim().slice(0, 120);
+const target = (sp.get("target") ?? "").trim().slice(0, 120);
+const scope = sp.get("scope") ?? "";
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const PAGE = 100;
+const w: string[] = ["a.created_at >= ?", "a.created_at < ?"]; const p: unknown[] = [r.fromTs, r.toTs];
+if (action) { w.push("a.action LIKE ?"); p.push(`${action}%`); }
+if (actor === "system") w.push("(a.actor_user_id IS NULL OR a.actor_user_id = 'system')");
+else if (actor) { w.push("(u.email LIKE ? OR a.actor_user_id = ?)"); p.push(`%${actor}%`, actor); }
+if (target) { w.push("a.target = ?"); p.push(target); }
+if (scope === "admin") w.push("a.action LIKE 'admin.%'");
+const where = w.join(" AND ");
+const total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM audit_log a LEFT JOIN users u ON u.id = a.actor_user_id WHERE ${where}`, ...p))?.n ?? 0;
+const rows = await all<Record<string, any>>(`SELECT a.*, u.email AS actor_email FROM audit_log a LEFT JOIN users u ON u.id = a.actor_user_id WHERE ${where} ORDER BY a.created_at DESC, a.id DESC LIMIT ? OFFSET ?`, ...p, PAGE, (page - 1) * PAGE);
+const actions = await all<{ action: string; n: number }>("SELECT action, COUNT(*) AS n FROM audit_log WHERE created_at >= ? AND created_at < ? GROUP BY action ORDER BY n DESC LIMIT 60", r.fromTs, r.toTs);
+const pages = Math.max(1, Math.ceil(total / PAGE));
+const pageQs = (n: number) => { const x = new URLSearchParams(sp); x.set("page", String(n)); return `?${x}`; };
+const isUserId = (s: string | null) => !!s && /^u_[a-z0-9]+$/.test(s);
+---
+<Admin title="Audit log">
+  <div class="ad-head">
+    <div><h1>Audit log</h1><p>{num(total)} entr{total === 1 ? "y" : "ies"} from {r.from} to {r.to}. The log is append-only; it cannot be edited here.</p></div>
+  </div>
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={londonDay()} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={londonDay()} /></div>
+    <div class="f"><label for="action">Action</label><input id="action" name="action" type="text" list="actions" value={action} placeholder="e.g. admin." /></div>
+    <datalist id="actions">{actions.map((a) => <option value={a.action}>{a.n}</option>)}</datalist>
+    <div class="f"><label for="actor">Actor</label><input id="actor" name="actor" type="text" value={actor} placeholder="email, id or 'system'" /></div>
+    <div class="f"><label for="target">Target</label><input id="target" name="target" type="text" value={target} placeholder="exact id" /></div>
+    <div class="f"><label for="scope">Scope</label><select id="scope" name="scope"><option value="">All</option><option value="admin" selected={scope === "admin"}>Admin actions only</option></select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+    <a class="btn btn-ghost btn-sm" href="/admin/audit">Reset</a>
+  </form>
+  <div class="ad-table-wrap"><table class="ad-table">
+    <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th><th>IP hash</th></tr></thead>
+    <tbody>
+      {rows.map((a) => (
+        <tr>
+          <td class="nowrap">{fmtDateTime(a.created_at)}</td>
+          <td class="clip">{a.actor_email ? <a href={`/admin/users/${a.actor_user_id}`}>{a.actor_email}</a> : <span class="muted">{a.actor_user_id ?? "system"}</span>}</td>
+          <td class="mono nowrap"><a href={`?action=${encodeURIComponent(a.action)}&from=${r.from}&to=${r.to}`}>{a.action}</a></td>
+          <td class="mono clip">{isUserId(a.target) ? <a href={`/admin/users/${a.target}`}>{a.target}</a> : a.target ?? "—"}</td>
+          <td class="mono small wrap-text">{a.detail_json ?? ""}</td>
+          <td class="mono small muted">{a.ip_hash ? String(a.ip_hash).slice(0, 10) : ""}</td>
+        </tr>
+      ))}
+      {!rows.length && <tr><td colspan="6" class="ad-empty">No audit entries match.</td></tr>}
+    </tbody>
+  </table></div>
+  <div class="ad-pager">
+    {page > 1 && <a class="btn btn-outline btn-xs" href={pageQs(page - 1)}>Previous</a>}
+    <span class="muted">Page {page} of {pages}</span>
+    {page < pages && <a class="btn btn-outline btn-xs" href={pageQs(page + 1)}>Next</a>}
+  </div>
+</Admin>

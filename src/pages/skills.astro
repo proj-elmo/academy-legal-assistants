@@ -1,0 +1,71 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { masteryMap } from "~/lib/server/learning";
+import { groupMastery, masteryBand } from "~/lib/server/engagement";
+import { MODULES } from "~/lib/content";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const ms = await masteryMap(u.id);
+const groups = groupMastery(ms);
+const assessed = ms.filter((m) => m.mastery !== null);
+const overall = assessed.length ? Math.round(assessed.reduce((a, m) => a + (m.mastery ?? 0), 0) / assessed.length) : null;
+const modulesFor = (id: string) => MODULES.filter((m) => m.competencies?.includes(id as never)).map((m) => m.number);
+const pips = (n: number) => Math.min(5, n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n < 15 ? 3 : n < 30 ? 4 : 5);
+---
+<App title="Skills">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Competency map</p>
+      <h1>Skills</h1>
+      <p>Your mastery across the sixteen competencies of the programme, from lesson checks, practice, activities, assessments and simulations. Recent answers count most, and harder questions carry more weight.</p>
+    </div>
+    <div class="row" style="gap:1.5rem">
+      <div><span class="en-num">{assessed.length}</span><div class="small muted">of {ms.length} assessed</div></div>
+      <div><span class="en-num">{overall === null ? "—" : `${overall}%`}</span><div class="small muted">average mastery</div></div>
+    </div>
+  </header>
+
+  <div class="en-legend">
+    <span><i style="background:#b0634f"></i>Developing (under 50%)</span>
+    <span><i style="background:var(--gold-500)"></i>Competent (50–69%)</span>
+    <span><i style="background:var(--green-600)"></i>Proficient (70–84%)</span>
+    <span><i style="background:var(--green-900)"></i>Strong (85%+)</span>
+    <span><span class="en-pips" aria-hidden="true"><i class="on"></i><i class="on"></i><i></i></span>Strength of evidence</span>
+  </div>
+
+  {groups.map((g) => (
+    <section class="en-skill-group" aria-labelledby={`g-${g.group}`}>
+      <div class="en-skill-group-head">
+        <h2 id={`g-${g.group}`}>{g.group}</h2>
+        <span class="small muted">{g.average === null ? "Not yet assessed" : `Average ${g.average}%`}</span>
+      </div>
+      <div class="en-skills">
+        {g.items.map((m) => {
+          const b = masteryBand(m.mastery);
+          const mods = modulesFor(m.id);
+          return (
+            <article class={`en-skill ${m.mastery === null ? "en-skill-none" : ""}`}>
+              <div class="row-s"><h3>{m.label}</h3><span class="pct">{m.mastery === null ? "—" : `${m.mastery}%`}</span></div>
+              <div class={`progress m-${b.cls}`} role="img" aria-label={`${m.label}: ${m.mastery === null ? "not yet assessed" : `${m.mastery}%, ${b.label}`}`}><span style={`width:${m.mastery ?? 0}%`}></span></div>
+              <div class="row-s">
+                <span>{b.label}{m.trend > 0.15 ? " · improving" : m.trend < -0.15 ? " · slipping" : ""}</span>
+                <span class="en-pips" title={`${m.evidence} answers`} aria-label={`${m.evidence} answers of evidence`}>{[0, 1, 2, 3, 4].map((i) => <i class={i < pips(m.evidence) ? "on" : ""}></i>)}</span>
+              </div>
+              <div class="row-s">
+                <span>{m.evidence} answer{m.evidence === 1 ? "" : "s"}{m.weakQuestions ? ` · ${m.weakQuestions} to revisit` : ""}{mods.length ? ` · Module${mods.length > 1 ? "s" : ""} ${mods.slice(0, 4).join(", ")}${mods.length > 4 ? "…" : ""}` : ""}</span>
+                <a href={`/revision?focus=${m.id}`} aria-label={`Revise ${m.label}`}>Revise</a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+
+  <section class="en-card en-card-quiet en-section">
+    <p class="small muted" style="margin:0">How mastery is calculated: a recency-weighted accuracy across every question you answer (harder questions count more), blended with activity and simulation scores, and anchored at 50% until there is enough evidence — so one answer can never make a competency 0% or 100%. Examination and revalidation answers are included in mastery but those questions are never shown again.</p>
+  </section>
+</App>

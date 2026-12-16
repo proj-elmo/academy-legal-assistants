@@ -1,0 +1,104 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { getMemberStatus } from "~/lib/server/status";
+import { first } from "~/lib/server/db";
+import { DELETE_PHRASE } from "~/lib/server/engagement";
+import { fmtDate } from "~/lib/server/time";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const settings = await getSettings();
+const status = await getMemberStatus(u.id);
+const extra = await first<{ accommodation_note: string | null; email_verified_at: number | null }>("SELECT accommodation_note, email_verified_at FROM users WHERE id = ?", u.id);
+const mult = u.exam_time_multiplier || 1;
+const examMins = settings.assessment.examMinutes;
+---
+<App title="Account">
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Settings</p>
+      <h1>Account</h1>
+      <p>Your details, learning preferences, examination arrangements and your data.</p>
+    </div>
+  </header>
+
+  <div class="en-settings">
+    <section class="en-card" aria-labelledby="det-h">
+      <h2 id="det-h">Details and preferences</h2>
+      <form method="post" action="/api/account/settings">
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" name="name" type="text" autocomplete="name" value={u.name} required minlength="2" maxlength="80" />
+          <p class="hint">Used on your account and, if you certify, on your certificate. {status.certificate && "Your issued certificate keeps the name it was issued under — contact support if it needs correcting."}</p>
+        </div>
+        <div class="field">
+          <label for="email">Email address</label>
+          <input id="email" type="email" value={u.email} readonly aria-describedby="email-hint" />
+          <p class="hint" id="email-hint">You sign in with this address. To change it, contact support. Member since {fmtDate(u.created_at)}.</p>
+        </div>
+        <div class="field">
+          <label for="goal">Weekly learning goal</label>
+          <select id="goal" name="weekly_goal_days" style="max-width:220px">{[1, 2, 3, 4, 5, 6, 7].map((n) => <option value={n} selected={n === u.weekly_goal_days}>{n} day{n === 1 ? "" : "s"} a week</option>)}</select>
+        </div>
+        <fieldset style="border:0;padding:0;margin:0 0 1.2rem">
+          <legend class="en-label" style="margin-bottom:.6rem">Email and display</legend>
+          <div class="field"><label class="check"><input type="checkbox" name="reminders_opt_in" checked={u.reminders_opt_in === 1} /> <span>Learning reminders — a gentle nudge if you pause for a few days (at most weekly), and revalidation notices.</span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="marketing_opt_in" checked={u.marketing_opt_in === 1} /> <span>Occasional news about the Academy. Optional.</span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="distraction_free" checked={u.distraction_free === 1} /> <span>Focus mode by default — hide navigation while learning.</span></label></div>
+        </fieldset>
+        <p class="hint" style="margin-top:-.6rem">Service emails (sign-in links, receipts, results) are always sent. Leaderboard settings are on the <a href="/leaderboard">leaderboard</a> page.</p>
+        <button class="btn" type="submit">Save changes</button>
+      </form>
+    </section>
+
+    <section class="en-card" id="accommodations" aria-labelledby="acc-h">
+      <h2 id="acc-h">Examination arrangements</h2>
+      {settings.assessment.selfDeclaredExtraTime ? (
+        <form method="post" action="/api/account/accommodations">
+          <p class="muted">If you have a disability, a specific learning difference or another condition that affects timed assessment, you can give yourself extra time on the final examination. You do not need to provide evidence. The standard time is {examMins} minutes.</p>
+          <fieldset class="en-radio" style="border:0;padding:0;margin:0 0 1rem">
+            <legend class="sr-only">Examination time</legend>
+            {[[1, "Standard time", examMins], [1.25, "25% extra time", Math.round(examMins * 1.25)], [1.5, "50% extra time", Math.round(examMins * 1.5)]].map(([v, l, m]) => (
+              <label class="check"><input type="radio" name="exam_time_multiplier" value={v} checked={Math.abs(mult - Number(v)) < 0.01} /> <span>{l} <span class="muted">({m} minutes)</span></span></label>
+            ))}
+          </fieldset>
+          <div class="field">
+            <label for="note">Anything else we should know? <span class="muted" style="font-weight:400">(optional, private)</span></label>
+            <textarea id="note" name="accommodation_note" maxlength="500" style="min-height:5rem">{extra?.accommodation_note ?? ""}</textarea>
+            <p class="hint">For other adjustments (for example screen-reader or format needs), tell us here or contact support.</p>
+          </div>
+          <button class="btn btn-outline" type="submit">Save arrangements</button>
+        </form>
+      ) : (
+        <p class="muted">To request extra time or other adjustments for the final examination, please contact support. {mult > 1 && `Your current arrangement: ${Math.round((mult - 1) * 100)}% extra time.`}</p>
+      )}
+    </section>
+
+    <section class="en-card" aria-labelledby="data-h">
+      <h2 id="data-h">Your data</h2>
+      <p class="muted">Download a copy of the personal data we hold about you — account, progress, answers, assessment results, achievements, payments and directory profile — as a JSON file.</p>
+      <form method="post" action="/api/account/export"><button class="btn btn-outline" type="submit">Download my data</button></form>
+    </section>
+
+    <section class="en-card en-danger" id="delete" aria-labelledby="del-h">
+      <h2 id="del-h">Delete account</h2>
+      <p class="muted">Deleting your account signs you out everywhere, removes your directory profile from public view and replaces your name and email with anonymous placeholders. This cannot be undone.</p>
+      <ul class="small muted">
+        <li>Your learning progress, certificate access and any remaining enrolment are lost.</li>
+        {status.subscriptionActive && <li>Your Active Verification subscription will be cancelled immediately.</li>}
+        {status.certificate && <li>Credential {status.certificate.credential_id} stays in the register so earlier verifications remain consistent, but your name will no longer be shown on it.</li>}
+        <li>Payment records are kept for as long as the law requires.</li>
+      </ul>
+      <form method="post" action="/api/account/delete" class="stack">
+        <div class="field" style="margin:0">
+          <label for="confirm">Type <strong>{DELETE_PHRASE}</strong> to confirm</label>
+          <input id="confirm" name="confirm" type="text" autocomplete="off" spellcheck="false" required style="max-width:320px" />
+        </div>
+        <button class="btn btn-danger" type="submit">Delete my account</button>
+      </form>
+    </section>
+  </div>
+</App>

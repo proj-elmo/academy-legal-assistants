@@ -1,0 +1,132 @@
+---
+import LegalPage from "~/components/marketing/LegalPage.astro";
+import { COURSE } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+const s = await getSettings();
+const sections: [string, string][] = [
+  ["scope", "Scope and status"],
+  ["role", "Know the limits of your role"],
+  ["holding-out", "No holding out"],
+  ["supervision", "Supervision and escalation"],
+  ["confidentiality", "Confidentiality"],
+  ["data", "Data protection and security"],
+  ["honesty", "Honesty and integrity"],
+  ["conflicts", "Conflicts and fair treatment"],
+  ["competence", "Competence and keeping current"],
+  ["credential", "Use of the credential"],
+  ["complaints", "Complaints and sanctions"],
+];
+---
+<LegalPage
+  title="Code of conduct for credential holders"
+  description="The professional code for ALA credential holders: confidentiality, no holding out as a solicitor, no legal advice, supervision, honesty, data protection, keeping current, and how complaints and sanctions work."
+  h1="Code of conduct"
+  lede={`The standards every holder of the ${COURSE.designation} credential agrees to uphold.`}
+  updated="16 December 2026"
+  sections={sections}
+  motif="seal"
+>
+  <section id="scope">
+    <h2>Scope and status</h2>
+    <p>This code applies to everyone who holds, or is working towards, an ALA credential. Holders agree to it when they are certified and reaffirm it at each annual revalidation.</p>
+    <p>The code sets the Academy's expectations of its credential holders. It does not replace, and is not a substitute for, the law, your employer's policies, or the rules of any regulator that apply to the firm you work for, such as the SRA Standards and Regulations. Where those impose a higher standard, you must meet it.</p>
+  </section>
+
+  <section id="role">
+    <h2>Know the limits of your role</h2>
+    <ol>
+      <li>You support solicitors and other authorised lawyers. You do not give legal advice to clients or anyone else, unless you are separately qualified and authorised to do so and are acting in that capacity.</li>
+      <li>You do not carry out reserved legal activities — such as conducting litigation, exercising rights of audience, reserved instrument activities, probate activities, notarial activities or the administration of oaths — unless you are authorised, exempt, or acting lawfully under the supervision of an authorised person in a way the law permits.</li>
+      <li>If a client asks what they should do, you explain that you are not able to advise and you pass the question to the responsible lawyer.</li>
+    </ol>
+  </section>
+
+  <section id="holding-out">
+    <h2>No holding out</h2>
+    <ol>
+      <li>You never describe yourself, or allow yourself to be described, as a solicitor, barrister, chartered legal executive, lawyer or any other protected or professional title you do not hold.</li>
+      <li>You describe your credential accurately: as the “{COURSE.designation}” credential awarded by the Academy of Legal Assistants. You do not describe it as regulated, accredited by a regulator, or equivalent to a legal qualification.</li>
+      <li>In correspondence, your signature makes your role clear, for example “Legal Assistant”, and identifies the lawyer responsible for the matter where your firm's practice requires it.</li>
+    </ol>
+  </section>
+
+  <section id="supervision">
+    <h2>Supervision and escalation</h2>
+    <ol>
+      <li>You work under the direction and supervision of the solicitors and managers you support, and you follow your firm's procedures.</li>
+      <li>You escalate promptly anything that needs a lawyer's judgement or that could harm a client or the firm, including possible conflicts, missed or at-risk deadlines, suspected money laundering or fraud, complaints, and mistakes — including your own.</li>
+      <li>You do not take on work you are not competent to do without supervision, and you ask when you are unsure.</li>
+    </ol>
+  </section>
+
+  <section id="confidentiality">
+    <h2>Confidentiality</h2>
+    <ol>
+      <li>You keep the affairs of clients and of the firms you work for confidential, during and after your engagement, unless disclosure is required or permitted by law or the client consents.</li>
+      <li>You do not discuss clients or matters in public places or on social media, and you take care with screens, papers and calls when working remotely or travelling.</li>
+      <li>You do not use confidential information for your own benefit or anyone else's.</li>
+    </ol>
+  </section>
+
+  <section id="data">
+    <h2>Data protection and security</h2>
+    <ol>
+      <li>You handle personal data in line with UK data protection law and your firm's policies, using only the systems your firm authorises.</li>
+      <li>You verify payment and bank details through an independently checked channel before acting on them, and treat unexpected changes as a red flag.</li>
+      <li>You report suspected data breaches, phishing and security incidents immediately, through your firm's procedure.</li>
+    </ol>
+  </section>
+
+  <section id="honesty">
+    <h2>Honesty and integrity</h2>
+    <ol>
+      <li>You act honestly and with integrity. You do not mislead clients, courts, colleagues, other parties or the Academy, whether by what you say or by what you leave out.</li>
+      <li>You record time, file notes and attendance notes accurately and do not backdate or alter records improperly.</li>
+      <li>You complete Academy assessments yourself, without assistance from any other person, and do not share or publish assessment content.</li>
+    </ol>
+  </section>
+
+  <section id="conflicts">
+    <h2>Conflicts and fair treatment</h2>
+    <ol>
+      <li>You tell the responsible lawyer if you have a personal connection with a client, another party or a matter that could create a conflict of interest.</li>
+      <li>You treat clients, colleagues and members of the public fairly and with courtesy, and you do not discriminate unlawfully, harass or victimise anyone.</li>
+      <li>You make reasonable adjustments, as your firm directs, for people who need them.</li>
+    </ol>
+  </section>
+
+  <section id="competence">
+    <h2>Competence and keeping current</h2>
+    <ol>
+      <li>You keep your knowledge and skills up to date as practice, procedures and technology change.</li>
+      <li>If you hold Active Verification, you complete annual revalidation honestly and on time. Revalidation is the Academy's check that your knowledge remains current; it complements, rather than replaces, the training your employer provides.</li>
+    </ol>
+  </section>
+
+  <section id="credential">
+    <h2>Use of the credential</h2>
+    <ol>
+      <li>You use your certificate, credential ID and badges only to refer to your own credential, and only while it is valid.</li>
+      <li>You display the Active Verification badge only while your verification is current.</li>
+      <li>You keep your directory profile accurate and do not include anything false or misleading.</li>
+      <li>You tell the Academy promptly if you are convicted of an offence involving dishonesty, or if a regulator or employer makes a finding of dishonesty or serious misconduct against you in connection with legal work.</li>
+    </ol>
+  </section>
+
+  <section id="complaints">
+    <h2>Complaints and sanctions</h2>
+    <h3>Raising a concern</h3>
+    <p>Anyone can raise a concern about a credential holder through our <a href="/contact?category=complaint">contact form</a> (category: complaint) or by email to <a href={`mailto:${s.site.supportEmail}`}>{s.site.supportEmail}</a>. Please include the holder's name and credential ID if you have them, and what happened.</p>
+    <h3>How we deal with it</h3>
+    <ol>
+      <li>We acknowledge the concern and decide whether it falls within this code. Matters of employment, or of a firm's regulatory obligations, are for the employer or the relevant regulator.</li>
+      <li>Where it falls within the code, we tell the holder what is alleged and give them a fair opportunity to respond before any decision is made.</li>
+      <li>We decide on the evidence and tell both parties the outcome and the reasons.</li>
+      <li>The holder may ask for a decision to be reviewed within 28 days, giving reasons. A review is carried out by someone who did not make the original decision, where that is possible.</li>
+    </ol>
+    <h3>Outcomes</h3>
+    <p>Depending on seriousness, the Academy may take no action, give advice or a warning, require the holder to retake an assessment, remove the holder's directory profile, suspend the credential for a period, or revoke it. Where it is necessary to protect the public, the Academy may suspend a credential while a serious concern is investigated.</p>
+    <p>A credential obtained through misconduct in an assessment will be revoked. The public verification page always shows whether a credential is currently valid.</p>
+    <p class="mk-aside-note">If you believe a solicitor or law firm has acted improperly, you may also wish to contact the Solicitors Regulation Authority. Complaints about the service a law firm has provided can be taken to the Legal Ombudsman. The Academy has no power to regulate law firms.</p>
+  </section>
+</LegalPage>

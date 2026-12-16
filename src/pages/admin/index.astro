@@ -71,7 +71,7 @@ const top = Math.max(1, f[0].n, f[1].n);
             <span role="rowheader">{st.label}</span>
             <span class="ad-funnel-bar" role="cell" aria-hidden="true"><span style={`width:${Math.max(st.n ? 1 : 0, (st.n / top) * 100)}%`}></span></span>
             <span class="num" role="cell">{num(st.n)}</span>
-            <span class="num small muted" role="cell" title="Conversion from previous stage">{i === 0 ? "" : `${pct(st.n, f[i - 1].n)}%`}</span>
+            <span class="num small muted" role="cell" title="Conversion from previous stage">{i === 0 || !f[i - 1].n ? "" : `${pct(st.n, f[i - 1].n)}%`}</span>
           </div>
         ))}
       </div>

@@ -1,0 +1,77 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime, fmtShort, addMonths, DAY_MS } from "~/lib/server/time";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const STATUSES = ["open", "in_progress", "waiting", "resolved", "closed"];
+const CATEGORIES = ["general", "billing", "data-request", "complaint", "security", "accessibility"];
+const view = sp.get("view") ?? "open";
+const category = CATEGORIES.includes(sp.get("category") ?? "") ? sp.get("category")! : "";
+const q = (sp.get("q") ?? "").trim().slice(0, 120);
+const w: string[] = ["1=1"]; const p: unknown[] = [];
+if (view === "open") w.push("status NOT IN ('resolved','closed')");
+else if (view === "new") w.push("status = 'open'");
+else if (STATUSES.includes(view)) { w.push("status = ?"); p.push(view); }
+if (category) { w.push("category = ?"); p.push(category); }
+if (q) { w.push("(email LIKE ? OR name LIKE ? OR message LIKE ? OR id = ?)"); p.push(`%${q}%`, `%${q}%`, `%${q}%`, q); }
+// Statutory data requests first (oldest first), then everything else newest first.
+const rows = await all<Record<string, any>>(
+  `SELECT * FROM support_requests WHERE ${w.join(" AND ")} ORDER BY CASE WHEN category = 'data-request' AND status NOT IN ('resolved','closed') THEN 0 ELSE 1 END, CASE WHEN category = 'data-request' THEN created_at ELSE -created_at END LIMIT 300`,
+  ...p,
+);
+const openCount = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM support_requests WHERE status NOT IN ('resolved','closed')"))?.n ?? 0;
+const back = Astro.url.pathname + Astro.url.search;
+const now = Date.now();
+// UK GDPR art. 12(3): respond without undue delay and within one month of receipt.
+const clock = (r: Record<string, any>) => {
+  const due = addMonths(r.created_at, 1);
+  const days = Math.ceil((due - now) / DAY_MS);
+  const done = ["resolved", "closed"].includes(r.status);
+  return { due, days, cls: done ? "ok" : days < 0 ? "bad" : days <= 7 ? "warn" : "ok", done };
+};
+---
+<Admin title="Support">
+  <div class="ad-head">
+    <div><h1>Support queue</h1><p>{num(openCount)} open request{openCount === 1 ? "" : "s"}. Data protection requests carry a one-month statutory deadline from receipt.</p></div>
+  </div>
+  <nav class="ad-tabs" aria-label="Filter by status">
+    {[["open", "Unresolved"], ["all", "All"], ["new", "Status: open"], ...STATUSES.slice(1).map((s) => [s, s.replace("_", " ")])].map(([v, l]) => <a href={`?view=${v}${category ? `&category=${category}` : ""}`} aria-current={view === v ? "page" : undefined}>{l}</a>)}
+  </nav>
+  <form class="ad-filters" method="get">
+    <input type="hidden" name="view" value={view} />
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Name, email, message or reference" /></div>
+    <div class="f"><label for="category">Category</label><select id="category" name="category"><option value="">All</option>{CATEGORIES.map((c) => <option value={c} selected={category === c}>{c}</option>)}</select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+  </form>
+  <div class="ad-table-wrap"><table class="ad-table">
+    <thead><tr><th>Received / ref.</th><th>From</th><th>Category</th><th>Message</th><th>Statutory clock</th><th>Status</th></tr></thead>
+    <tbody>
+      {rows.map((r) => { const c = r.category === "data-request" ? clock(r) : null; return (
+        <tr class={c && !c.done ? "hl" : ""}>
+          <td class="nowrap">{fmtDateTime(r.created_at)}<br /><span class="mono small muted">{r.id}</span></td>
+          <td style="max-width:16rem;overflow-wrap:anywhere">{r.user_id ? <a href={`/admin/users/${r.user_id}`}>{r.name}</a> : r.name}<br /><span class="small"><a href={`mailto:${r.email}?subject=${encodeURIComponent(`Your request ${r.id}`)}`}>{r.email}</a></span></td>
+          <td>{r.category === "data-request" ? <span class="tag tag-bad">data request</span> : <span class="tag tag-outline">{r.category}</span>}</td>
+          <td class="wrap-text" style="min-width:20rem"><details class="ad-details"><summary class="small" style="font-weight:400;color:inherit">{String(r.message).slice(0, 120)}{String(r.message).length > 120 ? "…" : ""}</summary><div class="small">{r.message}</div></details></td>
+          <td class="nowrap">{c ? (
+            <span class={`ad-clock ${c.cls}`} title={`Due ${fmtShort(c.due)}`}>{c.done ? `Closed · due was ${fmtShort(c.due)}` : c.days < 0 ? `${-c.days} days overdue` : `${c.days} days left`}<br /><span class="small muted">due {fmtShort(c.due)}</span></span>
+          ) : <span class="muted">—</span>}{r.resolved_at && <div class="small muted">resolved {fmtShort(r.resolved_at)}</div>}</td>
+          <td>
+            <form method="post" action="/api/admin/support" class="ad-inline">
+              <input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} />
+              <label class="sr-only" for={`st-${r.id}`}>Status</label>
+              <select id={`st-${r.id}`} name="status" data-autosubmit>{STATUSES.map((s) => <option value={s} selected={r.status === s}>{s.replace("_", " ")}</option>)}</select>
+              <noscript><button class="btn btn-outline btn-xs" type="submit">Set</button></noscript>
+            </form>
+          </td>
+        </tr>
+      ); })}
+      {!rows.length && <tr><td colspan="6" class="ad-empty">No support requests in this view.</td></tr>}
+    </tbody>
+  </table></div>
+  <p class="hint">Reply to requesters from the support mailbox; the platform does not send free-text replies. The one-month period may be extended by two further months for complex or numerous requests — record the reason in the audit trail if you do.</p>
+</Admin>

@@ -1,0 +1,83 @@
+---
+import LegalPage from "~/components/marketing/LegalPage.astro";
+import { getSettings } from "~/lib/server/settings";
+const s = await getSettings();
+const email = s.site.supportEmail;
+const sections: [string, string][] = [
+  ["summary", "Summary"],
+  ["certification", "Certification (one-off purchase)"],
+  ["subscription", "Active Verification (subscription)"],
+  ["how", "How to cancel"],
+  ["refunds", "How refunds are paid"],
+  ["faulty", "If something goes wrong"],
+  ["business", "Business purchases"],
+];
+---
+<LegalPage
+  title="Refunds and cancellation"
+  description="Your right to cancel under the Consumer Contracts Regulations 2013, how it applies to digital content and to Active Verification subscriptions, and how refunds are paid."
+  h1="Refunds and cancellation"
+  lede="How your right to cancel works for certification and for Active Verification, and what happens if something is not right."
+  updated="16 December 2026"
+  sections={sections}
+  motif="ledger"
+>
+  <section id="summary">
+    <h2>Summary</h2>
+    <ul>
+      <li>If you buy as a consumer, the Consumer Contracts (Information, Cancellation and Additional Charges) Regulations 2013 normally give you <strong>14 days</strong> to change your mind.</li>
+      <li><strong>Certification</strong> gives immediate access to digital content. At checkout you ask for immediate access and acknowledge that your right to cancel ends once you begin using the paid content. Until then, you can cancel within 14 days for a full refund.</li>
+      <li><strong>Active Verification</strong> starts as soon as you pay. You can cancel within 14 days of first subscribing; we may deduct an amount for the service you have received. After that, you can cancel at any time and the subscription ends at the close of the period you have paid for.</li>
+      <li>Nothing here affects your rights if the content or service is faulty or not as described.</li>
+    </ul>
+  </section>
+
+  <section id="certification">
+    <h2>Certification (one-off purchase)</h2>
+    <h3>Your 14-day right to cancel</h3>
+    <p>When you buy certification you enter a contract for the supply of digital content that is not on a tangible medium. Under the 2013 Regulations, the cancellation period ends 14 days after the day the contract is made.</p>
+    <h3>When the right to cancel ends early</h3>
+    <p>The law allows the right to cancel digital content to end once supply has begun, if you have expressly agreed to supply starting within the cancellation period and acknowledged that you will lose your right to cancel. At checkout we ask you to confirm both, and we confirm your order by email.</p>
+    <p>In practice we apply this as follows:</p>
+    <ul>
+      <li>If you cancel within 14 days and <strong>have not yet started any paid content</strong> — that is, any lesson that is not a free preview, any simulation, or any graded assessment — we will refund you in full.</li>
+      <li>Once you have <strong>started paid content</strong>, the right to cancel has ended and the fee is not refundable, except as set out under “If something goes wrong”.</li>
+    </ul>
+    <p>Free preview lessons are available to everyone with a free account, so using them does not affect your right to cancel.</p>
+  </section>
+
+  <section id="subscription">
+    <h2>Active Verification (subscription)</h2>
+    <h3>Within 14 days of first subscribing</h3>
+    <p>Active Verification is a service that begins when you pay, at your request. You may cancel within 14 days of the day you first subscribe. Because you asked for the service to start straight away, we may deduct an amount proportionate to the service provided up to the time you tell us you are cancelling, and refund the rest. If you have completed a revalidation during that period, we may take that into account in calculating the deduction.</p>
+    <h3>After 14 days, and at renewal</h3>
+    <ul>
+      <li>You can cancel at any time from your account (<a href="/membership/manage">manage Active Verification</a>). Cancellation stops the next renewal.</li>
+      <li>Your Active Verification benefits continue until the end of the monthly or annual period you have already paid for. We do not refund part-periods.</li>
+      <li>We remind annual subscribers before each renewal. If we change the price of an existing subscription, we will tell you before the change takes effect so you can cancel first.</li>
+    </ul>
+    <p>Cancelling Active Verification has no effect on your certification, which you keep.</p>
+  </section>
+
+  <section id="how">
+    <h2>How to cancel</h2>
+    <p>Tell us clearly that you wish to cancel — for example through the <a href="/contact?category=billing">contact form</a> (category: billing) or by email to <a href={`mailto:${email}`}>{email}</a>, giving your name, the email address on your account and what you are cancelling. You do not have to give a reason, and you do not need to use any particular form. Subscriptions can also be cancelled directly from your account.</p>
+    <p>To meet the cancellation deadline, it is enough to send your message before the 14-day period ends.</p>
+  </section>
+
+  <section id="refunds">
+    <h2>How refunds are paid</h2>
+    <p>We refund using the same payment method you used, without undue delay and in any event within 14 days of the day you tell us you are cancelling. We do not charge a fee for refunds. If you cancel certification, your access to paid content ends when the refund is processed.</p>
+  </section>
+
+  <section id="faulty">
+    <h2>If something goes wrong</h2>
+    <p>Under the Consumer Rights Act 2015, digital content must be of satisfactory quality, fit for purpose and as described, and services must be provided with reasonable care and skill. If they are not, you may be entitled to a repair, a replacement, a price reduction or a refund, whether or not your right to cancel has ended. Please <a href="/contact?category=billing">contact us</a> and tell us what has happened.</p>
+    <p>If technical problems on our side prevent you from completing an assessment, contact us and we will look into it; where appropriate we will void the affected attempt so that it does not count against you.</p>
+  </section>
+
+  <section id="business">
+    <h2>Business purchases</h2>
+    <p>The statutory cancellation rights described above apply to consumers. If a firm pays for an employee's certification, please <a href="/contact?category=billing">contact us</a> before purchase to discuss any arrangements.</p>
+  </section>
+</LegalPage>

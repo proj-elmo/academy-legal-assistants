@@ -1,0 +1,139 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { COURSE, lessonIndex, moduleById } from "~/lib/content";
+import { levelFor, pathState, totalXp } from "~/lib/server/learning";
+import { getMemberStatus } from "~/lib/server/status";
+import { lessonUrl } from "~/lib/server/progress";
+import "~/styles/learn.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const status = await getMemberStatus(u.id);
+const enrolled = status.enrolled;
+const path = await pathState(u.id, enrolled);
+const idx = await lessonIndex();
+const level = levelFor(await totalXp(u.id));
+const foundationNames = COURSE.foundationModules.map((id) => moduleById(id)).filter(Boolean).map((m) => `Module ${m!.number}`);
+const pctDone = path.totalLessons ? path.completed / path.totalLessons : 0;
+const C = 2 * Math.PI * 16;
+
+type PM = (typeof path.modules)[number];
+const modState = (m: PM) =>
+  m.completedLessons === m.lessons.length && m.lessons.length > 0 ? "done"
+  : m.lessons.some((l) => l.state === "current") ? "active"
+  : m.unlocked ? "open" : "locked";
+const stateLabel: Record<string, string> = { done: "Completed", active: "In progress", open: "Unlocked", locked: "Locked" };
+const assessLabel = (m: PM) =>
+  m.assessment.passed ? { t: `Assessment passed${m.assessment.best !== null ? ` · ${Math.round(m.assessment.best * 100)}%` : ""}`, c: "tag-ok" }
+  : m.assessment.unlocked ? { t: m.assessment.attempts ? `Assessment · best ${Math.round((m.assessment.best ?? 0) * 100)}%` : "Assessment ready", c: "tag-gold" }
+  : { t: "Assessment after all lessons", c: "tag-muted" };
+const previews = (m: PM) => m.lessons.filter((l) => l.preview);
+const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
+---
+<App title="Your pathway" wide>
+  <div class="learn-wrap" style="max-width:1080px">
+    <section class="path-hero">
+      <div>
+        <span class="eyebrow">{COURSE.designation}</span>
+        <h1>Your learning pathway</h1>
+        <p class="lede">{COURSE.stages.length} stages and {path.modules.length} modules, from the foundations of legal practice to integrated, exam-ready professional work.</p>
+      </div>
+      <div class="path-stats">
+        <div class="stat"><div class="v">{path.completed}<small> / {path.totalLessons}</small></div><div class="l">Lessons completed</div></div>
+        <div class="stat"><div class="v">{path.assessmentsPassed}<small> / {path.modules.length}</small></div><div class="l">Module assessments passed</div></div>
+        <div class="stat"><div class="v">{path.certSimsPassed}<small> / {path.certSimsTotal}</small></div><div class="l">Certification simulations passed</div></div>
+        <div class="stat"><div class="v" style="font-size:1.35rem;line-height:1.25">{level.title}</div><div class="l">{level.xp} XP{level.next ? ` · ${level.next.min - level.xp} to next level` : ""}</div></div>
+        <div class="path-overall">
+          <div class="row between small muted"><span>Overall progress</span><span>{Math.round(pctDone * 100)}%</span></div>
+          <div class="progress"><span style={`width:${Math.round(pctDone * 100)}%`}></span></div>
+        </div>
+      </div>
+    </section>
+
+    {!enrolled && (
+      <section class="path-enrol" aria-labelledby="enrol-h">
+        <div>
+          <h2 id="enrol-h">Start with the free preview lessons</h2>
+          <p>The first lesson of most modules is open to you now. Enrol to unlock the full pathway, graded module assessments, law-firm simulations and the final certification examination.</p>
+        </div>
+        <a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme <span class="arrow"></span></a>
+      </section>
+    )}
+
+    {enrolled && path.current && (
+      <a class="path-continue" href={lessonUrl(path.current.module.id, path.current.id)} style="text-decoration:none;color:inherit">
+        <div>
+          <div class="k">Continue · Module {path.current.module.number}</div>
+          <div class="t">{path.current.title}</div>
+          <div class="small muted">About {path.current.minutes} minutes</div>
+        </div>
+        <span class="btn">Resume <span class="arrow"></span></span>
+      </a>
+    )}
+
+    <div class="path-note">
+      <span class="path-note-k" aria-hidden="true">§</span>
+      <p><strong>How the pathway unlocks.</strong> {foundationNames.join(", ")} form the <em>Foundations</em> and are taken in order. Completing every Foundations lesson unlocks all remaining modules, which you can study in the order that suits your work. Within each module, lessons open one after another, and the graded module assessment unlocks once every lesson is complete. Practice simulations open halfway through a module.</p>
+    </div>
+
+    {COURSE.stages.map((stage, si) => {
+      const mods = path.modules.filter((m) => stage.modules.includes(m.id));
+      const states = mods.map(modState);
+      const stageDone = states.every((s) => s === "done");
+      const stageLocked = states.every((s) => s === "locked");
+      const done = mods.reduce((a, m) => a + m.completedLessons, 0);
+      const total = mods.reduce((a, m) => a + m.lessons.length, 0);
+      return (
+        <section class={`stage ${stageDone ? "is-done" : ""} ${stageLocked ? "is-locked" : ""}`} aria-labelledby={`st-${stage.id}`}>
+          <header class="stage-head">
+            <span class="stage-num" aria-hidden="true">{["I", "II", "III", "IV", "V", "VI", "VII", "VIII"][si] ?? si + 1}</span>
+            <div>
+              <h2 id={`st-${stage.id}`}><span class="sr-only">Stage {si + 1}: </span>{stage.title}</h2>
+              <p>{mods.length} {mods.length === 1 ? "module" : "modules"} · {done} of {total} lessons complete</p>
+            </div>
+            {stageDone ? <span class="tag tag-ok">Stage complete</span> : stageLocked && enrolled ? <span class="tag tag-muted">Unlocks after Foundations</span> : <span></span>}
+          </header>
+          <ol class="stage-modules">
+            {mods.map((m) => {
+              const st = modState(m);
+              const frac = m.lessons.length ? m.completedLessons / m.lessons.length : 0;
+              const a = assessLabel(m);
+              const pv = previews(m);
+              const simPassed = m.sims.filter((s) => s.passed).length;
+              return (
+                <li class={`pm is-${st}`}>
+                  <span class="pm-dot" aria-hidden="true"></span>
+                  <a class="pm-card" href={`/learn/${m.id}`} aria-describedby={`pm-${m.id}-s`}>
+                    <div class="pm-ring" aria-hidden="true">
+                      <svg viewBox="0 0 40 40"><circle class="track" cx="20" cy="20" r="16" fill="none" stroke-width="3" /><circle class="fill" cx="20" cy="20" r="16" fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray={C.toFixed(2)} stroke-dashoffset={(C * (1 - frac)).toFixed(2)} /></svg>
+                      <span class="pm-ring-n">{st === "locked" ? <svg class="lock-ico" viewBox="0 0 16 16" width="16" height="16" style="width:1rem;height:1rem"><rect x="3" y="7" width="10" height="7" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2" fill="none" stroke="currentColor" stroke-width="1.4"/></svg> : m.number}</span>
+                    </div>
+                    <div>
+                      <p class="pm-title"><span class="sr-only">Module {m.number}: </span>{m.title}</p>
+                      <p class="pm-sum">{m.summary}</p>
+                      <div class="pm-tags">
+                        <span class={`tag ${st === "done" ? "tag-ok" : st === "active" ? "tag-gold" : st === "locked" ? "tag-muted" : ""}`} id={`pm-${m.id}-s`}>{stateLabel[st]}</span>
+                        {enrolled && <span class={`tag ${a.c}`}>{a.t}</span>}
+                        {m.sims.length > 0 && <span class="tag tag-outline">{m.sims.length} {m.sims.length === 1 ? "simulation" : "simulations"}{simPassed ? ` · ${simPassed} passed` : ""}</span>}
+                      </div>
+                    </div>
+                    <div class="pm-side">
+                      <span><span class="count">{m.completedLessons}/{m.lessons.length}</span> lessons</span>
+                      <span>≈ {Math.round(minutes(m) / 6) / 10} hours</span>
+                    </div>
+                  </a>
+                  {!enrolled && pv.length > 0 && (
+                    <ul class="pm-previews" aria-label={`Free preview lessons in module ${m.number}`}>
+                      {pv.map((l) => <li><a href={lessonUrl(m.id, l.id)}>Preview: {idx.get(l.id)?.title ?? l.title} <span class="arrow"></span></a></li>)}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+      );
+    })}
+  </div>
+</App>

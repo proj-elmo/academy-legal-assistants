@@ -1,0 +1,160 @@
+---
+import LegalPage from "~/components/marketing/LegalPage.astro";
+import { getSettings } from "~/lib/server/settings";
+const s = await getSettings();
+const email = s.site.supportEmail;
+const sections: [string, string][] = [
+  ["controller", "Who we are"],
+  ["data", "What we collect"],
+  ["use", "How we use it, and why"],
+  ["public", "What is made public"],
+  ["processors", "Who we share it with"],
+  ["transfers", "International transfers"],
+  ["retention", "How long we keep it"],
+  ["security", "Security"],
+  ["rights", "Your rights"],
+  ["complaints", "Complaints"],
+  ["changes", "Changes to this notice"],
+];
+---
+<LegalPage
+  title="Privacy notice"
+  description="How the Academy of Legal Assistants collects, uses, shares and protects personal data under UK GDPR, and your rights."
+  h1="Privacy notice"
+  lede="What personal data we hold, why we hold it, who we share it with, and how you can exercise your rights under UK data protection law."
+  updated="16 December 2026"
+  sections={sections}
+  motif="folio"
+>
+  <section id="controller">
+    <h2>Who we are</h2>
+    <p>The controller of your personal data is the Academy of Legal Assistants (“we”, “us”), <span class="mk-placeholder">[legal entity name, company number and registered address to be confirmed]</span>. <span class="mk-placeholder">[ICO registration number to be confirmed]</span>.</p>
+    <p>For any question about this notice or your personal data, contact us through the <a href="/contact?category=data-request">contact form</a> (category: data protection request) or by email at <a href={`mailto:${email}`}>{email}</a>.</p>
+  </section>
+
+  <section id="data">
+    <h2>What we collect</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Category</th><th scope="col">Examples</th></tr></thead>
+        <tbody>
+          <tr><td>Account details</td><td>Name, email address, years of experience, your preferences (reminders, marketing, focus mode, weekly goal, leaderboard pseudonym).</td></tr>
+          <tr><td>Learning records</td><td>Lessons completed, answers to practice questions and activities, simulation responses, assessment and examination attempts, scores and competency reports, experience points, streaks and achievements.</td></tr>
+          <tr><td>Accommodations</td><td>Any extra examination time you declare and any note you choose to add. This may reveal information about health or disability; see “special category data” below.</td></tr>
+          <tr><td>Credential records</td><td>Credential ID, holder name, date of issue, examination score, status, revalidation dates.</td></tr>
+          <tr><td>Directory profile</td><td>Anything you choose to add: photo, headline, location, biography, employment history, practice areas, software, skills, qualifications, languages and availability.</td></tr>
+          <tr><td>Enquiries and messages</td><td>Messages sent to members through the directory, messages you send us, and our replies.</td></tr>
+          <tr><td>Payment records</td><td>What you bought, amounts, dates, subscription status and Stripe references. We do not receive your full card details.</td></tr>
+          <tr><td>Technical and security data</td><td>Session identifiers, security logs, and a one-way hashed form of your IP address used for rate limiting and fraud prevention.</td></tr>
+          <tr><td>Usage analytics</td><td>Pages visited and referrer. Without your consent this is linked only to a daily-rotating anonymous hash; with your consent, to a first-party analytics cookie. See our <a href="/cookies">cookie policy</a>.</td></tr>
+          <tr><td>Consent records</td><td>Your cookie choice and when you made it, and when you consented to directory listing.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We collect this from you, from your use of the site, and from Stripe (confirmation of payment and subscription status). Firms that send enquiries provide their own details.</p>
+  </section>
+
+  <section id="use">
+    <h2>How we use it, and why</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Purpose</th><th scope="col">Lawful basis (UK GDPR, Article 6)</th></tr></thead>
+        <tbody>
+          <tr><td>Creating your account, signing you in, providing lessons, assessments, simulations and certification</td><td>Contract</td></tr>
+          <tr><td>Taking payment and managing subscriptions</td><td>Contract</td></tr>
+          <tr><td>Issuing certificates and operating public credential verification</td><td>Contract; and our legitimate interest in letting employers rely on credentials</td></tr>
+          <tr><td>Publishing your directory profile</td><td>Consent — you choose whether to be listed, and can withdraw at any time</td></tr>
+          <tr><td>Passing on enquiries from firms</td><td>Contract (for members); legitimate interests (for the firm sending the enquiry)</td></tr>
+          <tr><td>Service emails: sign-in links, receipts, results, renewal and revalidation reminders</td><td>Contract</td></tr>
+          <tr><td>Optional study reminders and news</td><td>Consent — opt in and out in your account settings, or using the link in any email</td></tr>
+          <tr><td>Keeping the site secure, preventing fraud and assessment misconduct, rate limiting</td><td>Legitimate interests</td></tr>
+          <tr><td>Analytics without cookies (daily anonymous hash)</td><td>Legitimate interests in understanding which pages help people</td></tr>
+          <tr><td>Analytics with a cookie</td><td>Consent</td></tr>
+          <tr><td>Keeping accounting records, handling complaints and responding to legal claims</td><td>Legal obligation; legitimate interests</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Special category data</h3>
+    <p>If you tell us about a health condition or disability when asking for an examination adjustment, we use it only to provide that adjustment, on the basis of your explicit consent (Article 9(2)(a)). You do not have to give a reason to declare extra time, and you can remove a note at any time.</p>
+    <h3>No automated decisions with legal effect beyond marking</h3>
+    <p>Assessments are marked automatically by fixed rules: a pass or fail depends only on whether your score meets the published pass mark. If you think a result is wrong, contact us and a person will review it. We do not use AI to make decisions about you, and we do not sell or rent personal data.</p>
+  </section>
+
+  <section id="public">
+    <h2>What is made public</h2>
+    <ul>
+      <li><strong>Directory profile</strong> — only if you choose to be listed, and only the fields your tier allows and you complete. Your email address and phone number are never published.</li>
+      <li><strong>Verification page</strong> — anyone with your credential ID can see whether it is valid, its date of issue and, if you subscribe, whether your Active Verification is current. Whether your name appears is controlled by a setting in your profile.</li>
+      <li><strong>Leaderboard</strong> — only if you opt in, and only under a pseudonym you choose.</li>
+    </ul>
+  </section>
+
+  <section id="processors">
+    <h2>Who we share it with</h2>
+    <p>We use the following service providers, who process personal data on our behalf under contracts that require them to protect it and use it only on our instructions:</p>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Provider</th><th scope="col">What they do</th></tr></thead>
+        <tbody>
+          <tr><td>Cloudflare</td><td>Hosting, database and file storage, content delivery, security and bot protection (Turnstile) for the website.</td></tr>
+          <tr><td>Stripe</td><td>Payment processing and subscription billing. Stripe also acts as an independent controller for some purposes, such as fraud prevention and meeting its own legal obligations; see Stripe's privacy policy.</td></tr>
+          <tr><td>Resend</td><td>Sending service emails such as sign-in links, results and reminders.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>We pass a firm's enquiry to the member it is addressed to. We may also disclose data where required by law, to protect our rights or the safety of others, or to a successor if our business is transferred (in which case this notice would continue to apply).</p>
+  </section>
+
+  <section id="transfers">
+    <h2>International transfers</h2>
+    <p>Our providers may process data outside the UK, including in the United States. Where they do, the transfer is protected by an adequacy regulation (such as the UK Extension to the EU–US Data Privacy Framework, where the provider is certified) or by the International Data Transfer Addendum to the EU Standard Contractual Clauses, together with supplementary measures where needed.</p>
+  </section>
+
+  <section id="retention">
+    <h2>How long we keep it</h2>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th scope="col">Data</th><th scope="col">Retention</th></tr></thead>
+        <tbody>
+          <tr><td>Account and learning records</td><td>While your account is open. When you close it, we anonymise your account and profile.</td></tr>
+          <tr><td>Credential records</td><td>For as long as the credential exists, so that verification remains accurate and to prevent fraudulent claims. You may ask us to stop showing your name on the verification page.</td></tr>
+          <tr><td>Payment and accounting records</td><td>Six years from the end of the financial year they relate to, to meet tax and accounting obligations.</td></tr>
+          <tr><td>Messages to us and complaints</td><td>Up to three years after the matter is closed.</td></tr>
+          <tr><td>Analytics events</td><td>{s.limits.analyticsRetentionDays} days.</td></tr>
+          <tr><td>Security logs and rate-limit records</td><td>Up to twelve months.</td></tr>
+          <tr><td>Sign-in links</td><td>Expire after use or within minutes, and are deleted afterwards.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="security">
+    <h2>Security</h2>
+    <p>We sign you in with single-use links instead of passwords, encrypt data in transit, restrict administrative access, record administrative actions in an audit log, and store IP addresses only in hashed form. No system is perfectly secure; if we suffer a breach that is likely to put your rights at risk, we will tell you and the ICO as the law requires.</p>
+  </section>
+
+  <section id="rights">
+    <h2>Your rights</h2>
+    <p>Under UK data protection law you have the right to:</p>
+    <ul>
+      <li>be informed about how we use your data (this notice);</li>
+      <li>access a copy of your personal data;</li>
+      <li>have inaccurate data corrected;</li>
+      <li>have your data erased, where there is no overriding reason to keep it;</li>
+      <li>restrict or object to our use of your data, including objecting at any time to direct marketing;</li>
+      <li>data portability — receive data you gave us in a machine-readable format; and</li>
+      <li>withdraw consent at any time, where we rely on consent (this does not affect processing already carried out).</li>
+    </ul>
+    <p>Many settings — directory listing, emails, leaderboard, analytics cookies — can be changed directly in your account or through “Cookie settings” at the foot of every page. To exercise any other right, use the <a href="/contact?category=data-request">contact form</a> or email <a href={`mailto:${email}`}>{email}</a>. We will respond within one month, and may need to confirm your identity first. There is normally no charge.</p>
+  </section>
+
+  <section id="complaints">
+    <h2>Complaints</h2>
+    <p>If you are unhappy with how we have handled your data, please contact us first and we will try to put it right. You also have the right to complain to the Information Commissioner's Office (ICO), the UK supervisory authority: <a href="https://ico.org.uk/make-a-complaint/" rel="noopener">ico.org.uk/make-a-complaint</a>, telephone 0303 123 1113.</p>
+  </section>
+
+  <section id="changes">
+    <h2>Changes to this notice</h2>
+    <p>We will update this notice when our practices change. The date at the top shows when it was last revised. If a change significantly affects how we use your data, we will tell you by email or on the site before it takes effect.</p>
+  </section>
+</LegalPage>

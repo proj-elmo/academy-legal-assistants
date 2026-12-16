@@ -1,0 +1,174 @@
+---
+/** The assignment panel: one interactive response UI per task kind. Built from clientView tasks (no answers). */
+import { md, mdInline } from "~/lib/web/workmd";
+import { nameResolver } from "~/lib/server/sim-view";
+
+interface Props { view: any; firmId: string }
+const { view, firmId } = Astro.props;
+const R = nameResolver(firmId);
+const tasks: any[] = view.tasks;
+const billing = new Map((view.workspace.billing ?? []).map((b: any) => [b.id, b]));
+const docs = new Map((view.workspace.documents ?? []).map((d: any) => [d.id, d]));
+const kindHint: Record<string, string> = {
+  prioritise: "Rank from most to least urgent using the Move buttons.",
+  sequence: "Put the steps in order using the Move buttons.",
+  select: "Select every option that applies.",
+  choose: "Choose the single best response.",
+  classify: "Assign each item to a category.",
+  proofread: "Select each line that contains an error.",
+  fields: "Complete each field from the information in the workspace.",
+  schedule: "Choose a slot for each request.",
+  reconcile: "Choose the correct action for each time entry.",
+  compose: "Build the reply by choosing the best wording for each part.",
+  branching: "Choose what to say. Your choices are final once made.",
+};
+const total = tasks.reduce((a, t) => a + (t.weight || 1), 0);
+---
+<aside class="tp" data-tp aria-label="Assignment">
+  <header class="tp-head">
+    <div><p class="tp-eyebrow">Assignment</p><p class="tp-progress small" data-tp-progress>0 of {tasks.length} tasks answered</p></div>
+    <ol class="tp-steps" aria-label="Tasks">
+      {tasks.map((t, i) => <li><button type="button" class="tp-step" data-step={i} aria-label={`Task ${i + 1}: ${t.title}`} aria-current={i === 0 ? "step" : undefined}>{i + 1}</button></li>)}
+    </ol>
+  </header>
+  <div class="tp-body">
+    {tasks.map((t, i) => (
+      <section class="tp-task" data-task={t.id} data-kind={t.kind} data-index={i} hidden={i !== 0} aria-labelledby={`th-${t.id}`}>
+        <p class="tp-meta"><span>Task {i + 1} of {tasks.length}</span><span>Weight {t.weight} · {Math.round(((t.weight || 1) / total) * 100)}% of score</span></p>
+        <h2 class="tp-title" id={`th-${t.id}`} tabindex="-1">{t.title}</h2>
+        <div class="tp-instr" set:html={md(t.instructions)} />
+        <p class="tp-hint small" id={`hint-${t.id}`}>{kindHint[t.kind] ?? ""}</p>
+
+        {(t.kind === "prioritise" || t.kind === "sequence") && (
+          <div>
+            <ol class="tp-order" data-order aria-describedby={`hint-${t.id}`}>
+              {t.items.map((it: any) => (
+                <li data-id={it.id}>
+                  <span class="tp-pos" aria-hidden="true"></span>
+                  <span class="tp-otext" set:html={mdInline(it.text)} />
+                  <span class="tp-move">
+                    <button type="button" class="btn btn-ghost btn-sm" data-up aria-label={`Move up: ${it.text}`}>↑</button>
+                    <button type="button" class="btn btn-ghost btn-sm" data-down aria-label={`Move down: ${it.text}`}>↓</button>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <button type="button" class="btn btn-outline btn-sm" data-keep>Confirm this order</button>
+          </div>
+        )}
+
+        {(t.kind === "select" || t.kind === "choose") && (
+          <fieldset class="tp-opts" aria-describedby={`hint-${t.id}`}>
+            <legend class="sr-only">{t.title}</legend>
+            {t.options.map((o: any) => (
+              <label class="tp-opt"><input type={t.kind === "select" ? "checkbox" : "radio"} name={`t-${t.id}`} value={o.id} /><span set:html={mdInline(o.text)} /></label>
+            ))}
+          </fieldset>
+        )}
+
+        {t.kind === "classify" && (
+          <div class="tp-rows">
+            {t.items.map((it: any) => (
+              <fieldset class="tp-row" data-item={it.id}>
+                <legend set:html={mdInline(it.text)} />
+                <div class="tp-pills">
+                  {t.categories.map((c: string) => <label class="tp-pill"><input type="radio" name={`t-${t.id}-${it.id}`} value={c} /><span>{c}</span></label>)}
+                </div>
+              </fieldset>
+            ))}
+          </div>
+        )}
+
+        {t.kind === "proofread" && (
+          <div class="tp-proof">
+            {t.document && docs.get(t.document) && <p class="small">Reviewing: <button type="button" class="linklike" data-open={`doc-${t.document}`}>{(docs.get(t.document) as any).title}</button></p>}
+            <div class="tp-proofdoc" role="group" aria-describedby={`hint-${t.id}`}>
+              {t.segments.map((g: any, k: number) => (
+                <button type="button" class="tp-seg" data-seg={g.id} aria-pressed="false"><span class="tp-segn" aria-hidden="true">{k + 1}</span><span set:html={mdInline(g.text)} /></button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {t.kind === "fields" && (
+          <div class="tp-form">
+            {t.fields.map((f: any) => (
+              <div class="tp-field">
+                <label for={`fld-${t.id}-${f.id}`}>{f.label}</label>
+                <select id={`fld-${t.id}-${f.id}`} data-field={f.id}>
+                  <option value="">Select…</option>
+                  {f.options.map((o: string) => <option value={o}>{o}</option>)}
+                </select>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {t.kind === "schedule" && (
+          <div class="tp-form">
+            <p class="small muted">Available slots: {t.slots.map((s: any) => s.label).join(" · ")}</p>
+            {t.items.map((it: any) => (
+              <div class="tp-field">
+                <label for={`sch-${t.id}-${it.id}`} set:html={mdInline(it.text)} />
+                <select id={`sch-${t.id}-${it.id}`} data-slot-for={it.id}>
+                  <option value="">Choose a slot…</option>
+                  {t.slots.map((s: any) => <option value={s.id}>{s.label}</option>)}
+                </select>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {t.kind === "reconcile" && (
+          <div class="tp-rows">
+            {t.entries.map((e: any) => {
+              const b: any = billing.get(e.id);
+              return (
+                <div class="tp-entry">
+                  <p class="tp-entryhead"><span class="ws-mono">{e.id}</span>{b && <span class="muted"> · {b.dateLabel} · {R.person(b.person).name} · {R.matter(b.matter)?.ref ?? b.matter} · {b.units} units · {b.chargeable ? "chargeable" : "non-chargeable"}</span>}</p>
+                  {b && <p class="tp-entrynarr">“{b.narrative}”</p>}
+                  <label class="sr-only" for={`rec-${t.id}-${e.id}`}>Action for {e.id}</label>
+                  <select id={`rec-${t.id}-${e.id}`} data-entry={e.id}>
+                    <option value="">Choose an action…</option>
+                    {t.actions.map((a: string) => <option value={a}>{a}</option>)}
+                  </select>
+                </div>
+              );
+            })}
+          </div>
+        )}
+
+        {t.kind === "compose" && (
+          <div class="tp-compose">
+            <p class="tp-to"><span>To</span> {t.to}</p>
+            {t.parts.map((p: any, pi: number) => (
+              <fieldset class="tp-part" data-part={pi}>
+                <legend>{p.label} <span class="muted small">{p.multi ? "— choose all that should be included" : "— choose one"}</span></legend>
+                {p.options.map((o: any) => (
+                  <label class="tp-opt"><input type={p.multi ? "checkbox" : "radio"} name={`t-${t.id}-p${pi}`} value={o.i} /><span set:html={mdInline(o.text)} /></label>
+                ))}
+              </fieldset>
+            ))}
+          </div>
+        )}
+
+        {t.kind === "branching" && (
+          <div class="tp-branch" data-branch>
+            <script type="application/json" data-nodes set:html={JSON.stringify({ start: t.start, nodes: t.nodes }).replace(/</g, "\\u003c")} />
+            <ol class="tp-convo" data-convo aria-live="polite"></ol>
+            <div class="tp-choices" data-choices role="group" aria-label="Your response"></div>
+          </div>
+        )}
+
+        <details class="tp-rubric">
+          <summary>How this task is marked</summary>
+          <div set:html={md(t.rubric)} />
+        </details>
+      </section>
+    ))}
+  </div>
+  <footer class="tp-foot">
+    <button type="button" class="btn btn-outline btn-sm" data-tprev>← Previous</button>
+    <button type="button" class="btn btn-sm" data-tnext>Next task →</button>
+  </footer>
+</aside>

@@ -1,0 +1,160 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getEnv, adminEmails } from "~/lib/server/env";
+import { paymentsMode } from "~/lib/server/payments";
+import { fmtDateTime, londonDay, addDaysToDay } from "~/lib/server/time";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const env = getEnv();
+
+// DB reachability + latency
+let dbOk = false, dbMs = 0, dbErr = "";
+const t0 = Date.now();
+try { await first("SELECT 1 AS ok"); dbOk = true; } catch (e) { dbErr = String(e).slice(0, 200); }
+dbMs = Date.now() - t0;
+
+const migrations = dbOk ? await all<{ name: string; applied_at: number }>("SELECT name, applied_at FROM app_migrations ORDER BY name") : [];
+const tables = dbOk ? (await all<{ name: string }>("SELECT name FROM sqlite_master WHERE type = 'table' AND name NOT LIKE 'sqlite_%' AND name NOT LIKE '_cf_%' AND name NOT LIKE 'd1_%' ORDER BY name")).map((r) => r.name).filter((n) => /^[a-z_][a-z0-9_]*$/i.test(n)) : [];
+const counts = await Promise.all(tables.map(async (t) => ({ t, n: (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM "${t}"`))?.n ?? 0 })));
+
+const showAck = Astro.url.searchParams.get("alerts") === "all";
+const alerts = await all<Record<string, any>>(`SELECT * FROM alerts ${showAck ? "" : "WHERE acknowledged_at IS NULL"} ORDER BY acknowledged_at IS NOT NULL, CASE severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END, created_at DESC LIMIT 200`);
+const backups = await all<Record<string, any>>("SELECT * FROM backups ORDER BY created_at DESC LIMIT 30");
+
+// Cron: the scheduled worker records day='cron', metric='last-run' (ms) and 'last-ok' (1/0).
+const cron = new Map((await all<{ metric: string; value: number }>("SELECT metric, value FROM usage_counters WHERE day = 'cron'")).map((r) => [r.metric, r.value]));
+const legacyCron = await first<{ value: number }>("SELECT value FROM usage_counters WHERE metric = 'cron:last-run' ORDER BY day DESC LIMIT 1");
+const cronLast = cron.get("last-run") ?? legacyCron?.value ?? null;
+const cronOk = cron.has("last-ok") ? cron.get("last-ok") === 1 : null;
+const cronHours = cronLast ? (Date.now() - cronLast) / 3_600_000 : null;
+const cronRuns = await all<Record<string, any>>("SELECT created_at, target, detail_json FROM audit_log WHERE action = 'cron.run' ORDER BY created_at DESC LIMIT 15");
+
+// Usage counters for the last 14 days, pivoted by metric.
+const today = londonDay();
+const days = Array.from({ length: 14 }, (_, i) => addDaysToDay(today, -i));
+const usage = await all<{ day: string; metric: string; value: number }>("SELECT day, metric, value FROM usage_counters WHERE day >= ? AND day != 'cron' ORDER BY day DESC", days[days.length - 1]);
+const metrics = [...new Set(usage.map((u) => u.metric))].sort();
+const cell = (d: string, m: string) => usage.find((u) => u.day === d && u.metric === m)?.value;
+
+const stripeKey = env.STRIPE_SECRET_KEY ?? "";
+const flags: [string, string, "ok" | "warn" | "muted"][] = [
+  ["Environment", env.ENVIRONMENT || "development", env.ENVIRONMENT === "production" ? "ok" : "muted"],
+  ["App URL", env.APP_URL || "(default)", "muted"],
+  ["Payments mode", paymentsMode(), paymentsMode() === "stripe" ? "ok" : "warn"],
+  ["Stripe secret key", stripeKey ? (stripeKey.startsWith("sk_live_") ? "configured (live)" : stripeKey.startsWith("rk_live_") ? "configured (restricted, live)" : "configured (test)") : "not set", stripeKey ? "ok" : paymentsMode() === "stripe" ? "warn" : "muted"],
+  ["Stripe webhook secret", env.STRIPE_WEBHOOK_SECRET ? "configured" : "not set", env.STRIPE_WEBHOOK_SECRET ? "ok" : paymentsMode() === "stripe" ? "warn" : "muted"],
+  ["Email provider", env.EMAIL_PROVIDER || "log", env.EMAIL_PROVIDER === "resend" ? "ok" : "warn"],
+  ["Resend API key", env.RESEND_API_KEY ? "configured" : "not set", env.RESEND_API_KEY ? "ok" : env.EMAIL_PROVIDER === "resend" ? "warn" : "muted"],
+  ["Email from", env.EMAIL_FROM || "—", "muted"],
+  ["Turnstile", env.TURNSTILE_SECRET_KEY && env.TURNSTILE_SITE_KEY ? "configured" : "not configured (bot check skipped)", env.TURNSTILE_SECRET_KEY ? "ok" : "warn"],
+  ["Analytics salt", env.ANALYTICS_SALT ? "configured" : "default (set a secret)", env.ANALYTICS_SALT ? "ok" : "warn"],
+  ["Cron secret", env.CRON_SECRET ? "configured" : "not set", env.CRON_SECRET ? "ok" : "warn"],
+  ["Admin emails", `${adminEmails().length} configured`, "muted"],
+  ["R2 bucket binding", env.FILES ? "bound" : "missing", env.FILES ? "ok" : "warn"],
+];
+const sevTag = (s: string) => (s === "critical" ? "tag-bad" : s === "warning" ? "tag-warn" : "tag-muted");
+const openAlerts = alerts.filter((a) => !a.acknowledged_at).length;
+const fmtBytes = (b: number) => (b > 1_048_576 ? `${(b / 1_048_576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
+---
+<Admin title="System">
+  <div class="ad-head">
+    <div><h1>System health</h1><p>Secrets are never displayed — only whether they are configured.</p></div>
+  </div>
+
+  <div class="ad-kpis">
+    <div class={`ad-kpi ${dbOk ? "" : "bad"}`}><div class="l">Database</div><div class="v">{dbOk ? "Reachable" : "Error"}</div><div class="s">{dbOk ? `${dbMs} ms round trip` : dbErr}</div></div>
+    <div class="ad-kpi"><div class="l">Migration</div><div class="v mono" style="font-size:1.1rem">{migrations.at(-1)?.name ?? "none"}</div><div class="s">{migrations.length} applied · {fmtDateTime(migrations.at(-1)?.applied_at)}</div></div>
+    <div class={`ad-kpi ${cronHours === null ? "warn" : cronHours > 26 || cronOk === false ? "bad" : ""}`}><div class="l">Daily cron</div><div class="v" style="font-size:1.1rem">{cronLast ? fmtDateTime(cronLast) : "No run recorded"}</div><div class="s">{cronHours !== null ? `${cronHours.toFixed(1)} h ago` : "expected daily at 03:17 UTC"}{cronOk === null ? "" : cronOk ? " · last run OK" : " · last run had errors"}</div></div>
+    <div class={`ad-kpi ${openAlerts ? "bad" : ""}`}><div class="l">Open alerts</div><div class="v">{openAlerts}</div></div>
+    <div class={`ad-kpi ${backups.length ? "" : "warn"}`}><div class="l">Last backup</div><div class="v" style="font-size:1.1rem">{backups[0] ? fmtDateTime(backups[0].created_at) : "None recorded"}</div><div class="s">{backups[0] ? fmtBytes(backups[0].bytes) : ""}</div></div>
+  </div>
+
+  <section id="alerts" class="ad-section ad-card">
+    <div class="ad-card-head">
+      <h2>Alerts</h2>
+      <div class="ad-actions">
+        <a class="btn btn-ghost btn-xs" href={showAck ? "?#alerts" : "?alerts=all#alerts"}>{showAck ? "Hide acknowledged" : "Show acknowledged"}</a>
+        {openAlerts > 1 && (
+          <form method="post" action="/api/admin/alerts" class="ad-inline" data-confirm="Acknowledge every open alert?">
+            <input type="hidden" name="all" value="1" /><input type="hidden" name="_back" value="/admin/system#alerts" />
+            <button class="btn btn-outline btn-xs" type="submit">Acknowledge all</button>
+          </form>
+        )}
+      </div>
+    </div>
+    <div class="ad-table-wrap" style="max-height:24rem"><table class="ad-table">
+      <thead><tr><th>Raised</th><th>Severity</th><th>Kind</th><th>Message</th><th>Detail</th><th></th></tr></thead>
+      <tbody>
+        {alerts.map((a) => (
+          <tr class={a.acknowledged_at ? "dim" : a.severity === "critical" ? "hl" : ""}>
+            <td class="nowrap">{fmtDateTime(a.created_at)}</td>
+            <td><span class={`tag ${sevTag(a.severity)}`}>{a.severity}</span></td>
+            <td class="mono">{a.kind}</td>
+            <td class="wrap-text">{a.message}</td>
+            <td class="mono small wrap-text">{a.detail_json ?? ""}</td>
+            <td>{a.acknowledged_at ? <span class="small muted">ack {fmtDateTime(a.acknowledged_at)}</span> : (
+              <form method="post" action="/api/admin/alerts" class="ad-inline">
+                <input type="hidden" name="id" value={a.id} /><input type="hidden" name="_back" value="/admin/system#alerts" />
+                <button class="btn btn-outline btn-xs" type="submit">Acknowledge</button>
+              </form>
+            )}</td>
+          </tr>
+        ))}
+        {!alerts.length && <tr><td colspan="6" class="ad-empty">No open alerts.</td></tr>}
+      </tbody>
+    </table></div>
+  </section>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card">
+      <h2>Environment</h2>
+      <dl class="ad-dl">
+        {flags.map(([k, v, c]) => <><dt>{k}</dt><dd><span class={`tag ${c === "ok" ? "tag-ok" : c === "warn" ? "tag-warn" : "tag-muted"}`}>{v}</span></dd></>)}
+      </dl>
+    </section>
+    <section class="ad-card">
+      <h2>Table row counts</h2>
+      <div class="ad-table-wrap" style="max-height:26rem"><table class="ad-table">
+        <thead><tr><th>Table</th><th class="num">Rows</th></tr></thead>
+        <tbody>{counts.map((c) => <tr><td class="mono">{c.t}</td><td class="num">{num(c.n)}</td></tr>)}</tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Backups</h2>
+      <div class="ad-table-wrap" style="max-height:20rem"><table class="ad-table">
+        <thead><tr><th>Created</th><th>Object</th><th class="num">Size</th><th class="num">Tables</th></tr></thead>
+        <tbody>
+          {backups.map((b) => { let n = 0; try { const t = JSON.parse(b.tables_json); n = Array.isArray(t) ? t.length : Object.keys(t).length; } catch { /* ignore */ } return (
+            <tr><td class="nowrap">{fmtDateTime(b.created_at)}</td><td class="mono clip">{b.object_key}</td><td class="num">{fmtBytes(b.bytes)}</td><td class="num">{n}</td></tr>
+          ); })}
+          {!backups.length && <tr><td colspan="4" class="ad-empty">No backups recorded. The daily cron writes R2 objects under backups/.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Recent cron runs</h2>
+      <div class="ad-table-wrap" style="max-height:20rem"><table class="ad-table">
+        <thead><tr><th>When</th><th>Job</th><th>Detail</th></tr></thead>
+        <tbody>
+          {cronRuns.map((c) => <tr><td class="nowrap">{fmtDateTime(c.created_at)}</td><td class="mono">{c.target ?? ""}</td><td class="mono small wrap-text">{c.detail_json ?? ""}</td></tr>)}
+          {!cronRuns.length && <tr><td colspan="3" class="ad-empty">No cron runs logged.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="ad-section ad-card">
+    <h2>Usage counters — last 14 days</h2>
+    <div class="ad-table-wrap tall"><table class="ad-table">
+      <thead><tr><th>Day</th>{metrics.map((m) => <th class="num">{m}</th>)}</tr></thead>
+      <tbody>
+        {days.map((d) => <tr><td class="nowrap">{d}</td>{metrics.map((m) => <td class="num">{cell(d, m) ?? "—"}</td>)}</tr>)}
+      </tbody>
+    </table></div>
+    {!metrics.length && <p class="small muted mt-1 mb-0">No usage recorded in this period.</p>}
+  </section>
+</Admin>

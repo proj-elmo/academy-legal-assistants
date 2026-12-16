@@ -169,7 +169,7 @@
 .mk-legal code { font-family: var(--mono); font-size: 0.88em; background: var(--gold-100); padding: 0.05em 0.35em; border-radius: 2px; color: var(--green-900); }
 .mk-legal .table-scroll { overflow-x: auto; }
 .mk-placeholder { background: var(--warn-bg); color: var(--warn); padding: 0 0.3em; border-radius: 2px; font-weight: 600; }
-@media (max-width: 900px) { .mk-doc { grid-template-columns: 1fr; } .mk-toc { position: static; } .mk-toc ol { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); } }
+@media (max-width: 900px) { .mk-doc { grid-template-columns: minmax(0, 1fr); } .mk-toc { position: static; } .mk-toc ol { grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); } }
 
 /* ---------- FAQ ---------- */
 .mk-faq { border-top: 1px solid var(--rule-strong); }
@@ -221,7 +221,7 @@
 .ex-cls li > p { margin: 0 0 0.55rem; font-size: 0.96rem; }
 .ex-cls fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
 .ex-cls legend { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-.ex-chip { display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; padding: 0.4rem 0.7rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: 0.84rem; font-weight: 500; color: var(--ink-2); cursor: pointer; background: var(--paper); }
+.ex-chip { position: relative; display: inline-flex; align-items: center; gap: 0.45rem; margin: 0; padding: 0.4rem 0.7rem; border: 1px solid var(--rule-strong); border-radius: 999px; font-size: 0.84rem; font-weight: 500; color: var(--ink-2); cursor: pointer; background: var(--paper); }
 .ex-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .ex-chip:has(input:checked) { background: var(--green-900); color: #fff; border-color: var(--green-900); }
 .ex-chip:has(input:focus-visible) { box-shadow: var(--focus); }
@@ -355,3 +355,4 @@
 .mk-try aside ul { padding-left: 1.1rem; margin: 0; }
 .mk-try aside li { margin: 0.45rem 0; }
 @media (max-width: 900px) { .mk-try { grid-template-columns: 1fr; } }
+.notice[hidden] { display: none; }

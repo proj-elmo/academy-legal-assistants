@@ -1,0 +1,149 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import "~/styles/marketing.css";
+import { COURSE, contentStats } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+const s = await getSettings();
+const p = s.pricing;
+const cur = p.currency;
+const CUR = cur.toUpperCase();
+const stats = await contentStats();
+const cert = fmtMoney(p.certificationPence, cur);
+const monthly = fmtMoney(p.monthlyPence, cur);
+const annual = fmtMoney(p.annualPence, cur);
+const free = fmtMoney(0, cur);
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const price = (pence: number) => (pence / 100).toFixed(2);
+const seller = { "@type": "Organization", name: "Academy of Legal Assistants", url: site + "/" };
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: COURSE.designation,
+    description: `Full access to the ${COURSE.designation} programme, graded assessments, the final examination and certification.`,
+    brand: { "@type": "Brand", name: "Academy of Legal Assistants" },
+    url: site + "/qualification",
+    offers: { "@type": "Offer", price: price(p.certificationPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/checkout/enrol", seller },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "ALA Active Verification",
+    description: "Annual revalidation, the Active Verification badge and priority directory placement for ALA Certified Legal Assistants.",
+    brand: { "@type": "Brand", name: "Academy of Legal Assistants" },
+    url: site + "/membership",
+    offers: [
+      { "@type": "Offer", name: "Monthly", price: price(p.monthlyPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/membership", seller,
+        priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.monthlyPence), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON" } },
+      { "@type": "Offer", name: "Annual", price: price(p.annualPence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + "/membership", seller,
+        priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.annualPence), priceCurrency: CUR, billingDuration: "P1Y", unitCode: "ANN" } },
+    ],
+  },
+];
+const rows: [string, boolean, boolean, boolean][] = [
+  ["Preview lessons", true, true, true],
+  ["Every lesson, activity and resource", false, true, true],
+  [`All ${stats.simulations} law-firm simulations`, false, true, true],
+  ["Graded module assessments and competency reports", false, true, true],
+  ["Final examination, with retakes", false, true, true],
+  ["Certificate, credential ID and public verification", false, true, true],
+  ["Basic directory listing (name and experience)", true, true, true],
+  ["Full directory profile", false, true, true],
+  ["Annual revalidation", false, false, true],
+  ["Active Verification badge and revalidation date", false, false, true],
+  ["Priority directory placement", false, false, true],
+];
+---
+<Base
+  title="Pricing"
+  description={`Free account, one-off certification fee of ${cert}, and optional Active Verification at ${monthly} a month or ${annual} a year.`}
+  jsonld={jsonld}
+>
+  <PageHead
+    eyebrow="Pricing"
+    title="One fee to certify. No obligation after that."
+    lede="Start free. Pay once for the full programme and certification. Add Active Verification only if you want employers to see that your knowledge has been revalidated this year."
+    crumbs={[["", "Pricing"]]}
+    motif="ledger"
+  />
+
+  <section class="section" aria-labelledby="tiers-h">
+    <div class="wrap">
+      <h2 id="tiers-h" class="sr-only">Options</h2>
+      <div class="mk-tiers">
+        <div class="mk-tier">
+          <span class="tier-n">Free account</span>
+          <h3>Explore</h3>
+          <p class="price">{free}</p>
+          <p class="small muted">No card required.</p>
+          <ul>
+            <li>Preview lessons from across the programme</li>
+            <li>Basic directory listing</li>
+            <li>Upgrade at any time</li>
+          </ul>
+          <a class="btn btn-outline" href="/register">Create a free account</a>
+        </div>
+        <div class="mk-tier mk-tier-feature">
+          <span class="tier-n">Certification</span>
+          <h3>{COURSE.designation}</h3>
+          <p class="price">{cert} <small>one-off payment</small></p>
+          <p class="small muted">No subscription. Certification does not expire.</p>
+          <ul>
+            <li>The full programme — {stats.lessons} lessons, about {stats.hours} hours</li>
+            <li>All assessments, simulations and the final examination</li>
+            <li>Retakes included</li>
+            <li>Certificate, credential ID, verification page and badge</li>
+          </ul>
+          <a class="btn btn-gold" href="/checkout/enrol"><span class="arrow">Enrol</span></a>
+        </div>
+        <div class="mk-tier">
+          <span class="tier-n">Optional, after certifying</span>
+          <h3>Active Verification</h3>
+          <p class="price">{monthly} <small>a month</small></p>
+          <p class="small muted">or {annual} a year. Cancel any time.</p>
+          <ul>
+            <li>Annual revalidation</li>
+            <li>Active Verification badge</li>
+            <li>Priority directory placement</li>
+          </ul>
+          <a class="btn btn-outline" href="/membership">Learn more</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="cmp-h">
+    <div class="wrap">
+      <h2 id="cmp-h">Schedule of what is included.</h2>
+      <div class="mk-sched-wrap">
+        <table class="mk-sched" style="min-width:560px">
+          <thead><tr><th scope="col">Feature</th><th scope="col" class="num" style="text-align:center">Free</th><th scope="col" class="num" style="text-align:center">Certified</th><th scope="col" class="num" style="text-align:center">Active</th></tr></thead>
+          <tbody>
+            {rows.map(([label, a, b, c]) => (
+              <tr>
+                <th scope="row" style="font-weight:500;width:auto">{label}</th>
+                {[a, b, c].map((v) => <td style="text-align:center">{v ? <span aria-label="Included" style="color:var(--green-900);font-weight:700">●</span> : <span aria-label="Not included" style="color:var(--rule-strong)">—</span>}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="terms-h">
+    <div class="wrap mk-cols">
+      <h2 id="terms-h" style="column-span:all">The small print, in plain English.</h2>
+      <p><strong>Prices.</strong> Prices are shown in pounds sterling. The total, including any discount code you apply, is confirmed before you pay. Payments are processed securely by Stripe; we never see or store your full card details.</p>
+      <p><strong>Your right to cancel.</strong> As a consumer you normally have 14 days to cancel a purchase of digital content or services. If you ask for immediate access and acknowledge that you will lose that right once access begins, it ends when we provide access. The details are in our <a href="/refunds">refunds and cancellation policy</a>.</p>
+      <p><strong>Subscriptions.</strong> Active Verification renews automatically until you cancel. Cancelling stops the next renewal; you keep the benefits until the end of the period you have paid for.</p>
+      <p><strong>Employers.</strong> If your firm is paying for a member of staff, the staff member should create the account in their own name — the credential is personal to them. <a href="/contact">Contact us</a> if you have a question about paying on someone else's behalf.</p>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

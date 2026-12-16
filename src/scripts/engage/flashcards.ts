@@ -92,6 +92,7 @@ if (host && dataEl) {
     if (!cards.length) return;
     intro?.setAttribute("hidden", "");
     stage.hidden = false;
+    document.querySelector("[data-decks]")?.setAttribute("hidden", "");
     render();
   });
 

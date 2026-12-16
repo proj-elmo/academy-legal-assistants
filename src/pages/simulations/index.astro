@@ -81,7 +81,7 @@ const diff = ["", "Foundation", "Intermediate", "Advanced"];
                         <h4><a href={`/simulations/${x.id}`}>{x.title}</a></h4>
                         <p class="small">{x.summary}</p>
                         <div class="simcard-foot">
-                          {locked ? <span class="simcard-lock"><span aria-hidden="true">🔒︎</span> {x.certification && x.module === "m20" ? "Unlocks after all module assessments" : "Unlocks at half the module's lessons"}</span>
+                          {locked ? <span class="simcard-lock">Locked · {x.certification && x.module === "m20" ? "Unlocks after all module assessments" : "Unlocks at half the module's lessons"}</span>
                             : ps?.best == null ? <span class="small muted">Not attempted</span>
                             : <span class={`tag ${ps.passed ? "tag-ok" : "tag-muted"}`}>Best {Math.round(ps.best * 100)}%{ps.passed ? " · passed" : ""}</span>}
                         </div>

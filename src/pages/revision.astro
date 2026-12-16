@@ -1,0 +1,60 @@
+---
+import App from "~/layouts/App.astro";
+import { pageUser } from "~/lib/web/http";
+import { REVISION_MIN_ANSWERS, revisionAnsweredToday, revisionSession } from "~/lib/server/engagement";
+import { XP } from "~/lib/server/learning";
+import { COMPETENCIES, competencyLabel } from "~/lib/content";
+import { first } from "~/lib/server/db";
+import { londonDay } from "~/lib/server/time";
+import "~/styles/engage.css";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const focus = Astro.url.searchParams.get("focus") ?? undefined;
+const session = await revisionSession(u.id, focus);
+const today = await revisionAnsweredToday(u.id);
+const awarded = !!(await first("SELECT 1 FROM xp_events WHERE user_id = ? AND source_type = 'revision' AND source_id = ?", u.id, londonDay()));
+const data = JSON.stringify({ questions: session.questions, xpRevision: XP.revision }).replace(/</g, "\\u003c");
+---
+<App title="Revision" focus={false}>
+  <header class="en-head">
+    <div>
+      <p class="eyebrow">Personalised revision</p>
+      <h1>{session.focus ? competencyLabel(session.focus) : "Revision session"}</h1>
+      <p>{session.focus
+        ? "Questions from this competency, matched to your current mastery."
+        : "A mix of questions due for spaced review, ones you have found difficult, and your weakest competencies."}</p>
+    </div>
+    <form method="get" action="/revision" class="en-inline">
+      <label class="sr-only" for="focus">Focus on a competency</label>
+      <select id="focus" name="focus" style="width:auto">
+        <option value="">Mixed session</option>
+        {COMPETENCIES.map((c) => <option value={c.id} selected={c.id === session.focus}>{c.label}</option>)}
+      </select>
+      <button class="btn btn-outline btn-sm" type="submit">Start</button>
+    </form>
+  </header>
+
+  <div class="row small muted mb-1" style="gap:.5rem 1.25rem">
+    <span>{session.questions.length} question{session.questions.length === 1 ? "" : "s"}</span>
+    <span>Practice questions only — graded assessment and examination questions are never used here.</span>
+    <span>{awarded ? "Today's revision XP earned" : `Answer ${Math.max(0, REVISION_MIN_ANSWERS - today.answered)} more today for +${XP.revision} XP`}</span>
+  </div>
+
+  {session.questions.length ? (
+    <div data-revision style="max-width:820px">
+      <div class="en-steps" data-steps aria-hidden="true"></div>
+      <div data-stage aria-live="off">
+        <noscript><p class="notice notice-warn">Revision needs JavaScript for immediate feedback.</p></noscript>
+      </div>
+    </div>
+  ) : (
+    <section class="en-card" style="max-width:640px">
+      <h2 class="en-h2">Nothing to revise {session.focus ? "in this competency " : ""}yet</h2>
+      <p class="muted">{session.focus ? "There are no practice questions for this competency in the modules you have studied. Try a mixed session, or continue your pathway." : "Revision draws on the modules you have studied. Complete a lesson to unlock questions."}</p>
+      <div class="btn-row"><a class="btn" href="/learn">Go to pathway</a>{session.focus && <a class="btn btn-outline" href="/revision">Mixed session</a>}</div>
+    </section>
+  )}
+  <script type="application/json" id="revision-data" set:html={data}></script>
+  <script>import "~/scripts/engage/revision.ts";</script>
+</App>

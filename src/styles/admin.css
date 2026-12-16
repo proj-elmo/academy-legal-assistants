@@ -62,7 +62,7 @@ body.ad { background: var(--paper); font-size: 0.92rem; }
 .ad-chart { width: 100%; height: 160px; display: block; }
 
 /* ---------- tables ---------- */
-.ad-table-wrap { overflow: auto; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--white); max-height: 70vh; }
+.ad-table-wrap { position: relative; overflow: auto; border: 1px solid var(--rule); border-radius: var(--r-lg); background: var(--white); max-height: 70vh; }
 .ad-table-wrap.tall { max-height: none; }
 .ad-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; }
 .ad-table th, .ad-table td { text-align: left; padding: 0.45rem 0.65rem; border-bottom: 1px solid var(--rule); vertical-align: top; }
@@ -72,7 +72,7 @@ body.ad { background: var(--paper); font-size: 0.92rem; }
 .ad-table .n, .ad-table td.num, .ad-table th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .ad-table .nowrap { white-space: nowrap; }
 .ad-table .mono, .mono { font-family: var(--mono); font-size: 0.8rem; }
-.ad-table .clip { max-width: 34ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ad-table .clip { max-width: 28ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .ad-table .wrap-text { max-width: 60ch; white-space: pre-wrap; word-break: break-word; }
 .ad-table tr.hl td { background: #fff8e6; }
 .ad-table tr.dim td { color: var(--muted); }
@@ -147,3 +147,5 @@ details.ad-details[open] > summary { margin-bottom: 0.5rem; }
   .ad-funnel-row { grid-template-columns: 7.5rem 1fr 3.5rem 3.5rem; }
 }
 @media print { .ad-side, .ad-top { display: none !important; } .ad-shell { display: block; } }
+/* full-height sidebar colour even when the page is taller than the sticky sidebar */
+@media (min-width: 901px) { .ad-shell { background: linear-gradient(to right, var(--green-900) 218px, transparent 218px); } }

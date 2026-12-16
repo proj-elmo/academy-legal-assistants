@@ -1,0 +1,134 @@
+---
+/** Post-submission debrief: per-task scores, the learner's response against the model, rubric and model answer. */
+import { md, mdInline } from "~/lib/web/workmd";
+
+interface Props { fb: any; firmId: string; passPercent: number }
+const { fb, firmId, passPercent } = Astro.props;
+const pct = (n: number) => Math.round((n ?? 0) * 100);
+const answers = fb.answers ?? {};
+const slotLabel = (t: any, id: string) => t.slots.find((s: any) => s.id === id)?.label ?? "—";
+function branchPath(t: any, path: number[]) {
+  const out: { speaker: string; text: string; choice?: string; feedback?: string; score?: number }[] = [];
+  let cur = t.start;
+  for (let k = 0; k < 40; k++) {
+    const n = t.nodes[cur];
+    if (!n) break;
+    const step: any = { speaker: n.speaker ?? "", text: n.text };
+    const ci = path?.[k];
+    const c = ci !== undefined ? n.choices?.[ci] : undefined;
+    if (c) { step.choice = c.text; step.feedback = c.feedback; step.score = c.score; out.push(step); cur = c.next; }
+    else { out.push(step); break; }
+  }
+  return out;
+}
+const mark = (ok: boolean) => (ok ? "✓" : "✗");
+---
+<div class="db-tasks">
+  {fb.tasks.map((t: any, i: number) => {
+    const r = answers[t.id] ?? {};
+    const sc = pct(t.score);
+    return (
+      <section class="db-task" aria-labelledby={`db-${t.id}`}>
+        <header class="db-taskhead">
+          <div><p class="tp-meta"><span>Task {i + 1}</span><span>Weight {t.weight}</span></p><h3 id={`db-${t.id}`}>{t.title}</h3></div>
+          <div class={`db-score ${sc >= passPercent ? "is-ok" : "is-low"}`}><span>{sc}%</span><span class="db-bar" aria-hidden="true"><i style={`width:${sc}%`}></i></span></div>
+        </header>
+
+        {(t.kind === "prioritise" || t.kind === "sequence") && (
+          <div class="db-cols">
+            <div><h4>Your order</h4>{(r.order ?? []).length ? <ol>{(r.order as string[]).map((id) => { const mi = t.items.findIndex((x: any) => x.id === id); return <li><span set:html={mdInline(t.items[mi]?.text ?? id)} /> <span class="db-pos small muted">(model position {mi + 1})</span></li>; })}</ol> : <p class="muted">Not answered.</p>}</div>
+            <div><h4>Model order</h4><ol>{t.items.map((it: any) => <li><span set:html={mdInline(it.text)} />{it.why && <span class="db-why" set:html={mdInline(it.why)} />}</li>)}</ol>{t.mustBeTop ? <p class="small muted">The first {t.mustBeTop} must be in the top {t.mustBeTop} positions for more than 50%.</p> : null}</div>
+          </div>
+        )}
+
+        {(t.kind === "select" || t.kind === "choose") && (
+          <ul class="db-opts">
+            {t.options.map((o: any) => {
+              const picked = t.kind === "select" ? (r.selected ?? []).includes(o.id) : r.choice === o.id;
+              return (
+                <li class={`${o.correct ? "is-correct" : ""} ${picked ? "is-picked" : ""}`}>
+                  <span class="db-mk" aria-hidden="true">{o.correct ? "✓" : "·"}</span>
+                  <div><span set:html={mdInline(o.text)} /> {picked && <span class={`tag ${o.correct ? "tag-ok" : "tag-bad"}`}>You {t.kind === "select" ? "selected" : "chose"} this</span>}{!picked && o.correct && t.kind === "select" && <span class="tag tag-muted">Missed</span>}
+                    {o.why && <span class="db-why" set:html={mdInline(o.why)} />}</div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+
+        {t.kind === "classify" && (
+          <div class="ws-tablewrap"><table class="ws-table db-table">
+            <thead><tr><th scope="col">Item</th><th scope="col">Your answer</th><th scope="col">Correct</th></tr></thead>
+            <tbody>{t.items.map((it: any) => { const g = r.assign?.[it.id]; return <tr class={g === it.category ? "is-right" : "is-wrong"}><td><span set:html={mdInline(it.text)} />{it.why && <span class="db-why" set:html={mdInline(it.why)} />}</td><td>{mark(g === it.category)} {g ?? "—"}</td><td>{it.category}</td></tr>; })}</tbody>
+          </table></div>
+        )}
+
+        {t.kind === "proofread" && (
+          <ol class="db-proof">
+            {t.segments.map((g: any) => {
+              const sel = (r.selected ?? []).includes(g.id);
+              return (
+                <li class={`${g.error ? "is-error" : ""} ${sel ? "is-picked" : ""}`}>
+                  <span set:html={mdInline(g.text)} />
+                  {g.error && <span class="db-why"><strong>Error{sel ? " — found" : " — missed"}.</strong> Should read: <em set:html={mdInline(g.error.fix)} />. <span set:html={mdInline(g.error.why)} /></span>}
+                  {!g.error && sel && <span class="db-why"><strong>Flagged, but this line is correct.</strong></span>}
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
+        {t.kind === "fields" && (
+          <div class="ws-tablewrap"><table class="ws-table db-table">
+            <thead><tr><th scope="col">Field</th><th scope="col">Your answer</th><th scope="col">Correct</th></tr></thead>
+            <tbody>{t.fields.map((f: any) => { const v = r.values?.[f.id]; return <tr class={v === f.answer ? "is-right" : "is-wrong"}><td>{f.label}{f.why && <span class="db-why" set:html={mdInline(f.why)} />}</td><td>{mark(v === f.answer)} {v ?? "—"}</td><td>{f.answer}</td></tr>; })}</tbody>
+          </table></div>
+        )}
+
+        {t.kind === "schedule" && (
+          <div class="ws-tablewrap"><table class="ws-table db-table">
+            <thead><tr><th scope="col">Request</th><th scope="col">Your slot</th><th scope="col">Best slot</th></tr></thead>
+            <tbody>{t.items.map((it: any) => { const v = r.slots?.[it.id]; const ok = v === it.best; const valid = it.valid.includes(v); return <tr class={ok ? "is-right" : valid ? "is-part" : "is-wrong"}><td><span set:html={mdInline(it.text)} />{it.why && <span class="db-why" set:html={mdInline(it.why)} />}</td><td>{ok ? "✓" : valid ? "◐" : "✗"} {v ? slotLabel(t, v) : "—"}</td><td>{slotLabel(t, it.best)}{it.valid.length > 1 && <span class="small muted ws-block">Also acceptable: {it.valid.filter((x: string) => x !== it.best).map((x: string) => slotLabel(t, x)).join("; ")}</span>}</td></tr>; })}</tbody>
+          </table></div>
+        )}
+
+        {t.kind === "reconcile" && (
+          <div class="ws-tablewrap"><table class="ws-table db-table">
+            <thead><tr><th scope="col">Entry</th><th scope="col">Your action</th><th scope="col">Correct action</th></tr></thead>
+            <tbody>{t.entries.map((e: any) => { const v = r.actions?.[e.id]; return <tr class={v === e.answer ? "is-right" : "is-wrong"}><td class="ws-mono">{e.id}{e.why && <span class="db-why" set:html={mdInline(e.why)} />}</td><td>{mark(v === e.answer)} {v ?? "—"}</td><td>{e.answer}</td></tr>; })}</tbody>
+          </table></div>
+        )}
+
+        {t.kind === "compose" && (
+          <div class="db-compose">
+            <p class="tp-to"><span>To</span> {t.to}</p>
+            {t.parts.map((p: any, pi: number) => (
+              <div class="db-part"><h4>{p.label}</h4>
+                <ul class="db-opts">{p.options.map((o: any, oi: number) => { const picked = (r.picks?.[pi] ?? []).includes(oi); return (
+                  <li class={`${o.correct ? "is-correct" : ""} ${picked ? "is-picked" : ""}`}><span class="db-mk" aria-hidden="true">{o.correct ? "✓" : "·"}</span><div><span set:html={mdInline(o.text)} /> {picked && <span class={`tag ${o.correct ? "tag-ok" : "tag-bad"}`}>Your choice</span>}{o.why && <span class="db-why" set:html={mdInline(o.why)} />}</div></li>
+                ); })}</ul>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {t.kind === "branching" && (
+          <ol class="tp-convo db-convo">
+            {branchPath(t, r.path ?? []).map((s) => (
+              <>
+                <li class="tp-msg is-them"><span class="tp-speaker">{s.speaker}</span><span set:html={mdInline(s.text)} /></li>
+                {s.choice && <li class="tp-msg is-me"><span class="tp-speaker">You</span><span set:html={mdInline(s.choice)} />{s.feedback && <span class="db-why"><strong>{s.score ? `+${s.score}` : "0"}</strong> — <span set:html={mdInline(s.feedback)} /></span>}</li>}
+              </>
+            ))}
+            {!(r.path ?? []).length && <li class="muted">You did not start this conversation.</li>}
+          </ol>
+        )}
+
+        <div class="db-model">
+          <details open={sc < 100}><summary>Model answer</summary><div class="prose" set:html={md(t.modelAnswer)} /></details>
+          <details><summary>Marking rubric</summary><div class="prose" set:html={md(t.rubric)} /></details>
+        </div>
+      </section>
+    );
+  })}
+</div>

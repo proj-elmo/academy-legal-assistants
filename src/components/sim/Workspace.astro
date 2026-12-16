@@ -1,0 +1,279 @@
+---
+/** The virtual firm's desktop: navigation rail, item lists and reading pane. Pure display; no answer data. */
+import { md } from "~/lib/web/workmd";
+import { nameResolver } from "~/lib/server/sim-view";
+
+interface Props { view: any; firmId: string }
+const { view, firmId } = Astro.props;
+const R = nameResolver(firmId);
+const ws = view.workspace;
+const firm = R.firm;
+const emails: any[] = ws.emails ?? [];
+const docs: any[] = ws.documents ?? [];
+const cal: any[] = ws.calendar ?? [];
+const tasks: any[] = ws.tasks ?? [];
+const matters: any[] = ws.matters ?? [];
+const billing: any[] = ws.billing ?? [];
+const chat: any[] = ws.chat ?? [];
+const people = firm?.people ?? [];
+const clients = firm?.clients ?? [];
+const docById = new Map(docs.map((d) => [d.id, d]));
+const folders = [...new Set(docs.map((d) => d.folder || "General"))];
+const docsByRecent = [...docs].sort((a, b) => String(b.modified ?? "").localeCompare(String(a.modified ?? "")));
+const calDays = [...new Set(cal.map((c) => String(c.start ?? "").slice(0, 10)))];
+const timeOf = (iso?: string) => (iso && iso.length > 10 ? iso.slice(11, 16) : "");
+const dateOf = (label?: string) => (label ?? "").replace(/,\s*\d{2}:\d{2}$/, "");
+const snippet = (s: string) => String(s ?? "").replace(/[#*_>`|\-]+/g, " ").replace(/\s+/g, " ").trim().slice(0, 90);
+const shortWhen = (label?: string) => {
+  if (!label) return "";
+  const [d, t] = label.split(/,\s*/);
+  if (d === view.today && t) return t;
+  const m = d.match(/^(\w{3})\w*\s+(\d+)\s+(\w{3})/);
+  return m ? `${m[1]} ${m[2]} ${m[3]}` : d;
+};
+const matterLabel = (id: string) => { const m = R.matter(id); return m ? m.ref : id; };
+
+const sections = [
+  { key: "inbox", label: "Inbox", n: emails.length, show: emails.length > 0, icon: "M3 6h18v12H3z M3 7l9 6 9-6" },
+  { key: "calendar", label: "Calendar", n: cal.length, show: cal.length > 0, icon: "M4 5h16v15H4z M4 9h16 M8 3v4 M16 3v4" },
+  { key: "tasks", label: "Tasks", n: tasks.length, show: tasks.length > 0, icon: "M5 6l2 2 3-3 M12 7h8 M5 13l2 2 3-3 M12 14h8 M12 20h8" },
+  { key: "matters", label: "Matters", n: matters.length, show: matters.length > 0, icon: "M4 7h16v12H4z M9 7V4h6v3 M4 12h16" },
+  { key: "documents", label: "Documents", n: docs.length, show: docs.length > 0, icon: "M6 3h9l4 4v14H6z M15 3v4h4 M9 12h7 M9 16h7" },
+  { key: "files", label: "Files", n: folders.length, show: docs.length > 0, icon: "M3 6h7l2 2h9v11H3z" },
+  { key: "contacts", label: "Contacts", n: people.length + clients.length, show: people.length + clients.length > 0, icon: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M4 21c1-4 4-6 8-6s7 2 8 6" },
+  { key: "billing", label: "Billing", n: billing.length, show: billing.length > 0, icon: "M6 3h12v18l-3-2-3 2-3-2-3 2z M9 8h6 M9 12h6" },
+  { key: "chat", label: "Chat", n: chat.length, show: chat.length > 0, icon: "M4 5h16v11H9l-5 4z" },
+].filter((s) => s.show);
+const first = sections[0]?.key ?? "inbox";
+const fullPanes = new Set(["calendar", "tasks", "billing", "chat"]);
+---
+<div class="ws" data-ws data-first={first}>
+  <nav class="ws-rail" aria-label="Workspace sections">
+    {sections.map((s) => (
+      <button type="button" class="ws-railbtn" data-section={s.key} aria-pressed={s.key === first ? "true" : "false"} aria-controls={`pane-${s.key}`}>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d={s.icon} /></svg>
+        <span class="ws-raillabel">{s.label}</span>
+        {s.key === "inbox" && <span class="ws-badge" data-unread aria-label={`${emails.length} unread`}>{emails.length}</span>}
+      </button>
+    ))}
+  </nav>
+
+  <div class="ws-main">
+    {/* ---------------- list panes ---------------- */}
+    {sections.some((s) => s.key === "inbox") && (
+      <section class="ws-pane" id="pane-inbox" data-pane="inbox" aria-label="Inbox">
+        <header class="ws-panehead"><h2>Inbox</h2><span class="small muted">{emails.length} messages</span></header>
+        <ul class="ws-list">
+          {emails.map((e) => {
+            const f = R.person(e.from);
+            return (
+              <li><button type="button" class="ws-item ws-mail is-unread" data-open={`em-${e.id}`}>
+                <span class="ws-mail-top"><span class="ws-from">{f.name}</span><span class="ws-time" title={e.receivedLabel ?? ""}>{shortWhen(e.receivedLabel)}</span></span>
+                <span class="ws-subj">{e.important && <span class="ws-imp" title="High importance">!</span>}{e.subject}</span>
+                <span class="ws-snip">{(e.attachments?.length ?? 0) > 0 && <span class="ws-clip" title="Has attachments">⎘ </span>}{snippet(e.body)}</span>
+              </button></li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+    {docs.length > 0 && (
+      <section class="ws-pane" id="pane-documents" data-pane="documents" aria-label="Documents" hidden>
+        <header class="ws-panehead"><h2>Documents</h2><span class="small muted">Most recent first</span></header>
+        <ul class="ws-list">
+          {docsByRecent.map((d) => (
+            <li><button type="button" class="ws-item ws-doc" data-open={`doc-${d.id}`}>
+              <span class="ws-doctype" aria-hidden="true">{String(d.type ?? "doc").slice(0, 3).toUpperCase()}</span>
+              <span class="ws-docbody"><span class="ws-subj">{d.title}</span><span class="ws-snip">{d.version && <>{d.version} · </>}{d.modifiedLabel ?? ""}{d.author && <> · {R.person(d.author).name}</>}</span></span>
+            </button></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {docs.length > 0 && (
+      <section class="ws-pane" id="pane-files" data-pane="files" aria-label="Files" hidden>
+        <header class="ws-panehead"><h2>Files</h2><span class="small muted">Matter file structure</span></header>
+        <div class="ws-tree">
+          {folders.map((fo) => (
+            <details open>
+              <summary><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h7l2 2h9v11H3z" /></svg>{fo} <span class="muted small">({docs.filter((d) => (d.folder || "General") === fo).length})</span></summary>
+              <ul class="ws-list">
+                {docs.filter((d) => (d.folder || "General") === fo).map((d) => (
+                  <li><button type="button" class="ws-item ws-file" data-open={`doc-${d.id}`}><span class="ws-subj">{d.title}</span><span class="ws-snip">{d.version}</span></button></li>
+                ))}
+              </ul>
+            </details>
+          ))}
+        </div>
+      </section>
+    )}
+    {matters.length > 0 && (
+      <section class="ws-pane" id="pane-matters" data-pane="matters" aria-label="Matters" hidden>
+        <header class="ws-panehead"><h2>Matters</h2><span class="small muted">{firm?.conventions?.matterRef ?? ""}</span></header>
+        <ul class="ws-list">
+          {matters.map((m) => (
+            <li><button type="button" class="ws-item" data-open={`mt-${m.id}`}>
+              <span class="ws-mail-top"><span class="ws-ref">{m.ref}</span><span class="ws-time">{m.status}</span></span>
+              <span class="ws-subj">{m.title}</span>
+              <span class="ws-snip">{R.client(m.client)?.name} · {R.person(m.feeEarner).name}</span>
+            </button></li>
+          ))}
+        </ul>
+      </section>
+    )}
+    {people.length + clients.length > 0 && (
+      <section class="ws-pane" id="pane-contacts" data-pane="contacts" aria-label="Contacts" hidden>
+        <header class="ws-panehead"><h2>Contacts</h2></header>
+        <p class="ws-group">Firm directory</p>
+        <ul class="ws-list">
+          {people.map((p) => (
+            <li><button type="button" class="ws-item ws-contact" data-open={`ct-${p.id}`}><span class="ws-av" aria-hidden="true">{R.person(p.id).initials}</span><span><span class="ws-subj">{p.name}</span><span class="ws-snip">{p.role}{p.team && ` · ${p.team}`}</span></span></button></li>
+          ))}
+        </ul>
+        <p class="ws-group">Clients</p>
+        <ul class="ws-list">
+          {clients.map((c) => (
+            <li><button type="button" class="ws-item ws-contact" data-open={`cl-${c.id}`}><span class="ws-av is-client" aria-hidden="true">{R.person(c.id).initials}</span><span><span class="ws-subj">{c.name}</span><span class="ws-snip">{c.contact ?? (c.type === "individual" ? "Individual" : "Company")}</span></span></button></li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    {/* ---------------- full-width panes ---------------- */}
+    {cal.length > 0 && (
+      <section class="ws-pane is-full" id="pane-calendar" data-pane="calendar" aria-label="Calendar" hidden>
+        <header class="ws-panehead"><h2>Calendar</h2><span class="small muted">Today is {view.today}</span></header>
+        <div class="ws-agenda">
+          {calDays.map((day) => {
+            const evs = cal.filter((c) => String(c.start ?? "").slice(0, 10) === day);
+            return (
+              <div class="ws-day">
+                <h3 class="ws-dayh">{dateOf(evs[0]?.startLabel) || day}</h3>
+                <ul>
+                  {evs.map((c) => (
+                    <li class="ws-ev">
+                      <span class="ws-evtime">{timeOf(c.start) || "All day"}{timeOf(c.end) && <>–{timeOf(c.end)}</>}</span>
+                      <span class="ws-evbody">
+                        <strong>{c.title}</strong>
+                        <span class="ws-snip">{R.person(c.owner).name}{c.location && ` · ${c.location}`}</span>
+                        {c.notes && <span class="ws-evnotes">{c.notes}</span>}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            );
+          })}
+        </div>
+      </section>
+    )}
+    {tasks.length > 0 && (
+      <section class="ws-pane is-full" id="pane-tasks" data-pane="tasks" aria-label="Tasks" hidden>
+        <header class="ws-panehead"><h2>Tasks</h2><span class="small muted">Firm task list</span></header>
+        <div class="ws-tablewrap"><table class="ws-table">
+          <thead><tr><th scope="col">Task</th><th scope="col">Due</th><th scope="col">Owner</th><th scope="col">Matter</th></tr></thead>
+          <tbody>{tasks.map((t) => (
+            <tr><td><strong>{t.title}</strong>{t.notes && <span class="ws-snip ws-block">{t.notes}</span>}</td><td>{t.dueLabel ?? t.due}</td><td>{R.person(t.owner).name}</td><td>{t.matter ? matterLabel(t.matter) : "—"}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </section>
+    )}
+    {billing.length > 0 && (
+      <section class="ws-pane is-full" id="pane-billing" data-pane="billing" aria-label="Billing" hidden>
+        <header class="ws-panehead"><h2>Time records</h2><span class="small muted">{firm?.conventions?.timeUnits ?? ""}</span></header>
+        <div class="ws-tablewrap"><table class="ws-table">
+          <thead><tr><th scope="col">Entry</th><th scope="col">Date</th><th scope="col">Fee earner</th><th scope="col">Matter</th><th scope="col">Units</th><th scope="col">Narrative</th><th scope="col">Chargeable</th></tr></thead>
+          <tbody>{billing.map((b) => (
+            <tr><td class="ws-mono">{b.id}</td><td>{b.dateLabel ?? b.date}</td><td>{R.person(b.person).name}</td><td class="ws-mono">{matterLabel(b.matter)}</td><td>{b.units}</td><td>{b.narrative}</td><td>{b.chargeable ? "Yes" : "No"}</td></tr>
+          ))}</tbody>
+        </table></div>
+      </section>
+    )}
+    {chat.length > 0 && (
+      <section class="ws-pane is-full" id="pane-chat" data-pane="chat" aria-label="Team chat" hidden>
+        <header class="ws-panehead"><h2>Team chat</h2></header>
+        <ol class="ws-chat">
+          {chat.map((c) => {
+            const p = R.person(c.from);
+            return (
+              <li class={c.from === "you" ? "is-me" : ""}>
+                <span class="ws-av" aria-hidden="true">{p.initials}</span>
+                <div><p class="ws-chatmeta"><strong>{p.name}</strong> <span class="muted">{c.atLabel ?? ""}</span></p><div class="ws-bubble" set:html={md(c.text)} /></div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+  </div>
+
+  {/* ---------------- reading pane ---------------- */}
+  <div class="ws-reader" data-reader aria-live="polite">
+    <button type="button" class="btn btn-ghost btn-sm ws-back" data-back>← Back to list</button>
+    <div class="ws-empty" data-empty><p>Select an item to read it.</p></div>
+    {emails.map((e) => {
+      const f = R.person(e.from);
+      const to = [].concat(e.to ?? []).map((x: string) => R.person(x).name).join(", ");
+      const cc = [].concat(e.cc ?? []).map((x: string) => R.person(x).name).join(", ");
+      return (
+        <article class="ws-art" id={`em-${e.id}`} data-home="inbox" hidden tabindex="-1" aria-label={e.subject}>
+          <h2 class="ws-arth">{e.important && <span class="ws-imp" title="High importance">!</span>}{e.subject}</h2>
+          <div class="ws-mailhead">
+            <span class="ws-av" aria-hidden="true">{f.initials}</span>
+            <div>
+              <p class="ws-fromline"><strong>{f.name}</strong> {f.detail && <span class="muted small">{f.detail}</span>}</p>
+              <p class="small muted">To: {to || "—"}{cc && <> · Cc: {cc}</>}</p>
+            </div>
+            <span class="small muted ws-recv">{e.receivedLabel}</span>
+          </div>
+          {(e.attachments?.length ?? 0) > 0 && (
+            <div class="ws-atts" aria-label="Attachments">
+              {e.attachments.map((id: string) => docById.get(id) ? <button type="button" class="ws-att" data-open={`doc-${id}`}>⎘ {docById.get(id).title}</button> : <span class="ws-att is-missing">⎘ {id}</span>)}
+            </div>
+          )}
+          <div class="ws-mailbody prose" set:html={md(e.body)} />
+        </article>
+      );
+    })}
+    {docs.map((d) => (
+      <article class="ws-art" id={`doc-${d.id}`} data-home="documents" hidden tabindex="-1" aria-label={d.title}>
+        <p class="ws-crumb small muted">{d.folder} / {d.type}</p>
+        <h2 class="ws-arth">{d.title}</h2>
+        <p class="small muted">{d.version && <>{d.version} · </>}Modified {d.modifiedLabel ?? ""}{d.author && <> by {R.person(d.author).name}</>}</p>
+        <div class="ws-paper prose" set:html={md(d.body)} />
+      </article>
+    ))}
+    {matters.map((m) => {
+      const c = R.client(m.client);
+      const mt = tasks.filter((t) => t.matter === m.id);
+      return (
+        <article class="ws-art" id={`mt-${m.id}`} data-home="matters" hidden tabindex="-1" aria-label={m.title}>
+          <p class="ws-crumb small muted ws-mono">{m.ref}</p>
+          <h2 class="ws-arth">{m.title}</h2>
+          <dl class="ws-dl">
+            <dt>Client</dt><dd>{c?.name}{c?.contact && <span class="muted"> — {c.contact}</span>}{c?.email && <span class="ws-block small muted">{c.email}</span>}</dd>
+            <dt>Practice area</dt><dd>{m.practiceArea}</dd>
+            <dt>Fee earner</dt><dd>{R.person(m.feeEarner).name}</dd>
+            <dt>Status</dt><dd>{m.status}</dd>
+            {m.openedLabel && <><dt>Opened</dt><dd>{m.openedLabel}</dd></>}
+          </dl>
+          {c?.notes && <p class="small"><strong>Client notes:</strong> {c.notes}</p>}
+          {mt.length > 0 && <><h3 class="ws-sub">Open tasks</h3><ul class="small">{mt.map((t) => <li>{t.title} — due {t.dueLabel ?? t.due}</li>)}</ul></>}
+        </article>
+      );
+    })}
+    {people.map((p) => (
+      <article class="ws-art" id={`ct-${p.id}`} data-home="contacts" hidden tabindex="-1" aria-label={p.name}>
+        <div class="ws-card"><span class="ws-av is-lg" aria-hidden="true">{R.person(p.id).initials}</span><div><h2 class="ws-arth">{p.name}</h2><p class="muted">{p.role}{p.team && ` · ${p.team}`}</p></div></div>
+        <dl class="ws-dl">{p.email && <><dt>Email</dt><dd>{p.email}</dd></>}{p.phone && <><dt>Phone</dt><dd>{p.phone}</dd></>}{p.rate && <><dt>Charge-out rate</dt><dd>£{p.rate} per hour</dd></>}</dl>
+      </article>
+    ))}
+    {clients.map((c) => (
+      <article class="ws-art" id={`cl-${c.id}`} data-home="contacts" hidden tabindex="-1" aria-label={c.name}>
+        <div class="ws-card"><span class="ws-av is-lg is-client" aria-hidden="true">{R.person(c.id).initials}</span><div><h2 class="ws-arth">{c.name}</h2><p class="muted">{c.type === "individual" ? "Individual client" : "Corporate client"}</p></div></div>
+        <dl class="ws-dl">{c.contact && <><dt>Contact</dt><dd>{c.contact}</dd></>}{c.email && <><dt>Email</dt><dd>{c.email}</dd></>}</dl>
+        {c.notes && <p class="small">{c.notes}</p>}
+      </article>
+    ))}
+  </div>
+</div>
