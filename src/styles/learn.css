@@ -285,7 +285,7 @@ body.is-focus .lesson-grid { grid-template-columns: minmax(0, 1fr); }
 .dg-node.is-active .dg-meta { color: #d8c48e; }
 .dg-n { width: 1.45rem; height: 1.45rem; border-radius: 50%; display: grid; place-items: center; font-size: 0.72rem; background: var(--green-100); color: var(--green-800); font-weight: 700; }
 .dg-meta { font-size: 0.68rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold-ink); font-weight: 700; }
-.dg-label { overflow-wrap: anywhere; hyphens: auto; }
+.dg-label { overflow-wrap: break-word; hyphens: manual; }
 .dg-detail { margin-top: 1rem; min-height: 3.2rem; padding: 0.8rem 1rem; border-radius: var(--r); background: var(--paper); border: 1px dashed var(--rule-strong); font-size: 0.95rem; }
 .diagram.has-detail .dg-detail { border-style: solid; border-color: var(--green-700); background: #f6f9f7; }
 .dg-detail p { margin: 0; }
@@ -383,7 +383,7 @@ body.is-focus .lesson-grid { grid-template-columns: minmax(0, 1fr); }
 .dg-hier ul > li:only-child::after { border-top: 0; }
 .dg-hier ul > li:last-child::before { border-right: 1.5px solid var(--rule-strong); border-radius: 0 4px 0 0; width: 50%; }
 .dg-hier ul > li:first-child::after { border-radius: 4px 0 0 0; }
-.dg-hier .dg-node { max-width: 11rem; }
+.dg-hier .dg-node { max-width: 11rem; min-width: 6rem; }
 .dg-hier .dg-node.is-root { background: var(--green-900); color: #f6efdc; border-color: var(--green-900); }
 .dg-hier .dg-node.is-root.is-active { background: var(--gold-100); color: var(--green-900); border-color: var(--gold-600); }
 @container (max-width: 560px) {

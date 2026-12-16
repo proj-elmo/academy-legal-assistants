@@ -7,4 +7,4 @@ const ids = new Set(nodes.map((n) => n.id));
 const leaves = nodes.filter((n) => !nodes.some((c) => c.parent === n.id)).length;
 const roots = nodes.filter((n) => !n.parent || !ids.has(n.parent));
 ---
-<div class={`dg-hier-wrap ${leaves > 5 ? "is-tall" : ""}`}><ul class="dg-hier">{roots.map((r) => <Tree node={r} all={nodes} did={did} depth={0} />)}</ul></div>
+<div class={`dg-hier-wrap ${leaves > 4 ? "is-tall" : ""}`}><ul class="dg-hier">{roots.map((r) => <Tree node={r} all={nodes} did={did} depth={0} />)}</ul></div>
