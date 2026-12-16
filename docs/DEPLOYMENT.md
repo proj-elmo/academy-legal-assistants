@@ -32,7 +32,11 @@ npx cf workers secrets update PREVIEW_PASSWORD --worker academy-legal-assistants
 
 Open the `https://academy-legal-assistants-preview.<your-subdomain>.workers.dev` address that the deploy prints and enter the password. Register with the address you gave in `ADMIN_EMAILS`, then use **Open your sign-in link**. Then go to **Admin → Preview tools**.
 
-To redeploy after changes, run the second command again; the secret persists. To remove the preview, delete the Worker, the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
+To redeploy after changes, run the second command again; the secret persists.
+
+R2 is optional on preview. Without it, profile photo uploads are switched off and certificate PDFs are generated on every request instead of cached. To bind R2, enable it in the dashboard and deploy with `PREVIEW_R2=1`.
+
+Some networks swap the authorization header for Cloudflare's static-asset upload, which makes that step fail with 401. In that case, run `astro build --mode preview`, then `node scripts/preview-inline-assets.mjs`, and deploy `bundle/preview-entry.mjs` with Wrangler. That packs the static files into the Worker itself, for about 2.7 MB compressed. This is how the current preview was deployed. To remove the preview, delete the Worker, the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
 
 ## 1. Prerequisites
 

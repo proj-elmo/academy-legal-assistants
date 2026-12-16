@@ -202,6 +202,7 @@ export async function certificatePdf(cert: { credential_id: string; holder_name:
 export async function certificatePdfCached(cert: { credential_id: string; holder_name: string; issued_at: number }): Promise<Uint8Array> {
   const key = `certificates/${cert.credential_id}-v1.pdf`;
   const files = getEnv().FILES;
+  if (!files) return certificatePdf(cert);
   try {
     const obj = await files.get(key);
     if (obj) return new Uint8Array(await obj.arrayBuffer());

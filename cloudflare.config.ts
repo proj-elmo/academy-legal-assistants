@@ -22,7 +22,8 @@ export default defineConfig((ctx) => {
     triggers: [triggers.scheduled({ schedule: "17 3 * * *" })],
     env: {
       DB: bindings.d1({ name: preview ? "ala-db-preview" : "ala-db" }),
-      FILES: bindings.r2({ name: preview ? "ala-files-preview" : "ala-files" }),
+      // R2 is optional on preview (PREVIEW_R2=1 to bind it) so a preview works before R2 is enabled on the account.
+      ...(!preview || process.env.PREVIEW_R2 === "1" ? { FILES: bindings.r2({ name: preview ? "ala-files-preview" : "ala-files" }) } : {}),
       ENVIRONMENT: bindings.text(production ? "production" : preview ? "preview" : "development"),
       // Empty on preview: links are built from the address the site is visited at.
       APP_URL: bindings.text(production ? "https://academyoflegalassistants.com" : preview ? "" : "http://localhost:4321"),

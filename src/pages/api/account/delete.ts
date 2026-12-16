@@ -34,7 +34,7 @@ export const POST: APIRoute = async (ctx) => {
   }
   const photo = await first<{ photo_key: string | null }>("SELECT photo_key FROM profiles WHERE user_id = ?", u.id);
   if (photo?.photo_key) {
-    try { await getEnv().FILES.delete(photo.photo_key); } catch { /* best effort */ }
+    try { await getEnv().FILES?.delete(photo.photo_key); } catch { /* best effort */ }
   }
   await run(
     "INSERT INTO support_requests (id, user_id, email, name, category, message, status, created_at) VALUES (?, ?, ?, ?, 'data-request', ?, 'open', ?)",

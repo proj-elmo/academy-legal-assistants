@@ -27,6 +27,7 @@ export async function savePhoto(userId: string, file: File): Promise<{ ok: true 
   if (!type) return { ok: false, error: "Photos must be JPEG, PNG or WebP images." };
   const key = randomToken(18);
   const files = getEnv().FILES;
+  if (!files) return { ok: false, error: "Photo uploads are not available on this site yet (file storage is not enabled)." };
   await files.put(objectKey(key), bytes, { httpMetadata: { contentType: type } });
   const prev = await first<{ photo_key: string | null }>("SELECT photo_key FROM profiles WHERE user_id = ?", userId);
   await run("UPDATE profiles SET photo_key = ?, updated_at = ? WHERE user_id = ?", key, Date.now(), userId);
@@ -37,7 +38,7 @@ export async function savePhoto(userId: string, file: File): Promise<{ ok: true 
 export async function removePhoto(userId: string) {
   const prev = await first<{ photo_key: string | null }>("SELECT photo_key FROM profiles WHERE user_id = ?", userId);
   await run("UPDATE profiles SET photo_key = NULL, updated_at = ? WHERE user_id = ?", Date.now(), userId);
-  if (prev?.photo_key) await getEnv().FILES.delete(objectKey(prev.photo_key)).catch(() => {});
+  if (prev?.photo_key) await getEnv().FILES?.delete(objectKey(prev.photo_key)).catch(() => {});
 }
 
 /** Returns the object and whether it may be cached publicly, or null when not visible to this viewer. */
@@ -51,7 +52,7 @@ export async function loadPhoto(key: string, viewer: { id: string; role: string 
   const isPublic = p.listed === 1 && p.hidden_by_admin === 0 && p.owner_status === "active" && features(await getSettings(), p.tier).has("photo");
   const privileged = !!viewer && (viewer.id === p.user_id || viewer.role === "admin");
   if (!isPublic && !privileged) return null;
-  const obj = await getEnv().FILES.get(objectKey(key));
+  const obj = await getEnv().FILES?.get(objectKey(key));
   if (!obj) return null;
   return { obj, isPublic };
 }

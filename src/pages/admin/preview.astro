@@ -18,7 +18,7 @@ const tools: { id: string; title: string; body: string; url: string; label: stri
   { id: "reset", title: "Reset my learning progress", body: "Clears your lessons, XP, practice history and module assessments. Your enrolment and certificate are kept.", url: "/api/dev/seed-progress?reset=1", label: "Reset progress", danger: true },
 ];
 ---
-<Admin title="Preview tools" crumbs={[["/admin", "Admin"]]}>
+<Admin title="Preview tools">
   <div class="notice notice-warn" style="margin-bottom:1.5rem">
     <p><strong>Preview and development only.</strong> These shortcuts never exist on the production site. Payments here are simulated: use <em>Pay (test)</em> at checkout. No email is sent: every message is kept in the <a href="/dev/outbox">email outbox</a>.</p>
   </div>

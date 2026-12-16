@@ -2,7 +2,8 @@ import { env as cfEnv } from "cloudflare:workers";
 
 export interface AppEnv {
   DB: D1Database;
-  FILES: R2Bucket;
+  /** Optional on preview deployments where R2 is not enabled: photo uploads are then unavailable. */
+  FILES?: R2Bucket;
   ENVIRONMENT: string;
   APP_URL: string;
   EMAIL_PROVIDER: string;
