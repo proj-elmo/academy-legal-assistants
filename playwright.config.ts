@@ -1,6 +1,6 @@
 import { defineConfig, devices } from "@playwright/test";
 
-const PORT = Number(process.env.E2E_PORT ?? 4400);
+const PORT = Number(process.env.E2E_PORT ?? 4321);
 export default defineConfig({
   testDir: "tests/e2e",
   timeout: 90_000,
@@ -14,7 +14,7 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"], viewport: { width: 1280, height: 860 } } },
   ],
   webServer: {
-    command: `npx astro dev --port ${PORT}`,
+    command: `npx astro dev --port ${PORT} --ignore-lock`,
     url: `http://localhost:${PORT}/`,
     reuseExistingServer: true,
     timeout: 120_000,

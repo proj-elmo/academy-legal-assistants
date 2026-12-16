@@ -33,6 +33,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   const url = new URL(ctx.request.url);
   const path = url.pathname;
   if (STATIC.test(path)) return next();
+  // Defence in depth: test aids never exist in production, whatever an individual route does.
+  if (isProduction() && (path.startsWith("/api/dev/") || path.startsWith("/dev/"))) return new Response("Not found", { status: 404 });
 
   ctx.locals.user = null;
   ctx.locals.consent = null;

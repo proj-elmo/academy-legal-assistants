@@ -168,7 +168,7 @@ lesson.blocks.forEach((b, i) => {
 
             <nav class="lesson-nav" aria-label="Lesson navigation">
               {nav.prev ? <a class="ln-prev" href={nav.prev.url}><span class="ln-k">Previous</span><span class="ln-t">{nav.prev.title}</span></a> : <span></span>}
-              {nav.next ? <a class="ln-next" href={nav.next.url}><span class="ln-k">Next</span><span class="ln-t">{nav.next.title}</span></a> : <a class="ln-next" href={`/learn/${mod.id}`}><span class="ln-k">Back to</span><span class="ln-t">Module overview</span></a>}
+              {nav.next && completed ? <a class="ln-next" href={nav.next.url}><span class="ln-k">Next</span><span class="ln-t">{nav.next.title}</span></a> : nav.next ? <span class="ln-next" aria-disabled="true" title="Complete this lesson to unlock the next one"><span class="ln-k">Next · locked</span><span class="ln-t">{nav.next.title}</span></span> : <a class="ln-next" href={`/learn/${mod.id}`}><span class="ln-k">Back to</span><span class="ln-t">Module overview</span></a>}
             </nav>
           </div>
 

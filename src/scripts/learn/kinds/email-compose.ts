@@ -19,8 +19,8 @@ export function emailCompose(host: Host): KindApi {
       h("div", { class: "ec-bar" }, h("span", {}, "Draft email")),
       subj ? h("p", { class: "ec-subj" }, h("span", { class: "ec-k" }, "Subject"), subj.text[0] ?? h("span", { class: "ec-empty" }, "Not chosen yet")) : "",
       h("div", { class: "ec-body" },
-        lines.filter((l) => l !== subj).map((l) =>
-          l.text.length ? l.text.map((t) => h("p", {}, t)) : h("p", { class: "ec-empty" }, `[${l.label}]`),
+        lines.filter((l) => l !== subj).flatMap((l) =>
+          l.text.length ? l.text.map((t) => h("p", {}, t)) : [h("p", { class: "ec-empty" }, `[${l.label}]`)],
         ),
       ),
     );

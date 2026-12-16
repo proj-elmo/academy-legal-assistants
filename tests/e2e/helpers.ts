@@ -3,7 +3,14 @@ import { expect, type Page, type APIRequestContext } from "@playwright/test";
 export const uniqueEmail = (tag: string) => `${tag}.${Date.now()}.${Math.floor(Math.random() * 1e4)}@example.com`;
 
 /** Register through the real form, then follow the magic link from the dev outbox. */
+/** Each journey looks like a distinct client so per-IP rate limits behave as in production. */
+export async function distinctIp(page: Page) {
+  await page.context().setExtraHTTPHeaders({ "cf-connecting-ip": `10.${rnd()}.${rnd()}.${rnd()}` });
+}
+const rnd = () => Math.floor(Math.random() * 250) + 1;
+
 export async function register(page: Page, name: string, email: string, opts: { listed?: boolean; years?: number } = {}) {
+  await distinctIp(page);
   await page.goto("/register");
   await page.getByLabel("Full name").fill(name);
   await page.getByLabel("Email address").fill(email);
@@ -16,6 +23,7 @@ export async function register(page: Page, name: string, email: string, opts: { 
 }
 
 export async function login(page: Page, email: string) {
+  await distinctIp(page);
   await page.goto("/login");
   await page.getByLabel("Email address").fill(email);
   await page.getByRole("button", { name: /Email me a sign-in link/ }).click();

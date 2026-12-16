@@ -1,5 +1,5 @@
 import { test, expect } from "@playwright/test";
-import { register, uniqueEmail, login } from "./helpers";
+import { register, uniqueEmail, login, distinctIp } from "./helpers";
 
 const PUBLIC = [
   "/", "/about", "/qualification", "/curriculum", "/learning-experience", "/assessment", "/directory", "/membership",
@@ -69,6 +69,7 @@ test.describe("passwordless authentication", () => {
 
   test("magic links are single use", async ({ page, browser }) => {
     const email = uniqueEmail("once");
+    await distinctIp(page);
     await page.goto("/register");
     await page.getByLabel("Full name").fill("Single Use");
     await page.getByLabel("Email address").fill(email);
