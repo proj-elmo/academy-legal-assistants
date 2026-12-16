@@ -48,7 +48,7 @@ Status of the build against the master brief. "Done" means built, tested, and co
   - Dashboard, users, payments, content overrides, settings (all prices and thresholds), directory moderation and enquiries.
   - Revalidation, announcements, analytics, audit log, system health and CSV exports.
 - **Autonomy**: daily cron for cleanup, Stripe reconciliation, tiers, revalidation, reminders, R2 backup and health alerts to admins.
-- **Testing**: validator, typecheck, 414 unit tests, 41 e2e tests, link crawl and responsive checks. See `TESTING.md`.
+- **Testing**: validator, typecheck, 456 unit tests, 58 e2e tests, link crawl and responsive checks. See `TESTING.md`.
 - **Docs**: MASTER_PLAN, ARCHITECTURE, PRODUCT_REQUIREMENTS, DESIGN_SYSTEM, CURRICULUM, CONTENT_INVENTORY, FEATURE_MATRIX, TESTING, DEPLOYMENT, OPERATIONS, CONTENT_REVIEW_NOTES and CLAUDE.md.
 
 ## Needs founder input before launch

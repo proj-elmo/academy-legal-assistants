@@ -11,7 +11,7 @@ import { addMonths, DAY_MS } from "~/lib/server/time";
 /**
  * Test aid (never in production): exercise annual CPD and certification maintenance for the
  * signed-in user.
- *   ?action=pass&n=N         record N CPD units passed now (units not yet passed this period)
+ *   ?action=pass&n=N         record N CPD units passed now (units never passed before: each unit counts once)
  *   ?action=end              move time forward to a day after the current period ends: the member's
  *                            periods, CPD passes and issue date are shifted into the past; then the
  *                            certification state machine runs (renew or lapse)
@@ -31,7 +31,7 @@ const handler: APIRoute = async ({ locals, url }) => {
     const n = Math.max(1, Math.min(20, Number(url.searchParams.get("n")) || 1));
     const st = await getMemberStatus(u.id);
     const since = st.periodStart ?? 0;
-    const done = new Set((await all<{ unit_id: string }>("SELECT unit_id FROM cpd_completions WHERE user_id = ? AND completed_at >= ?", u.id, since)).map((r) => r.unit_id));
+    const done = new Set((await all<{ unit_id: string }>("SELECT DISTINCT unit_id FROM cpd_completions WHERE user_id = ?", u.id)).map((r) => r.unit_id));
     const units = (await enabledCpdUnits()).filter((x) => !done.has(x.id)).slice(0, n);
     let i = 0;
     for (const unit of units) {

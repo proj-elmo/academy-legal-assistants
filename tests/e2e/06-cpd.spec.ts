@@ -118,6 +118,13 @@ test("four units meet the requirement; the period end renews the certification",
   expect(await (await page.request.get(`/badge/${credential}.svg`)).text()).toContain("ACTIVE ALA CERTIFIED");
 });
 
+test("passing a unit again in a later period does not count", async () => {
+  await takeCpdAssessment(firstUnit);
+  await expect(page.locator("main")).toContainText("does not count again");
+  const j = await dev("/api/dev/cpd?action=run");
+  expect(j.status.completed).toBe(0);
+});
+
 test("an unmet period lapses: badge and verification fall back to the earned qualification", async () => {
   const end = await dev("/api/dev/cpd?action=end");
   expect(end.detail.actions).toContain("lapsed");
@@ -137,8 +144,9 @@ test("passing the required units while lapsed reinstates the certification", asy
   expect(j.status.cpdState).toBe("lapsed");
   const used = new Set<string>(j.detail.passed);
   await page.goto("/cpd");
-  const ids = await page.locator("li[data-unit]").evaluateAll((els) => els.map((e) => e.getAttribute("data-unit") ?? ""));
-  const next = ids.find((id) => !used.has(id) && id !== firstUnit) ?? ids.find((id) => !used.has(id))!;
+  // Each unit counts once, so reinstatement needs a unit never passed before.
+  const ids = await page.locator('li[data-unit][data-state="todo"]').evaluateAll((els) => els.map((e) => e.getAttribute("data-unit") ?? ""));
+  const next = ids.find((id) => !used.has(id))!;
   expect(next).toBeTruthy();
   await takeCpdAssessment(next);
   await expect(page.getByTestId("cpd-recorded")).toContainText("reinstated");

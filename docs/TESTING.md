@@ -21,7 +21,7 @@ npm run test:e2e             # Playwright journeys against the dev server
 
 `tsconfig.json` covers the Worker and server code with Cloudflare types. `tsconfig.client.json` covers browser scripts (`src/scripts`) and the shared scoring engine with DOM types. Both report 0 errors.
 
-## 3. Unit tests (vitest) — `tests/unit`, 414 tests
+## 3. Unit tests (vitest) — `tests/unit`, 456 tests
 
 | File | Covers |
 |---|---|
@@ -34,7 +34,7 @@ npm run test:e2e             # Playwright journeys against the dev server
 
 `cloudflare:workers` is stubbed (`tests/stubs/cloudflare-workers.ts`) so server modules import in Node.
 
-## 4. End-to-end (Playwright) — `tests/e2e`, 41 tests
+## 4. End-to-end (Playwright) — `tests/e2e`, 58 tests
 
 The suite runs against `astro dev` with local D1/R2 (miniflare), `PAYMENTS_MODE=mock` and log-only email. Magic links are read from the dev outbox through `/api/dev/last-link`.
 
@@ -60,7 +60,7 @@ The suite runs against `astro dev` with local D1/R2 (miniflare), `PAYMENTS_MODE=
 
 - **`04-free-lesson`**: an anonymous visitor completes the whole first-day lesson, the page never contains answer keys, then registers and the attempt is claimed into the account with XP.
 - **`05-commerce-funnel`**: pricing shows both products; pricing reflects settings with the recommended package and instalment toggle; Certification upfront and Complete by instalments through mock checkout; a failed instalment blocks the exam; certifying starts the included membership; refunds cover every instalment paid; the acquisition funnel in Admin → Analytics.
-- **`06-cpd`**: the CPD dashboard, a unit and its assessment, a unit page that never contains the assessment bank, a pass recorded as 1 of 4, period renewal, lapse back to the earned qualification, reinstatement, and a locked library without membership.
+- **`06-cpd`**: the CPD dashboard, a unit and its assessment, a unit page that never contains the assessment bank, a pass recorded as 1 of 4, period renewal, a repeat pass that does not count, lapse back to the earned qualification, reinstatement, and a locked library without membership.
 
 Notes:
 
