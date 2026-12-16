@@ -1,0 +1,33 @@
+---
+import type { Question } from "~/lib/content/types";
+import { mdInline } from "./markdown";
+interface Props { q: Question; prev?: { correct: boolean } | null; n: number }
+const { q, prev, n } = Astro.props;
+const multi = q.format === "msq";
+const options = q.format === "tf" ? [{ id: "t", text: "True" }, { id: "f", text: "False" }] : (q.options ?? []);
+const fid = `chk-${q.id}`;
+---
+<form class="check-q" id={fid} data-check={q.id} data-format={q.format} data-prev={prev ? (prev.correct ? "correct" : "incorrect") : ""} novalidate>
+  <div class="cq-head">
+    <span class="cq-kicker">Knowledge check {n}</span>
+    {prev && <span class={`tag ${prev.correct ? "tag-ok" : "tag-muted"}`} data-cq-prev>{prev.correct ? "Answered correctly before" : "Attempted before"}</span>}
+  </div>
+  <fieldset>
+    <legend class="cq-stem"><Fragment set:html={mdInline(q.stem)} /></legend>
+    {multi && <p class="cq-hint">Select all that apply.</p>}
+    <div class="cq-options">
+      {options.map((o) => (
+        <label class="cq-opt" data-opt={o.id}>
+          <input type={multi ? "checkbox" : "radio"} name={`${fid}-a`} value={o.id} />
+          <span class="cq-opt-text">{o.text}</span>
+          <span class="cq-mark" aria-hidden="true"></span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+  <div class="cq-actions">
+    <button class="btn btn-sm" type="submit" data-cq-submit>Check answer</button>
+    <button class="btn btn-outline btn-sm" type="button" data-cq-retry hidden>Try again</button>
+  </div>
+  <div class="cq-feedback" data-cq-feedback aria-live="polite"></div>
+</form>

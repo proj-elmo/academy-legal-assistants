@@ -1,0 +1,58 @@
+---
+import type { Block, Flashcard } from "~/lib/content/types";
+import { md } from "./markdown";
+import Diagram from "./diagrams/Diagram.astro";
+import Check from "./Check.astro";
+import Activity from "./Activity.astro";
+import Flashcards from "./Flashcards.astro";
+
+interface Props {
+  block: Block; index: number; moduleId: string; flashcards: Flashcard[];
+  checkN: number; prevChecks: Record<string, { correct: boolean }>; prevActs: Record<string, { best: number; attempts: number }>;
+}
+const { block: b, index, moduleId, flashcards, checkN, prevChecks, prevActs } = Astro.props;
+const calloutLabel: Record<string, string> = { note: "Note", practice: "In practice", caution: "Common mistake", escalate: "When to escalate", variation: "Firms differ" };
+const cards = b.type === "flashcards" ? b.cards.map((id) => flashcards.find((f) => f.id === id)).filter(Boolean) as Flashcard[] : [];
+---
+<div class={`lb lb-${b.type}`} id={`b${index}`} data-block={index}>
+  {b.type === "text" && <div class="prose lesson-prose" set:html={md(b.md)} />}
+  {b.type === "callout" && (
+    <aside class={`callout callout-${b.variant}`} aria-label={calloutLabel[b.variant] ?? "Note"}>
+      <div class="callout-icon" aria-hidden="true">
+        {b.variant === "caution" ? "!" : b.variant === "escalate" ? "↑" : b.variant === "practice" ? "✓" : b.variant === "variation" ? "≈" : "i"}
+      </div>
+      <div class="callout-body">
+        <span class="callout-kicker">{calloutLabel[b.variant] ?? "Note"}</span>
+        {b.title && <p class="callout-title">{b.title}</p>}
+        <div class="prose" set:html={md(b.md)} />
+      </div>
+    </aside>
+  )}
+  {b.type === "example" && (
+    <section class="example" aria-label={b.title}>
+      <span class="example-kicker">Worked example</span>
+      <h2 class="example-title">{b.title.replace(/^Worked example:\s*/i, "")}</h2>
+      <div class="prose example-scenario" set:html={md(b.scenario)} />
+      {b.steps && b.steps.length > 0 && (
+        <ol class="example-steps">
+          {b.steps.map((s) => (
+            <li><span class="example-step-label">{s.label}</span><div class="prose" set:html={md(s.md)} /></li>
+          ))}
+        </ol>
+      )}
+      {b.takeaway && (
+        <div class="example-takeaway"><span class="example-step-label">Takeaway</span><div class="prose" set:html={md(b.takeaway)} /></div>
+      )}
+    </section>
+  )}
+  {b.type === "diagram" && <Diagram block={b} />}
+  {b.type === "check" && <Check q={b.question} prev={prevChecks[b.question.id] ?? null} n={checkN} />}
+  {b.type === "activity" && <Activity a={b.activity} prev={prevActs[b.activity.id] ?? null} />}
+  {b.type === "flashcards" && cards.length > 0 && <Flashcards cards={cards} moduleId={moduleId} />}
+  {b.type === "summary" && (
+    <section class="summary" aria-labelledby={`sum-${index}`}>
+      <h2 id={`sum-${index}`}>Key points</h2>
+      <ul>{b.points.map((p) => <li set:html={md(p).replace(/^<p>|<\/p>\s*$/g, "")} />)}</ul>
+    </section>
+  )}
+</div>

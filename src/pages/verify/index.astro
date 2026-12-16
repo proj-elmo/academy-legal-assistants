@@ -1,0 +1,42 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { CREDENTIAL_RE } from "~/lib/server/certification";
+
+const raw = (Astro.url.searchParams.get("id") ?? "").trim().toUpperCase().replace(/\s+/g, "").replace(/[–—]/g, "-");
+let error = "";
+if (raw) {
+  if (CREDENTIAL_RE.test(raw)) return Astro.redirect(`/verify/${raw}`, 303);
+  error = "That does not look like an ALA credential identifier. Identifiers look like ALA-2026-7K3M-Q9XD.";
+}
+---
+<Base title="Verify a certificate" description="Check whether an Academy of Legal Assistants certificate is genuine, and whether the holder's active verification is current.">
+  <section class="page-head">
+    <div class="wrap">
+      <p class="eyebrow">Credential verification</p>
+      <h1>Verify an ALA certificate</h1>
+      <p class="lede">Enter the credential identifier printed on the certificate, or scan its QR code, to confirm it was issued by the Academy and see its current status.</p>
+    </div>
+  </section>
+  <section class="section-tight">
+    <div class="wrap verify-lookup">
+      <form class="form-card" method="get" action="/verify" role="search">
+        <label for="id">Credential identifier</label>
+        <div class="verify-input">
+          <input id="id" name="id" type="text" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" placeholder="ALA-2026-XXXX-XXXX" value={raw} required pattern="[Aa][Ll][Aa]-\d{4}-[0-9A-Za-z]{4}-[0-9A-Za-z]{4}" aria-describedby="id-hint" aria-invalid={error ? "true" : undefined} />
+          <button class="btn" type="submit">Verify</button>
+        </div>
+        <p class="hint" id="id-hint">Format: ALA, the year of issue, then two groups of four letters or numbers.</p>
+        {error && <div class="notice notice-bad mt-1" role="alert">{error}</div>}
+      </form>
+      <div class="prose small muted">
+        <h2 class="h4">What verification confirms</h2>
+        <ul>
+          <li><strong>Certification</strong> — the holder passed every mandatory assessment and the final examination of the ALA Certified Legal Assistant programme. Certification does not expire, but may be revoked.</li>
+          <li><strong>Active verification</strong> — the holder keeps a current membership and has completed annual revalidation. It shows the date it is valid until.</li>
+        </ul>
+        <p>ALA certification is a private professional credential. It is not a regulated legal qualification and does not confer solicitor status or authorise reserved legal activities.</p>
+      </div>
+    </div>
+  </section>
+</Base>

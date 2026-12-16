@@ -1,0 +1,76 @@
+---
+import type { Block } from "~/lib/content/types";
+import Flow from "./Flow.astro";
+import Timeline from "./Timeline.astro";
+import Layers from "./Layers.astro";
+import Matrix from "./Matrix.astro";
+import Hierarchy from "./Hierarchy.astro";
+import Cycle from "./Cycle.astro";
+
+type D = Extract<Block, { type: "diagram" }>;
+interface Props { block: D }
+const { block: d } = Astro.props;
+const did = `dg-${d.id}`;
+const kindLabel: Record<string, string> = {
+  flow: "Process diagram", hierarchy: "Hierarchy diagram", cycle: "Cycle diagram", timeline: "Timeline", layers: "Layered diagram", matrix: "Two-by-two matrix",
+};
+const ids = new Set(d.nodes.map((n) => n.id));
+const childrenOf = (id: string) => d.nodes.filter((n) => n.parent === id);
+const quadName = (g?: string) => {
+  const x = d.axes?.x ?? ["", ""], y = d.axes?.y ?? ["", ""];
+  return ({ q1: `${x[0]}, ${y[1]}`, q2: `${x[1]}, ${y[1]}`, q3: `${x[0]}, ${y[0]}`, q4: `${x[1]}, ${y[0]}` } as Record<string, string>)[g ?? ""] ?? "";
+};
+const summary = (() => {
+  const n = d.nodes.length;
+  switch (d.kind) {
+    case "flow": return `${n} steps in order, from left to right.`;
+    case "timeline": return `${n} stages in chronological order.`;
+    case "cycle": return `${n} stages in a repeating cycle; after the last stage the cycle returns to the first.`;
+    case "layers": return `${n} layers, listed from top to bottom.`;
+    case "matrix": return `Items placed in four quadrants by ${(d.axes?.x ?? []).join(" to ")} (horizontal) and ${(d.axes?.y ?? []).join(" to ")} (vertical).`;
+    case "hierarchy": return `A tree of ${n} items, with each item listed under the item it belongs to.`;
+  }
+  return "";
+})();
+const parentLabel = (id?: string) => d.nodes.find((n) => n.id === id)?.label;
+---
+<figure class={`diagram dg-kind-${d.kind}`} id={did} aria-labelledby={`${did}-title`} data-diagram>
+  <figcaption class="dg-head">
+    <span class="dg-kicker">{kindLabel[d.kind] ?? "Diagram"}</span>
+    <span class="dg-title" id={`${did}-title`}>{d.title}</span>
+  </figcaption>
+  <p class="sr-only">{summary} Select any item to read more about it. A full text description follows the diagram.</p>
+  <div class="dg-body">
+    {d.kind === "flow" && <Flow nodes={d.nodes} did={did} />}
+    {d.kind === "timeline" && <Timeline nodes={d.nodes} did={did} />}
+    {d.kind === "layers" && <Layers nodes={d.nodes} did={did} />}
+    {d.kind === "matrix" && <Matrix nodes={d.nodes} did={did} axes={d.axes} />}
+    {d.kind === "hierarchy" && <Hierarchy nodes={d.nodes} did={did} />}
+    {d.kind === "cycle" && <Cycle nodes={d.nodes} did={did} />}
+  </div>
+  <div class="dg-detail" id={`${did}-detail`} aria-live="polite" data-dg-detail>
+    <p class="dg-detail-hint">Select an item in the diagram to see the detail.</p>
+  </div>
+  {d.caption && <p class="dg-caption">{d.caption}</p>}
+  <details class="dg-alt">
+    <summary>Text description of this diagram</summary>
+    <p>{summary}</p>
+    {d.kind === "hierarchy" ? (
+      <ul>
+        {d.nodes.map((n) => (
+          <li><strong>{n.label}</strong>{n.parent && ids.has(n.parent) ? ` (part of ${parentLabel(n.parent)})` : " (top level)"}{childrenOf(n.id).length ? `; contains ${childrenOf(n.id).map((c) => c.label).join(", ")}` : ""}. {n.detail}</li>
+        ))}
+      </ul>
+    ) : d.kind === "matrix" ? (
+      <ul>
+        {["q1", "q2", "q3", "q4"].map((g) => (
+          <li><strong>{quadName(g)}:</strong> {d.nodes.filter((n) => n.group === g).map((n) => `${n.label} — ${n.detail}`).join(" ") || "no items."}</li>
+        ))}
+      </ul>
+    ) : (
+      <ol>
+        {d.nodes.map((n) => <li><strong>{n.label}</strong>{n.meta ? ` (${n.meta})` : ""}. {n.detail}</li>)}
+      </ol>
+    )}
+  </details>
+</figure>

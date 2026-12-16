@@ -1,0 +1,144 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { AVAILABILITY, PRACTICE_AREAS, SOFTWARE, searchDirectory } from "~/lib/server/directory";
+import { clean } from "~/lib/server/security";
+import { fmtShort } from "~/lib/server/time";
+
+const sp = Astro.url.searchParams;
+const pick = (v: string, list: string[]) => (list.includes(v) ? v : "");
+const qy = {
+  q: clean(sp.get("q"), 80),
+  location: clean(sp.get("location"), 60),
+  tier: pick(sp.get("tier") ?? "", ["certified", "active"]),
+  area: pick(sp.get("area") ?? "", PRACTICE_AREAS),
+  software: pick(sp.get("software") ?? "", SOFTWARE),
+  availability: pick(sp.get("availability") ?? "", AVAILABILITY),
+  page: Math.max(1, Number(sp.get("page")) || 1),
+};
+const res = await searchDirectory(qy);
+const filtered = !!(qy.q || qy.location || qy.tier || qy.area || qy.software || qy.availability);
+const noindex = filtered || qy.page > 1 || [...sp.keys()].length > 0;
+const pageUrl = (p: number) => {
+  const u = new URLSearchParams();
+  for (const [k, v] of Object.entries(qy)) if (v && k !== "page") u.set(k, String(v));
+  if (p > 1) u.set("page", String(p));
+  const s = u.toString();
+  return "/directory" + (s ? `?${s}` : "");
+};
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const itemList = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "ALA directory of legal assistants",
+  numberOfItems: res.results.length,
+  itemListElement: res.results.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site}/directory/${p.slug}`, name: p.name })),
+};
+const tierLabel = { active: "Active verification", certified: "ALA certified", free: "Unverified" } as const;
+---
+<Base title="Find a legal assistant" description="Search the Academy of Legal Assistants directory of legal assistants in England and Wales. Certification and active verification are confirmed by the Academy; other profile details are self-reported." noindex={noindex} jsonld={itemList}>
+  <section class="page-head dir-head">
+    <div class="wrap">
+      <p class="eyebrow">Professional directory</p>
+      <h1>Find a legal assistant</h1>
+      <p class="lede">Search legal assistants who support solicitors in England and Wales. Contact them through the Academy — their personal contact details are never published.</p>
+    </div>
+  </section>
+
+  <section class="section-tight">
+    <div class="wrap dir-layout">
+      <form class="dir-filters panel" method="get" action="/directory" role="search" aria-label="Search the directory">
+        <div class="field">
+          <label for="q">Name or keyword</label>
+          <input id="q" name="q" type="search" value={qy.q} placeholder="e.g. probate, bundles" />
+        </div>
+        <div class="field">
+          <label for="location">Location</label>
+          <input id="location" name="location" type="text" value={qy.location} placeholder="Town, city or region" />
+        </div>
+        <fieldset class="field dir-tiers">
+          <legend>Status</legend>
+          <label class="check"><input type="radio" name="tier" value="" checked={!qy.tier} /> Everyone</label>
+          <label class="check"><input type="radio" name="tier" value="certified" checked={qy.tier === "certified"} /> ALA certified</label>
+          <label class="check"><input type="radio" name="tier" value="active" checked={qy.tier === "active"} /> Active verification</label>
+        </fieldset>
+        <div class="field">
+          <label for="area">Practice area</label>
+          <select id="area" name="area"><option value="">Any practice area</option>{PRACTICE_AREAS.map((a) => <option selected={a === qy.area}>{a}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="software">Software</label>
+          <select id="software" name="software"><option value="">Any software</option>{SOFTWARE.map((a) => <option selected={a === qy.software}>{a}</option>)}</select>
+        </div>
+        <div class="field">
+          <label for="availability">Availability</label>
+          <select id="availability" name="availability"><option value="">Any availability</option>{AVAILABILITY.map((a) => <option selected={a === qy.availability}>{a}</option>)}</select>
+        </div>
+        <div class="btn-row">
+          <button class="btn" type="submit">Search</button>
+          {filtered && <a class="btn btn-ghost" href="/directory">Clear</a>}
+        </div>
+        <p class="hint mt-1">Practice area, software, availability and location filters apply to certified profiles, which show those details.</p>
+      </form>
+
+      <div class="dir-results">
+        <div class="dir-summary row between">
+          <p class="mb-0" aria-live="polite"><strong>{res.total}</strong> {res.total === 1 ? "professional" : "professionals"}{filtered ? " match your search" : " listed"}</p>
+          <ul class="dir-legend" aria-label="Key">
+            <li><span class="pro-dot pro-dot-active"></span>Active verification</li>
+            <li><span class="pro-dot pro-dot-certified"></span>Certified</li>
+            <li><span class="pro-dot pro-dot-free"></span>Unverified</li>
+          </ul>
+        </div>
+
+        {res.results.length === 0 ? (
+          <div class="panel dir-empty">
+            <h2>No profiles match</h2>
+            <p class="muted">Try a broader keyword, remove a filter, or search everyone rather than certified members only.</p>
+            {filtered && <a class="btn btn-outline" href="/directory">Show all profiles</a>}
+          </div>
+        ) : (
+          <ol class="dir-list" role="list">
+            {res.results.map((p) => (
+              <li>
+                <a class={`prof prof-${p.tier}`} href={`/directory/${p.slug}`} data-tier={p.tier}>
+                  {p.photoUrl ? <img class="avatar" src={p.photoUrl} alt="" width="64" height="64" loading="lazy" /> : <span class="avatar" aria-hidden="true">{initials(p.name)}</span>}
+                  <div class="prof-body">
+                    <div class="prof-title">
+                      <h3>{p.name}</h3>
+                      <span class={`tag pro-tier pro-tier-${p.tier}`}>{tierLabel[p.tier]}</span>
+                    </div>
+                    {p.headline && <p class="prof-headline">{p.headline}</p>}
+                    <p class="prof-meta">
+                      {p.years > 0 ? `${p.years} ${p.years === 1 ? "year" : "years"} experience` : "New to legal support"}
+                      {p.location && <> · {p.location}</>}
+                      {p.availability && <> · {p.availability}</>}
+                    </p>
+                    {p.practiceAreas && p.practiceAreas.length > 0 && (
+                      <ul class="prof-chips" aria-label="Practice areas">{p.practiceAreas.slice(0, 3).map((a) => <li>{a}</li>)}{p.practiceAreas.length > 3 && <li>+{p.practiceAreas.length - 3} more</li>}</ul>
+                    )}
+                    {p.tier === "active" && p.verifiedUntil && <p class="prof-verified small">Verified until {fmtShort(p.verifiedUntil)}</p>}
+                    {p.tier === "free" && <p class="prof-unverified small">Self-reported details. Not certified by the Academy.</p>}
+                  </div>
+                </a>
+              </li>
+            ))}
+          </ol>
+        )}
+
+        {res.pages > 1 && (
+          <nav class="pager" aria-label="Pagination">
+            {res.page > 1 ? <a class="btn btn-outline btn-sm" href={pageUrl(res.page - 1)} rel="prev">Previous</a> : <span></span>}
+            <span class="small muted">Page {res.page} of {res.pages}</span>
+            {res.page < res.pages ? <a class="btn btn-outline btn-sm" href={pageUrl(res.page + 1)} rel="next">Next</a> : <span></span>}
+          </nav>
+        )}
+
+        <aside class="dir-note small muted">
+          <p><strong>About this directory.</strong> "ALA certified" and "Active verification" are confirmed by the Academy and can be checked on each holder's <a href="/verify">verification page</a>. All other profile information is provided by the member and has not been checked. ALA certification is a private professional credential, not a regulated qualification.</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+</Base>

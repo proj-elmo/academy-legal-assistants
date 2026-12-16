@@ -1,0 +1,88 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { pageUser, readBody } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { getMemberStatus } from "~/lib/server/status";
+import { applyDiscount, createEnrolmentCheckout, validateDiscount } from "~/lib/server/payments";
+import { clean, rateLimit } from "~/lib/server/security";
+import { fmtMoney } from "~/lib/server/time";
+import { COURSE } from "~/lib/content";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const s = await getSettings();
+const st = await getMemberStatus(u.id);
+let code = clean(Astro.url.searchParams.get("code"), 40);
+let error = "";
+let terms = false, digital = false;
+if (Astro.request.method === "POST" && !st.enrolled) {
+  const b = await readBody(Astro.request);
+  code = clean(b.code, 40);
+  terms = b.terms === "on";
+  digital = b.digital === "on";
+  if (code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
+  else if (b.action === "pay") {
+    if (code && !(await validateDiscount(code))) error = "That discount code is not valid. Remove it or try another.";
+    else if (!terms) error = "Please accept the terms to continue.";
+    else if (!digital) error = "Please confirm the digital content acknowledgement to continue.";
+    else {
+      try {
+        return Astro.redirect(await createEnrolmentCheckout(u, code || null), 303);
+      } catch (e) {
+        console.error("checkout failed", e);
+        error = "We could not start the payment. Please try again in a moment.";
+      }
+    }
+  }
+}
+const discount = code ? await validateDiscount(code) : null;
+const base = s.pricing.certificationPence;
+const total = applyDiscount(base, discount);
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : "That discount code is not valid.") : "";
+---
+<Base title="Enrol — checkout" noindex>
+  <section class="section-tight">
+    <div class="wrap co-wrap">
+      <p class="breadcrumb"><a href="/pricing">Pricing</a> / Checkout</p>
+      <h1 class="co-title">Enrol in the {COURSE.designation} programme</h1>
+      {st.enrolled ? (
+        <div class="panel">
+          <p class="notice notice-ok">You are already enrolled. Your full programme is unlocked.</p>
+          <a class="btn" href="/learn">Go to your pathway</a>
+        </div>
+      ) : (
+        <div class="co-grid">
+          <form method="post" class="form-card co-form" novalidate>
+            {error && <div class="notice notice-bad" role="alert">{error}</div>}
+            <h2 class="h3">Discount code</h2>
+            <div class="copy-row">
+              <label for="code" class="sr-only">Discount code</label>
+              <input id="code" name="code" type="text" value={code} autocomplete="off" autocapitalize="characters" placeholder="Optional" />
+              <button class="btn btn-outline btn-sm" type="submit" name="action" value="apply" formnovalidate>Apply</button>
+            </div>
+            {codeMsg && <p class={`small ${discount ? "co-ok" : "co-bad"}`} role="status">{codeMsg}</p>}
+
+            <h2 class="h3 mt-2">Before you pay</h2>
+            <div class="field"><label class="check"><input type="checkbox" name="terms" checked={terms} required /> <span>I accept the <a href="/terms" target="_blank">terms</a> and have read the <a href="/refunds" target="_blank">refunds and cancellation policy</a>.</span></label></div>
+            <div class="field"><label class="check"><input type="checkbox" name="digital" checked={digital} required /> <span>I ask for immediate access to the programme's digital content. I understand that I normally have 14 days to cancel, and that once I begin using the content (for example by starting a paid lesson or assessment) I lose that right to cancel.</span></label></div>
+            <button class="btn btn-gold btn-lg co-pay" type="submit" name="action" value="pay">{total === 0 ? "Enrol now" : `Continue to secure payment — ${money(total)}`}</button>
+            <p class="small muted mt-1">Payments are processed securely by Stripe. The Academy never sees or stores your card details.</p>
+          </form>
+
+          <aside class="panel co-summary" aria-label="Order summary">
+            <h2 class="h3">Order summary</h2>
+            <dl class="co-lines">
+              <div><dt>{COURSE.designation} — programme enrolment</dt><dd>{money(base)}</dd></div>
+              {discount && <div class="co-discount"><dt>Discount ({discount.code})</dt><dd>−{money(base - total)}</dd></div>}
+              <div class="co-total"><dt>Total today</dt><dd data-testid="order-total">{money(total)}</dd></div>
+            </dl>
+            <p class="small muted">One-off payment. No subscription. Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination.</p>
+            <p class="small muted">Active Verification membership is optional and can be added after you are certified.</p>
+          </aside>
+        </div>
+      )}
+    </div>
+  </section>
+</Base>

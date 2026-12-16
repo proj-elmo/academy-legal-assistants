@@ -1,0 +1,196 @@
+---
+import App from "~/layouts/App.astro";
+import LessonBlock from "~/components/learn/LessonBlock.astro";
+import { competencyLabel, sourceRegistry, stageOf } from "~/lib/content";
+import { lessonAccess, lessonNeighbours, lessonProgress, lessonUrl, resolveLesson } from "~/lib/server/progress";
+import { levelFor, pathState, totalXp } from "~/lib/server/learning";
+import "~/styles/learn.css";
+
+const { module: moduleParam = "", lesson: lessonParam = "" } = Astro.params;
+const found = await resolveLesson(moduleParam, lessonParam);
+if (!found) return new Response("Not found", { status: 404 });
+const { module: mod, lesson } = found;
+const here = lessonUrl(mod.id, lesson.id);
+
+const user = Astro.locals.user;
+if (!user) {
+  const dest = lesson.preview ? "/register" : "/login";
+  return Astro.redirect(`${dest}?next=${encodeURIComponent(here)}`);
+}
+if (moduleParam !== mod.id) return Astro.redirect(here);
+
+const access = await lessonAccess(user.id, lesson.id);
+const stage = stageOf(mod.id);
+const lessonNo = mod.lessons.indexOf(lesson.id) + 1;
+
+let locked: null | { reason: string; cta?: [string, string] } = null;
+if (!access.ok) {
+  Astro.response.status = 403;
+  if (!access.enrolled) locked = { reason: "This lesson is part of the full ALA Certified Legal Assistant programme. Enrol to unlock every lesson, activity, simulation and graded assessment.", cta: ["/checkout/enrol", "Enrol in the programme"] };
+  else {
+    const p = await pathState(user.id, true);
+    locked = p.current
+      ? { reason: "Lessons unlock in order. Complete the earlier lessons in your pathway to open this one.", cta: [lessonUrl(p.current.module.id, p.current.id), `Continue with: ${p.current.title}`] }
+      : { reason: "Lessons unlock in order. Complete the foundation modules first." , cta: ["/learn", "Back to your pathway"] };
+  }
+}
+
+const progress = locked ? null : await lessonProgress(user.id, lesson.id);
+const nav = await lessonNeighbours(lesson.id);
+const xp = locked ? 0 : await totalXp(user.id);
+const level = levelFor(xp);
+const registry = sourceRegistry();
+const sources = (lesson.sources ?? []).map((id) => registry.get(id)).filter(Boolean);
+const checks = lesson.blocks.filter((b) => b.type === "check").length;
+const activities = lesson.blocks.filter((b) => b.type === "activity").length;
+const diagrams = lesson.blocks.filter((b) => b.type === "diagram").length;
+const completed = progress?.row?.status === "completed";
+let checkN = 0;
+const checkNumbers = lesson.blocks.map((b) => (b.type === "check" ? ++checkN : 0));
+
+// Outline for the side rail: the landmark blocks a learner may want to jump to.
+const outline = lesson.blocks.flatMap((b, i) => {
+  if (b.type === "text") { const h = b.md.match(/^#{2,4}\s+(.+)$/m); return h ? [{ i, label: h[1].replace(/[*_`]/g, ""), kind: "text" }] : []; }
+  if (b.type === "diagram") return [{ i, label: b.title, kind: "diagram" }];
+  if (b.type === "example") return [{ i, label: b.title.replace(/^Worked example:\s*/i, ""), kind: "example" }];
+  if (b.type === "activity") return [{ i, label: b.activity.title, kind: "activity" }];
+  if (b.type === "check") return [{ i, label: `Knowledge check ${checkNumbers[i]}`, kind: "check" }];
+  if (b.type === "summary") return [{ i, label: "Key points", kind: "summary" }];
+  return [];
+});
+const required = progress?.required ?? { checks: [], activities: [] };
+const done = { checks: Object.keys(progress?.checks ?? {}), activities: Object.keys(progress?.activities ?? {}) };
+const itemTitles: Record<string, string> = {};
+lesson.blocks.forEach((b, i) => {
+  if (b.type === "activity") itemTitles[b.activity.id] = b.activity.title;
+  if (b.type === "check") itemTitles[b.question.id] = `Knowledge check ${checkNumbers[i]}`;
+});
+---
+<App title={lesson.title}>
+  {locked ? (
+    <div class="lesson-locked">
+      <p class="breadcrumb"><a href="/learn">Pathway</a> / <a href={`/learn/${mod.id}`}>Module {mod.number}</a></p>
+      <span class="eyebrow">Module {mod.number} · Lesson {lessonNo}</span>
+      <h1>{lesson.title}</h1>
+      <p class="lede">{lesson.summary}</p>
+      <div class="notice notice-warn"><p>{locked.reason}</p></div>
+      {locked.cta && <a class="btn btn-gold" href={locked.cta[0]}>{locked.cta[1]} <span class="arrow"></span></a>}
+    </div>
+  ) : (
+    <>
+      <div class="read-progress" aria-hidden="true"><span data-read-bar></span></div>
+      <article
+        class="lesson"
+        data-lesson={lesson.id}
+        data-module={mod.id}
+        data-enrolled={access.enrolled ? "1" : "0"}
+        data-completed={completed ? "1" : "0"}
+        data-position={String(progress?.row?.position ?? 0)}
+        data-minutes={String(lesson.estimatedMinutes)}
+        data-blocks={String(lesson.blocks.length)}
+        data-required={JSON.stringify(required)}
+        data-done={JSON.stringify(done)}
+        data-titles={JSON.stringify(itemTitles)}
+      >
+        <header class="lesson-head">
+          <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/learn">Pathway</a> <span aria-hidden="true">/</span> <a href={`/learn/${mod.id}`}>Module {mod.number}: {mod.title}</a></nav>
+          <span class="eyebrow">{stage?.title} · Lesson {lessonNo} of {mod.lessons.length}</span>
+          <h1 class="lesson-title">{lesson.title}</h1>
+          <p class="lesson-summary">{lesson.summary}</p>
+          <ul class="lesson-meta">
+            <li><span class="lm-k">Time</span> <span data-time-left>About {lesson.estimatedMinutes} min</span></li>
+            <li><span class="lm-k">Competency</span> {competencyLabel(lesson.competency)}</li>
+            <li><span class="lm-k">Includes</span> {[activities && `${activities} ${activities === 1 ? "activity" : "activities"}`, checks && `${checks} ${checks === 1 ? "check" : "checks"}`, diagrams && `${diagrams} ${diagrams === 1 ? "diagram" : "diagrams"}`].filter(Boolean).join(" · ")}</li>
+            {completed && <li><span class="tag tag-ok">Completed</span></li>}
+            {lesson.preview && !access.enrolled && <li><span class="tag tag-gold">Free preview</span></li>}
+          </ul>
+          <div class="resume" data-resume hidden>
+            <p>You were part-way through this lesson.</p>
+            <button class="btn btn-sm" type="button" data-resume-go>Continue where you left off</button>
+            <button class="btn btn-ghost btn-sm" type="button" data-resume-dismiss>Start from the top</button>
+          </div>
+        </header>
+
+        <div class="lesson-grid">
+          <div class="lesson-body">
+            {lesson.keyTerms && lesson.keyTerms.length > 0 && (
+              <details class="keyterms keyterms-inline" open>
+                <summary><span>Key terms in this lesson</span> <span class="muted small">{lesson.keyTerms.length}</span></summary>
+                <dl>{lesson.keyTerms.map((k) => <div><dt>{k.term}</dt><dd>{k.definition}</dd></div>)}</dl>
+              </details>
+            )}
+
+            {lesson.blocks.map((block, i) => (
+              <LessonBlock block={block} index={i} moduleId={mod.id} flashcards={mod.flashcards} checkN={checkNumbers[i]} prevChecks={progress?.checks ?? {}} prevActs={progress?.activities ?? {}} />
+            ))}
+
+            {sources.length > 0 && (
+              <section class="lesson-sources" aria-labelledby="src-h">
+                <h2 id="src-h">Sources and further reading</h2>
+                <p class="small muted">Official and authoritative sources used in this lesson. Rules and figures change, so always check the current version.</p>
+                <ul>
+                  {sources.map((s) => (
+                    <li><a href={s!.url} target="_blank" rel="noopener noreferrer">{s!.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">— {s!.publisher}{s!.accessed ? `, accessed ${s!.accessed}` : ""}</span></li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            <section class="finish" id="finish" aria-labelledby="finish-h" data-finish>
+              <h2 id="finish-h">{completed ? "Lesson completed" : "Finish this lesson"}</h2>
+              {access.enrolled ? (
+                <>
+                  <p class="finish-status" data-finish-status aria-live="polite"></p>
+                  <ul class="finish-missing" data-finish-missing></ul>
+                  <div class="btn-row">
+                    <button class="btn btn-gold" type="button" data-complete disabled={!completed && (required.checks.length + required.activities.length > done.checks.length + done.activities.length)}>{completed ? "Mark complete again" : "Mark lesson complete"}</button>
+                    {nav.next && <a class="btn btn-outline" href={nav.next.url} data-next-link>Next lesson: {nav.next.title} <span class="arrow"></span></a>}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <p>This is a free preview lesson. Enrol to record your progress, earn XP and unlock the full pathway, graded module assessments and law-firm simulations.</p>
+                  <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme <span class="arrow"></span></a><a class="btn btn-outline" href="/learn">See the full pathway</a></div>
+                </>
+              )}
+              <div class="celebrate" data-celebrate hidden tabindex="-1" aria-labelledby="cel-h">
+                <div class="cel-seal" aria-hidden="true"><svg viewBox="0 0 48 48" width="48" height="48"><circle cx="24" cy="24" r="21" fill="none" stroke="currentColor" stroke-width="1.5"/><circle cx="24" cy="24" r="16.5" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 2"/><path d="M16 24.5l5.5 5.5L32.5 19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                <h3 id="cel-h" data-cel-title>Lesson complete</h3>
+                <p class="cel-xp" data-cel-xp></p>
+                <div class="cel-level">
+                  <div class="row between small"><span data-cel-level>{level.title}</span><span class="muted" data-cel-next></span></div>
+                  <div class="progress progress-gold"><span data-cel-bar style={`width:${Math.round(level.progress * 100)}%`}></span></div>
+                </div>
+                <ul class="cel-ach" data-cel-ach></ul>
+                <p class="small muted" data-cel-module></p>
+              </div>
+            </section>
+
+            <nav class="lesson-nav" aria-label="Lesson navigation">
+              {nav.prev ? <a class="ln-prev" href={nav.prev.url}><span class="ln-k">Previous</span><span class="ln-t">{nav.prev.title}</span></a> : <span></span>}
+              {nav.next ? <a class="ln-next" href={nav.next.url}><span class="ln-k">Next</span><span class="ln-t">{nav.next.title}</span></a> : <a class="ln-next" href={`/learn/${mod.id}`}><span class="ln-k">Back to</span><span class="ln-t">Module overview</span></a>}
+            </nav>
+          </div>
+
+          <aside class="lesson-rail hide-focus" aria-label="In this lesson">
+            <div class="rail-inner">
+              <p class="rail-k">In this lesson</p>
+              <ol class="rail-outline">
+                {outline.map((o) => <li class={`ro-${o.kind}`}><a href={`#b${o.i}`} data-rail={o.i}>{o.label}</a></li>)}
+                <li class="ro-finish"><a href="#finish">Finish</a></li>
+              </ol>
+              <div class="rail-progress">
+                <div class="row between small"><span>Progress</span><span data-rail-pct>0%</span></div>
+                <div class="progress"><span data-rail-bar style="width:0%"></span></div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </article>
+    </>
+  )}
+</App>
+
+<script>
+  import "~/scripts/learn/player";
+</script>

@@ -1,4 +1,189 @@
 ---
 import Base from "~/layouts/Base.astro";
+import Motif from "~/components/marketing/Motif.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import "~/styles/marketing.css";
+import { COURSE, MODULES, contentStats } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+const s = await getSettings();
+const stats = await contentStats();
+const cur = s.pricing.currency;
+const cert = fmtMoney(s.pricing.certificationPence, cur);
+const monthly = fmtMoney(s.pricing.monthlyPence, cur);
+const annual = fmtMoney(s.pricing.annualPence, cur);
+const stageHours = (ids: string[]) => Math.round(MODULES.filter((m) => ids.includes(m.id)).reduce((a, m) => a + m.estimatedMinutes, 0) / 60);
+
+const figures = [
+  [stats.modules, "modules"],
+  [stats.lessons, "lessons"],
+  [stats.hours, "hours of study"],
+  [stats.simulations, "law-firm simulations"],
+  [stats.activities, "interactive activities"],
+  [stats.questions, "assessment-bank questions"],
+] as const;
 ---
-<Base title="Academy of Legal Assistants"><section class="section wrap"><h1>Placeholder</h1></section></Base>
+<Base
+  title="Academy of Legal Assistants — certification for legal assistants in England and Wales"
+  description="Practical education, a rigorous certification and public verification for legal assistants, legal secretaries, paralegals and virtual assistants who support solicitors in England and Wales."
+>
+  <section class="mk-hero" aria-labelledby="hero-h">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">{COURSE.designation}</p>
+        <h1 id="hero-h">{s.site.heroHeadline}</h1>
+        <p class="lede">{s.site.heroSub}</p>
+        <div class="btn-row mt-2">
+          <a class="btn btn-lg" href="/register"><span class="arrow">Start free</span></a>
+          <a class="btn btn-outline btn-lg" href="/qualification">About the qualification</a>
+        </div>
+        <p class="mk-hero-note">Free account with preview lessons. Certification {cert}, paid once. ALA certification is a private professional credential: it is not a regulated qualification and does not confer solicitor or paralegal status.</p>
+      </div>
+      <div class="mk-hero-art"><Motif kind="arches" /></div>
+    </div>
+  </section>
+
+  <section class="section-tight" aria-labelledby="fig-h">
+    <div class="wrap">
+      <h2 id="fig-h" class="sr-only">The programme in figures</h2>
+      <div class="mk-figures">
+        {figures.map(([v, l]) => <div><div class="v">{v}</div><div class="l">{l}</div></div>)}
+      </div>
+      <p class="mk-figures-note">Counted from the programme as it is published today.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="who-h">For the people who keep legal work moving.</h2>
+        <p>Solicitors depend on the people around them: those who open files, keep diaries, prepare documents, chase deadlines, answer clients and protect confidential information. The Academy sets a clear, assessable standard for that work.</p>
+      </div>
+      <ol class="mk-rows">
+        <li><span class="n">i.</span><h3>Legal assistants and legal secretaries</h3><p>Formalise what you already do well, close the gaps, and hold a credential an employer can check in seconds.</p></li>
+        <li><span class="n">ii.</span><h3>Paralegals and those moving into law</h3><p>Learn how firms actually run — matters, diaries, billing, onboarding and compliance — across the main practice areas of England and Wales.</p></li>
+        <li><span class="n">iii.</span><h3>Virtual and remote legal assistants</h3><p>Show firms that you understand confidentiality, information security and supervision when you work outside the office.</p></li>
+        <li><span class="n">iv.</span><h3>Law firms and hiring managers</h3><p>Search the directory, check a credential against the public register, and see whether a holder's verification is current.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="how-h">A programme in six stages.</h2>
+        <p>Twenty modules move from the structure of the profession to integrated, multi-matter practice. Every lesson is interactive, and competence is demonstrated in realistic simulated law firms — not just recalled in a quiz.</p>
+      </div>
+      <ol class="mk-rows">
+        {COURSE.stages.map((st, i) => (
+          <li>
+            <span class="n">{String(i + 1).padStart(2, "0")}</span>
+            <h3><a href={`/curriculum#stage-${st.id}`} style="color:inherit;text-decoration:none">{st.title}</a></h3>
+            <p>
+              {st.modules.map((id) => MODULES.find((m) => m.id === id)?.title).filter(Boolean).join(" · ")}
+              <br /><span class="small muted">{st.modules.length} {st.modules.length === 1 ? "module" : "modules"} · about {stageHours(st.modules)} hours</span>
+            </p>
+          </li>
+        ))}
+      </ol>
+      <div class="btn-row mt-2">
+        <a class="btn btn-outline" href="/curriculum"><span class="arrow">Read the full curriculum</span></a>
+        <a class="btn btn-ghost" href="/learning-experience">Try a sample exercise</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="std-h">
+    <div class="wrap split split-top">
+      <div>
+        <p class="eyebrow">The standard</p>
+        <h2 id="std-h">Assessed on what you can do, not what you can recall.</h2>
+        <p>Certification requires a pass in every graded module assessment, a pass in each certification simulation — where you work through a realistic inbox, diary, documents and task list at a fictional firm — and a pass in a final examination of around {s.assessment.examQuestionCount} questions.</p>
+        <p>Results come with a competency report, so you know exactly where you are strong and what to revise.</p>
+        <a class="btn btn-outline mt-1" href="/assessment"><span class="arrow">How assessment works</span></a>
+      </div>
+      <div class="mk-statement">
+        <p>Learners are taught to support solicitors — to prepare, organise, check and escalate — not to give legal advice. That boundary runs through every module, and through the Academy's code of conduct.</p>
+        <p class="small" style="font-family:var(--sans);font-size:0.9rem;color:var(--muted)"><a href="/code-of-conduct">Read the code of conduct</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white rule-top" aria-labelledby="tiers-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="tiers-h">Three ways to take part.</h2>
+        <p>Start without paying. Certify once. Keep your verification current if you want employers to see that your knowledge has been checked this year.</p>
+      </div>
+      <div class="mk-tiers">
+        <div class="mk-tier">
+          <span class="tier-n">Free account</span>
+          <h3>Explore</h3>
+          <p class="price">{fmtMoney(0, cur)}</p>
+          <ul>
+            <li>Preview lessons from across the programme</li>
+            <li>Basic directory listing (name and experience)</li>
+            <li>Enquiries routed through the platform</li>
+          </ul>
+          <a class="btn btn-outline" href="/register">Create a free account</a>
+        </div>
+        <div class="mk-tier mk-tier-feature">
+          <span class="tier-n">Certification</span>
+          <h3>Certified Legal Assistant</h3>
+          <p class="price">{cert} <small>one-off</small></p>
+          <ul>
+            <li>The full programme: every lesson, activity and simulation</li>
+            <li>Graded module assessments and the final examination</li>
+            <li>Certificate, credential ID and public verification page</li>
+            <li>Full directory profile</li>
+          </ul>
+          <a class="btn btn-gold" href="/checkout/enrol">Enrol</a>
+        </div>
+        <div class="mk-tier">
+          <span class="tier-n">For certified holders</span>
+          <h3>Active Verification</h3>
+          <p class="price">{monthly} <small>a month, or {annual} a year</small></p>
+          <ul>
+            <li>Annual revalidation of your knowledge</li>
+            <li>Active Verification badge and revalidation date</li>
+            <li>Priority placement in the directory</li>
+          </ul>
+          <a class="btn btn-outline" href="/membership">About Active Verification</a>
+        </div>
+      </div>
+      <p class="mk-aside-note">Full details on the <a href="/pricing">pricing page</a>. Cancellation rights are set out in our <a href="/refunds">refunds and cancellation policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="firms-h">
+    <div class="wrap split">
+      <div>
+        <p class="eyebrow">For law firms</p>
+        <h2 id="firms-h">Check a credential before you rely on it.</h2>
+        <p>Every certificate carries a unique credential ID and a public verification page. Enter the ID — or scan the QR code on the certificate — to see whether it is valid, when it was issued, and whether the holder's Active Verification is current.</p>
+        <p>The directory lets you find certified legal assistants by location, practice area and availability. Contact details are never published: enquiries are routed through the platform.</p>
+        <div class="btn-row mt-1">
+          <a class="btn" href="/verify">Verify a certificate</a>
+          <a class="btn btn-outline" href="/directory">Search the directory</a>
+        </div>
+      </div>
+      <figure class="mk-cred" style="margin:0">
+        <div class="cr-top">
+          <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30.5" fill="#14261F"/><g fill="none" stroke="#F3E6C0" stroke-width="2.4"><path d="M19 43V27a13 13 0 0 1 26 0v16"/><path d="M25.5 43V28.5a6.5 6.5 0 0 1 13 0V43"/><path d="M15 43h34"/></g><path d="M18 47.5h28" stroke="#B5933F" stroke-width="1.6"/></svg>
+          <div><small>Credential verification</small>{COURSE.designation}</div>
+        </div>
+        <dl>
+          <dt>Holder</dt><dd>[Holder's name]</dd>
+          <dt>Credential ID</dt><dd class="mono">ALA-YYYY-XXXX-XXXX</dd>
+          <dt>Status</dt><dd class="ok">Valid</dd>
+          <dt>Issued</dt><dd>[Date of issue]</dd>
+          <dt>Active Verification</dt><dd>Current until [date]</dd>
+        </dl>
+        <figcaption class="illus">Illustration of the information shown on a public verification page.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <ClosingCta />
+</Base>

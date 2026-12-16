@@ -1,0 +1,66 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { searchUsers, num } from "~/lib/server/admin";
+import { fmtShort } from "~/lib/server/time";
+
+const u = pageAdmin(Astro);
+if (u instanceof Response) return u;
+const sp = Astro.url.searchParams;
+const f = {
+  q: (sp.get("q") ?? "").trim().slice(0, 120),
+  role: sp.get("role") ?? "",
+  status: sp.get("status") ?? "",
+  enrolled: sp.get("enrolled") ?? "",
+  certified: sp.get("certified") ?? "",
+  active: sp.get("active") ?? "",
+  page: Math.max(1, Number(sp.get("page")) || 1),
+};
+const r = await searchUsers(f);
+const qs = (page: number) => { const p = new URLSearchParams(sp); p.set("page", String(page)); return `?${p}`; };
+const exportQs = new URLSearchParams(sp); exportQs.delete("page");
+const yn = (name: string, label: string, val: string) => ({ name, label, val });
+const tri = [yn("enrolled", "Enrolled", f.enrolled), yn("certified", "Certified", f.certified), yn("active", "Active verified", f.active)];
+---
+<Admin title="Users">
+  <div class="ad-head">
+    <div><h1>Users</h1><p>{num(r.total)} matching account{r.total === 1 ? "" : "s"}.</p></div>
+    <a class="btn btn-outline btn-sm" href={`/api/admin/export/users?${exportQs}`}>Export CSV</a>
+  </div>
+  <form class="ad-filters" method="get" role="search">
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={f.q} placeholder="Name, email or user id" /></div>
+    <div class="f"><label for="role">Role</label><select id="role" name="role"><option value="">Any</option>{["user", "admin"].map((v) => <option value={v} selected={f.role === v}>{v}</option>)}</select></div>
+    <div class="f"><label for="status">Status</label><select id="status" name="status"><option value="">Any</option>{["active", "suspended", "deleted"].map((v) => <option value={v} selected={f.status === v}>{v}</option>)}</select></div>
+    {tri.map((t) => (
+      <div class="f"><label for={t.name}>{t.label}</label><select id={t.name} name={t.name}><option value="">Any</option><option value="yes" selected={t.val === "yes"}>Yes</option><option value="no" selected={t.val === "no"}>No</option></select></div>
+    ))}
+    <button class="btn btn-sm" type="submit">Filter</button>
+    <a class="btn btn-ghost btn-sm" href="/admin/users">Reset</a>
+  </form>
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Enrolment</th><th>Certificate</th><th>Tier</th><th>Registered</th><th>Last sign-in</th></tr></thead>
+      <tbody>
+        {r.rows.map((x) => (
+          <tr class={x.status !== "active" ? "dim" : ""}>
+            <td><a href={`/admin/users/${x.id}`}>{x.name}</a></td>
+            <td class="clip">{x.email}</td>
+            <td>{x.role === "admin" ? <span class="tag tag-gold">admin</span> : "user"}</td>
+            <td>{x.status === "active" ? <span class="tag tag-ok">active</span> : <span class="tag tag-bad">{x.status}</span>}</td>
+            <td>{x.enr ? <span class={`tag ${x.enr === "active" ? "" : "tag-muted"}`}>{x.enr}</span> : <span class="muted">—</span>}</td>
+            <td>{x.cert ? <span class={`tag ${x.cert === "valid" ? "tag-ok" : "tag-bad"}`}>{x.cert}</span> : <span class="muted">—</span>}</td>
+            <td>{x.tier ?? "—"}</td>
+            <td class="nowrap">{fmtShort(x.created_at)}</td>
+            <td class="nowrap">{fmtShort(x.last_login_at)}</td>
+          </tr>
+        ))}
+        {!r.rows.length && <tr><td colspan="9" class="ad-empty">No users match these filters.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+  <div class="ad-pager">
+    {r.page > 1 && <a class="btn btn-outline btn-xs" href={qs(r.page - 1)}>Previous</a>}
+    <span class="muted">Page {r.page} of {r.pages}</span>
+    {r.page < r.pages && <a class="btn btn-outline btn-xs" href={qs(r.page + 1)}>Next</a>}
+  </div>
+</Admin>

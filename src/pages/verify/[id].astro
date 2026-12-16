@@ -1,0 +1,123 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { getCertificate, qrSvg, verifyUrl, CREDENTIAL_RE } from "~/lib/server/certification";
+import { first } from "~/lib/server/db";
+import { getMemberStatus } from "~/lib/server/status";
+import { revalidationHistory } from "~/lib/server/revalidation";
+import { limitByIp } from "~/lib/server/security";
+import { COURSE } from "~/lib/content";
+import { fmtDate } from "~/lib/server/time";
+
+const id = String(Astro.params.id ?? "").toUpperCase();
+if (Astro.params.id !== id && CREDENTIAL_RE.test(id)) return Astro.redirect(`/verify/${id}`, 301);
+const cert = CREDENTIAL_RE.test(id) ? await getCertificate(id) : null;
+if (!cert) {
+  // Slow down enumeration of identifiers.
+  if (!(await limitByIp(Astro.request, "verify-miss", 30, 3600))) return new Response("Too many requests", { status: 429 });
+  Astro.response.status = 404;
+}
+const holder = cert ? await first<{ status: string }>("SELECT status FROM users WHERE id = ?", cert.user_id) : null;
+const prof = cert ? await first<{ show_name_on_verification: number; slug: string; listed: number; hidden_by_admin: number }>("SELECT show_name_on_verification, slug, listed, hidden_by_admin FROM profiles WHERE user_id = ?", cert.user_id) : null;
+const st = cert ? await getMemberStatus(cert.user_id) : null;
+const revoked = cert?.status === "revoked";
+const suspended = !!cert && !revoked && holder?.status !== "active";
+const valid = !!cert && !revoked && !suspended;
+const active = valid && !!st?.activeVerified;
+const history = valid ? await revalidationHistory(cert!.user_id) : [];
+const ver = valid ? await first<{ valid_from: number | null }>("SELECT valid_from FROM verifications WHERE user_id = ?", cert!.user_id) : null;
+const showName = prof ? prof.show_name_on_verification === 1 : true;
+const name = cert ? (showName ? cert.holder_name : cert.holder_name.split(/\s+/).filter(Boolean).map((w) => w[0]!.toUpperCase() + ".").join(" ")) : "";
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const url = cert ? verifyUrl(cert.credential_id) : "";
+const profileUrl = valid && prof && prof.listed && !prof.hidden_by_admin ? `/directory/${prof.slug}` : null;
+const ld = valid
+  ? {
+      "@context": "https://schema.org",
+      "@type": "EducationalOccupationalCredential",
+      name: COURSE.designation,
+      identifier: cert!.credential_id,
+      credentialCategory: "certificate",
+      url,
+      dateCreated: new Date(cert!.issued_at).toISOString().slice(0, 10),
+      ...(active && st?.verificationValidUntil ? { validUntil: new Date(st.verificationValidUntil).toISOString().slice(0, 10) } : {}),
+      educationalLevel: "Professional",
+      competencyRequired: "Successful completion of the ALA Certified Legal Assistant programme assessments and final examination",
+      recognizedBy: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+      ...(showName ? { about: { "@type": "Person", name: cert!.holder_name } } : {}),
+    }
+  : undefined;
+const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" : active ? "active" : "certified";
+---
+<Base title={cert ? `Verify credential ${cert.credential_id}` : "Credential not found"} description={valid ? `Verification of ${COURSE.designation} credential ${cert!.credential_id}.` : "Academy of Legal Assistants credential verification."} noindex={!valid} jsonld={ld}>
+  <section class="section-tight">
+    <div class="wrap verify-wrap">
+      <p class="breadcrumb"><a href="/verify">Verify a certificate</a> / {cert ? cert.credential_id : id}</p>
+      <article class={`verify-card verify-${state}`} data-state={state}>
+        <header class="verify-banner">
+          <span class="verify-icon" aria-hidden="true">{valid ? "✓" : "!"}</span>
+          <div>
+            <p class="verify-kicker">Academy of Legal Assistants · Credential verification</p>
+            <h1 class="verify-headline">
+              {state === "missing" && "No credential found"}
+              {state === "revoked" && "This certificate has been revoked"}
+              {state === "suspended" && "This certificate is currently suspended"}
+              {state === "certified" && "Genuine certificate"}
+              {state === "active" && "Genuine certificate · actively verified"}
+            </h1>
+          </div>
+        </header>
+
+        {!cert ? (
+          <div class="verify-body">
+            <p>We could not find a certificate with the identifier <strong class="mono">{id}</strong>. Check the identifier for typing errors — it should look like <span class="mono">ALA-2026-XXXX-XXXX</span>.</p>
+            <p class="muted">If a document shows this identifier but it is not found here, it was not issued by the Academy of Legal Assistants. You can report a suspected false certificate through our <a href="/contact">contact page</a>.</p>
+            <a class="btn btn-outline" href="/verify">Try another identifier</a>
+          </div>
+        ) : (
+          <div class="verify-body">
+            <dl class="verify-facts">
+              <div><dt>Holder</dt><dd class="verify-name">{name}{!showName && <span class="small muted"> (name withheld at the holder's request)</span>}</dd></div>
+              <div><dt>Credential</dt><dd>{COURSE.designation}</dd></div>
+              <div><dt>Credential identifier</dt><dd class="mono">{cert.credential_id}</dd></div>
+              <div><dt>Date of issue</dt><dd>{fmtDate(cert.issued_at)}</dd></div>
+              <div><dt>Certification status</dt><dd>
+                {revoked ? <span class="tag tag-bad">Revoked</span> : suspended ? <span class="tag tag-bad">Suspended</span> : <span class="tag tag-ok">Valid</span>}
+              </dd></div>
+              <div><dt>Active verification</dt><dd>
+                {!valid ? <span class="tag tag-muted">Not applicable</span>
+                  : active ? <><span class="tag tag-gold">Current</span> <span>valid until <strong>{fmtDate(st!.verificationValidUntil)}</strong></span></>
+                  : st?.verificationValidUntil ? <><span class="tag tag-muted">Lapsed</span> <span class="small muted">last valid until {fmtDate(st.verificationValidUntil)}</span></>
+                  : <span class="tag tag-muted">Not held</span>}
+              </dd></div>
+            </dl>
+            {revoked && <p class="notice notice-bad">This certificate was revoked by the Academy and must not be relied upon. The holder is no longer entitled to use the designation.</p>}
+            {suspended && <p class="notice notice-warn">The Academy has suspended this holder's account. The certificate should not be relied upon until it is reinstated.</p>}
+            {valid && !active && <p class="small muted">Certification does not expire. Active verification is an optional annual membership that confirms the holder has kept their knowledge current through revalidation.</p>}
+
+            {valid && (history.length > 0 || ver?.valid_from) && (
+              <section class="verify-history">
+                <h2 class="h4">Verification history</h2>
+                <ol>
+                  {history.map((h) => <li><span>Revalidated {fmtDate(h.completed_at)}</span><span class="muted">verified until {fmtDate(h.valid_until)}</span></li>)}
+                  {ver?.valid_from && <li><span>Active verification began {fmtDate(ver.valid_from)}</span><span class="muted">initial twelve-month period</span></li>}
+                </ol>
+              </section>
+            )}
+
+            <div class="verify-foot">
+              <div class="verify-qr" set:html={qrSvg(url, 120)} />
+              <div class="small">
+                <p class="mb-0">Permanent verification link:</p>
+                <p class="mono verify-url">{url.replace(/^https?:\/\//, "")}</p>
+                {profileUrl && <p class="mb-0"><a href={profileUrl}>View directory profile</a></p>}
+                <p class="muted mt-1 mb-0">Checked {fmtDate(Date.now())}. This page always shows the live status.</p>
+              </div>
+            </div>
+          </div>
+        )}
+      </article>
+      <p class="small muted verify-disclaimer">ALA certification confirms successful completion of the Academy's programme and assessment. It is a private professional credential, not a regulated legal qualification, and does not confer solicitor status or authorise reserved legal activities.</p>
+    </div>
+  </section>
+</Base>

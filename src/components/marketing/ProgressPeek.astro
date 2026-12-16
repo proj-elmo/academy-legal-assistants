@@ -1,0 +1,44 @@
+---
+/** Illustrative "screenshots in HTML" of the XP, streak and pathway concepts. Sample values only. */
+import { LEVELS } from "~/lib/server/learning";
+import { MODULES } from "~/lib/content";
+
+const sampleXp = 2140;
+let lvl = LEVELS[0];
+for (const l of LEVELS) if (sampleXp >= l.min) lvl = l;
+const next = LEVELS.find((l) => l.min > sampleXp);
+const prog = next ? (sampleXp - lvl.min) / (next.min - lvl.min) : 1;
+const week = [
+  ["M", "on"], ["T", "on"], ["W", "fz"], ["T", "on"], ["F", "on"], ["S", ""], ["S", ""],
+];
+const path = MODULES.slice(6, 11).map((m, i) => ({ n: m.number, title: m.title, state: i < 2 ? "done" : i === 2 ? "now" : "lock" }));
+---
+<div class="pp" role="group" aria-label="Illustrations of progress features, using sample values">
+  <div class="pp-card">
+    <span class="cap">Experience points</span>
+    <div class="pp-xp">{sampleXp.toLocaleString("en-GB")}<small>XP</small></div>
+    <p class="pp-lvl">Level {lvl.id} · <strong>{lvl.title}</strong></p>
+    <div class="progress progress-gold" role="img" aria-label={`${Math.round(prog * 100)}% of the way to the next level`}><span style={`width:${Math.round(prog * 100)}%`}></span></div>
+    {next && <p class="small muted" style="margin:0.5rem 0 0">{(next.min - sampleXp).toLocaleString("en-GB")} XP to {next.title}</p>}
+    <p class="pp-illus">Sample values for illustration.</p>
+  </div>
+  <div class="pp-card">
+    <span class="cap">Study streak</span>
+    <div class="pp-xp">9<small>days</small></div>
+    <p class="pp-lvl">Weekly goal: 4 of 4 days met</p>
+    <div class="pp-week" role="img" aria-label="A week with four study days and one protected by a streak freeze">
+      {week.map(([d, c]) => <span class={c}>{d}</span>)}
+    </div>
+    <p class="small muted" style="margin:0.6rem 0 0">Gold: a missed day covered by a streak freeze.</p>
+    <p class="pp-illus">Sample values for illustration.</p>
+  </div>
+  <div class="pp-card">
+    <span class="cap">Your pathway</span>
+    <ol class="pp-path">
+      {path.map((p) => (
+        <li class={p.state}><i aria-hidden="true"></i>{p.n}. {p.title}<span>{p.state === "done" ? "Passed" : p.state === "now" ? "In progress" : "Locked"}</span></li>
+      ))}
+    </ol>
+    <p class="pp-illus">Sample values for illustration.</p>
+  </div>
+</div>

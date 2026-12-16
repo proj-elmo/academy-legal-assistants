@@ -1,0 +1,28 @@
+---
+import type { DiagramNode } from "~/lib/content/types";
+import Node from "./Node.astro";
+interface Props { nodes: DiagramNode[]; did: string; axes?: { x: string[]; y: string[] } }
+const { nodes, did, axes } = Astro.props;
+const x = axes?.x ?? ["", ""];
+const y = axes?.y ?? ["", ""];
+const quads = [
+  { g: "q1", name: `${x[0]} · ${y[1]}` },
+  { g: "q2", name: `${x[1]} · ${y[1]}` },
+  { g: "q3", name: `${x[0]} · ${y[0]}` },
+  { g: "q4", name: `${x[1]} · ${y[0]}` },
+];
+---
+<div class="dg-matrix">
+  <div class="dg-yaxis" aria-hidden="true"><span>{y[1]}</span><span class="dg-axis-arrow">↑</span><span>{y[0]}</span></div>
+  <ul class="dg-quads" aria-label="Quadrants">
+    {quads.map((q) => (
+      <li class={`dg-quad dg-${q.g}`}>
+        <span class="dg-quad-name">{q.name}</span>
+        <div class="dg-quad-nodes">
+          {nodes.filter((n) => n.group === q.g).map((node) => <Node node={node} did={did} />)}
+        </div>
+      </li>
+    ))}
+  </ul>
+  <div class="dg-xaxis" aria-hidden="true"><span>{x[0]}</span><span class="dg-axis-arrow">→</span><span>{x[1]}</span></div>
+</div>

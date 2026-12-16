@@ -1,0 +1,125 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import "~/styles/marketing.css";
+import { COURSE, MODULES, COMPETENCIES, competencyLabel, contentStats, lessonIndex } from "~/lib/content";
+
+const idx = await lessonIndex();
+const stats = await contentStats();
+const hrs = (min: number) => {
+  const h = min / 60;
+  return h < 1 ? `${min} min` : `${(Math.round(h * 2) / 2).toString()} hours`;
+};
+const modulesIn = (ids: string[]) => ids.map((id) => MODULES.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m);
+const previewCount = [...idx.values()].filter((l) => l.preview).length;
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: COURSE.title,
+  description: COURSE.summary,
+  url: site + "/curriculum",
+  provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+  inLanguage: "en-GB",
+  numberOfCredits: undefined,
+  syllabusSections: MODULES.map((m) => ({ "@type": "Syllabus", name: `Module ${m.number}: ${m.title}`, description: m.summary, timeRequired: `PT${m.estimatedMinutes}M` })),
+};
+---
+<Base
+  title="Curriculum — ALA Certified Legal Assistant"
+  description={`The full ALA Certified Legal Assistant curriculum: ${stats.modules} modules and ${stats.lessons} lessons across six stages, from the legal profession to practice areas, technology and integrated practice.`}
+  jsonld={jsonld}
+>
+  <PageHead
+    eyebrow="Curriculum"
+    title="Twenty modules, from first principles to integrated practice."
+    lede={`${stats.lessons} interactive lessons, ${stats.simulations} law-firm simulations and roughly ${stats.hours} hours of study, arranged in six stages. Each module ends with a graded assessment.`}
+    crumbs={[["/qualification", "Qualification"], ["", "Curriculum"]]}
+    motif="steps"
+  >
+    <p class="mk-head-meta">
+      <span>Jurisdiction <strong>{COURSE.jurisdiction}</strong></span>
+      <span>Version <strong>{COURSE.version}</strong></span>
+      <span><strong>{previewCount}</strong> preview lessons free to try</span>
+    </p>
+  </PageHead>
+
+  <div class="wrap section-tight" style="padding-bottom:0">
+    <nav aria-label="Stages">
+      <ul class="mk-jump">
+        {COURSE.stages.map((st, i) => <li><a href={`#stage-${st.id}`}>{i + 1}. {st.title}</a></li>)}
+        <li><a href="#competencies">Competency framework</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap" style="padding-bottom:clamp(3rem,7vw,5rem)">
+    {COURSE.stages.map((st, i) => {
+      const mods = modulesIn(st.modules);
+      const mins = mods.reduce((a, m) => a + m.estimatedMinutes, 0);
+      return (
+        <section class="mk-stage" aria-labelledby={`stage-${st.id}`}>
+          <div class="mk-stage-head" id={`stage-${st.id}`}>
+            <span class="stage-n">Stage {i + 1}</span>
+            <h2>{st.title}</h2>
+            <span class="meta">{mods.length} {mods.length === 1 ? "module" : "modules"} · about {hrs(mins)}</span>
+          </div>
+          {mods.map((m) => (
+            <article class="mk-module" id={m.slug} aria-labelledby={`${m.slug}-h`}>
+              <div class="mnum" aria-hidden="true">{String(m.number).padStart(2, "0")}</div>
+              <div>
+                <h3 id={`${m.slug}-h`}><span class="sr-only">Module {m.number}: </span><a href={`#${m.slug}`}>{m.title}</a></h3>
+                <p class="summary">{m.summary}</p>
+                <div class="mmeta">
+                  <span class="tag tag-outline">{m.lessons.length} lessons</span>
+                  <span class="tag tag-outline">about {hrs(m.estimatedMinutes)}</span>
+                  {m.competencies.slice(0, 4).map((c) => <span class="tag">{competencyLabel(c)}</span>)}
+                  {m.competencies.length > 4 && <span class="tag tag-muted">+{m.competencies.length - 4} more</span>}
+                </div>
+                <details>
+                  <summary>Learning outcomes</summary>
+                  <ul>{m.outcomes.map((o) => <li>{o}</li>)}</ul>
+                </details>
+              </div>
+              <div>
+                <ol class="mk-lessons" aria-label={`Lessons in module ${m.number}`}>
+                  {m.lessons.map((lid) => {
+                    const l = idx.get(lid);
+                    return <li><span>{l?.title ?? lid}{l?.preview && <span class="tag tag-gold">Free preview</span>}</span><span class="mins">{l?.estimatedMinutes ?? "—"} min</span></li>;
+                  })}
+                </ol>
+              </div>
+            </article>
+          ))}
+        </section>
+      );
+    })}
+  </div>
+
+  <section class="section bg-paper rule-top" aria-labelledby="competencies">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="competencies">The competency framework.</h2>
+        <p>Every lesson, question and simulation task is mapped to one of {COMPETENCIES.length} competencies. Assessment results are reported against the same framework, so revision is targeted.</p>
+      </div>
+      <div class="mk-sched-wrap">
+        <table class="mk-sched stack-sm">
+          <thead><tr><th scope="col">Competency</th><th scope="col">Group</th><th scope="col">Taught in modules</th></tr></thead>
+          <tbody>
+            {COMPETENCIES.map((c) => (
+              <tr>
+                <th scope="row">{c.label}</th>
+                <td>{c.group}</td>
+                <td>{MODULES.filter((m) => m.competencies.includes(c.id)).map((m) => <a href={`#${m.slug}`} style="margin-right:0.45rem">{m.number}</a>)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mk-aside-note">Content reflects the law and practice of England and Wales as at the module's review date. Learners are taught to support solicitors and to escalate — not to give legal advice.</p>
+    </div>
+  </section>
+
+  <ClosingCta title="Try the preview lessons first." />
+</Base>

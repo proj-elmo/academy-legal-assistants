@@ -1,0 +1,22 @@
+---
+import type { Flashcard } from "~/lib/content/types";
+interface Props { cards: Flashcard[]; moduleId: string }
+const { cards, moduleId } = Astro.props;
+---
+<section class="fc-block" aria-label="Flashcards">
+  <div class="fc-head">
+    <span class="fc-kicker">Flashcards</span>
+    <a class="small" href={`/flashcards?module=${moduleId}`}>Review all in the flashcard deck <span class="arrow"></span></a>
+  </div>
+  <ul class="fc-grid">
+    {cards.map((c) => (
+      <li>
+        <button type="button" class="fc-card" data-fc aria-pressed="false">
+          <span class="fc-face fc-front"><span class="fc-side">Prompt</span>{c.front}</span>
+          <span class="fc-face fc-back" hidden><span class="fc-side">Answer</span>{c.back}</span>
+          <span class="fc-turn" aria-hidden="true">Turn over</span>
+        </button>
+      </li>
+    ))}
+  </ul>
+</section>

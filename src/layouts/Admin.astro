@@ -1,0 +1,92 @@
+---
+import "~/styles/global.css";
+import "~/styles/admin.css";
+import Emblem from "~/components/Emblem.astro";
+import { takeFlash } from "~/lib/web/http";
+import { getEnv } from "~/lib/server/env";
+import { paymentsMode } from "~/lib/server/payments";
+
+interface Props { title: string; crumbs?: [string, string][] }
+const { title, crumbs = [] } = Astro.props;
+const user = Astro.locals.user!;
+const flash = takeFlash(Astro);
+const path = Astro.url.pathname;
+const groups: [string, [string, string][]][] = [
+  ["Overview", [["/admin", "Overview"], ["/admin/analytics", "Analytics"]]],
+  ["People", [["/admin/users", "Users"], ["/admin/certificates", "Certificates"], ["/admin/enquiries", "Enquiries"], ["/admin/support", "Support"]]],
+  ["Commerce", [["/admin/payments", "Payments"], ["/admin/discounts", "Discount codes"]]],
+  ["Platform", [["/admin/content", "Content"], ["/admin/emails", "Emails"], ["/admin/settings", "Settings"]]],
+  ["Governance", [["/admin/system", "System"], ["/admin/audit", "Audit log"]]],
+];
+const isCurrent = (href: string) => (href === "/admin" ? path === "/admin" || path === "/admin/" : path === href || path.startsWith(href + "/"));
+const env = getEnv();
+const envName = env.ENVIRONMENT || "development";
+const mode = paymentsMode();
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title} · Admin · Academy of Legal Assistants</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#14261F" />
+</head>
+<body class="ad">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="ad-shell">
+    <aside class="ad-side" id="ad-side" aria-label="Administration navigation">
+      <a class="ad-brand" href="/admin"><Emblem size={30} light /><span>ALA <em>Operations</em></span></a>
+      <nav>
+        {groups.map(([label, items]) => (
+          <div class="ad-group">
+            <div class="ad-group-label">{label}</div>
+            {items.map(([href, l]) => <a href={href} aria-current={isCurrent(href) ? "page" : undefined}>{l}</a>)}
+          </div>
+        ))}
+      </nav>
+      <div class="ad-side-foot">
+        <a href="/dashboard">Learner view</a>
+        <form method="post" action="/api/auth/logout"><button class="linklike" type="submit">Sign out</button></form>
+      </div>
+    </aside>
+    <div class="ad-main">
+      <header class="ad-top">
+        <button class="btn btn-ghost btn-sm ad-menu" type="button" aria-controls="ad-side" aria-expanded="false" data-ad-menu>Menu</button>
+        <nav class="ad-crumbs" aria-label="Breadcrumb">
+          <a href="/admin">Admin</a>
+          {crumbs.map(([href, l]) => <><span aria-hidden="true">/</span><a href={href}>{l}</a></>)}
+          <span aria-hidden="true">/</span><span aria-current="page">{title}</span>
+        </nav>
+        <div class="ad-env">
+          <span class={`tag ${envName === "production" ? "tag-bad" : "tag-muted"}`} title="Environment">{envName}</span>
+          <span class={`tag ${mode === "stripe" ? "tag-gold" : "tag-muted"}`} title="Payments mode">payments: {mode}</span>
+          <span class="small muted hide-sm">{user.email}</span>
+        </div>
+      </header>
+      {flash && <div class={`notice notice-${flash.k} ad-flash`} role="status">{flash.m}</div>}
+      <main id="main" class="ad-content">
+        <slot />
+      </main>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var b = document.querySelector("[data-ad-menu]");
+      if (b) b.addEventListener("click", function () {
+        var open = document.body.classList.toggle("ad-side-open");
+        b.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      document.addEventListener("submit", function (e) {
+        var f = e.target;
+        var msg = f && f.getAttribute && f.getAttribute("data-confirm");
+        if (msg && !window.confirm(msg)) e.preventDefault();
+      });
+      document.querySelectorAll("[data-autosubmit]").forEach(function (el) {
+        el.addEventListener("change", function () { el.form && el.form.requestSubmit(); });
+      });
+    })();
+  </script>
+</body>
+</html>

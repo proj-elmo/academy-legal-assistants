@@ -1,0 +1,31 @@
+---
+import type { Activity } from "~/lib/content/types";
+import { competencyLabel } from "~/lib/content";
+import { md, mdInline } from "./markdown";
+interface Props { a: Activity; prev?: { best: number; attempts: number } | null }
+const { a, prev } = Astro.props;
+const labels: Record<string, string> = {
+  match: "Matching", sequence: "Sequencing", prioritise: "Prioritisation", classify: "Classification", "spot-error": "Proofreading",
+  compare: "Document comparison", "fill-blank": "Complete the text", branching: "Scenario", "email-compose": "Email builder", "decision-tree": "Decision tree",
+};
+// Practice content only (never assessment pools). Markdown fields are pre-rendered for the client.
+const payload: Record<string, unknown> = { ...a };
+if (typeof a.brief === "string") payload.briefHtml = md(a.brief as string);
+const data = JSON.stringify(payload).replace(/</g, "\\u003c");
+---
+<section class="act" id={`act-${a.id}`} data-activity={a.id} data-kind={a.kind} aria-labelledby={`act-${a.id}-t`}>
+  <header class="act-head">
+    <div class="act-kicker">
+      <span>Activity · {labels[a.kind] ?? a.kind}</span>
+      {a.timeLimitSeconds && <span class="tag tag-gold">Timed · {Math.round(Number(a.timeLimitSeconds) / 60 * 10) / 10} min</span>}
+      {prev && <span class="tag tag-ok" data-act-prev>Best so far {Math.round(prev.best * 100)}%</span>}
+    </div>
+    <h2 class="act-title" id={`act-${a.id}-t`}>{a.title}</h2>
+    <p class="act-instr"><Fragment set:html={mdInline(a.instructions)} /></p>
+    {a.competency && <p class="act-comp">Competency: {competencyLabel(a.competency)}</p>}
+  </header>
+  <div class="act-mount" data-act-mount>
+    <noscript><p class="notice notice-warn">This interactive activity needs JavaScript.</p></noscript>
+  </div>
+  <script type="application/json" data-act-json set:html={data}></script>
+</section>

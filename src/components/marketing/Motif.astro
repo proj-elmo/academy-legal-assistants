@@ -1,0 +1,115 @@
+---
+/**
+ * Original line illustrations for the public pages. Architectural, ledger and document
+ * motifs that echo the emblem (a double arch over a ledger line). Decorative only.
+ */
+type Kind = "arches" | "ledger" | "document" | "steps" | "seal" | "folio" | "colonnade";
+interface Props { kind: Kind; class?: string; title?: string }
+const { kind, class: cls = "" } = Astro.props;
+const G = "#B5933F";
+---
+<svg class={cls} viewBox={kind === "colonnade" ? "0 0 520 300" : "0 0 320 320"} fill="none" aria-hidden="true" focusable="false" stroke="currentColor" stroke-width="1.25">
+  {kind === "arches" && (
+    <g>
+      <rect x="20" y="20" width="280" height="280" stroke-opacity="0.18" />
+      <g stroke-opacity="0.9">
+        <path d="M70 250V150a90 90 0 0 1 180 0v100" stroke-width="2" />
+        <path d="M100 250V156a60 60 0 0 1 120 0v94" stroke-width="2" />
+        <path d="M130 250v-88a30 30 0 0 1 60 0v88" stroke-opacity="0.45" />
+      </g>
+      <path d="M40 250h240" stroke-width="2.5" />
+      <path d="M58 266h204" stroke={G} stroke-width="1.75" />
+      <path d="M76 280h168" stroke-opacity="0.3" />
+      <circle cx="160" cy="48" r="3.5" fill={G} stroke="none" />
+      <path d="M160 60v10" stroke={G} />
+      {Array.from({ length: 9 }, (_, i) => <path d={`M${40 + i * 30} 250v-6`} stroke-opacity="0.35" />)}
+    </g>
+  )}
+  {kind === "colonnade" && (
+    <g>
+      <path d="M10 250h500" stroke-width="2.25" />
+      <path d="M30 266h460" stroke={G} stroke-width="1.5" />
+      <path d="M60 280h400" stroke-opacity="0.28" />
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g transform={`translate(${30 + i * 92} 0)`}>
+          <path d="M8 250V128a38 38 0 0 1 76 0v122" stroke-width={i === 2 ? 2 : 1.25} stroke-opacity={i === 2 ? 1 : 0.55} />
+          <path d="M22 250V132a24 24 0 0 1 48 0v118" stroke-opacity={i === 2 ? 0.9 : 0.3} />
+        </g>
+      ))}
+      <path d="M30 78h460" stroke-opacity="0.35" />
+      <path d="M60 66h400" stroke-opacity="0.18" />
+      <circle cx="260" cy="46" r="4" fill={G} stroke="none" />
+    </g>
+  )}
+  {kind === "ledger" && (
+    <g>
+      <rect x="54" y="30" width="212" height="262" stroke-opacity="0.85" />
+      <path d="M86 30v262" stroke={G} />
+      <path d="M216 30v262" stroke-opacity="0.35" />
+      <path d="M236 30v262" stroke-opacity="0.35" />
+      {Array.from({ length: 11 }, (_, i) => <path d={`M54 ${70 + i * 20}h212`} stroke-opacity={i === 0 ? 0.9 : 0.25} />)}
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => <path d={`M96 ${84 + i * 20}h${[90, 70, 104, 56, 84, 96, 62, 100, 74, 88][i]}`} stroke-opacity="0.55" />)}
+      {[0, 2, 3, 5, 7, 9].map((i) => <path d={`M221 ${84 + i * 20}h10`} stroke={G} stroke-width="1.5" />)}
+      <path d="M70 48h80" stroke-width="2" />
+      <circle cx="244" cy="48" r="6" stroke={G} />
+    </g>
+  )}
+  {kind === "document" && (
+    <g>
+      <path d="M96 44h120l40 40v196H96z" stroke-opacity="0.3" transform="translate(-18 14)" />
+      <path d="M96 44h120l40 40v196H96z" stroke-width="1.75" />
+      <path d="M216 44v40h40" />
+      {Array.from({ length: 8 }, (_, i) => <path d={`M118 ${108 + i * 16}h${i % 3 === 2 ? 70 : 116}`} stroke-opacity="0.45" />)}
+      <path d="M118 92h70" stroke-width="2" />
+      <circle cx="210" cy="246" r="20" stroke={G} />
+      <circle cx="210" cy="246" r="14" stroke={G} stroke-opacity="0.6" />
+      <path d="M201 250v-6a9 9 0 0 1 18 0v6M198 250h24" stroke={G} />
+      <path d="M118 246h52" stroke-opacity="0.6" />
+    </g>
+  )}
+  {kind === "steps" && (
+    <g>
+      {[0, 1, 2, 3, 4, 5].map((i) => (
+        <g>
+          <path d={`M${40 + i * 42} ${270 - i * 34}h42`} stroke-width="1.75" stroke-opacity={0.45 + i * 0.1} />
+          <path d={`M${40 + i * 42} ${270 - i * 34}v${34 + i * 0}`} stroke-opacity="0.25" />
+          <circle cx={61 + i * 42} cy={258 - i * 34} r="3" fill={i === 5 ? G : "none"} stroke={i === 5 ? "none" : "currentColor"} stroke-opacity="0.6" />
+        </g>
+      ))}
+      <path d="M40 304h252" stroke-width="2" />
+      <path d="M250 66V40a21 21 0 0 1 42 0v26" stroke={G} stroke-width="1.75" />
+      <path d="M260 66V42a11 11 0 0 1 22 0v24" stroke={G} />
+      <path d="M244 66h54" stroke={G} stroke-width="1.75" />
+    </g>
+  )}
+  {kind === "seal" && (
+    <g>
+      <circle cx="160" cy="160" r="118" stroke-opacity="0.9" stroke-width="1.75" />
+      <circle cx="160" cy="160" r="106" stroke={G} />
+      <circle cx="160" cy="160" r="70" stroke-opacity="0.35" />
+      {Array.from({ length: 48 }, (_, i) => {
+        const a = (i / 48) * Math.PI * 2;
+        const r1 = 108, r2 = i % 4 === 0 ? 118 : 113;
+        return <path d={`M${160 + Math.cos(a) * r1} ${160 + Math.sin(a) * r1}L${160 + Math.cos(a) * r2} ${160 + Math.sin(a) * r2}`} stroke-opacity="0.4" />;
+      })}
+      <path d="M126 190v-38a34 34 0 0 1 68 0v38" stroke-width="2.25" />
+      <path d="M142 190v-34a18 18 0 0 1 36 0v34" stroke-width="2.25" />
+      <path d="M114 190h92" stroke-width="2.5" />
+      <path d="M124 202h72" stroke={G} stroke-width="1.75" />
+      <circle cx="160" cy="108" r="3" fill={G} stroke="none" />
+    </g>
+  )}
+  {kind === "folio" && (
+    <g>
+      <rect x="62" y="70" width="196" height="200" rx="2" stroke-width="1.75" />
+      <path d="M62 104h196" stroke-opacity="0.4" />
+      <path d="M62 70l28-26h80l14 26" stroke-opacity="0.7" />
+      <rect x="140" y="160" width="40" height="44" rx="2" stroke={G} stroke-width="1.5" />
+      <path d="M148 160v-12a12 12 0 0 1 24 0v12" stroke={G} stroke-width="1.5" />
+      <circle cx="160" cy="180" r="4" stroke={G} />
+      <path d="M160 184v8" stroke={G} />
+      <path d="M84 240h152M84 252h108" stroke-opacity="0.35" />
+      <path d="M84 88h60" stroke-width="2" />
+    </g>
+  )}
+</svg>

@@ -1,0 +1,122 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/assess.css";
+import { pageUser } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { examEligibility } from "~/lib/server/assessment";
+import { getMemberStatus } from "~/lib/server/status";
+import { fmtDate, fmtDateTime } from "~/lib/server/time";
+import { MODULES } from "~/lib/content";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const s = await getSettings();
+const st = await getMemberStatus(u.id);
+const e = await examEligibility(u.id);
+const p = e.path;
+const usr = await first<{ exam_time_multiplier: number }>("SELECT exam_time_multiplier FROM users WHERE id = ?", u.id);
+const mult = usr?.exam_time_multiplier ?? 1;
+const minutes = Math.round(s.assessment.examMinutes * mult);
+const open = await first<{ id: string; deadline_at: number | null }>("SELECT id, deadline_at FROM assessments WHERE user_id = ? AND kind = 'exam' AND status = 'in_progress' ORDER BY started_at DESC LIMIT 1", u.id);
+const history = await all<{ id: string; started_at: number; submitted_at: number | null; score: number | null; passed: number | null; status: string }>(
+  "SELECT id, started_at, submitted_at, score, passed, status FROM assessments WHERE user_id = ? AND kind = 'exam' ORDER BY started_at DESC", u.id);
+const certSims = p.modules.flatMap((m) => m.sims.filter((x) => x.certification));
+const failedModules = p.modules.filter((m) => !m.assessment.passed);
+const checks = [
+  { ok: st.enrolled, label: "Enrolled in the ALA Certified Legal Assistant programme", detail: st.enrolled ? "" : "Enrol to unlock graded assessment.", href: st.enrolled ? null : "/checkout/enrol" },
+  { ok: p.allAssessmentsPassed, label: `All ${MODULES.length} module assessments passed`, detail: `${p.assessmentsPassed} of ${MODULES.length} passed`, href: null },
+  { ok: p.certSimsPassed >= p.certSimsTotal, label: "Every certification simulation passed", detail: `${p.certSimsPassed} of ${p.certSimsTotal} passed (pass mark ${s.assessment.simulationPassPercent}%)`, href: "/simulations" },
+  { ok: !e.availableAt, label: "No waiting period applies", detail: e.availableAt ? `Available from ${fmtDateTime(e.availableAt)}` : "", href: null },
+];
+const error = Astro.url.searchParams.get("error");
+const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%`);
+---
+<App title="Certification examination" focus>
+  <div class="as-intro">
+    <p class="eyebrow">ALA Certified Legal Assistant</p>
+    <h1 class="as-h1">Final certification examination</h1>
+    <p class="lede">A single sitting that tests the full programme across every competency. Marked on submission; results are released immediately.</p>
+
+    {error && <div class="notice notice-bad" role="alert">{error}</div>}
+    {st.certificate && <div class="notice notice-ok">You are certified. <a href="/certificate/mine">View your certificate</a>.</div>}
+
+    <section class="as-section" aria-labelledby="elig-h">
+      <h2 class="h3" id="elig-h">Eligibility</h2>
+      <ul class="as-checklist">
+        {checks.map((c) => (
+          <li class={c.ok ? "is-ok" : "is-todo"}>
+            <span class="as-tick" aria-hidden="true">{c.ok ? "✓" : "•"}</span>
+            <span><strong>{c.label}</strong><span class="sr-only">{c.ok ? " — complete" : " — outstanding"}</span>{c.detail && <span class="small muted"> — {c.detail}</span>}
+              {!c.ok && c.href && <> <a class="small" href={c.href}>Go</a></>}</span>
+          </li>
+        ))}
+      </ul>
+      {failedModules.length > 0 && st.enrolled && (
+        <details class="as-details">
+          <summary>Module assessments still to pass ({failedModules.length})</summary>
+          <ul class="as-mini">{failedModules.map((m) => <li><a href={`/assessment/${m.id}`}>Module {m.number}: {m.title}</a></li>)}</ul>
+        </details>
+      )}
+      {certSims.length > 0 && st.enrolled && (
+        <details class="as-details">
+          <summary>Certification simulations</summary>
+          <ul class="as-mini">{certSims.map((x) => <li>{x.passed ? <span class="tag tag-ok">Passed</span> : <span class="tag tag-muted">{x.best === null ? "Not attempted" : `Best ${pct(x.best)}`}</span>} <a href={`/simulations/${x.id}`}>{x.title}</a></li>)}</ul>
+        </details>
+      )}
+      {e.reasons.filter((r) => !/Enrol|Pass all|certification simulation|waiting period/.test(r)).map((r) => <div class="notice notice-warn">{r}</div>)}
+    </section>
+
+    <section class="as-section" aria-labelledby="rules-h">
+      <h2 class="h3" id="rules-h">Examination rules</h2>
+      <div class="as-rules" role="list">
+        <div role="listitem"><span class="v">{s.assessment.examQuestionCount}</span><span class="l">questions across all modules</span></div>
+        <div role="listitem"><span class="v">{minutes} min</span><span class="l">{mult !== 1 ? `includes ×${mult} extra time` : "time allowed"}</span></div>
+        <div role="listitem"><span class="v">{s.assessment.examPassPercent}%</span><span class="l">pass mark</span></div>
+        <div role="listitem"><span class="v">{s.assessment.examCooldownDays} days</span><span class="l">wait before a retake</span></div>
+      </div>
+      <ul class="as-rulelist">
+        <li>The timer starts when you begin and runs on the server. It continues if you close the window. When time runs out, your saved answers are submitted automatically.</li>
+        <li>Answers save automatically as you work. You can move between questions and flag any for review before submitting.</li>
+        <li>Examination questions are confidential. Your result shows your score and a competency report, but not the questions or answers.</li>
+        <li>{s.assessment.examMaxAttempts > 0 ? `You may sit the examination up to ${s.assessment.examMaxAttempts} times.` : "There is no fixed limit on attempts, but a waiting period applies after an unsuccessful attempt."} You have used {e.attempts}.</li>
+        <li>The examination is open to you alone. Do not use other people's help, share questions, or record the paper.</li>
+      </ul>
+      <p class="small muted">Need adjustments? {mult !== 1 ? `Your account has a time allowance of ×${mult}.` : "If you need extra time or other reasonable adjustments, set them up before you start."} <a href="/account">Manage accommodations in your account</a>. Time allowances cannot be changed once an attempt has begun.</p>
+    </section>
+
+    {open ? (
+      <form method="post" action="/api/assessment/start" class="as-start">
+        <input type="hidden" name="kind" value="exam" />
+        <button class="btn btn-lg" type="submit">Return to your examination <span class="arrow" aria-hidden="true"></span></button>
+        {open.deadline_at && <span class="small muted">Ends {fmtDateTime(open.deadline_at)}</span>}
+      </form>
+    ) : e.ok ? (
+      <form method="post" action="/api/assessment/start" class="as-start as-honour">
+        <input type="hidden" name="kind" value="exam" />
+        <label class="check"><input type="checkbox" name="honour" value="on" required />
+          <span>I confirm that I am {u.name}, that I will complete this examination on my own without assistance, and that I will not copy, record or share any part of it.</span></label>
+        <button class="btn btn-lg btn-gold" type="submit">Begin the examination <span class="arrow" aria-hidden="true"></span></button>
+      </form>
+    ) : (
+      <div class="notice notice-warn"><strong>The examination is not yet available to you.</strong> Complete the outstanding items above. {e.availableAt && <>You can sit it again from <strong>{fmtDate(e.availableAt)}</strong>. Use the time to revise your weaker competencies in <a href="/revision">Revision</a>.</>}</div>
+    )}
+
+    {history.length > 0 && (
+      <section class="as-section">
+        <h2 class="h3">Your attempts</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Started</th><th scope="col">Result</th><th scope="col">Score</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead>
+            <tbody>{history.map((a) => (
+              <tr><td>{fmtDateTime(a.started_at)}</td>
+                <td>{a.status === "in_progress" ? <span class="tag tag-muted">In progress</span> : a.passed ? <span class="tag tag-ok">Passed</span> : <span class="tag tag-bad">Not passed</span>}</td>
+                <td>{pct(a.score)}</td>
+                <td>{a.status === "in_progress" ? <a href={`/assessment/take/${a.id}`}>Continue</a> : <a href={`/learn/assessment/result/${a.id}`}>Report</a>}</td></tr>
+            ))}</tbody>
+          </table>
+        </div>
+      </section>
+    )}
+  </div>
+</App>

@@ -1,0 +1,90 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/assess.css";
+import { pageUser } from "~/lib/web/http";
+import { moduleBySlug } from "~/lib/content";
+import { all, first } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { moduleAssessmentEligibility } from "~/lib/server/assessment";
+import { fmtDateTime } from "~/lib/server/time";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const m = moduleBySlug(Astro.params.module ?? "");
+if (!m) return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const elig = await moduleAssessmentEligibility(u.id, m.id);
+const open = await first<{ id: string; started_at: number }>("SELECT id, started_at FROM assessments WHERE user_id = ? AND kind = 'module' AND ref = ? AND status = 'in_progress' ORDER BY started_at DESC LIMIT 1", u.id, m.id);
+const attempts = await all<{ id: string; started_at: number; submitted_at: number | null; score: number | null; passed: number | null; status: string }>(
+  "SELECT id, started_at, submitted_at, score, passed, status FROM assessments WHERE user_id = ? AND kind = 'module' AND ref = ? ORDER BY started_at DESC LIMIT 20", u.id, m.id);
+const usedToday = attempts.filter((a) => a.started_at > Date.now() - 86_400_000).length;
+const passed = attempts.some((a) => a.passed === 1);
+const best = attempts.reduce((b, a) => Math.max(b, a.score ?? 0), 0);
+const error = Astro.url.searchParams.get("error");
+---
+<App title={`Module ${m.number} assessment`}>
+  <div class="as-intro">
+    <p class="breadcrumb"><a href="/learn">Pathway</a> / Module {m.number}</p>
+    <p class="eyebrow">Graded module assessment</p>
+    <h1 class="as-h1">Module {m.number}: {m.title}</h1>
+    <p class="lede">{m.summary}</p>
+
+    {error && <div class="notice notice-bad" role="alert">{error}</div>}
+    {passed && <div class="notice notice-ok">You have passed this assessment (best score {Math.round(best * 100)}%). You may retake it to improve your mastery record.</div>}
+
+    <div class="as-rules" role="list">
+      <div role="listitem"><span class="v">{s.assessment.moduleQuestionCount}</span><span class="l">questions</span></div>
+      <div role="listitem"><span class="v">{s.assessment.modulePassPercent}%</span><span class="l">pass mark</span></div>
+      <div role="listitem"><span class="v">Untimed</span><span class="l">work at your own pace</span></div>
+      <div role="listitem"><span class="v">{Math.max(0, s.assessment.moduleDailyAttemptLimit - usedToday)} of {s.assessment.moduleDailyAttemptLimit}</span><span class="l">attempts left in 24 hours</span></div>
+    </div>
+
+    <div class="panel as-howto">
+      <h2 class="h3">How this assessment works</h2>
+      <ul>
+        <li>Questions are drawn from the module's assessment bank, spread across its competencies. Each attempt is a different paper.</li>
+        <li>Answers are saved as you go. You can leave and resume this attempt later from this page.</li>
+        <li>Questions are marked when you submit. You will then see every question with the correct answer and an explanation.</li>
+        <li>Formats include single and multiple choice, true or false, ordering, matching and short typed answers.</li>
+      </ul>
+    </div>
+
+    {open ? (
+      <form method="post" action="/api/assessment/start" class="as-start">
+        <input type="hidden" name="kind" value="module" /><input type="hidden" name="ref" value={m.id} />
+        <button class="btn btn-lg" type="submit">Resume attempt <span class="arrow" aria-hidden="true"></span></button>
+        <span class="small muted">Started {fmtDateTime(open.started_at)}</span>
+      </form>
+    ) : elig.ok ? (
+      <form method="post" action="/api/assessment/start" class="as-start">
+        <input type="hidden" name="kind" value="module" /><input type="hidden" name="ref" value={m.id} />
+        <button class="btn btn-lg" type="submit">Start the assessment <span class="arrow" aria-hidden="true"></span></button>
+      </form>
+    ) : (
+      <div class="notice notice-warn as-locked"><strong>Not available yet.</strong> {"reason" in elig ? elig.reason : ""}
+        <div class="btn-row mt-1"><a class="btn btn-outline btn-sm" href="/learn">Go to the pathway</a><a class="btn btn-ghost btn-sm" href={`/revision?focus=${m.competencies[0] ?? ""}`}>Revise this module's competencies</a></div>
+      </div>
+    )}
+
+    {attempts.length > 0 && (
+      <section class="mt-2">
+        <h2 class="h3">Previous attempts</h2>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th scope="col">Started</th><th scope="col">Status</th><th scope="col">Score</th><th scope="col"><span class="sr-only">Link</span></th></tr></thead>
+            <tbody>
+              {attempts.map((a) => (
+                <tr>
+                  <td>{fmtDateTime(a.started_at)}</td>
+                  <td>{a.status === "in_progress" ? <span class="tag tag-muted">In progress</span> : a.passed ? <span class="tag tag-ok">Passed</span> : <span class="tag tag-bad">Not passed</span>}</td>
+                  <td>{a.score === null ? "—" : `${Math.round(a.score * 100)}%`}</td>
+                  <td>{a.status === "in_progress" ? <a href={`/assessment/take/${a.id}`}>Resume</a> : <a href={`/learn/assessment/result/${a.id}`}>View report</a>}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
+  </div>
+</App>

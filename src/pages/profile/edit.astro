@@ -1,0 +1,211 @@
+---
+import App from "~/layouts/App.astro";
+import Vis from "~/components/ProVis.astro";
+import "~/styles/pro.css";
+import { pageUser, readBody, flash } from "~/lib/web/http";
+import { first, parseJson, run } from "~/lib/server/db";
+import { AVAILABILITY, PRACTICE_AREAS, SOFTWARE, buildSearchText, features, refreshProfileTier, ensureProfile, type EmploymentEntry, type ProfileRow } from "~/lib/server/directory";
+import { getSettings } from "~/lib/server/settings";
+import { clean } from "~/lib/server/security";
+import { audit } from "~/lib/server/security";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+await ensureProfile(u.id, u.name, 0, false);
+const settings = await getSettings();
+let error = "";
+
+const list = (v: unknown, max = 20, len = 80) =>
+  [...new Set(String(v ?? "").split(/[\n,;]+/).map((s) => clean(s, len)).filter(Boolean))].slice(0, max);
+const arr = (v: unknown) => (v === undefined ? [] : Array.isArray(v) ? v.map(String) : [String(v)]);
+
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  const display = clean(b.display_name, 80);
+  const years = Math.max(0, Math.min(60, Math.round(Number(b.years_experience) || 0)));
+  const roles = arr(b.emp_role), orgs = arr(b.emp_org), froms = arr(b.emp_from), tos = arr(b.emp_to), sums = arr(b.emp_summary);
+  const employment: EmploymentEntry[] = roles
+    .map((r, i) => ({ role: clean(r, 100), organisation: clean(orgs[i], 120), from: clean(froms[i], 20), to: clean(tos[i], 20), summary: clean(sums[i], 600) }))
+    .filter((e) => e.role || e.organisation)
+    .slice(0, 10);
+  const practiceAreas = arr(b.practice_areas).filter((x) => PRACTICE_AREAS.includes(x));
+  const software = arr(b.software).filter((x) => SOFTWARE.includes(x));
+  const skills = list(b.skills, 20, 60);
+  const qualifications = list(b.qualifications, 12, 120);
+  const languages = list(b.languages, 10, 40);
+  const availability = AVAILABILITY.includes(String(b.availability)) ? String(b.availability) : null;
+  const headline = clean(b.headline, 120) || null;
+  const location = clean(b.location, 80) || null;
+  const bio = clean(b.bio, 1500) || null;
+  const summary = clean(b.experience_summary, 1500) || null;
+  const listed = b.listed === "on";
+  const showName = b.show_name_on_verification === "on";
+  if (display.length < 2) error = "Please enter the name to show on your profile.";
+  else if (/https?:\/\/|www\.|[\w.+-]+@[\w-]+\.[a-z]|(?:\+44\s?|\b0)\d{2,4}[\s-]?\d{3,4}[\s-]?\d{3,4}/i.test([headline, bio, summary, ...employment.map((e) => e.summary)].join(" "))) {
+    error = "Please remove email addresses, phone numbers and web links. Enquiries reach you through the Academy, so contact details are never published.";
+  } else {
+    const prev = await first<{ listed: number }>("SELECT listed FROM profiles WHERE user_id = ?", u.id);
+    const t = Date.now();
+    await run(
+      `UPDATE profiles SET display_name = ?, years_experience = ?, headline = ?, location = ?, bio = ?, experience_summary = ?, employment_json = ?,
+         practice_areas_json = ?, software_json = ?, skills_json = ?, qualifications_json = ?, languages_json = ?, availability = ?,
+         listed = ?, listing_consent_at = CASE WHEN ? = 1 AND listed = 0 THEN ? WHEN ? = 0 THEN NULL ELSE listing_consent_at END,
+         show_name_on_verification = ?, search_text = ?, updated_at = ? WHERE user_id = ?`,
+      display, years, headline, location, bio, summary, JSON.stringify(employment), JSON.stringify(practiceAreas), JSON.stringify(software),
+      JSON.stringify(skills), JSON.stringify(qualifications), JSON.stringify(languages), availability,
+      listed ? 1 : 0, listed ? 1 : 0, t, listed ? 1 : 0, showName ? 1 : 0,
+      buildSearchText({ display_name: display, headline, location, bio, skills, practiceAreas, software }), t, u.id,
+    );
+    if (!!prev?.listed !== listed) await audit(u.id, listed ? "profile.listed" : "profile.unlisted", u.id);
+    await refreshProfileTier(u.id);
+    flash(Astro, "Your profile has been saved.");
+    return Astro.redirect("/profile/edit");
+  }
+}
+
+const p = (await first<ProfileRow & { listing_consent_at: number | null }>("SELECT * FROM profiles WHERE user_id = ?", u.id))!;
+const f = features(settings, p.tier);
+const vis = (k: string) => f.has(k);
+const employment = parseJson<EmploymentEntry[]>(p.employment_json, []);
+const rows = [...employment, ...Array.from({ length: Math.max(1, 2 - employment.length) }, () => ({ role: "", organisation: "", from: "", to: "", summary: "" }))];
+const pa = parseJson<string[]>(p.practice_areas_json, []);
+const sw = parseJson<string[]>(p.software_json, []);
+const join = (s: string) => parseJson<string[]>(s, []).join(", ");
+const upgradeHref = p.tier === "free" ? "/checkout/enrol" : "/membership/manage";
+const upgradeText = p.tier === "free" ? "Shown once you are ALA certified" : "Shown with Active Verification";
+const tierName = { free: "Free (unverified)", certified: "ALA certified", active: "Active verification" }[p.tier];
+const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
+---
+<App title="Directory profile">
+  <div class="pe-head row between">
+    <div>
+      <p class="eyebrow">Directory profile</p>
+      <h1 class="pe-title">Edit your profile</h1>
+      <p class="muted mb-0">Your listing level: <span class={`tag pro-tier pro-tier-${p.tier}`}>{tierName}</span></p>
+    </div>
+    <div class="btn-row">
+      {p.listed && !p.hidden_by_admin ? <a class="btn btn-outline btn-sm" href={`/directory/${p.slug}`} target="_blank">View public profile</a> : <span class="tag tag-muted">Not publicly listed</span>}
+    </div>
+  </div>
+
+  {p.hidden_by_admin === 1 && <div class="notice notice-warn">Your profile has been hidden from the directory by the Academy. Contact support for details.</div>}
+  {p.tier === "free" && (
+    <div class="notice pe-upgrade">
+      <p><strong>Free profiles show your name and experience only.</strong> Everything else you enter here is saved and appears automatically once you become an ALA Certified Legal Assistant. <a href="/checkout/enrol">Enrol in the programme</a>.</p>
+    </div>
+  )}
+  {p.tier === "certified" && (
+    <div class="notice pe-upgrade">
+      <p><strong>Stand out with Active Verification.</strong> Add the active verification badge, your revalidation date and priority placement in search. <a href="/membership/manage">See membership</a>.</p>
+    </div>
+  )}
+  {error && <div class="notice notice-bad" role="alert">{error}</div>}
+
+  <section class="panel pe-photo" id="photo">
+    <div class="pe-sec-head"><h2>Photo</h2><Vis on={vis("photo")} href={upgradeHref} text={upgradeText} /></div>
+    <div class="row" style="align-items:flex-start">
+      {p.photo_key ? <img class="avatar avatar-lg" src={`/media/photo/${p.photo_key}`} alt="Your current profile photo" width="132" height="132" /> : <span class="avatar avatar-lg" aria-hidden="true">{p.display_name.slice(0, 1).toUpperCase()}</span>}
+      <div style="flex:1;min-width:14rem">
+        <form method="post" action="/api/profile/photo" enctype="multipart/form-data" class="stack">
+          <div>
+            <label for="photo-file">Upload a new photo</label>
+            <input id="photo-file" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required />
+            <p class="hint">A clear, professional head-and-shoulders photo. JPEG, PNG or WebP, up to {maxKb} KB.</p>
+          </div>
+          <div class="btn-row"><button class="btn btn-sm" type="submit">Upload photo</button></div>
+        </form>
+        {p.photo_key && <form method="post" action="/api/profile/photo" class="mt-1"><input type="hidden" name="remove" value="1" /><button class="linklike small" type="submit">Remove photo</button></form>}
+      </div>
+    </div>
+  </section>
+
+  <form method="post" class="pe-form" novalidate>
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Listing and privacy</h2></div>
+      <div class="field"><label class="check"><input type="checkbox" name="listed" checked={p.listed === 1} /> <span><strong>List my profile in the public directory.</strong> Visitors can find you and send enquiries through the Academy. Your email address and phone number are never published.</span></label></div>
+      <div class="field mb-0"><label class="check"><input type="checkbox" name="show_name_on_verification" checked={p.show_name_on_verification === 1} /> <span>Show my full name on my public certificate verification page. If unticked, only your initials are shown.</span></label></div>
+    </section>
+
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Basics</h2></div>
+      <div class="grid g-2">
+        <div class="field"><label for="display_name">Name shown on profile <span class="tag tag-ok">Visible</span></label><input id="display_name" name="display_name" type="text" required maxlength="80" value={p.display_name} /></div>
+        <div class="field"><label for="years_experience">Years of experience <span class="tag tag-ok">Visible</span></label><input id="years_experience" name="years_experience" type="number" min="0" max="60" value={p.years_experience} /></div>
+      </div>
+      <div class="field"><label for="headline">Headline <Vis on={vis("headline")} href={upgradeHref} text={upgradeText} /></label><input id="headline" name="headline" type="text" maxlength="120" value={p.headline ?? ""} placeholder="e.g. Litigation legal assistant — trial bundles and court filing" /></div>
+      <div class="grid g-2">
+        <div class="field"><label for="location">Location <Vis on={vis("location")} href={upgradeHref} text={upgradeText} /></label><input id="location" name="location" type="text" maxlength="80" value={p.location ?? ""} placeholder="Town or city" /><p class="hint">Town or region only — not your address.</p></div>
+        <div class="field"><label for="availability">Availability <Vis on={vis("availability")} href={upgradeHref} text={upgradeText} /></label><select id="availability" name="availability"><option value="">Not stated</option>{AVAILABILITY.map((a) => <option selected={a === p.availability}>{a}</option>)}</select></div>
+      </div>
+      <div class="field"><label for="bio">About you <Vis on={vis("bio")} href={upgradeHref} text={upgradeText} /></label><textarea id="bio" name="bio" rows="5" maxlength="1500">{p.bio ?? ""}</textarea><p class="hint">Up to 1,500 characters. Do not include contact details.</p></div>
+      <div class="field mb-0"><label for="experience_summary">Experience summary <Vis on={vis("experienceSummary")} href={upgradeHref} text={upgradeText} /></label><textarea id="experience_summary" name="experience_summary" rows="4" maxlength="1500">{p.experience_summary ?? ""}</textarea></div>
+    </section>
+
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Employment history</h2><Vis on={vis("employment")} href={upgradeHref} text={upgradeText} /></div>
+      <div class="pe-emp" data-emp>
+        {rows.map((e, i) => (
+          <fieldset class="pe-emp-row">
+            <legend class="sr-only">Role {i + 1}</legend>
+            <div class="grid g-2">
+              <div class="field"><label>Role<input name="emp_role" type="text" maxlength="100" value={e.role} /></label></div>
+              <div class="field"><label>Organisation<input name="emp_org" type="text" maxlength="120" value={e.organisation} /></label></div>
+              <div class="field"><label>From<input name="emp_from" type="text" maxlength="20" value={e.from} placeholder="e.g. 2021" /></label></div>
+              <div class="field"><label>To<input name="emp_to" type="text" maxlength="20" value={e.to} placeholder="Leave blank if current" /></label></div>
+            </div>
+            <div class="field mb-0"><label>Summary<textarea name="emp_summary" rows="2" maxlength="600">{e.summary}</textarea></label></div>
+          </fieldset>
+        ))}
+      </div>
+      <button class="btn btn-outline btn-sm mt-1" type="button" data-emp-add>Add another role</button>
+      <p class="hint">Up to 10 roles. Leave a row blank to remove it.</p>
+    </section>
+
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Practice areas</h2><Vis on={vis("practiceAreas")} href={upgradeHref} text={upgradeText} /></div>
+      <div class="pe-checks">{PRACTICE_AREAS.map((a) => <label class="check"><input type="checkbox" name="practice_areas" value={a} checked={pa.includes(a)} /> {a}</label>)}</div>
+    </section>
+
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Software</h2><Vis on={vis("software")} href={upgradeHref} text={upgradeText} /></div>
+      <div class="pe-checks">{SOFTWARE.map((a) => <label class="check"><input type="checkbox" name="software" value={a} checked={sw.includes(a)} /> {a}</label>)}</div>
+    </section>
+
+    <section class="panel">
+      <div class="pe-sec-head"><h2>Skills, qualifications and languages</h2></div>
+      <div class="field"><label for="skills">Skills <Vis on={vis("skills")} href={upgradeHref} text={upgradeText} /></label><textarea id="skills" name="skills" rows="2">{join(p.skills_json)}</textarea><p class="hint">Separate with commas. Up to 20.</p></div>
+      <div class="field"><label for="qualifications">Qualifications <Vis on={vis("qualifications")} href={upgradeHref} text={upgradeText} /></label><textarea id="qualifications" name="qualifications" rows="2">{join(p.qualifications_json)}</textarea><p class="hint">Separate with commas. Self-reported qualifications are not checked by the Academy.</p></div>
+      <div class="field mb-0"><label for="languages">Languages <Vis on={vis("languages")} href={upgradeHref} text={upgradeText} /></label><input id="languages" name="languages" type="text" value={join(p.languages_json)} placeholder="e.g. English, Welsh" /></div>
+    </section>
+
+    <div class="pe-save">
+      <button class="btn btn-lg" type="submit">Save profile</button>
+      <span class="small muted">Changes appear in the directory straight away.</span>
+    </div>
+  </form>
+
+  <template id="emp-tpl">
+    <fieldset class="pe-emp-row">
+      <legend class="sr-only">Additional role</legend>
+      <div class="grid g-2">
+        <div class="field"><label>Role<input name="emp_role" type="text" maxlength="100" /></label></div>
+        <div class="field"><label>Organisation<input name="emp_org" type="text" maxlength="120" /></label></div>
+        <div class="field"><label>From<input name="emp_from" type="text" maxlength="20" /></label></div>
+        <div class="field"><label>To<input name="emp_to" type="text" maxlength="20" /></label></div>
+      </div>
+      <div class="field mb-0"><label>Summary<textarea name="emp_summary" rows="2" maxlength="600"></textarea></label></div>
+    </fieldset>
+  </template>
+  <script is:inline>
+    (function () {
+      var add = document.querySelector("[data-emp-add]"), box = document.querySelector("[data-emp]"), tpl = document.getElementById("emp-tpl");
+      if (!add || !box || !tpl) return;
+      add.addEventListener("click", function () {
+        if (box.children.length >= 10) { add.disabled = true; return; }
+        var n = tpl.content.cloneNode(true); box.appendChild(n);
+        var last = box.lastElementChild.querySelector("input"); if (last) last.focus();
+        if (box.children.length >= 10) add.disabled = true;
+      });
+    })();
+  </script>
+</App>

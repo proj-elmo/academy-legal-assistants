@@ -1,0 +1,181 @@
+---
+import Base from "~/layouts/Base.astro";
+import Turnstile from "~/components/Turnstile.astro";
+import "~/styles/pro.css";
+import { getPublicProfile } from "~/lib/server/directory";
+import { REQUIREMENTS } from "~/lib/server/enquiries";
+import { verifyUrl } from "~/lib/server/certification";
+import { COURSE } from "~/lib/content";
+import { fmtDate } from "~/lib/server/time";
+
+const slug = String(Astro.params.slug ?? "").toLowerCase();
+const found = /^[a-z0-9-]{3,80}$/.test(slug) ? await getPublicProfile(slug) : null;
+if (!found) Astro.response.status = 404;
+const p = found?.view;
+const isOwner = !!found && Astro.locals.user?.id === found.row.user_id;
+const sent = Astro.url.searchParams.get("sent") === "1";
+const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const certified = p && p.tier !== "free" && p.credentialId;
+const person = certified
+  ? {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: p.name,
+      url: `${site}/directory/${p.slug}`,
+      jobTitle: p.headline || "Legal assistant",
+      ...(p.photoUrl ? { image: site + p.photoUrl } : {}),
+      ...(p.location ? { address: { "@type": "PostalAddress", addressLocality: p.location, addressCountry: "GB" } } : {}),
+      ...(p.skills?.length ? { knowsAbout: [...(p.practiceAreas ?? []), ...p.skills].slice(0, 20) } : p.practiceAreas?.length ? { knowsAbout: p.practiceAreas } : {}),
+      ...(p.languages?.length ? { knowsLanguage: p.languages } : {}),
+      hasCredential: {
+        "@type": "EducationalOccupationalCredential",
+        name: COURSE.designation,
+        credentialCategory: "certificate",
+        identifier: p.credentialId,
+        url: verifyUrl(p.credentialId!),
+        recognizedBy: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+      },
+    }
+  : undefined;
+const tierLabel = { active: "Active verification", certified: "ALA certified", free: "Unverified" } as const;
+const desc = p
+  ? p.tier === "free"
+    ? `${p.name} — legal assistant profile in the Academy of Legal Assistants directory.`
+    : `${p.name}${p.headline ? `, ${p.headline}` : ""}. ${tierLabel[p.tier]} legal assistant${p.location ? ` in ${p.location}` : ""}.`
+  : "Profile not found.";
+---
+<Base title={p ? `${p.name} — legal assistant` : "Profile not found"} description={desc} noindex={!p || p.tier === "free"} jsonld={person}>
+  {!p ? (
+    <section class="section">
+      <div class="wrap-narrow">
+        <p class="eyebrow">Directory</p>
+        <h1>Profile not available</h1>
+        <p class="lede">This profile does not exist, or its owner has chosen not to be listed.</p>
+        <a class="btn" href="/directory">Search the directory</a>
+      </div>
+    </section>
+  ) : (
+    <>
+      <section class={`pro-hero pro-hero-${p.tier}`}>
+        <div class="wrap">
+          <p class="breadcrumb"><a href="/directory">Directory</a> / {p.name}</p>
+          <div class="pro-hero-grid">
+            {p.photoUrl ? <img class="avatar avatar-lg" src={p.photoUrl} alt={`Photo of ${p.name}`} width="132" height="132" /> : <span class="avatar avatar-lg" aria-hidden="true">{initials(p.name)}</span>}
+            <div>
+              <span class={`tag pro-tier pro-tier-${p.tier}`}>{tierLabel[p.tier]}</span>
+              <h1 class="pro-name">{p.name}</h1>
+              {p.headline && <p class="pro-headline">{p.headline}</p>}
+              <p class="muted mb-0">
+                {p.years > 0 ? `${p.years} ${p.years === 1 ? "year" : "years"} experience` : "New to legal support"}
+                {p.location && <> · {p.location}</>}
+                {p.availability && <> · <span class="pro-avail">{p.availability}</span></>}
+              </p>
+            </div>
+            {certified && (
+              <a class="pro-cred" href={`/verify/${p.credentialId}`} aria-label={`Verify credential ${p.credentialId}`}>
+                <img src={`/badge/${p.credentialId}.svg`} alt="" width="96" height="96" />
+                <span>
+                  <strong>{COURSE.designation}</strong>
+                  <span class="small">Credential {p.credentialId}</span>
+                  {p.tier === "active" && p.verifiedUntil && <span class="small">Verified until {fmtDate(p.verifiedUntil)}</span>}
+                  {p.revalidatedAt && <span class="small">Last revalidated {fmtDate(p.revalidatedAt)}</span>}
+                  <span class="small pro-cred-link">Check verification →</span>
+                </span>
+              </a>
+            )}
+          </div>
+          {isOwner && <p class="notice mt-1">This is how your public profile appears. <a href="/profile/edit">Edit your profile</a>.</p>}
+        </div>
+      </section>
+
+      <section class="section-tight">
+        <div class="wrap pro-layout">
+          <div class="pro-main">
+            {p.tier === "free" && (
+              <div class="notice notice-warn pro-unverified-note">
+                <p><strong>Unverified profile.</strong> This member has not completed ALA certification. Their name and stated experience are self-reported and have not been checked by the Academy.</p>
+              </div>
+            )}
+            {p.bio && <section class="pro-sec"><h2>About</h2><p class="pro-bio">{p.bio}</p></section>}
+            {p.experienceSummary && <section class="pro-sec"><h2>Experience</h2><p class="pro-bio">{p.experienceSummary}</p></section>}
+            {p.employment && p.employment.length > 0 && (
+              <section class="pro-sec">
+                <h2>Employment history</h2>
+                <ol class="pro-timeline">
+                  {p.employment.map((e) => (
+                    <li>
+                      <h3>{e.role}{e.organisation && <span class="muted"> · {e.organisation}</span>}</h3>
+                      {(e.from || e.to) && <p class="small muted">{e.from}{e.from || e.to ? " – " : ""}{e.to || "present"}</p>}
+                      {e.summary && <p>{e.summary}</p>}
+                    </li>
+                  ))}
+                </ol>
+              </section>
+            )}
+            {[["Practice areas", p.practiceAreas], ["Software", p.software], ["Skills", p.skills], ["Qualifications", p.qualifications], ["Languages", p.languages]].map(([label, list]) =>
+              Array.isArray(list) && list.length > 0 ? (
+                <section class="pro-sec"><h2>{label}</h2><ul class="prof-chips prof-chips-lg">{list.map((x) => <li>{x}</li>)}</ul></section>
+              ) : null,
+            )}
+            {certified && (
+              <p class="small muted pro-disclaimer">Certification and verification status are confirmed by the Academy. Other details on this profile are provided by the member. ALA certification is a private professional credential; it is not a regulated legal qualification and does not authorise reserved legal activities.</p>
+            )}
+          </div>
+
+          <aside class="pro-side" id="enquire">
+            {p.enquiry ? (
+              <div class="panel">
+                <h2 class="h3">Contact {p.name.split(" ")[0]}</h2>
+                {sent ? (
+                  <div class="notice notice-ok" role="status" data-testid="enquiry-sent"><p>Your enquiry has been sent. If {p.name.split(" ")[0]} replies, you will receive their response by email.</p></div>
+                ) : (
+                  <form method="post" action="/api/enquiries/create" class="enq-form" data-enquiry novalidate>
+                    <p class="small muted">Your message is passed on through the Academy. Your email address is not shown to {p.name.split(" ")[0]}, and theirs is not shown to you; replies arrive by email from the Academy.</p>
+                    <div class="notice notice-bad" role="alert" data-enquiry-error hidden></div>
+                    <input type="hidden" name="slug" value={p.slug} />
+                    <div class="field"><label for="enq-name">Your name</label><input id="enq-name" name="name" type="text" autocomplete="name" required maxlength="80" /></div>
+                    <div class="field"><label for="enq-org">Organisation <span class="muted">(optional)</span></label><input id="enq-org" name="organisation" type="text" autocomplete="organization" maxlength="120" /></div>
+                    <div class="field"><label for="enq-email">Your email</label><input id="enq-email" name="email" type="email" autocomplete="email" required /><p class="hint">Used only to deliver any reply. Never shown publicly.</p></div>
+                    <div class="field"><label for="enq-req">Enquiry about</label><select id="enq-req" name="requirement" required><option value="">Choose…</option>{REQUIREMENTS.map((r) => <option>{r}</option>)}</select></div>
+                    <div class="field"><label for="enq-msg">Message</label><textarea id="enq-msg" name="message" required minlength="20" maxlength="3000" rows="6"></textarea></div>
+                    <div class="hp" aria-hidden="true"><label for="enq-website">Website</label><input id="enq-website" name="website" tabindex="-1" autocomplete="off" /></div>
+                    <div class="field"><label class="check"><input type="checkbox" name="consent" required /> <span>I agree the Academy may pass my message to this professional and email me their reply, as described in the <a href="/privacy" target="_blank">privacy notice</a>.</span></label></div>
+                    <Turnstile />
+                    <button class="btn" type="submit" style="width:100%">Send enquiry</button>
+                  </form>
+                )}
+              </div>
+            ) : (
+              <div class="panel"><p class="mb-0 muted">This member is not accepting enquiries.</p></div>
+            )}
+            <p class="small muted mt-1">The Academy does not take part in, or guarantee, any engagement arising from an enquiry. Carry out your own checks before engaging anyone.</p>
+          </aside>
+        </div>
+      </section>
+    </>
+  )}
+  <script is:inline>
+    (function () {
+      var f = document.querySelector("[data-enquiry]");
+      if (!f || !window.fetch) return;
+      f.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var err = f.querySelector("[data-enquiry-error]");
+        var btn = f.querySelector("button[type=submit]");
+        if (!f.checkValidity()) { f.reportValidity(); return; }
+        btn.disabled = true;
+        fetch(f.action, { method: "POST", body: new FormData(f), headers: { accept: "application/json" } })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (j.ok) {
+              var d = document.createElement("div");
+              d.className = "notice notice-ok"; d.setAttribute("role", "status"); d.setAttribute("data-testid", "enquiry-sent");
+              d.textContent = j.message; f.replaceWith(d); d.focus && d.setAttribute("tabindex", "-1"); d.focus();
+            } else { err.textContent = j.error || "Something went wrong."; err.hidden = false; btn.disabled = false; err.scrollIntoView({ block: "center" }); }
+          })
+          .catch(function () { err.textContent = "Network error. Please try again."; err.hidden = false; btn.disabled = false; });
+      });
+    })();
+  </script>
+</Base>

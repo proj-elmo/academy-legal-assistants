@@ -1,0 +1,80 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtShort, fmtMoney, londonDay } from "~/lib/server/time";
+import { penceToPounds } from "~/lib/server/admin";
+import { getSettings } from "~/lib/server/settings";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const codes = await all<Record<string, any>>("SELECT * FROM discount_codes ORDER BY active DESC, created_at DESC");
+const editCode = Astro.url.searchParams.get("edit");
+const edit = editCode ? await first<Record<string, any>>("SELECT * FROM discount_codes WHERE code = ?", editCode) : null;
+const now = Date.now();
+const state = (c: Record<string, any>) =>
+  !c.active ? ["inactive", "tag-muted"] : c.expires_at && c.expires_at < now ? ["expired", "tag-muted"] : c.max_redemptions !== null && c.redemptions >= c.max_redemptions ? ["used up", "tag-muted"] : ["live", "tag-ok"];
+const expiresDay = edit?.expires_at ? londonDay(edit.expires_at - 1) : "";
+---
+<Admin title="Discount codes">
+  <div class="ad-head">
+    <div><h1>Discount codes</h1><p>Codes apply at checkout for the selected product. Certification list price is {fmtMoney(s.pricing.certificationPence, s.pricing.currency)}.</p></div>
+  </div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr)">
+    <section>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Code</th><th>Description</th><th>Discount</th><th>Product</th><th class="num">Used</th><th>Expires</th><th>State</th><th>Actions</th></tr></thead>
+        <tbody>
+          {codes.map((c) => { const [label, cls] = state(c); return (
+            <tr class={label !== "live" ? "dim" : ""}>
+              <td class="mono"><strong>{c.code}</strong></td>
+              <td class="clip">{c.description ?? ""}</td>
+              <td class="nowrap">{c.percent_off ? `${c.percent_off}% off` : ""}{c.percent_off && c.amount_off_pence ? " + " : ""}{c.amount_off_pence ? `${fmtMoney(c.amount_off_pence)} off` : ""}</td>
+              <td>{c.product}</td>
+              <td class="num">{c.redemptions}{c.max_redemptions !== null ? ` / ${c.max_redemptions}` : ""}</td>
+              <td class="nowrap">{c.expires_at ? fmtShort(c.expires_at - 1) : "never"}</td>
+              <td><span class={`tag ${cls}`}>{label}</span></td>
+              <td>
+                <div class="ad-actions">
+                  <a class="btn btn-outline btn-xs" href={`?edit=${encodeURIComponent(c.code)}`}>Edit</a>
+                  <form method="post" action="/api/admin/discounts" class="ad-inline">
+                    <input type="hidden" name="action" value="toggle" /><input type="hidden" name="code" value={c.code} /><input type="hidden" name="_back" value="/admin/discounts" />
+                    <button class="btn btn-outline btn-xs" type="submit">{c.active ? "Deactivate" : "Activate"}</button>
+                  </form>
+                  {c.redemptions === 0 && (
+                    <form method="post" action="/api/admin/discounts" class="ad-inline" data-confirm={`Delete code ${c.code}? This cannot be undone.`}>
+                      <input type="hidden" name="action" value="delete" /><input type="hidden" name="code" value={c.code} /><input type="hidden" name="_back" value="/admin/discounts" />
+                      <button class="btn btn-ghost btn-xs" type="submit">Delete</button>
+                    </form>
+                  )}
+                </div>
+              </td>
+            </tr>
+          ); })}
+          {!codes.length && <tr><td colspan="8" class="ad-empty">No discount codes yet.</td></tr>}
+        </tbody>
+      </table></div>
+      <p class="hint">Codes that have been redeemed cannot be deleted (they are referenced by enrolments); deactivate them instead.</p>
+    </section>
+    <section class="ad-card">
+      <h2>{edit ? `Edit ${edit.code}` : "New code"}</h2>
+      <form method="post" action="/api/admin/discounts">
+        <input type="hidden" name="action" value={edit ? "update" : "create"} />
+        <input type="hidden" name="_back" value="/admin/discounts" />
+        <div class="field"><label for="code">Code</label><input id="code" name="code" type="text" required pattern="[A-Za-z0-9_-]{3,32}" maxlength="32" value={edit?.code ?? ""} readonly={!!edit} style="text-transform:uppercase" /><p class="hint">3–32 letters, digits, - or _. Case-insensitive at checkout.</p></div>
+        <div class="field"><label for="description">Description (internal)</label><input id="description" name="description" type="text" maxlength="200" value={edit?.description ?? ""} /></div>
+        <div class="ad-form-grid">
+          <div class="field"><label for="percent_off">Percent off</label><input id="percent_off" name="percent_off" type="number" min="0" max="100" step="1" value={edit?.percent_off ?? ""} /></div>
+          <div class="field"><label for="amount_off">Amount off (£)</label><div class="money"><input id="amount_off" name="amount_off" type="text" inputmode="decimal" value={edit?.amount_off_pence ? penceToPounds(edit.amount_off_pence) : ""} /></div></div>
+          <div class="field"><label for="product">Product</label><select id="product" name="product">{["certification", "membership"].map((p) => <option value={p} selected={(edit?.product ?? "certification") === p}>{p}</option>)}</select></div>
+          <div class="field"><label for="max_redemptions">Max redemptions</label><input id="max_redemptions" name="max_redemptions" type="number" min="1" step="1" value={edit?.max_redemptions ?? ""} /><p class="hint">Blank = unlimited</p></div>
+          <div class="field"><label for="expires">Expires after (London day)</label><input id="expires" name="expires" type="date" value={expiresDay} /><p class="hint">Blank = never</p></div>
+          <div class="field"><label class="check"><input type="checkbox" name="active" checked={edit ? !!edit.active : true} /> Active</label></div>
+        </div>
+        <p class="hint">Give a percentage, a fixed amount, or both (percentage applied first). The price never goes below £0.</p>
+        <div class="btn-row"><button class="btn btn-sm" type="submit">{edit ? "Save changes" : "Create code"}</button>{edit && <a class="btn btn-ghost btn-sm" href="/admin/discounts">Cancel</a>}</div>
+      </form>
+    </section>
+  </div>
+</Admin>

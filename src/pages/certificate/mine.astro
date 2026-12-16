@@ -1,0 +1,107 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/pro.css";
+import { pageUser } from "~/lib/web/http";
+import { getMemberStatus } from "~/lib/server/status";
+import { linkedInUrl, qrSvg, verifyUrl } from "~/lib/server/certification";
+import { appUrl } from "~/lib/server/env";
+import { COURSE } from "~/lib/content";
+import { fmtDate } from "~/lib/server/time";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const st = await getMemberStatus(u.id);
+const cert = st.certificate;
+const url = cert ? verifyUrl(cert.credential_id) : "";
+const badge = cert ? appUrl(`/badge/${cert.credential_id}.svg`) : "";
+const embed = cert
+  ? `<a href="${url}" target="_blank" rel="noopener" title="Verify ${COURSE.designation} credential ${cert.credential_id}"><img src="${badge}" alt="${COURSE.designation} — verify credential ${cert.credential_id}" width="120" height="120"></a>`
+  : "";
+---
+<App title="Certificate">
+  {!cert ? (
+    <section class="cert-empty panel">
+      <p class="eyebrow">Your certificate</p>
+      <h1 class="pe-title">You have not been certified yet</h1>
+      <p>Your certificate, digital badge and public verification page are issued automatically when you pass every mandatory module assessment, the required certification simulations and the final certification examination.</p>
+      {st.enrolled ? (
+        <div class="btn-row"><a class="btn" href="/learn">Continue your pathway</a><a class="btn btn-outline" href="/exam">Certification requirements</a></div>
+      ) : (
+        <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme</a><a class="btn btn-outline" href="/qualification">About the qualification</a></div>
+      )}
+    </section>
+  ) : (
+    <>
+      <div class="pe-head row between">
+        <div>
+          <p class="eyebrow">Your certificate</p>
+          <h1 class="pe-title">{COURSE.designation}</h1>
+          <p class="muted mb-0">Credential <span class="mono">{cert.credential_id}</span> · issued {fmtDate(cert.issued_at)}</p>
+        </div>
+        <div class="btn-row">
+          <a class="btn" href={`/certificate/${cert.credential_id}.pdf`} download data-testid="pdf-download">Download PDF</a>
+          <a class="btn btn-outline" href={`/verify/${cert.credential_id}`} target="_blank">Public verification page</a>
+        </div>
+      </div>
+
+      <figure class="cert-preview" aria-label="Certificate preview">
+        <div class="cert-paper">
+          <div class="cert-inner">
+            <p class="cert-org">Academy of Legal Assistants</p>
+            <p class="cert-small">This is to certify that</p>
+            <p class="cert-name">{cert.holder_name}</p>
+            <p class="cert-small">has successfully completed the programme and assessments of the</p>
+            <p class="cert-title">{COURSE.designation}</p>
+            <div class="cert-foot">
+              <div><span>Date of issue</span>{fmtDate(cert.issued_at)}</div>
+              <div><span>Credential identifier</span>{cert.credential_id}</div>
+              <div class="cert-qr" set:html={qrSvg(url, 72)} />
+            </div>
+          </div>
+        </div>
+        <figcaption class="small muted">Preview. The PDF is the formal certificate. The name shown is the name on your account when the certificate was issued — contact support if it needs correcting.</figcaption>
+      </figure>
+
+      <div class="grid g-2 cert-tools">
+        <section class="panel">
+          <h2 class="h3">Badges</h2>
+          <div class="cert-badges">
+            <figure><img src={`/badge/${cert.credential_id}.svg`} alt="Your live credential badge" width="120" height="120" /><figcaption class="small">Live badge — shows your current status</figcaption></figure>
+            <figure class={st.activeVerified ? "" : "cert-badge-off"}><img src="/brand/badge-active.svg" alt="Active verification badge" width="120" height="120" /><figcaption class="small">{st.activeVerified ? `Active verification until ${fmtDate(st.verificationValidUntil)}` : <>Active verification — <a href="/membership/manage">available with membership</a></>}</figcaption></figure>
+          </div>
+          <a class="btn btn-outline btn-sm" href={`/badge/${cert.credential_id}.svg`} download={`ALA-badge-${cert.credential_id}.svg`}>Download badge (SVG)</a>
+        </section>
+
+        <section class="panel">
+          <h2 class="h3">Share your credential</h2>
+          <a class="btn cert-linkedin" href={linkedInUrl(cert)} target="_blank" rel="noopener">Add to LinkedIn profile</a>
+          <p class="small muted">Opens LinkedIn with the credential name, issuing organisation, date, identifier and verification link filled in.</p>
+          <label for="share-url">Verification link</label>
+          <div class="copy-row"><input id="share-url" type="text" readonly value={url} /><button class="btn btn-outline btn-sm" type="button" data-copy="share-url">Copy</button></div>
+          <div class="cert-qr-big"><div set:html={qrSvg(url, 132)} /><p class="small muted">QR code for your verification page. Employers can scan it from your printed certificate or CV.</p></div>
+        </section>
+      </div>
+
+      <section class="panel mt-2">
+        <h2 class="h3">Embed your badge</h2>
+        <p class="small muted">Paste this into your website or email signature. The badge always reflects your current status and links to your verification page.</p>
+        <label for="embed-code" class="sr-only">Embed code</label>
+        <textarea id="embed-code" readonly rows="3" class="mono small">{embed}</textarea>
+        <button class="btn btn-outline btn-sm mt-1" type="button" data-copy="embed-code">Copy embed code</button>
+      </section>
+
+      <p class="small muted mt-2">Describe your credential accurately: "ALA Certified Legal Assistant (ACLA)". ALA certification is a private professional credential. It is not a regulated legal qualification and does not confer solicitor status.</p>
+    </>
+  )}
+  <script is:inline>
+    document.querySelectorAll("[data-copy]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var el = document.getElementById(b.getAttribute("data-copy"));
+        el.select();
+        (navigator.clipboard ? navigator.clipboard.writeText(el.value) : Promise.resolve(document.execCommand("copy"))).then(function () {
+          var t = b.textContent; b.textContent = "Copied"; setTimeout(function () { b.textContent = t; }, 1600);
+        });
+      });
+    });
+  </script>
+</App>

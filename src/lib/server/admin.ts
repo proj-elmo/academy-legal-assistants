@@ -42,7 +42,7 @@ export function parseRange(url: URL, defaultDays = 30): { from: string; to: stri
   if (!DAY_RE.test(to) || to > today) to = today;
   if (!DAY_RE.test(from) || from > to) from = addDaysToDay(to, -(defaultDays - 1));
   if (dayRange(from, to).length >= 800) from = addDaysToDay(to, -799);
-  return { from, to, fromTs: Date.parse(`${from}T00:00:00Z`) - 3_600_000, toTs: Date.parse(`${to}T23:59:59Z`) + 1 };
+  return { from, to, fromTs: londonMidnight(from), toTs: londonMidnight(addDaysToDay(to, 1)) };
 }
 
 async function count(sql: string, ...p: unknown[]): Promise<number> {
@@ -280,3 +280,10 @@ export function str(v: unknown, label: string, max: number, required = false): s
 }
 
 export const asList = (v: unknown): string[] => (v === undefined || v === null ? [] : Array.isArray(v) ? v.map(String) : [String(v)]);
+
+/** Timestamp of the most recent midnight in Europe/London (to the nearest 15 minutes). */
+export function londonMidnight(day = londonDay()): number {
+  let ts = Date.parse(`${day}T00:00:00Z`) - 3_600_000;
+  while (londonDay(ts) !== day) ts += 900_000;
+  return ts;
+}

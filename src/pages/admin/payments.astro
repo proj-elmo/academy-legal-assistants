@@ -1,0 +1,152 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { paymentsMode } from "~/lib/server/payments";
+import { getEnv } from "~/lib/server/env";
+import { fmtDateTime, fmtShort, fmtMoney } from "~/lib/server/time";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const tab = ["payments", "subscriptions", "events"].includes(sp.get("tab") ?? "") ? sp.get("tab")! : "payments";
+const status = sp.get("status") ?? "";
+const q = (sp.get("q") ?? "").trim().slice(0, 120);
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const PAGE = 100;
+
+let rows: Record<string, any>[] = [];
+let total = 0;
+if (tab === "payments") {
+  const w: string[] = ["1=1"]; const p: unknown[] = [];
+  if (status) { w.push("p.status = ?"); p.push(status); }
+  if (q) { w.push("(u.email LIKE ? OR p.id = ? OR p.provider_ref = ?)"); p.push(`%${q}%`, q, q); }
+  total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM payments p LEFT JOIN users u ON u.id = p.user_id WHERE ${w.join(" AND ")}`, ...p))?.n ?? 0;
+  rows = await all(`SELECT p.*, u.email, u.name FROM payments p LEFT JOIN users u ON u.id = p.user_id WHERE ${w.join(" AND ")} ORDER BY p.created_at DESC LIMIT ? OFFSET ?`, ...p, PAGE, (page - 1) * PAGE);
+} else if (tab === "subscriptions") {
+  const w: string[] = ["1=1"]; const p: unknown[] = [];
+  if (status) { w.push("s.status = ?"); p.push(status); }
+  if (q) { w.push("(u.email LIKE ? OR s.provider_sub_id = ?)"); p.push(`%${q}%`, q); }
+  total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM subscriptions s LEFT JOIN users u ON u.id = s.user_id WHERE ${w.join(" AND ")}`, ...p))?.n ?? 0;
+  rows = await all(`SELECT s.*, u.email, u.name FROM subscriptions s LEFT JOIN users u ON u.id = s.user_id WHERE ${w.join(" AND ")} ORDER BY s.updated_at DESC LIMIT ? OFFSET ?`, ...p, PAGE, (page - 1) * PAGE);
+} else {
+  const w: string[] = ["1=1"]; const p: unknown[] = [];
+  if (status) { w.push("status = ?"); p.push(status); }
+  if (q) { w.push("(id = ? OR type LIKE ?)"); p.push(q, `%${q}%`); }
+  total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM payment_events WHERE ${w.join(" AND ")}`, ...p))?.n ?? 0;
+  rows = await all(`SELECT * FROM payment_events WHERE ${w.join(" AND ")} ORDER BY received_at DESC LIMIT ? OFFSET ?`, ...p, PAGE, (page - 1) * PAGE);
+}
+const pages = Math.max(1, Math.ceil(total / PAGE));
+const statuses: Record<string, string[]> = {
+  payments: ["paid", "refunded", "partially_refunded", "failed", "disputed"],
+  subscriptions: ["active", "trialing", "past_due", "canceled", "incomplete", "unpaid"],
+  events: ["processed", "ignored", "failed"],
+};
+const mode = paymentsMode();
+const live = mode === "stripe" && (getEnv().STRIPE_SECRET_KEY ?? "").startsWith("sk_live_");
+const pageQs = (n: number) => { const x = new URLSearchParams(sp); x.set("page", String(n)); return `?${x}`; };
+const back = Astro.url.pathname + Astro.url.search;
+const subTag = (s: string) => (["active", "trialing"].includes(s) ? "tag-ok" : s === "past_due" ? "tag-warn" : s === "canceled" ? "tag-muted" : "tag-bad");
+const payTag = (s: string) => (s === "paid" ? "tag-ok" : s === "failed" || s === "disputed" ? "tag-bad" : "tag-muted");
+---
+<Admin title="Payments">
+  <div class="ad-head">
+    <div><h1>Payments</h1><p>Mode: <strong>{mode}</strong>{mode === "stripe" ? (live ? " (live keys)" : " (test keys or not configured)") : " — local mock checkout, no money moves"}.</p></div>
+    <div class="ad-actions">
+      <form method="post" action="/api/admin/payments" class="ad-inline" data-confirm="Re-sync stale subscriptions with Stripe now?">
+        <input type="hidden" name="action" value="reconcile" /><input type="hidden" name="_back" value={back} />
+        <button class="btn btn-outline btn-sm" type="submit">Reconcile subscriptions</button>
+      </form>
+      <a class="btn btn-outline btn-sm" href="/api/admin/export/payments">Export payments</a>
+      <a class="btn btn-outline btn-sm" href="/api/admin/export/subscriptions">Export subscriptions</a>
+    </div>
+  </div>
+  <nav class="ad-tabs" aria-label="Payments views">
+    <a href="?tab=payments" aria-current={tab === "payments" ? "page" : undefined}>Payments</a>
+    <a href="?tab=subscriptions" aria-current={tab === "subscriptions" ? "page" : undefined}>Subscriptions</a>
+    <a href="?tab=events" aria-current={tab === "events" ? "page" : undefined}>Webhook events</a>
+  </nav>
+  <form class="ad-filters" method="get">
+    <input type="hidden" name="tab" value={tab} />
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder={tab === "events" ? "Event id or type" : "Email or reference"} /></div>
+    <div class="f"><label for="status">Status</label><select id="status" name="status"><option value="">Any</option>{statuses[tab].map((s) => <option value={s} selected={status === s}>{s}</option>)}</select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+    <span class="small muted">{num(total)} result{total === 1 ? "" : "s"}</span>
+  </form>
+
+  {tab === "payments" && (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th>Date</th><th>Customer</th><th>Kind</th><th class="num">Amount</th><th class="num">Refunded</th><th>Status</th><th>Provider</th><th>Reference</th><th>Action</th></tr></thead>
+      <tbody>
+        {rows.map((p) => (
+          <tr>
+            <td class="nowrap">{fmtDateTime(p.created_at)}</td>
+            <td>{p.user_id ? <a href={`/admin/users/${p.user_id}`}>{p.email ?? p.user_id}</a> : "—"}</td>
+            <td>{p.kind}{p.plan ? ` · ${p.plan}` : ""}</td>
+            <td class="num">{fmtMoney(p.amount_pence, p.currency)}</td>
+            <td class="num">{p.refunded_pence ? fmtMoney(p.refunded_pence, p.currency) : "—"}</td>
+            <td><span class={`tag ${payTag(p.status)}`}>{p.status}</span></td>
+            <td>{p.provider}</td>
+            <td class="mono clip" title={p.provider_ref ?? ""}>{p.provider_ref ?? "—"}</td>
+            <td>
+              {["paid", "partially_refunded"].includes(p.status) ? (
+                <form method="post" action="/api/admin/payments" class="ad-inline" data-confirm={`Refund ${fmtMoney(p.amount_pence, p.currency)} in full to ${p.email ?? "this customer"}?${p.kind === "enrolment" ? " Their enrolment will be marked refunded." : ""}${p.provider === "stripe" ? " This issues a real Stripe refund." : ""}`}>
+                  <input type="hidden" name="action" value="refund" /><input type="hidden" name="payment_id" value={p.id} /><input type="hidden" name="_back" value={back} />
+                  <button class="btn btn-outline btn-xs" type="submit">Refund</button>
+                </form>
+              ) : <span class="muted">—</span>}
+            </td>
+          </tr>
+        ))}
+        {!rows.length && <tr><td colspan="9" class="ad-empty">No payments.</td></tr>}
+      </tbody>
+    </table></div>
+  )}
+
+  {tab === "subscriptions" && (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th>Member</th><th>Plan</th><th>Status</th><th class="num">Amount</th><th>Period end</th><th>Cancel at end</th><th>Created</th><th>Cancelled</th><th>Provider id</th></tr></thead>
+      <tbody>
+        {rows.map((s) => (
+          <tr>
+            <td><a href={`/admin/users/${s.user_id}`}>{s.email ?? s.user_id}</a></td>
+            <td>{s.plan}</td>
+            <td><span class={`tag ${subTag(s.status)}`}>{s.status}</span></td>
+            <td class="num">{fmtMoney(s.amount_pence)}</td>
+            <td class="nowrap">{fmtShort(s.current_period_end)}</td>
+            <td>{s.cancel_at_period_end ? "yes" : "—"}</td>
+            <td class="nowrap">{fmtShort(s.created_at)}</td>
+            <td class="nowrap">{fmtShort(s.canceled_at)}</td>
+            <td class="mono clip">{s.provider_sub_id}</td>
+          </tr>
+        ))}
+        {!rows.length && <tr><td colspan="9" class="ad-empty">No subscriptions.</td></tr>}
+      </tbody>
+    </table></div>
+  )}
+
+  {tab === "events" && (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th>Received</th><th>Event id</th><th>Type</th><th>Status</th><th>Processed</th><th>Error</th></tr></thead>
+      <tbody>
+        {rows.map((e) => (
+          <tr class={e.status === "failed" ? "hl" : ""}>
+            <td class="nowrap">{fmtDateTime(e.received_at)}</td>
+            <td class="mono">{e.id}</td>
+            <td class="mono">{e.type}</td>
+            <td><span class={`tag ${e.status === "processed" ? "tag-ok" : e.status === "failed" ? "tag-bad" : "tag-muted"}`}>{e.status}</span></td>
+            <td class="nowrap">{fmtDateTime(e.processed_at)}</td>
+            <td class="wrap-text">{e.error ?? ""}</td>
+          </tr>
+        ))}
+        {!rows.length && <tr><td colspan="6" class="ad-empty">No webhook events recorded.</td></tr>}
+      </tbody>
+    </table></div>
+  )}
+  <div class="ad-pager">
+    {page > 1 && <a class="btn btn-outline btn-xs" href={pageQs(page - 1)}>Previous</a>}
+    <span class="muted">Page {page} of {pages}</span>
+    {page < pages && <a class="btn btn-outline btn-xs" href={pageQs(page + 1)}>Next</a>}
+  </div>
+</Admin>

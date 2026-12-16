@@ -1,0 +1,210 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getMemberStatus, COURSE_ID } from "~/lib/server/status";
+import { pathState } from "~/lib/server/learning";
+import { examEligibility } from "~/lib/server/assessment";
+import { adminEmails } from "~/lib/server/env";
+import { fmtDateTime, fmtShort, fmtMoney } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const id = Astro.params.id ?? "";
+const user = await first<Record<string, any>>("SELECT * FROM users WHERE id = ?", id);
+if (!user) return new Response("Not found", { status: 404 });
+
+const cert = await first<Record<string, any>>("SELECT * FROM certificates WHERE user_id = ? AND course_id = ?", id, COURSE_ID);
+const [st, enrolment, profile, payments, subs, assessments, sims, audit, xp] = await Promise.all([
+  getMemberStatus(id),
+  first<Record<string, any>>("SELECT * FROM enrolments WHERE user_id = ? AND course_id = ?", id, COURSE_ID),
+  first<Record<string, any>>("SELECT slug, display_name, listed, hidden_by_admin, tier, verified_until FROM profiles WHERE user_id = ?", id),
+  all<Record<string, any>>("SELECT * FROM payments WHERE user_id = ? ORDER BY created_at DESC", id),
+  all<Record<string, any>>("SELECT * FROM subscriptions WHERE user_id = ? ORDER BY updated_at DESC", id),
+  all<Record<string, any>>("SELECT id, kind, ref, status, started_at, submitted_at, score, passed, deadline_at FROM assessments WHERE user_id = ? ORDER BY started_at DESC LIMIT 100", id),
+  all<Record<string, any>>("SELECT sim_id, status, score, started_at, submitted_at FROM sim_attempts WHERE user_id = ? ORDER BY started_at DESC LIMIT 50", id),
+  all<Record<string, any>>("SELECT a.*, u.email AS actor_email FROM audit_log a LEFT JOIN users u ON u.id = a.actor_user_id WHERE a.target = ? OR a.actor_user_id = ? OR a.target = ? ORDER BY a.created_at DESC LIMIT 100", id, id, cert?.credential_id ?? "-"),
+  first<{ n: number }>("SELECT COALESCE(SUM(amount),0) AS n FROM xp_events WHERE user_id = ?", id),
+]);
+const path = await pathState(id, st.enrolled);
+const elig = st.enrolled ? await examEligibility(id) : null;
+const back = `/admin/users/${id}`;
+const isSelf = me.id === id;
+const bootstrapAdmin = adminEmails().includes(String(user.email).toLowerCase());
+const pctDone = path.totalLessons ? Math.round((path.completed / path.totalLessons) * 100) : 0;
+const yes = (b: unknown) => (b ? "Yes" : "No");
+---
+<Admin title={user.name} crumbs={[["/admin/users", "Users"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>{user.name}</h1>
+      <p>{user.email} · <span class="mono">{user.id}</span></p>
+    </div>
+    <div class="ad-actions">
+      {user.role === "admin" && <span class="tag tag-gold">admin</span>}
+      <span class={`tag ${user.status === "active" ? "tag-ok" : "tag-bad"}`}>{user.status}</span>
+      <span class="tag tag-outline">tier: {st.tier}</span>
+      {profile?.slug && profile.listed ? <a class="btn btn-outline btn-xs" href={`/directory/${profile.slug}`} target="_blank" rel="noopener">Public profile</a> : null}
+    </div>
+  </div>
+
+  <div class="ad-grid ad-grid-3">
+    <section class="ad-card">
+      <h2>Account</h2>
+      <dl class="ad-dl">
+        <dt>Registered</dt><dd>{fmtDateTime(user.created_at)}</dd>
+        <dt>Last sign-in</dt><dd>{fmtDateTime(user.last_login_at)}</dd>
+        <dt>Email verified</dt><dd>{fmtDateTime(user.email_verified_at)}</dd>
+        <dt>Reminders</dt><dd>{yes(user.reminders_opt_in)}</dd>
+        <dt>Marketing</dt><dd>{yes(user.marketing_opt_in)}</dd>
+        <dt>Leaderboard</dt><dd>{yes(user.leaderboard_opt_in)}{user.pseudonym ? ` (${user.pseudonym})` : ""}</dd>
+        <dt>XP</dt><dd>{xp?.n ?? 0}</dd>
+        <dt>Stripe customer</dt><dd class="mono">{user.stripe_customer_id ?? "—"}</dd>
+        <dt>Directory</dt><dd>{profile ? `${profile.listed ? "listed" : "not listed"}${profile.hidden_by_admin ? ", hidden by admin" : ""}` : "no profile"}</dd>
+      </dl>
+    </section>
+    <section class="ad-card">
+      <h2>Status attributes</h2>
+      <dl class="ad-dl">
+        <dt>Enrolled</dt><dd>{enrolment ? `${enrolment.status} (${enrolment.source}, ${fmtShort(enrolment.created_at)})` : "No"}</dd>
+        <dt>Certificate</dt><dd>{cert ? <><a href={`/admin/certificates?q=${cert.credential_id}`} class="mono">{cert.credential_id}</a> — {cert.status}</> : "None"}</dd>
+        <dt>Subscription</dt><dd>{st.subscription ? `${st.subscription.plan}, ${st.subscription.status}${st.subscription.cancel_at_period_end ? " (cancels at period end)" : ""}` : "None"}</dd>
+        <dt>Subscription active</dt><dd>{yes(st.subscriptionActive)}</dd>
+        <dt>Verification until</dt><dd>{fmtShort(st.verificationValidUntil)}{st.verificationValidUntil && !st.verificationValid ? " (lapsed)" : ""}</dd>
+        <dt>Last revalidated</dt><dd>{fmtShort(st.lastRevalidatedAt)}</dd>
+        <dt>Needs revalidation</dt><dd>{yes(st.needsRevalidation)}</dd>
+        <dt>Exam time</dt><dd>×{user.exam_time_multiplier}{user.accommodation_note ? ` — ${user.accommodation_note}` : ""}</dd>
+        <dt>Exam eligibility</dt><dd>{elig ? (elig.ok ? "Eligible" : `${elig.attempts} attempt(s); ${elig.availableAt ? `cooldown until ${fmtDateTime(elig.availableAt)}` : "not eligible"}`) : "Not enrolled"}</dd>
+      </dl>
+    </section>
+    <section class="ad-card">
+      <h2>Progress</h2>
+      <p class="mb-0"><strong>{path.completed}</strong> of {path.totalLessons} lessons ({pctDone}%)</p>
+      <div class="progress mb-1" style="margin-top:.4rem"><span style={`width:${pctDone}%`}></span></div>
+      <dl class="ad-dl">
+        <dt>Module assessments</dt><dd>{path.assessmentsPassed} / {path.modules.length} passed</dd>
+        <dt>Cert. simulations</dt><dd>{path.certSimsPassed} / {path.certSimsTotal} passed</dd>
+        <dt>Current lesson</dt><dd>{path.current ? `${path.current.module.number}. ${path.current.title}` : "—"}</dd>
+      </dl>
+      <details class="ad-details mt-1"><summary>Per module</summary>
+        <table class="ad-table">
+          <thead><tr><th>Module</th><th class="num">Lessons</th><th class="num">Best</th><th>Passed</th></tr></thead>
+          <tbody>{path.modules.map((m) => <tr><td>{m.number}. {m.title}</td><td class="num">{m.completedLessons}/{m.lessons.length}</td><td class="num">{m.assessment.best === null ? "—" : `${Math.round(m.assessment.best * 100)}%`}</td><td>{m.assessment.passed ? "✓" : ""}</td></tr>)}</tbody>
+        </table>
+      </details>
+    </section>
+  </div>
+
+  <section class="ad-section ad-card">
+    <h2>Actions</h2>
+    <div class="ad-grid">
+      <div class="stack">
+        {isSelf ? <p class="small muted">You cannot suspend or change the role of your own account.</p> : (
+          <>
+            <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm={user.status === "active" ? "Suspend this account? Their sessions will be ended." : "Reactivate this account?"}>
+              <input type="hidden" name="_back" value={back} />
+              <input type="hidden" name="action" value={user.status === "active" ? "suspend" : "reactivate"} />
+              <button class={`btn btn-sm ${user.status === "active" ? "btn-danger" : ""}`} type="submit" disabled={user.status === "deleted"}>{user.status === "active" ? "Suspend account" : "Reactivate account"}</button>
+            </form>
+            <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Change this user's role?">
+              <input type="hidden" name="_back" value={back} />
+              <input type="hidden" name="action" value="role" />
+              <label class="sr-only" for="role">Role</label>
+              <select id="role" name="role"><option value="user" selected={user.role === "user"}>user</option><option value="admin" selected={user.role === "admin"}>admin</option></select>
+              <button class="btn btn-outline btn-sm" type="submit">Change role</button>
+            </form>
+            {bootstrapAdmin && <p class="hint">This email is in ADMIN_EMAILS and is re-promoted to admin on every sign-in.</p>}
+          </>
+        )}
+        <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Grant a complimentary enrolment (no payment)?">
+          <input type="hidden" name="_back" value={back} />
+          <input type="hidden" name="action" value="grant" />
+          <label class="sr-only" for="grant-note">Reason</label>
+          <input id="grant-note" name="note" type="text" placeholder="Reason (recorded in audit log)" maxlength="200" />
+          <button class="btn btn-outline btn-sm" type="submit" disabled={enrolment?.status === "active"}>{enrolment?.status === "active" ? "Already enrolled" : "Grant enrolment (comp)"}</button>
+        </form>
+      </div>
+      <div class="stack">
+        <form method="post" action={`/api/admin/users/${id}`} class="ad-inline">
+          <input type="hidden" name="_back" value={back} />
+          <input type="hidden" name="action" value="accommodation" />
+          <label for="mult" class="small" style="margin:0">Exam time ×</label>
+          <select id="mult" name="multiplier">{[1, 1.25, 1.5, 1.75, 2, 2.5, 3].map((m) => <option value={m} selected={Number(user.exam_time_multiplier) === m}>{m}</option>)}</select>
+          <label class="sr-only" for="acc-note">Note</label>
+          <input id="acc-note" name="note" type="text" value={user.accommodation_note ?? ""} placeholder="Accommodation note" maxlength="300" />
+          <button class="btn btn-outline btn-sm" type="submit">Save accommodation</button>
+        </form>
+        <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Waive the examination waiting period for this user?">
+          <input type="hidden" name="_back" value={back} />
+          <input type="hidden" name="action" value="reset-cooldown" />
+          <button class="btn btn-outline btn-sm" type="submit" disabled={!elig?.availableAt}>Reset exam cooldown</button>
+          <span class="hint">{elig?.availableAt ? `Currently waiting until ${fmtDateTime(elig.availableAt)}` : "No cooldown in effect"}</span>
+        </form>
+        {cert && (
+          <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={cert.status === "valid" ? "Revoke this certificate? It will show as revoked on verification." : "Reinstate this certificate?"}>
+            <input type="hidden" name="_back" value={back} />
+            <input type="hidden" name="credential_id" value={cert.credential_id} />
+            <input type="hidden" name="action" value={cert.status === "valid" ? "revoke" : "reinstate"} />
+            {cert.status === "valid" && <><label class="sr-only" for="rev-reason">Reason</label><input id="rev-reason" name="reason" type="text" required placeholder="Revocation reason" maxlength="300" /></>}
+            <button class={`btn btn-sm ${cert.status === "valid" ? "btn-danger" : "btn-outline"}`} type="submit">{cert.status === "valid" ? "Revoke certificate" : "Reinstate certificate"}</button>
+          </form>
+        )}
+      </div>
+    </div>
+    <p class="small muted mt-1 mb-0">Impersonation is deliberately not available. Every action here is recorded in the audit log.</p>
+  </section>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card">
+      <h2>Payments</h2>
+      <div class="ad-table-wrap tall"><table class="ad-table">
+        <thead><tr><th>Date</th><th>Kind</th><th class="num">Amount</th><th class="num">Refunded</th><th>Status</th><th>Provider</th></tr></thead>
+        <tbody>
+          {payments.map((p) => <tr><td class="nowrap">{fmtShort(p.created_at)}</td><td>{p.kind}{p.plan ? ` (${p.plan})` : ""}</td><td class="num">{fmtMoney(p.amount_pence, p.currency)}</td><td class="num">{p.refunded_pence ? fmtMoney(p.refunded_pence, p.currency) : "—"}</td><td>{p.status}</td><td>{p.provider}</td></tr>)}
+          {!payments.length && <tr><td colspan="6" class="ad-empty">No payments.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Subscriptions</h2>
+      <div class="ad-table-wrap tall"><table class="ad-table">
+        <thead><tr><th>Plan</th><th>Status</th><th>Period end</th><th class="num">Amount</th><th>Created</th><th>Cancelled</th></tr></thead>
+        <tbody>
+          {subs.map((s) => <tr><td>{s.plan}</td><td>{s.status}{s.cancel_at_period_end ? " · ending" : ""}</td><td class="nowrap">{fmtShort(s.current_period_end)}</td><td class="num">{fmtMoney(s.amount_pence)}</td><td class="nowrap">{fmtShort(s.created_at)}</td><td class="nowrap">{fmtShort(s.canceled_at)}</td></tr>)}
+          {!subs.length && <tr><td colspan="6" class="ad-empty">No subscriptions.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Assessments</h2>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Started</th><th>Kind</th><th>Ref</th><th>Status</th><th class="num">Score</th><th>Result</th></tr></thead>
+        <tbody>
+          {assessments.map((a) => <tr><td class="nowrap">{fmtDateTime(a.started_at)}</td><td>{a.kind}</td><td>{a.ref ?? "—"}</td><td>{a.status}</td><td class="num">{a.score === null ? "—" : `${Math.round(a.score * 100)}%`}</td><td>{a.passed === null ? "—" : a.passed ? <span class="tag tag-ok">pass</span> : <span class="tag tag-bad">fail</span>}</td></tr>)}
+          {!assessments.length && <tr><td colspan="6" class="ad-empty">No assessments.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+    <section class="ad-card">
+      <h2>Simulations</h2>
+      <div class="ad-table-wrap"><table class="ad-table">
+        <thead><tr><th>Started</th><th>Simulation</th><th>Status</th><th class="num">Score</th></tr></thead>
+        <tbody>
+          {sims.map((a) => <tr><td class="nowrap">{fmtDateTime(a.started_at)}</td><td class="mono">{a.sim_id}</td><td>{a.status}</td><td class="num">{a.score === null ? "—" : `${Math.round(a.score * 100)}%`}</td></tr>)}
+          {!sims.length && <tr><td colspan="4" class="ad-empty">No simulation attempts.</td></tr>}
+        </tbody>
+      </table></div>
+    </section>
+  </div>
+
+  <section class="ad-section ad-card">
+    <div class="ad-card-head"><h2>Audit trail</h2><a class="small" href={`/admin/audit?target=${id}`}>Open in audit log</a></div>
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th>When</th><th>Actor</th><th>Action</th><th>Target</th><th>Detail</th></tr></thead>
+      <tbody>
+        {audit.map((a) => <tr><td class="nowrap">{fmtDateTime(a.created_at)}</td><td class="clip">{a.actor_email ?? a.actor_user_id ?? "system"}</td><td class="mono">{a.action}</td><td class="mono clip">{a.target ?? "—"}</td><td class="mono wrap-text">{a.detail_json ?? ""}</td></tr>)}
+        {!audit.length && <tr><td colspan="5" class="ad-empty">No audit entries.</td></tr>}
+      </tbody>
+    </table></div>
+  </section>
+</Admin>

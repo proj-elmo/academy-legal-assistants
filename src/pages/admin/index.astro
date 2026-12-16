@@ -1,0 +1,88 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { periodKpis, subscriptionKpis, operationalCounts, dailySeries, funnel, pct, num, londonMidnight } from "~/lib/server/admin";
+import { barChart, lineChart, sparkline } from "~/lib/server/admin-charts";
+import { fmtMoney, londonDay, addDaysToDay, DAY_MS } from "~/lib/server/time";
+
+const u = pageAdmin(Astro);
+if (u instanceof Response) return u;
+
+const s = await getSettings();
+const t = Date.now();
+const todayStart = londonMidnight();
+const [today, d7, d30, subs, ops] = await Promise.all([
+  periodKpis(todayStart), periodKpis(t - 7 * DAY_MS), periodKpis(t - 30 * DAY_MS), subscriptionKpis(s), operationalCounts(s),
+]);
+const to = londonDay();
+const from = addDaysToDay(to, -29);
+const series = await dailySeries(from, to);
+const f = await funnel(londonMidnight(from), t + 1, from, to);
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const passRate = (k: { examsTaken: number; examsPassed: number }) => (k.examsTaken ? `${pct(k.examsPassed, k.examsTaken)}%` : "—");
+const rows: [string, (k: typeof today) => string][] = [
+  ["Registrations", (k) => num(k.registrations)],
+  ["Enrolments", (k) => num(k.enrolments)],
+  ["Revenue (net of refunds)", (k) => money(k.revenuePence)],
+  ["Refunds", (k) => money(k.refundsPence)],
+  ["Certificates issued", (k) => num(k.certificates)],
+  ["Exams sat", (k) => num(k.examsTaken)],
+  ["Exam pass rate", passRate],
+  ["Subscription cancellations", (k) => num(k.cancellations)],
+];
+const emailPct = pct(ops.emailsToday, ops.emailCap);
+const top = Math.max(1, f[0].n, f[1].n);
+---
+<Admin title="Overview">
+  <div class="ad-head">
+    <div><h1>Operations overview</h1><p>First-party data only. Times are Europe/London.</p></div>
+    <div class="ad-actions"><a class="btn btn-outline btn-sm" href="/admin/analytics">Analytics</a><a class="btn btn-outline btn-sm" href="/admin/system">System health</a></div>
+  </div>
+
+  <div class="ad-kpis">
+    <div class="ad-kpi gold"><div class="l">MRR</div><div class="v">{money(subs.mrrPence)}</div><div class="s">ARPU {money(subs.arpuPence)}/mo</div></div>
+    <div class="ad-kpi"><div class="l">Active subscribers</div><div class="v">{num(subs.activeSubscribers)}</div><div class="s">active, trialing or past due</div></div>
+    <div class="ad-kpi"><div class="l">30-day churn</div><div class="v">{subs.churn === null ? "—" : `${(subs.churn * 100).toFixed(1)}%`}</div><div class="s">{subs.cancelled30} cancelled / {subs.activeAtStart} at start</div></div>
+    <div class="ad-kpi"><div class="l">Approx. LTV</div><div class="v">{subs.projectedLtvPence === null ? money(subs.realisedLtvPence) : money(subs.projectedLtvPence)}</div><div class="s">{subs.projectedLtvPence === null ? "realised per paying customer" : `projected · realised ${money(subs.realisedLtvPence)}`}</div></div>
+    <div class="ad-kpi"><div class="l">Revenue 30d</div><div class="v">{money(d30.revenuePence)}</div><Fragment set:html={sparkline(series.revenuePence)} /></div>
+    <div class="ad-kpi"><div class="l">Registrations 30d</div><div class="v">{num(d30.registrations)}</div><Fragment set:html={sparkline(series.registrations)} /></div>
+    <div class={`ad-kpi ${ops.openAlerts ? "bad" : ""}`}><a href="/admin/system#alerts"><div class="l">Open alerts</div><div class="v">{ops.openAlerts}</div><div class="s">unacknowledged</div></a></div>
+    <div class={`ad-kpi ${ops.dataRequests ? "warn" : ""}`}><a href="/admin/support"><div class="l">Open support</div><div class="v">{ops.openSupport}</div><div class="s">{ops.dataRequests} data request{ops.dataRequests === 1 ? "" : "s"}</div></a></div>
+    <div class="ad-kpi"><a href="/admin/enquiries?status=new"><div class="l">New enquiries</div><div class="v">{ops.newEnquiries}</div><div class="s">directory, unread</div></a></div>
+    <div class={`ad-kpi ${emailPct >= 90 ? "bad" : emailPct >= 70 ? "warn" : ""}`}><a href="/admin/emails"><div class="l">Email today</div><div class="v">{num(ops.emailsToday)}</div><div class="s">{emailPct}% of {num(ops.emailCap)} daily cap</div></a></div>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card">
+      <div class="ad-card-head"><h2>Activity by period</h2></div>
+      <div class="ad-table-wrap tall">
+        <table class="ad-table ad-period">
+          <thead><tr><th scope="col">Metric</th><th scope="col">Today</th><th scope="col">7 days</th><th scope="col">30 days</th></tr></thead>
+          <tbody>{rows.map(([l, fn]) => <tr><th scope="row">{l}</th><td>{fn(today)}</td><td>{fn(d7)}</td><td>{fn(d30)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ad-card">
+      <div class="ad-card-head"><h2>Funnel — last 30 days</h2><a class="small" href="/admin/analytics">Change range</a></div>
+      <div class="ad-funnel" role="table" aria-label="Conversion funnel">
+        {f.map((st, i) => (
+          <div class="ad-funnel-row" role="row">
+            <span role="rowheader">{st.label}</span>
+            <span class="ad-funnel-bar" role="cell" aria-hidden="true"><span style={`width:${Math.max(st.n ? 1 : 0, (st.n / top) * 100)}%`}></span></span>
+            <span class="num" role="cell">{num(st.n)}</span>
+            <span class="num small muted" role="cell" title="Conversion from previous stage">{i === 0 ? "" : `${pct(st.n, f[i - 1].n)}%`}</span>
+          </div>
+        ))}
+      </div>
+      <p class="small muted mt-1 mb-0">Visitors are distinct visitors per day (pageviews). Later stages follow the cohort of non-admin users who registered in the window.</p>
+    </section>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card"><div class="ad-card-head"><h3>Net revenue per day</h3><span class="small muted">{money(series.revenuePence.reduce((a, b) => a + b, 0))}</span></div><Fragment set:html={barChart(series.days, series.revenuePence, { title: "Net revenue per day, last 30 days", format: (n) => money(Math.round(n)).replace(/\.00$/, ""), color: "#9a7a2e" })} /></section>
+    <section class="ad-card"><div class="ad-card-head"><h3>Visitors per day</h3><span class="small muted">{num(series.visitors.reduce((a, b) => a + b, 0))} visitor-days</span></div><Fragment set:html={lineChart(series.days, series.visitors, { title: "Distinct visitors per day, last 30 days", format: (n) => String(Math.round(n)) })} /></section>
+    <section class="ad-card"><div class="ad-card-head"><h3>Registrations per day</h3></div><Fragment set:html={barChart(series.days, series.registrations, { title: "Registrations per day, last 30 days", format: (n) => String(Math.round(n * 10) / 10) })} /></section>
+    <section class="ad-card"><div class="ad-card-head"><h3>Enrolments per day</h3></div><Fragment set:html={barChart(series.days, series.enrolments, { title: "Enrolments per day, last 30 days", format: (n) => String(Math.round(n * 10) / 10) })} /></section>
+  </div>
+</Admin>

@@ -1,0 +1,10 @@
+---
+import type { DiagramNode } from "~/lib/content/types";
+interface Props { node: DiagramNode; did: string; n?: number; cls?: string; meta?: boolean }
+const { node, did, n, cls = "", meta = false } = Astro.props;
+---
+<button type="button" class={`dg-node ${cls}`} data-dg-node={node.id} data-detail={node.detail} data-label={node.label} aria-expanded="false" aria-controls={`${did}-detail`}>
+  {n !== undefined && <span class="dg-n" aria-hidden="true">{n}</span>}
+  {meta && node.meta && <span class="dg-meta">{node.meta}</span>}
+  <span class="dg-label">{node.label}</span>
+</button>

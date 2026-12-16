@@ -1,0 +1,144 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/assess.css";
+import { pageUser } from "~/lib/web/http";
+import { getAssessment, submitAssessment, type Report } from "~/lib/server/assessment";
+import { closeIfExpired } from "~/lib/server/assess-gate";
+import { first, parseJson } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { moduleById } from "~/lib/content";
+import { fmtDate, fmtDateTime } from "~/lib/server/time";
+import { md } from "~/lib/web/workmd";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const id = Astro.params.id ?? "";
+let row = await getAssessment(u.id, id);
+if (!row) return new Response("Not found", { status: 404 });
+if (row.status === "in_progress") {
+  if (!(await closeIfExpired(u.id, row))) return Astro.redirect(`/assessment/take/${id}`);
+  row = (await getAssessment(u.id, id))!;
+}
+let report = parseJson<Report | null>(row.report_json, null);
+if (!report) report = await submitAssessment(u.id, id, true);
+const s = await getSettings();
+const mod = row.kind === "module" ? moduleById(row.ref ?? "") : null;
+const title = row.kind === "exam" ? "Final certification examination" : row.kind === "revalidation" ? "Annual professional knowledge reassessment" : `Module ${mod?.number} assessment`;
+const pct = Math.round(report.score * 100);
+const nextExamAt = row.kind === "exam" && !report.passed && row.submitted_at ? row.submitted_at + s.assessment.examCooldownDays * 86_400_000 : null;
+const usedToday = row.kind === "module" ? (await first<{ n: number }>("SELECT COUNT(*) AS n FROM assessments WHERE user_id = ? AND kind = 'module' AND ref = ? AND started_at > ?", u.id, row.ref, Date.now() - 86_400_000))?.n ?? 0 : 0;
+const leftToday = Math.max(0, s.assessment.moduleDailyAttemptLimit - usedToday);
+const comps = [...report.competencies].sort((a, b) => b.correct / b.total - a.correct / a.total);
+const optText = (list: { id: string; text: string }[] | undefined, id: string) => list?.find((o) => o.id === id)?.text ?? id;
+function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[] {
+  if (!vals.length) return [];
+  if (q.format === "match") return vals.map((p) => { const [a, b] = p.split(":"); return `${optText(q.options, a)} → ${optText(q.targets, b)}`; });
+  if (q.format === "fill") return vals;
+  if (q.format === "tf") return vals.map((v) => (v === "t" ? "True" : v === "f" ? "False" : v));
+  return vals.map((v) => optText(q.options, v));
+}
+---
+<App title={`${title} — result`}>
+  <div class="as-result">
+    <p class="breadcrumb">{row.kind === "exam" ? <a href="/exam">Examination</a> : mod ? <a href={`/assessment/${mod.id}`}>Module {mod.number} assessment</a> : <a href="/dashboard">Dashboard</a>} / Result</p>
+    <header class={`as-verdict ${report.passed ? "is-pass" : "is-fail"}`}>
+      <div>
+        <p class="eyebrow">{title}</p>
+        <h1 class="as-h1">{report.passed ? (row.kind === "exam" ? "You have passed the certification examination" : "Passed") : "Not passed this time"}</h1>
+        <p class="muted">Submitted {fmtDateTime(row.submitted_at)}{report.timedOut && " — submitted automatically when time ran out"}.</p>
+      </div>
+      <div class="as-score" aria-label={`Score ${pct} percent; pass mark ${report.passMark} percent`}>
+        <span class="as-score-v">{pct}<small>%</small></span>
+        <span class="as-score-l">{report.correct} of {report.total} correct · pass mark {report.passMark}%</span>
+        <div class="as-meter" aria-hidden="true"><span style={`width:${pct}%`}></span><i style={`left:${report.passMark}%`}></i></div>
+      </div>
+    </header>
+
+    <div class="as-next">
+      {row.kind === "exam" && report.passed && (
+        <div class="notice notice-ok"><strong>Congratulations.</strong> Your credential has been issued. <a href="/certificate/mine">View and download your certificate</a>.</div>
+      )}
+      {row.kind === "exam" && !report.passed && nextExamAt && (
+        <div class="notice notice-warn">You can retake the examination from <strong>{fmtDate(nextExamAt)}</strong> ({s.assessment.examCooldownDays}-day waiting period). Focus your revision on the competencies below where you scored under {report.passMark}%.</div>
+      )}
+      {row.kind === "module" && !report.passed && (
+        <div class="notice notice-warn">Review the explanations below and revise your weaker competencies before trying again. {leftToday > 0 ? `You have ${leftToday} attempt${leftToday === 1 ? "" : "s"} left in the next 24 hours.` : "You have used today's attempts; you can try again tomorrow."}</div>
+      )}
+      {row.kind === "module" && report.passed && (
+        <div class="notice notice-ok">This module's assessment is complete. Continue along your <a href="/learn">pathway</a>.</div>
+      )}
+      <div class="btn-row">
+        {row.kind === "module" && mod && <a class="btn btn-outline" href={`/assessment/${mod.id}`}>{report.passed ? "Assessment page" : "Retake options"}</a>}
+        {row.kind === "exam" && !report.passed && <a class="btn btn-outline" href="/exam">Examination page</a>}
+        <a class="btn btn-ghost" href="/dashboard">Dashboard</a>
+      </div>
+    </div>
+
+    <div class="as-report">
+      <section class="panel" aria-labelledby="comp-h">
+        <div class="panel-head"><h2 class="h3" id="comp-h">Competency report</h2><span class="small muted">Line marks the {report.passMark}% pass mark</span></div>
+        <ul class="as-bars">
+          {comps.map((c) => {
+            const p = Math.round((c.correct / c.total) * 100);
+            return (
+              <li title={`${c.label}: ${c.correct} of ${c.total} correct (${p}%)`}>
+                <span class="as-bar-l">{c.label}</span>
+                <span class="as-bar" aria-hidden="true"><span class={p >= report!.passMark ? "" : "is-weak"} style={`width:${Math.max(p, 1)}%`}></span><i style={`left:${report!.passMark}%`}></i></span>
+                <span class="as-bar-v">{p}% <span class="muted">({c.correct}/{c.total})</span></span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      {report.revision.length > 0 && (
+        <section class="panel" aria-labelledby="rev-h">
+          <h2 class="h3" id="rev-h">Recommended revision</h2>
+          <p class="small muted">Competencies where you scored below the pass mark. Each link opens a focused revision session.</p>
+          <ul class="as-revlist">{report.revision.map((r) => <li><a href={`/revision?focus=${encodeURIComponent(r.competency)}`}>Revise: {r.label}</a></li>)}</ul>
+        </section>
+      )}
+
+      {report.modules.length > 1 && (
+        <section class="panel" aria-labelledby="mod-h">
+          <h2 class="h3" id="mod-h">Module breakdown</h2>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th scope="col">Module</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead>
+              <tbody>{report.modules.map((m) => {
+                const p = Math.round((m.correct / m.total) * 100);
+                return <tr><td>{moduleById(m.id) ? `${moduleById(m.id)!.number}. ` : ""}{m.title}</td><td>{m.correct} / {m.total}</td><td><span class={p >= report!.passMark ? "" : "as-weak"}>{p}%</span></td></tr>;
+              })}</tbody>
+            </table>
+          </div>
+        </section>
+      )}
+    </div>
+
+    {row.kind !== "module" && <p class="small muted">Examination and reassessment questions are confidential, so individual questions and answers are not shown.</p>}
+
+    {report.review && report.review.length > 0 && (
+      <section class="as-review" aria-labelledby="review-h">
+        <h2 id="review-h">Question review</h2>
+        <ol class="as-rq-list">
+          {report.review.map((q, i) => {
+            const given = show(q, q.given);
+            const ans = show(q, q.answer);
+            return (
+              <li class={`as-rq ${q.correct ? "is-right" : "is-wrong"}`}>
+                <div class="as-rq-head"><span class="as-rq-n">{i + 1}</span><span class={`tag ${q.correct ? "tag-ok" : "tag-bad"}`}>{q.correct ? "Correct" : "Incorrect"}</span></div>
+                <div class="as-rq-stem" set:html={md(q.stem)} />
+                <dl class="as-rq-dl">
+                  <dt>Your answer</dt>
+                  <dd>{given.length ? (q.format === "order" ? <ol>{given.map((g) => <li>{g}</li>)}</ol> : <ul>{given.map((g) => <li>{g}</li>)}</ul>) : <em class="muted">Not answered</em>}</dd>
+                  {!q.correct && <><dt>Correct answer</dt><dd>{q.format === "order" ? <ol>{ans.map((g) => <li>{g}</li>)}</ol> : q.format === "fill" ? <span>{ans[0]}{ans.length > 1 && <span class="muted"> (also accepted: {ans.slice(1).join(", ")})</span>}</span> : <ul>{ans.map((g) => <li>{g}</li>)}</ul>}</dd></>}
+                </dl>
+                <div class="as-rq-why"><p class="as-rq-why-h">Explanation</p><div set:html={md(q.explanation)} /></div>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    )}
+  </div>
+</App>

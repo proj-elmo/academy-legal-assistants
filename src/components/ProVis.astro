@@ -1,0 +1,6 @@
+---
+/** Field visibility marker for the profile editor: "Visible" or an upgrade prompt. */
+interface Props { on: boolean; href: string; text: string }
+const { on, href, text } = Astro.props;
+---
+{on ? <span class="tag tag-ok pro-vis">Visible</span> : <a class="tag tag-muted pro-vis pro-vis-locked" href={href}>{text}</a>}

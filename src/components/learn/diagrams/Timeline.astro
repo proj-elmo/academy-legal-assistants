@@ -1,0 +1,14 @@
+---
+import type { DiagramNode } from "~/lib/content/types";
+import Node from "./Node.astro";
+interface Props { nodes: DiagramNode[]; did: string }
+const { nodes, did } = Astro.props;
+---
+<ol class="dg-timeline" style={`--n:${nodes.length}`}>
+  {nodes.map((node, i) => (
+    <li class={i % 2 ? "is-below" : "is-above"} style={`--i:${i + 1}`}>
+      <span class="dg-dot" aria-hidden="true"></span>
+      <Node node={node} did={did} meta />
+    </li>
+  ))}
+</ol>

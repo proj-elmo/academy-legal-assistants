@@ -1,0 +1,57 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { pageUser, readBody } from "~/lib/web/http";
+import { completeMockCheckout, paymentsMode, readMockToken } from "~/lib/server/payments";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+/** Simulated checkout for PAYMENTS_MODE=mock (development and automated tests only). */
+if (paymentsMode() !== "mock") return new Response("Not found", { status: 404 });
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const s = await getSettings();
+let token = Astro.url.searchParams.get("t") ?? "";
+let error = "";
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  token = String(b.t ?? "");
+  const pre = await readMockToken(token).catch(() => null);
+  if (!pre || pre.userId !== u.id) error = "This test checkout has expired or belongs to another account.";
+  else {
+    const r = await completeMockCheckout(token, b.outcome === "fail" ? "failed" : "paid");
+    if (!r.ok) return Astro.redirect(`/checkout/cancel?kind=${r.kind}&failed=1`, 303);
+    return Astro.redirect(`/checkout/success?kind=${r.kind}`, 303);
+  }
+}
+const order = await readMockToken(token).catch(() => null);
+const mine = order && order.userId === u.id;
+const label = order?.kind === "enrolment" ? "ALA Certified Legal Assistant — programme enrolment" : `ALA Active Verification (${order?.plan})`;
+---
+<Base title="Test checkout" noindex>
+  <section class="section-tight">
+    <div class="wrap co-wrap co-test">
+      <div class="notice notice-warn"><p><strong>Test mode.</strong> No real payment is taken. This page exists only in development and automated testing.</p></div>
+      {error && <div class="notice notice-bad" role="alert">{error}</div>}
+      {!mine ? (
+        <div class="panel"><h1 class="co-title">Checkout session not found</h1><p>The session has expired or does not belong to you.</p><a class="btn" href="/checkout/enrol">Start again</a></div>
+      ) : (
+        <form method="post" class="form-card">
+          <p class="eyebrow">Simulated payment</p>
+          <h1 class="co-title">Confirm your order</h1>
+          <input type="hidden" name="t" value={token} />
+          <dl class="co-lines">
+            <div><dt>{label}</dt><dd>{fmtMoney(order.amount, s.pricing.currency)}{order.kind === "subscription" ? (order.plan === "annual" ? " / year" : " / month") : ""}</dd></div>
+            {order.code && <div><dt>Discount code</dt><dd>{order.code}</dd></div>}
+            <div class="co-total"><dt>Total</dt><dd>{fmtMoney(order.amount, s.pricing.currency)}</dd></div>
+          </dl>
+          <div class="co-fake-card" aria-hidden="true"><span>4242 4242 4242 4242</span><span>12 / 34</span><span>123</span></div>
+          <div class="btn-row">
+            <button class="btn btn-gold btn-lg" type="submit" name="outcome" value="pay">Pay (test)</button>
+            <button class="btn btn-outline btn-lg" type="submit" name="outcome" value="fail">Fail payment</button>
+          </div>
+        </form>
+      )}
+    </div>
+  </section>
+</Base>

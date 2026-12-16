@@ -1,0 +1,14 @@
+---
+import type { DiagramNode } from "~/lib/content/types";
+import Node from "./Node.astro";
+interface Props { nodes: DiagramNode[]; did: string }
+const { nodes, did } = Astro.props;
+const n = nodes.length;
+---
+<ol class="dg-layers">
+  {nodes.map((node, i) => (
+    <li style={`--shade:${n > 1 ? i / (n - 1) : 0}`}>
+      <Node node={node} did={did} n={i + 1} cls="dg-band" />
+    </li>
+  ))}
+</ol>

@@ -1,0 +1,22 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+
+const kind = Astro.url.searchParams.get("kind") === "subscription" ? "subscription" : "enrolment";
+const failed = Astro.url.searchParams.get("failed") === "1";
+---
+<Base title={failed ? "Payment not completed" : "Checkout cancelled"} noindex>
+  <section class="section-tight">
+    <div class="wrap-narrow co-result">
+      <div class="form-card">
+        <p class="eyebrow">{failed ? "Payment declined" : "Checkout cancelled"}</p>
+        <h1 class="co-title">{failed ? "Your payment did not go through" : "No payment has been taken"}</h1>
+        <p>{failed ? "Your card was not charged. Please check your details and try again, or use a different payment method." : "You left the checkout before paying, so nothing has been charged. You can return whenever you are ready."}</p>
+        <div class="btn-row">
+          <a class="btn btn-lg" href={kind === "subscription" ? "/membership/manage" : "/checkout/enrol"}>Try again</a>
+          <a class="btn btn-ghost" href="/contact">Contact us</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Motif from "./Motif.astro";
+interface Props { eyebrow?: string; title?: string; text?: string; primary?: [string, string]; secondary?: [string, string] }
+const {
+  eyebrow = "Begin",
+  title = "Start with the free preview lessons.",
+  text = "Create a free account to work through preview lessons from across the programme and list a basic directory profile. Enrol when you are ready to be assessed.",
+  primary = ["/register", "Create a free account"],
+  secondary = ["/checkout/enrol", "Enrol in the programme"],
+} = Astro.props;
+---
+<section class="mk-band section" aria-labelledby="cta-h">
+  <div class="wrap mk-band-inner">
+    <div>
+      <p class="eyebrow">{eyebrow}</p>
+      <h2 id="cta-h">{title}</h2>
+      <p>{text}</p>
+      <div class="btn-row mt-2">
+        <a class="btn btn-gold btn-lg" href={primary[0]}><span class="arrow">{primary[1]}</span></a>
+        {secondary && <a class="btn btn-outline btn-lg" href={secondary[0]}>{secondary[1]}</a>}
+      </div>
+    </div>
+    <div class="mk-band-art"><Motif kind="arches" /></div>
+  </div>
+</section>

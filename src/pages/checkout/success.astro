@@ -1,0 +1,45 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { pageUser } from "~/lib/web/http";
+import { getMemberStatus } from "~/lib/server/status";
+import { fmtDate } from "~/lib/server/time";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const st = await getMemberStatus(u.id);
+const kindParam = Astro.url.searchParams.get("kind");
+const stripeSession = Astro.url.searchParams.has("session_id");
+// With Stripe the webhook confirms payment; this page reflects whatever has been recorded so far.
+const kind = kindParam === "subscription" || kindParam === "enrolment" ? kindParam : st.subscriptionActive ? "subscription" : "enrolment";
+const confirmed = kind === "enrolment" ? st.enrolled : st.subscriptionActive;
+---
+<Base title="Payment complete" noindex>
+  <section class="section-tight">
+    <div class="wrap-narrow co-result">
+      <div class="form-card">
+        <p class="eyebrow">{confirmed ? "Payment received" : "Payment processing"}</p>
+        {kind === "enrolment" ? (
+          <>
+            <h1 class="co-title">{confirmed ? "You are enrolled" : "Thank you — we are confirming your payment"}</h1>
+            <p>{confirmed ? "The full ALA Certified Legal Assistant programme is now unlocked. A confirmation email is on its way." : "This usually takes a few seconds. Refresh this page shortly; you will also receive a confirmation email."}</p>
+            <div class="btn-row">{confirmed ? <a class="btn btn-lg" href="/learn">Start Module 1</a> : <a class="btn btn-outline" href={Astro.url.pathname + Astro.url.search}>Refresh</a>}<a class="btn btn-ghost" href="/dashboard">Dashboard</a></div>
+          </>
+        ) : (
+          <>
+            <h1 class="co-title">{confirmed ? "Active Verification membership confirmed" : "Thank you — we are confirming your membership"}</h1>
+            {confirmed && (st.activeVerified
+              ? <p>Your profile now shows the active verification badge. Verification is current until <strong>{fmtDate(st.verificationValidUntil)}</strong>.</p>
+              : <p>Your membership is active. Complete your annual revalidation to display the active verification badge.</p>)}
+            {!confirmed && <p>This usually takes a few seconds. Refresh this page shortly.</p>}
+            <div class="btn-row">
+              {confirmed && !st.activeVerified ? <a class="btn btn-lg" href="/revalidation">Start revalidation</a> : <a class="btn btn-lg" href="/membership/manage">View membership</a>}
+              <a class="btn btn-ghost" href="/certificate/mine">Your certificate</a>
+            </div>
+          </>
+        )}
+        {stripeSession && <p class="small muted mt-1">A receipt has been sent by our payment provider, Stripe.</p>}
+      </div>
+    </div>
+  </section>
+</Base>

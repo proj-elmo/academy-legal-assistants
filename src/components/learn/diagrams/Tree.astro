@@ -1,0 +1,13 @@
+---
+import type { DiagramNode } from "~/lib/content/types";
+import Node from "./Node.astro";
+interface Props { node: DiagramNode; all: DiagramNode[]; did: string; depth: number }
+const { node, all, did, depth } = Astro.props;
+const kids = all.filter((n) => n.parent === node.id);
+---
+<li class={kids.length ? "has-kids" : ""}>
+  <Node node={node} did={did} cls={depth === 0 ? "is-root" : ""} />
+  {kids.length > 0 && depth < 8 && (
+    <ul>{kids.map((k) => <Astro.self node={k} all={all} did={did} depth={depth + 1} />)}</ul>
+  )}
+</li>

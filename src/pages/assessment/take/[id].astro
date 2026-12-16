@@ -1,0 +1,156 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/assess.css";
+import { pageUser } from "~/lib/web/http";
+import { clientPaper, getAssessment } from "~/lib/server/assessment";
+import { closeIfExpired } from "~/lib/server/assess-gate";
+import { md } from "~/lib/web/workmd";
+import { moduleById } from "~/lib/content";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const id = Astro.params.id ?? "";
+const row = await getAssessment(u.id, id);
+if (!row) return new Response("Not found", { status: 404 });
+const resultUrl = `/learn/assessment/result/${id}`;
+if (row.status !== "in_progress") return Astro.redirect(resultUrl);
+if (await closeIfExpired(u.id, row)) return Astro.redirect(resultUrl);
+
+const paper = await clientPaper(row);
+const total = paper.questions.length;
+const kindLabel = row.kind === "exam" ? "Certification examination" : row.kind === "revalidation" ? "Annual reassessment" : `Module ${moduleById(row.ref ?? "")?.number ?? ""} assessment`;
+const boot = {
+  id, kind: row.kind, deadline: paper.deadline, now: Date.now(), answers: paper.answers, resultUrl,
+  questions: paper.questions.map((q) => ({ id: q.id, format: q.format })),
+};
+const fmtLabel: Record<string, string> = {
+  mcq: "Choose one answer.", tf: "Choose true or false.", msq: "Select all that apply.",
+  order: "Put these in the correct order using the Move buttons.", match: "Match each item on the left with one on the right.", fill: "Type your answer.",
+};
+---
+<App title={kindLabel} focus wide>
+  <div class="paper" data-paper>
+    <script type="application/json" id="paper-data" set:html={JSON.stringify(boot).replace(/</g, "\\u003c")} />
+    <header class="paper-bar">
+      <div class="paper-id">
+        <span class="paper-kind">{kindLabel}</span>
+        <span class="paper-title">{paper.title}</span>
+      </div>
+      <div class="paper-meta">
+        <span class="paper-save small" data-save role="status" aria-live="polite">All answers saved</span>
+        <div class="paper-timer" data-timer aria-describedby="timer-label">
+          <span id="timer-label" class="sr-only">Time remaining</span>
+          {paper.deadline ? <span class="paper-clock" data-clock>--:--</span> : <span class="paper-clock is-untimed">Untimed</span>}
+        </div>
+        <button class="btn btn-sm btn-outline paper-navtoggle" type="button" data-navtoggle aria-expanded="false" aria-controls="paper-nav">Questions</button>
+        <button class="btn btn-sm" type="button" data-review>Review and submit</button>
+      </div>
+    </header>
+    <div class="sr-only" aria-live="assertive" data-alert></div>
+    <noscript><div class="notice notice-warn">This assessment needs JavaScript to save your answers.</div></noscript>
+
+    <div class="paper-body">
+      <nav class="paper-nav" id="paper-nav" aria-label="Question navigator">
+        <p class="paper-nav-h">Questions <span class="small muted" data-count>0 of {total} answered</span></p>
+        <ol class="paper-grid">
+          {paper.questions.map((q, i) => (
+            <li><button type="button" class="pq" data-goto={i} aria-label={`Question ${q.n}`}><span>{q.n}</span></button></li>
+          ))}
+        </ol>
+        <ul class="paper-legend small" aria-hidden="true">
+          <li><span class="pq pq-key is-answered"></span>Answered</li>
+          <li><span class="pq pq-key is-flagged"></span>Flagged</li>
+          <li><span class="pq pq-key"></span>Not answered</li>
+        </ul>
+        <p class="small muted paper-keys">Shortcuts: <kbd>Alt</kbd>+<kbd>→</kbd> next, <kbd>Alt</kbd>+<kbd>←</kbd> previous, <kbd>Alt</kbd>+<kbd>F</kbd> flag.</p>
+      </nav>
+
+      <div class="paper-main">
+        {paper.questions.map((q, i) => (
+          <section class="pq-card" data-q={i} data-qid={q.id} data-format={q.format} hidden={i !== 0} aria-labelledby={`qh-${i}`}>
+            <div class="pq-head">
+              <h2 id={`qh-${i}`} class="pq-num" tabindex="-1">Question {q.n} <span class="muted">of {total}</span></h2>
+              <span class="tag tag-outline">{q.competency}</span>
+            </div>
+            <div class="pq-stem" id={`qs-${i}`} set:html={md(q.stem)} />
+            <p class="pq-hint small muted" id={`qi-${i}`}>{fmtLabel[q.format]}</p>
+
+            {(q.format === "mcq" || q.format === "tf") && (
+              <fieldset class="pq-opts" aria-describedby={`qs-${i} qi-${i}`}>
+                <legend class="sr-only">Question {q.n}</legend>
+                {q.options?.map((o, k) => (
+                  <label class="pq-opt"><input type="radio" name={`q-${i}`} value={o.id} /><span class="pq-letter" aria-hidden="true">{String.fromCharCode(65 + k)}</span><span>{o.text}</span></label>
+                ))}
+              </fieldset>
+            )}
+            {q.format === "msq" && (
+              <fieldset class="pq-opts" aria-describedby={`qs-${i} qi-${i}`}>
+                <legend class="sr-only">Question {q.n}</legend>
+                {q.options?.map((o, k) => (
+                  <label class="pq-opt"><input type="checkbox" name={`q-${i}`} value={o.id} /><span class="pq-letter is-box" aria-hidden="true">{String.fromCharCode(65 + k)}</span><span>{o.text}</span></label>
+                ))}
+              </fieldset>
+            )}
+            {q.format === "order" && (
+              <div class="pq-order-wrap">
+                <ol class="pq-order" data-order aria-describedby={`qs-${i} qi-${i}`}>
+                  {q.options?.map((o) => (
+                    <li data-id={o.id}>
+                      <span class="pq-pos" aria-hidden="true"></span>
+                      <span class="pq-otext">{o.text}</span>
+                      <span class="pq-move">
+                        <button type="button" class="btn btn-ghost btn-sm" data-up aria-label={`Move up: ${o.text}`}>↑</button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-down aria-label={`Move down: ${o.text}`}>↓</button>
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+                <button type="button" class="btn btn-outline btn-sm" data-keep>Confirm this order</button>
+              </div>
+            )}
+            {q.format === "match" && (
+              <div class="pq-match" role="group" aria-describedby={`qs-${i} qi-${i}`}>
+                {q.options?.map((o) => (
+                  <div class="pq-match-row">
+                    <label for={`m-${i}-${o.id}`}>{o.text}</label>
+                    <select id={`m-${i}-${o.id}`} data-left={o.id}>
+                      <option value="">Choose…</option>
+                      {q.targets?.map((t) => <option value={t.id}>{t.text}</option>)}
+                    </select>
+                  </div>
+                ))}
+              </div>
+            )}
+            {q.format === "fill" && (
+              <div class="pq-fill">
+                <label for={`f-${i}`}>Your answer</label>
+                <input id={`f-${i}`} type="text" maxlength="120" autocomplete="off" spellcheck="false" aria-describedby={`qs-${i}`} />
+              </div>
+            )}
+          </section>
+        ))}
+
+        <div class="pq-foot">
+          <button type="button" class="btn btn-outline" data-prev>← Previous</button>
+          <button type="button" class="btn btn-ghost" data-flag aria-pressed="false">⚑ Flag for review</button>
+          <button type="button" class="btn" data-next>Next →</button>
+        </div>
+      </div>
+    </div>
+
+    <dialog class="paper-dialog" data-dialog aria-labelledby="dlg-h">
+      <form method="dialog">
+        <h2 id="dlg-h" class="h3">Submit your answers?</h2>
+        <p data-dlg-summary></p>
+        <div data-dlg-lists></div>
+        <p class="small muted">Once submitted you cannot change your answers.</p>
+        <div class="btn-row">
+          <button class="btn" value="submit" data-confirm>Submit for marking</button>
+          <button class="btn btn-outline" value="cancel">Keep working</button>
+        </div>
+      </form>
+    </dialog>
+    <div class="paper-overlay" data-overlay hidden><div class="panel"><p class="h3" data-overlay-text>Submitting…</p></div></div>
+  </div>
+  <script>import "~/scripts/assess/runner.ts";</script>
+</App>
