@@ -1,0 +1,80 @@
+# Deployment
+
+> **Founder approval required.** Nothing in this repository switches on live payments or paid infrastructure by itself. Before the first production deploy, the founder must approve: (1) the Cloudflare account and plan, (2) Stripe **live** mode keys, (3) the Resend sending domain and plan, and (4) the production domain. Until then, run the site in Stripe **test** mode or with `PAYMENTS_MODE=mock` on a preview deployment.
+
+## 1. Prerequisites
+
+- A Cloudflare account. The Workers free plan covers launch-scale traffic, and D1 and R2 also have free allowances. Review current limits before launch.
+- A domain (default config: `academyoflegalassistants.com`) on Cloudflare DNS.
+- A Stripe account: test mode first, with a separate live-mode approval later.
+- A Resend account with a verified sending domain, for example `mail.academyoflegalassistants.com` with SPF/DKIM/DMARC.
+- Optional: Cloudflare Turnstile site and secret keys.
+- Node 22+ and `npm ci`.
+
+## 2. Configuration
+
+All configuration lives in `cloudflare.config.ts`. Production values are under `vars` and the D1/R2 bindings.
+
+| Variable | Production value | Notes |
+|---|---|---|
+| `ENVIRONMENT` | `production` | Enables HSTS and Secure cookies, and disables mock payments and the dev outbox |
+| `APP_URL` | `https://academyoflegalassistants.com` | Used in emails, Stripe return URLs and credential links |
+| `EMAIL_PROVIDER` | `resend` | `log` writes to the outbox only |
+| `EMAIL_FROM` | `Academy of Legal Assistants <no-reply@…>` | Must be on the verified domain |
+| `PAYMENTS_MODE` | `stripe` | `mock` is refused in production |
+| `ADMIN_EMAILS` | comma-separated founder/operator emails | **Change from the placeholder `admin@example.com` before the first deploy** |
+| `TURNSTILE_SITE_KEY` | optional | Leave empty to disable |
+
+Secrets (set as Worker secrets, never committed):
+
+| Secret | Purpose |
+|---|---|
+| `STRIPE_SECRET_KEY` | `sk_test_…` until live mode is approved |
+| `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint |
+| `RESEND_API_KEY` | Transactional email |
+| `TURNSTILE_SECRET_KEY` | Optional |
+| `ANALYTICS_SALT` | Random 32+ characters; rotating it resets cookieless visitor hashes |
+| `CRON_SECRET` | Random 32+ characters; protects `POST /api/cron` |
+
+Set secrets with the Cloudflare CLI (`npx cf workers secrets update <NAME>`) or in the dashboard under Workers → Settings → Variables and Secrets.
+
+## 3. Resources
+
+The D1 database `ala-db` and R2 bucket `ala-files` are declared in `cloudflare.config.ts` and created on first deploy. Schema migrations run automatically: the first query after a deploy applies any unapplied `migrations/*.sql` and records them in `app_migrations`.
+
+## 4. Build and deploy
+
+```bash
+npm ci
+npm run validate:content
+npm test
+npm run build
+npx cf deploy --dry-run
+npx cf deploy
+```
+
+Then check the deployment:
+
+1. `GET /` returns 200 with security headers, and `GET /robots.txt` and `/sitemap-index.xml` load.
+2. Register with an admin email, follow the magic link, and open `/admin/system`. It should show the database as healthy, the migration version and the environment flags.
+3. `POST /api/cron` with `Authorization: Bearer <CRON_SECRET>` returns `ok: true` for every job.
+
+## 5. Stripe
+
+1. In **test mode**, create a webhook endpoint at `https://<domain>/api/stripe/webhook` for these events: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded`, `charge.dispute.created`. Put the signing secret in `STRIPE_WEBHOOK_SECRET`.
+2. Products and prices are created inline at checkout from the admin-configured prices (`price_data`), so no Stripe catalogue setup is needed. Changing a price in `/admin/settings` affects new checkouts only.
+3. Turn on the Customer Portal (Settings → Billing → Customer portal) for cancellation and payment-method updates.
+4. Run a test purchase with card `4242 4242 4242 4242`, a subscription, a refund from `/admin/payments`, and a failed payment with card `4000 0000 0000 0341`.
+5. **Live mode**, after founder approval only: swap in the live keys and a new live webhook secret, then repeat a low-value purchase and refund.
+
+## 6. Email
+
+Verify the sending domain in Resend and set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM`. The daily cap (`/admin/settings` → limits) prevents runaway sending. Preview every template at `/admin/emails`.
+
+## 7. Rollback
+
+Cloudflare keeps previous Worker versions, so roll back from the dashboard (Workers → Deployments) or the CLI. Migrations are written so they can be added to but not reversed. For data recovery, the daily logical backups are at `backups/YYYY-MM-DD.json.gz` in R2 (35 days are kept). See OPERATIONS.md for how to restore.
+
+## 8. LegalVirtualAssistants.com
+
+This deployment is completely separate. Do not change the LegalVirtualAssistants.com website, its DNS or its hosting as part of deploying the Academy.
