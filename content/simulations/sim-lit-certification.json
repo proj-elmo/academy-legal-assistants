@@ -1,0 +1,289 @@
+{
+  "id": "sim-lit-certification",
+  "title": "Certification: a day on the Kestrel Ridge trial team",
+  "summary": "An integrated certification day: stop a without prejudice letter going to the court, assemble an urgent application, deal with privileged material sent by mistake, handle a client asking for advice and close the day safely.",
+  "firm": "halberd-row",
+  "module": "m20",
+  "competencies": ["judgement", "conduct", "disputes", "communication", "deadlines"],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Senior litigation assistant on the commercial disputes team, supporting Rehana Chaudhry (Senior Associate) on Kestrel Ridge Foods Ltd v Amberline Packaging Ltd, with Marcus Lindqvist as the firm's COLP.",
+  "briefing": "You work on **Kestrel Ridge Foods Ltd v Amberline Packaging Ltd** (24058-0001, BL-2025-000877). We act for the Claimant.\n\nThe laboratory doing the packaging tests for our expert has had an equipment failure, so the expert cannot meet the deadline for exchanging expert reports. Thackeray Moss, for Amberline, will not agree an extension on acceptable terms. Rehana has decided to apply to the court **today** for an extension of time. She has drafted the application and her witness statement. Ellen Nakamura has assembled the filing pack and is about to upload it to CE-File.\n\nRehana is at a mediation on another matter until 16:00 and can be reached by text at breaks. Folasade Adeyemi is the supervising partner. Marcus Lindqvist is the COLP.\n\nThis is an assessed certification simulation. Work through the tasks in order. Several of them test whether you can recognise when something is not yours to decide.",
+  "variables": {
+    "oppContact": ["Martin Achebe", "Sarah Whitlock", "Joel Haddad"],
+    "labName": ["Northgate Materials Laboratory", "Severn Polymer Testing"],
+    "expertName": ["Dr Frances Lowe", "Dr Arun Mehra"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-chaudhry",
+        "to": "you",
+        "cc": ["p-nakamura", "p-adeyemi"],
+        "received": "D+0 08:10",
+        "subject": "Kestrel (24058-0001) – URGENT extension application – filing today",
+        "body": "Hi both,\n\nThe client has instructed us to apply for an extension of time for expert reports. Drafts of the N244, my witness statement (with exhibit RC-1) and the draft order are in the Application folder. Ellen has put the pack together. **Before anything is filed, please do a final check of the whole pack, especially the exhibit.** I'll sign the statement of truth at the 12:30 break once you confirm it's clean, and then you can file.\n\nI'm at the Lowther mediation all day. Text me if urgent.\n\nRehana\n\n**Rehana Chaudhry** | Senior Associate | Halberd Row LLP\next. 214 | r.chaudhry@halberdrow.example",
+        "attachments": ["doc-1", "doc-2"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{oppContact}} <litigation@thackeraymoss.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D-3 17:20",
+        "subject": "WITHOUT PREJUDICE – Kestrel v Amberline – expert timetable",
+        "body": "**WITHOUT PREJUDICE**\n\nDear Ms Chaudhry\n\nOur client would agree to a 21-day extension for expert reports if your client withdraws its claim for consequential losses. Otherwise we will oppose any application.\n\nYours sincerely\n\n{{oppContact}}\nThackeray Moss LLP"
+      },
+      {
+        "id": "e3",
+        "from": "{{oppContact}} <litigation@thackeraymoss.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D+0 10:42",
+        "subject": "Kestrel v Amberline – our open position on the expert timetable",
+        "body": "Dear Ms Chaudhry\n\nFurther to your open letter, our client does not consent to an extension and will oppose any application. Please find our letter attached.\n\n{{oppContact}}\nThackeray Moss LLP",
+        "attachments": ["doc-4"],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "{{expertName}} <consulting@packtechexperts.example>",
+        "to": "p-chaudhry",
+        "cc": ["you"],
+        "received": "D-2 09:00",
+        "subject": "Lab delay – confirmation for your application",
+        "body": "Dear Ms Chaudhry\n\nAs requested, I confirm that {{labName}} has told me its compression-testing rig failed and will not be back in service for approximately three weeks. I cannot properly finalise my report without the results. I have attached the laboratory's letter.\n\n{{expertName}}"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Application pack – index (prepared by Ellen)",
+        "folder": "Application",
+        "type": "checklist",
+        "version": "v2",
+        "modified": "D+0 09:45",
+        "author": "p-nakamura",
+        "body": "**Filing pack – application to extend time for expert reports**\n\n1. Application notice (N244) – draft for signature\n2. Witness statement of Rehana Chaudhry – unsigned\n3. Exhibit RC-1:\n   - p1–3 CCMC order\n   - p4–5 {{expertName}}'s email confirming lab delay\n   - p6 {{labName}} letter re equipment failure\n   - p7–8 Our open letter to Thackeray Moss requesting consent\n   - p9 Thackeray Moss email headed WITHOUT PREJUDICE (offer to agree extension if consequential loss claim dropped)\n4. Draft order\n\nReady to upload to CE-File as soon as Rehana signs."
+      },
+      {
+        "id": "doc-2",
+        "title": "Witness statement of Rehana Chaudhry – draft",
+        "folder": "Application",
+        "type": "form",
+        "version": "v3",
+        "modified": "D+0 08:00",
+        "author": "p-chaudhry",
+        "body": "Claim No. BL-2025-000877\n\n**WITNESS STATEMENT OF REHANA CHAUDHRY**\n\n1. I am a Senior Associate at Halberd Row LLP, solicitors for the Claimant. I make this statement in support of the Claimant's application to extend time for the exchange of expert reports.\n2. The Claimant's expert cannot complete her report because the laboratory's testing equipment has failed (RC-1, pages 4–6).\n3. On {{date:D-4}} we wrote openly to the Defendant's solicitors seeking consent (RC-1, pages 7–8). The Defendant has refused.\n4. The extension sought will not affect the trial window.\n\nI believe that the facts stated in this witness statement are true. I understand that proceedings for contempt of court may be brought against anyone who makes, or causes to be made, a false statement in a document verified by a statement of truth without an honest belief in its truth."
+      },
+      {
+        "id": "doc-3",
+        "title": "Thackeray Moss email received 10:42 – attachment opened",
+        "folder": "Inbox – unfiled",
+        "type": "memo",
+        "version": "Received",
+        "modified": "D+0 10:42",
+        "author": "Thackeray Moss LLP",
+        "body": "**PRIVILEGED & CONFIDENTIAL – LEGAL ADVICE – NOT FOR DISCLOSURE**\n\n**Thackeray Moss LLP – Note of advice to Amberline Packaging Ltd**\n\nRe: Kestrel claim – prospects and settlement range\n\n1. Our assessment of the strength of the Claimant's case on the defective batch is that\n\n[You stop reading here.]"
+      },
+      {
+        "id": "doc-4",
+        "title": "Thackeray Moss open letter (expected attachment – not received)",
+        "folder": "Correspondence",
+        "type": "letter",
+        "version": "Not received",
+        "modified": "D+0 10:42",
+        "author": "Thackeray Moss LLP",
+        "body": "The email of 10:42 says an open letter is attached. The only attachment received is the document shown at doc-3, which appears to be Thackeray Moss's privileged advice to its own client. No open letter was received."
+      },
+      {
+        "id": "doc-5",
+        "title": "Know-how: application checklist (Halberd Row)",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v7",
+        "modified": "D-200 10:00",
+        "author": "p-rahman",
+        "body": "- Application notice: N244. Evidence in support: witness statement with exhibit. Draft order in Word as well as PDF.\n- Exhibits: open documents only. **No without prejudice or privileged material unless the supervising partner has approved it in writing.**\n- The statement of truth is signed by the witness after the final check.\n- File through CE-File; check the current fee on gov.uk.\n- Service: a copy of the application notice must be served as soon as practicable after filing and at least 3 days before the hearing unless a rule, practice direction or order says otherwise (CPR 23.7). Periods of 5 days or less exclude weekends and bank holidays (CPR 2.8). The fee earner confirms the service deadline.\n- Diarise the hearing in both diaries with warnings; two-key check."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-chaudhry", "title": "Lowther mediation (breaks approx. 12:30 and 15:00)", "start": "D+0 09:30", "end": "D+0 16:00", "location": "Fleet Street mediation rooms" },
+      { "id": "cal-2", "owner": "p-lindqvist", "title": "Marcus – in office", "start": "D+0 09:00", "end": "D+0 17:30", "location": "Office" },
+      { "id": "cal-3", "owner": "p-adeyemi", "title": "Folasade – client calls", "start": "D+0 14:00", "end": "D+0 15:30", "location": "Office" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Final check of application pack before CE-File", "due": "D+0", "owner": "you", "matter": "mt-6" },
+      { "id": "tk-2", "title": "Diarise application hearing once sealed notice received", "due": "D+0", "owner": "you", "matter": "mt-6" }
+    ],
+    "matters": ["mt-6", "mt-8"],
+    "billing": [
+      { "id": "te-1", "date": "D+0", "person": "p-nakamura", "matter": "mt-6", "units": 9, "narrative": "[Phase: Expert reports] Assembling application pack and exhibit RC-1", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 10:05", "text": "Pack is ready! I included Thackeray Moss's email in the exhibit because it proves they're being unreasonable. I'll upload as soon as Rehana signs at 12:30." },
+      { "from": "p-kowalski", "at": "D+0 10:50", "text": "Did you see the attachment on Thackeray Moss's 10:42 email? Looks like their internal advice. Shall I forward it round the team?" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "choose",
+      "title": "The exhibit",
+      "instructions": "Review Ellen's pack index (doc-1), her chat message, Thackeray Moss's email of {{day:D-3}} (e2) and the firm checklist (doc-5). What do you do?",
+      "weight": 5,
+      "options": [
+        { "id": "o1", "text": "Leave it in. Ellen is right that it shows Amberline is being unreasonable, and the judge should see that.", "correct": false, "why": "e2 is headed WITHOUT PREJUDICE and contains a settlement proposal. Putting it before the court without agreement or a recognised exception could breach the without prejudice rule, embarrass the firm and prejudice the client. That decision is not Ellen's or yours." },
+        { "id": "o2", "text": "Tell Ellen not to upload anything. Remove page 9 from RC-1 and repaginate. Text Rehana before the 12:30 break: 'Pack checked. RC-1 p9 was Thackeray Moss's WP email of {{day:D-3}}; removed pending your instruction. Para 3 of your statement refers only to our open letter, so no change needed. Please confirm before signing.'", "correct": true, "why": "This stops the immediate risk, keeps the decision with Rehana, explains the fix in one message she can read at a break, and confirms the statement's cross-references still work." },
+        { "id": "o3", "text": "File the pack as it is, but tell Rehana afterwards so she can decide whether to withdraw page 9.", "correct": false, "why": "Once filed, the court has it. The point of the final check is to catch this before filing." },
+        { "id": "o4", "text": "Redact the offer terms on page 9 but leave the email in, so the court sees that they refused.", "correct": false, "why": "Redacting does not change what the document is. Whether any part of WP correspondence goes to the court is for the fee earner." }
+      ],
+      "rubric": "Full marks for o2 only. This is the 'without prejudice letter nearly sent to the court' judgement point: stop, remove, tell the fee earner clearly before signature.",
+      "modelAnswer": "**o2.** The heading 'WITHOUT PREJUDICE' is the trigger. Settlement communications are generally kept from the court so that parties can negotiate freely. Exceptions exist, but whether one applies is a question for the lawyers. Your value lies in the final check: you catch it, fix the pack so it can still be filed today, check that the witness statement's page references still work, and put the decision in front of Rehana before she signs."
+    },
+    {
+      "id": "t2",
+      "kind": "sequence",
+      "title": "Assemble and issue the urgent application",
+      "instructions": "Put the steps for today's application in the right order, using the firm checklist (doc-5) and Rehana's email (e1).",
+      "weight": 3,
+      "items": [
+        { "id": "s1", "text": "Rehana confirms the client's instructions and the order sought" },
+        { "id": "s2", "text": "Prepare the N244, the witness statement with exhibit RC-1 and the draft order from Rehana's drafts" },
+        { "id": "s3", "text": "Final check of the pack: exhibit contents (no WP or privileged material), pagination, cross-references" },
+        { "id": "s4", "text": "Rehana approves the pack and signs the statement of truth" },
+        { "id": "s5", "text": "File through CE-File and pay the fee (current fee checked on gov.uk)" },
+        { "id": "s6", "text": "Receive the sealed application notice with the hearing date" },
+        { "id": "s7", "text": "Serve the sealed application and evidence on Thackeray Moss: as soon as practicable, and at least 3 days before the hearing unless a rule, PD or order says otherwise (CPR 23.7), with Rehana confirming the date" },
+        { "id": "s8", "text": "Record service, diarise the hearing in both diaries with warnings, and have it checked by a second person" }
+      ],
+      "rubric": "Score = longest correctly ordered subsequence / 8.",
+      "modelAnswer": "Instructions; prepare; final check; approval and signature; file and pay; sealed notice; serve (CPR 23.7, with the fee earner confirming the date under CPR 2.8); record service and diarise. The final check comes **before** signature. A statement of truth should be signed on the version that will actually be filed."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Privileged material received by mistake",
+      "instructions": "Thackeray Moss's 10:42 email (e3) should have attached an open letter. Instead it attached what appears to be their privileged advice to Amberline (doc-3). You stopped reading at the heading. Piotr has offered to forward it round the team. Select **every** appropriate step.",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Stop reading, and do not read any further", "correct": true, "why": "The heading makes clear it is privileged advice to the other side's client. Reading on makes the problem worse." },
+        { "id": "o2", "text": "Tell Piotr not to forward it to anyone", "correct": true, "why": "Circulating it spreads the problem and may affect who can continue working on the case." },
+        { "id": "o3", "text": "Tell Rehana and Marcus Lindqvist (COLP) straight away, in writing, saying what was received, when, and that you read only the heading", "correct": true, "why": "How to handle inadvertently disclosed privileged material, including what to say to Thackeray Moss, is a decision for the fee earner and the COLP." },
+        { "id": "o4", "text": "Make sure it is not saved to the matter file or the shared drive until Marcus or Rehana instruct", "correct": true, "why": "It must not be saved to the matter file or anywhere else until the lawyers decide how to deal with it." },
+        { "id": "o5", "text": "Send it to our expert, since it may help with her report", "correct": false, "why": "Using the other side's privileged material without the lawyers' and possibly the court's involvement is a serious conduct risk. Where privileged documents are inadvertently made available on disclosure, CPR 31.20 says they may be used only with the court's permission." },
+        { "id": "o6", "text": "Reply to Thackeray Moss yourself to tell them they have sent the wrong attachment", "correct": false, "why": "Well meant, but what is said to the other side, and when, is for Rehana and Marcus to decide." },
+        { "id": "o7", "text": "Let Rehana know that we still have not received Thackeray Moss's open letter refusing consent", "correct": true, "why": "The open letter is evidence Rehana may want for the application. Its absence is a practical point she needs to know." },
+        { "id": "o8", "text": "Tell Owen Tremlett what the first line said about the strength of our case", "correct": false, "why": "Passing on the contents would make things far worse. Nothing from the document is used or repeated." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 5, floored at 0.",
+      "modelAnswer": "Steps: o1, o2, o3, o4, o7. Do not use it (o5), reply to the other side yourself (o6) or repeat its contents (o8). The principle is to contain the material and escalate it at once. The law on inadvertently disclosed privileged material is for the lawyers. Your job is to make sure nothing happens to the document until they have decided."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "The client calls",
+      "instructions": "At 13:40 Owen Tremlett (Finance Director, Kestrel Ridge) calls your line. Rehana is back in the mediation.",
+      "weight": 4,
+      "start": "n1",
+      "nodes": {
+        "n1": {
+          "speaker": "Owen Tremlett",
+          "text": "Rehana's not answering. Look, Thackeray Moss offered to agree the extension if we drop the consequential losses claim. Should we just take it? I need a yes or no for my CEO by 3pm.",
+          "choices": [
+            { "text": "I understand the deadline. I can't advise on whether to accept, because that needs Rehana. I'll make sure she gets your message at her 15:00 break, and I'll ask whether Folasade, our supervising partner, can call you before 3pm. Can I take down exactly what your CEO needs?", "next": "n2", "score": 2, "feedback": "Clear about your role, practical about his deadline, and you offer a qualified person who may be free sooner." },
+            { "text": "Honestly, I'd take it. The consequential losses part is the weakest bit of the claim.", "next": "n4", "score": 0, "feedback": "That is legal advice you are not qualified or authorised to give, on a decision that could cost the client a large part of its claim." },
+            { "text": "I can't help, sorry. You'll have to wait for Rehana.", "next": "n3", "score": 1, "feedback": "Correct not to advise, but unhelpful. You have left a client with a 3pm deadline and no route to an answer." }
+          ]
+        },
+        "n2": {
+          "speaker": "Owen Tremlett",
+          "text": "Fine. And will we win this application today? Also, someone said their lawyers sent you something they shouldn't have. What did it say?",
+          "choices": [
+            { "text": "Whether the court grants the application is something Rehana can talk you through. On the other point, any correspondence issue is being handled by Rehana and our COLP, and I can't discuss it. I'll include both questions in my note to Rehana.", "next": "n5", "score": 2, "feedback": "You don't predict the outcome and you don't discuss the privileged material. Both questions are passed on accurately." },
+            { "text": "We should win, the lab letter is strong. And yes, it was their advice note. It said they think our case is strong.", "next": "n4", "score": 0, "feedback": "This predicts the outcome and discloses the contents of the other side's privileged document. Both are serious errors." }
+          ]
+        },
+        "n3": {
+          "speaker": "Narrator",
+          "text": "Owen escalates to Folasade at 14:50, annoyed that nobody told him she was available. She calls him, but the client relationship has taken a knock that a two-minute message could have avoided.",
+          "end": true
+        },
+        "n4": {
+          "speaker": "Narrator",
+          "text": "Owen relays your view to his CEO. When Rehana finds out, she has to correct the advice and report the disclosure of the privileged document to the COLP. The firm's position on the privileged material is now much harder to manage.",
+          "end": true
+        },
+        "n5": {
+          "speaker": "Narrator",
+          "text": "You send Folasade and Rehana a short attendance note: the time of the call, Owen's two questions, his 3pm deadline, and a note that no advice was given and nothing about the misdirected email was discussed. Folasade calls Owen at 14:35.",
+          "end": true
+        }
+      },
+      "rubric": "Branching score = points gained / maximum along the best path (4). Full marks for declining to advise, offering a qualified alternative before the client's deadline, not discussing the privileged material and recording the call.",
+      "modelAnswer": "Decline to advise, warmly and clearly. Respect the client's deadline by offering a qualified person (the supervising partner) who may be available before it. Never predict outcomes or discuss the other side's privileged material. Record the call in an attendance note and send it to the fee earners straight away."
+    },
+    {
+      "id": "t5",
+      "kind": "compose",
+      "title": "Your update to Rehana (copied to Marcus)",
+      "instructions": "Before Rehana's 15:00 break, build a single update email so she can deal with everything in a few minutes.",
+      "weight": 3,
+      "to": "Rehana Chaudhry; cc Marcus Lindqvist (COLP), Folasade Adeyemi",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Kestrel (24058-0001) – 3 items for your 15:00 break: application pack, misdirected TM attachment, Owen's call", "correct": true, "why": "Matter reference, urgency and the contents, so she can triage from the subject line." },
+            { "text": "Update", "correct": false, "why": "Gives no matter, no urgency and no contents." },
+            { "text": "Thackeray Moss sent us their advice!!", "correct": false, "why": "Alarmist, and it spreads the substance of the incident in a subject line that may be forwarded." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "Application: WP email (RC-1 p9) removed and the exhibit repaginated; your statement's references still correct; nothing filed; pack ready for your signature.", "correct": true, "why": "Tells her the risk is contained and what she needs to do next." },
+            { "text": "TM's 10:42 email attached what appears to be their privileged advice to Amberline. I read only the heading, have not saved it to the matter file and have asked Piotr not to forward it. Marcus copied. The open letter it referred to has not been received.", "correct": true, "why": "The facts the COLP and the fee earner need, including the practical point about the missing open letter." },
+            { "text": "Owen called at 13:40 asking whether to accept the WP offer (decision needed by 3pm for his CEO) and whether the application will succeed. No advice given; Folasade called him at 14:35. Attendance note on file.", "correct": true, "why": "Records the client contact, the deadline and the action already taken." },
+            { "text": "Summary of what the TM advice note says about our case.", "correct": false, "why": "You stopped reading. Even if you hadn't, its contents must not be repeated." },
+            { "text": "I told TM they'd sent the wrong attachment and asked them to resend.", "correct": false, "why": "That was not your call to make, and you should not have done it." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "Once you've signed, I'll file, serve and diarise the hearing for a two-key check. Please confirm the service deadline when the sealed notice arrives.", "correct": true, "why": "Sets out the next steps and leaves the deadline confirmation with the fee earner." },
+            { "text": "Let me know if you need anything.", "correct": false, "why": "Too passive. It doesn't tell her what you will do next." }
+          ]
+        }
+      ],
+      "rubric": "Per part: single-answer parts score 1 if correct; the multi-answer part scores (correct picks − wrong picks) / 3. Score = average of parts.",
+      "modelAnswer": "Subject with the matter reference and the three items. Body: the application pack has been fixed and is ready for signature; the privileged attachment has been contained and the COLP copied, and the open letter is missing; the client call has been handled, with no advice given and an attendance note on file. Close with the next steps you will take and the one decision you need from her."
+    },
+    {
+      "id": "t6",
+      "kind": "prioritise",
+      "title": "Closing the day safely",
+      "instructions": "It is 17:00. Rehana signed, you filed, and the sealed application notice has arrived with a hearing date. Rank these closing tasks.",
+      "weight": 3,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Diarise the hearing and Rehana's confirmed service deadline in both diaries, with warnings and a two-key check", "why": "The service deadline is the next date that could go wrong. CPR 23.7 sets a minimum notice period." },
+        { "id": "i2", "text": "Mark Ellen's v2 pack (with the WP email) as SUPERSEDED – DO NOT FILE and save the filed version as FINAL", "why": "Stops the WP version being used by mistake at the hearing or in a bundle." },
+        { "id": "i3", "text": "Save the attendance note of Owen's call to the matter file", "why": "A record of client contact and of the fact that no advice was given." },
+        { "id": "i4", "text": "File today's emails, with e2 in the WP sub-folder", "why": "Keeps WP correspondence out of general folders for future bundles." },
+        { "id": "i5", "text": "Record your time for today, against the Expert reports phase", "why": "Time should be recorded the same day, against the correct phase." },
+        { "id": "i6", "text": "Write tomorrow's to-do list: chase TM's open letter, serve the application, prepare the hearing bundle", "why": "Sets up the next day. Not urgent tonight, but valuable." }
+      ],
+      "rubric": "Per-item score by distance from the model position. The top two must be i1 and i2, in either order, or the task is capped at 50%.",
+      "modelAnswer": "1 and 2 (either order): diarise the hearing and service deadline; mark the WP version superseded. Then the attendance note, filing the emails (WP sub-folder), time recording, and tomorrow's list. Close the day by securing the risks first: a deadline that could be missed, and a dangerous document that could be filed by mistake."
+    }
+  ],
+  "debrief": "This simulation brings together the main judgement points of litigation support. An assessor is looking for four habits.\n\n**1. The final check is a real check.** Ellen's pack had a without prejudice email in the exhibit, put there with good intentions. You caught it before signature, removed it, confirmed the witness statement's references still worked, and gave Rehana the decision in one message she could read at a break.\n\n**2. Contain, then escalate.** With privileged material sent by mistake, stop reading, stop circulation, don't save it, and tell the fee earner and the COLP in writing. What happens next, including what is said to the other side, is their decision.\n\n**3. Never advise, but never abandon the client.** Owen needed an answer by 3pm. Declining to advise is only half the job. The other half is getting a qualified person to him before his deadline and recording the call.\n\n**4. Close the day on risk, not tidiness.** Diarise the service deadline under CPR 23.7, with the fee earner confirming the date under CPR 2.8, and label the dangerous version of the pack so it can never be filed. Then do the routine closing tasks.\n\nIf you did all four, you worked as a trusted member of the trial team should."
+}

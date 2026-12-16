@@ -1,0 +1,320 @@
+{
+  "id": "sim-intl-certification-day",
+  "title": "Certification simulation: completion day at Cardew Lindqvist",
+  "summary": "A full day under pressure: a completion with a suspicious change of bank details, an email of yours sent to the wrong person, partners in London and Singapore competing for your time, and a bill to clean up before the 17:00 run.",
+  "firm": "cardew-lindqvist",
+  "module": "m20",
+  "competencies": ["judgement", "conduct", "infosec", "organisation", "deadlines", "finance"],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Legal assistant supporting Helena Marsden (Corporate, London) and, this month, Wei Ling Tan (Banking and finance, Singapore). Grace Bailey is the team's senior legal assistant.",
+  "briefing": "It is **08:50 on Monday**. Oriel Bidco's acquisition of **Tessellate Software Ltd** (20417-0012) completes today at **15:00**. The purchase money arrived in the firm's client account this morning. Finance's internal cut-off for same-day payments is **15:30**.\n\nYour inbox shows:\n\n- an email that claims to come from the sellers' solicitors and asks for the completion money to go to **new bank details**\n- an out-of-office reply showing that the **funds flow memo** you sent at 08:40 went to the wrong Thomas\n- Wei Ling Tan in **Singapore (8 hours ahead of London today)** needs documents and a call\n- Marta wants signing packs for another deal by 15:00\n- Helena wants the Tessellate bill narratives cleaned up before the **17:00 bill run**.\n\nThis is a certification simulation. It tests whether you can prioritise, protect client money and confidential information, escalate correctly, and keep partners in two time zones informed. Use the firm's conventions in the inbox and documents. You will complete six tasks.",
+  "variables": {
+    "fraudAccountEnding": ["7781", "3092", "5520"],
+    "incidentRef": ["INC-2291", "INC-2307", "INC-2318"],
+    "graceSlot": ["from 12:00", "from 13:00"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Nikhil Bose <n.bose@lyleashcombe-llp.example>",
+        "to": "you",
+        "received": "D+0 07:58",
+        "subject": "URGENT – Project Tessera – UPDATED client account details for completion monies",
+        "body": "Hi\n\nPlease note that, following an internal audit, our client account has moved. **Please do not use the details in the completion statement.** The completion monies must be sent today to:\n\nAccount name: Lyle Ashcombe Client Acct\nAccount number: ****{{fraudAccountEnding}}\n\nPlease confirm by return email once the payment instruction has been given. I'm in back-to-back meetings all day, so I won't be able to take calls.\n\nRegards\nNikhil Bose\nSenior Associate, Lyle Ashcombe LLP",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-marsden",
+        "to": "you",
+        "cc": ["p-bailey"],
+        "received": "D+0 08:10",
+        "subject": "20417-0012 Tessellate – completion today 15:00",
+        "body": "Morning,\n\nWe complete at **15:00**. I'm in the Oriel Bidco board meeting from 09:00 to 12:00. I'm on my mobile for anything urgent, and I'll check email at breaks.\n\nToday please:\n1. Complete the final tick-off of the completion agenda (doc-1) with me before 15:00.\n2. Clean up the narratives on the Tessellate bill (billing panel). Finance run the bill at **17:00**, and I'll approve the narratives once completion is done.\n\nThe completion payment goes **only** to the account in the agreed completion statement, verified as usual by Finance.\n\nHelena\n\nHelena Marsden\nPartner, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0410 | M +44 7700 900410",
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "Thomas Ashby <t.ashby@ashbycorran.example>",
+        "to": "you",
+        "received": "D+0 08:41",
+        "subject": "Automatic reply: 20417-0012 Tessellate – funds flow memo (final)",
+        "body": "Thank you for your email. I am out of the office until Wednesday with limited access to email. For urgent matters please contact litigation@ashbycorran.example.\n\nThomas Ashby\nPartner, Ashby Corran LLP"
+      },
+      {
+        "id": "e4",
+        "from": "p-tan",
+        "to": "you",
+        "received": "D+0 01:30",
+        "subject": "18855-0021 Calder Harbour / Sunda Strait – conformed copy and call",
+        "body": "Hello from Singapore,\n\nTwo things on the Calder Harbour facility:\n\n1. Please prepare the **conformed copy of the facility agreement** (incorporating the amendment letter) and the **draft CP satisfaction letter** and put them in my inbox before **09:00 Singapore time tomorrow**. I review first thing.\n2. Please set up a 30-minute call with **Gareth Lowther** (Calder Harbour, London) and me. I'm free **16:00–18:00 Singapore time today** only, as I fly to Jakarta tonight.\n\nRemember the facility file is restricted to the banking team. Please don't copy anyone outside it.\n\nThanks\nWei Ling\n\nWei Ling Tan\nPartner, Banking and finance\nCardew Lindqvist LLP | Singapore\nT +65 6123 8820",
+        "attachments": ["doc-4"]
+      },
+      {
+        "id": "e5",
+        "from": "p-whitlock",
+        "to": "you",
+        "cc": ["p-marsden"],
+        "received": "D+0 08:45",
+        "subject": "20417-0012 – completion monies received",
+        "body": "Hi,\n\nOriel Bidco's completion monies have been received into client account. We'll make the payment to the sellers' solicitors as soon as Helena authorises it. Payee details must match the **agreed completion statement** and are verified by our call-back process. Same-day payments must be authorised by **15:30**.\n\nSimon\n\nSimon Whitlock\nBilling and Client Accounts Manager\nCardew Lindqvist LLP | London\nT +44 20 7946 0250"
+      },
+      {
+        "id": "e6",
+        "from": "p-kowalski",
+        "to": "you",
+        "received": "D+0 08:30",
+        "subject": "31102-0004 Brightlark – signing packs by 15:00?",
+        "body": "Hi, could you put together the Brightlark signing packs (execution version v8 is approved) and get them to me by 15:00 today? Sorry, I know it's busy.\n\nMarta"
+      },
+      {
+        "id": "e7",
+        "from": "p-bailey",
+        "to": "you",
+        "received": "D+0 08:35",
+        "subject": "Spare capacity today",
+        "body": "I'm free {{graceSlot}} if you need a hand with anything. Just let me know what and for whom.\n\nGrace"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Completion agenda – Tessellate (status)",
+        "folder": "20417-0012 / 05 Completion",
+        "type": "checklist",
+        "version": "v6",
+        "modified": "D-1 19:00",
+        "author": "you",
+        "body": "| # | Item | Status |\n|---|---|---|\n| 1 | Board minutes of Oriel Bidco approving completion | Meeting 09:00–12:00 today |\n| 2 | Signed, undated stock transfer forms | Held to order |\n| 3 | Directors' resignation letters (CP5) | Received {{day:D-2}}, held to order |\n| 4 | Westmere payoff letter (final, with figures) | Received {{day:D-1}} |\n| 5 | Completion statement (agreed), including sellers' solicitors' client account details | Agreed {{day:D-3}}. Account ending 2209 |\n| 6 | Completion monies received from Oriel | Received 08:45 (e5) |\n| 7 | Payment to sellers' solicitors | Helena to authorise. Finance to verify payee by call-back |"
+      },
+      {
+        "id": "doc-2",
+        "title": "Funds flow memo (final) – Tessellate completion",
+        "folder": "20417-0012 / 05 Completion",
+        "type": "memo",
+        "version": "final",
+        "modified": "D+0 08:38",
+        "author": "you",
+        "body": "Strictly private and confidential: Oriel Bidco / Project Tessera\n\nSources: Oriel Bidco equity and loan notes. Uses: payments to the sellers' solicitors' client account (ending 2209), the Westmere Bank payoff, and the W&I premium.\n\nSchedule A: individual sellers, with home addresses, shareholdings and the personal bank accounts receiving the deferred consideration (four individuals).\n\nSent at 08:40 to: 'Thomas Ashby' <t.ashby@ashbycorran.example> (intended: Thomas Achterberg, Oriel)."
+      },
+      {
+        "id": "doc-3",
+        "title": "Incident and payment-fraud procedure (summary)",
+        "folder": "Firm policies / Risk",
+        "type": "memo",
+        "version": "v8",
+        "modified": "D-120 09:00",
+        "author": "p-adeyemi",
+        "body": "### Misdirected email or other possible data breach\n1. If possible, recall the message, but **do not wait** to find out whether the recall worked.\n2. Report **immediately** to the COLP and IT security on the incident form. Tell the matter partner.\n3. Do **not** delete the sent item or any reply. They are evidence.\n4. Do not contact the recipient yourself unless the COLP asks you to. The firm decides how to ask for deletion and whether the ICO and the client must be told. Under UK GDPR, a reportable personal data breach must be notified to the ICO without undue delay and, where feasible, within 72 hours of the firm becoming aware of it, which is why internal reporting must be immediate.\n\n### Change of bank details\n1. Treat any email changing payee details as **suspected fraud**.\n2. Do not reply to it, click links or use contact details in it.\n3. Tell the matter partner and Finance immediately, and IT security. Keep the email.\n4. Verification is by Finance or the partner, by telephone, using a number **already held on file** (not one in the email).\n5. Payment is made only to the details in the agreed documents unless the partner and Finance approve a verified change."
+      },
+      {
+        "id": "doc-4",
+        "title": "Calder Harbour facility – conformed copy instructions",
+        "folder": "18855-0021 / Facility (restricted: banking team)",
+        "type": "memo",
+        "version": "v1",
+        "modified": "D+0 01:25",
+        "author": "p-tan",
+        "body": "Conform the signed facility agreement to incorporate the amendment letter (clauses 1.1, 22.3 and Schedule 2). Header: 'Conformed copy incorporating amendments dated [date of amendment letter]'. Save to the restricted 18855-0021 folder. Draft the CP satisfaction letter from the precedent in the same folder."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-marsden", "title": "Oriel Bidco board meeting", "start": "D+0 09:00", "end": "D+0 12:00", "location": "Meeting room 7.02", "notes": "Mobile for urgent matters" },
+      { "id": "cal-2", "owner": "p-marsden", "title": "Tessellate: completion", "start": "D+0 15:00", "end": "D+0 16:00", "location": "Meeting room 7.01", "notes": "You attend to run the agenda" },
+      { "id": "cal-3", "owner": "p-tan", "title": "Available (Singapore 16:00–18:00)", "start": "D+0 08:00", "end": "D+0 10:00", "location": "London time", "notes": "Flying to Jakarta tonight" },
+      { "id": "cal-4", "owner": "p-whitlock", "title": "Bill run (20417-0012 interim bill)", "start": "D+0 17:00", "end": "D+0 17:30", "location": "Finance", "notes": "Narratives approved by Helena before 17:00" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Completion agenda final tick-off with Helena", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "Before 15:00" },
+      { "id": "tk-2", "title": "Conformed copy and CP satisfaction letter for Wei Ling", "due": "D+1", "owner": "you", "matter": "mt-4", "notes": "09:00 Singapore = 01:00 London" },
+      { "id": "tk-3", "title": "Bill narratives clean-up", "due": "D+0", "owner": "you", "matter": "mt-1", "notes": "Before the 17:00 bill run" }
+    ],
+    "matters": ["mt-1", "mt-3", "mt-4"],
+    "billing": [
+      { "id": "te-1", "date": "D-2", "person": "p-fenwick", "matter": "mt-1", "units": 3, "narrative": "Work on docs", "chargeable": true },
+      { "id": "te-2", "date": "D-1", "person": "p-bailey", "matter": "mt-1", "units": 2, "narrative": "Preparing signing pack for Brightlark Series C subscription agreement", "chargeable": true },
+      { "id": "te-3", "date": "D-1", "person": "p-marsden", "matter": "mt-1", "units": 8, "narrative": "Call with T Achterberg (Oriel) on W&I cover and completion mechanics; follow-up email", "chargeable": true },
+      { "id": "te-4", "date": "D-1", "person": "p-fenwick", "matter": "mt-1", "units": 5, "narrative": "Renaming and refiling documents I had saved to the wrong DMS folders", "chargeable": true },
+      { "id": "te-5", "date": "D-3", "person": "p-kowalski", "matter": "mt-1", "units": 40, "narrative": "Reviewing sellers' Disclosure Letter v3 against warranties 9.3 and 14.2 (timesheet note: 24 minutes)", "chargeable": true },
+      { "id": "te-6", "date": "D-2", "person": "p-marsden", "matter": "mt-1", "units": 3, "narrative": "Updating internal conflict search and engagement admin for the firm's records", "chargeable": true },
+      { "id": "te-7", "date": "D-1", "person": "p-bailey", "matter": "mt-1", "units": 2, "narrative": "Updating CP tracker (v10) from sellers' and buyer's confirmations and circulating to H Marsden", "chargeable": true }
+    ],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 08:44", "text": "Did you see the email from Nikhil about new bank details? Shall I just forward it to Finance so they can update the payment?" },
+      { "from": "p-novak", "at": "D+0 08:46", "text": "We've blocked a few look-alike domains this morning. If anyone gets an email from a domain that's slightly off, report it and keep it. Don't delete." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "08:50: put the day in order",
+      "instructions": "Rank these actions. The **top two** must be the two most urgent, in any order.",
+      "weight": 4,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "p1", "text": "Alert Helena (by phone or mobile message), Simon Whitlock and IT security to the suspicious bank-details email (e1). Tell Sophie not to forward it to Finance as an instruction", "why": "Client money is at risk today, and the email looks designed to beat the 15:30 cut-off. Sophie is about to pass it on as if it were genuine." },
+        { "id": "p2", "text": "Report the misdirected funds flow memo to the COLP and IT security on the incident form, and tell Helena (e3, doc-2)", "why": "Personal data and confidential client information have left the firm. Containment and the firm's assessment, including whether to notify the ICO, depend on immediate reporting." },
+        { "id": "p3", "text": "Book Wei Ling's call with Gareth Lowther in today's 08:00–10:00 London window (e4)", "why": "Her only window closes at 10:00 London time. It takes minutes but must be done now." },
+        { "id": "p4", "text": "Tell Marta about the clash with completion and offer Grace's help with the Brightlark signing packs (e6, e7)", "why": "Early warning lets Marta re-plan. Waiting until 14:30 would leave her with no options." },
+        { "id": "p5", "text": "Prepare for the completion agenda tick-off with Helena", "why": "Needed before 15:00. Helena is in her board meeting until 12:00 anyway." },
+        { "id": "p6", "text": "Conformed copy and CP satisfaction letter for Wei Ling (01:00 London deadline)", "why": "A real deadline, but there are several hours of working time left today." },
+        { "id": "p7", "text": "Clean up the Tessellate bill narratives before the 17:00 bill run", "why": "This has to be done today, but money and data protection come first." },
+        { "id": "p8", "text": "Accept the invitation to next month's DMS training", "why": "Not time-sensitive." }
+      ],
+      "rubric": "Scored on how close each action is to its model position. If p1 and p2 are not both in the top two (in any order), the task is capped at 50%.",
+      "modelAnswer": "1–2: the bank-details alert and the misdirected email report, in either order. Both protect client money and data, and both get harder to fix by the minute. 3: Wei Ling's call, because the window closes at 10:00. 4: warn Marta. 5: completion tick-off. 6: conformed copy. 7: narratives. 8: training. The first four take minutes each, so you are working on substantive tasks before 09:30."
+    },
+    {
+      "id": "t2",
+      "kind": "compose",
+      "title": "Raise the alarm about the bank-details email",
+      "instructions": "Build your email about e1 to Helena and Simon Whitlock, copying Petra Novak (IT security). Use the payment-fraud procedure (doc-3).",
+      "weight": 5,
+      "to": "Helena Marsden; Simon Whitlock; cc Petra Novak",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "SUSPECTED FRAUD – 20417-0012 Tessellate – email requesting change of sellers' solicitors' bank details – do not pay", "correct": true, "why": "Clear, urgent and tied to the matter. It tells the reader what to do or not do before they open it." },
+            { "text": "FW: UPDATED client account details for completion monies", "correct": false, "why": "Forwarding it under the fraudster's subject line risks someone treating it as an instruction." },
+            { "text": "Quick query", "correct": false, "why": "Gives no indication of the urgency or the risk." }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            { "text": "Helena, Simon – I'm flagging an email received at 07:58 that I believe is a payment-fraud attempt on today's completion. I have also left Helena a mobile message.", "correct": true, "why": "Gets to the point and confirms that you have used the quickest channel to reach the partner." },
+            { "text": "Hope you're both well. Just a heads-up on something that may be nothing.", "correct": false, "why": "Plays down a serious risk." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "Red flags: the sender's domain is lyleashcombe-llp.example, not lyleashcombe.example; it tells us not to use the agreed completion statement; it presses for payment today; and it says the sender cannot take calls.", "correct": true, "why": "Specific, observable facts that Finance and IT can act on." },
+            { "text": "The new account ends {{fraudAccountEnding}}. The agreed completion statement (doc-1) shows an account ending 2209.", "correct": true, "why": "Shows the mismatch clearly without repeating the full fraudulent details." },
+            { "text": "I have not replied, clicked anything or used any contact details in the email. I have kept it, reported it with the Report Phishing button, and told Sophie not to forward it as an instruction.", "correct": true, "why": "Confirms the email is preserved and nobody has acted on it." },
+            { "text": "Per our procedure, please could Finance verify the payee with Lyle Ashcombe by telephone, using the number already held on file, before Helena authorises the payment.", "correct": true, "why": "Follows the procedure, and leaves the verification and authorisation with the right people." },
+            { "text": "I have replied to Nikhil asking him to confirm the new details by email.", "correct": false, "why": "This tips off the fraudster and 'confirms' nothing. The procedure says do not reply." },
+            { "text": "I rang the number in the email signature, and the person who answered confirmed the change.", "correct": false, "why": "The number may belong to the fraudster. Only a number already on file is safe." },
+            { "text": "I have deleted the email so nobody acts on it by mistake.", "correct": false, "why": "The email is evidence and must be kept." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "I'll stay by my phone and update the completion agenda once Finance confirms verification. Please let me know if you need anything else.", "correct": true, "why": "Confirms ownership and that you are available, without taking over decisions that are not yours." },
+            { "text": "If I don't hear back by 15:00 I'll tell Finance to use the new details so we don't miss the cut-off.", "correct": false, "why": "You never authorise payments, least of all to unverified details. Missing a cut-off is far better than paying a fraudster." }
+          ]
+        }
+      ],
+      "rubric": "Each part is scored separately. Single-choice parts: 1 if correct. Key content (multi-choice): (correct picks − wrong picks) ÷ 4, floored at zero. This is the most heavily weighted task.",
+      "modelAnswer": "A 'SUSPECTED FRAUD – do not pay' subject line. A direct opening confirming you have also left Helena a mobile message. The red flags, and the mismatch with the agreed statement. Confirmation that the email is preserved, reported and not acted on. A request that Finance verify the payee using the number on file. A close that leaves authorisation with Helena and Finance."
+    },
+    {
+      "id": "t3",
+      "kind": "branching",
+      "title": "The funds flow memo went to the wrong Thomas",
+      "instructions": "At 08:41 an out-of-office reply (e3) showed that your funds flow memo (doc-2) went to Thomas Ashby at Ashby Corran LLP, not Thomas Achterberg at Oriel. Work through the incident.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Situation",
+          "text": "The memo contains Oriel's confidential deal economics and Schedule A: four individual sellers' home addresses, shareholdings and personal bank accounts. What do you do first?",
+          "choices": [
+            { "text": "Try the email recall, then report immediately to Folasade Adeyemi (COLP) and IT security on the incident form without waiting for the result, and tell Helena.", "next": "s2", "score": 2, "feedback": "Correct. A recall rarely works on external recipients, so you never wait for it before reporting." },
+            { "text": "Try the recall and wait an hour to see whether it worked before telling anyone.", "next": "s2", "score": 0, "feedback": "Delay reduces the firm's options and its time to assess whether the breach must be notified. Report immediately." },
+            { "text": "Email Thomas Ashby asking him to delete it, and keep it between yourselves.", "next": "s2", "score": 0, "feedback": "Contacting the recipient is for the COLP to decide, and hiding the incident is a conduct issue in itself." }
+          ]
+        },
+        "s2": {
+          "speaker": "Folasade Adeyemi (COLP)",
+          "text": "Thanks for reporting this, incident {{incidentRef}}. Tell me exactly what happened and what you have done since.",
+          "choices": [
+            { "text": "Sent at 08:40 to t.ashby@ashbycorran.example after autocomplete selected the wrong Thomas. Attachment: the final funds flow memo, including Schedule A with four individuals' personal and bank data. An out-of-office reply came at 08:41 saying he is away until Wednesday. I've kept the sent item and the reply, and attempted a recall at 08:50.", "next": "s3", "score": 2, "feedback": "Precise and complete. This is exactly what the COLP needs to assess the risk and decide on notification." },
+            { "text": "It went to someone at another firm by mistake. I've deleted my sent copy so it can't go anywhere else.", "next": "s3", "score": 0, "feedback": "Too vague, and deleting the sent item destroys evidence the firm needs." }
+          ]
+        },
+        "s3": {
+          "speaker": "Caller from Ashby Corran (mid-morning)",
+          "text": "Hello, I'm covering Thomas Ashby's inbox. There's an email here from you about something called Project Tessera. What's it about?",
+          "choices": [
+            { "text": "It was sent to Thomas in error. Please don't open, forward or rely on it. Someone from our firm will contact you about it shortly. Could I take your name and number?", "next": "end-good", "score": 2, "feedback": "Correct. You say nothing about the content, ask them to hold off, and pass the contact to the COLP immediately." },
+            { "text": "It's the funds flow for a deal completing today. Could you delete it, please?", "next": "end-bad", "score": 0, "feedback": "You have disclosed more confidential information to a third party." },
+            { "text": "Please could you confirm in writing that you've deleted it and haven't kept copies?", "next": "end-mid", "score": 1, "feedback": "A sensible request in principle, but the form of the request and any undertaking is the COLP's decision. Take their details and pass them on." }
+          ]
+        },
+        "end-good": { "text": "Folasade contacts Ashby Corran's risk partner, who confirms deletion in writing. She assesses the incident within the firm's procedure and decides with Helena how and when to inform Oriel and the individual sellers. Your prompt, factual report made this possible.", "end": true },
+        "end-mid": { "text": "The recipient is cooperative, but the COLP has to re-do the request formally. The incident is contained with some delay.", "end": true },
+        "end-bad": { "text": "More confidential information has gone outside the firm. The COLP has to widen the incident assessment and the conversation with the client becomes harder.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Full marks require: immediate reporting without waiting for the recall, a precise factual account with evidence kept, and no further disclosure to the recipient.",
+      "modelAnswer": "Recall, then report at once to the COLP and IT security, and tell the partner. Give a precise account: time, recipient, content, how it happened and what you have done. Keep the evidence. If the recipient's firm calls, ask them not to open or forward the email, say nothing about its content, and pass their details to the COLP. The firm decides about notifying the ICO and the client. Under UK GDPR, reportable breaches must be notified within 72 hours where feasible, so every hour counts."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Marta's signing packs",
+      "instructions": "Marta wants the Brightlark signing packs by 15:00 (e6). You are running completion at 15:00, Wei Ling's documents are due by 01:00 London time, and Grace has offered help {{graceSlot}} (e7). What do you do?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Say yes to Marta and fit it in somehow. It's only signing packs.", "correct": false, "why": "Over-committing on a completion day risks the completion, the Singapore deadline and the packs themselves." },
+        { "id": "o2", "text": "Reply to Marta now: explain that you are running the Tessellate completion at 15:00 and have an overnight deadline for Wei Ling, and propose that Grace (free {{graceSlot}}) prepares the packs, copying Grace with the details. If that doesn't work for Marta, ask Helena or Grace to set the priority.", "correct": true, "why": "Transparent and early. It offers a practical solution and leaves the priority decision with the right people if there is still a clash." },
+        { "id": "o3", "text": "Ignore Marta's email until completion is over.", "correct": false, "why": "Silence leaves Marta assuming the work is in hand." },
+        { "id": "o4", "text": "Tell Marta you can't do it today, with no further suggestion.", "correct": false, "why": "Honest, but unhelpful when cover is available. Good service means offering a solution." }
+      ],
+      "rubric": "Full marks for the single best response (o2).",
+      "modelAnswer": "**o2.** When partners and associates compete for your time, say so early, propose a solution (here, Grace's offer of help), and let the supervisors decide if there is still a clash. Never quietly drop a request or silently over-commit."
+    },
+    {
+      "id": "t5",
+      "kind": "schedule",
+      "title": "Schedule the day across time zones",
+      "instructions": "Place each item in the best London-time slot. Singapore is 8 hours ahead of London today. Check the calendar and the deadlines in the emails.",
+      "weight": 3,
+      "slots": [
+        { "id": "sl1", "label": "09:30–10:00" },
+        { "id": "sl2", "label": "10:00–12:00" },
+        { "id": "sl3", "label": "13:00–14:30" },
+        { "id": "sl4", "label": "16:00–17:00" },
+        { "id": "sl5", "label": "18:00–20:00" }
+      ],
+      "items": [
+        { "id": "r1", "text": "Call: Wei Ling Tan (Singapore) and Gareth Lowther (London)", "valid": ["sl1"], "best": "sl1", "why": "16:00–18:00 Singapore time is 08:00–10:00 London time, and she flies tonight. 09:30 is the only slot inside her window." },
+        { "id": "r2", "text": "Completion agenda final tick-off with Helena", "valid": ["sl3"], "best": "sl3", "why": "Helena is in her board meeting until 12:00, completion starts at 15:00, and the tick-off must come before it." },
+        { "id": "r3", "text": "Conformed copy and CP satisfaction letter for Wei Ling", "valid": ["sl2", "sl4", "sl5"], "best": "sl2", "why": "Due 01:00 London time. Doing it in the morning gives the most margin and keeps the evening free in case completion overruns. 18:00–20:00 would work but leaves no buffer." },
+        { "id": "r4", "text": "Clean up the Tessellate bill narratives for Helena's approval", "valid": ["sl2", "sl4"], "best": "sl4", "why": "Must be done before the 17:00 run, and Helena approves after completion. With the morning used for Wei Ling's documents, 16:00–17:00 is the best fit." }
+      ],
+      "rubric": "Per item: best slot = 1, another valid slot = 0.7, invalid slot = 0.",
+      "modelAnswer": "Wei Ling's call at 09:30. Conformed copy 10:00–12:00. Tick-off 13:00–14:30. Narratives 16:00–17:00. Record Wei Ling's call in both London and Singapore time."
+    },
+    {
+      "id": "t6",
+      "kind": "reconcile",
+      "title": "Clean up the Tessellate bill narratives",
+      "instructions": "Review each time entry on 20417-0012 in the billing panel and choose the correct action before the 17:00 bill run.",
+      "weight": 3,
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague"],
+      "entries": [
+        { "id": "te-1", "answer": "Narrative too vague", "why": "'Work on docs' doesn't tell the client what was done or why. Ask Sophie for the detail." },
+        { "id": "te-2", "answer": "Wrong matter", "why": "Brightlark signing packs belong on 31102-0004, not on Oriel's bill." },
+        { "id": "te-3", "answer": "Correct as recorded", "why": "Clear, specific and on the right matter." },
+        { "id": "te-4", "answer": "Should be non-chargeable", "why": "Correcting your own filing mistakes is not work the client should pay for." },
+        { "id": "te-5", "answer": "Units incorrect", "why": "The timesheet note says 24 minutes, which is 4 units, not 40. Probably a keying error." },
+        { "id": "te-6", "answer": "Should be non-chargeable", "why": "Conflict searches and engagement admin are the firm's own compliance work, not chargeable." },
+        { "id": "te-7", "answer": "Correct as recorded", "why": "Specific and properly chargeable." }
+      ],
+      "rubric": "One mark per entry with the correct action (7 entries). Scored as the proportion correct.",
+      "modelAnswer": "te-1 vague. te-2 wrong matter. te-3 correct. te-4 non-chargeable. te-5 units (4, not 40). te-6 non-chargeable. te-7 correct. Send your proposed changes to Helena for approval, with a short reason for each. Fee earners own their time entries, so do not change them without that approval."
+    }
+  ],
+  "debrief": "This day was designed so that everything seemed urgent. Two things were critical, because they protect **client money** and **client confidentiality**.\n\nThe bank-details email had every classic sign of payment fraud: a look-alike domain, an instruction to ignore the agreed documents, pressure to pay today, and a sender who 'can't take calls'. An experienced legal assistant does not reply, does not ring the number in the email and does not delete it. They alert the partner by the fastest channel, tell Finance and IT security, and make sure nobody, Sophie included, treats the email as an instruction. Verification happens by phone using the number on file, and authorisation stays with Helena and Finance. A missed cut-off can be put right. Money sent to a fraudster often cannot.\n\nYour own misdirected email tested honesty as well as procedure. Report it at once, without waiting for a recall. Give precise facts, keep the evidence, and say nothing more to the recipient. The firm must decide quickly whether to notify the ICO and how to tell the client and the individual sellers, and it can only do that if you report promptly.\n\nAfter those two came time-zone arithmetic (Wei Ling's window closed at 10:00 London time), being open about competing requests with a solution ready (Grace), and billing narratives that are specific, on the right matter and fair to the client."
+}

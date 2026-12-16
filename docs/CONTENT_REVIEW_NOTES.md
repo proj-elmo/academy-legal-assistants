@@ -118,3 +118,19 @@ AI review passes must not be represented publicly as independent human expert re
 - Manchester ET address (Alexandra House, 14–22 The Parsonage) quoted from memory — verify.
 - Tribunal case numbers end "/2026" and will date.
 - Presidential Guidance on overseas witnesses found via search results only.
+
+## Simulations — litigation boutique (Halberd Row LLP)
+- PD 44 could not be loaded: meaning of "costs in the case" / "costs reserved" from knowledge — check PD 44 table.
+- PD 57AC/57AD, Precedent H phase names, witness familiarisation rules stated from general practice.
+- Claim numbers contain a year (e.g. BL-2025-000412); budget and counsel fee figures are invented.
+
+## Simulations — conveyancing (Quillfield Property Lawyers LLP)
+- Verified: SDLT return 14 days from effective date (gov.uk); OS priority 30 working days (HMLR PG12).
+- From knowledge, not checked: TA6/TA10/TA13/LPE1, Law Society formula B, UK Finance Handbook Part 2, AP1/FR1/DS1/e-DS1/SDLT5.
+- £11,000 SDLT example on £420,000 replacement main residence attributed to fee earner/HMRC calculator — recheck if rates change.
+- Lender/firm deadlines (cleared funds, 3 working day CoT) are fictional policy.
+
+## Simulations — international (Cardew Lindqvist LLP)
+- Trade mark renewal windows from gov.uk guidance (via search).
+- From knowledge: Companies Act 2006 s.44, 14-day director change notice, FSMA s.165, ICO 72h.
+- Physical presence of deed witness framed as firm protocol.

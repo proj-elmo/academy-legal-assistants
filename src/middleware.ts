@@ -1,0 +1,84 @@
+import { defineMiddleware } from "astro:middleware";
+import { getSessionUser } from "~/lib/server/auth";
+import { BOT_UA, track } from "~/lib/server/analytics";
+import { getEnv, isProduction } from "~/lib/server/env";
+import { hmacHex, randomToken } from "~/lib/server/crypto";
+import { clientIp } from "~/lib/server/security";
+import { londonDay } from "~/lib/server/time";
+
+const STATIC = /^\/(_astro|_image|fonts|brand|favicon|robots\.txt|sitemap|og\/)/;
+const PRIVATE_PREFIXES = ["/dashboard", "/learn", "/admin", "/account", "/assessment", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/certificate/mine"];
+const SECURITY_HEADERS: Record<string, string> = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "X-Frame-Options": "DENY",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(self)",
+  "Cross-Origin-Opener-Policy": "same-origin",
+};
+const CSP = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self'",
+  "connect-src 'self'",
+  "frame-src https://challenges.cloudflare.com",
+  "form-action 'self' https://checkout.stripe.com https://billing.stripe.com",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+  "object-src 'none'",
+].join("; ");
+
+export const onRequest = defineMiddleware(async (ctx, next) => {
+  const url = new URL(ctx.request.url);
+  const path = url.pathname;
+  if (STATIC.test(path)) return next();
+
+  ctx.locals.user = null;
+  ctx.locals.consent = null;
+  ctx.locals.visitor = "";
+
+  const consent = ctx.cookies.get("ala_consent")?.value;
+  ctx.locals.consent = consent === "analytics" || consent === "essential" ? consent : null;
+
+  try {
+    ctx.locals.user = await getSessionUser(ctx.cookies);
+  } catch (e) {
+    console.error("session load failed", e);
+  }
+
+  // Visitor identity for first-party analytics.
+  const ua = ctx.request.headers.get("user-agent") ?? "";
+  if (ctx.locals.consent === "analytics") {
+    let vid = ctx.cookies.get("ala_vid")?.value;
+    if (!vid || vid.length > 64) {
+      vid = randomToken(12);
+      ctx.cookies.set("ala_vid", vid, { path: "/", httpOnly: true, sameSite: "lax", secure: isProduction(), maxAge: 60 * 60 * 24 * 365 });
+    }
+    ctx.locals.visitor = "c:" + vid;
+  } else {
+    const salt = getEnv().ANALYTICS_SALT || "ala";
+    ctx.locals.visitor = "d:" + (await hmacHex(salt + londonDay(), clientIp(ctx.request) + "|" + ua)).slice(0, 20);
+  }
+
+  const response = await next();
+
+  for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
+  const ct = response.headers.get("content-type") ?? "";
+  if (ct.includes("text/html")) {
+    response.headers.set("Content-Security-Policy", CSP);
+    if (isProduction()) response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+    const isPrivate = PRIVATE_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
+    if (isPrivate || ctx.locals.user) {
+      response.headers.set("Cache-Control", "private, no-store");
+      if (isPrivate) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
+    if (ctx.request.method === "GET" && response.status < 400 && !BOT_UA.test(ua) && !path.startsWith("/api/") && !path.startsWith("/admin")) {
+      const ref = ctx.request.headers.get("referer");
+      const external = ref && !ref.startsWith(url.origin) ? ref : null;
+      const p = track("pageview", { path, userId: ctx.locals.user?.id ?? null, visitor: ctx.locals.visitor, referrer: external, props: url.searchParams.get("utm_source") ? { utm: url.searchParams.get("utm_source") } : undefined });
+      (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(p) : await p;
+    }
+  }
+  return response;
+});

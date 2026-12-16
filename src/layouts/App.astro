@@ -1,0 +1,89 @@
+---
+import "~/styles/global.css";
+import "~/styles/app.css";
+import Emblem from "~/components/Emblem.astro";
+import { takeFlash } from "~/lib/web/http";
+import { getMemberStatus } from "~/lib/server/status";
+
+interface Props { title: string; wide?: boolean; focus?: boolean }
+const { title, wide = false, focus = false } = Astro.props;
+const user = Astro.locals.user!;
+const status = await getMemberStatus(user.id);
+const flash = takeFlash(Astro);
+const path = Astro.url.pathname;
+const items: [string, string, boolean?][] = [
+  ["/dashboard", "Dashboard"],
+  ["/learn", "Pathway"],
+  ["/revision", "Revision"],
+  ["/flashcards", "Flashcards"],
+  ["/daily", "Daily challenge"],
+  ["/simulations", "Simulations"],
+  ["/achievements", "Achievements"],
+  ["/skills", "Skills"],
+  ["/leaderboard", "Leaderboard"],
+];
+const pro: [string, string][] = [
+  ["/certificate/mine", "Certificate"],
+  ["/profile/edit", "Directory profile"],
+  ["/inbox", "Enquiries"],
+  ["/membership/manage", "Membership"],
+  ["/account", "Account"],
+];
+const df = focus || user.distraction_free === 1;
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>{title} · Academy of Legal Assistants</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <meta name="theme-color" content="#14261F" />
+  <slot name="head" />
+</head>
+<body class={`app ${df ? "is-focus" : ""}`}>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="app-shell">
+    <aside class="app-side" aria-label="Learner navigation">
+      <a class="brand app-brand" href="/dashboard"><Emblem size={34} light /><span>Academy of<br />Legal Assistants</span></a>
+      <nav>
+        {items.map(([href, label]) => <a href={href} aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}>{label}</a>)}
+        <div class="side-label">Professional</div>
+        {pro.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+        {user.role === "admin" && <><div class="side-label">Operations</div><a href="/admin">Admin</a></>}
+      </nav>
+      <div class="side-foot">
+        {status.enrolled ? <span class="tag tag-gold">Enrolled</span> : <a class="btn btn-gold btn-sm" href="/checkout/enrol">Enrol now</a>}
+        <form method="post" action="/api/auth/logout"><button class="linklike small" type="submit">Sign out</button></form>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="app-top">
+        <button class="btn btn-ghost btn-sm side-toggle" type="button" data-side>Menu</button>
+        <span class="app-title">{title}</span>
+        <div class="row" style="gap:.5rem">
+          <button class="btn btn-ghost btn-sm" type="button" data-focus aria-pressed={df ? "true" : "false"} title="Hide navigation and distractions">{df ? "Exit focus" : "Focus mode"}</button>
+          <span class="small muted hide-sm">{user.name}</span>
+        </div>
+      </header>
+      {flash && <div class={`notice notice-${flash.k}`} role="status" style="margin:1rem clamp(1rem,3vw,2.5rem) 0">{flash.m}</div>}
+      <main id="main" class={wide ? "app-content app-wide" : "app-content"}><slot /></main>
+    </div>
+  </div>
+  <script is:inline>
+    (function () {
+      var s = document.querySelector("[data-side]");
+      if (s) s.addEventListener("click", function () { document.body.classList.toggle("side-open"); });
+      var f = document.querySelector("[data-focus]");
+      if (f) f.addEventListener("click", function () {
+        var on = !document.body.classList.contains("is-focus");
+        document.body.classList.toggle("is-focus", on);
+        f.textContent = on ? "Exit focus" : "Focus mode";
+        f.setAttribute("aria-pressed", String(on));
+        fetch("/api/account/preferences", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ distraction_free: on }) });
+      });
+    })();
+  </script>
+</body>
+</html>

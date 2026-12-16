@@ -1,0 +1,30 @@
+/* Learner application shell */
+body.app { background: var(--paper); }
+.app-shell { display: grid; grid-template-columns: 236px 1fr; min-height: 100vh; }
+.app-side { background: var(--green-900); color: #cfd8d3; padding: 1.25rem 0.9rem; position: sticky; top: 0; height: 100vh; overflow-y: auto; display: flex; flex-direction: column; }
+.app-brand { color: #f3ecda; font-family: var(--serif); font-size: 0.98rem; line-height: 1.15; padding: 0 0.4rem 1.2rem; }
+.app-brand:hover { color: #fff; }
+.app-side nav { display: grid; gap: 1px; }
+.app-side nav a { color: #cfd8d3; text-decoration: none; font-size: 0.92rem; padding: 0.55rem 0.7rem; border-radius: var(--r); }
+.app-side nav a:hover { background: rgb(255 255 255 / 6%); color: #fff; }
+.app-side nav a[aria-current="page"] { background: rgb(255 255 255 / 9%); color: #fff; box-shadow: inset 2px 0 0 var(--gold-500); }
+.side-label { font-size: 0.68rem; letter-spacing: 0.18em; text-transform: uppercase; color: #d8c48e; margin: 1.1rem 0.7rem 0.4rem; font-weight: 600; }
+.side-foot { margin-top: auto; padding: 1rem 0.5rem 0; display: grid; gap: 0.75rem; justify-items: start; }
+.side-foot .linklike { color: #aeb8b2; }
+.app-main { min-width: 0; display: flex; flex-direction: column; }
+.app-top { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.7rem clamp(1rem, 3vw, 2.5rem); border-bottom: 1px solid var(--rule); background: rgb(251 249 244 / 94%); position: sticky; top: 0; z-index: 20; backdrop-filter: blur(6px); }
+.app-title { font-family: var(--serif); font-size: 1.15rem; color: var(--green-900); }
+.side-toggle { display: none; }
+.app-content { padding: clamp(1.25rem, 3vw, 2.5rem); max-width: 1120px; width: 100%; }
+.app-wide { max-width: none; }
+body.is-focus .app-shell { grid-template-columns: 1fr; }
+body.is-focus .app-side { display: none; }
+body.is-focus .app-content { margin-inline: auto; max-width: 860px; }
+body.is-focus .hide-focus { display: none !important; }
+@media (max-width: 900px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .app-side { position: fixed; inset: 0 auto 0 0; width: 260px; z-index: 50; transform: translateX(-100%); transition: transform 0.25s var(--ease); }
+  body.side-open .app-side { transform: none; box-shadow: var(--shadow-2); }
+  .side-toggle { display: inline-flex; }
+  .hide-sm { display: none; }
+}

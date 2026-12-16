@@ -1,0 +1,780 @@
+{
+  "id": "sim-conv-certification-completion-week",
+  "title": "Certification: a chain under pressure in completion week",
+  "summary": "An integrated certification simulation: a five-link chain completing on Friday, a client targeted by bank details fraud, a complaint, an unmet mortgage condition, a crowded diary and a pre-bill review.",
+  "firm": "quillfield-property",
+  "module": "m20",
+  "competencies": [
+    "judgement",
+    "infosec",
+    "communication",
+    "transactions",
+    "deadlines",
+    "finance"
+  ],
+  "difficulty": 3,
+  "estimatedMinutes": 45,
+  "certification": true,
+  "you": "Conveyancing assistant to Kwame Osei (Senior Conveyancing Executive) in the residential team. You run his matter checklists, diary and client contact, and escalate decisions to him or, in his absence, to Funmilayo Adeyemi (Head of Residential and COLP).",
+  "briefing": "It is Monday of completion week. Chiamaka Okonjo's sale of **31 Beaumont Avenue** (23881-001) and purchase of **9 Larkspur Way** (23881-002) sit in the middle of a five-link chain, all completing on **{{day:D+4}}**. Northfold Building Society is lending on the purchase.\n\nKwame is in until 13:00 today and out on {{day:D+1}} afternoon. Northfold needs the certificate of title by **12:00 on {{day:D+1}}** to release funds for Friday. Overnight, Chiamaka has emailed about two things: a complaint, and an email she believes came from our accounts team.\n\nYou will need to decide what comes first, handle a difficult call, deal with a lender condition, draft a complaint acknowledgement, plan the week's diary and tidy the time records before billing. Escalate anything that needs a legal or regulatory decision. Nothing in this simulation requires you to give legal advice, and doing so will cost marks.",
+  "variables": {
+    "downstreamFirm": [
+      "Corran & Pike Solicitors",
+      "Ellery Marsh Solicitors",
+      "Thornbury Lane Conveyancing"
+    ],
+    "upstreamFirm": [
+      "Pellow Raine Solicitors",
+      "Ashcombe Fry LLP",
+      "Marlow Okafor Conveyancing"
+    ],
+    "loanCompany": [
+      "Larchmont Finance",
+      "Brookfield Personal Loans",
+      "Calder Consumer Finance"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Chiamaka Okonjo <chiamaka.okonjo@mailbox.example>",
+        "to": "you",
+        "cc": [
+          "p-osei"
+        ],
+        "received": "D+0 07:38",
+        "subject": "Not happy – and paying my balance",
+        "body": "Hello,\n\nI have to say I'm really unhappy. I've left two messages for Kwame since last Monday and nobody called back. I found out from the estate agent that we're completing on Friday. I'm moving my whole life and I feel like nobody is telling me anything. I want this treated as a complaint.\n\nOn a practical note, I got an email on Saturday from your accounts team (forwarded below) saying your bank has changed and giving new details for my balance of £95,251.55. I've set up the payee and will send the money at lunchtime today when I'm up after my night shift.\n\nChiamaka\n\n---------- Forwarded message ----------\nFrom: Quillfield Accounts <accounts@quillfield-property.example>\nSubject: Okonjo – completion balance – NEW BANK DETAILS\n\nDear Ms Okonjo, please note our client account has moved. Please pay your completion balance of £95,251.55 to: Sort code 20-11-48, Account 70315562. Please do not telephone the office as our lines are busy this week; reply to this email with any questions. Quillfield Accounts",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-osei",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:55",
+        "subject": "Okonjo – this week",
+        "body": "Morning,\n\nBig week on Okonjo. I'm here until 13:00 today, out {{day:D+1}} afternoon at the panel audit, back Wednesday. The certificate of title has to be with Northfold by 12:00 {{day:D+1}}. Please check the special conditions against the checklist before I sign it.\n\nI haven't seen Chiamaka's email yet. I'm on a call with the upstream solicitors until 08:45.\n\nKwame\n\n**Kwame Osei** | Senior Conveyancing Executive | ext. 221",
+        "attachments": [
+          "doc-2"
+        ],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "Northfold Building Society <panelsupport@northfold.example>",
+        "to": "p-osei",
+        "cc": [],
+        "received": "D-21 10:00",
+        "subject": "Mortgage offer – C Okonjo – 9 Larkspur Way",
+        "body": "Dear Conveyancer,\n\nPlease find enclosed the offer of loan. Your attention is drawn to the special conditions, all of which must be satisfied before you submit your certificate of title. Our instructions require the certificate of title to reach us by 12:00 at least three working days before completion.\n\nNorthfold Building Society – Conveyancing Panel Support",
+        "attachments": [
+          "doc-1"
+        ],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "{{downstreamFirm}} <conveyancing@buyerside.example>",
+        "to": "p-osei",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 08:10",
+        "subject": "31 Beaumont Avenue – completion {{day:D+4}}",
+        "body": "Dear Kwame,\n\nOur client's lender has the funds request for {{day:D+4}}. Please confirm your client will give vacant possession by 13:00 and that keys will be left with the agent.\n\nKind regards,\n{{downstreamFirm}}",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "{{upstreamFirm}} <conveyancing@sellerside.example>",
+        "to": "p-osei",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 08:16",
+        "subject": "9 Larkspur Way – our client's onward purchase",
+        "body": "Dear Kwame,\n\nOur client's onward purchase is confirmed for {{day:D+4}}. Please let us know as soon as your client's mortgage funds are requested so we can confirm the top of the chain.\n\nKind regards,\n{{upstreamFirm}}",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e6",
+        "from": "p-adeyemi",
+        "to": "Residential team",
+        "cc": [],
+        "received": "D-14 09:00",
+        "subject": "Reminder: complaints and spoofed emails",
+        "body": "All,\n\nTwo reminders.\n\n1. **Complaints.** Any expression of dissatisfaction, oral or written, is a complaint. Log it the same day and send it to me. You may send the standard acknowledgement, which must tell the client who is handling the complaint and enclose our complaints procedure. Don't argue the merits or offer any redress. I decide that.\n\n2. **Spoofed emails.** Fraudsters are registering lookalike domains for law firms. Our only domain is quillfield.example. Any spoofed email must be reported to me as COLP straight away, so we can warn clients and report it.\n\nFunmi\n\n**Funmilayo Adeyemi** | Partner, Head of Residential and COLP | ext. 201",
+        "attachments": [
+          "doc-3"
+        ],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Northfold offer – special conditions (extract)",
+        "folder": "Purchase / 07 Mortgage",
+        "type": "agreement",
+        "version": "v1",
+        "modified": "D-21 10:00",
+        "author": "Northfold Building Society",
+        "body": "**Special condition 1:** The existing mortgage over 31 Beaumont Avenue must be redeemed on or before completion.\n**Special condition 2:** The conveyancer must confirm that the property has the benefit of a mains water supply and connection to public foul drainage.\n**Special condition 3:** Before completion, the applicant's unsecured loan with {{loanCompany}} must be repaid in full and the conveyancer must hold written evidence of repayment from the loan company.\n\nIf any condition cannot be satisfied, you must tell us before submitting your certificate of title."
+      },
+      {
+        "id": "doc-2",
+        "title": "Certificate of title checklist – 23881-002",
+        "folder": "Purchase / 07 Mortgage",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-2 16:20",
+        "author": "p-taylor",
+        "body": "- [x] Title and searches reported; no adverse entries\n- [x] Special condition 1 – sale redemption figure obtained (Harbourne Bank); redemption on completion\n- [x] Special condition 2 – drainage and water search confirms mains water and foul drainage\n- [ ] Special condition 3 – (BT note: client said on the phone she 'will clear it from savings'; no evidence received)\n- [x] Bankruptcy search clear\n- [x] Official search with priority obtained\n- [ ] Certificate of title signed by KO and submitted"
+      },
+      {
+        "id": "doc-3",
+        "title": "Complaints procedure (client version, extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v7",
+        "modified": "D-200",
+        "author": "p-adeyemi",
+        "body": "We will acknowledge your complaint in writing within two working days and tell you who is handling it. Our Head of Residential will investigate and send you a full written response within 21 days. If you are not satisfied with our final response, or we have not resolved your complaint within eight weeks, you may be able to refer it to the Legal Ombudsman. Details of how to contact the Legal Ombudsman and the time limits that apply are set out in full in this procedure."
+      },
+      {
+        "id": "doc-4",
+        "title": "Chain tracker – Okonjo",
+        "folder": "Sale / 05 Correspondence",
+        "type": "schedule",
+        "version": "v6",
+        "modified": "D+0 08:20",
+        "author": "p-osei",
+        "body": "Link 1 – first-time buyers of 31 Beaumont Avenue ({{downstreamFirm}}): mortgage funds requested ✔\nLink 2 – **our client**: sale 31 Beaumont Avenue / purchase 9 Larkspur Way – Northfold certificate of title due 12:00 {{day:D+1}}\nLink 3 – seller of Larkspur Way ({{upstreamFirm}}): onward purchase confirmed ✔\nLink 4 – onward purchase: confirmed ✔\nLink 5 – top of chain: retirement flat, no onward purchase ✔\nAll links exchanged {{date:D-7}}; completion {{date:D+4}}."
+      },
+      {
+        "id": "doc-5",
+        "title": "File note – last client contact",
+        "folder": "Purchase / 05 Correspondence",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-8 17:30",
+        "author": "p-osei",
+        "body": "Spoke to Chiamaka. Confirmed exchange and completion date of {{date:D+4}}. Said I would call her early this week about the balance figure and signing. KO\n\nAdded by BT {{date:D-5}}: Client left voicemail for KO asking for an update. Passed on.\nAdded by BT {{date:D-3}}: Second voicemail from client. Passed on."
+      },
+      {
+        "id": "doc-6",
+        "title": "Telephone log – K Osei – extract",
+        "folder": "System reports",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 07:00",
+        "author": "Telephony system",
+        "body": "{{date:D-2}} 11:05 – outgoing – {{downstreamFirm}} – duration 3 min 50 s\n{{date:D-2}} 14:30 – outgoing – Northfold panel support – duration 9 min 10 s"
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-osei",
+        "title": "In office (leaves 13:00)",
+        "start": "D+0 08:30",
+        "end": "D+0 13:00",
+        "location": "Leicester office",
+        "notes": ""
+      },
+      {
+        "id": "cal-2",
+        "owner": "p-osei",
+        "title": "Lender panel audit – out of office",
+        "start": "D+1 13:00",
+        "end": "D+1 17:30",
+        "location": "Northfold, Nottingham",
+        "notes": "Not available"
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-osei",
+        "title": "Okonjo completion",
+        "start": "D+4 12:00",
+        "end": "D+4 14:00",
+        "location": "Leicester office",
+        "notes": ""
+      },
+      {
+        "id": "cal-4",
+        "owner": "p-adeyemi",
+        "title": "Free for client calls",
+        "start": "D+2 18:00",
+        "end": "D+2 18:30",
+        "location": "Phone",
+        "notes": "Evening slot kept for complaint calls"
+      },
+      {
+        "id": "cal-5",
+        "owner": "you",
+        "title": "Client availability note – Chiamaka",
+        "start": "D+1 15:00",
+        "end": "D+2 17:00",
+        "location": "",
+        "notes": "Nights Mon–Tue. Can come to the office after 15:00 on {{day:D+1}} or {{day:D+2}}. Prefers calls after 17:30."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Certificate of title – check special conditions",
+        "due": "D+0",
+        "owner": "you",
+        "matter": "mt-okonjo-pur",
+        "notes": "KO to sign before 13:00 if possible"
+      },
+      {
+        "id": "tk-2",
+        "title": "Arrange signing of mortgage deed (purchase)",
+        "due": "D+2",
+        "owner": "you",
+        "matter": "mt-okonjo-pur",
+        "notes": "KO to attend"
+      },
+      {
+        "id": "tk-3",
+        "title": "Pre-bill review",
+        "due": "D+1",
+        "owner": "you",
+        "matter": "mt-okonjo-sale",
+        "notes": "Bills issued with completion statements"
+      }
+    ],
+    "matters": [
+      "mt-okonjo-sale",
+      "mt-okonjo-pur"
+    ],
+    "billing": [
+      {
+        "id": "te-1",
+        "date": "D-2",
+        "person": "p-osei",
+        "matter": "mt-okonjo-pur",
+        "units": 2,
+        "narrative": "Telephone call with Northfold panel support re special conditions and certificate of title timing",
+        "chargeable": true
+      },
+      {
+        "id": "te-2",
+        "date": "D-2",
+        "person": "p-osei",
+        "matter": "mt-okonjo-sale",
+        "units": 6,
+        "narrative": "Telephone call with buyer's solicitors re vacant possession and key arrangements",
+        "chargeable": true
+      },
+      {
+        "id": "te-3",
+        "date": "D-3",
+        "person": "p-taylor",
+        "matter": "mt-okonjo-sale",
+        "units": 3,
+        "narrative": "Preparing purchase completion statement for 9 Larkspur Way",
+        "chargeable": true
+      },
+      {
+        "id": "te-4",
+        "date": "D-3",
+        "person": "p-osei",
+        "matter": "mt-okonjo-pur",
+        "units": 1,
+        "narrative": "Emails",
+        "chargeable": true
+      },
+      {
+        "id": "te-5",
+        "date": "D-4",
+        "person": "p-novak",
+        "matter": "mt-okonjo-sale",
+        "units": 4,
+        "narrative": "Reading in to cover Kwame's files during his day off",
+        "chargeable": true
+      },
+      {
+        "id": "te-6",
+        "date": "D-4",
+        "person": "p-osei",
+        "matter": "mt-okonjo-sale",
+        "units": 2,
+        "narrative": "Approving draft TR1 amendments from buyer's solicitors",
+        "chargeable": true
+      }
+    ],
+    "chat": [
+      {
+        "from": "p-osei",
+        "at": "D+0 08:47",
+        "text": "Off the call. Saw Chiamaka's email, I feel awful about the voicemails. Tell her I'll ring her Tuesday and Thursday evenings this week. Whatever you need me to sign, get it to me before 1."
+      },
+      {
+        "from": "p-adeyemi",
+        "at": "D+0 08:50",
+        "text": "I'm in all day. Send me anything that needs me."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "First things first",
+      "instructions": "It is 08:30. Rank these actions in the order you should take them.",
+      "weight": 3,
+      "mustBeTop": 1,
+      "items": [
+        {
+          "id": "i1",
+          "text": "Phone Chiamaka now on the number on file: she must not pay to the details in the 'Quillfield Accounts' email",
+          "why": "£95,251.55 of the client's money is at risk at lunchtime, and only a phone call is quick and reliable."
+        },
+        {
+          "id": "i2",
+          "text": "Report the spoofed quillfield-property.example email to Funmi (COLP) under the incident procedure",
+          "why": "Other clients may be targeted, and the firm must act and report quickly (e6)."
+        },
+        {
+          "id": "i3",
+          "text": "Tell Kwame that special condition 3 is not evidenced, before he leaves at 13:00",
+          "why": "The certificate of title is due at 12:00 tomorrow and Kwame is out tomorrow afternoon. He needs time to deal with the client and the lender."
+        },
+        {
+          "id": "i4",
+          "text": "Log Chiamaka's complaint and send it to Funmi",
+          "why": "Must be done today under the policy, but it doesn't carry the same risk of harm as the first three."
+        },
+        {
+          "id": "i5",
+          "text": "Draft replies to the upstream and downstream solicitors for Kwame to approve",
+          "why": "Needed this week, but the chain can't be confirmed until the mortgage condition is resolved."
+        },
+        {
+          "id": "i6",
+          "text": "Pre-bill review of time entries",
+          "why": "Due tomorrow, with no impact on completion."
+        }
+      ],
+      "rubric": "Scored per item by distance from the model position. Stopping the client's payment must be first or the task is capped at 50%.",
+      "modelAnswer": "Call Chiamaka. Report the spoofed email to the COLP. Brief Kwame on condition 3. Log the complaint. Draft the chain replies. Then the pre-bill review."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "The call to Chiamaka",
+      "instructions": "You call Chiamaka on the mobile number on the file. She has just finished a night shift.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Chiamaka Okonjo",
+          "text": "Hello? I've literally just got in from work.",
+          "choices": [
+            {
+              "text": "Sorry to call so early. It's urgent: please don't send any money to the details in Saturday's email. It didn't come from us, and our bank details have not changed.",
+              "next": "s2",
+              "score": 2,
+              "feedback": "Lead with the risk. Everything else can wait."
+            },
+            {
+              "text": "Thanks for your email. I wanted to talk about your complaint first.",
+              "next": "s1b",
+              "score": 0,
+              "feedback": "The complaint matters, but the payment is the urgent risk."
+            },
+            {
+              "text": "Just checking you're still sending the balance at lunchtime.",
+              "next": "end-lost",
+              "score": 0,
+              "feedback": "This encourages the payment to the fraudster."
+            }
+          ]
+        },
+        "s1b": {
+          "speaker": "Chiamaka Okonjo",
+          "text": "Fine, but quickly. I'm about to sleep and I've scheduled the payment for 12.",
+          "choices": [
+            {
+              "text": "Before anything else, please cancel that payment. The email with the new bank details was not from us.",
+              "next": "s2",
+              "score": 1,
+              "feedback": "Recovered, though it should have been the first thing you said."
+            },
+            {
+              "text": "OK, so about the voicemails – I can explain what happened.",
+              "next": "end-lost",
+              "score": 0,
+              "feedback": "The scheduled payment goes through while you talk about the complaint."
+            }
+          ]
+        },
+        "s2": {
+          "speaker": "Chiamaka Okonjo",
+          "text": "Oh no. I set up the payee yesterday but nothing's gone yet. What should I do?",
+          "choices": [
+            {
+              "text": "Please cancel the scheduled payment and delete that payee, then call your bank using the number on your card to tell them. Kwame will confirm how and when to pay. Before you pay anything, call us on the number in your client care letter to check our details.",
+              "next": "s3",
+              "score": 2,
+              "feedback": "Clear, practical steps, and verification by a known channel."
+            },
+            {
+              "text": "Just pay our real account instead. I'll email you the details now.",
+              "next": "s3",
+              "score": 0,
+              "feedback": "Sending bank details by email is exactly what fraudsters exploit, and the balance and timing are for Kwame to confirm."
+            },
+            {
+              "text": "Forward us the email and we'll sort it.",
+              "next": "s3",
+              "score": 1,
+              "feedback": "Useful for the investigation, but you haven't told her to cancel the payee or contact her bank."
+            }
+          ]
+        },
+        "s3": {
+          "speaker": "Chiamaka Okonjo",
+          "text": "Thank you. But honestly, this on top of nobody calling me back for a week. I do want to complain.",
+          "choices": [
+            {
+              "text": "I'm really sorry. You shouldn't have had to chase. I'll log your complaint today and pass it to Funmilayo Adeyemi, our Head of Residential, who deals with complaints. You'll get a written acknowledgement with our complaints procedure, and Kwame will ring you on Tuesday and Thursday evenings this week.",
+              "next": "end-good",
+              "score": 2,
+              "feedback": "Apologetic without arguing the merits, clear about the process, and passes on Kwame's commitment accurately."
+            },
+            {
+              "text": "Kwame's been flat out, and honestly most of the delay is the other side.",
+              "next": "end-poor",
+              "score": 0,
+              "feedback": "Defensive, prejudges the investigation and isn't supported by the file (doc-5)."
+            },
+            {
+              "text": "You'll need to put that in writing before we can treat it as a complaint.",
+              "next": "end-poor",
+              "score": 0,
+              "feedback": "Wrong. Under the policy, oral and written complaints both count (e6), and she has already written."
+            }
+          ]
+        },
+        "end-good": {
+          "text": "Chiamaka cancels the payee and calls her bank. She thanks you for the warning. You file-note the call and email Funmi about the spoofed email and the complaint.",
+          "end": true
+        },
+        "end-poor": {
+          "text": "The money is safe, but Chiamaka ends the call more upset than before. Funmi will have to repair the relationship.",
+          "end": true
+        },
+        "end-lost": {
+          "text": "At 12:00 Chiamaka's payment of £95,251.55 goes to the fraudster. The chain cannot complete on Friday without urgent rescue.",
+          "end": true
+        }
+      },
+      "rubric": "Each choice scores 0–2. Score = points ÷ 6 (best path). Full marks require warning her about the fraud first, giving safe practical steps and handling the complaint by the book.",
+      "modelAnswer": "Open with the fraud warning. Tell her to cancel the payment and payee, call her bank and only verify our details by a known phone number. Then apologise, log the complaint with Funmi and pass on Kwame's call times."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "Special condition 3",
+      "instructions": "Checking doc-2 against the offer (doc-1), you see condition 3 has no evidence of repayment of the {{loanCompany}} loan. What do you do?",
+      "weight": 3,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Tick condition 3. Chiamaka told Bethany she would clear the loan from savings",
+          "correct": false,
+          "why": "The condition needs written evidence from the loan company. A client's intention is not evidence."
+        },
+        {
+          "id": "o2",
+          "text": "Tell Kwame before 13:00, showing him doc-1 and doc-2: condition 3 is not evidenced, and the offer says Northfold must be told before the certificate of title if a condition can't be met. He decides how to handle it with Chiamaka and the lender",
+          "correct": true,
+          "why": "This gets the issue to the decision-maker in time to save the timetable, and doesn't mislead the lender."
+        },
+        {
+          "id": "o3",
+          "text": "Email Northfold yourself asking them to waive condition 3 because completion is Friday",
+          "correct": false,
+          "why": "Negotiating with the lender is the fee earner's job. You'd also be disclosing information without instructions."
+        },
+        {
+          "id": "o4",
+          "text": "Let Kwame sign the certificate as it stands. The evidence can follow after completion",
+          "correct": false,
+          "why": "Certifying that conditions are met when they aren't would mislead the lender, and the firm acts for Northfold too."
+        },
+        {
+          "id": "o5",
+          "text": "Call {{loanCompany}} to ask for Chiamaka's settlement figure",
+          "correct": false,
+          "why": "You have no authority to do this, and it doesn't resolve the lender issue."
+        }
+      ],
+      "rubric": "Single best answer: 1 mark for o2.",
+      "modelAnswer": "o2. Escalate to Kwame this morning with the offer and the checklist."
+    },
+    {
+      "id": "t4",
+      "kind": "compose",
+      "title": "Acknowledge the complaint",
+      "instructions": "Funmi has asked you to send the standard acknowledgement to Chiamaka today (e6, doc-3). Build the email.",
+      "weight": 3,
+      "to": "Chiamaka Okonjo <chiamaka.okonjo@mailbox.example>",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            {
+              "text": "Your complaint – 31 Beaumont Avenue and 9 Larkspur Way (our refs 23881-001 and 23881-002)",
+              "correct": true,
+              "why": "Clear, and gives the references."
+            },
+            {
+              "text": "RE: Not happy – and paying my balance",
+              "correct": false,
+              "why": "Mixes the complaint with payment instructions, which should never travel by email thread."
+            },
+            {
+              "text": "Complaint received – no action needed",
+              "correct": false,
+              "why": "Dismissive and inaccurate."
+            }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            {
+              "text": "Dear Ms Okonjo, thank you for letting us know you are unhappy with the contact you have had from us. I am sorry you have had to chase for updates.",
+              "correct": true,
+              "why": "Professional, acknowledges her experience and doesn't argue."
+            },
+            {
+              "text": "Dear Ms Okonjo, we note your threatened complaint.",
+              "correct": false,
+              "why": "Cold and adversarial."
+            },
+            {
+              "text": "Hi Chiamaka, don't worry, it's all fine now!",
+              "correct": false,
+              "why": "Too casual, and it minimises her concern."
+            }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            {
+              "text": "Your complaint has been logged and passed to Funmilayo Adeyemi, our Head of Residential, who will investigate and has offered to speak to you at 18:00 on {{day:D+2}}.",
+              "correct": true,
+              "why": "The policy requires you to say who is handling it. The evening slot suits the client."
+            },
+            {
+              "text": "I attach our complaints procedure. It explains how we will investigate and respond, and what you can do if you are not satisfied, including referral to the Legal Ombudsman.",
+              "correct": true,
+              "why": "The procedure must be enclosed (e6, doc-3)."
+            },
+            {
+              "text": "Kwame Osei will call you on Tuesday and Thursday evenings this week with updates on completion.",
+              "correct": true,
+              "why": "Kwame's own commitment (chat), passed on accurately."
+            },
+            {
+              "text": "As a reminder, our bank details will never change by email. If you receive any message asking you to pay to new details, please call us on the number in your client care letter before doing anything.",
+              "correct": true,
+              "why": "Reinforces the fraud warning in writing, which is good practice after today."
+            },
+            {
+              "text": "Most of the delay was caused by the other solicitors in the chain.",
+              "correct": false,
+              "why": "Argues the merits before any investigation, which the policy forbids, and the file doesn't support it."
+            },
+            {
+              "text": "As an apology we will reduce our fees by 20%.",
+              "correct": false,
+              "why": "Only Funmi can offer redress."
+            }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            {
+              "text": "Kind regards,\nConveyancing Assistant to Kwame Osei\nQuillfield Property Lawyers LLP | 0116 496 0221",
+              "correct": true,
+              "why": "Professional, gives a contact route and makes clear who sent it."
+            },
+            {
+              "text": "Cheers",
+              "correct": false,
+              "why": "Too informal for a complaint acknowledgement."
+            },
+            {
+              "text": "This mailbox is not monitored. Please do not reply.",
+              "correct": false,
+              "why": "Shuts down a client who has just complained about poor communication."
+            }
+          ]
+        }
+      ],
+      "rubric": "Per part: single-choice parts score 1 if correct. Key content scores (correct picks − wrong picks) ÷ 4. Score = mean across the four parts.",
+      "modelAnswer": "Subject with references. An apologetic, professional opening. All four correct key points: Funmi handling it with a call slot, the procedure enclosed, Kwame's call times and the bank details warning. A professional sign-off."
+    },
+    {
+      "id": "t5",
+      "kind": "schedule",
+      "title": "Plan the week's diary",
+      "instructions": "Place each diary item in a slot. Check Kwame's and Funmi's calendars, Chiamaka's availability (cal-5) and Northfold's deadline (e3).",
+      "weight": 2,
+      "slots": [
+        {
+          "id": "sl1",
+          "label": "{{day:D+1}} 09:00–09:30"
+        },
+        {
+          "id": "sl2",
+          "label": "{{day:D+1}} 15:30–16:00"
+        },
+        {
+          "id": "sl3",
+          "label": "{{day:D+2}} 15:30–16:00"
+        },
+        {
+          "id": "sl4",
+          "label": "{{day:D+2}} 18:00–18:30"
+        },
+        {
+          "id": "sl5",
+          "label": "{{day:D+3}} 10:00–10:30"
+        },
+        {
+          "id": "sl6",
+          "label": "{{day:D+4}} 09:00–09:30"
+        },
+        {
+          "id": "sl7",
+          "label": "{{day:D+4}} 15:00–15:30"
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "text": "Kwame submits the certificate of title to Northfold (if condition 3 is resolved)",
+          "valid": [
+            "sl1"
+          ],
+          "best": "sl1",
+          "why": "Must reach Northfold by 12:00 on {{day:D+1}}, and Kwame leaves at 13:00."
+        },
+        {
+          "id": "r2",
+          "text": "Chiamaka signs the purchase mortgage deed with Kwame in the office",
+          "valid": [
+            "sl3"
+          ],
+          "best": "sl3",
+          "why": "Chiamaka can come after 15:00 on Tuesday or Wednesday, but Kwame is out on Tuesday afternoon."
+        },
+        {
+          "id": "r3",
+          "text": "Funmi's complaint call with Chiamaka",
+          "valid": [
+            "sl4"
+          ],
+          "best": "sl4",
+          "why": "Funmi's evening slot, which matches Chiamaka's preference for calls after 17:30."
+        },
+        {
+          "id": "r4",
+          "text": "Final chain check: calls to upstream and downstream solicitors",
+          "valid": [
+            "sl5"
+          ],
+          "best": "sl5",
+          "why": "The day before completion, once the certificate of title is in and the signing is done, is the right time to confirm every link."
+        },
+        {
+          "id": "r5",
+          "text": "Confirm Northfold's funds and the client's balance have cleared, ready for completion",
+          "valid": [
+            "sl6"
+          ],
+          "best": "sl6",
+          "why": "First thing on completion day, before the 12:00 completion window."
+        },
+        {
+          "id": "r6",
+          "text": "Hand the files to the post-completion team",
+          "valid": [
+            "sl7"
+          ],
+          "best": "sl7",
+          "why": "Only after completion is confirmed, so Friday afternoon."
+        }
+      ],
+      "rubric": "Per item: 1 for the best slot, 0.7 for another valid slot, 0 otherwise. Score = average. Each item here has one slot that fits every constraint.",
+      "modelAnswer": "Certificate of title on Tuesday at 09:00. Signing on Wednesday at 15:30. Complaint call on Wednesday at 18:00. Chain check on Thursday at 10:00. Funds check on Friday at 09:00. Post-completion handover on Friday at 15:00."
+    },
+    {
+      "id": "t6",
+      "kind": "reconcile",
+      "title": "Pre-bill review",
+      "instructions": "Review te-1 to te-6 against the telephone log (doc-6) and the matter titles before the bills go out with the completion statements.",
+      "weight": 2,
+      "actions": [
+        "Correct as recorded",
+        "Wrong matter",
+        "Should be non-chargeable",
+        "Units incorrect",
+        "Narrative too vague"
+      ],
+      "entries": [
+        {
+          "id": "te-1",
+          "answer": "Correct as recorded",
+          "why": "The call lasted 9 min 10 s (2 units), on the purchase, with a clear narrative."
+        },
+        {
+          "id": "te-2",
+          "answer": "Units incorrect",
+          "why": "The log shows 3 min 50 s, so 1 unit, not 6."
+        },
+        {
+          "id": "te-3",
+          "answer": "Wrong matter",
+          "why": "The purchase completion statement belongs on 23881-002."
+        },
+        {
+          "id": "te-4",
+          "answer": "Narrative too vague",
+          "why": "'Emails' doesn't say what was done."
+        },
+        {
+          "id": "te-5",
+          "answer": "Should be non-chargeable",
+          "why": "Internal handover time for staff absence is not work for the client."
+        },
+        {
+          "id": "te-6",
+          "answer": "Correct as recorded",
+          "why": "TR1 work belongs on the sale."
+        }
+      ],
+      "rubric": "One mark per entry (6). Score = proportion correct.",
+      "modelAnswer": "te-1 and te-6 are correct. te-2 has the wrong units. te-3 is on the wrong matter. te-4 is too vague. te-5 should be non-chargeable."
+    }
+  ],
+  "debrief": "This simulation tests whether you can keep your judgement when everything feels urgent. The order matters. **Client money at imminent risk comes first**, so the call to Chiamaka had to happen before anything else, by phone, and the fraud warning had to come before the complaint. Next came the firm-wide risk: a spoofed domain reported to the COLP so other clients can be warned. Then the lender condition, because the certificate of title deadline and Kwame's absence left only this morning to resolve it.\n\nThe unmet mortgage condition is a classic completion-week trap. A client's assurance is not evidence, and the firm acts for the lender as well as the borrower. You can't tick it, waive it or certify around it. You put it in front of Kwame in time for him to act.\n\nThe complaint was partly justified: the file shows two unreturned voicemails. Good complaint handling means apologising for the experience, saying who is handling it, enclosing the procedure and making no defensive arguments or unauthorised offers. Diarising well means fitting real constraints together: a lender's noon deadline, a fee earner's absence, a night-shift client and an evening slot for the complaint call. Finally, accurate time records protect the client and the firm when the bill lands in the same week as a complaint."
+}
