@@ -1,0 +1,356 @@
+{
+  "id": "cpd-011",
+  "category": "administration",
+  "title": "File management and records retention",
+  "summary": "How to keep a matter file complete, organised and defensible while the matter is live, and how firms decide what to keep, return or destroy once it closes. Poor files cost time, money and, when something goes wrong, the firm's ability to show what it did.",
+  "estimatedMinutes": 30,
+  "competencies": ["matters", "infosec", "judgement"],
+  "objectives": [
+    "explain why the matter file is the firm's evidential record and what must be filed to it",
+    "apply a firm's folder structure and filing habits so that a colleague can pick up any matter",
+    "identify the factors that drive a firm's retention schedule, including limitation, anti-money laundering records and data protection",
+    "recognise original documents, safe custody items and legal holds that must never be destroyed under a routine schedule",
+    "escalate retention and destruction decisions to the right person rather than making them alone"
+  ],
+  "keyTerms": [
+    { "term": "Matter file", "definition": "The complete record of a piece of work for a client, whether held electronically in a document management system, on paper, or as a hybrid of both." },
+    { "term": "Retention schedule", "definition": "A firm policy setting how long each type of file or record is kept after closure, and what happens to it at the end of that period." },
+    { "term": "Storage limitation", "definition": "The UK GDPR principle that personal data must not be kept in identifiable form for longer than is necessary for the purposes for which it is processed." },
+    { "term": "Safe custody", "definition": "Original documents such as wills and deeds held by the firm on a client's behalf, usually logged in a register and kept in secure storage." },
+    { "term": "Legal hold", "definition": "An instruction to suspend the routine destruction of a file because a complaint, claim, investigation or litigation is current or reasonably anticipated." },
+    { "term": "Hybrid file", "definition": "A matter where some material is held on paper and some electronically, which needs a clear rule about which version is the master record." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### The file is the firm's memory\n\nEvery matter generates a record: instructions, client care information, identity checks, correspondence, attendance notes, drafts, signed documents, bills and closing letters. Together these form the **matter file**. When the matter is running, the file lets anyone in the team see what has happened and what is due next. When something goes wrong, the file is often the only evidence of what the firm was told, what it advised and when.\n\nThat is why regulators, insurers and the Legal Ombudsman all look at files. The SRA Code of Conduct for Firms expects firms to keep and maintain records that show they are complying with their regulatory obligations. A client complaint months or years later will usually be resolved by reading the file. If an attendance note is missing, or an important email sits only in someone's personal inbox, the firm may be unable to show that it did the right thing even if it did.\n\nAs a legal assistant you are often the person who does most of the filing. The quality of the file is therefore, to a large extent, in your hands."
+    },
+    {
+      "type": "text",
+      "md": "### What belongs on the file\n\nA useful test is: **if this document disappeared, would anyone need to know it existed?** If yes, it belongs on the file. That includes:\n\n- emails to and from the client, the other side, the court and third parties, saved to the matter rather than left in an inbox;\n- attendance notes of calls and meetings, including short calls where something was agreed or a deadline was mentioned;\n- every version of a document that was sent outside the firm, plus the final or signed version;\n- identity and conflict check records, engagement terms and any updates to them;\n- internal notes recording a decision, such as the fee earner's instruction not to proceed with a step;\n- financial records such as bills, payment confirmations and requests for money.\n\nThings that usually do **not** belong on the client file include internal gossip, unrelated personal messages, and duplicate copies that add nothing. Some firms keep certain internal material, such as risk or complaint correspondence, in a separate restricted area so that it is not inadvertently released if the client asks for a copy of their file."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Filing habits that save hours",
+      "md": "- **File as you go.** Save emails to the matter the same day. A backlog of unfiled email is the most common reason files are incomplete.\n- **Name consistently.** Use your firm's naming convention, typically date, document type, party and version, so documents sort sensibly.\n- **One master copy.** On a hybrid file, know whether paper or electronic is the master and keep the other in step.\n- **Record the unrecorded.** If a client tells you something important on the phone, make a short attendance note and save it, even if you also tell the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "md": "Firms differ in their folder structures, naming conventions and systems. Some use a document management system with matter workspaces; others use a practice management system with built-in document storage; a few still rely heavily on paper. Learn your firm's standard and follow it rather than adapting it to your own preferences, because consistency is what makes files usable by others."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-011-d1",
+      "kind": "timeline",
+      "title": "The life of a matter file",
+      "caption": "Select each stage to see what happens to the file and who is usually responsible. Exact steps vary between firms.",
+      "nodes": [
+        { "id": "n1", "label": "Matter opened", "meta": "Opening", "detail": "Matter number allocated, folder structure created from the template, conflict and identity records saved, client care information filed." },
+        { "id": "n2", "label": "Live matter", "meta": "Active", "detail": "Correspondence, attendance notes, drafts and signed documents filed promptly. The file should let a colleague pick up the matter at any time." },
+        { "id": "n3", "label": "Matter closed", "meta": "Closure", "detail": "Final bill and closing letter sent, client money balance resolved, originals returned or logged into safe custody, and a destruction review date set." },
+        { "id": "n4", "label": "Retention period", "meta": "Archive", "detail": "The file is held in archive storage for the period in the firm's retention schedule. It must remain retrievable if the client, a court or the regulator asks for it." },
+        { "id": "n5", "label": "Destruction review", "meta": "Review", "detail": "Before destruction, someone with authority checks for legal holds, original documents, complaints and any reason to keep the file longer." },
+        { "id": "n6", "label": "Destroy or extend", "meta": "Outcome", "detail": "Files cleared for destruction are securely destroyed and the destruction is logged. Files that must be kept longer get a new review date." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### How long should a file be kept?\n\nThere is **no single legal retention period** that applies to every legal file in England and Wales. Each firm sets a retention schedule, normally approved by a partner or the compliance team, that balances several factors:\n\n- **Limitation.** A client may bring a claim against the firm for some years after the work was done. The Limitation Act 1980 sets general time limits for bringing claims, and some periods run from a later date, for example where the claimant was a child or only discovered the problem later. Firms keep files long enough to defend such claims, which is why many choose a default period measured in years after closure, with longer periods for higher-risk work.\n- **Anti-money laundering records.** The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 require firms within scope to keep customer due diligence records and supporting records for a set period after the business relationship ends. Check the current wording of the regulations and your firm's AML policy.\n- **Data protection.** Under the UK GDPR's storage limitation principle, personal data should not be kept for longer than necessary. A firm cannot simply keep everything forever 'just in case'; it needs a reasoned schedule.\n- **Nature of the matter.** Wills, trusts, matters involving children or people who lack capacity, property title documents and long-term commercial agreements usually justify longer retention.\n- **Insurer and client requirements.** Professional indemnity insurers or particular clients may require specific periods.\n\nYour job is not to set these periods. It is to apply the schedule accurately: make sure each closed file has the right category and review date, and flag anything unusual."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not guess a period",
+      "md": "If a colleague asks 'how long do we keep these?', answer from the firm's written retention schedule, not from memory or a rule of thumb heard elsewhere. Periods vary by matter type, and the figures that underpin them (such as limitation periods and AML record-keeping periods) are set by legislation that can change. If the schedule does not cover the situation, ask the compliance team."
+    },
+    {
+      "type": "text",
+      "md": "### Originals, safe custody and items that belong to the client\n\nSome items on a file are not just records but **original documents with legal effect**: signed wills, lasting powers of attorney, executed deeds, share certificates, title documents and original court orders. These must never be destroyed under a routine retention schedule. Firms usually:\n\n- log them in a **safe custody or deeds register** showing what is held, for whom, and where;\n- keep them in secure storage separate from ordinary archive boxes;\n- return them to the client, or transfer them on the client's written instructions, when the matter closes or on request;\n- record every movement in and out of storage.\n\nWho owns which documents on a file is a legal question that can depend on why a document was created and who paid for it. If a client or a new firm asks for 'the file', do not decide yourself what to release. Pass the request to the fee earner, who will decide in line with the firm's policy and the client's rights, including any data subject access request under data protection law."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to stop and ask",
+      "md": "Stop and refer to the supervising fee earner or compliance team before anything is destroyed if you notice: an original will, deed or signed document; a complaint, claim or regulatory query about the matter; a note that litigation is expected; a client instruction to hold documents; or anything suggesting a child or vulnerable person is involved. These are the situations in which destroying a file can cause serious harm."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the archive review at Whitlow Kerr",
+      "scenario": "Priya, a legal assistant at Whitlow Kerr Solicitors, is asked by the office manager to prepare a batch of twenty archived residential conveyancing files whose review dates have passed. The archive log marks them 'eligible for destruction'. While checking the boxes, she finds that one contains an original signed deed of gift and another has a copy letter from the client's new solicitors referring to 'our client's intended claim regarding the boundary'.",
+      "steps": [
+        { "label": "Step 1", "md": "Priya does not treat the log entry as the final word. She checks each box against the firm's destruction checklist, which asks about originals, complaints, claims and holds." },
+        { "label": "Step 2", "md": "She removes the original deed of gift, records it on the deeds register as found in archive, and tells the office manager that it needs a decision from a fee earner about return to the client." },
+        { "label": "Step 3", "md": "She separates the file mentioning an intended claim and emails the compliance team with the matter number, the date of the letter and a short description, asking whether a legal hold should be applied." },
+        { "label": "Step 4", "md": "For the remaining eighteen files she completes the checklist, arranges confidential destruction through the firm's approved contractor, and records the destruction date and certificate reference in the archive log." }
+      ],
+      "takeaway": "A review date makes a file eligible for review, not automatically for destruction. Checking for originals and possible claims, and escalating them rather than deciding alone, protects the client and the firm."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-011-a1",
+        "kind": "classify",
+        "title": "Closing a file: what happens to each item?",
+        "instructions": "A residential purchase has completed and the file is being closed. Sort each item into the category that best describes what the assistant should do with it, following a typical firm policy.",
+        "competency": "matters",
+        "categories": ["Keep on the archived file", "Return to client or log in safe custody", "Refer to fee earner before acting"],
+        "items": [
+          { "text": "Email chain with the seller's solicitors about the completion date", "category": "Keep on the archived file", "why": "Correspondence is part of the record of what was agreed and when." },
+          { "text": "Client identity verification record", "category": "Keep on the archived file", "why": "Identity and due diligence records must be retained in line with the firm's AML policy and the regulations." },
+          { "text": "Client's original passport left behind after a meeting", "category": "Return to client or log in safe custody", "why": "It is the client's property and should be returned securely, with the return recorded." },
+          { "text": "Original signed declaration of trust between the buyers", "category": "Return to client or log in safe custody", "why": "An executed original must be returned or held in safe custody on the client's instructions, never placed in a box due for destruction." },
+          { "text": "Letter from the client complaining about the time taken to complete", "category": "Refer to fee earner before acting", "why": "A complaint may require a legal hold and must be dealt with under the firm's complaints procedure." },
+          { "text": "Client's request for a copy of 'everything on my file'", "category": "Refer to fee earner before acting", "why": "What to release, and whether it is a subject access request, is a decision for the fee earner or data protection lead." },
+          { "text": "Signed completion statement and final bill", "category": "Keep on the archived file", "why": "Financial records show what was received and paid and must be retained." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Secure destruction and the audit trail\n\nWhen a file is cleared for destruction, destruction must be **secure** and **recorded**. Paper is usually shredded on site or collected by a confidential waste contractor that provides a certificate. Electronic files must be deleted from the document management system, and the firm's IT team will have procedures for backups and email archives. A destroyed file should leave behind a short record: the matter number, the client name, what was destroyed, the date, the authority for destruction and the certificate reference. That record lets the firm answer a future query with 'we destroyed it on this date under our schedule' rather than 'we cannot find it'.\n\nNever put client papers in general recycling, take files home to dispose of, or delete electronic folders without following the firm's process. Each of these can be a personal data breach under data protection law and a breach of the duty of confidentiality."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-011-c1",
+        "competency": "matters",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A file has passed its review date and the archive log marks it 'eligible for destruction'. Inside you find an original signed lasting power of attorney. What should you do?",
+        "options": [
+          { "id": "a", "text": "Destroy the file as planned, because the log has already authorised it" },
+          { "id": "b", "text": "Remove the original, record it on the safe custody register and refer it to a fee earner for a decision about return" },
+          { "id": "c", "text": "Post the original back to the last known address on the file" },
+          { "id": "d", "text": "Scan the document and then destroy the original with the rest of the file" }
+        ],
+        "answer": ["b"],
+        "explanation": "Original documents with legal effect must never be destroyed under a routine schedule. Logging the item and referring it to a fee earner makes sure it is returned or held correctly. Posting it without checking the address and instructions risks loss, and a scan is not a substitute for the original."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The matter file is the firm's evidence of what it was told and did; file emails, attendance notes and decisions promptly to the matter.",
+        "Use the firm's folder structure and naming conventions so anyone can pick up the file.",
+        "Retention periods come from the firm's schedule, which balances limitation, AML record keeping, data protection, the type of matter and insurer requirements.",
+        "Originals, safe custody items, complaints and possible claims must be identified and escalated before any destruction.",
+        "Destruction must be secure and logged, so the firm can show what happened to every file."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-011-q01",
+      "competency": "matters",
+      "difficulty": 1,
+      "format": "mcq",
+      "stem": "Which statement best describes the purpose of a matter file?",
+      "options": [
+        { "id": "a", "text": "A store of the final documents only, once the matter is finished" },
+        { "id": "b", "text": "The firm's complete record of instructions, advice, correspondence and actions on the matter" },
+        { "id": "c", "text": "A private working space for the fee earner's own notes" },
+        { "id": "d", "text": "A copy of everything that is sent to the client, and nothing else" }
+      ],
+      "answer": ["b"],
+      "explanation": "The file is the complete record of the matter. It is used to run the matter, to let colleagues pick it up, and as evidence if there is a complaint or claim. Limiting it to final documents or to items sent to the client would leave gaps.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-011-q02",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A client phones you and says she will be abroad for the next three weeks and cannot sign anything until she returns. You tell the fee earner in person. What else should you do?",
+      "options": [
+        { "id": "a", "text": "Nothing more; the fee earner now knows" },
+        { "id": "b", "text": "Make a short attendance note of the call and save it to the matter" },
+        { "id": "c", "text": "Send the client an email asking her to confirm she is going away" },
+        { "id": "d", "text": "Add a note to your personal notebook in case it comes up later" }
+      ],
+      "answer": ["b"],
+      "explanation": "Information that affects the running of the matter should be recorded on the file so that anyone can see it, not just held in someone's memory or a personal notebook. Asking the client to confirm is unnecessary unless the fee earner wants it.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-011-q03",
+      "competency": "compliance",
+      "difficulty": 1,
+      "format": "tf",
+      "stem": "There is a single statutory retention period that applies to every legal file in England and Wales.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "There is no single period for every file. Firms set their own retention schedules, taking account of limitation periods, anti-money laundering record-keeping requirements, data protection and the type of matter.",
+      "sources": ["s2", "s3", "s4"]
+    },
+    {
+      "id": "cpd-011-q04",
+      "competency": "compliance",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which factors would a firm normally take into account when setting its retention schedule? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Limitation periods for claims that might be brought against the firm" },
+        { "id": "b", "text": "Anti-money laundering record-keeping requirements" },
+        { "id": "c", "text": "The UK GDPR storage limitation principle" },
+        { "id": "d", "text": "How much shelf space the assistant has at their desk" },
+        { "id": "e", "text": "The type of matter, such as wills or matters involving children" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "Limitation, AML records, data protection and the nature of the matter all shape a retention schedule. Personal desk space is not a proper basis for deciding how long records are kept.",
+      "sources": ["s2", "s3", "s4"]
+    },
+    {
+      "id": "cpd-011-q05",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "A partner says, 'Disk space is cheap, so let's just keep every file forever.' Which principle makes that approach a problem?",
+      "options": [
+        { "id": "a", "text": "Storage limitation under the UK GDPR" },
+        { "id": "b", "text": "Legal professional privilege" },
+        { "id": "c", "text": "The duty to act in the client's best interests" },
+        { "id": "d", "text": "The rule against conflicts of interest" }
+      ],
+      "answer": ["a"],
+      "explanation": "The storage limitation principle says personal data should not be kept for longer than necessary. Keeping everything indefinitely without a reasoned schedule is hard to justify. Privilege and conflicts are not about how long records are kept.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-011-q06",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "You are preparing archived files for destruction. One file contains a recent letter from another firm saying their client 'is considering a claim' about the work your firm did. The file's review date has passed. What should you do?",
+      "options": [
+        { "id": "a", "text": "Destroy it, because the review date has passed and the schedule applies" },
+        { "id": "b", "text": "Put it back in the archive without telling anyone" },
+        { "id": "c", "text": "Set it aside and refer it to the compliance team or supervising partner so a legal hold can be considered" },
+        { "id": "d", "text": "Contact the other firm to ask whether the claim is going ahead" }
+      ],
+      "answer": ["c"],
+      "explanation": "A possible claim is a classic reason to suspend destruction. The decision belongs to compliance or the supervising partner. Destroying the file could seriously harm the firm's position, and contacting the other side is not the assistant's role.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-011-q07",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which items are original documents that should be logged and held or returned rather than placed in an ordinary archive box? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A signed will" },
+        { "id": "b", "text": "An executed deed" },
+        { "id": "c", "text": "A printed copy of an email to the client" },
+        { "id": "d", "text": "An original share certificate" },
+        { "id": "e", "text": "A draft lease marked 'version 3'" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Signed wills, executed deeds and share certificates are originals with legal or practical effect and are usually held in safe custody or returned to the client. Printed emails and drafts are ordinary file records."
+    },
+    {
+      "id": "cpd-011-q08",
+      "competency": "matters",
+      "difficulty": 1,
+      "format": "order",
+      "stem": "Put these stages of a matter file's life in the correct order.",
+      "options": [
+        { "id": "a", "text": "Matter opened and folder structure created" },
+        { "id": "b", "text": "Documents and correspondence filed during the live matter" },
+        { "id": "c", "text": "Matter closed and destruction review date set" },
+        { "id": "d", "text": "File held in archive for the retention period" },
+        { "id": "e", "text": "Destruction review checks for holds and originals" },
+        { "id": "f", "text": "Secure destruction carried out and logged" }
+      ],
+      "answer": ["a", "b", "c", "d", "e", "f"],
+      "explanation": "A file is created at opening, built up during the matter, closed with a review date, archived, reviewed before any destruction, and then either destroyed and logged or kept for longer."
+    },
+    {
+      "id": "cpd-011-q09",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "mcq",
+      "stem": "The confidential waste bins are full and a colleague suggests putting old client correspondence in the paper recycling instead. What is the main risk?",
+      "options": [
+        { "id": "a", "text": "The recycling may be collected late" },
+        { "id": "b", "text": "It may be a personal data breach and a breach of confidentiality" },
+        { "id": "c", "text": "The firm will be charged more for recycling" },
+        { "id": "d", "text": "There is no real risk because the documents are old" }
+      ],
+      "answer": ["b"],
+      "explanation": "Client correspondence contains confidential and personal information whatever its age. Disposing of it insecurely risks a data breach and breaches the duty of confidentiality. Wait for, or arrange, secure destruction.",
+      "sources": ["s2"]
+    },
+    {
+      "id": "cpd-011-q10",
+      "competency": "judgement",
+      "difficulty": 3,
+      "format": "mcq",
+      "stem": "A former client's new solicitors write asking you to send them 'the complete file' for a matter closed two years ago. What should you do first?",
+      "options": [
+        { "id": "a", "text": "Send the whole electronic file by email the same day" },
+        { "id": "b", "text": "Refuse, because the file belongs to the firm" },
+        { "id": "c", "text": "Pass the request to the supervising fee earner, noting the date it arrived, so they can decide what is released and on what authority" },
+        { "id": "d", "text": "Ask the new solicitors to pay a fee before you look at the request" }
+      ],
+      "answer": ["c"],
+      "explanation": "What can be released, on whose authority and whether the request engages data protection rights are decisions for the fee earner. Recording the date matters because some requests have response deadlines. Sending everything or refusing outright are both premature."
+    },
+    {
+      "id": "cpd-011-q11",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "match",
+      "stem": "Match each term to its meaning.",
+      "options": [
+        { "id": "a", "text": "Retention schedule" },
+        { "id": "b", "text": "Legal hold" },
+        { "id": "c", "text": "Safe custody register" },
+        { "id": "d", "text": "Hybrid file" }
+      ],
+      "targets": [
+        { "id": "w", "text": "A firm policy on how long each type of record is kept" },
+        { "id": "x", "text": "An instruction suspending routine destruction because of a claim or investigation" },
+        { "id": "y", "text": "A log of original documents held for clients and where they are" },
+        { "id": "z", "text": "A matter with records held partly on paper and partly electronically" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "These are the core vocabulary of records management. Knowing them helps you follow your firm's policy and spot when a decision needs to be escalated."
+    },
+    {
+      "id": "cpd-011-q12",
+      "competency": "matters",
+      "difficulty": 2,
+      "format": "tf",
+      "stem": "A file's review date means the file may be destroyed automatically without any further checks.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "A review date triggers a review, not automatic destruction. Someone must check for originals, complaints, claims, legal holds and any reason to retain the file for longer."
+    },
+    {
+      "id": "cpd-011-q13",
+      "competency": "infosec",
+      "difficulty": 2,
+      "format": "msq",
+      "stem": "Which details should a destruction record normally include? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Matter number and client name" },
+        { "id": "b", "text": "Date of destruction" },
+        { "id": "c", "text": "Who authorised the destruction" },
+        { "id": "d", "text": "A full copy of the destroyed documents" },
+        { "id": "e", "text": "The destruction certificate reference" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "A destruction record shows what was destroyed, when and on whose authority, with the contractor's certificate reference. Keeping a full copy of the documents would defeat the purpose of destroying them."
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "SRA Code of Conduct for Firms", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/", "accessed": "2026-12" },
+    { "id": "s2", "title": "UK GDPR guidance and resources", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/", "accessed": "2026-12" },
+    { "id": "s3", "title": "Limitation Act 1980", "publisher": "legislation.gov.uk", "url": "https://www.legislation.gov.uk/ukpga/1980/58/contents", "accessed": "2026-12" },
+    { "id": "s4", "title": "The Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017", "publisher": "legislation.gov.uk", "url": "https://www.legislation.gov.uk/uksi/2017/692/contents", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}

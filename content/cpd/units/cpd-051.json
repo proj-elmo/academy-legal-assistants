@@ -1,0 +1,317 @@
+{
+  "id": "cpd-051",
+  "category": "compliance",
+  "title": "UK GDPR: handling client personal data lawfully",
+  "summary": "A practical refresher on the UK GDPR principles as they apply to the everyday work of a legal assistant: collecting, using, sharing, storing and deleting client personal data, and knowing when to stop and escalate.",
+  "estimatedMinutes": 30,
+  "competencies": ["infosec", "conduct", "judgement"],
+  "objectives": [
+    "explain the seven UK GDPR principles in terms of everyday legal support tasks",
+    "distinguish personal data, special category data and criminal offence data in client files",
+    "apply data minimisation and purpose limitation when collecting, copying and sharing client information",
+    "recognise a possible personal data breach and escalate it immediately using your firm's procedure",
+    "identify where data protection duties overlap with, but differ from, the professional duty of confidentiality"
+  ],
+  "keyTerms": [
+    { "term": "Personal data", "definition": "Any information relating to an identified or identifiable living individual, such as a name, address, email, matter reference linked to a person, or an opinion about them." },
+    { "term": "Special category data", "definition": "Personal data needing extra protection, including data concerning health, racial or ethnic origin, religious or philosophical beliefs, sex life or sexual orientation, trade union membership, genetic and biometric data." },
+    { "term": "Controller", "definition": "The organisation that decides why and how personal data is processed. A law firm is usually the controller of its client and matter data." },
+    { "term": "Processor", "definition": "An organisation that processes personal data on the controller's behalf and on its instructions, such as an outsourced typing, storage or e-signature provider." },
+    { "term": "Lawful basis", "definition": "One of the six grounds in Article 6 UK GDPR that must apply before personal data can be processed, such as contract or legal obligation." },
+    { "term": "Personal data breach", "definition": "A breach of security leading to the accidental or unlawful destruction, loss, alteration, unauthorised disclosure of, or access to, personal data." }
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Why this matters at your desk\n\nAlmost everything a legal assistant touches is personal data. A matter opening form, a scanned passport, a medical report, a voicemail from a client, a spreadsheet of beneficiaries, a chain of emails with the other side: all of it relates to identifiable living people. The UK GDPR and the Data Protection Act 2018 set the rules for how your firm may collect, use, share, keep and delete that information.\n\nYour firm, as **controller**, carries the legal responsibility. But in practice compliance happens, or fails, in small daily decisions made by support staff: which address goes in the 'To' field, whether a whole file is copied when two pages were requested, whether an old download is deleted from a laptop. This unit translates the principles into those decisions.\n\nThis is a practical refresher, not legal advice. Your firm's data protection policy, its Data Protection Officer (DPO) or data protection lead, and your supervising solicitor are your first points of reference."
+    },
+    {
+      "type": "diagram",
+      "id": "cpd-051-d1",
+      "kind": "layers",
+      "title": "The UK GDPR principles at the legal assistant's desk",
+      "caption": "Select each layer to see what the principle means in everyday support work.",
+      "nodes": [
+        { "id": "n1", "label": "Lawful, fair, transparent", "detail": "There must be a lawful basis for each use, and clients should not be surprised by how their data is used. The firm's privacy notice, usually sent with client care documents, explains this." },
+        { "id": "n2", "label": "Purpose limitation", "detail": "Data collected for one matter or purpose should not be reused for an unrelated purpose, such as adding a probate client to a marketing list without a proper basis." },
+        { "id": "n3", "label": "Data minimisation", "detail": "Collect, copy and send only what is needed. Redact, extract or summarise rather than forwarding an entire bundle." },
+        { "id": "n4", "label": "Accuracy", "detail": "Keep contact details, names and dates correct and up to date. A wrong digit in an email address can turn routine correspondence into a breach." },
+        { "id": "n5", "label": "Storage limitation", "detail": "Keep data no longer than needed. Follow the firm's retention schedule and delete personal copies, downloads and duplicates once finished." },
+        { "id": "n6", "label": "Integrity and confidentiality", "detail": "Protect data with appropriate security: approved systems, encryption, locked screens, secure transfer methods and clear desks." },
+        { "id": "n7", "label": "Accountability", "detail": "The firm must be able to show it complies. Your file notes, logs, checklists and prompt breach reporting are part of that evidence." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### What counts as personal data in a law firm\n\nPersonal data is any information relating to an identified or identifiable living person. It is broader than most people assume. It includes obvious identifiers such as names and addresses, but also a matter number that can be linked to a client, a photograph of a road traffic accident scene showing a number plate, and a solicitor's opinion about a witness's credibility.\n\nSome data needs extra care:\n\n- **Special category data** under Article 9: health, ethnic origin, religion or belief, sexual orientation, trade union membership, genetic and biometric data. Personal injury, clinical negligence, employment, family and Court of Protection files are full of it.\n- **Criminal offence data** under Article 10: allegations, proceedings and convictions. It appears in employment disciplinary files, regulatory matters and some family cases.\n\nInformation about companies is not personal data in itself, but the names, emails and phone numbers of the people at those companies are. A file about a commercial lease still contains personal data about directors, guarantors and contacts."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Confidentiality and data protection are not the same",
+      "md": "The professional duty of confidentiality in the SRA Code of Conduct protects **all** client affairs, including information about companies and deceased people, and continues after the matter ends. Data protection law protects **living individuals' personal data**, including people who are not clients, such as witnesses, opponents and family members. Most client information is covered by both. When in doubt, treat information as both confidential and personal data."
+    },
+    {
+      "type": "text",
+      "md": "### Lawful basis: why the firm is allowed to use the data\n\nArticle 6 sets out six lawful bases: consent, contract, legal obligation, vital interests, public task and legitimate interests. In a law firm, client data is most often processed because it is necessary for the **contract** with the client, to comply with a **legal obligation** (for example identity checks under the money laundering regulations), or for the firm's or a third party's **legitimate interests**. Special category data needs an additional condition, and establishing, exercising or defending legal claims is one of the conditions most often relied on in legal practice.\n\nYou are not expected to decide the lawful basis yourself; that is the firm's job. What you need to recognise is the moment when a request falls **outside** the purpose for which the data was collected. Examples include a colleague asking for a client list to invite people to a seminar, a request to reuse a client's medical records on a different matter, or a family member asking for an update on someone else's case. Those are the moments to pause and ask."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Consent is not the default",
+      "md": "A common mistake is to assume everything needs the client's consent, or that a client's consent fixes every problem. Consent must be freely given, specific and can be withdrawn at any time, so firms usually rely on other bases for core legal work. Do not create or send consent forms on your own initiative; ask your supervisor or the data protection lead which approach the firm uses."
+    },
+    {
+      "type": "text",
+      "md": "### Minimisation in everyday tasks\n\nData minimisation is the principle support staff can apply most often. Before you collect, copy or send anything, ask: *what is the minimum needed for this purpose?*\n\n- **Collecting:** use the firm's standard forms. Do not ask for a national insurance number or date of birth if the matter type does not need it.\n- **Copying:** if the costs draftsman needs the invoices, send the invoices, not the whole correspondence file.\n- **Sending:** when an expert needs medical records for a specific period, check with the fee earner whether the full GP record should go, or only the relevant extracts.\n- **Discussing:** on the phone, confirm identity before discussing anything, and only discuss what the caller is entitled to know.\n- **Storing:** save to the matter on the document management system, not to your desktop, personal drive or email folders.\n\n### Sharing safely\n\nMost law firm data breaches reported in practice are not sophisticated cyber attacks. They are emails sent to the wrong person, attachments containing the wrong client's documents, unredacted bundles and post sent to an old address. Simple habits prevent most of them:\n\n1. Type addresses rather than relying on autocomplete, and check the 'To', 'Cc' and 'Bcc' fields before sending.\n2. Open every attachment before sending it, including the final page and any hidden tabs or tracked changes.\n3. Use the firm's secure file-sharing or encryption tools for large or sensitive files.\n4. Check postal and email addresses against the matter record, especially after a client moves.\n5. Use 'Bcc' or separate emails when writing to several unconnected people, so their addresses are not disclosed to each other."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "cpd-051-a1",
+        "kind": "spot-error",
+        "title": "Proofread for data protection risks",
+        "instructions": "This draft email is about to be sent by a legal assistant to an independent medical expert. Click each segment that creates a data protection or confidentiality risk.",
+        "competency": "infosec",
+        "document": { "heading": "Draft email: instructions to medical expert", "meta": "From: Ellie Morgan, Legal Assistant, Hartwell Quay Solicitors" },
+        "segments": [
+          { "text": "To: dr.a.kapoor@kapoor-medico-legal.example; Cc: claimsteam@northgate-insurance.example" ,
+            "error": { "fix": "Remove the insurer's claims team from Cc; the expert instruction goes only to the expert.", "why": "Copying the other side's insurer on our own expert instruction discloses client data and privileged material to a third party." } },
+          { "text": "Subject: Medical report instructions, our ref HQ/PI/4471" },
+          { "text": "Dear Dr Kapoor," },
+          { "text": "Further to your acceptance of instructions, I attach the documents listed below for your report on our client, Mr Tomasz Nowak." },
+          { "text": "1. Letter of instruction from Rachel Osei, solicitor." },
+          { "text": "2. Mr Nowak's GP records for the period 2021 to date, as agreed with Ms Osei." },
+          { "text": "3. The complete correspondence file, including our client care letter and costs information.",
+            "error": { "fix": "Send only the documents the expert needs, as listed by the solicitor.", "why": "The expert does not need client care or costs material. Sending it breaches data minimisation and may disclose privileged information." } },
+          { "text": "4. Mr Nowak's national insurance number and bank details, in case you need them for your records.",
+            "error": { "fix": "Delete this item entirely.", "why": "There is no purpose for the expert to hold bank details or an NI number. Never add personal data 'just in case'." } },
+          { "text": "The records are in the attached password-protected file; I will send the password separately by text message to your mobile." },
+          { "text": "I have also attached, for comparison, the report you prepared last year on another of our clients, Mrs Jean Albright, who had similar injuries.",
+            "error": { "fix": "Remove the attachment. Never send one client's information on another client's matter.", "why": "This discloses a different client's special category data with no lawful basis and breaches confidentiality." } },
+          { "text": "Please could you confirm safe receipt and let me know if anything further is required." },
+          { "text": "Kind regards, Ellie Morgan" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Retention, deletion and the personal copies problem\n\nYour firm will have a retention schedule that says how long different types of file are kept after a matter closes. Retention periods vary by matter type and by firm, and are set by the firm, so follow your own schedule rather than any rule of thumb.\n\nThe bigger risk for support staff is usually **uncontrolled copies**: documents downloaded to a laptop to work on at home, printouts left in a drawer, photos of documents on a personal phone, attachments sitting in a personal email folder, or files saved in a 'temp' folder on a shared drive. These copies sit outside the retention schedule, outside access controls and outside the firm's knowledge. When the firm receives a subject access request, or a breach occurs, nobody knows they exist.\n\nGood practice is simple: work in the firm's systems, shred printouts in confidential waste once finished, and periodically clear your downloads and desktop."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the misdirected completion statement",
+      "scenario": "Callum Reid is a conveyancing assistant at Fenwick & Larch LLP. At 4.40 pm he emails a completion statement to 'Sarah Patel', choosing the address from autocomplete. Five minutes later he realises the statement went to a different Sarah Patel, a client on an unrelated probate matter. The statement shows the buyer's name, address, mortgage lender and the funds required.",
+      "steps": [
+        { "label": "Step 1: stop and do not hide it", "md": "Callum does not delete the sent item or try to fix it quietly. Deleting evidence makes it harder for the firm to assess the incident and to show it acted properly." },
+        { "label": "Step 2: report immediately", "md": "He tells his supervising solicitor, Amira Hassan, straight away and, following the firm's procedure, reports it to the data protection lead through the incident form, noting the time sent, the recipient, and exactly what was disclosed." },
+        { "label": "Step 3: containment as directed", "md": "On instructions, he uses the firm's recall function and Amira calls the unintended recipient to ask her to delete the email and confirm she has done so. Callum records the confirmation." },
+        { "label": "Step 4: the firm assesses", "md": "The data protection lead assesses the risk to the buyer, decides whether the incident must be reported to the ICO and whether the buyer must be told, and documents the decision. The UK GDPR requires a reportable breach to be notified to the ICO without undue delay and, where feasible, within 72 hours of the firm becoming aware of it, which is why the internal report cannot wait until the next morning." },
+        { "label": "Step 5: prevent a repeat", "md": "Callum turns off autocomplete for external addresses and adds a habit: check the matter record before sending anything containing financial details." }
+      ],
+      "takeaway": "Speed and honesty matter more than embarrassment. The firm, not the individual, decides whether a breach is reportable, but it can only do that if staff report incidents at once."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate straight away if",
+      "md": "- you have sent, posted or uploaded personal data to the wrong person or place;\n- a laptop, phone, file or USB stick is lost or stolen;\n- you suspect a phishing email has been clicked or an account compromised;\n- someone asks for personal data and you are unsure they are entitled to it;\n- someone asks for a copy of 'all the information you hold about me' (this is likely a subject access request, covered in the next unit in this series);\n- you are asked to use client data for marketing, research or any purpose unrelated to the matter.\n\nReport to your supervisor and the firm's data protection lead following your firm's incident procedure. Do not attempt to assess or notify the ICO yourself."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms have a formal Data Protection Officer; others appoint a data protection lead or include it within the COLP's role. Incident forms, secure transfer tools, retention periods and redaction workflows all vary. Learn where your firm's data protection policy is kept and who to call out of hours."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "cpd-051-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A fee earner asks you to send a costs consultant 'what they need' to prepare a bill. Which approach best reflects data minimisation?",
+        "options": [
+          { "id": "a", "text": "Send the entire electronic file so the consultant has full context" },
+          { "id": "b", "text": "Confirm with the fee earner what the consultant needs and send only those documents by the firm's secure method" },
+          { "id": "c", "text": "Ask the client for consent before sending anything" },
+          { "id": "d", "text": "Print the file and post it, because post is not covered by the UK GDPR" }
+        ],
+        "answer": ["b"],
+        "explanation": "Minimisation means sharing only what is necessary for the purpose. Sending the whole file is excessive, consent is not normally the basis for core legal work, and paper records in a filing system are covered by data protection law too."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Nearly all client file content is personal data; health, belief and criminal information needs extra care.",
+        "The seven principles translate into daily habits: collect, copy and send only what is needed, keep data accurate, secure and in the firm's systems.",
+        "The firm decides the lawful basis; your role is to notice when a request falls outside the original purpose and ask.",
+        "Most breaches are human errors such as misdirected emails and wrong attachments; checking recipients and opening attachments prevents most of them.",
+        "Report any suspected breach immediately and honestly; the firm assesses whether it must notify the ICO, which has a short deadline.",
+        "Confidentiality and data protection overlap but are different duties; treat client information as both."
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "cpd-051-q01", "competency": "infosec", "difficulty": 1, "format": "msq",
+      "stem": "Which of the following found on a personal injury file are special category data under the UK GDPR? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A physiotherapist's report on the client's spinal injury" },
+        { "id": "b", "text": "The client's home address" },
+        { "id": "c", "text": "A note that the client attends a mosque and needs appointments outside prayer times" },
+        { "id": "d", "text": "The client's bank sort code and account number" },
+        { "id": "e", "text": "A note that the client is a trade union member and was referred by the union" }
+      ],
+      "answer": ["a", "c", "e"],
+      "explanation": "Health, religious belief and trade union membership are special categories under Article 9. Addresses and bank details are personal data and need protection, but are not special category data.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-051-q02", "competency": "infosec", "difficulty": 2, "format": "mcq",
+      "stem": "Marcus, a legal assistant, has just realised he attached a different client's witness statement to an email sent to opposing solicitors an hour ago. What should he do first?",
+      "options": [
+        { "id": "a", "text": "Delete the email from his sent items so it cannot be traced" },
+        { "id": "b", "text": "Wait to see whether the other side mentions it" },
+        { "id": "c", "text": "Report it immediately to his supervisor and the firm's data protection lead under the incident procedure" },
+        { "id": "d", "text": "Report the breach to the ICO himself using the online form" }
+      ],
+      "answer": ["c"],
+      "explanation": "Suspected breaches must be reported internally at once so the firm can contain them and decide on notification within the statutory timescale. Deleting evidence or waiting are wrong, and notification to the ICO is the firm's decision, not the individual's.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "id": "cpd-051-q03", "competency": "infosec", "difficulty": 1, "format": "tf",
+      "stem": "Information about a limited company client, such as its turnover, is personal data under the UK GDPR.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Data about a company is not in itself personal data, although the names and contact details of its directors and staff are. Company information is still confidential under the professional duty of confidentiality."
+    },
+    {
+      "id": "cpd-051-q04", "competency": "infosec", "difficulty": 2, "format": "mcq",
+      "stem": "The marketing team asks Dana for a spreadsheet of all private client contacts from the last three years to invite them to a wills seminar. What is the best response?",
+      "options": [
+        { "id": "a", "text": "Export the list from the practice management system, since the data belongs to the firm" },
+        { "id": "b", "text": "Explain that this is a new purpose and refer the request to her supervisor or the data protection lead before any data is shared" },
+        { "id": "c", "text": "Send only names and emails, which is minimal enough" },
+        { "id": "d", "text": "Refuse and delete the request" }
+      ],
+      "answer": ["b"],
+      "explanation": "Reusing client data collected for legal matters for marketing raises purpose limitation and lawful basis questions, and electronic marketing has its own rules. The firm must decide whether and how this can be done. Refusing outright without escalating is unhelpful.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-051-q05", "competency": "infosec", "difficulty": 1, "format": "match",
+      "stem": "Match each UK GDPR principle to the everyday practice that best reflects it.",
+      "options": [
+        { "id": "a", "text": "Data minimisation" },
+        { "id": "b", "text": "Accuracy" },
+        { "id": "c", "text": "Storage limitation" },
+        { "id": "d", "text": "Integrity and confidentiality" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Sending the expert only the records for the relevant period" },
+        { "id": "x", "text": "Updating the client's address on the system when she says she has moved" },
+        { "id": "y", "text": "Deleting a downloaded copy of a bundle from your laptop once the hearing is over" },
+        { "id": "z", "text": "Locking your screen when you leave your desk" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each habit maps to a principle: minimise what is shared, keep data correct, do not keep it longer than needed, and keep it secure.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-051-q06", "competency": "conduct", "difficulty": 2, "format": "tf",
+      "stem": "Because a client has died, information on their probate file is no longer confidential and can be discussed freely.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Data protection law protects living individuals, but the professional duty of confidentiality continues after death and after the matter ends. A probate file also contains personal data about living beneficiaries and family members.",
+      "sources": ["s3"]
+    },
+    {
+      "id": "cpd-051-q07", "competency": "infosec", "difficulty": 3, "format": "mcq",
+      "stem": "A man phones saying he is the husband of a family law client, Mrs Adeyemi, and asks you to confirm the date of her next appointment because he will drive her. The file contains no authority to speak to him. What should you do?",
+      "options": [
+        { "id": "a", "text": "Confirm the date, since it is not sensitive and he is trying to help" },
+        { "id": "b", "text": "Neither confirm nor deny that she is a client, take his details and pass a message to the fee earner" },
+        { "id": "c", "text": "Ask him for her date of birth to verify, then confirm the appointment" },
+        { "id": "d", "text": "Tell him the firm acts for her but cannot give details" }
+      ],
+      "answer": ["b"],
+      "explanation": "Even confirming that someone is a client discloses confidential personal data, and in family matters the caller may be the opposing party. Knowing a date of birth does not give authority. Take a message without confirming anything and let the fee earner deal with it.",
+      "sources": ["s3"]
+    },
+    {
+      "id": "cpd-051-q08", "competency": "infosec", "difficulty": 2, "format": "msq",
+      "stem": "Which habits reduce the risk of a misdirected email breach? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Opening every attachment before sending to check it is the right document" },
+        { "id": "b", "text": "Relying on autocomplete because it uses the address you used last time" },
+        { "id": "c", "text": "Checking addresses against the matter record" },
+        { "id": "d", "text": "Using Bcc or separate emails when writing to unconnected people" },
+        { "id": "e", "text": "Sending documents to your personal email to finish at home" }
+      ],
+      "answer": ["a", "c", "d"],
+      "explanation": "Checking attachments and addresses and protecting recipients' addresses all prevent common errors. Autocomplete is a frequent cause of misdirected emails, and sending work to personal email creates uncontrolled copies outside the firm's security."
+    },
+    {
+      "id": "cpd-051-q09", "competency": "infosec", "difficulty": 1, "format": "fill",
+      "stem": "The organisation that decides why and how personal data is processed is called the ____.",
+      "answer": ["controller", "data controller"],
+      "explanation": "The controller determines the purposes and means of processing. A law firm is usually the controller of its client data; service providers acting on its instructions are processors.",
+      "sources": ["s1"]
+    },
+    {
+      "id": "cpd-051-q10", "competency": "technology", "difficulty": 2, "format": "mcq",
+      "stem": "You need to transcribe a long client voicemail about her medical treatment, and the typing team is busy. A colleague suggests a free online transcription website. What is the right approach?",
+      "options": [
+        { "id": "a", "text": "Use it, as long as you delete the file afterwards" },
+        { "id": "b", "text": "Use it, but remove the client's name from the file name first" },
+        { "id": "c", "text": "Do not use it unless the firm has approved the tool for this data; tell the fee earner about the delay and use the approved service" },
+        { "id": "d", "text": "Ask the client by email whether she minds" }
+      ],
+      "answer": ["c"],
+      "explanation": "Uploading special category data to an unapproved third party breaches the security principle and the firm's obligations to use only vetted processors under contract. Renaming the file does not anonymise a recording of the client's voice and medical details."
+    },
+    {
+      "id": "cpd-051-q11", "competency": "judgement", "difficulty": 3, "format": "order",
+      "stem": "Your work laptop is stolen from your car on the way home. Put these actions in the best order.",
+      "options": [
+        { "id": "a", "text": "Report the loss to IT and your supervisor immediately, including out of hours if the firm has a contact" },
+        { "id": "b", "text": "Report the theft to the police and obtain a crime reference" },
+        { "id": "c", "text": "Tell the data protection lead what data was on the device, including any local downloads" },
+        { "id": "d", "text": "Cooperate with the firm's assessment and follow its instructions on any next steps" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Immediate internal reporting lets IT lock or wipe the device and starts the firm's breach clock. Police reporting follows, and the data protection lead needs an honest account of what was stored locally to assess risk and notification."
+    },
+    {
+      "id": "cpd-051-q12", "competency": "infosec", "difficulty": 2, "format": "tf",
+      "stem": "Where a personal data breach must be notified to the ICO, the UK GDPR requires notification without undue delay and, where feasible, within 72 hours of the firm becoming aware of it.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Article 33 sets this timescale for reportable breaches, which is why staff must report incidents internally at once. Not every breach is reportable; the firm decides based on risk.",
+      "sources": ["s1", "s2"]
+    },
+    {
+      "id": "cpd-051-q13", "competency": "infosec", "difficulty": 3, "format": "mcq",
+      "stem": "A trainee asks you to email her a copy of an employment client's disciplinary file, including details of an alleged assault, so she can 'read it on the train'. She is not working on the matter. What should you do?",
+      "options": [
+        { "id": "a", "text": "Send it encrypted, since she is a colleague" },
+        { "id": "b", "text": "Decline politely, as access should be limited to people who need it for the matter, and mention it to your supervisor if pressed" },
+        { "id": "c", "text": "Print it for her instead of emailing" },
+        { "id": "d", "text": "Send a redacted version without the client's name" }
+      ],
+      "answer": ["b"],
+      "explanation": "Access within the firm should be on a need-to-know basis, and this file contains criminal offence data. Being a colleague is not a reason to share; printing or partial redaction still gives unnecessary access."
+    }
+  ],
+  "sources": [
+    { "id": "s1", "title": "UK GDPR guidance and resources", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/", "accessed": "2026-12" },
+    { "id": "s2", "title": "Personal data breaches: a guide", "publisher": "Information Commissioner's Office", "url": "https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/", "accessed": "2026-12" },
+    { "id": "s3", "title": "Confidentiality of client information", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/", "accessed": "2026-12" },
+    { "id": "s4", "title": "Data Protection Act 2018", "publisher": "legislation.gov.uk", "url": "https://www.legislation.gov.uk/ukpga/2018/12/contents", "accessed": "2026-12" }
+  ],
+  "reviewedOn": "2026-12",
+  "version": 1
+}
