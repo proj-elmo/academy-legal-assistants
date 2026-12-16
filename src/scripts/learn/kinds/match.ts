@@ -16,7 +16,6 @@ export function match(host: Host): KindApi {
     leftOrder = shuffledIndexes(pairs.length);
     selects = [];
     rows.length = 0;
-    const letterOf = (modelRight: number) => LETTERS[rightOrder.indexOf(modelRight)];
     const listId = nextId("m-list");
     const defs = h("ol", { class: "m-defs", id: listId, "aria-label": "Descriptions" },
       rightOrder.map((ri, k) => h("li", {}, h("span", { class: "m-letter", "aria-hidden": "true" }, LETTERS[k]), h("span", { class: "sr-only" }, `${LETTERS[k]}: `), pairs[ri].right)),
@@ -33,7 +32,6 @@ export function match(host: Host): KindApi {
         const fb = h("p", { class: "m-fb", hidden: true });
         const row = h("li", { class: "m-row" }, h("label", { for: id, class: "m-term" }, pairs[li].left), sel, fb);
         rows[li] = row;
-        void letterOf;
         return row;
       }),
     );

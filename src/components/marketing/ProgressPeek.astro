@@ -1,7 +1,7 @@
 ---
 /** Illustrative "screenshots in HTML" of the XP, streak and pathway concepts. Sample values only. */
 import { LEVELS } from "~/lib/server/learning";
-import { MODULES } from "~/lib/content";
+import { MODULES, lessonIndex } from "~/lib/content";
 
 const sampleXp = 2140;
 let lvl = LEVELS[0];
@@ -11,7 +11,9 @@ const prog = next ? (sampleXp - lvl.min) / (next.min - lvl.min) : 1;
 const week = [
   ["M", "on"], ["T", "on"], ["W", "fz"], ["T", "on"], ["F", "on"], ["S", ""], ["S", ""],
 ];
-const path = MODULES.slice(6, 11).map((m, i) => ({ n: m.number, title: m.title, state: i < 2 ? "done" : i === 2 ? "now" : "lock" }));
+const idx = await lessonIndex();
+const pm = MODULES.find((m) => m.id === "m09") ?? MODULES[0];
+const path = pm.lessons.slice(0, 5).map((id, i) => ({ n: i + 1, title: idx.get(id)?.title ?? id, state: i < 2 ? "done" : i === 2 ? "now" : "lock" }));
 ---
 <div class="pp" role="group" aria-label="Illustrations of progress features, using sample values">
   <div class="pp-card">
@@ -33,10 +35,10 @@ const path = MODULES.slice(6, 11).map((m, i) => ({ n: m.number, title: m.title, 
     <p class="pp-illus">Sample values for illustration.</p>
   </div>
   <div class="pp-card">
-    <span class="cap">Your pathway</span>
+    <span class="cap">Pathway · Module {pm.number}</span>
     <ol class="pp-path">
       {path.map((p) => (
-        <li class={p.state}><i aria-hidden="true"></i>{p.n}. {p.title}<span>{p.state === "done" ? "Passed" : p.state === "now" ? "In progress" : "Locked"}</span></li>
+        <li class={p.state}><i aria-hidden="true"></i>{p.n}. {p.title}<span>{p.state === "done" ? "Complete" : p.state === "now" ? "Up next" : "Locked"}</span></li>
       ))}
     </ol>
     <p class="pp-illus">Sample values for illustration.</p>
