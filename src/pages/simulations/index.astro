@@ -1,0 +1,99 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/sim.css";
+import { pageUser } from "~/lib/web/http";
+import { FIRMS, moduleById, simulations } from "~/lib/content";
+import { getMemberStatus } from "~/lib/server/status";
+import { pathState } from "~/lib/server/learning";
+import { getSettings } from "~/lib/server/settings";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const st = await getMemberStatus(u.id);
+const p = await pathState(u.id, st.enrolled);
+const s = await getSettings();
+const all = await simulations();
+const state = new Map(p.modules.flatMap((m) => m.sims.map((x) => [x.id, x])));
+const firmOrder = ["cardew-lindqvist", "halberd-row", "thewlis-corrigan", "quillfield-property", "quayle-ashworth", "tallis-okonjo"];
+const firms = [...FIRMS].sort((a, b) => (firmOrder.indexOf(a.id) + 99) % 99 - (firmOrder.indexOf(b.id) + 99) % 99);
+const filter = Astro.url.searchParams.get("firm");
+const shown = filter ? firms.filter((f) => f.id === filter) : firms;
+const kindLabel: Record<string, string> = {
+  international: "International firm", regional: "Regional full-service firm", "litigation-boutique": "Litigation boutique",
+  "private-client": "Private client practice", conveyancing: "Residential conveyancing", employment: "Employment practice",
+};
+const done = all.filter((x) => state.get(x.id)?.best != null).length;
+const passed = all.filter((x) => state.get(x.id)?.passed).length;
+const diff = ["", "Foundation", "Intermediate", "Advanced"];
+---
+<App title="Simulations" wide>
+  <div class="simlib">
+    <header class="simlib-head">
+      <div>
+        <p class="eyebrow">Virtual law firm</p>
+        <h1>Simulations</h1>
+        <p class="lede">Work a real day inside six fictional firms: an inbox, a diary, matter files, time records and colleagues who need things from you. Every task is marked against a published rubric, with a full debrief afterwards.</p>
+      </div>
+      <dl class="simlib-stats">
+        <div><dt>Completed</dt><dd>{done} <span>of {all.length}</span></dd></div>
+        <div><dt>Passed</dt><dd>{passed}</dd></div>
+        <div><dt>Certification</dt><dd>{p.certSimsPassed} <span>of {p.certSimsTotal}</span></dd></div>
+      </dl>
+    </header>
+    {!st.enrolled && <div class="notice notice-warn">Simulations open as you progress through the enrolled programme. <a href="/checkout/enrol">Enrol</a> to unlock them.</div>}
+    <p class="small muted">Pass mark {s.assessment.simulationPassPercent}%. Practice simulations unlock once you have completed half of their module's lessons; certification simulations (marked <span class="tag tag-gold">Certification</span>) must all be passed before the final examination.</p>
+
+    <nav class="simlib-filter" aria-label="Filter by firm">
+      <a href="/simulations" aria-current={!filter ? "page" : undefined}>All firms</a>
+      {firms.map((f) => <a href={`/simulations?firm=${f.id}`} aria-current={filter === f.id ? "page" : undefined}>{f.name}</a>)}
+    </nav>
+
+    {shown.map((f) => {
+      const sims = all.filter((x) => x.firm === f.id).sort((a, b) => a.module.localeCompare(b.module) || a.difficulty - b.difficulty);
+      if (!sims.length) return null;
+      const byMod = [...new Set(sims.map((x) => x.module))];
+      return (
+        <section class="simfirm" aria-labelledby={`firm-${f.id}`}>
+          <div class="simfirm-head">
+            <div class="simfirm-mark" aria-hidden="true">{f.name.split(/\s+/).filter((w) => /^[A-Z]/.test(w) && !/^(LLP|Ltd|&)$/.test(w)).slice(0, 2).map((w) => w[0]).join("")}</div>
+            <div>
+              <h2 id={`firm-${f.id}`}>{f.name}</h2>
+              <p class="simfirm-kind">{kindLabel[f.kind] ?? f.kind} · {f.offices.join(", ")}</p>
+              <p class="simfirm-desc">{f.description}</p>
+            </div>
+          </div>
+          {byMod.map((mid) => {
+            const m = moduleById(mid);
+            return (
+              <div class="simmod">
+                <h3 class="simmod-h">Module {m?.number}: {m?.title}</h3>
+                <ul class="simcards">
+                  {sims.filter((x) => x.module === mid).map((x) => {
+                    const ps = state.get(x.id);
+                    const locked = !ps?.unlocked;
+                    return (
+                      <li class={`simcard ${locked ? "is-locked" : ""} ${x.certification ? "is-cert" : ""}`}>
+                        <div class="simcard-tags">
+                          {x.certification && <span class="tag tag-gold">Certification</span>}
+                          <span class="tag tag-outline">{diff[x.difficulty]}</span>
+                          <span class="small muted">{x.estimatedMinutes} min</span>
+                        </div>
+                        <h4><a href={`/simulations/${x.id}`}>{x.title}</a></h4>
+                        <p class="small">{x.summary}</p>
+                        <div class="simcard-foot">
+                          {locked ? <span class="simcard-lock"><span aria-hidden="true">🔒︎</span> {x.certification && x.module === "m20" ? "Unlocks after all module assessments" : "Unlocks at half the module's lessons"}</span>
+                            : ps?.best == null ? <span class="small muted">Not attempted</span>
+                            : <span class={`tag ${ps.passed ? "tag-ok" : "tag-muted"}`}>Best {Math.round(ps.best * 100)}%{ps.passed ? " · passed" : ""}</span>}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            );
+          })}
+        </section>
+      );
+    })}
+  </div>
+</App>

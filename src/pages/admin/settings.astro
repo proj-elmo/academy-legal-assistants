@@ -1,0 +1,144 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { getSettings, PROFILE_FEATURES, clearSettingsCache } from "~/lib/server/settings";
+import { FIELDS, SECTION_TITLES, fieldValue, type EditableSection } from "~/lib/server/admin-settings";
+import { paymentsMode } from "~/lib/server/payments";
+import { fmtDateTime } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+clearSettingsCache();
+const s = await getSettings();
+const meta = new Map((await all<{ key: string; updated_at: number; email: string | null }>("SELECT s.key, s.updated_at, u.email FROM settings s LEFT JOIN users u ON u.id = s.updated_by")).map((r) => [r.key, r]));
+const numeric: EditableSection[] = ["assessment", "revalidation"];
+const tail: EditableSection[] = ["limits"];
+const faqRows = [...s.site.faqExtra, { q: "", a: "" }, { q: "", a: "" }, { q: "", a: "" }];
+const tiers = ["free", "certified", "active"] as const;
+const featureLabel: Record<string, string> = {
+  name: "Name", experience: "Years of experience", enquiry: "Receive enquiries", photo: "Photo", bio: "Biography", headline: "Headline", location: "Location",
+  employment: "Employment history", practiceAreas: "Practice areas", software: "Software", skills: "Skills", qualifications: "Qualifications", languages: "Languages",
+  availability: "Availability", experienceSummary: "Experience summary", certification: "Certification credential", activeBadge: "Active verification badge",
+  revalidationDate: "Revalidation date", priorityListing: "Priority listing",
+};
+const stamp = (k: string) => { const m = meta.get(k); return m ? `Customised ${fmtDateTime(m.updated_at)}${m.email ? ` by ${m.email}` : ""}` : "Using defaults"; };
+const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "entitlements", "site", "limits"];
+---
+<Admin title="Settings">
+  <div class="ad-head">
+    <div><h1>Settings</h1><p>Each section saves independently and is recorded in the audit log with before/after values.</p></div>
+    <nav class="ad-actions" aria-label="Sections">{sections.map((k) => <a class="btn btn-ghost btn-xs" href={`#${k}`}>{SECTION_TITLES[k]}</a>)}</nav>
+  </div>
+
+  <form id="pricing" method="post" action="/api/admin/settings" class="ad-fieldset-form">
+    <fieldset class="ad-fieldset">
+      <legend>Pricing</legend>
+      <div class="notice notice-warn">
+        <p><strong>Changing prices affects new checkouts only.</strong> Existing subscriptions keep the amount they were created at; existing enrolments are not repriced.
+        {paymentsMode() === "stripe" ? " Payments are in Stripe mode." : " Payments are currently in mock mode."} Switching Stripe to <strong>live mode</strong> requires founder approval.</p>
+      </div>
+      <input type="hidden" name="section" value="pricing" />
+      <div class="ad-form-grid">
+        {FIELDS.pricing!.map((f) => (
+          <div class="field"><label for={`pricing-${f.key}`}>{f.label}</label><div class="money"><input id={`pricing-${f.key}`} name={f.key} type="text" inputmode="decimal" required pattern="\d+(\.\d{1,2})?" value={fieldValue(s, "pricing", f) as string} /></div>{f.hint && <p class="hint">{f.hint}</p>}</div>
+        ))}
+        <div class="field"><label>Currency</label><input type="text" value="GBP (£)" disabled /><p class="hint">Stored in pence.</p></div>
+      </div>
+      <div class="ad-save"><span class="small muted">{stamp("pricing")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save pricing</button></div>
+    </fieldset>
+  </form>
+
+  {numeric.map((sec) => (
+    <form id={sec} method="post" action="/api/admin/settings">
+      <fieldset class="ad-fieldset">
+        <legend>{SECTION_TITLES[sec]}</legend>
+        <input type="hidden" name="section" value={sec} />
+        <div class="ad-form-grid">
+          {FIELDS[sec]!.map((f) =>
+            f.kind === "bool" ? (
+              <div class="field" style="grid-column: 1 / -1"><label class="check"><input type="checkbox" name={f.key} checked={fieldValue(s, sec, f) as boolean} /> {f.label}</label></div>
+            ) : (
+              <div class="field">
+                <label for={`${sec}-${f.key}`}>{f.label}{f.kind === "int" && f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label>
+                <input id={`${sec}-${f.key}`} name={f.key} type="number" required min={f.min} max={f.max} step="1" value={fieldValue(s, sec, f) as string} />
+                <p class="hint">{f.hint ? `${f.hint} · ` : ""}{f.min}–{f.max}</p>
+              </div>
+            ),
+          )}
+        </div>
+        <div class="ad-save"><span class="small muted">{stamp(sec)}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save {SECTION_TITLES[sec].toLowerCase()}</button></div>
+      </fieldset>
+    </form>
+  ))}
+
+  <form id="entitlements" method="post" action="/api/admin/settings">
+    <fieldset class="ad-fieldset">
+      <legend>Directory entitlements</legend>
+      <p class="small muted">Which profile fields and features each directory tier may display. Tiers are derived server-side: <em>free</em> (registered), <em>certified</em> (valid certificate), <em>active</em> (certified + active subscription + current annual verification).</p>
+      <input type="hidden" name="section" value="entitlements" />
+      <div class="ad-table-wrap tall">
+        <table class="ad-table ad-matrix">
+          <thead><tr><th scope="col">Feature</th>{tiers.map((t) => <th scope="col">{t}</th>)}</tr></thead>
+          <tbody>
+            {PROFILE_FEATURES.map((f) => (
+              <tr>
+                <th scope="row">{featureLabel[f] ?? f} <span class="mono muted">{f}</span></th>
+                {tiers.map((t) => <td><input type="checkbox" name={`ent_${t}`} value={f} checked={s.entitlements[t].includes(f)} aria-label={`${featureLabel[f] ?? f} — ${t}`} /></td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="ad-save"><span class="small muted">{stamp("entitlements")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save entitlements</button></div>
+    </fieldset>
+  </form>
+
+  <form id="site" method="post" action="/api/admin/settings">
+    <fieldset class="ad-fieldset">
+      <legend>Site copy</legend>
+      <input type="hidden" name="section" value="site" />
+      <div class="field"><label for="announcement">Announcement banner</label><input id="announcement" name="announcement" type="text" maxlength="300" value={s.site.announcement} /><p class="hint">Shown across the public site when not empty. Up to 300 characters, plain text.</p></div>
+      <div class="field"><label for="heroHeadline">Home page headline</label><input id="heroHeadline" name="heroHeadline" type="text" maxlength="140" required value={s.site.heroHeadline} /></div>
+      <div class="field"><label for="heroSub">Home page sub-heading</label><textarea id="heroSub" name="heroSub" maxlength="600" required>{s.site.heroSub}</textarea></div>
+      <div class="field"><label for="supportEmail">Support email</label><input id="supportEmail" name="supportEmail" type="email" required value={s.site.supportEmail} style="max-width:28rem" /></div>
+      <h3 class="mt-1">Extra FAQ entries</h3>
+      <p class="hint">Appended to the public FAQ. Leave both fields blank to remove an entry. No invented statistics, testimonials or accreditation claims.</p>
+      {faqRows.map((r, i) => (
+        <div class="ad-form-grid" style="grid-template-columns: minmax(0,1fr) minmax(0,2fr); margin-bottom:.5rem">
+          <div class="field"><label for={`faq_q_${i}`}>Question {i + 1}</label><input id={`faq_q_${i}`} name="faq_q" type="text" maxlength="200" value={r.q} /></div>
+          <div class="field"><label for={`faq_a_${i}`}>Answer {i + 1}</label><textarea id={`faq_a_${i}`} name="faq_a" maxlength="2000" rows="2">{r.a}</textarea></div>
+        </div>
+      ))}
+      <div class="ad-save"><span class="small muted">{stamp("site")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save site copy</button></div>
+    </fieldset>
+  </form>
+  {tail.map((sec) => (
+    <form id={sec} method="post" action="/api/admin/settings">
+      <fieldset class="ad-fieldset">
+        <legend>{SECTION_TITLES[sec]}</legend>
+        <input type="hidden" name="section" value={sec} />
+        <div class="ad-form-grid">
+          {FIELDS[sec]!.map((f) =>
+            f.kind === "bool" ? (
+              <div class="field" style="grid-column: 1 / -1"><label class="check"><input type="checkbox" name={f.key} checked={fieldValue(s, sec, f) as boolean} /> {f.label}</label></div>
+            ) : (
+              <div class="field">
+                <label for={`${sec}-${f.key}`}>{f.label}{f.kind === "int" && f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label>
+                <input id={`${sec}-${f.key}`} name={f.key} type="number" required min={f.min} max={f.max} step="1" value={fieldValue(s, sec, f) as string} />
+                <p class="hint">{f.hint ? `${f.hint} · ` : ""}{f.min}–{f.max}</p>
+              </div>
+            ),
+          )}
+        </div>
+        <div class="ad-save"><span class="small muted">{stamp(sec)}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save {SECTION_TITLES[sec].toLowerCase()}</button></div>
+      </fieldset>
+    </form>
+  ))}
+  <p class="small muted">Email subject and intro overrides are edited on the <a href="/admin/emails">Emails</a> page.</p>
+  <script is:inline>
+    document.querySelectorAll("[data-reset]").forEach(function (b) {
+      b.addEventListener("click", function (e) { if (!confirm("Reset this section to the built-in defaults?")) e.preventDefault(); });
+    });
+  </script>
+</Admin>

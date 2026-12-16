@@ -1,0 +1,64 @@
+---
+import Base from "~/layouts/Base.astro";
+import "~/styles/pro.css";
+import { first, run } from "~/lib/server/db";
+import { audit, limitByIp } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+/**
+ * Token-based unsubscribe. GET shows a confirmation (link scanners must not unsubscribe
+ * people); POST unsubscribes. Supports RFC 8058 one-click: a POST with body
+ * "List-Unsubscribe=One-Click" to /unsubscribe?t=<token> turns off reminders and marketing.
+ */
+const token = (Astro.url.searchParams.get("t") ?? "").trim();
+const valid = /^[\w-]{16,64}$/.test(token);
+const user = valid ? await first<{ id: string; reminders_opt_in: number; marketing_opt_in: number }>("SELECT id, reminders_opt_in, marketing_opt_in FROM users WHERE unsubscribe_token = ? AND status != 'deleted'", token) : null;
+let done = "";
+if (Astro.request.method === "POST") {
+  if (!(await limitByIp(Astro.request, "unsubscribe", 60, 3600))) return new Response("Too many requests", { status: 429 });
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  const oneClick = String(b["List-Unsubscribe"] ?? "") === "One-Click";
+  if (user) {
+    const scope = oneClick ? "all" : String(b.scope ?? "all");
+    const reminders = scope === "all" || scope === "reminders" ? 0 : user.reminders_opt_in;
+    const marketing = scope === "all" || scope === "marketing" ? 0 : user.marketing_opt_in;
+    await run("UPDATE users SET reminders_opt_in = ?, marketing_opt_in = ? WHERE id = ?", reminders, marketing, user.id);
+    await audit(user.id, "email.unsubscribe", user.id, { scope, oneClick });
+    done = scope;
+  }
+  if (oneClick) return new Response(user ? "Unsubscribed" : "Unknown token", { status: user ? 200 : 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+}
+---
+<Base title="Email preferences" noindex>
+  <section class="section-tight">
+    <div class="wrap-narrow unsub">
+      <div class="form-card">
+        <p class="eyebrow">Email preferences</p>
+        {!user ? (
+          <>
+            <h1 class="co-title">This link is not valid</h1>
+            <p>The unsubscribe link may be incomplete or out of date. You can manage every email preference after signing in to your <a href="/account">account</a>.</p>
+          </>
+        ) : done ? (
+          <>
+            <h1 class="co-title" data-testid="unsubscribed">You have been unsubscribed</h1>
+            <p>{done === "reminders" ? "You will no longer receive learning reminders." : done === "marketing" ? "You will no longer receive Academy news." : "You will no longer receive learning reminders or Academy news."} Essential messages about your account, payments, certificate and enquiries will still be sent.</p>
+            <p class="small muted">Changed your mind? Update your choices in your <a href="/account">account settings</a>.</p>
+          </>
+        ) : (
+          <form method="post">
+            <h1 class="co-title">Unsubscribe</h1>
+            <p>Choose which optional emails to stop. Essential messages about your account, payments, certificate and enquiries are always sent.</p>
+            <fieldset class="field">
+              <legend class="sr-only">Emails to stop</legend>
+              <label class="check"><input type="radio" name="scope" value="all" checked /> Stop learning reminders and Academy news</label>
+              <label class="check"><input type="radio" name="scope" value="reminders" /> Stop learning reminders only</label>
+              <label class="check"><input type="radio" name="scope" value="marketing" /> Stop Academy news only</label>
+            </fieldset>
+            <button class="btn" type="submit">Unsubscribe</button>
+          </form>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

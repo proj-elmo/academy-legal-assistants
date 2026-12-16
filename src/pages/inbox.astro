@@ -1,0 +1,116 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/pro.css";
+import { pageUser } from "~/lib/web/http";
+import { getOwnEnquiry, listEnquiries, markViewed, unreadEnquiryCount } from "~/lib/server/enquiries";
+import { first } from "~/lib/server/db";
+import { fmtDateTime } from "~/lib/server/time";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const fParam = Astro.url.searchParams.get("filter");
+const filter = fParam === "all" || fParam === "spam" ? fParam : "open";
+const id = Astro.url.searchParams.get("id") ?? "";
+let selected = /^enq_[\w-]{6,40}$/.test(id) ? await getOwnEnquiry(u.id, id) : null;
+if (selected && selected.status === "new") {
+  await markViewed(u.id, selected.id);
+  selected = { ...selected, status: "viewed", viewed_at: Date.now() };
+}
+const items = await listEnquiries(u.id, filter);
+const unread = await unreadEnquiryCount(u.id);
+const profile = await first<{ listed: number; slug: string }>("SELECT listed, slug FROM profiles WHERE user_id = ?", u.id);
+const statusLabel: Record<string, string> = { new: "New", viewed: "Read", responded: "Replied", declined: "Declined", closed: "Closed", spam: "Spam" };
+const q = (o: Record<string, string>) => "/inbox?" + new URLSearchParams({ ...(filter !== "open" ? { filter } : {}), ...o }).toString();
+---
+<App title="Enquiries" wide>
+  <div class="pe-head row between">
+    <div>
+      <p class="eyebrow">Directory enquiries</p>
+      <h1 class="pe-title">Enquiries{unread > 0 && <span class="tag tag-gold inbox-count">{unread} new</span>}</h1>
+      <p class="muted mb-0">Messages sent to you through your directory profile. Reply here: your reply is emailed to the sender by the Academy, and your own email address is not shared unless you choose to include contact details.</p>
+    </div>
+  </div>
+  {!profile?.listed && <div class="notice notice-warn"><p>Your profile is not publicly listed, so you will not receive new enquiries. <a href="/profile/edit">List your profile</a>.</p></div>}
+
+  <nav class="inbox-tabs" aria-label="Filter enquiries">
+    <a href="/inbox" aria-current={filter === "open" ? "page" : undefined}>Open</a>
+    <a href="/inbox?filter=all" aria-current={filter === "all" ? "page" : undefined}>All</a>
+    <a href="/inbox?filter=spam" aria-current={filter === "spam" ? "page" : undefined}>Spam</a>
+  </nav>
+
+  <div class={`inbox ${selected ? "has-selected" : ""}`}>
+    <ul class="inbox-list" role="list" aria-label="Enquiries">
+      {items.length === 0 && <li class="inbox-empty muted">{filter === "spam" ? "No spam. Messages that look like spam are filtered here automatically." : "No enquiries yet. When someone contacts you through your profile, their message appears here and we email you."}</li>}
+      {items.map((e) => (
+        <li>
+          <a class={`inbox-item ${e.status === "new" ? "is-new" : ""} ${selected?.id === e.id ? "is-selected" : ""}`} href={q({ id: e.id })} aria-current={selected?.id === e.id ? "true" : undefined}>
+            <span class="inbox-from">{e.name}{e.organisation && <span class="muted"> · {e.organisation}</span>}</span>
+            <span class="inbox-meta"><span class={`tag ${e.status === "new" ? "tag-gold" : e.status === "responded" ? "tag-ok" : "tag-muted"}`}>{statusLabel[e.status]}</span> <span class="small muted">{fmtDateTime(e.created_at)}</span></span>
+            <span class="inbox-req small">{e.requirement}</span>
+            <span class="inbox-snip small muted">{e.message.slice(0, 110)}{e.message.length > 110 ? "…" : ""}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <section class="inbox-view panel" aria-live="polite">
+      {!selected ? (
+        <p class="muted mb-0">Select an enquiry to read it.</p>
+      ) : (
+        <article data-testid="enquiry-view">
+          <a class="inbox-back small" href={q({})}>← All enquiries</a>
+          <header class="inbox-view-head">
+            <h2 class="h3">{selected.name}{selected.organisation && <span class="muted"> · {selected.organisation}</span>}</h2>
+            <p class="small muted mb-0">{selected.requirement} · received {fmtDateTime(selected.created_at)} · <span class="tag tag-muted">{statusLabel[selected.status]}</span></p>
+          </header>
+          <div class="inbox-msg">{selected.message}</div>
+          <p class="small muted">The sender's email address is kept private by the Academy. Reply below and we will deliver your response.</p>
+
+          {selected.response_text && (
+            <div class="inbox-reply-sent">
+              <p class="small muted mb-0">Your reply · {fmtDateTime(selected.responded_at)}{selected.shared_contact ? " · contact details shared" : ""}</p>
+              <div class="inbox-msg">{selected.response_text}</div>
+            </div>
+          )}
+
+          {selected.status !== "spam" && selected.status !== "declined" ? (
+            <form method="post" action="/api/enquiries/reply" class="inbox-reply">
+              <input type="hidden" name="id" value={selected.id} />
+              <input type="hidden" name="filter" value={filter === "open" ? "" : filter} />
+              <label for="reply">{selected.response_text ? "Send a further reply" : "Reply"}</label>
+              <textarea id="reply" name="message" rows="6" maxlength="4000" required placeholder={`Dear ${selected.name.split(" ")[0]},`}></textarea>
+              <div class="field">
+                <label class="check"><input type="checkbox" name="share" data-share /> <span>Include contact details in my reply</span></label>
+                <div class="inbox-contact" data-share-box hidden>
+                  <label for="contact">Contact details to share</label>
+                  <input id="contact" name="contact" type="text" maxlength="200" placeholder="e.g. your email address or phone number" />
+                  <p class="hint">Only shared with this sender, in this reply.</p>
+                </div>
+              </div>
+              <button class="btn" type="submit">Send reply</button>
+            </form>
+          ) : (
+            <p class="notice">This enquiry is marked as {statusLabel[selected.status].toLowerCase()}. Restore it to reply.</p>
+          )}
+
+          <div class="btn-row inbox-actions">
+            {selected.status !== "declined" && selected.status !== "spam" && (
+              <form method="post" action="/api/enquiries/status"><input type="hidden" name="id" value={selected.id} /><input type="hidden" name="status" value="declined" /><button class="btn btn-outline btn-sm" type="submit">Decline</button></form>
+            )}
+            {selected.status !== "spam" && (
+              <form method="post" action="/api/enquiries/status"><input type="hidden" name="id" value={selected.id} /><input type="hidden" name="status" value="spam" /><button class="btn btn-ghost btn-sm" type="submit">Mark as spam</button></form>
+            )}
+            {(selected.status === "spam" || selected.status === "declined" || selected.status === "closed") && (
+              <form method="post" action="/api/enquiries/status"><input type="hidden" name="id" value={selected.id} /><input type="hidden" name="status" value="viewed" /><button class="btn btn-outline btn-sm" type="submit">Restore</button></form>
+            )}
+          </div>
+          <p class="small muted">Declining does not notify the sender. Report abusive messages to the Academy through the <a href="/contact">contact page</a>.</p>
+        </article>
+      )}
+    </section>
+  </div>
+  <script is:inline>
+    var sh = document.querySelector("[data-share]"), bx = document.querySelector("[data-share-box]");
+    if (sh && bx) sh.addEventListener("change", function () { bx.hidden = !sh.checked; if (sh.checked) bx.querySelector("input").focus(); });
+  </script>
+</App>

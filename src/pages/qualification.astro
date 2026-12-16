@@ -1,0 +1,152 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import Motif from "~/components/marketing/Motif.astro";
+import "~/styles/marketing.css";
+import { COURSE, COMPETENCIES, MODULES, contentStats, simulations } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+const s = await getSettings();
+const a = s.assessment;
+const stats = await contentStats();
+const certSims = (await simulations()).filter((x) => x.certification).length;
+const fee = fmtMoney(s.pricing.certificationPence, s.pricing.currency);
+const groups = [...new Set(COMPETENCIES.map((c) => c.group))];
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const jsonld = {
+  "@context": "https://schema.org",
+  "@type": "Course",
+  name: COURSE.designation,
+  description: COURSE.summary,
+  url: site + "/qualification",
+  inLanguage: "en-GB",
+  educationalCredentialAwarded: COURSE.designation,
+  provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+  offers: { "@type": "Offer", price: (s.pricing.certificationPence / 100).toFixed(2), priceCurrency: s.pricing.currency.toUpperCase(), category: "Paid", url: site + "/pricing" },
+  hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${stats.hours}H` },
+};
+---
+<Base
+  title={`${COURSE.designation} — the qualification`}
+  description={`The ${COURSE.designation} credential: who it is for, what it covers, how it is assessed and what it does and does not mean. Online, self-paced, England and Wales.`}
+  jsonld={jsonld}
+>
+  <PageHead
+    eyebrow="The qualification"
+    title={COURSE.designation}
+    lede={COURSE.summary}
+    crumbs={[["", "Qualification"]]}
+    motif="seal"
+  >
+    <p class="mk-head-meta">
+      <span>Study <strong>online, self-paced</strong></span>
+      <span>Content <strong>about {stats.hours} hours</strong></span>
+      <span>Fee <strong>{fee}</strong>, one-off</span>
+      <span>Jurisdiction <strong>{COURSE.jurisdiction}</strong></span>
+    </p>
+    <div class="btn-row mt-2">
+      <a class="btn btn-lg" href="/checkout/enrol"><span class="arrow">Enrol</span></a>
+      <a class="btn btn-outline btn-lg" href="/register">Try it free first</a>
+    </div>
+  </PageHead>
+
+  <section class="section" aria-labelledby="at-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="at-h">At a glance.</h2>
+        <p>Everything below is set by the programme rules in force today. Assessment parameters are reviewed periodically; if they change, the version in force when you start an attempt applies to that attempt.</p>
+      </div>
+      <dl class="mk-dl">
+        <dt>Credential</dt><dd>{COURSE.designation}, with a unique credential ID and a public verification page</dd>
+        <dt>Programme</dt><dd><span class="v">{stats.modules}</span> modules · <span class="v">{stats.lessons}</span> lessons · <span class="v">{stats.simulations}</span> simulations</dd>
+        <dt>Entry requirements</dt><dd>None. The programme starts from first principles. Experienced assistants move faster through material they know.</dd>
+        <dt>Module assessments</dt><dd>{MODULES.length} graded assessments of {a.moduleQuestionCount} questions; pass mark {a.modulePassPercent}%</dd>
+        <dt>Certification simulations</dt><dd>{certSims} practical simulations; pass mark {a.simulationPassPercent}%</dd>
+        <dt>Final examination</dt><dd>{a.examQuestionCount} questions in {a.examMinutes} minutes; pass mark {a.examPassPercent}%</dd>
+        <dt>Validity</dt><dd>Certification does not expire, although it can be suspended or revoked under the <a href="/code-of-conduct">code of conduct</a>. Optional <a href="/membership">Active Verification</a> shows employers that your knowledge has been revalidated in the last year.</dd>
+        <dt>Fee</dt><dd><span class="v">{fee}</span> one-off — full programme, all assessments and certification. See <a href="/pricing">pricing</a>.</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="route-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="route-h">The route to certification.</h2>
+        <p>Four requirements, taken in order. You can work at your own pace; there is no fixed timetable.</p>
+      </div>
+      <ol class="mk-steps">
+        <li><h3>Study the programme</h3><p>Work through {stats.lessons} interactive lessons across {stats.modules} modules. Foundations come first; the rest can be taken in the order that suits your work.</p></li>
+        <li><h3>Pass each module assessment</h3><p>Complete a module's lessons to unlock its graded assessment. The pass mark is {a.modulePassPercent}%, with up to {a.moduleDailyAttemptLimit} attempts in any 24 hours.</p></li>
+        <li><h3>Pass the certification simulations</h3><p>Demonstrate competence in {certSims} realistic law-firm scenarios — inbox, diary, documents and tasks — scoring at least {a.simulationPassPercent}%.</p></li>
+        <li><h3>Pass the final examination</h3><p>A timed examination of {a.examQuestionCount} questions across every competency. Pass at {a.examPassPercent}% or above to be certified.</p></li>
+      </ol>
+      <p class="mk-aside-note">Full detail, including accommodations and retakes, is set out under <a href="/assessment">assessment and certification</a>.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="comp-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="comp-h">What a certified legal assistant can demonstrate.</h2>
+        <p>The credential is built on a framework of {COMPETENCIES.length} competencies. Each is taught, practised and assessed, and your results are reported against it.</p>
+      </div>
+      <div class="grid g-2" style="gap:0 clamp(2rem,5vw,4rem)">
+        {groups.map((g) => (
+          <div>
+            <h3 style="font-size:1.05rem;font-family:var(--sans);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-ink);margin-top:1.5rem">{g}</h3>
+            <ul class="mk-rows" style="margin-bottom:0.5rem">
+              {COMPETENCIES.filter((c) => c.group === g).map((c) => (
+                <li style="grid-template-columns:1fr;padding:0.75rem 0"><span>{c.label}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-white rule-top" aria-labelledby="mean-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="mean-h">What the credential means — and what it does not.</h2>
+        <p>We are precise about this because employers and clients rely on it.</p>
+      </div>
+      <div class="mk-scope">
+        <div>
+          <h3>It shows that the holder</h3>
+          <ul>
+            <li>has completed the Academy's programme for legal support work in England and Wales;</li>
+            <li>has passed graded assessments in every module, practical simulations and a timed final examination;</li>
+            <li>has agreed to the Academy's <a href="/code-of-conduct">code of conduct</a>; and</li>
+            <li>can be checked by anyone, at any time, on the public verification page.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>It is not</h3>
+          <ul>
+            <li>a regulated qualification, or a qualification on any government framework;</li>
+            <li>a qualification as a solicitor, barrister, chartered legal executive or other authorised person;</li>
+            <li>authorisation to carry out reserved legal activities or to give legal advice; or</li>
+            <li>a substitute for a firm's own supervision, training and checks.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-h">
+    <div class="wrap split">
+      <div>
+        <h2 id="who-h">Who should take it.</h2>
+        <p>The programme is designed for anyone who supports solicitors in England and Wales: legal assistants, legal secretaries, paralegals, practice assistants, and virtual or remote assistants working for firms. It also suits people moving into legal support from other administrative roles.</p>
+        <p>It is not a route to qualifying as a lawyer. If that is your aim, the Solicitors Regulation Authority, the Bar Standards Board and CILEx Regulation publish the routes to authorisation.</p>
+      </div>
+      <div style="max-width:340px;justify-self:center;color:var(--green-900)"><Motif kind="ledger" /></div>
+    </div>
+  </section>
+
+  <ClosingCta title="Begin with the foundations." />
+</Base>

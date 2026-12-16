@@ -1,7 +1,11 @@
 /* Academy of Legal Assistants — design system. See DESIGN_SYSTEM.md. */
 @import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/newsreader/opsz-italic.css";
-@import "@fontsource-variable/instrument-sans/wdth.css";
+
+/* Gill Sans Nova (licensed webfont, self-hosted from /public/fonts). */
+@font-face { font-family: "Gill Sans Nova"; src: url("/fonts/GillSansNova-Book.woff2") format("woff2"); font-weight: 300 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gill Sans Nova"; src: url("/fonts/GillSansNova-SemiBold.woff2") format("woff2"); font-weight: 500 600; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gill Sans Nova"; src: url("/fonts/GillSansNova-Bold.woff2") format("woff2"); font-weight: 700 900; font-style: normal; font-display: swap; }
 
 :root {
   --green-950: #0e1b16;
@@ -31,7 +35,7 @@
   --info-bg: #e9eef2;
 
   --serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
-  --sans: "Instrument Sans Variable", "Instrument Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --sans: "Gill Sans Nova", "Gill Sans", "Gill Sans MT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   --r: 3px;
@@ -50,7 +54,7 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: 
 body {
   margin: 0;
   font-family: var(--sans);
-  font-size: 1.0625rem;
+  font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ink);
   background: var(--ivory);

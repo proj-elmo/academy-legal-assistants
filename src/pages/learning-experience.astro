@@ -1,0 +1,119 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import SampleExercises from "~/components/marketing/SampleExercises.astro";
+import WorkspacePeek from "~/components/marketing/WorkspacePeek.astro";
+import ProgressPeek from "~/components/marketing/ProgressPeek.astro";
+import "~/styles/marketing.css";
+import { contentStats, simulations, FIRMS } from "~/lib/content";
+import { XP } from "~/lib/server/learning";
+
+const stats = await contentStats();
+const sims = await simulations();
+const certSims = sims.filter((s) => s.certification).length;
+const xpRows: [string, number][] = [
+  ["Completing a lesson", XP.lesson],
+  ["Completing an interactive activity", XP.activity],
+  ["Completing a simulation", XP.simulation],
+  ["Passing a module assessment", XP.moduleAssessment],
+  ["A daily challenge", XP.daily],
+  ["A personalised revision session", XP.revision],
+];
+---
+<Base
+  title="How you learn — interactive lessons and law-firm simulations"
+  description="Interactive lessons, worked examples, diagrams, practice activities and realistic law-firm simulations. Try a sample exercise and see the simulation workspace."
+>
+  <PageHead
+    eyebrow="Learning experience"
+    title="Learn by doing the work, not by reading about it."
+    lede="Short, structured lessons with something to do every few minutes; simulations that put you at a desk in a fictional firm; and revision that adapts to what you have got wrong."
+    crumbs={[["", "How you learn"]]}
+    motif="document"
+  />
+
+  <section class="section" aria-labelledby="anat-h">
+    <div class="wrap mk-anat">
+      <div>
+        <p class="eyebrow">Inside a lesson</p>
+        <h2 id="anat-h">Every lesson follows the same disciplined shape.</h2>
+        <p>Lessons take around 20 to 30 minutes. Explanation is kept tight and broken up with worked examples drawn from everyday law-firm situations, diagrams you can explore, quick knowledge checks and at least one practice activity.</p>
+        <p>Callouts flag good practice, common errors, things that must be escalated to a supervising solicitor, and where practice varies between firms.</p>
+        <dl class="mk-dl mt-2">
+          <dt>Interactive activities</dt><dd><span class="v">{stats.activities}</span> across the programme — matching, sequencing, prioritising, classifying, spotting errors, comparing drafts, filling blanks, branching scenarios and composing emails</dd>
+          <dt>Diagrams</dt><dd><span class="v">{stats.diagrams}</span> flows, hierarchies, timelines and matrices</dd>
+          <dt>Flashcards</dt><dd><span class="v">{stats.flashcards}</span> key terms and procedures</dd>
+          <dt>Resources</dt><dd><span class="v">{stats.resources}</span> checklists, templates and quick-reference guides</dd>
+        </dl>
+      </div>
+      <div class="mk-anat-doc" aria-hidden="true">
+        <div class="blk k"><b>Introduction</b><div class="line"></div><div class="line s"></div></div>
+        <div class="blk g"><b>Worked example</b><div class="line"></div><div class="line"></div><div class="line s"></div></div>
+        <div class="blk"><b>Diagram</b><div class="line s"></div></div>
+        <div class="blk k"><b>Knowledge check</b><div class="line"></div></div>
+        <div class="blk g"><b>Callout · Escalate</b><div class="line s"></div></div>
+        <div class="blk k"><b>Practice activity</b><div class="line"></div><div class="line s"></div></div>
+        <div class="blk"><b>Summary &amp; flashcards</b><div class="line s"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="try-h" id="try">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="try-h">Try it now.</h2>
+        <p>These three exercises are taken from free preview lessons and are marked in your browser by the same scoring rules the platform uses. Nothing you enter here is sent to us.</p>
+      </div>
+      <div class="mk-try">
+        <SampleExercises />
+        <aside aria-label="About these exercises">
+          <h3>What the full programme adds</h3>
+          <ul>
+            <li>Instant, explained feedback on every check and activity</li>
+            <li>Mistakes return later in spaced-repetition revision</li>
+            <li>Results feed your competency profile</li>
+            <li>Graded module assessments are marked on our servers, not in your browser</li>
+          </ul>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="sim-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="sim-h">Simulations: a working day at a fictional firm.</h2>
+        <p>The programme includes {stats.simulations} simulations set in {FIRMS.length} fictional firms, from a regional full-service practice and a private client firm to a litigation boutique and an international commercial firm. You work from an inbox, diary, documents, matter list and team chat, and complete graded tasks: prioritising, scheduling, proofreading, reconciling, choosing how to respond and drafting from structured options. {certSims} of them are certification simulations that must be passed to certify.</p>
+      </div>
+      <WorkspacePeek />
+    </div>
+  </section>
+
+  <section class="section bg-white rule-top" aria-labelledby="prog-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="prog-h">Progress you can see, without gimmicks.</h2>
+        <p>Experience points, levels, streaks and achievements reward steady practice. They are awarded once per piece of work, so revisiting content cannot inflate them — and they never count towards certification, which depends only on assessed results.</p>
+      </div>
+      <ProgressPeek />
+      <div class="split split-top mt-2" style="margin-top:clamp(2.5rem,5vw,4rem)">
+        <div>
+          <h3>How experience points are earned</h3>
+          <table class="mk-sched">
+            <tbody>
+              {xpRows.map(([l, v]) => <tr><th scope="row" style="width:auto;font-weight:500">{l}</th><td class="num">{v} XP</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+        <div>
+          <h3>Revision that adapts</h3>
+          <p>Questions you get wrong and flashcards you find hard come back on a spaced-repetition schedule. A daily challenge — drawn from a bank of {stats.dailyItems} short scenarios — keeps judgement sharp, and personalised revision sessions focus on your weakest competencies.</p>
+          <p>Streak freezes, earned after each seven-day run, protect a streak from a single missed day. You set your own weekly goal.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ClosingCta title="Open a preview lesson today." text="Create a free account to try preview lessons from across the programme. When you are ready to be assessed, enrol for full access, graded assessments and certification." />
+</Base>

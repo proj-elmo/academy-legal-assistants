@@ -90,6 +90,7 @@ kbd { font: 600 0.75rem/1 var(--mono); padding: 0.15rem 0.35rem; border: 1px sol
 .paper-dialog::backdrop { background: rgb(14 27 22 / 55%); }
 .paper-dialog .linklike { color: var(--green-800); font-weight: 600; padding: 0.1rem 0.15rem; }
 .paper-overlay { position: fixed; inset: 0; z-index: 80; display: grid; place-items: center; background: rgb(243 241 234 / 88%); }
+.paper-overlay[hidden] { display: none; }
 .paper-overlay .panel { max-width: 420px; text-align: center; }
 @media (max-width: 860px) {
   .paper-body { grid-template-columns: 1fr; }

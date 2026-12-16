@@ -30,10 +30,9 @@ export const DELETE_PHRASE = "DELETE MY ACCOUNT";
 
 /** Canonical learner URL for a lesson. Kept in one place so the route can change without hunting. */
 export function lessonHref(lessonId: string): string {
-  const m = moduleById(lessonId.slice(0, 3));
-  return m ? `/learn/${m.slug}/${lessonId}` : "/learn";
+  return `/learn/${lessonId.slice(0, 3)}/${lessonId}`; // matches lessonUrl() in progress.ts
 }
-export const moduleHref = (moduleId: string) => `/learn/${moduleById(moduleId)?.slug ?? moduleId}`;
+export const moduleHref = (moduleId: string) => `/learn#${moduleId}`;
 
 // ------------------------------------------------------------------ time helpers (Europe/London)
 

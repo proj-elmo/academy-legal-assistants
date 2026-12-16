@@ -49,6 +49,8 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <meta name="description" content={description} />
   {noindex ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canon} />}
   <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/GillSansNova-Book.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/GillSansNova-SemiBold.woff2" as="font" type="font/woff2" crossorigin />
   <meta name="theme-color" content="#14261F" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Academy of Legal Assistants" />

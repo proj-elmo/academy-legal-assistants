@@ -1,0 +1,138 @@
+---
+import App from "~/layouts/App.astro";
+import "~/styles/pro.css";
+import { flash, pageUser, readBody } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { billingPortalUrl, cancelSubscription, createMembershipCheckout, paymentsMode } from "~/lib/server/payments";
+import { revalidationEligibility, revalidationHistory } from "~/lib/server/revalidation";
+import { rateLimit } from "~/lib/server/security";
+import { fmtDate, fmtMoney } from "~/lib/server/time";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const s = await getSettings();
+let error = "";
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  if (!(await rateLimit(`membership:${u.id}`, 20, 3600))) error = "Too many requests. Please wait a few minutes.";
+  else if (b.action === "start") {
+    try {
+      return Astro.redirect(await createMembershipCheckout(u, b.plan === "annual" ? "annual" : "monthly"), 303);
+    } catch (e) {
+      error = e instanceof Error && /Active Verification|already/.test(e.message) ? e.message : "We could not start the checkout. Please try again.";
+    }
+  } else if (b.action === "cancel") {
+    try {
+      await cancelSubscription(u.id, true);
+      flash(Astro, "Your membership will end at the end of the current billing period. Your certification is unaffected.");
+      return Astro.redirect("/membership/manage", 303);
+    } catch (e) {
+      console.error("cancel failed", e);
+      error = "We could not cancel your membership. Please try again or contact support.";
+    }
+  } else if (b.action === "portal") {
+    try {
+      return Astro.redirect(await billingPortalUrl(u), 303);
+    } catch {
+      error = "The billing portal is unavailable right now. Please try again shortly.";
+    }
+  }
+}
+const elig = await revalidationEligibility(u.id);
+const st = elig.status;
+const sub = st.subscription;
+const history = await revalidationHistory(u.id);
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const annualSaving = s.pricing.monthlyPence * 12 - s.pricing.annualPence;
+const hasLiveSub = st.subscriptionActive && sub && sub.status !== "canceled";
+const stripe = paymentsMode() === "stripe";
+const statusText: Record<string, string> = { active: "Active", trialing: "Active (trial)", past_due: "Payment overdue", canceled: "Cancelled", incomplete: "Incomplete", unpaid: "Unpaid" };
+---
+<App title="Membership">
+  <div class="pe-head">
+    <p class="eyebrow">Active Verification</p>
+    <h1 class="pe-title">Your membership</h1>
+    <p class="muted mb-0">Active Verification shows employers that your certification is current: an annual revalidation, the active badge on your profile and verification page, and priority placement in the directory.</p>
+  </div>
+  {error && <div class="notice notice-bad" role="alert">{error}</div>}
+
+  {!st.certificate ? (
+    <section class="panel">
+      <h2 class="h3">Available once you are certified</h2>
+      <p>Active Verification is a membership for ALA Certified Legal Assistants. Complete the programme and pass the final certification examination first; you can then add membership from this page.</p>
+      <div class="btn-row">{st.enrolled ? <a class="btn" href="/learn">Continue your pathway</a> : <a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme</a>}<a class="btn btn-outline" href="/membership">About Active Verification</a></div>
+    </section>
+  ) : (
+    <>
+      <section class="grid g-3 mem-stats">
+        <div class="stat"><div class="v mem-v">{st.activeVerified ? "Active" : "Inactive"}</div><div class="l">Directory badge</div></div>
+        <div class="stat"><div class="v mem-v">{sub ? statusText[sub.status] ?? sub.status : "None"}</div><div class="l">Membership{sub ? ` · ${sub.plan}` : ""}</div></div>
+        <div class="stat"><div class="v mem-v">{st.verificationValidUntil ? fmtDate(st.verificationValidUntil) : "—"}</div><div class="l">Verification valid until</div></div>
+      </section>
+
+      {hasLiveSub ? (
+        <section class="panel mt-2">
+          <div class="panel-head"><h2 class="h3">Current plan</h2><span class="tag tag-gold">{sub!.plan === "annual" ? "Annual" : "Monthly"}</span></div>
+          {sub!.cancel_at_period_end ? (
+            <p>Your membership is set to end on <strong>{fmtDate(sub!.current_period_end)}</strong>. Your active badge stays until then; your certification remains valid permanently.</p>
+          ) : (
+            <p>Your membership renews automatically on <strong>{fmtDate(sub!.current_period_end)}</strong>.</p>
+          )}
+          {sub!.status === "past_due" && <p class="notice notice-warn">Your last payment failed. Update your payment method to keep your badge{stripe ? "" : " (test mode)"}.</p>}
+          <div class="btn-row">
+            {stripe && u.stripe_customer_id && <form method="post"><button class="btn" name="action" value="portal">Manage billing and invoices</button></form>}
+            {!sub!.cancel_at_period_end && (
+              <form method="post" data-confirm="Cancel your Active Verification membership at the end of the current period?">
+                <button class="btn btn-outline" name="action" value="cancel">Cancel at end of period</button>
+              </form>
+            )}
+          </div>
+        </section>
+      ) : (
+        <section class="panel mt-2">
+          <h2 class="h3">{sub ? "Restart Active Verification" : "Start Active Verification"}</h2>
+          <p class="muted">Cancel at any time. Your certification is permanent whether or not you are a member.</p>
+          <div class="grid g-2 mem-plans">
+            <form method="post" class="mem-plan">
+              <h3>Monthly</h3>
+              <p class="mem-price">{money(s.pricing.monthlyPence)}<span> / month</span></p>
+              <input type="hidden" name="plan" value="monthly" />
+              <button class="btn" name="action" value="start">Choose monthly</button>
+            </form>
+            <form method="post" class="mem-plan mem-plan-best">
+              <h3>Annual</h3>
+              <p class="mem-price">{money(s.pricing.annualPence)}<span> / year</span></p>
+              {annualSaving > 0 && <p class="small co-ok">Saves {money(annualSaving)} a year compared with monthly.</p>}
+              <input type="hidden" name="plan" value="annual" />
+              <button class="btn btn-gold" name="action" value="start">Choose annual</button>
+            </form>
+          </div>
+          <p class="small muted mt-1">Membership starts immediately when you pay. Your cancellation rights are explained in the <a href="/refunds">refunds and cancellation policy</a>.</p>
+        </section>
+      )}
+
+      <section class="panel mt-2">
+        <div class="panel-head"><h2 class="h3">Annual revalidation</h2>{elig.eligible ? <span class="tag tag-gold">Open now</span> : null}</div>
+        {elig.eligible ? (
+          <p>Your revalidation is open. Confirm your profile, reaffirm the code of conduct and complete the short knowledge reassessment to {st.verificationValid ? "extend" : "activate"} your verification by twelve months.</p>
+        ) : elig.reason === "not-yet" ? (
+          <p>Your next revalidation opens on <strong>{fmtDate(elig.opensAt)}</strong>, {s.revalidation.windowDays} days before your verification expires. We will email you when it opens.</p>
+        ) : (
+          <p class="muted">Revalidation is available to members with an active membership.</p>
+        )}
+        {elig.eligible && <a class="btn" href="/revalidation">Start revalidation</a>}
+        {history.length > 0 && (
+          <>
+            <h3 class="h4 mt-2">History</h3>
+            <ul class="mem-history">{history.map((h) => <li>Revalidated {fmtDate(h.completed_at)} — verified until {fmtDate(h.valid_until)}</li>)}</ul>
+          </>
+        )}
+      </section>
+    </>
+  )}
+  <script is:inline>
+    document.querySelectorAll("form[data-confirm]").forEach(function (f) {
+      f.addEventListener("submit", function (e) { if (!confirm(f.getAttribute("data-confirm"))) e.preventDefault(); });
+    });
+  </script>
+</App>

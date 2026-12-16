@@ -104,9 +104,8 @@ function init(boot: Boot, root: HTMLElement) {
 
   function go(i: number, focus = true) {
     if (i < 0 || i >= cards.length) return;
-    cards[cur].hidden = true;
     cur = i;
-    cards[cur].hidden = false;
+    cards.forEach((c, k) => (c.hidden = k !== cur));
     try { sessionStorage.setItem(posKey, String(cur)); } catch { /* ignore */ }
     paintNav();
     if (focus) (cards[cur].querySelector(".pq-num") as HTMLElement)?.focus();

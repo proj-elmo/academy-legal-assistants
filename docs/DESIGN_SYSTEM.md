@@ -29,8 +29,9 @@ Gold is used sparingly: rules, eyebrows, the active badge and one highlight per 
 ## Typography
 
 - **Display:** Newsreader Variable (optical sizing), weight 400, tight leading, with italic for emphasis inside headings.
-- **Body/UI:** Instrument Sans Variable at 17px base and 1.6 line height.
-- Both fonts are served from the site itself with `@fontsource-variable`, so no third-party font requests are made.
+- **Body/UI:** Gill Sans Nova — Book (400), SemiBold (600), Bold (700) — at 18px base (its small x-height needs the extra size) and 1.6 line height. The WOFF2 files are in `public/fonts/` and declared with `@font-face` in `global.css`; Book and SemiBold are preloaded. Gill Sans Nova is a commercial Monotype typeface: keep the web licence current and do not redistribute the files.
+- Newsreader is served from the site with `@fontsource-variable`, so no third-party font requests are made.
+- Emails and SVG badges list Gill Sans first and fall back to Helvetica/Arial, because email clients cannot rely on webfonts.
 - Scale: `h1` clamp(2.2–3.6rem), the hero up to 4.6rem, `h2` clamp(1.65–2.4rem), `h3` 1.4rem. Text measure is 68ch.
 - Eyebrows are 0.75rem uppercase with 0.18em tracking in gold ink, preceded by a short gold rule.
 
