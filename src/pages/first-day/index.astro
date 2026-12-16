@@ -374,11 +374,11 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
                   ))}
                 </ol>
               )}
+              <div class="fd-fb" data-fb hidden></div>
               <div class="btn-row fd-qcard-btns">
                 <button type="button" class="btn" data-check>Check answer</button>
                 <button type="button" class="btn btn-outline" data-qnext hidden>{i < ex.quiz.items.length - 1 ? "Next question" : "Finish the check-in"} <span aria-hidden="true">→</span></button>
               </div>
-              <div class="fd-fb" data-fb hidden></div>
             </div>
           ))}
         </div>

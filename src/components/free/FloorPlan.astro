@@ -21,8 +21,8 @@ const pct = (v: number, of: number) => `${((v / of) * 100).toFixed(3)}%`;
       {rooms.map((r, i) => (
         <g class={`fp-room ${r.you ? "is-you" : ""}`} data-room-shape={r.id} style={`--i:${i}`}>
           <rect x={r.x} y={r.y} width={r.w} height={r.h} rx="3" />
-          <text class="fp-num" x={r.x + 22} y={r.y + 30} text-anchor="middle">{i + 1}</text>
           <circle class="fp-num-ring" cx={r.x + 22} cy={r.y + 25} r="13" />
+          <text class="fp-num" x={r.x + 22} y={r.y + 30} text-anchor="middle">{i + 1}</text>
           <text class="fp-label" x={r.x + 44} y={r.y + 31}>{r.label}</text>
           {r.people.map((_, k) => <circle class="fp-person" cx={r.x + 24 + k * 16} cy={r.y + r.h - 22} r="5.5" />)}
           <path class="fp-tick" d={`M${r.x + r.w - 30} ${r.y + 24} l5 5 l10 -11`} />

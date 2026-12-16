@@ -62,6 +62,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <meta name="twitter:card" content="summary_large_image" />
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <slot name="head" />
+  <style is:global>@media (min-width: 981px) and (max-width: 1240px) { .nav a.nav-free { display: none; } }</style>
 </head>
 <body class={bodyClass}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -74,7 +75,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
           <span class="brand-name">Academy of Legal Assistants<small>England &amp; Wales</small></span>
         </a>
         <nav class="nav" id="site-nav" aria-label="Main">
-          {nav.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+          {nav.map(([href, label]) => <a href={href} class={href === "/first-day" ? "nav-free" : undefined} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
         </nav>
         <div class="nav-cta">
           {user ? (

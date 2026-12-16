@@ -234,7 +234,8 @@ function init(boot: Boot, root: HTMLElement) {
   const ICON: Record<Verdict, string> = { correct: "✓", partial: "◐", incorrect: "✕" };
   function fbBox(el: HTMLElement, v: Verdict, xp: number, body: (Node | string)[], animate: boolean) {
     el.hidden = false;
-    el.className = `fd-fb is-${v}`;
+    el.classList.remove("is-correct", "is-partial", "is-incorrect");
+    el.classList.add("fd-fb", `is-${v}`);
     el.replaceChildren(
       h("p", { class: "fd-fb-h" }, h("span", { class: "fd-fb-i", "aria-hidden": "true", text: ICON[v] }), VERDICT[v], xp > 0 ? h("span", { class: "fd-fb-xp", text: `+${xp} XP` }) : null),
       ...body,
@@ -668,7 +669,7 @@ function init(boot: Boot, root: HTMLElement) {
     $("[data-full-user]").hidden = !boot.signedIn;
     root.classList.add("fd-results-in");
     say(`Lesson complete. You scored ${Math.round(s.score * 100)} per cent, earned ${s.xp} XP and unlocked ${earned.length} of ${s.badges.length} achievements.`);
-    xpShown = s.xp; xpEl.textContent = String(s.xp);
+    refreshXp();
   }
 
   // ------------------------------------------------------------ scene entry hooks
@@ -698,7 +699,8 @@ function init(boot: Boot, root: HTMLElement) {
   refreshXp(false);
 
   // Resume: completed → results; started → last scene; otherwise the cover.
-  if (boot.started && (summary || store.scene !== "intro")) go(summary && !reachableScene(store.scene) ? "results" : reachableScene(store.scene) ? store.scene : furthest(), false);
+  if (summary && (store.scene === "intro" || !reachableScene(store.scene))) go("results", false);
+  else if (boot.started && store.scene !== "intro") go(reachableScene(store.scene) ? store.scene : furthest(), false);
   else go("intro", false);
   function reachableScene(s: Scene) { return ORDER.includes(s) && reachable(s); }
 }
