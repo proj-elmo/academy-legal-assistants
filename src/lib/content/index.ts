@@ -1,7 +1,8 @@
-import type { Competency, DailyItem, Firm, Lesson, ModuleMeta, Question, Resource, Simulation, Source } from "./types";
+import type { Competency, CpdCatalogue, CpdUnit, DailyItem, Firm, Lesson, ModuleMeta, Question, Resource, Simulation, Source } from "./types";
 import course from "../../../content/course/acla/course.json";
 import competencyFile from "../../../content/course/acla/competencies.json";
 import achievementsFile from "../../../content/achievements.json";
+import cpdCatalogueFile from "../../../content/cpd/catalogue.json";
 
 /**
  * Content registry. All educational content is compiled into the Worker bundle from the
@@ -16,6 +17,7 @@ const dailyFiles = import.meta.glob<{ items: DailyItem[] }>("../../../content/co
 const simFiles = import.meta.glob<Simulation>("../../../content/simulations/*.json", { import: "default" });
 const firmFiles = import.meta.glob<Firm>("../../../content/firms/*.json", { eager: true, import: "default" });
 const resourceFiles = import.meta.glob<string>("../../../content/resources/*.md", { query: "?raw", import: "default" });
+const cpdFiles = import.meta.glob<CpdUnit>("../../../content/cpd/units/*.json", { import: "default" });
 const revalFiles = import.meta.glob<{ questions: Question[] }>("../../../content/revalidation/questions.json", { import: "default" });
 
 export const COURSE = course as {
@@ -197,4 +199,26 @@ export async function contentStats() {
     achievements: ACHIEVEMENTS.length,
     hours: Math.round(minutes / 60),
   };
+}
+
+/* ---------- CPD ---------- */
+
+export const CPD_CATALOGUE = cpdCatalogueFile as CpdCatalogue;
+export const cpdCategoryLabel = (id: string) => CPD_CATALOGUE.categories.find((c) => c.id === id)?.label ?? id;
+
+/** Units that have been written (the catalogue lists the planned library). */
+export function cpdUnitIds(): string[] {
+  const written = new Set(Object.keys(cpdFiles).map(key));
+  return CPD_CATALOGUE.units.map((u) => u.id).filter((id) => written.has(id));
+}
+
+export async function getCpdUnit(id: string): Promise<CpdUnit | null> {
+  const loader = cpdFiles[`../../../content/cpd/units/${id}.json`];
+  return loader ? loader() : null;
+}
+
+/** Unit metadata without blocks or questions, in catalogue order. Safe to send to the client. */
+export async function cpdIndex() {
+  const units = await Promise.all(cpdUnitIds().map((id) => getCpdUnit(id)));
+  return units.filter((u): u is CpdUnit => !!u).map(({ blocks, questions, ...meta }) => ({ ...meta, blockCount: blocks.length, questionCount: questions.length }));
 }

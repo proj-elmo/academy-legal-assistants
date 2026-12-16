@@ -9,8 +9,28 @@ export interface Settings {
   pricing: {
     currency: string;
     certificationPence: number;
+    /** ALA Complete: certification plus the first months of membership and CPD access (from certification). */
+    completePence: number;
+    /** ALA Complete may be paid in this many equal, interest-free monthly instalments (1 disables instalments). */
+    completeInstalments: number;
+    /** Months of membership included with ALA Complete, starting on successful certification. */
+    completeIncludedMonths: number;
     monthlyPence: number;
     annualPence: number;
+  };
+  cpd: {
+    /** CPD units that must be passed in each annual certification period to keep Active status. */
+    unitsRequired: number;
+    passPercent: number;
+    questionCount: number;
+    /** Days before the period ends when renewal reminders are sent. */
+    reminderDays: number[];
+  };
+  funnel: {
+    /** Hours after an unfinished checkout before one recovery email (with marketing consent only). */
+    abandonedCheckoutHours: number;
+    /** Days after finishing the free lesson for the consented follow-up emails. */
+    followUpDays: number[];
   };
   assessment: {
     modulePassPercent: number;
@@ -55,7 +75,9 @@ export const PROFILE_FEATURES = [
 ] as const;
 
 export const DEFAULT_SETTINGS: Settings = {
-  pricing: { currency: "gbp", certificationPence: 14900, monthlyPence: 999, annualPence: 9900 },
+  pricing: { currency: "gbp", certificationPence: 14900, completePence: 17900, completeInstalments: 3, completeIncludedMonths: 12, monthlyPence: 999, annualPence: 9900 },
+  cpd: { unitsRequired: 4, passPercent: 75, questionCount: 8, reminderDays: [90, 30, 7] },
+  funnel: { abandonedCheckoutHours: 20, followUpDays: [1, 4, 10] },
   assessment: {
     modulePassPercent: 70,
     moduleQuestionCount: 15,

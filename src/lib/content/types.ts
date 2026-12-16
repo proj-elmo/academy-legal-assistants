@@ -57,3 +57,22 @@ export interface Simulation {
 }
 
 export interface Resource { id: string; title: string; summary: string; module: string; competency: string; kind: string; body: string }
+
+/** A CPD unit: a self-contained 20–40 minute update with an automatically marked assessment. */
+export interface CpdUnit {
+  id: string;                      // cpd-001
+  category: string;                // catalogue category id
+  title: string;
+  summary: string;
+  estimatedMinutes: number;
+  competencies: CompetencyId[];
+  objectives: string[];            // "By the end of this unit you will be able to…"
+  keyTerms?: { term: string; definition: string }[];
+  blocks: Block[];                 // same block types as lessons
+  /** Assessment bank (server only, never sent to the client). A paper draws settings.cpd.questionCount. */
+  questions: Question[];
+  sources: Source[];
+  reviewedOn: string;              // YYYY-MM
+  version: number;
+}
+export interface CpdCatalogue { categories: { id: string; label: string }[]; units: { id: string; category: string; title: string }[] }

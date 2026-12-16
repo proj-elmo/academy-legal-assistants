@@ -205,7 +205,7 @@ function checkDiagram(file, d) {
 }
 
 const allQuestionIds = new Set();
-const summary = { modules: 0, lessons: 0, questions: 0, flashcards: 0, daily: 0, diagrams: 0, activities: 0, simulations: 0, firms: 0, minutes: 0, revalidation: 0, resources: 0 };
+const summary = { cpdUnits: 0, cpdQuestions: 0, cpdMinutes: 0, modules: 0, lessons: 0, questions: 0, flashcards: 0, daily: 0, diagrams: 0, activities: 0, simulations: 0, firms: 0, minutes: 0, revalidation: 0, resources: 0 };
 
 function validateModule(dir) {
   const id = dir.split("/").pop();
@@ -422,6 +422,78 @@ if (!only || only === "reval") {
       allQuestionIds.add(q.id);
     }
     summary.revalidation = rd?.questions?.length ?? 0;
+  }
+}
+if (!only || only === "cpd" || /^cpd-\d{3}$/.test(only)) {
+  const catFile = join(C, "cpd/catalogue.json");
+  const cat = existsSync(catFile) ? readJson(catFile) : null;
+  const catIds = new Set((cat?.categories ?? []).map((c) => c.id));
+  const planned = new Map((cat?.units ?? []).map((u) => [u.id, u]));
+  const ud = join(C, "cpd/units");
+  const files = existsSync(ud) ? readdirSync(ud).filter((x) => x.endsWith(".json")).sort() : [];
+  for (const fn of files) {
+    if (only && only !== "cpd" && fn !== `${only}.json`) continue;
+    const file = join(ud, fn);
+    const u = readJson(file);
+    if (!u) continue;
+    const r = rel(file);
+    summary.cpdUnits++;
+    scanText(r, u);
+    const plan = planned.get(u.id);
+    if (`${u.id}.json` !== fn) err(r, "file name must match id");
+    if (!plan) err(r, `id ${u.id} is not in content/cpd/catalogue.json`);
+    else {
+      if (plan.title !== u.title) err(r, `title must match the catalogue: "${plan.title}"`);
+      if (plan.category !== u.category) err(r, `category must match the catalogue: ${plan.category}`);
+    }
+    if (!catIds.has(u.category)) err(r, `unknown category ${u.category}`);
+    for (const k of ["title", "summary", "reviewedOn"]) if (!isStr(u[k])) err(r, `missing ${k}`);
+    if (!(u.estimatedMinutes >= 15 && u.estimatedMinutes <= 60)) err(r, "estimatedMinutes should be 15–60");
+    summary.cpdMinutes += u.estimatedMinutes || 0;
+    if (!Array.isArray(u.competencies) || !u.competencies.length || u.competencies.some((c) => !COMPETENCIES.includes(c))) err(r, "competencies must be ≥1 valid competency id");
+    if (!Array.isArray(u.objectives) || u.objectives.length < 3) err(r, "needs ≥3 learning objectives");
+    if (!Array.isArray(u.sources) || !u.sources.length) err(r, "needs ≥1 source");
+    const sourceIds = new Set((u.sources ?? []).map((x) => x.id));
+    for (const src of u.sources ?? []) if (!isStr(src.id) || !isStr(src.title) || !/^https:\/\//.test(src.url ?? "")) err(r, `bad source ${src.id}`);
+    const kinds = new Set();
+    let words = 0, checks = 0, acts = 0, diagrams = 0, examples = 0;
+    for (const b of u.blocks ?? []) {
+      if (!BLOCKS.includes(b.type) || b.type === "flashcards") { err(r, `bad block type ${b.type}`); continue; }
+      const textOf = [b.md, b.scenario, b.takeaway, ...(b.steps ?? []).map((x) => x.md)].filter(Boolean).join(" ");
+      words += textOf.split(/\s+/).filter(Boolean).length;
+      if (b.type === "text" && !isStr(b.md)) err(r, "text block needs md");
+      if (b.type === "callout" && (!CALLOUTS.includes(b.variant) || !isStr(b.md))) err(r, `bad callout ${b.variant}`);
+      if (b.type === "example") { examples++; if (!isStr(b.title) || !isStr(b.scenario)) err(r, "example needs title + scenario"); }
+      if (b.type === "diagram") { diagrams++; summary.diagrams++; checkDiagram(r, b); }
+      if (b.type === "check") {
+        checks++;
+        checkQuestion(r, { ...b.question, pools: undefined }, { requirePools: false });
+        if (allQuestionIds.has(b.question.id)) err(r, `duplicate question id ${b.question.id}`);
+        allQuestionIds.add(b.question.id);
+        if (!String(b.question.id).startsWith(u.id + "-")) err(r, `check id ${b.question.id} must start with ${u.id}-`);
+      }
+      if (b.type === "activity") { acts++; checkActivity(r, b.activity, kinds); if (!String(b.activity.id).startsWith(u.id + "-")) err(r, `activity id must start with ${u.id}-`); }
+      if (b.type === "summary" && !(Array.isArray(b.points) && b.points.length >= 3)) err(r, "summary needs ≥3 points");
+    }
+    if (words < 1100) short(r, `only ~${words} words of reading (target 1,400+)`);
+    if (!diagrams) err(r, "needs ≥1 diagram block (interactive graphic)");
+    if (!acts) err(r, "needs ≥1 activity block (interactive exercise)");
+    if (!checks) err(r, "needs ≥1 check block");
+    if (!examples) err(r, "needs ≥1 example block (practical scenario)");
+    if ((u.blocks ?? []).at(-1)?.type !== "summary") err(r, "last block must be a summary");
+    const qs = u.questions ?? [];
+    if (qs.length < 12) err(r, `assessment bank has ${qs.length} questions (need ≥12)`);
+    summary.cpdQuestions += qs.length;
+    const fmts = new Set();
+    for (const q of qs) {
+      checkQuestion(r, { ...q, pools: undefined }, { requirePools: false });
+      fmts.add(q.format);
+      if (!String(q.id).startsWith(u.id + "-q")) err(r, `question id ${q.id} must start with ${u.id}-q`);
+      if (allQuestionIds.has(q.id)) err(r, `duplicate question id ${q.id}`);
+      allQuestionIds.add(q.id);
+      for (const sid of q.sources ?? []) if (!sourceIds.has(sid)) err(r, `question ${q.id} cites unknown source ${sid}`);
+    }
+    if (fmts.size < 3) short(r, `assessment uses only ${fmts.size} question formats (target ≥3)`);
   }
 }
 if (!only || only === "resources") {
