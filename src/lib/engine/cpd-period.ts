@@ -36,11 +36,16 @@ export function nextPeriod(p: Period): Period {
   return { start: p.end, end: addMonths(p.end, PERIOD_MONTHS) };
 }
 
-/** Distinct units passed in [from, to). */
+/** Each unit's first pass. A unit counts once, ever: a later pass of the same unit never counts again. */
+export function firstPasses(completions: CpdCompletion[]): CpdCompletion[] {
+  const m = new Map<string, number>();
+  for (const c of completions) m.set(c.unitId, Math.min(m.get(c.unitId) ?? Infinity, c.at));
+  return [...m].map(([unitId, at]) => ({ unitId, at }));
+}
+
+/** Units whose first pass falls in [from, to). */
 export function unitsInWindow(completions: CpdCompletion[], from: number, to: number): string[] {
-  const s = new Set<string>();
-  for (const c of completions) if (c.at >= from && c.at < to) s.add(c.unitId);
-  return [...s];
+  return firstPasses(completions).filter((c) => c.at >= from && c.at < to).map((c) => c.unitId);
 }
 
 export function countInPeriod(completions: CpdCompletion[], p: Period): number {

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  firstPasses,
   DAY, addMonths, canReinstate, countInPeriod, cpdState, decideAtPeriodEnd, firstPeriod, nextPeriod, reinstatementWindow,
   reminderDue, requirementMet, unitsInWindow, RENEWAL_PENDING_MS, type CpdCompletion,
 } from "~/lib/engine/cpd-period";
@@ -30,6 +31,18 @@ describe("requirement counting", () => {
   it("includes a completion exactly at the start and excludes one exactly at the end", () => {
     const c = done(["a", P1.start], ["b", P1.end - 1], ["c", P1.end]);
     expect(countInPeriod(c, P1)).toBe(2);
+  });
+
+  it("a unit counts once: passing it again in a later period does not count", () => {
+    const P2 = nextPeriod(P1);
+    const c = done(["a", T0 + DAY], ["b", T0 + 2 * DAY], ["a", P2.start + DAY], ["b", P2.start + 2 * DAY], ["c", P2.start + 3 * DAY]);
+    expect(countInPeriod(c, P1)).toBe(2);
+    expect(unitsInWindow(c, P2.start, P2.end)).toEqual(["c"]);
+    expect(requirementMet(c, P2, 2)).toBe(false);
+  });
+
+  it("first passes keep the earliest date per unit, in any input order", () => {
+    expect(firstPasses(done(["a", 30], ["a", 10], ["b", 20])).sort((x, y) => x.at - y.at)).toEqual([{ unitId: "a", at: 10 }, { unitId: "b", at: 20 }]);
   });
 
   it("requirement met at exactly the required number", () => {

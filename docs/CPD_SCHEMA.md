@@ -2,7 +2,9 @@
 
 The Academy's CPD library is a set of self-contained units, each taking 20–40 minutes. A unit has learning objectives, substantive reading, at least one interactive graphic (a diagram block), at least one interactive exercise (an activity block), a practical scenario, inline checks, and an automatically marked assessment bank.
 
-CPD is the Academy's **internal** professional development standard. Never describe a unit or the programme as accredited, as SRA- or CILEx-approved, or as counting towards any external body's CPD scheme. Learners **support** solicitors; units must never suggest that an assistant gives legal advice.
+CPD is the Academy's **internal** professional development standard.
+
+**Counting rule.** A unit counts once, ever: towards the certification period in which the member first passes it. A later pass of the same unit is recorded but earns no XP and does not count again. The library therefore needs new units each year (new ids, `cpd-061` onwards) so members always have enough unpassed units; a refreshed version of an old topic is a new unit, not an edit to the old one. Never describe a unit or the programme as accredited, as SRA- or CILEx-approved, or as counting towards any external body's CPD scheme. Learners **support** solicitors; units must never suggest that an assistant gives legal advice.
 
 ## Files
 

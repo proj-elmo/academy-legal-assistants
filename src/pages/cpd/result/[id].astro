@@ -21,7 +21,8 @@ if (!report) report = await submitAssessment(u.id, id, true);
 const unit = await getCpdUnit(row.ref ?? "");
 const st = await getMemberStatus(u.id);
 const completion = await first<{ completed_at: number }>("SELECT completed_at FROM cpd_completions WHERE user_id = ? AND assessment_id = ?", u.id, id);
-const xp = await first<{ amount: number }>("SELECT amount FROM xp_events WHERE user_id = ? AND source_type = 'cpd' AND source_id LIKE ? AND created_at >= ?", u.id, `${row.ref}:%`, (row.submitted_at ?? 0) - 5000);
+const earlierPass = await first<{ completed_at: number }>("SELECT completed_at FROM cpd_completions WHERE user_id = ? AND unit_id = ? AND assessment_id <> ? AND completed_at <= ? ORDER BY completed_at ASC LIMIT 1", u.id, row.ref ?? "", id, row.submitted_at ?? Date.now());
+const xp = earlierPass ? null : await first<{ amount: number }>("SELECT amount FROM xp_events WHERE user_id = ? AND source_type = 'cpd' AND source_id LIKE ? AND created_at >= ?", u.id, `${row.ref}:%`, (row.submitted_at ?? 0) - 5000);
 const reinstated = await first("SELECT id FROM certification_periods WHERE user_id = ? AND reason = 'reinstated' AND created_at >= ?", u.id, (row.submitted_at ?? 0) - 5000);
 const pct = Math.round(report.score * 100);
 const req = st.cpdRequired;
@@ -64,7 +65,7 @@ const R = 34, C = 2 * Math.PI * R;
             </svg>
             <div>
               <p style="margin:0"><strong>Completion recorded {fmtDate(completion.completed_at)}.</strong> {xp?.amount ? `+${xp.amount} XP. ` : ""}
-                {st.certificate ? (st.requirementMet ? `You have met this period's CPD requirement (${done} of ${req}).` : `${done} of ${req} units this period.`) : "Added to your CPD record."}</p>
+                {earlierPass ? `You first passed this unit on ${fmtDate(earlierPass.completed_at)}, so this pass is practice and does not count again. Each unit counts once; new units are published each year.` : st.certificate ? (st.requirementMet ? `You have met this period's CPD requirement (${done} of ${req}).` : `${done} of ${req} units this period.`) : "Added to your CPD record."}</p>
               {reinstated && <p style="margin:.4rem 0 0"><strong>Your Active ALA Certified status has been reinstated</strong> until {fmtDate(st.verificationValidUntil)}.</p>}
               {st.requirementMet && !reinstated && st.periodEnd && <p style="margin:.4rem 0 0">Your certification renews automatically on {fmtDate(st.periodEnd)} while your membership is active.</p>}
             </div>

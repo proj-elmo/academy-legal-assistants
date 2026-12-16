@@ -35,7 +35,7 @@ const unitFile = (id: string) => JSON.parse(readFileSync(`content/cpd/units/${id
 
 async function takeCpdAssessment(unitId: string) {
   await page.goto(`/cpd/${unitId}`);
-  await page.getByRole("button", { name: /Take the assessment|Retake the assessment|Resume the assessment/ }).click();
+  await page.getByRole("button", { name: /Take the assessment|Retake the assessment|Retake for practice|Resume the assessment/ }).click();
   await page.waitForURL(/\/assessment\/take\//);
   const html = await page.content();
   expect(html).not.toContain('"answer"');

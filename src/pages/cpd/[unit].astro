@@ -43,9 +43,10 @@ const attempts = await all<{ id: string; score: number; passed: number; submitte
 );
 const open = await first<{ id: string }>("SELECT id FROM assessments WHERE user_id = ? AND kind = 'cpd' AND ref = ? AND status = 'in_progress'", u.id, unit.id);
 const st = access.status;
-const passedThisPeriod = st.periodStart
-  ? await first<{ completed_at: number; score: number }>("SELECT completed_at, score FROM cpd_completions WHERE user_id = ? AND unit_id = ? AND completed_at >= ? ORDER BY completed_at DESC LIMIT 1", u.id, unit.id, st.periodStart)
-  : null;
+// Each unit counts once: towards the period in which it was first passed.
+const firstPass = await first<{ completed_at: number; score: number }>("SELECT completed_at, score FROM cpd_completions WHERE user_id = ? AND unit_id = ? ORDER BY completed_at ASC LIMIT 1", u.id, unit.id);
+const passedThisPeriod = firstPass && st.periodStart && firstPass.completed_at >= st.periodStart ? firstPass : null;
+const countedEarlier = firstPass && !passedThisPeriod ? firstPass : null;
 const best = attempts.reduce((m, a) => Math.max(m, a.score ?? 0), 0);
 const qn = Math.min(s.cpd.questionCount, unit.questions.length);
 ---
@@ -61,6 +62,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
         <li><span class="lm-k">Competencies</span> {unit.competencies.map(competencyLabel).join(", ")}</li>
         <li><span class="lm-k">Includes</span> {[counts.diagrams && `${counts.diagrams} interactive ${counts.diagrams === 1 ? "graphic" : "graphics"}`, counts.activities && `${counts.activities} ${counts.activities === 1 ? "exercise" : "exercises"}`, counts.checks && `${counts.checks} ${counts.checks === 1 ? "check" : "checks"}`, `${qn}-question assessment`].filter(Boolean).join(" · ")}</li>
         {passedThisPeriod && <li><span class="tag tag-ok">Passed this period · {Math.round(passedThisPeriod.score * 100)}%</span></li>}
+        {countedEarlier && <li><span class="tag tag-outline">Counted in an earlier period · does not count again</span></li>}
       </ul>
     </header>
 
@@ -80,7 +82,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
       ) : (
         <section class="panel" aria-labelledby="how-h">
           <h2 class="h4" id="how-h" style="margin:0;font-size:1.35rem">How CPD units work</h2>
-          <p class="small" style="margin:.5rem 0 0">Read and work through the unit, then take a {qn}-question assessment, marked automatically. Pass with {s.cpd.passPercent}% or more and the unit counts towards your annual requirement of {s.cpd.unitsRequired}. You can retake the assessment.</p>
+          <p class="small" style="margin:.5rem 0 0">Read and work through the unit, then take a {qn}-question assessment, marked automatically. Pass with {s.cpd.passPercent}% or more and the unit counts towards your annual requirement of {s.cpd.unitsRequired}. Each unit counts once, in the period you first pass it; new units are published each year. You can retake the assessment.</p>
         </section>
       )}
     </div>
@@ -114,7 +116,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
 
         <section class="panel cpd-assess" id="assessment" aria-labelledby="as-h">
           <span class="eyebrow">Unit assessment</span>
-          <h2 class="h3" id="as-h" style="margin:.2rem 0 0">{passedThisPeriod ? "You have passed this unit this period" : "Take the assessment"}</h2>
+          <h2 class="h3" id="as-h" style="margin:.2rem 0 0">{passedThisPeriod ? "You have passed this unit this period" : countedEarlier ? "Already counted in an earlier period" : "Take the assessment"}</h2>
           <div class="stat-row">
             <div><strong>{qn}</strong><span>Questions</span></div>
             <div><strong>{s.cpd.passPercent}%</strong><span>Pass mark</span></div>
@@ -125,7 +127,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
           <form method="post" action="/api/assessment/start">
             <input type="hidden" name="kind" value="cpd" />
             <input type="hidden" name="ref" value={unit.id} />
-            <button class={`btn ${passedThisPeriod ? "btn-outline" : "btn-gold"}`} type="submit">{open ? "Resume the assessment" : passedThisPeriod ? "Retake for practice" : attempts.length ? "Retake the assessment" : "Take the assessment"} <span class="arrow"></span></button>
+            <button class={`btn ${passedThisPeriod || countedEarlier ? "btn-outline" : "btn-gold"}`} type="submit">{open ? "Resume the assessment" : passedThisPeriod || countedEarlier ? "Retake for practice" : attempts.length ? "Retake the assessment" : "Take the assessment"} <span class="arrow"></span></button>
           </form>
           {attempts.length > 0 && (
             <ul class="small muted" style="margin:1rem 0 0;padding-left:1.1rem">

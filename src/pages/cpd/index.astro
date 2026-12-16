@@ -32,7 +32,7 @@ if (st.certificate) {
     tone = "lapsed"; stateLabel = "Lapsed — reinstate";
     headline = "Your certification is not currently active";
     sub = st.subscriptionActive
-      ? `Pass ${req} CPD units within any twelve-month period and your Active ALA Certified status is reinstated straight away. Units you have passed in the last twelve months count.`
+      ? `Pass ${req} CPD units within any twelve-month period and your Active ALA Certified status is reinstated straight away. Units you first passed in the last twelve months count; each unit counts once.`
       : "Renew your membership and pass the required CPD units to reinstate your Active ALA Certified status. Your earned qualification is not affected.";
   } else if (st.cpdState === "renewal-pending") {
     tone = "met"; stateLabel = "Renewing";
@@ -161,13 +161,13 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
             const search = `${x.title} ${x.summary} ${x.competencies.map(competencyLabel).join(" ")} ${c.label}`.toLowerCase();
             return (
               <li data-unit={x.id} data-cat={c.id} data-search={search} data-state={thisPeriod ? "done" : passed ? "earlier" : "todo"}>
-                <a class={`cpd-unit ${thisPeriod ? "is-done" : ""} ${access.ok ? "" : "is-locked"}`} href={`/cpd/${x.id}`} aria-label={`${x.title}${thisPeriod ? " (passed this period)" : passed ? " (passed in an earlier period)" : ""}${access.ok ? "" : " (locked)"}`}>
+                <a class={`cpd-unit ${thisPeriod ? "is-done" : ""} ${access.ok ? "" : "is-locked"}`} href={`/cpd/${x.id}`} aria-label={`${x.title}${thisPeriod ? " (passed this period)" : passed ? " (already counted in an earlier period; does not count again)" : ""}${access.ok ? "" : " (locked)"}`}>
                   <span class="cpd-unit-top"><span>{x.estimatedMinutes} min · {x.questionCount >= d.settings.questionCount ? `${d.settings.questionCount}-question assessment` : "assessment"}</span>{!access.ok && <span class="cpd-lock"><Fragment set:html={lock} />Locked</span>}</span>
                   <span><h4>{x.title}</h4><p>{x.summary}</p></span>
                   <span class="cpd-unit-foot">
                     <span>{x.competencies.slice(0, 2).map(competencyLabel).join(" · ")}</span>
                     {thisPeriod ? <span class="tag tag-ok">Passed {Math.round((p?.best ?? 0) * 100)}%</span>
-                      : passed ? <span class="tag tag-outline">Passed earlier</span>
+                      : passed ? <span class="tag tag-outline" title="Each unit counts once. New units are published each year.">Counted in an earlier period</span>
                       : p?.attempts ? <span class="tag tag-muted">Attempted</span> : null}
                   </span>
                 </a>

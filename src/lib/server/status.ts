@@ -61,7 +61,7 @@ export async function getMemberStatus(userId: string): Promise<MemberStatus> {
   const period = ver?.valid_from && ver?.valid_until ? { start: ver.valid_from, end: ver.valid_until } : null;
   const rows = period
     ? await all<{ unit_id: string; completed_at: number }>(
-        "SELECT unit_id, completed_at FROM cpd_completions WHERE user_id = ? AND completed_at >= ? AND completed_at < ?",
+        "SELECT unit_id, completed_at FROM (SELECT unit_id, MIN(completed_at) AS completed_at FROM cpd_completions WHERE user_id = ? GROUP BY unit_id) WHERE completed_at >= ? AND completed_at < ?",
         userId, period.start, period.end,
       )
     : [];

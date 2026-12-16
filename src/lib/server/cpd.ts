@@ -159,7 +159,8 @@ export async function maintainCertification(userId: string, now = Date.now()): P
   if (!(await ensurePeriod(userId))) return { actions };
   const s = await getSettings();
   const required = s.cpd.unitsRequired;
-  const rows = await all<{ unit_id: string; completed_at: number }>("SELECT unit_id, completed_at FROM cpd_completions WHERE user_id = ?", userId);
+  // A unit counts once, in the period of its first pass: passing it again later does not count.
+  const rows = await all<{ unit_id: string; completed_at: number }>("SELECT unit_id, MIN(completed_at) AS completed_at FROM cpd_completions WHERE user_id = ? GROUP BY unit_id", userId);
   const completions = asCompletions(rows);
   const u = await userContact(userId);
 
@@ -226,9 +227,10 @@ export async function maintainCertification(userId: string, now = Date.now()): P
 
 // ============================================================ completion
 
-export interface CpdPassResult { recorded: boolean; xp: number; completedThisPeriod: number; required: number; reinstated: boolean }
+export interface CpdPassResult { recorded: boolean; counted: boolean; xp: number; completedThisPeriod: number; required: number; reinstated: boolean }
 
-/** Record a passed CPD assessment (idempotent per assessment), award XP once per unit per period, then re-check status. */
+/** Record a passed CPD assessment (idempotent per assessment). A unit counts once, in the period of its first pass:
+ *  a later pass is recorded for the member's own record but earns no XP and does not count again. */
 export async function recordCpdResult(userId: string, assessmentId: string): Promise<CpdPassResult | null> {
   const a = await first<{ kind: string; ref: string | null; passed: number | null; score: number | null; submitted_at: number | null; report_json: string | null; status: string }>(
     "SELECT kind, ref, passed, score, submitted_at, report_json, status FROM assessments WHERE id = ? AND user_id = ?", assessmentId, userId,
@@ -238,12 +240,13 @@ export async function recordCpdResult(userId: string, assessmentId: string): Pro
   await track(a.passed ? "cpd_passed" : "cpd_failed", { userId, props: { unit: a.ref, score: a.score } });
   if (!a.passed) {
     const st = await getMemberStatus(userId);
-    return { recorded: false, xp: 0, completedThisPeriod: st.cpdCompletedThisPeriod, required: st.cpdRequired, reinstated: false };
+    return { recorded: false, counted: false, xp: 0, completedThisPeriod: st.cpdCompletedThisPeriod, required: st.cpdRequired, reinstated: false };
   }
   const report = parseJson<{ competencies?: { id: string; correct: number; total: number }[] }>(a.report_json, {});
   const comps = (report.competencies ?? []).map((c) => ({ id: c.id, correct: c.correct, total: c.total }));
   const at = a.submitted_at ?? Date.now();
   const existing = await first("SELECT id FROM cpd_completions WHERE user_id = ? AND assessment_id = ?", userId, assessmentId);
+  const earlier = await first("SELECT id FROM cpd_completions WHERE user_id = ? AND unit_id = ? AND assessment_id <> ? AND completed_at <= ?", userId, a.ref, assessmentId, at);
   let recorded = false;
   if (!existing) {
     const r = await run(
@@ -254,15 +257,16 @@ export async function recordCpdResult(userId: string, assessmentId: string): Pro
   }
   const before = await getMemberStatus(userId);
   const periodKey = before.periodStart ? String(before.periodStart) : `y${new Date(at).getUTCFullYear()}`;
-  const xp = recorded ? await awardXp(userId, "cpd", `${a.ref}:${periodKey}`, CPD_XP) : 0;
-  const m = recorded ? await maintainCertification(userId) : { actions: [] };
-  if (recorded) {
+  const counted = recorded && !earlier;
+  const xp = counted ? await awardXp(userId, "cpd", `${a.ref}:${periodKey}`, CPD_XP) : 0;
+  const m = counted ? await maintainCertification(userId) : { actions: [] };
+  if (counted) {
     await evaluateAchievements(userId);
     await audit(userId, "cpd.completed", a.ref, { assessmentId, score: a.score });
     if (!m.actions.length) await refreshProfileTier(userId);
   }
   const st = await getMemberStatus(userId);
-  return { recorded, xp, completedThisPeriod: st.cpdCompletedThisPeriod, required: s.cpd.unitsRequired, reinstated: m.actions.includes("reinstated") };
+  return { recorded, counted, xp, completedThisPeriod: st.cpdCompletedThisPeriod, required: s.cpd.unitsRequired, reinstated: m.actions.includes("reinstated") };
 }
 
 // ============================================================ dashboard view
@@ -285,8 +289,14 @@ export async function cpdDashboard(userId: string) {
     p.passes++;
     p.best = Math.max(p.best, c.score);
     p.last = Math.max(p.last, c.completed_at);
-    if (status.periodStart && status.periodEnd && c.completed_at >= status.periodStart && c.completed_at < status.periodEnd) p.inPeriod = true;
     progress.set(c.unit_id, p);
+  }
+  // A unit counts towards the period of its first pass only.
+  const firstPass = new Map<string, number>();
+  for (const c of completions) firstPass.set(c.unit_id, Math.min(firstPass.get(c.unit_id) ?? Infinity, c.completed_at));
+  for (const [id, at] of firstPass) {
+    const p = progress.get(id);
+    if (p && status.periodStart && status.periodEnd && at >= status.periodStart && at < status.periodEnd) p.inPeriod = true;
   }
   // Recommendations: units not passed this period, ranked by the learner's weakest competencies,
   // then preferring categories not yet covered this period.
@@ -294,8 +304,8 @@ export async function cpdDashboard(userId: string) {
   const mOf = (id: string) => mastery.find((m) => m.id === id)?.mastery ?? 50;
   const coveredCats = new Set(units.filter((u) => progress.get(u.id)?.inPeriod).map((u) => u.category));
   const recommended = units
-    .filter((u) => !progress.get(u.id)?.inPeriod)
-    .map((u) => ({ u, score: Math.min(...u.competencies.map(mOf)) - (coveredCats.has(u.category) ? 0 : 15) + (progress.get(u.id)?.passes ? 20 : 0) }))
+    .filter((u) => !progress.get(u.id)?.passes)
+    .map((u) => ({ u, score: Math.min(...u.competencies.map(mOf)) - (coveredCats.has(u.category) ? 0 : 15) }))
     .sort((a, b) => a.score - b.score || a.u.id.localeCompare(b.u.id))
     .slice(0, 3)
     .map((x) => x.u);
@@ -352,7 +362,7 @@ export async function cpdJobs(now = Date.now()) {
     `SELECT DISTINCT v.user_id FROM verifications v JOIN certificates c ON c.user_id = v.user_id AND c.status = 'valid'
      WHERE v.valid_until <= ? AND (
        NOT EXISTS (SELECT 1 FROM certification_periods p WHERE p.user_id = v.user_id AND p.starts_at = v.valid_from AND p.outcome = 'lapsed')
-       OR (SELECT COUNT(DISTINCT unit_id) FROM cpd_completions x WHERE x.user_id = v.user_id AND x.completed_at >= ?) >= ?
+       OR (SELECT COUNT(*) FROM (SELECT MIN(completed_at) AS f FROM cpd_completions x WHERE x.user_id = v.user_id GROUP BY unit_id) WHERE f >= ?) >= ?
      ) LIMIT 1000`,
     now, window.start, required,
   );
@@ -374,7 +384,7 @@ export async function cpdJobs(now = Date.now()) {
   );
   let reminded = 0;
   for (const r of upcoming) {
-    const n = (await first<{ n: number }>("SELECT COUNT(DISTINCT unit_id) AS n FROM cpd_completions WHERE user_id = ? AND completed_at >= ? AND completed_at < ?", r.user_id, r.valid_from, r.valid_until))?.n ?? 0;
+    const n = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM (SELECT MIN(completed_at) AS f FROM cpd_completions WHERE user_id = ? GROUP BY unit_id) WHERE f >= ? AND f < ?", r.user_id, r.valid_from, r.valid_until))?.n ?? 0;
     const d = reminderDue({ now, periodEnd: r.valid_until, reminderDays: s.cpd.reminderDays, met: n >= required });
     if (d === null) continue;
     if (!(await once(r.user_id, "cpd-reminder", `${r.valid_until}:${d}`))) continue;
@@ -400,7 +410,7 @@ export async function cpdAdminStats() {
     first<{ n: number; users: number; avg: number }>("SELECT COUNT(*) AS n, COUNT(DISTINCT user_id) AS users, AVG(score) AS avg FROM cpd_completions"),
     all<{ user_id: string; name: string; email: string; valid_from: number; valid_until: number; n: number }>(
       `SELECT v.user_id, u.name, u.email, v.valid_from, v.valid_until,
-         (SELECT COUNT(DISTINCT x.unit_id) FROM cpd_completions x WHERE x.user_id = v.user_id AND x.completed_at >= v.valid_from AND x.completed_at < v.valid_until) AS n
+         (SELECT COUNT(*) FROM (SELECT MIN(x.completed_at) AS f FROM cpd_completions x WHERE x.user_id = v.user_id GROUP BY x.unit_id) WHERE f >= v.valid_from AND f < v.valid_until) AS n
        FROM verifications v JOIN users u ON u.id = v.user_id JOIN certificates c ON c.user_id = v.user_id AND c.status = 'valid'
        WHERE v.valid_until > ? AND v.valid_until <= ? ORDER BY v.valid_until LIMIT 200`,
       now, now + Math.max(90, ...s.cpd.reminderDays) * DAY,
