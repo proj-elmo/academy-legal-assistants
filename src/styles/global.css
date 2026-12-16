@@ -117,6 +117,9 @@ small, .small { font-size: 0.875rem; }
   white-space: nowrap;
 }
 .btn:hover { --bg: var(--green-800); color: var(--fg); }
+/* Long labels (e.g. "Next lesson: …") wrap on narrow screens rather than overflow. */
+@media (max-width: 640px) { .btn { white-space: normal; max-width: 100%; line-height: 1.25; text-align: center; } }
+select { max-width: 100%; }
 .btn:active { transform: translateY(1px); }
 .btn[disabled], .btn.is-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
 .btn-gold { --bg: var(--gold-600); --bd: var(--gold-600); --fg: #fff; }
@@ -131,7 +134,7 @@ small, .small { font-size: 0.875rem; }
 .btn-lg { padding: 1.05rem 1.7rem; font-size: 1rem; }
 .btn-danger { --bg: var(--bad); --bd: var(--bad); }
 .btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; }
-.arrow::after { content: "→"; font-family: var(--sans); transition: transform 0.2s var(--ease); }
+.arrow::after { content: "→"; display: inline-block; margin-left: 0.4em; font-family: var(--sans); transition: transform 0.2s var(--ease); }
 .btn:hover .arrow::after, a:hover > .arrow::after { transform: translateX(3px); }
 
 /* ---------- Forms ---------- */
@@ -170,7 +173,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; min-height: 4.5rem; }
 .brand { display: inline-flex; align-items: center; gap: 0.75rem; text-decoration: none; color: var(--green-900); }
 .brand-name { font-family: var(--serif); font-size: 1.15rem; line-height: 1.05; letter-spacing: 0.005em; }
-.brand-name small { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-ink); margin-top: 0.2rem; font-weight: 600; }
+.brand-name small { display: block; white-space: nowrap; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-ink); margin-top: 0.2rem; font-weight: 600; }
 .nav { display: flex; align-items: center; gap: 0.25rem; }
 .nav a { text-decoration: none; color: var(--ink-2); font-size: 0.92rem; font-weight: 500; padding: 0.5rem 0.7rem; border-radius: var(--r); }
 .nav a:hover, .nav a[aria-current="page"] { color: var(--green-900); background: rgb(20 38 31 / 5%); }

@@ -27,7 +27,7 @@ const data = JSON.stringify({ questions: session.questions, xpRevision: XP.revis
     </div>
     <form method="get" action="/revision" class="en-inline">
       <label class="sr-only" for="focus">Focus on a competency</label>
-      <select id="focus" name="focus" style="width:auto">
+      <select id="focus" name="focus" style="width:auto;max-width:100%">
         <option value="">Mixed session</option>
         {COMPETENCIES.map((c) => <option value={c.id} selected={c.id === session.focus}>{c.label}</option>)}
       </select>

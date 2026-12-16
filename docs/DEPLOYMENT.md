@@ -53,6 +53,8 @@ npx cf deploy --dry-run
 npx cf deploy
 ```
 
+**Bundle size.** The Worker bundle is about 10 MB uncompressed and about 2.35 MB gzipped, because all course content is compiled into it. That is under the Workers Free limit of 3 MB compressed, but with little headroom. If content grows past about 2.8 MB gzipped, move to Workers Paid (10 MB limit), or move lesson bodies to R2 or static assets. `npx cf deploy --dry-run` reports the size.
+
 Then check the deployment:
 
 1. `GET /` returns 200 with security headers, and `GET /robots.txt` and `/sitemap-index.xml` load.
