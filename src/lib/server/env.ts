@@ -16,6 +16,8 @@ export interface AppEnv {
   TURNSTILE_SECRET_KEY?: string;
   ANALYTICS_SALT?: string;
   CRON_SECRET?: string;
+  /** Preview deployments only: password for the site-wide HTTP Basic gate. */
+  PREVIEW_PASSWORD?: string;
 }
 
 export function getEnv(): AppEnv {
@@ -23,9 +25,15 @@ export function getEnv(): AppEnv {
 }
 
 export const isProduction = () => getEnv().ENVIRONMENT === "production";
+/** A password-protected review deployment: mock payments, emails shown on screen, preview tools for admins. */
+export const isPreview = () => getEnv().ENVIRONMENT === "preview";
+
+let requestOrigin = "";
+/** Set by the middleware so links (e.g. magic links) work on a preview URL with no APP_URL configured. */
+export function rememberOrigin(origin: string) { requestOrigin = origin; }
 
 export function appUrl(path = "/"): string {
-  const base = (getEnv().APP_URL || "http://localhost:4321").replace(/\/$/, "");
+  const base = (getEnv().APP_URL || requestOrigin || "http://localhost:4321").replace(/\/$/, "");
   return base + (path.startsWith("/") ? path : `/${path}`);
 }
 

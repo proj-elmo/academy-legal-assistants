@@ -22,6 +22,7 @@ if (Astro.request.method === "POST") {
     sentTo = email; // identical response whether or not an account exists
   }
 }
+import PreviewSignInLink from "~/components/PreviewSignInLink.astro";
 ---
 <Base title="Sign in" noindex>
   <section class="section-tight">
@@ -32,6 +33,7 @@ if (Astro.request.method === "POST") {
           <h1 style="font-size:2rem">Sign-in link sent</h1>
           <p>If an account exists for <strong>{sentTo}</strong>, we have emailed a secure sign-in link. It works once and expires in 20 minutes.</p>
           <p class="small muted">New here? <a href="/register">Create a free account</a>.</p>
+          <PreviewSignInLink email={sentTo} />
         </div>
       ) : (
         <form method="post" class="form-card" novalidate>

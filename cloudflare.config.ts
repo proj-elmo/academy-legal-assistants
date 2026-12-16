@@ -3,23 +3,33 @@ import { bindings, defineConfig, triggers } from "cf/config";
 // Cloudflare configuration for the Academy of Legal Assistants Worker.
 // See DEPLOYMENT.md. Secrets are set with `cf secrets put <NAME>` (or in the dashboard);
 // for local development put them in `.dev.vars` (see `.dev.vars.example`).
-export default defineConfig((ctx) => ({
+// Three modes:
+//   development (default for `astro dev`): local D1/R2, emails logged, mock payments.
+//   preview (`npm run deploy:preview`): a password-protected review site on workers.dev with its own
+//     database and bucket, mock payments, emails shown on screen, and admin preview tools. Set ADMIN_EMAILS
+//     in your shell when deploying and the PREVIEW_PASSWORD secret once (see docs/DEPLOYMENT.md).
+//   production (`npm run deploy`): live configuration. Never deploy this without founder approval.
+export default defineConfig((ctx) => {
+  const preview = ctx.mode === "preview";
+  const production = ctx.mode === "production";
+  return {
   worker: {
-    name: "academy-legal-assistants",
+    name: preview ? "academy-legal-assistants-preview" : "academy-legal-assistants",
     compatibilityDate: "2026-12-01",
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/worker.ts",
     // Daily housekeeping: reminders, badge expiry, backups, usage alerts (03:17 UTC).
     triggers: [triggers.scheduled({ schedule: "17 3 * * *" })],
     env: {
-      DB: bindings.d1({ name: "ala-db" }),
-      FILES: bindings.r2({ name: "ala-files" }),
-      ENVIRONMENT: bindings.text(ctx.mode === "production" ? "production" : "development"),
-      APP_URL: bindings.text(ctx.mode === "production" ? "https://academyoflegalassistants.com" : "http://localhost:4321"),
-      EMAIL_PROVIDER: bindings.text(ctx.mode === "production" ? "resend" : "log"),
+      DB: bindings.d1({ name: preview ? "ala-db-preview" : "ala-db" }),
+      FILES: bindings.r2({ name: preview ? "ala-files-preview" : "ala-files" }),
+      ENVIRONMENT: bindings.text(production ? "production" : preview ? "preview" : "development"),
+      // Empty on preview: links are built from the address the site is visited at.
+      APP_URL: bindings.text(production ? "https://academyoflegalassistants.com" : preview ? "" : "http://localhost:4321"),
+      EMAIL_PROVIDER: bindings.text(production ? "resend" : "log"),
       EMAIL_FROM: bindings.text("Academy of Legal Assistants <hello@academyoflegalassistants.com>"),
-      PAYMENTS_MODE: bindings.text(ctx.mode === "production" ? "stripe" : "mock"),
-      ADMIN_EMAILS: bindings.text("admin@example.com"),
+      PAYMENTS_MODE: bindings.text(production ? "stripe" : "mock"),
+      ADMIN_EMAILS: bindings.text(process.env.ADMIN_EMAILS || "admin@example.com"),
       TURNSTILE_SITE_KEY: bindings.text(""),
       RESEND_API_KEY: bindings.secret(),
       STRIPE_SECRET_KEY: bindings.secret(),
@@ -27,6 +37,8 @@ export default defineConfig((ctx) => ({
       TURNSTILE_SECRET_KEY: bindings.secret(),
       ANALYTICS_SALT: bindings.secret(),
       CRON_SECRET: bindings.secret(),
+      ...(preview ? { PREVIEW_PASSWORD: bindings.secret() } : {}),
     },
   },
-}));
+  };
+});

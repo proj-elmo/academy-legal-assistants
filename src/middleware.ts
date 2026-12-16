@@ -1,7 +1,7 @@
 import { defineMiddleware } from "astro:middleware";
 import { getSessionUser } from "~/lib/server/auth";
 import { BOT_UA, track } from "~/lib/server/analytics";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isPreview, isProduction, rememberOrigin } from "~/lib/server/env";
 import { hmacHex, randomToken } from "~/lib/server/crypto";
 import { clientIp } from "~/lib/server/security";
 import { londonDay } from "~/lib/server/time";
@@ -29,9 +29,36 @@ const CSP = [
   "object-src 'none'",
 ].join("; ");
 
+/**
+ * Preview deployments are for the founder to review, never the public: the whole site sits behind
+ * HTTP Basic auth (any username, PREVIEW_PASSWORD as the password) and is never indexed.
+ * Without a password configured the preview refuses to serve at all, so test aids are never exposed.
+ */
+function previewGate(request: Request): Response | null {
+  const pw = getEnv().PREVIEW_PASSWORD;
+  if (!pw) return new Response("Preview is not configured: set the PREVIEW_PASSWORD secret.", { status: 503 });
+  const h = request.headers.get("authorization") ?? "";
+  if (h.startsWith("Basic ")) {
+    try {
+      const decoded = atob(h.slice(6));
+      const given = decoded.slice(decoded.indexOf(":") + 1);
+      if (given.length === pw.length && [...given].every((c, i) => c === pw[i])) return null;
+    } catch { /* fall through */ }
+  }
+  return new Response("Password required for the preview site.", {
+    status: 401,
+    headers: { "WWW-Authenticate": 'Basic realm="ALA preview", charset="UTF-8"', "X-Robots-Tag": "noindex, nofollow" },
+  });
+}
+
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const url = new URL(ctx.request.url);
   const path = url.pathname;
+  if (isPreview()) {
+    const gate = previewGate(ctx.request);
+    if (gate) return gate;
+    rememberOrigin(url.origin);
+  }
   if (STATIC.test(path)) return next();
   // Defence in depth: test aids never exist in production, whatever an individual route does.
   if (isProduction() && (path.startsWith("/api/dev/") || path.startsWith("/dev/"))) return new Response("Not found", { status: 404 });
@@ -66,6 +93,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   const response = await next();
 
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
+  if (isPreview()) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   const ct = response.headers.get("content-type") ?? "";
   if (ct.includes("text/html")) {
     response.headers.set("Content-Security-Policy", CSP);

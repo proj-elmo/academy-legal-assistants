@@ -25,6 +25,7 @@ if (Astro.request.method === "POST") {
     sentTo = values.email;
   }
 }
+import PreviewSignInLink from "~/components/PreviewSignInLink.astro";
 ---
 <Base title="Create your free account" description="Create a free Academy of Legal Assistants account to try preview lessons and appear in the professional directory.">
   <section class="section-tight">
@@ -35,6 +36,7 @@ if (Astro.request.method === "POST") {
           <h1 style="font-size:2rem">We have emailed you a sign-in link</h1>
           <p>We sent a secure link to <strong>{sentTo}</strong>. It works once and expires in 20 minutes. Your account is created when you open it.</p>
           <p class="small muted">Nothing arrived? Check your spam folder, or <a href="/register">try again</a>.</p>
+          <PreviewSignInLink email={sentTo} />
         </div>
       ) : (
         <form method="post" class="form-card" novalidate>

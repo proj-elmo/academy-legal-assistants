@@ -2,6 +2,38 @@
 
 > **Founder approval required.** Nothing in this repository switches on live payments or paid infrastructure by itself. Before the first production deploy, the founder must approve: (1) the Cloudflare account and plan, (2) Stripe **live** mode keys, (3) the Resend sending domain and plan, and (4) the production domain. Until then, run the site in Stripe **test** mode or with `PAYMENTS_MODE=mock` on a preview deployment.
 
+## 0. Preview site (review before launch)
+
+A preview is a private copy of the platform for the founder to review. It runs on a free `*.workers.dev` address and has its own database (`ala-db-preview`) and file bucket (`ala-files-preview`), separate from production.
+
+- **Password-protected.** Every page asks for a password: any username, with `PREVIEW_PASSWORD` as the password. Nothing is indexed. Until the password secret is set, the site answers 503 and serves nothing.
+- **No email is sent.** After you ask for a sign-in link, the page shows it as **Open your sign-in link**. Every email the site would send is listed at `/dev/outbox`.
+- **Payments are simulated.** Checkout goes to a test page with a **Pay (test)** button. Stripe is not contacted.
+- **Admin → Preview tools** (`/admin/preview`):
+  - unlock every lesson, assessment, simulation and the exam for your account;
+  - issue yourself a certificate;
+  - seed realistic progress;
+  - add ten clearly labelled sample members, with payments, subscriptions and enquiries;
+  - reset your progress.
+
+Steps (Cloudflare account on the free plan; R2 must be enabled once in the dashboard, which has a free allowance):
+
+```bash
+npx cf auth login
+```
+
+```bash
+ADMIN_EMAILS=you@yourdomain.com npm run deploy:preview
+```
+
+```bash
+npx cf workers secrets update PREVIEW_PASSWORD --worker academy-legal-assistants-preview --text '<choose a password>'
+```
+
+Open the `https://academy-legal-assistants-preview.<your-subdomain>.workers.dev` address that the deploy prints and enter the password. Register with the address you gave in `ADMIN_EMAILS`, then use **Open your sign-in link**. Then go to **Admin → Preview tools**.
+
+To redeploy after changes, run the second command again; the secret persists. To remove the preview, delete the Worker, the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
+
 ## 1. Prerequisites
 
 - A Cloudflare account. The Workers free plan covers launch-scale traffic, and D1 and R2 also have free allowances. Review current limits before launch.

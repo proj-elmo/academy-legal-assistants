@@ -1,0 +1,72 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { getEnv, isProduction } from "~/lib/server/env";
+import { MODULES } from "~/lib/content";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+// Preview and development only: these tools change data freely and must never exist in production.
+if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+
+const tools: { id: string; title: string; body: string; url: string; label: string; next?: string; danger?: boolean }[] = [
+  { id: "unlock", title: "Unlock everything for my account", body: "Enrols you, marks every lesson complete, passes every module assessment and completes every simulation, so every lesson, simulation and the final examination open. Nothing is charged.", url: "/api/dev/unlock?assessments=all&sims=all", label: "Unlock everything", next: "/learn" },
+  { id: "enrol", title: "Enrol only (follow the real pathway)", body: "Enrols you without payment but leaves lessons locked in order, as a new learner would see them.", url: "/api/dev/enrol", label: "Enrol me", next: "/learn" },
+  { id: "progress", title: "Give me realistic progress", body: "Enrols you and seeds XP, a streak, flashcard reviews and the first six modules, so the dashboard, achievements and skills pages look lived-in. This replaces your lesson progress, so later modules lock again: press Unlock everything afterwards to reopen them.", url: "/api/dev/seed-progress?enrol=1&modules=6", label: "Seed progress", next: "/dashboard" },
+  { id: "certify", title: "Issue me a certificate", body: "Creates your credential, certificate PDF, public verification page and badge without sitting the examination.", url: "/api/dev/certify", label: "Certify me", next: "/certificate/mine" },
+  { id: "demo", title: "Add sample members", body: "Adds ten fictional members (free, certified and active) with directory profiles, payments, subscriptions and enquiries, so the directory and admin screens have something to show. Each is labelled as a sample profile. Safe to run twice.", url: "/api/dev/demo-data", label: "Add sample members", next: "/directory" },
+  { id: "reset", title: "Reset my learning progress", body: "Clears your lessons, XP, practice history and module assessments. Your enrolment and certificate are kept.", url: "/api/dev/seed-progress?reset=1", label: "Reset progress", danger: true },
+];
+---
+<Admin title="Preview tools" crumbs={[["/admin", "Admin"]]}>
+  <div class="notice notice-warn" style="margin-bottom:1.5rem">
+    <p><strong>Preview and development only.</strong> These shortcuts never exist on the production site. Payments here are simulated: use <em>Pay (test)</em> at checkout. No email is sent: every message is kept in the <a href="/dev/outbox">email outbox</a>.</p>
+  </div>
+
+  <div class="ad-grid" style="display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))">
+    {tools.map((t) => (
+      <section class="card" style="padding:1.25rem">
+        <h2 style="font-size:1.2rem;margin:0 0 .4rem">{t.title}</h2>
+        <p class="small muted" style="margin:0 0 1rem">{t.body}</p>
+        <button type="button" class={`btn btn-sm ${t.danger ? "btn-outline" : ""}`} data-tool={t.url} data-next={t.next ?? ""} data-danger={t.danger ? "1" : ""}>{t.label}</button>
+        <p class="small" role="status" data-out style="margin:.6rem 0 0"></p>
+      </section>
+    ))}
+  </div>
+
+  <h2 style="margin-top:2.5rem">Jump to</h2>
+  <ul class="small" style="columns:3;padding-left:1.1rem">
+    <li><a href="/dashboard">Learner dashboard</a></li>
+    <li><a href="/learn">Learning pathway</a></li>
+    <li><a href="/simulations">Simulations</a></li>
+    <li><a href="/exam">Final examination</a></li>
+    <li><a href="/revision">Revision</a> · <a href="/flashcards">Flashcards</a> · <a href="/daily">Daily</a></li>
+    <li><a href="/achievements">Achievements</a> · <a href="/skills">Skills</a></li>
+    <li><a href="/profile/edit">Edit my directory profile</a></li>
+    <li><a href="/inbox">Enquiry inbox</a></li>
+    <li><a href="/membership/manage">Membership</a></li>
+    <li><a href="/revalidation">Revalidation</a></li>
+    {MODULES.map((m) => <li><a href={`/learn/${m.id}`}>Module {m.number}: {m.title}</a></li>)}
+  </ul>
+
+  <script>
+    document.querySelectorAll<HTMLButtonElement>("[data-tool]").forEach((b) => {
+      b.addEventListener("click", async () => {
+        if (b.dataset.danger && !confirm("Reset your learning progress?")) return;
+        const out = b.parentElement!.querySelector<HTMLElement>("[data-out]")!;
+        b.disabled = true;
+        out.textContent = "Working…";
+        try {
+          const r = await fetch(b.dataset.tool!, { method: "POST", headers: { "content-type": "application/json" }, body: "{}" });
+          const j = await r.json().catch(() => ({}));
+          if (!r.ok || j.ok === false) throw new Error(j.error || `Failed (${r.status})`);
+          out.innerHTML = "Done." + (b.dataset.next ? ` <a href="${b.dataset.next}">Go there →</a>` : "");
+        } catch (e) {
+          out.textContent = (e as Error).message;
+        } finally {
+          b.disabled = false;
+        }
+      });
+    });
+  </script>
+</Admin>

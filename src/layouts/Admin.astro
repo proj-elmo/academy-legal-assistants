@@ -3,7 +3,7 @@ import "~/styles/global.css";
 import "~/styles/admin.css";
 import Emblem from "~/components/Emblem.astro";
 import { takeFlash } from "~/lib/web/http";
-import { getEnv } from "~/lib/server/env";
+import { getEnv, isProduction } from "~/lib/server/env";
 import { paymentsMode } from "~/lib/server/payments";
 
 interface Props { title: string; crumbs?: [string, string][] }
@@ -17,6 +17,7 @@ const groups: [string, [string, string][]][] = [
   ["Commerce", [["/admin/payments", "Payments"], ["/admin/discounts", "Discount codes"]]],
   ["Platform", [["/admin/content", "Content"], ["/admin/emails", "Emails"], ["/admin/settings", "Settings"]]],
   ["Governance", [["/admin/system", "System"], ["/admin/audit", "Audit log"]]],
+  ...(isProduction() ? [] : [["Preview", [["/admin/preview", "Preview tools"], ["/dev/outbox", "Email outbox"]]] as [string, [string, string][]]]),
 ];
 const isCurrent = (href: string) => (href === "/admin" ? path === "/admin" || path === "/admin/" : path === href || path.startsWith(href + "/"));
 const env = getEnv();
