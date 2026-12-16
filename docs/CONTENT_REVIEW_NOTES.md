@@ -185,3 +185,31 @@ All CPD units were drafted and checked automatically. None has been reviewed by 
   - Section 3C leave is described without naming the section.
   - eVisa points come from search results.
 - cpd-030: the Law Society virtual-execution guidance is described without a citation.
+
+### cpd-051 to cpd-060
+- New URLs to verify:
+  - the ICO right-of-access page;
+  - DPA 2018 and SAMLA 2018 on legislation.gov.uk;
+  - the OFSI organisation page;
+  - the UK Sanctions List;
+  - equalityhumanrights.com;
+  - hse.gov.uk/stress;
+  - lawcare.org.uk;
+  - acas.org.uk/hybrid-working;
+  - gov.uk/become-apprentice.
+- cpd-051: the 72-hour breach notification rule (Art. 33).
+- cpd-052:
+  - The one-month SAR period, extendable by two months.
+  - Responses usually free.
+  - Requests may be verbal or made to anyone.
+  - Confirm the effect of the Data (Use and Access) Act 2025 on the right of access.
+  - The DPA 2018 offence is described without citing s.173.
+- cpd-053:
+  - "Owned or controlled" is stated without the >50% test.
+  - Reporting duties of relevant firms are stated generally.
+  - **Confirm which sanctions list is now authoritative.** The unit says the government "has been consolidating its published lists".
+- cpd-054: the three parts of the reasonable adjustments duty; the duty being anticipatory; no charge to the disabled client; the MCA presumption of capacity.
+- cpd-056: the HSE stress definition and six Management Standards; Samaritans 116 123; LawCare's remit.
+- cpd-058: the SQE requirements (degree or equivalent, SQE1/2, two years' QWE in up to four organisations, character and suitability). The unit states that Academy certificates do not count towards these routes.
+- cpd-059: the seven Principles are paraphrased; the public-interest precedence point; s.43 orders; Code for Firms duties; reserved activities.
+- cpd-055 and cpd-059: SRA Code 7.11 is paraphrased.
