@@ -152,3 +152,36 @@ All CPD units were drafted and checked automatically. None has been reviewed by 
   - The scope of the Money Laundering Regulations is simplified.
 - cpd-003: quiz question q01 names the TA6 property information form.
 - cpd-007: the comparison exercise removes a death/personal-injury liability carve-out and flags it only as "significant for the fee earner"; it makes no statement of law.
+
+### cpd-021 to cpd-030
+- All URLs need checking. The new ones are:
+  - the SRA undertakings page;
+  - the Law Society professional-undertakings page;
+  - gov.uk/leasehold-property;
+  - legislation.gov.uk ukpga/2024/22;
+  - CA 2006 s44;
+  - gov.uk/guidance/immigration-rules;
+  - the gov.uk eVisa guidance.
+- cpd-021: the SRA definition of an undertaking and Code para 1.3 are paraphrased from search summaries. So is the Law Society's advice on personal undertakings at LLPs and companies.
+- cpd-022:
+  - "30 working days" and "SDLT 14 days" match earlier modules.
+  - The unit says the Conveyancing Protocol is "under review".
+  - The points on coal mining searches and the exchange formulae come from general knowledge.
+- cpd-023: the commencement of the Leasehold and Freehold Reform Act 2024 is deliberately undated. Section 20 notices, TA7 editions and management pack contents are general knowledge.
+- cpd-024: these are stated from knowledge:
+  - Wills Act ss.9 and 15;
+  - Trustee Act s.27 (not less than two months);
+  - the 1975 Act s.4 (six months from the grant);
+  - the timing of IHT payment;
+  - the end of video witnessing for wills made after 31 Jan 2024.
+- cpd-025: the LPA signing order and certificate-provider eligibility are taken from module 15 notes. The launch date of the digital LPA service is described as unconfirmed.
+- cpd-026: there are no time-limit figures; the unit refers only to changes under the Employment Rights Act 2025.
+- cpd-027:
+  - Track values of £10k, £25k and £100k; the £100k intermediate ceiling may not sit in r.26.9 itself.
+  - Intermediate track criteria, fixed recoverable costs bands and the PD 32 bundle points are from knowledge.
+- cpd-028: the divorce periods (20 weeks; 6 weeks and 1 day) are from knowledge.
+- cpd-029:
+  - IAA 1999 s.84, and the IAA replacing the OISC in January 2025.
+  - Section 3C leave is described without naming the section.
+  - eVisa points come from search results.
+- cpd-030: the Law Society virtual-execution guidance is described without a citation.
