@@ -56,6 +56,15 @@ const flags: [string, string, "ok" | "warn" | "muted"][] = [
   ["Admin emails", `${adminEmails().length} configured`, "muted"],
   ["R2 bucket binding", env.FILES ? "bound" : "missing", env.FILES ? "ok" : "warn"],
 ];
+/** Cron detail is usually an array of { job, ok, detail, ms }; fall back to raw JSON otherwise. */
+const cronJobs = (j: string | null) => {
+  try {
+    const v = JSON.parse(j ?? "");
+    const arr = Array.isArray(v) ? v : Array.isArray(v?.jobs) ? v.jobs : null;
+    if (!arr) return null;
+    return arr.map((x: any) => ({ job: String(x.job ?? x.name ?? "?"), ok: x.ok !== false, ms: typeof x.ms === "number" ? x.ms : null, detail: JSON.stringify(x.detail ?? x.error ?? "") }));
+  } catch { return null; }
+};
 const sevTag = (s: string) => (s === "critical" ? "tag-bad" : s === "warning" ? "tag-warn" : "tag-muted");
 const openAlerts = alerts.filter((a) => !a.acknowledged_at).length;
 const fmtBytes = (b: number) => (b > 1_048_576 ? `${(b / 1_048_576).toFixed(1)} MB` : `${Math.round(b / 1024)} KB`);
@@ -140,14 +149,17 @@ const fmtBytes = (b: number) => (b > 1_048_576 ? `${(b / 1_048_576).toFixed(1)} 
       <div class="ad-table-wrap" style="max-height:20rem"><table class="ad-table">
         <thead><tr><th>When</th><th>Job</th><th>Detail</th></tr></thead>
         <tbody>
-          {cronRuns.map((c) => <tr><td class="nowrap">{fmtDateTime(c.created_at)}</td><td class="mono">{c.target ?? ""}</td><td class="mono small wrap-text">{c.detail_json ?? ""}</td></tr>)}
+          {cronRuns.map((c) => { const jobs = cronJobs(c.detail_json); return (
+            <tr><td class="nowrap">{fmtDateTime(c.created_at)}</td><td class="mono">{c.target ?? ""}</td>
+              <td>{jobs ? <div class="ad-actions">{jobs.map((j) => <span class={`tag ${j.ok ? "tag-ok" : "tag-bad"}`} title={j.detail}>{j.job}{j.ms !== null ? ` · ${j.ms} ms` : ""}</span>)}</div> : <span class="mono small wrap-text">{c.detail_json ?? ""}</span>}</td></tr>
+          ); })}
           {!cronRuns.length && <tr><td colspan="3" class="ad-empty">No cron runs logged.</td></tr>}
         </tbody>
       </table></div>
     </section>
   </div>
 
-  <section class="ad-section ad-card">
+  <section class="ad-section ad-card" style="max-width:56rem">
     <h2>Usage counters — last 14 days</h2>
     <div class="ad-table-wrap tall"><table class="ad-table">
       <thead><tr><th>Day</th>{metrics.map((m) => <th class="num">{m}</th>)}</tr></thead>

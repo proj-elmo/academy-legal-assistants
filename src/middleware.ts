@@ -7,7 +7,7 @@ import { clientIp } from "~/lib/server/security";
 import { londonDay } from "~/lib/server/time";
 
 const STATIC = /^\/(_astro|_image|fonts|brand|favicon|robots\.txt|sitemap|og\/)/;
-const PRIVATE_PREFIXES = ["/dashboard", "/learn", "/admin", "/account", "/assessment", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/certificate/mine"];
+const PRIVATE_PREFIXES = ["/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/certificate/mine"];
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -68,7 +68,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   if (ct.includes("text/html")) {
     response.headers.set("Content-Security-Policy", CSP);
     if (isProduction()) response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
-    const isPrivate = PRIVATE_PREFIXES.some((p) => path === p || path.startsWith(p + "/"));
+    const isPrivate = PRIVATE_PREFIXES.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p || path.startsWith(p + "/")));
     if (isPrivate || ctx.locals.user) {
       response.headers.set("Cache-Control", "private, no-store");
       if (isPrivate) response.headers.set("X-Robots-Tag", "noindex, nofollow");

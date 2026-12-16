@@ -4,7 +4,7 @@ import Node from "./Node.astro";
 interface Props { nodes: DiagramNode[]; did: string }
 const { nodes, did } = Astro.props;
 ---
-<ol class="dg-flow" style={`--n:${nodes.length}`}>
+<ol class={`dg-flow ${nodes.length > 5 ? "is-long" : ""}`} style={`--n:${nodes.length}`}>
   {nodes.map((node, i) => (
     <li>
       <Node node={node} did={did} n={i + 1} />

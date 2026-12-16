@@ -7,11 +7,16 @@ import { REQUIREMENTS } from "~/lib/server/enquiries";
 import { verifyUrl } from "~/lib/server/certification";
 import { COURSE } from "~/lib/content";
 import { fmtDate } from "~/lib/server/time";
+import { first } from "~/lib/server/db";
 
 const slug = String(Astro.params.slug ?? "").toLowerCase();
 const found = /^[a-z0-9-]{3,80}$/.test(slug) ? await getPublicProfile(slug) : null;
 if (!found) Astro.response.status = 404;
 const p = found?.view;
+// verifications.last_revalidated_at starts at the issue date; only a completed revalidation counts here.
+const lastReval = found && p?.revalidatedAt
+  ? (await first<{ t: number | null }>("SELECT MAX(completed_at) AS t FROM revalidations WHERE user_id = ? AND passed = 1", found.row.user_id))?.t ?? null
+  : null;
 const isOwner = !!found && Astro.locals.user?.id === found.row.user_id;
 const sent = Astro.url.searchParams.get("sent") === "1";
 const initials = (n: string) => n.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0]!.toUpperCase()).join("");
@@ -79,7 +84,7 @@ const desc = p
                   <strong>{COURSE.designation}</strong>
                   <span class="small">Credential {p.credentialId}</span>
                   {p.tier === "active" && p.verifiedUntil && <span class="small">Verified until {fmtDate(p.verifiedUntil)}</span>}
-                  {p.revalidatedAt && <span class="small">Last revalidated {fmtDate(p.revalidatedAt)}</span>}
+                  {lastReval && <span class="small">Last revalidated {fmtDate(lastReval)}</span>}
                   <span class="small pro-cred-link">Check verification →</span>
                 </span>
               </a>

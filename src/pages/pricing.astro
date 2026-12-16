@@ -120,7 +120,7 @@ const rows: [string, boolean, boolean, boolean][] = [
     <div class="wrap">
       <h2 id="cmp-h">Schedule of what is included.</h2>
       <div class="mk-sched-wrap">
-        <table class="mk-sched" style="min-width:560px">
+        <table class="mk-sched mk-cmp">
           <thead><tr><th scope="col">Feature</th><th scope="col" class="num" style="text-align:center">Free</th><th scope="col" class="num" style="text-align:center">Certified</th><th scope="col" class="num" style="text-align:center">Active</th></tr></thead>
           <tbody>
             {rows.map(([label, a, b, c]) => (
@@ -139,7 +139,7 @@ const rows: [string, boolean, boolean, boolean][] = [
     <div class="wrap mk-cols">
       <h2 id="terms-h" style="column-span:all">The small print, in plain English.</h2>
       <p><strong>Prices.</strong> Prices are shown in pounds sterling. The total, including any discount code you apply, is confirmed before you pay. Payments are processed securely by Stripe; we never see or store your full card details.</p>
-      <p><strong>Your right to cancel.</strong> As a consumer you normally have 14 days to cancel a purchase of digital content or services. If you ask for immediate access and acknowledge that you will lose that right once access begins, it ends when we provide access. The details are in our <a href="/refunds">refunds and cancellation policy</a>.</p>
+      <p><strong>Your right to cancel.</strong> As a consumer you normally have 14 days to cancel a purchase of digital content or services. For certification, you ask for immediate access at checkout and acknowledge that the right ends once you begin using the paid content; until then you can cancel for a full refund. The details are in our <a href="/refunds">refunds and cancellation policy</a>.</p>
       <p><strong>Subscriptions.</strong> Active Verification renews automatically until you cancel. Cancelling stops the next renewal; you keep the benefits until the end of the period you have paid for.</p>
       <p><strong>Employers.</strong> If your firm is paying for a member of staff, the staff member should create the account in their own name — the credential is personal to them. <a href="/contact">Contact us</a> if you have a question about paying on someone else's behalf.</p>
     </div>

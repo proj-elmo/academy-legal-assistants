@@ -2,7 +2,8 @@ import type { APIRoute } from "astro";
 import { badgeSvg, getCertificate } from "~/lib/server/certification";
 import { first } from "~/lib/server/db";
 import { getMemberStatus } from "~/lib/server/status";
-import { fmtShort } from "~/lib/server/time";
+// The date line in badgeSvg overlaps the lower arc text, so the live badge conveys status by
+// variant only; the verification page (linked from every embed) carries the dates.
 
 const invalid = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Credential not verified">
 <circle cx="120" cy="120" r="118" fill="#efece4" stroke="#9a9f9c" stroke-width="3"/>
@@ -20,10 +21,9 @@ export const GET: APIRoute = async ({ params }) => {
   const status = cert ? 200 : 404;
   if (cert && cert.status === "valid" && holder?.status === "active") {
     const st = await getMemberStatus(cert.user_id);
-    const year = String(new Date(cert.issued_at).getUTCFullYear());
     svg = st.activeVerified
-      ? badgeSvg("active", { credential: cert.credential_id, year, validUntil: fmtShort(st.verificationValidUntil) })
-      : badgeSvg("certified", { credential: cert.credential_id, year: `CERTIFIED ${year}` });
+      ? badgeSvg("active", { credential: cert.credential_id })
+      : badgeSvg("certified", { credential: cert.credential_id });
   }
   return new Response(svg, {
     status,

@@ -56,7 +56,7 @@
 /* ------------------------------------------------------------ desk shell */
 body.app:has(.desk) .app-top { display: none; }
 body.app:has(.desk) .app-content { padding: 0; max-width: none; margin: 0; }
-.desk { --bar: 3.35rem; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #eceae3; font-size: 0.94rem; }
+.desk { --bar: 3.35rem; overflow: hidden; height: 100vh; height: 100dvh; display: flex; flex-direction: column; background: #eceae3; font-size: 0.94rem; }
 .desk-bar { flex: none; height: var(--bar); display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0 0.9rem; background: var(--green-950); color: #dfe5e1; }
 .desk-brand { display: flex; align-items: center; gap: 0.7rem; min-width: 0; }
 .desk-mark { width: 2.1rem; height: 2.1rem; font-size: 0.9rem; background: var(--gold-600); color: #fff; }
@@ -207,7 +207,7 @@ body.app:has(.desk) .app-content { padding: 0; max-width: none; margin: 0; }
 .tp-row { border: 1px solid var(--rule); border-radius: var(--r); background: var(--white); padding: 0.6rem 0.75rem; margin: 0; }
 .tp-row legend { float: left; width: 100%; font-size: 0.88rem; margin-bottom: 0.45rem; padding: 0; }
 .tp-pills { clear: both; display: flex; flex-wrap: wrap; gap: 0.3rem; }
-.tp-pill { margin: 0; font-weight: 500; font-size: 0.78rem; cursor: pointer; }
+.tp-pill { position: relative; margin: 0; font-weight: 500; font-size: 0.78rem; cursor: pointer; }
 .tp-pill input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 .tp-pill span { display: inline-block; padding: 0.35rem 0.6rem; border: 1px solid var(--rule-strong); border-radius: 999px; background: var(--paper); color: var(--ink-2); }
 .tp-pill input:checked + span { background: var(--green-800); border-color: var(--green-800); color: #fff; }
@@ -324,3 +324,4 @@ body.app:has(.desk) .app-content { padding: 0; max-width: none; margin: 0; }
 .db-model .prose { margin-top: 0.5rem; }
 .tp-ref { font: 600 0.82em/1 var(--mono); padding: 0.12em 0.3em; margin: 0 0.05em; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--white); color: var(--green-800); cursor: pointer; vertical-align: 0.05em; }
 .tp-ref:hover { border-color: var(--green-700); background: var(--green-100); }
+body.app .app-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }

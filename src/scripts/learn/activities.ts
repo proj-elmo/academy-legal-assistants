@@ -76,7 +76,7 @@ function mountActivity(section: HTMLElement, mount: HTMLElement, a: any, factory
         h("span", { class: "act-score-l" }, verdict),
       ),
       h("div", { class: "progress" }, h("span", { style: `width:${Math.round(score * 100)}%` })),
-      a.feedback ? h("p", { class: "act-feedback" }, a.feedback) : null,
+      ...(a.feedback ? [h("p", { class: "act-feedback" }, a.feedback)] : []),
       h("p", { class: "act-saved small muted", "data-saved": "" }, "Saving your result…"),
     );
     result.hidden = false;

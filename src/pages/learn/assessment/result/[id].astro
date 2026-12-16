@@ -105,7 +105,7 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
           <div class="table-wrap">
             <table class="table">
               <thead><tr><th scope="col">Module</th><th scope="col">Correct</th><th scope="col">Score</th></tr></thead>
-              <tbody>{report.modules.map((m) => {
+              <tbody>{[...report.modules].sort((x, y) => (moduleById(x.id)?.number ?? 0) - (moduleById(y.id)?.number ?? 0)).map((m) => {
                 const p = Math.round((m.correct / m.total) * 100);
                 return <tr><td>{moduleById(m.id) ? `${moduleById(m.id)!.number}. ` : ""}{m.title}</td><td>{m.correct} / {m.total}</td><td><span class={p >= report!.passMark ? "" : "as-weak"}>{p}%</span></td></tr>;
               })}</tbody>

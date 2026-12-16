@@ -68,30 +68,36 @@ const back = Astro.url.pathname + Astro.url.search;
     <button class="btn btn-sm" type="submit">Filter</button>
   </form>
   <div class="ad-table-wrap"><table class="ad-table">
-    <thead><tr><th>Credential</th><th>Holder</th><th>Issued</th><th class="num">Exam</th><th>Status</th><th>Verification</th><th>Subscription</th><th>Tier</th><th>Public check</th><th>Action</th></tr></thead>
+    <thead><tr><th>Credential</th><th>Holder</th><th>Issued</th><th class="num">Exam</th><th>Status</th><th>Verification</th><th>Action</th></tr></thead>
     <tbody>
       {rows.map((c) => { const [vl, vc] = verState(c); return (
         <tr class={c.status === "revoked" ? "dim" : ""}>
-          <td class="mono nowrap">{c.credential_id}</td>
+          <td class="nowrap"><span class="mono">{c.credential_id}</span><br /><a class="small" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Public verify page</a></td>
           <td><a href={`/admin/users/${c.user_id}`}>{c.holder_name}</a><br /><span class="small muted">{c.email}</span></td>
           <td class="nowrap">{fmtShort(c.issued_at)}</td>
           <td class="num">{c.exam_score === null ? "—" : `${Math.round(c.exam_score * 100)}%`}</td>
           <td>{c.status === "valid" ? <span class="tag tag-ok">valid</span> : <span class="tag tag-bad" title={c.revoked_reason ?? ""}>revoked</span>}{c.status === "revoked" && <div class="small muted">{fmtShort(c.revoked_at)} · {c.revoked_reason}</div>}</td>
-          <td><span class={`tag ${vc}`}>{vl}</span>{c.valid_until && <div class="small muted">until {fmtShort(c.valid_until)}</div>}</td>
-          <td>{c.sub_status ?? "—"}</td>
-          <td>{c.tier ?? "—"}</td>
-          <td><a class="small" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Verify page</a></td>
+          <td><span class={`tag ${vc}`}>{vl}</span>{c.valid_until && <span class="small muted"> until {fmtShort(c.valid_until)}</span>}<div class="small muted">subscription: {c.sub_status ?? "none"} · tier: {c.tier ?? "—"}</div></td>
           <td>
-            <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={c.status === "valid" ? `Revoke ${c.credential_id}? Public verification will show it as revoked.` : `Reinstate ${c.credential_id}?`}>
+            {c.status === "valid" ? (
+            <details class="ad-details"><summary class="small">Revoke…</summary>
+            <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={`Revoke ${c.credential_id}? Public verification will show it as revoked.`}>
               <input type="hidden" name="credential_id" value={c.credential_id} /><input type="hidden" name="_back" value={back} />
-              <input type="hidden" name="action" value={c.status === "valid" ? "revoke" : "reinstate"} />
-              {c.status === "valid" && <><label class="sr-only" for={`r-${c.credential_id}`}>Reason</label><input id={`r-${c.credential_id}`} name="reason" type="text" required maxlength="300" placeholder="Reason" style="width:9rem" /></>}
-              <button class={`btn btn-xs ${c.status === "valid" ? "btn-danger" : "btn-outline"}`} type="submit">{c.status === "valid" ? "Revoke" : "Reinstate"}</button>
+              <input type="hidden" name="action" value="revoke" />
+              <label class="sr-only" for={`r-${c.credential_id}`}>Reason</label><input id={`r-${c.credential_id}`} name="reason" type="text" required maxlength="300" placeholder="Reason (required)" style="width:12rem" />
+              <button class="btn btn-xs btn-danger" type="submit">Revoke</button>
             </form>
+            </details>
+            ) : (
+            <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={`Reinstate ${c.credential_id}?`}>
+              <input type="hidden" name="credential_id" value={c.credential_id} /><input type="hidden" name="_back" value={back} /><input type="hidden" name="action" value="reinstate" />
+              <button class="btn btn-xs btn-outline" type="submit">Reinstate</button>
+            </form>
+            )}
           </td>
         </tr>
       ); })}
-      {!rows.length && <tr><td colspan="10" class="ad-empty">No certificates match.</td></tr>}
+      {!rows.length && <tr><td colspan="7" class="ad-empty">No certificates match.</td></tr>}
     </tbody>
   </table></div>
 </Admin>

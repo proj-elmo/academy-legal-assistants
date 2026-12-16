@@ -1,3 +1,4 @@
+export {};
 /**
  * Graded paper runner (module, exam, revalidation). One question per screen, navigator,
  * local flags, debounced autosave, server-authoritative countdown with auto-submit.

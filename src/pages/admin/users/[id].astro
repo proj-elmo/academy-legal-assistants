@@ -97,59 +97,72 @@ const yes = (b: unknown) => (b ? "Yes" : "No");
 
   <section class="ad-section ad-card">
     <h2>Actions</h2>
-    <div class="ad-grid">
-      <div class="stack">
-        {isSelf ? <p class="small muted">You cannot suspend or change the role of your own account.</p> : (
-          <>
-            <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm={user.status === "active" ? "Suspend this account? Their sessions will be ended." : "Reactivate this account?"}>
-              <input type="hidden" name="_back" value={back} />
-              <input type="hidden" name="action" value={user.status === "active" ? "suspend" : "reactivate"} />
-              <button class={`btn btn-sm ${user.status === "active" ? "btn-danger" : ""}`} type="submit" disabled={user.status === "deleted"}>{user.status === "active" ? "Suspend account" : "Reactivate account"}</button>
-            </form>
-            <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Change this user's role?">
-              <input type="hidden" name="_back" value={back} />
-              <input type="hidden" name="action" value="role" />
-              <label class="sr-only" for="role">Role</label>
-              <select id="role" name="role"><option value="user" selected={user.role === "user"}>user</option><option value="admin" selected={user.role === "admin"}>admin</option></select>
-              <button class="btn btn-outline btn-sm" type="submit">Change role</button>
-            </form>
-            {bootstrapAdmin && <p class="hint">This email is in ADMIN_EMAILS and is re-promoted to admin on every sign-in.</p>}
-          </>
-        )}
+    <div class="ad-action-rows">
+      {!isSelf && (
+        <div class="ad-action-row">
+          <span class="ad-action-label">Account status</span>
+          <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm={user.status === "active" ? "Suspend this account? Their sessions will be ended." : "Reactivate this account?"}>
+            <input type="hidden" name="_back" value={back} />
+            <input type="hidden" name="action" value={user.status === "active" ? "suspend" : "reactivate"} />
+            <button class={`btn btn-sm ${user.status === "active" ? "btn-danger" : ""}`} type="submit" disabled={user.status === "deleted"}>{user.status === "active" ? "Suspend account" : "Reactivate account"}</button>
+            <span class="hint">Suspension signs the user out and blocks sign-in.</span>
+          </form>
+        </div>
+      )}
+      {!isSelf && (
+        <div class="ad-action-row">
+          <label class="ad-action-label" for="role">Role</label>
+          <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Change this user's role?">
+            <input type="hidden" name="_back" value={back} />
+            <input type="hidden" name="action" value="role" />
+            <select id="role" name="role"><option value="user" selected={user.role === "user"}>user</option><option value="admin" selected={user.role === "admin"}>admin</option></select>
+            <button class="btn btn-outline btn-sm" type="submit">Change role</button>
+            {bootstrapAdmin && <span class="hint">In ADMIN_EMAILS: re-promoted to admin on every sign-in.</span>}
+          </form>
+        </div>
+      )}
+      {isSelf && <p class="small muted">You cannot suspend or change the role of your own account.</p>}
+      <div class="ad-action-row">
+        <label class="ad-action-label" for="grant-note">Enrolment</label>
         <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Grant a complimentary enrolment (no payment)?">
           <input type="hidden" name="_back" value={back} />
           <input type="hidden" name="action" value="grant" />
-          <label class="sr-only" for="grant-note">Reason</label>
-          <input id="grant-note" name="note" type="text" placeholder="Reason (recorded in audit log)" maxlength="200" />
+          <input id="grant-note" name="note" type="text" placeholder="Reason (recorded in audit log)" maxlength="200" disabled={enrolment?.status === "active"} />
           <button class="btn btn-outline btn-sm" type="submit" disabled={enrolment?.status === "active"}>{enrolment?.status === "active" ? "Already enrolled" : "Grant enrolment (comp)"}</button>
         </form>
       </div>
-      <div class="stack">
+      <div class="ad-action-row">
+        <label class="ad-action-label" for="mult">Exam accommodation</label>
         <form method="post" action={`/api/admin/users/${id}`} class="ad-inline">
           <input type="hidden" name="_back" value={back} />
           <input type="hidden" name="action" value="accommodation" />
-          <label for="mult" class="small" style="margin:0">Exam time ×</label>
-          <select id="mult" name="multiplier">{[1, 1.25, 1.5, 1.75, 2, 2.5, 3].map((m) => <option value={m} selected={Number(user.exam_time_multiplier) === m}>{m}</option>)}</select>
-          <label class="sr-only" for="acc-note">Note</label>
-          <input id="acc-note" name="note" type="text" value={user.accommodation_note ?? ""} placeholder="Accommodation note" maxlength="300" />
-          <button class="btn btn-outline btn-sm" type="submit">Save accommodation</button>
+          <select id="mult" name="multiplier" aria-label="Exam time multiplier">{[1, 1.25, 1.5, 1.75, 2, 2.5, 3].map((m) => <option value={m} selected={Number(user.exam_time_multiplier) === m}>× {m}</option>)}</select>
+          <input id="acc-note" name="note" type="text" value={user.accommodation_note ?? ""} placeholder="Accommodation note" maxlength="300" aria-label="Accommodation note" />
+          <button class="btn btn-outline btn-sm" type="submit">Save</button>
         </form>
+      </div>
+      <div class="ad-action-row">
+        <span class="ad-action-label">Exam waiting period</span>
         <form method="post" action={`/api/admin/users/${id}`} class="ad-inline" data-confirm="Waive the examination waiting period for this user?">
           <input type="hidden" name="_back" value={back} />
           <input type="hidden" name="action" value="reset-cooldown" />
           <button class="btn btn-outline btn-sm" type="submit" disabled={!elig?.availableAt}>Reset exam cooldown</button>
-          <span class="hint">{elig?.availableAt ? `Currently waiting until ${fmtDateTime(elig.availableAt)}` : "No cooldown in effect"}</span>
+          <span class="hint">{elig?.availableAt ? `Currently waiting until ${fmtDateTime(elig.availableAt)}` : "No waiting period in effect"}</span>
         </form>
-        {cert && (
+      </div>
+      {cert && (
+        <div class="ad-action-row">
+          <label class="ad-action-label" for="rev-reason">Certificate</label>
           <form method="post" action="/api/admin/certificates" class="ad-inline" data-confirm={cert.status === "valid" ? "Revoke this certificate? It will show as revoked on verification." : "Reinstate this certificate?"}>
             <input type="hidden" name="_back" value={back} />
             <input type="hidden" name="credential_id" value={cert.credential_id} />
             <input type="hidden" name="action" value={cert.status === "valid" ? "revoke" : "reinstate"} />
-            {cert.status === "valid" && <><label class="sr-only" for="rev-reason">Reason</label><input id="rev-reason" name="reason" type="text" required placeholder="Revocation reason" maxlength="300" /></>}
+            {cert.status === "valid" && <input id="rev-reason" name="reason" type="text" required placeholder="Revocation reason (required)" maxlength="300" />}
             <button class={`btn btn-sm ${cert.status === "valid" ? "btn-danger" : "btn-outline"}`} type="submit">{cert.status === "valid" ? "Revoke certificate" : "Reinstate certificate"}</button>
+            {cert.status === "revoked" && <span class="hint">Revoked: {cert.revoked_reason}</span>}
           </form>
-        )}
-      </div>
+        </div>
+      )}
     </div>
     <p class="small muted mt-1 mb-0">Impersonation is deliberately not available. Every action here is recorded in the audit log.</p>
   </section>

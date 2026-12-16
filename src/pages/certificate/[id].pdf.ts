@@ -9,7 +9,7 @@ export const GET: APIRoute = async ({ params, locals }) => {
   const allowed = !!u && !!cert && ((u.id === cert.user_id && cert.status === "valid") || u.role === "admin");
   if (!allowed) return new Response("Not found", { status: 404, headers: { "cache-control": "no-store" } });
   const bytes = await certificatePdfCached(cert);
-  return new Response(bytes, {
+  return new Response(bytes as unknown as BodyInit, {
     headers: {
       "content-type": "application/pdf",
       "content-disposition": `attachment; filename="ALA-certificate-${cert.credential_id}.pdf"`,

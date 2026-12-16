@@ -43,7 +43,7 @@ const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "e
         {FIELDS.pricing!.map((f) => (
           <div class="field"><label for={`pricing-${f.key}`}>{f.label}</label><div class="money"><input id={`pricing-${f.key}`} name={f.key} type="text" inputmode="decimal" required pattern="\d+(\.\d{1,2})?" value={fieldValue(s, "pricing", f) as string} /></div>{f.hint && <p class="hint">{f.hint}</p>}</div>
         ))}
-        <div class="field"><label>Currency</label><input type="text" value="GBP (£)" disabled /><p class="hint">Stored in pence.</p></div>
+        <div class="field"><label for="pricing-currency">Currency</label><input id="pricing-currency" type="text" value="GBP (£)" disabled /><p class="hint">Stored in pence.</p></div>
       </div>
       <div class="ad-save"><span class="small muted">{stamp("pricing")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save pricing</button></div>
     </fieldset>

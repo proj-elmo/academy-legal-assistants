@@ -1,3 +1,4 @@
+export {};
 /**
  * Virtual law firm workspace: section navigation, reading pane, assignment panel with
  * interactive responses for every task kind, autosave and submit. Responses use the

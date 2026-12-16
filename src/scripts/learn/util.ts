@@ -13,7 +13,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, attrs: Attrs = 
     else if (v === true) el.setAttribute(k, "");
     else el.setAttribute(k, String(v));
   }
-  for (const c of children.flat()) {
+  for (const c of (children as unknown[]).flat(Infinity) as Child[]) {
     if (c === null || c === undefined || c === false) continue;
     el.append(typeof c === "string" ? document.createTextNode(c) : c);
   }
