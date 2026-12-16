@@ -152,3 +152,17 @@ test("admin analytics shows the acquisition funnel with non-zero steps", async (
   await expect(f).toContainText("ALA Complete");
   await admin.context().close();
 });
+
+test("refunding an instalment enrolment refunds every instalment paid", async ({ browser }) => {
+  const admin = await adminPage(browser);
+  await admin.goto(`/admin/payments?q=${encodeURIComponent(buyer.email)}`);
+  await expect(admin.locator("main table")).toContainText("instalment");
+  admin.once("dialog", (d) => d.accept());
+  await admin.getByRole("button", { name: "Refund" }).first().click();
+  await expect(admin.locator("body")).toContainText(/Refund issued/);
+  await admin.goto(`/admin/payments?q=${encodeURIComponent(buyer.email)}`);
+  await expect(admin.getByRole("button", { name: "Refund" })).toHaveCount(0);
+  await admin.context().close();
+  await page.goto("/checkout/enrol");
+  await expect(page.locator("main")).not.toContainText("You are already enrolled");
+});

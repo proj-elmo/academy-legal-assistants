@@ -1,0 +1,137 @@
+---
+import App from "~/layouts/App.astro";
+import Badge from "~/components/engage/Badge.astro";
+import Offer from "~/components/free/Offer.astro";
+import ProfilePreview from "~/components/free/ProfilePreview.astro";
+import "~/styles/free.css";
+import { pageUser } from "~/lib/web/http";
+import { LESSON, attemptForUser, claimFreeAttempt, currentAttempt, fullReport, readState } from "~/lib/server/free-lesson";
+import { getMemberStatus } from "~/lib/server/status";
+import { fmtDate } from "~/lib/server/time";
+import { radarSvg } from "~/scripts/free/radar";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+
+// Claim this browser's anonymous attempt if sign-in happened somewhere that did not already.
+const anon = await currentAttempt(Astro.cookies, u.id);
+if (anon && !anon.user_id) await claimFreeAttempt(Astro.cookies, u.id, Astro.locals.visitor);
+const row = await attemptForUser(u.id);
+const report = row?.completed_at ? fullReport(readState(row)) : null;
+const status = await getMemberStatus(u.id);
+const pct = (x: number) => Math.round(x * 100);
+const firstName = u.name.split(" ")[0];
+const R = 52, C = 2 * Math.PI * R;
+const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "Not right" } as Record<string, string>;
+---
+<App title={`${LESSON.title} — your results`}>
+  {!report ? (
+    <div class="en-card" style="max-width:720px">
+      <p class="eyebrow">Free lesson</p>
+      <h1 style="font-size:2rem">{row ? "Finish your first day to see your report" : "Try Your First Day at a Law Firm"}</h1>
+      <p class="muted">{row ? "You have started the free lesson but not finished it yet. Your answers so far are saved." : "A 12-minute interactive lesson: triage an inbox, check a letter, handle a phone call and receive a personal competency report."}</p>
+      <a class="btn btn-gold" href="/first-day"><span class="arrow">{row ? "Continue the lesson" : "Start the lesson"}</span></a>
+    </div>
+  ) : (
+    <div class="fd fd-report-ssr">
+      <section class="fd-results-hero" style="border-radius:6px">
+        <div style="padding-inline:clamp(1.25rem,4vw,2.5rem)">
+          <p class="eyebrow">Full assessment report · completed {fmtDate(row!.completed_at)}</p>
+          <h1 style="color:#fbf7ec;font-size:clamp(2rem,4.5vw,3rem);max-width:24ch">{firstName}, here is your first day in full.</h1>
+          <div class="fd-stats">
+            <div class="fd-stat fd-stat-ring">
+              <svg viewBox="0 0 120 120" class="fd-ring" aria-hidden="true"><circle class="trk" cx="60" cy="60" r={R} /><circle class="val" cx="60" cy="60" r={R} stroke-dasharray={C} stroke-dashoffset={C * (1 - report.score)} /></svg>
+              <div class="fd-ring-v"><span>{pct(report.score)}</span><small>%</small></div>
+              <p class="l">Overall score</p>
+            </div>
+            <div class="fd-stat"><p class="v">{report.xp}<small> XP</small></p><p class="l">Added to your account</p></div>
+            <div class="fd-stat"><p class="v">{report.badges.filter((b) => b.earned).length}<small> of {report.badges.length}</small></p><p class="l">Achievements unlocked</p></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="fd-sec" style="border:0;margin-top:2rem;padding-top:0" aria-labelledby="ex-h">
+        <h2 id="ex-h" class="fd-h3">Exercise by exercise</h2>
+        <ul class="fdr-ex">
+          {report.exercises.map((e) => (
+            <li><span>{e.title}</span><span class="b" aria-hidden="true"><span style={`width:${pct(e.score)}%`}></span></span><span class="v">{pct(e.score)}%</span><span class="x">{e.xp}/{e.maxXp} XP</span></li>
+          ))}
+        </ul>
+      </section>
+
+      <div class="fd-report" aria-labelledby="comp-h">
+        <div class="fd-report-chart">
+          <h2 id="comp-h" class="fd-h3">Competency profile</h2>
+          <p class="small muted">Each answer is mapped to the Academy's competency framework, the same framework used for every module, simulation and examination.</p>
+          <div class="fd-radar" set:html={radarSvg(report.competencies.map((c) => ({ short: c.short, label: c.label, score: c.score })))} />
+        </div>
+        <div class="fd-report-side">
+          <ul class="fd-bars">
+            {report.competencies.map((c, i) => (
+              <li style={`--i:${i}`}><span class="l">{c.label}</span><span class="b" aria-hidden="true"><span style={`--w:${pct(c.score)}%`}></span></span><span class="v">{pct(c.score)}%</span></li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <section class="fd-badges fd-sec" aria-labelledby="ach-h">
+        <h2 id="ach-h" class="fd-h3">Achievements</h2>
+        <ul>
+          {report.badges.map((b) => (
+            <li class={`fd-badge ${b.earned ? "is-earned" : ""}`}>
+              <span class="fd-badge-art" style="display:block"><Badge category={b.category} tier={b.tier as "bronze" | "silver" | "gold"} icon={b.icon} size={76} locked={!b.earned} /></span>
+              <strong>{b.title}</strong>
+              <span class="small muted">{b.description}</span>
+              <span class="fd-badge-state small">{b.earned ? "Unlocked" : "Locked"}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="fd-sec" aria-labelledby="next-h">
+        <h2 id="next-h" class="fd-h3">Recommended next steps</h2>
+        <p class="muted">Ordered from the competency where you have most to gain. Each links to the part of the full programme that develops it.</p>
+        <ol class="fdr-steps">
+          {report.nextSteps.map((s) => (
+            <li>
+              <h3>{s.label}</h3><span class="tag tag-outline">{pct(s.score)}%</span>
+              <p>{s.tip}</p>
+              <p class="small">{s.modules.map((m, i) => <>{i ? " · " : ""}<a href={`/curriculum#${m.slug}`}>Module {m.number}: {m.title}</a></>)}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section class="fd-sec fdr-review" aria-labelledby="rev-h">
+        <h2 id="rev-h" class="fd-h3">Every answer, explained</h2>
+        <details>
+          <summary>Find your way around <span class="small muted">{pct(report.exercises[0].score)}%</span></summary>
+          <ol>{report.review.orientation.map((q) => <li><strong>{q.prompt}</strong> <span class={`fdr-v is-${q.verdict}`}>{verdictLabel[q.verdict]}</span><p>Your answer: {q.answer}. Best answer: {q.best}.</p><p class="muted">{q.explain}</p></li>)}</ol>
+        </details>
+        <details>
+          <summary>Triage the inbox <span class="small muted">{pct(report.exercises[1].score)}%</span></summary>
+          <ol>{report.review.inbox.map((q) => <li><strong>{q.prompt}</strong> <span class="small muted">from {q.from}</span> <span class={`fdr-v is-${q.verdict}`}>{verdictLabel[q.verdict]}</span><p>Your decision: {q.answer}. Best decision: {q.best}.</p><p class="muted">{q.explain}</p></li>)}</ol>
+        </details>
+        <details>
+          <summary>Check a letter before it goes <span class="small muted">{pct(report.exercises[2].score)}%</span></summary>
+          {report.review.document && <ol>{report.review.document.errors.map((e) => <li><strong>{e.label}</strong> <span class={`fdr-v is-${e.found ? "correct" : "incorrect"}`}>{e.found ? "Found" : "Missed"}</span><p class="muted">{e.explain}</p></li>)}{report.review.document.falseFlags.length > 0 && <li><strong>Correct passages you flagged</strong><p class="muted">{report.review.document.falseFlags.length} passage{report.review.document.falseFlags.length === 1 ? " was" : "s were"} correct as written.</p></li>}</ol>}
+        </details>
+        <details>
+          <summary>An unexpected phone call <span class="small muted">{pct(report.exercises[3].score)}%</span></summary>
+          <ol>{report.review.call.map((s) => <li><strong>{s.prompt}</strong><p>You chose: {s.choiceText} <span class={`fdr-v is-${s.verdict}`}>{verdictLabel[s.verdict]}</span></p><p class="muted">{s.feedback}</p></li>)}</ol>
+        </details>
+        <details>
+          <summary>End-of-day check-in <span class="small muted">{pct(report.exercises[4].score)}%</span></summary>
+          <ol>{report.review.quiz.map((q) => <li><strong>{q.prompt}</strong> <span class={`fdr-v is-${q.verdict}`}>{verdictLabel[q.verdict]}{q.verdict === "partial" ? ` (${pct(q.credit)}%)` : ""}</span><p class="muted">{q.explain}</p></li>)}</ol>
+        </details>
+      </section>
+
+      <section class="fd-sec" aria-labelledby="fdr-prof-h">
+        <ProfilePreview name={u.name} headingId="fdr-prof-h" />
+        <div class="btn-row mt-1"><a class="btn btn-outline" href="/profile/edit"><span class="arrow">Set up your directory profile</span></a></div>
+      </section>
+      {!status.enrolled && <section class="fd-sec" aria-labelledby="fdr-offer-h"><Offer headingId="fdr-offer-h" source="first-day-results" /></section>}
+      <p class="small muted mt-2">{LESSON.note} <a href="/first-day">Return to the lesson</a>.</p>
+    </div>
+  )}
+</App>

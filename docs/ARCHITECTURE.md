@@ -19,7 +19,7 @@ Browser ──HTTPS──▶ Cloudflare Worker (Astro SSR, src/worker.ts)
                      ├── Stripe REST          — Checkout, Billing, Customer Portal, webhooks (signature-verified)
                      ├── Resend REST          — transactional email (log-only outbox in dev/test)
                      └── Turnstile (optional) — bot protection on public forms
-Cron trigger (17 3 * * *) ──▶ scheduled() → runScheduled(): cleanup, reconcile, tiers, revalidation, reminders, backup, health
+Cron trigger (17 3 * * *) ──▶ scheduled() → runScheduled(): cleanup, reconcile, tiers, cpd, reminders, backup, health
 ```
 
 ## Source layout
@@ -37,7 +37,9 @@ Cron trigger (17 3 * * *) ──▶ scheduled() → runScheduled(): cleanup, rec
 | `src/lib/server/certification.ts` | Credential IDs, certificate PDF (pdf-lib), QR, badges, LinkedIn URLs |
 | `src/lib/server/payments.ts` | Stripe REST client, mock provider, idempotent fulfilment, webhooks, refunds, reconciliation |
 | `src/lib/server/directory.ts` | Profiles, entitlement filtering, search |
-| `src/lib/server/revalidation.ts` | Annual revalidation completion |
+| `src/lib/engine/cpd-period.ts` | Pure annual certification-period and CPD-requirement rules (renew, lapse, reinstate, reminders) |
+| `src/lib/server/cpd.ts` | CPD access, unit completion, certification state machine, CPD dashboard data, daily CPD job |
+| `src/lib/server/revalidation.ts` | Deprecated shim (annual revalidation was replaced by CPD) |
 | `src/lib/server/cron.ts` | Scheduled jobs |
 | `src/lib/server/email.ts` | Branded templates, admin overrides, suppression, daily cap, outbox log |
 | `src/lib/server/settings.ts` | Defaults in code and DB overrides (pricing, thresholds, entitlements, copy, limits) |
@@ -57,7 +59,7 @@ Cron trigger (17 3 * * *) ──▶ scheduled() → runScheduled(): cleanup, rec
 
 **Certification.** Passing the exam calls `issueCertificate`, which checks eligibility again, creates a credential ID in the form `ALA-YYYY-XXXX-XXXX` and sets up verification. The PDF is generated once and cached in R2. `/verify/<id>` shows the credential's live status.
 
-**Active Verification.** This is a Stripe subscription, available to certified holders only. Verification lasts 12 months. The cron job invites holders to revalidate within the configured window. Revalidation means confirming the profile, reaffirming the code of conduct and passing a 30-question assessment; passing extends `valid_until`. Lapsed holders lose the active badge but keep their certification.
+**Annual CPD and active certification.** The earned qualification (`certificates`) is permanent. "Active ALA Certified" status needs a valid certificate, an active membership (`subscriptions`, including the `included` months of ALA Complete) and a current annual certification period (`verifications.valid_from/valid_until`, history in `certification_periods`). The first period starts at certification. Each period requires `settings.cpd.unitsRequired` distinct CPD units passed within it (`cpd_completions`, written when a `cpd` assessment is passed). The daily job renews a period that ended with the requirement met and membership active, lapses it otherwise, reinstates lapsed members who have an active membership and enough units in the last twelve months (also checked on every CPD pass), and sends reminders before the end. The CPD programme is an internal Academy standard, not externally accredited.
 
 ## Data model (summary)
 

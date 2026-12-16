@@ -35,9 +35,10 @@ const figures = [
         <h1 id="hero-h">{s.site.heroHeadline}</h1>
         <p class="lede">{s.site.heroSub}</p>
         <div class="btn-row mt-2">
-          <a class="btn btn-lg" href="/register"><span class="arrow">Start free</span></a>
-          <a class="btn btn-outline btn-lg" href="/qualification">About the qualification</a>
+          <a class="btn btn-gold btn-lg" href="/first-day"><span class="arrow">Try the free lesson — no sign-up</span></a>
+          <a class="btn btn-outline btn-lg" href="/register">Create a free account</a>
         </div>
+        <p class="mk-hero-note" style="margin-top:.8rem"><a href="/first-day">Your First Day at a Law Firm</a>: an interactive, 12-minute lesson set in a fictional firm, with a personal competency report at the end.</p>
         <p class="mk-hero-note">Free account with preview lessons. Certification {cert}, paid once. ALA certification is a private professional credential: it is not a regulated qualification and does not confer solicitor or paralegal status.</p>
       </div>
       <div class="mk-hero-art"><Motif kind="arches" /></div>
@@ -142,14 +143,14 @@ const figures = [
         </div>
         <div class="mk-tier">
           <span class="tier-n">For certified holders</span>
-          <h3>Active Verification</h3>
+          <h3>Membership</h3>
           <p class="price">{monthly} <small>a month, or {annual} a year</small></p>
           <ul>
-            <li>Annual revalidation of your knowledge</li>
-            <li>Active Verification badge and revalidation date</li>
+            <li>The CPD library and annual CPD</li>
+            <li>Active ALA Certified badge and renewal date</li>
             <li>Priority placement in the directory</li>
           </ul>
-          <a class="btn btn-outline" href="/membership">About Active Verification</a>
+          <a class="btn btn-outline" href="/membership">About membership</a>
         </div>
       </div>
       <p class="mk-aside-note">Full details on the <a href="/pricing">pricing page</a>. Cancellation rights are set out in our <a href="/refunds">refunds and cancellation policy</a>.</p>
@@ -161,7 +162,7 @@ const figures = [
       <div>
         <p class="eyebrow">For law firms</p>
         <h2 id="firms-h">Check a credential before you rely on it.</h2>
-        <p>Every certificate carries a unique credential ID and a public verification page. Enter the ID — or scan the QR code on the certificate — to see whether it is valid, when it was issued, and whether the holder's Active Verification is current.</p>
+        <p>Every certificate carries a unique credential ID and a public verification page. Enter the ID — or scan the QR code on the certificate — to see whether it is valid, when it was issued, and whether the holder is currently Active ALA Certified.</p>
         <p>The directory lets you find certified legal assistants by location, practice area and availability. Contact details are never published: enquiries are routed through the platform.</p>
         <div class="btn-row mt-1">
           <a class="btn" href="/verify">Verify a certificate</a>
@@ -178,7 +179,7 @@ const figures = [
           <dt>Credential ID</dt><dd class="mono">ALA-YYYY-XXXX-XXXX</dd>
           <dt>Status</dt><dd class="ok">Valid</dd>
           <dt>Issued</dt><dd>[Date of issue]</dd>
-          <dt>Active Verification</dt><dd>Current until [date]</dd>
+          <dt>Active ALA Certified</dt><dd>Valid until [date]</dd>
         </dl>
         <figcaption class="illus">Illustration of the information shown on a public verification page.</figcaption>
       </figure>

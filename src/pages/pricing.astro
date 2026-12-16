@@ -132,6 +132,12 @@ const rows: [string, Cell, Cell, Cell][] = [
           <span class="cm-ribbon" data-testid="recommended-badge">Recommended</span>
           <span class="tier-n">Certification + {monthsText}</span>
           <h3 id="complete-h">ALA Complete</h3>
+          {canInstal && (
+            <div class="cm-toggle" role="radiogroup" aria-label="How to pay for ALA Complete" data-cplan-toggle hidden>
+              <label><input type="radio" name="cplan" value="upfront" checked /> <span>Pay upfront</span></label>
+              <label><input type="radio" name="cplan" value="instalments" /> <span>{instQ.schedule.length} monthly instalments</span></label>
+            </div>
+          )}
           <div data-cplan-panel="upfront">
             <p class="cm-price" data-testid="price-complete">{money(completeQ.total)} <small>one payment</small></p>
           </div>
@@ -142,12 +148,6 @@ const rows: [string, Cell, Cell, Cell][] = [
                 {instQ.schedule.map((a, i) => <li><span>{i === 0 ? "At checkout" : `Month ${i + 1}`}</span><span>{money(a)}</span></li>)}
               </ol>
               <p class="small muted">Total {money(instQ.total)}, the same as paying upfront. No interest, no fees.{instQ.schedule[0] !== instQ.schedule[instQ.schedule.length - 1] ? " *The first payment includes the odd pence." : ""}</p>
-            </div>
-          )}
-          {canInstal && (
-            <div class="cm-toggle" role="radiogroup" aria-label="How to pay for ALA Complete" data-cplan-toggle hidden>
-              <label><input type="radio" name="cplan" value="upfront" checked /> <span>Pay upfront</span></label>
-              <label><input type="radio" name="cplan" value="instalments" /> <span>{instQ.schedule.length} monthly instalments</span></label>
             </div>
           )}
           {saving > 0 && <p class="small cm-save">Bought separately at today's prices: {money(separately)}.</p>}

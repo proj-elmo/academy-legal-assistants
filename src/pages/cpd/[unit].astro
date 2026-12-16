@@ -68,7 +68,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
 
     <div class="cpd-intro">
       <section class="panel" aria-labelledby="obj-h">
-        <h2 class="h4" id="obj-h" style="margin:0">Learning objectives</h2>
+        <h2 class="h4" id="obj-h" style="margin:0;font-size:1.35rem">Learning objectives</h2>
         <p class="small muted" style="margin:.35rem 0 0">By the end of this unit you will be able to:</p>
         <ul class="cpd-objectives">{unit.objectives.map((o) => <li>{o}</li>)}</ul>
       </section>
@@ -79,7 +79,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
         </details>
       ) : (
         <section class="panel" aria-labelledby="how-h">
-          <h2 class="h4" id="how-h" style="margin:0">How CPD units work</h2>
+          <h2 class="h4" id="how-h" style="margin:0;font-size:1.35rem">How CPD units work</h2>
           <p class="small" style="margin:.5rem 0 0">Read and work through the unit, then take a {qn}-question assessment, marked automatically. Pass with {s.cpd.passPercent}% or more and the unit counts towards your annual requirement of {s.cpd.unitsRequired}. You can retake the assessment.</p>
         </section>
       )}

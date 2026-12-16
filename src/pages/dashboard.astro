@@ -10,6 +10,7 @@ import { first } from "~/lib/server/db";
 import { lessonIndex, competencyLabel } from "~/lib/content";
 import { addDaysToDay, fmtDate, londonDay, weekStart } from "~/lib/server/time";
 import "~/styles/engage.css";
+import { attemptForUser } from "~/lib/server/free-lesson";
 
 const u = pageUser(Astro);
 if (u instanceof Response) return u;
@@ -30,6 +31,7 @@ const [rec, xp, streak, due, recent, fresh, todayDaily, profile, dailyDone] = aw
   first("SELECT 1 FROM daily_results WHERE user_id = ? AND day = ?", uid, londonDay()),
 ]);
 const freshIds = new Set(fresh.map((a) => a.id));
+const freeLesson = await attemptForUser(uid).catch(() => null);
 const level = levelFor(xp);
 const path = rec.path;
 const pct = path.totalLessons ? Math.round((path.completed / path.totalLessons) * 100) : 0;
@@ -142,6 +144,14 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
       <details class="en-more"><summary>How XP works</summary><p>XP is earned once per lesson, check, activity, assessment and simulation — revisiting content does not add more. Revision, flashcards and the daily challenge each award XP once a day. XP tracks effort; your competency mastery and assessments are what count towards certification.</p></details>
     </section>
   </div>
+
+  {freeLesson && (
+    <section class="en-card en-section" aria-labelledby="fd-dash-h" data-testid="free-lesson-card">
+      <div class="en-card-head"><h2 class="en-h2" id="fd-dash-h" style="margin:0">Your First Day at a Law Firm</h2><a href={freeLesson.completed_at ? "/first-day/results" : "/first-day"}>{freeLesson.completed_at ? "Full report" : "Continue"}</a></div>
+      <p class="muted" style="margin:.4rem 0 0">{freeLesson.completed_at ? `Free lesson completed: ${Math.round((freeLesson.score ?? 0) * 100)}% overall, ${freeLesson.xp} XP saved to your account.` : "Free lesson in progress. Your answers so far are saved."}</p>
+      <div class="btn-row" style="margin-top:.8rem"><a class="btn btn-sm" href={freeLesson.completed_at ? "/first-day/results" : "/first-day"}>{freeLesson.completed_at ? "View your full results" : "Continue the lesson"}</a></div>
+    </section>
+  )}
 
   <section class="en-section" aria-labelledby="status-h">
     <h2 id="status-h" class="sr-only">Your status</h2>

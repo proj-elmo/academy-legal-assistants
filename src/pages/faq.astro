@@ -9,7 +9,7 @@ import { fmtMoney } from "~/lib/server/time";
 
 const s = await getSettings();
 const a = s.assessment;
-const r = s.revalidation;
+const c = s.cpd;
 const cur = s.pricing.currency;
 const stats = await contentStats();
 const certSims = (await simulations()).filter((x) => x.certification).length;
@@ -53,15 +53,15 @@ const groups: { title: string; items: QA[] }[] = [
     title: "Fees and membership",
     items: [
       { q: "How much does it cost?", a: `The free lesson and a free account cost nothing. ALA Certification is a one-off payment of ${cert}. ALA Complete, ${fmtMoney(s.pricing.completePence, cur)}, adds the first ${s.pricing.completeIncludedMonths} months of membership and Academy CPD access from the day you certify${s.pricing.completeInstalments > 1 ? `, and can be paid upfront or in ${s.pricing.completeInstalments} interest-free monthly instalments totalling the same amount` : ""}. After that, membership is ${monthly} a month or ${annual} a year.`, link: ["/pricing", "Pricing"] },
-      { q: "Does my certification expire?", a: "No. Certification does not expire, although it can be suspended or revoked under the code of conduct. Active Verification is a separate, optional annual check that shows employers your knowledge is current." },
-      { q: "What is Active Verification?", a: `An optional subscription for certified holders. Each year you pass a short revalidation of ${r.questionCount} questions; while your subscription and verification are both current, your profile shows the Active Verification badge and revalidation date and receives priority placement in the directory.`, link: ["/membership", "Active Verification"] },
+      { q: "Does my certification expire?", a: "No. Certification does not expire, although it can be suspended or revoked under the code of conduct. Separately, Active ALA Certified status shows employers your certification is current: it needs an active membership and the annual CPD requirement." },
+      { q: "What is Active ALA Certified status?", a: `Your certification is active while you hold a membership and complete the Academy's annual CPD requirement: ${c.unitsRequired} CPD units in each twelve-month certification period, each with an automatically marked assessment. While it is current, your profile shows the active badge and the date it runs to, and receives priority placement in the directory. If it lapses, your earned qualification remains and you can reinstate active status by completing the units. The CPD programme is an internal Academy standard, not an externally accredited scheme.`, link: ["/membership", "Membership and CPD"] },
       { q: "Can I get a refund?", a: "Consumers normally have 14 days to cancel. If you ask for immediate access to the programme and acknowledge that you lose the right to cancel once access begins, that right ends when access is provided. Subscriptions can be cancelled at any time and end at the close of the period you have paid for.", link: ["/refunds", "Refunds and cancellation"] },
     ],
   },
   {
     title: "For employers",
     items: [
-      { q: "How do I check that someone is certified?", a: "Enter their credential ID — printed on their certificate as ALA-YYYY-XXXX-XXXX — on the verification page, or scan the QR code on the certificate. You will see whether the credential is valid, the date of issue, whether the holder's Active Verification is current and, if the holder has chosen to show it, their name.", link: ["/verify", "Verify a certificate"] },
+      { q: "How do I check that someone is certified?", a: "Enter their credential ID — printed on their certificate as ALA-YYYY-XXXX-XXXX — on the verification page, or scan the QR code on the certificate. You will see whether the credential is valid, the date of issue, whether the holder is currently Active ALA Certified and, if the holder has chosen to show it, their name.", link: ["/verify", "Verify a certificate"] },
       { q: "How do I contact someone in the directory?", a: "Use the enquiry form on their profile. We never publish members' email addresses or phone numbers; enquiries are passed on through the platform and the member decides whether to reply.", link: ["/directory", "Search the directory"] },
       { q: "Can a certified legal assistant give legal advice to our clients?", a: "No. The credential does not authorise anyone to give legal advice or to carry out reserved legal activities. Holders are trained to work under the supervision of solicitors and to escalate matters that need a lawyer's judgement." },
     ],
@@ -79,7 +79,7 @@ const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-
 ---
 <Base
   title="Frequently asked questions"
-  description="Answers about the ALA Certified Legal Assistant credential, studying, assessment, fees, Active Verification and checking credentials as an employer."
+  description="Answers about the ALA Certified Legal Assistant credential, studying, assessment, fees, membership and CPD, and checking credentials as an employer."
   jsonld={jsonld}
 >
   <PageHead eyebrow="Help" title="Frequently asked questions" lede="Straight answers about the qualification, what it means and how it works." crumbs={[["", "FAQ"]]} motif="document">

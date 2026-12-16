@@ -29,10 +29,11 @@
   padding: 0.3rem 0.65rem; border-radius: 2px;
 }
 .cm-save { color: var(--ok); font-weight: 600; margin: 0.25rem 0 0; }
-.cm-toggle { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: var(--r); margin: 0.75rem 0 0.25rem; overflow: hidden; }
+.cm-toggle { display: grid; grid-template-columns: 1fr 1fr; width: 100%; border: 1px solid var(--rule-strong); border-radius: var(--r); margin: 0.75rem 0 0.25rem; overflow: hidden; }
 .cm-toggle label { display: inline-flex; align-items: center; cursor: pointer; font-size: 0.85rem; }
 .cm-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.cm-toggle span { padding: 0.45rem 0.75rem; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
+.cm-toggle label > span { flex: 1; text-align: center; white-space: nowrap; }
+.cm-toggle span { padding: 0.45rem 0.5rem; transition: background-color 0.2s var(--ease), color 0.2s var(--ease); }
 .cm-toggle input:checked + span { background: var(--green-900); color: #fff; }
 .cm-toggle input:focus-visible + span { box-shadow: var(--focus); }
 
@@ -85,3 +86,6 @@
   .cm-tier-rec, .cm-tier-rec:hover { transition: none; transform: none; }
   .cm-opt, .cm-toggle span { transition: none; }
 }
+
+/* Author display rules above must not defeat the hidden attribute used by the toggles. */
+.cm-choice[hidden], .cm-toggle[hidden], [data-show-for][hidden], [data-cplan-panel][hidden], [data-plan-group][hidden] { display: none !important; }

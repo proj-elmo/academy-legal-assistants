@@ -8,6 +8,7 @@ import { fmtMoney } from "~/lib/server/time";
 
 const s = await getSettings();
 const r = s.revalidation;
+const c = s.cpd;
 const cur = s.pricing.currency;
 const monthly = fmtMoney(s.pricing.monthlyPence, cur);
 const annual = fmtMoney(s.pricing.annualPence, cur);
@@ -15,19 +16,19 @@ const saving = s.pricing.monthlyPence * 12 - s.pricing.annualPence;
 const user = Astro.locals.user;
 ---
 <Base
-  title="ALA Active Verification"
-  description={`Active Verification for ALA Certified Legal Assistants: annual revalidation, the Active Verification badge and priority directory placement. ${monthly} a month or ${annual} a year.`}
+  title="ALA Membership — CPD and Active ALA Certified status"
+  description={`ALA Membership for certified legal assistants: the CPD library, Active ALA Certified status, the active badge and priority directory placement. ${monthly} a month or ${annual} a year.`}
 >
   <PageHead
     eyebrow="Membership"
-    title="ALA Active Verification"
-    lede="Certification shows what you knew when you qualified. Active Verification shows that your knowledge has been checked again this year — and tells employers so, publicly."
+    title="ALA Membership"
+    lede="Certification shows what you knew when you qualified. Membership and annual CPD keep your certification active — and tell employers so, publicly."
     crumbs={[["", "Membership"]]}
     motif="arches"
   >
     <p class="mk-head-meta"><span><strong>{monthly}</strong> a month</span><span>or <strong>{annual}</strong> a year</span><span>For certified holders</span></p>
     <div class="btn-row mt-2">
-      {user ? <a class="btn btn-lg" href="/membership/manage"><span class="arrow">Manage Active Verification</span></a> : <a class="btn btn-lg" href="/login?next=/membership/manage"><span class="arrow">Sign in to subscribe</span></a>}
+      {user ? <a class="btn btn-lg" href="/membership/manage"><span class="arrow">Manage membership</span></a> : <a class="btn btn-lg" href="/login?next=/membership/manage"><span class="arrow">Sign in to subscribe</span></a>}
       <a class="btn btn-outline btn-lg" href="/qualification">Not certified yet?</a>
     </div>
   </PageHead>
@@ -35,14 +36,14 @@ const user = Astro.locals.user;
   <section class="section" aria-labelledby="adds-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="adds-h">What Active Verification adds.</h2>
+        <h2 id="adds-h">What membership adds.</h2>
         <p>Available to holders of the ALA Certified Legal Assistant credential. It adds to your certification; it does not replace it.</p>
       </div>
       <ol class="mk-rows">
-        <li><span class="n">i.</span><h3>Annual revalidation</h3><p>Once a year you take a short revalidation check — {r.questionCount} questions in {r.minutes} minutes, pass mark {r.passPercent}% — covering current practice across the programme — and reaffirm your commitment to the <a href="/code-of-conduct">code of conduct</a>. It opens {r.windowDays} days before your verification is due to lapse.</p></li>
-        <li><span class="n">ii.</span><h3>The Active Verification badge</h3><p>A distinct gold badge on your directory profile and verification page, and a badge image you can use in your email signature, showing that your verification is current.</p></li>
-        <li><span class="n">iii.</span><h3>Your revalidation date, shown publicly</h3><p>Employers can see when your knowledge was last revalidated, on your profile and when they check your credential ID.</p></li>
-        <li><span class="n">iv.</span><h3>Priority directory placement</h3><p>Actively verified profiles appear ahead of others in directory search results.</p></li>
+        <li><span class="n">i.</span><h3>The CPD library</h3><p>Practical Continuing Professional Development units across professional skills, legal administration, practice areas, technology, confidentiality, compliance and professional development. Each takes about half an hour and ends with an automatically marked assessment ({c.questionCount} questions, pass mark {c.passPercent}%).</p></li>
+        <li><span class="n">ii.</span><h3>Active ALA Certified status</h3><p>Pass {c.unitsRequired} different CPD units in each twelve-month certification period and your certification renews automatically. The active gold badge appears on your directory profile and verification page.</p></li>
+        <li><span class="n">iii.</span><h3>Your renewal date, shown publicly</h3><p>Employers can see the date your active certification runs to, on your profile and when they check your credential ID.</p></li>
+        <li><span class="n">iv.</span><h3>Priority directory placement</h3><p>Active ALA Certified profiles appear ahead of others in directory search results.</p></li>
       </ol>
     </div>
   </section>
@@ -51,18 +52,18 @@ const user = Astro.locals.user;
     <div class="wrap split split-top">
       <div>
         <h2 id="ind-h">Three independent facts.</h2>
-        <p>We keep your certification, your subscription and your annual verification separate, so the public record is always accurate:</p>
+        <p>We keep your qualification, your membership and your annual certification period separate, so the public record is always accurate:</p>
         <ul class="mk-rows" style="margin-top:1.5rem">
           <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Certified</h3><p>You passed the programme. This does not lapse if you never subscribe or later cancel.</p></li>
-          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Subscribed</h3><p>Your Active Verification subscription is paid up.</p></li>
-          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Verified this year</h3><p>You have passed revalidation within the last twelve months.</p></li>
+          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Subscribed</h3><p>Your membership is active (paid, or included in your first year with ALA Complete).</p></li>
+          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Current this year</h3><p>Your annual certification period is current: it renews when you complete the CPD requirement.</p></li>
         </ul>
-        <p class="mt-1">The Active Verification badge is shown only when all three are true. If any one stops being true, the badge is withdrawn and your profile returns to showing your certification alone.</p>
+        <p class="mt-1">Active ALA Certified status is shown only when all three are true. If any one stops being true, the active badge is withdrawn and your profile shows your earned qualification alone.</p>
       </div>
       <div>
         <h3>Renewal and lapses</h3>
-        <p>Your verification is valid for a year from each successful revalidation. You can revalidate during the {r.windowDays}-day window before it is due, and if you do not pass first time you can revise and try again.</p>
-        <p>If a subscription payment fails, the badge stays visible for a grace period of {r.pastDueGraceDays} days while the payment is retried. After that it is hidden until payment succeeds.</p>
+        <p>Your first certification period starts on the day you certify and lasts twelve months. Pass {c.unitsRequired} CPD units within it and, with an active membership, the next period starts automatically. We remind you before the end date if units are outstanding. If a period lapses, pass {c.unitsRequired} units within any twelve months, with an active membership, to reinstate it straight away.</p>
+        <p>If a membership payment fails, the badge stays visible for a grace period of {r.pastDueGraceDays} days while the payment is retried. After that it is hidden until payment succeeds.</p>
         <h3 class="mt-2">Cancelling</h3>
         <p>You can cancel at any time from your account. Cancellation takes effect at the end of the period you have paid for; the badge remains until then. Your certification is unaffected. See our <a href="/refunds">refunds and cancellation policy</a>.</p>
       </div>
@@ -81,9 +82,9 @@ const user = Astro.locals.user;
           </tbody>
         </table>
       </div>
-      <p class="mk-aside-note">Payments are taken securely by Stripe. Active Verification is optional; it is not required to hold or use your certification.</p>
+      <p class="mk-aside-note">Payments are taken securely by Stripe. Membership is optional; it is not required to hold your earned qualification. The Academy's CPD programme is an internal professional development standard and is not externally accredited.</p>
     </div>
   </section>
 
-  <ClosingCta eyebrow="For employers" title="Check whether a verification is current." text="Enter a credential ID to see its status and, where the holder subscribes, the date of their last revalidation." primary={["/verify", "Verify a certificate"]} secondary={["/directory", "Search the directory"]} />
+  <ClosingCta eyebrow="For employers" title="Check whether a certification is active." text="Enter a credential ID to see whether the holder is Active ALA Certified and the date it is valid until." primary={["/verify", "Verify a certificate"]} secondary={["/directory", "Search the directory"]} />
 </Base>

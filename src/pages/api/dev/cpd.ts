@@ -12,8 +12,8 @@ import { addMonths, DAY_MS } from "~/lib/server/time";
  * Test aid (never in production): exercise annual CPD and certification maintenance for the
  * signed-in user.
  *   ?action=pass&n=N         record N CPD units passed now (units not yet passed this period)
- *   ?action=end              move time forward to a day after the current period ends: the period,
- *                            and CPD passed within it, are shifted into the past; then the
+ *   ?action=end              move time forward to a day after the current period ends: the member's
+ *                            periods, CPD passes and issue date are shifted into the past; then the
  *                            certification state machine runs (renew or lapse)
  *   ?action=membership&on=0  end (on=0) or start (on=1) a test membership
  *   ?action=run              run the certification state machine now
@@ -48,9 +48,12 @@ const handler: APIRoute = async ({ locals, url }) => {
     // The period ends one day before "now", so units passed in it stay inside it.
     const delta = ver.valid_until - t + DAY_MS;
     if (delta > 0) {
-      await run("UPDATE verifications SET valid_from = valid_from - ?, valid_until = valid_until - ?, updated_at = ? WHERE user_id = ?", delta, delta, t, u.id);
-      await run("UPDATE certification_periods SET starts_at = starts_at - ?, ends_at = ends_at - ? WHERE user_id = ? AND starts_at = ?", delta, delta, u.id, ver.valid_from);
-      await run("UPDATE cpd_completions SET completed_at = completed_at - ? WHERE user_id = ? AND completed_at >= ?", delta, u.id, ver.valid_from);
+      // "Time travel": everything dated for this member moves back by the same amount, so earlier
+      // periods and the units passed in them keep their relative positions.
+      await run("UPDATE verifications SET valid_from = valid_from - ?, valid_until = valid_until - ?, last_revalidated_at = last_revalidated_at - ?, updated_at = ? WHERE user_id = ?", delta, delta, delta, t, u.id);
+      await run("UPDATE certification_periods SET starts_at = starts_at - ?, ends_at = ends_at - ? WHERE user_id = ?", delta, delta, u.id);
+      await run("UPDATE cpd_completions SET completed_at = completed_at - ? WHERE user_id = ?", delta, u.id);
+      await run("UPDATE certificates SET issued_at = issued_at - ? WHERE user_id = ?", delta, u.id);
     }
     detail = { shiftedDays: Math.round(Math.max(0, delta) / DAY_MS), ...(await maintainCertification(u.id)) };
   } else if (action === "membership") {

@@ -4,6 +4,7 @@ import { consumeMagicLink, createSession, syncAdminRole } from "~/lib/server/aut
 import { first } from "~/lib/server/db";
 import { limitByIp, safeRedirect } from "~/lib/server/security";
 import { readBody } from "~/lib/web/http";
+import { claimFreeAttempt } from "~/lib/server/free-lesson";
 
 // GET shows a confirmation button so email link scanners cannot consume the token.
 const token = Astro.url.searchParams.get("token") ?? "";
@@ -15,7 +16,10 @@ if (Astro.request.method === "POST") {
   const u = await first<{ email: string }>("SELECT email FROM users WHERE id = ?", r.userId);
   if (u) await syncAdminRole(r.userId, u.email);
   await createSession(Astro.cookies, r.userId, Astro.request.headers.get("user-agent"));
-  return Astro.redirect(r.created ? "/dashboard?welcome=1" : safeRedirect(r.redirect, "/dashboard"));
+  // Attach any free-lesson attempt made anonymously in this browser to the account.
+  const claimed = await claimFreeAttempt(Astro.cookies, r.userId, Astro.locals.visitor);
+  const dest = safeRedirect(r.redirect, "/dashboard");
+  return Astro.redirect(r.created && !(claimed && dest.startsWith("/first-day")) ? "/dashboard?welcome=1" : dest);
 }
 ---
 <Base title="Confirm sign-in" noindex>

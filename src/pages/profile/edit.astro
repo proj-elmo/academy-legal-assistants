@@ -72,8 +72,8 @@ const pa = parseJson<string[]>(p.practice_areas_json, []);
 const sw = parseJson<string[]>(p.software_json, []);
 const join = (s: string) => parseJson<string[]>(s, []).join(", ");
 const upgradeHref = p.tier === "free" ? "/checkout/enrol" : "/membership/manage";
-const upgradeText = p.tier === "free" ? "Shown once you are ALA certified" : "Shown with Active Verification";
-const tierName = { free: "Free (unverified)", certified: "ALA certified", active: "Active verification" }[p.tier];
+const upgradeText = p.tier === "free" ? "Shown once you are ALA certified" : "Shown while Active ALA Certified";
+const tierName = { free: "Free (unverified)", certified: "ALA certified", active: "Active ALA Certified" }[p.tier];
 const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
 ---
 <App title="Directory profile">
@@ -96,7 +96,7 @@ const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
   )}
   {p.tier === "certified" && (
     <div class="notice pe-upgrade">
-      <p><strong>Stand out with Active Verification.</strong> Add the active verification badge, your revalidation date and priority placement in search. <a href="/membership/manage">See membership</a>.</p>
+      <p><strong>Stand out as Active ALA Certified.</strong> With a membership and annual CPD, add the active badge, your renewal date and priority placement in search. <a href="/membership/manage">See membership</a>.</p>
     </div>
   )}
   {error && <div class="notice notice-bad" role="alert">{error}</div>}
