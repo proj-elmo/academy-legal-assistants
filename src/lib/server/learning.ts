@@ -1,4 +1,5 @@
 import { srsNext } from "../engine/srs";
+import { activeSimulations } from "./overrides";
 import { all, batch, first, run } from "./db";
 import { addDaysToDay, dayDiff, londonDay, weekStart } from "./time";
 import { hashSeed, prng, shuffle } from "./crypto";
@@ -219,7 +220,7 @@ export async function pathState(userId: string | null, enrolled: boolean) {
       )
     : [];
   const simBest = userId ? await all<{ sim_id: string; best: number }>("SELECT sim_id, MAX(score) AS best FROM sim_attempts WHERE user_id = ? AND status = 'submitted' GROUP BY sim_id", userId) : [];
-  const sims = await simulations();
+  const sims = await activeSimulations();
   const foundationsDone = COURSE.foundationModules.every((m) => moduleById(m)?.lessons.every((l) => done.has(l)));
   const allAssessmentsPassed = MODULES.every((m) => assess.find((a) => a.ref === m.id)?.passed);
 

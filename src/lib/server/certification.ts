@@ -106,12 +106,14 @@ export function badgeSvg(kind: "certified" | "active", opts: { credential?: stri
 <circle cx="120" cy="120" r="118" fill="${field}" stroke="${ring}" stroke-width="3"/>${ticks}
 <circle cx="120" cy="120" r="98" fill="none" stroke="${ring}" stroke-width="1"/>
 <circle cx="120" cy="120" r="62" fill="none" stroke="${ring}" stroke-width="1.5"/>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="12.5" letter-spacing="3" fill="${ink}"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ACADEMY OF LEGAL ASSISTANTS</textPath></text>
+<text font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="1.6" fill="${ink}"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ACADEMY OF LEGAL ASSISTANTS</textPath></text>
 <text font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="${ring === "#14261F" && !active ? "#9A7A2E" : ink}"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">${label}</textPath></text>
-<g transform="translate(120 112)" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="square">
+<g transform="translate(120 100) scale(0.85)" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="square">
 <path d="M-26 22 V-4 A26 26 0 0 1 26 -4 V22"/><path d="M-15 22 V-2 A15 15 0 0 1 15 -2 V22"/><line x1="-34" y1="22" x2="34" y2="22"/><line x1="-30" y1="28" x2="30" y2="28"/></g>
-<text x="120" y="160" text-anchor="middle" font-family="Georgia, serif" font-size="15" fill="${ink}" letter-spacing="2">ACLA</text>
-${opts.year ? `<text x="120" y="176" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="8.5" fill="${ink}" letter-spacing="1.5">${active && opts.validUntil ? `VERIFIED TO ${opts.validUntil.toUpperCase()}` : opts.year}</text>` : ""}
+<text x="120" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="${ink}" letter-spacing="2">ACLA</text>
+${active && opts.validUntil
+  ? `<text x="120" y="157" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="6.5" fill="${ink}" letter-spacing="1.2">VERIFIED TO</text><text x="120" y="167" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
+  : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="8.5" fill="${ink}" letter-spacing="1.5">${opts.year}</text>` : ""}
 </svg>`;
 }
 

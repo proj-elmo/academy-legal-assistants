@@ -1,4 +1,5 @@
 ---
+import { activeSimulations } from "~/lib/server/overrides";
 import App from "~/layouts/App.astro";
 import "~/styles/sim.css";
 import { pageUser } from "~/lib/web/http";
@@ -12,7 +13,7 @@ if (u instanceof Response) return u;
 const st = await getMemberStatus(u.id);
 const p = await pathState(u.id, st.enrolled);
 const s = await getSettings();
-const all = await simulations();
+const all = await activeSimulations();
 const state = new Map(p.modules.flatMap((m) => m.sims.map((x) => [x.id, x])));
 const firmOrder = ["cardew-lindqvist", "halberd-row", "thewlis-corrigan", "quillfield-property", "quayle-ashworth", "tallis-okonjo"];
 const firms = [...FIRMS].sort((a, b) => (firmOrder.indexOf(a.id) + 99) % 99 - (firmOrder.indexOf(b.id) + 99) % 99);

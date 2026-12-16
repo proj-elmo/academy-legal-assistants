@@ -177,6 +177,7 @@ export function scoreSimulation(sim: Simulation, answers: Record<string, any>) {
 export async function startSim(userId: string, simId: string, fresh = false): Promise<SimAttemptRow> {
   const sim = await simulationById(simId);
   if (!sim) throw new Error("Unknown simulation");
+  if ((await (await import("./overrides")).disabledIds()).has(simId)) throw new Error("This simulation is temporarily unavailable");
   if (!fresh) {
     const open = await first<SimAttemptRow>("SELECT * FROM sim_attempts WHERE user_id = ? AND sim_id = ? AND status = 'in_progress' ORDER BY started_at DESC LIMIT 1", userId, simId);
     if (open) return open;

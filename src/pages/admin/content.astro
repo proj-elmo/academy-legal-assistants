@@ -169,7 +169,7 @@ const plain = (s: string) => { const t = s.replace(/[*_`#>\[\]]/g, ""); return t
 
   {tab === "simulations" && (
     <>
-      <p class="hint">Disabling records an override for the simulation id. Overrides are honoured wherever the simulation engine reads <span class="mono">content_overrides</span>.</p>
+      <p class="hint">A disabled simulation disappears from the library and pathway, cannot be started, and stops counting towards the certification requirement. Attempts already in progress can still be submitted.</p>
       <div class="ad-table-wrap"><table class="ad-table">
         <thead><tr><th>Id</th><th>Title</th><th>Module</th><th class="num">Diff.</th><th>Certification</th><th class="num">Minutes</th><th class="num">Tasks</th><th class="num">Submitted</th><th class="num">Avg score</th><th>Status</th></tr></thead>
         <tbody>

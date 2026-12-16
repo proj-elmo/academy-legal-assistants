@@ -264,7 +264,11 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
       const res = await fetch("https://api.resend.com/emails", {
         method: "POST",
         headers: { Authorization: `Bearer ${envv.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({ from: envv.EMAIL_FROM, to: [to], subject: r.subject, html: r.html, text: r.text }),
+        body: JSON.stringify({
+          from: envv.EMAIL_FROM, to: [to], subject: r.subject, html: r.html, text: r.text,
+          // RFC 8058 one-click unsubscribe for marketing/reminder mail.
+          ...(unsubscribeUrl ? { headers: { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),
+        }),
       });
       const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
       if (res.ok) {

@@ -113,7 +113,7 @@ export async function createEnrolmentCheckout(user: CheckoutUser, discountCode?:
     "payment_intent_data[metadata][kind]": "enrolment",
     "payment_intent_data[metadata][user_id]": user.id,
     success_url: appUrl("/checkout/success?session_id={CHECKOUT_SESSION_ID}"),
-    cancel_url: appUrl("/pricing?cancelled=1"),
+    cancel_url: appUrl("/checkout/cancel"),
   });
   return session.url as string;
 }
@@ -142,14 +142,14 @@ export async function createMembershipCheckout(user: CheckoutUser, plan: Plan): 
     "subscription_data[metadata][user_id]": user.id,
     "subscription_data[metadata][plan]": plan,
     success_url: appUrl("/checkout/success?session_id={CHECKOUT_SESSION_ID}"),
-    cancel_url: appUrl("/account/membership?cancelled=1"),
+    cancel_url: appUrl("/membership/manage?cancelled=1"),
   });
   return session.url as string;
 }
 
 export async function billingPortalUrl(user: CheckoutUser): Promise<string> {
-  if (paymentsMode() === "mock" || !user.stripe_customer_id) return "/account/membership";
-  const p = await stripe("POST", "/billing_portal/sessions", { customer: user.stripe_customer_id, return_url: appUrl("/account/membership") });
+  if (paymentsMode() === "mock" || !user.stripe_customer_id) return "/membership/manage";
+  const p = await stripe("POST", "/billing_portal/sessions", { customer: user.stripe_customer_id, return_url: appUrl("/membership/manage") });
   return p.url as string;
 }
 
