@@ -8,7 +8,7 @@ import { getMemberStatus } from "~/lib/server/status";
 import {
   billingPortalUrl, cancelSubscription, continuingMembership, createMembershipCheckout, includedMembership, instalmentState, paymentsMode, PRODUCT_NAMES,
 } from "~/lib/server/payments";
-import { revalidationHistory } from "~/lib/server/revalidation";
+import { periodHistory } from "~/lib/server/cpd";
 import { rateLimit } from "~/lib/server/security";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
 
@@ -43,7 +43,7 @@ if (Astro.request.method === "POST") {
   }
 }
 const st = await getMemberStatus(u.id);
-const [inc, cont, inst, history] = await Promise.all([includedMembership(u.id), continuingMembership(u.id), instalmentState(u.id), revalidationHistory(u.id).catch(() => [])]);
+const [inc, cont, inst, history] = await Promise.all([includedMembership(u.id), continuingMembership(u.id), instalmentState(u.id), periodHistory(u.id).catch(() => [])]);
 const now = Date.now();
 const includedActive = !!inc && inc.status === "active" && (inc.current_period_end ?? 0) > now;
 const includedEnded = !!inc && !includedActive;
@@ -165,8 +165,8 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
         <a class="btn btn-outline" href="/cpd">Go to your CPD dashboard</a>
         {history.length > 0 && (
           <>
-            <h3 class="h4 mt-2">Revalidation history</h3>
-            <ul class="mem-history">{history.map((h) => <li>Revalidated {fmtDate(h.completed_at)} — verified until {fmtDate(h.valid_until)}</li>)}</ul>
+            <h3 class="h4 mt-2">Certification periods</h3>
+            <ul class="mem-history">{history.map((h) => <li>{fmtDate(h.starts_at)} – {fmtDate(h.ends_at)}: {h.outcome === "renewed" ? "renewed" : h.outcome === "lapsed" ? "lapsed" : "current"}{h.reason === "reinstated" ? " (reinstated)" : ""} · {h.cpd_completed} CPD unit{h.cpd_completed === 1 ? "" : "s"}</li>)}</ul>
           </>
         )}
       </section>

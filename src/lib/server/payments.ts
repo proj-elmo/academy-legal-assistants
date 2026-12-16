@@ -367,18 +367,14 @@ export async function fulfilEnrolment(o: {
   }, o.userId);
 }
 
-/** Start the annual verification clock when a certified member first subscribes. */
+/**
+ * Membership changed: let the CPD engine make sure the certification period exists and apply any
+ * renewal or reinstatement that is now due (e.g. a lapsed holder with enough CPD rejoins).
+ */
 async function initialiseVerification(userId: string) {
-  const st = await getMemberStatus(userId);
-  if (!st.certificate || st.verificationValid) return st;
-  const twelve = addMonths(st.certificate.issued_at, 12);
-  if (twelve > Date.now()) {
-    const t = Date.now();
-    await run(
-      "INSERT INTO verifications (user_id, valid_from, valid_until, last_revalidated_at, updated_at) VALUES (?, ?, ?, ?, ?) ON CONFLICT(user_id) DO UPDATE SET valid_from = excluded.valid_from, valid_until = excluded.valid_until, last_revalidated_at = excluded.last_revalidated_at, updated_at = excluded.updated_at",
-      userId, st.certificate.issued_at, twelve, st.certificate.issued_at, t,
-    );
-  }
+  const { ensurePeriod, maintainCertification } = await import("./cpd");
+  await ensurePeriod(userId);
+  await maintainCertification(userId);
   return getMemberStatus(userId);
 }
 

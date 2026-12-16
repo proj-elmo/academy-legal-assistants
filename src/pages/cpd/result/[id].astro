@@ -73,7 +73,7 @@ const R = 34, C = 2 * Math.PI * R;
       ) : report.passed ? (
         <div class="notice notice-ok">Passed.</div>
       ) : (
-        <div class="notice notice-warn">Read the explanations below, revisit the unit, then retake the assessment. A new set of questions is drawn each time.</div>
+        <div class="notice notice-warn">Correct answers and explanations are shown once you pass, so a retake still tests your understanding. Revisit the sections on the competencies below, then retake the assessment: a new set of questions is drawn each time.</div>
       )}
       <div class="btn-row">
         <a class="btn" href="/cpd">CPD dashboard</a>
@@ -119,9 +119,9 @@ const R = 34, C = 2 * Math.PI * R;
                 <dl class="as-rq-dl">
                   <dt>Your answer</dt>
                   <dd>{given.length ? (q.format === "order" ? <ol>{given.map((g) => <li>{g}</li>)}</ol> : <ul>{given.map((g) => <li>{g}</li>)}</ul>) : <em class="muted">Not answered</em>}</dd>
-                  {!q.correct && <><dt>Correct answer</dt><dd>{q.format === "order" ? <ol>{ans.map((g) => <li>{g}</li>)}</ol> : q.format === "fill" ? <span>{ans[0]}</span> : <ul>{ans.map((g) => <li>{g}</li>)}</ul>}</dd></>}
+                  {!q.correct && report.passed && <><dt>Correct answer</dt><dd>{q.format === "order" ? <ol>{ans.map((g) => <li>{g}</li>)}</ol> : q.format === "fill" ? <span>{ans[0]}</span> : <ul>{ans.map((g) => <li>{g}</li>)}</ul>}</dd></>}
                 </dl>
-                <div class="as-rq-why"><p class="as-rq-why-h">Explanation</p><div set:html={md(q.explanation)} /></div>
+                {report.passed && <div class="as-rq-why"><p class="as-rq-why-h">Explanation</p><div set:html={md(q.explanation)} /></div>}
               </li>
             );
           })}
