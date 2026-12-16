@@ -14,11 +14,12 @@ The work was organised as parallel workstreams, each with its own folders and co
 | Engines | Deterministic scoring, SRS, mastery, path locking, assessment drawing and marking, simulation materialisation | `src/lib/engine/*`, `learning.ts`, `assessment.ts`, `simulation.ts` |
 | Content (20 modules) | Lessons, questions, flashcards, daily items, diagrams, activities | `docs/CONTENT_SCHEMA.md` and the validator |
 | Simulations (6 firms) | Firm files and 42 simulations, 6 of them for certification | `docs/SIMULATION_SCHEMA.md` and the validator |
-| Revalidation and resources | 176-question revalidation bank, 41 resources | Validator |
+| CPD and resources | 60 CPD units (773 questions), 41 resources | Validator |
+| Free lesson | "Your First Day at a Law Firm" | Unit and e2e tests |
 | Public site | Marketing, legal and informational pages | `Base.astro` and the design system |
 | Learner app | Pathway, lesson player and interactive runtime, dashboard, engagement features | `App.astro` and the APIs |
 | Assessment and simulation UI | Paper runner, exam, results, simulation workspace | Server engines |
-| Professional and commerce | Directory, profiles, enquiries, certificates, verification, checkout, membership, revalidation | Server engines |
+| Professional and commerce | Directory, profiles, enquiries, certificates, verification, checkout, instalments, membership, CPD, funnel | Server engines |
 | Operations | Admin dashboard, exports, health | Admin APIs |
 | Quality | Validator, unit and content-integrity tests, Playwright journeys, screenshots | `docs/TESTING.md` |
 
@@ -37,7 +38,7 @@ The work was organised as parallel workstreams, each with its own folders and co
 2. **Qualified human review of content.** All content was drafted and checked automatically, then cross-checked against official sources where noted. It has **not** been reviewed by an independent legal professional. Work through `docs/CONTENT_REVIEW_NOTES.md` first, especially time limits, form numbers and the 2025–2026 legislative changes.
 3. **Approve infrastructure and payment accounts:** the Cloudflare plan, the Resend domain, Stripe test mode and then live mode.
 4. **Set `ADMIN_EMAILS`** to real operator addresses.
-5. **Choose the pricing and policy defaults** you want at launch (all editable in the admin): pass marks, exam length, cooldown and retake policy, revalidation window, and directory entitlements.
+5. **Choose the pricing and policy defaults** you want at launch (all editable in the admin): pass marks, exam length, cooldown and retake policy, CPD units required and pass mark, and directory entitlements.
 6. **Trade mark and name checks** for "Academy of Legal Assistants" and the emblem.
 
 ## Success measures (from first-party analytics)
@@ -46,5 +47,5 @@ The work was organised as parallel workstreams, each with its own folders and co
 - Lesson 1 started within 24 hours of enrolment.
 - Module 1 assessment pass rate.
 - Exam pass rate and the competency gaps it reveals.
-- Certification → Active Verification uptake, monthly churn and revalidation completion.
+- Certification → Active Verification uptake, monthly churn and CPD completion; free lesson to purchase conversion and instalment take-up.
 - Directory enquiries per certified and active profile.

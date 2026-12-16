@@ -34,7 +34,11 @@ This note compares the learning mechanics of well-known platforms, as they publi
 |---|---|
 | Free directory profile, muted and unverified | ✅ `profiles.tier = free`, `.prof-free` |
 | £149 certification, credential ID, PDF, verify page, badge, QR, LinkedIn, enhanced profile | ✅ |
-| £9.99/£99 Active Verification, badge, revalidation, history | ✅ |
+| £9.99/£99 membership, active badge, annual CPD (4 units a period), period history | ✅ |
+| Free lesson "Your First Day at a Law Firm" with claim on registration | ✅ |
+| ALA Certification / ALA Complete (upfront or 3 instalments, 12 months included) | ✅ |
+| Acquisition funnel analytics, consented follow-ups, abandoned-checkout recovery | ✅ |
+| 60-unit CPD library, CPD dashboard and record | ✅ |
 | Independent attributes, configurable pricing | ✅ `getMemberStatus`, `/admin/settings` |
 | 20 modules, at least 120 lessons, at least 1,000 questions, at least 40 simulations, at least 50 diagrams, at least 30 resources, at least 30 achievements, 40–60 hours | ✅ see CONTENT_INVENTORY.md |
 | Final exam of about 100 questions with configurable pass mark, time, accommodations, report and retake | ✅ |
@@ -43,7 +47,7 @@ This note compares the learning mechanics of well-known platforms, as they publi
 | Adaptive learning (mastery, SRS, revision, difficulty matching) | ✅ |
 | Server-side marking, answers never exposed | ✅ |
 | Directory search and filters, entitlements, consent, enquiry routing, spam protection | ✅ |
-| Automated revalidation | ✅ cron |
+| Automated CPD periods, reminders, lapse and reinstatement | ✅ cron |
 | Distraction-free mode and resume | ✅ |
 | Rate limiting, bot protection, RBAC, audit, secure cookies | ✅ |
 | Stripe test mode, webhooks, idempotency, refunds, discounts, portal, reconciliation | ✅ |

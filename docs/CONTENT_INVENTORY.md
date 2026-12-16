@@ -21,7 +21,7 @@
 | Flashcards | 521 |
 | Daily challenge items | 176 |
 | Resources | 41 ✅ (target ≥ 30) |
-| Achievements | 45 ✅ (target ≥ 30) |
+| Achievements | 55 ✅ (target ≥ 30) |
 | Estimated lesson time | 59.4 hours |
 | Estimated simulation time | 23.3 hours |
 
@@ -159,3 +159,16 @@ All firms, people, clients and matters are fictional. Domains use the reserved `
 - version-control-file-naming-guide
 - weekly-status-update-template
 - whos-who-legal-profession
+
+## CPD library
+
+| Category | Units | Questions | Minutes |
+|---|---|---|---|
+| Professional competencies | 9 | 117 | 276 |
+| Legal administration | 12 | 156 | 367 |
+| Practice areas | 12 | 156 | 396 |
+| Legal technology | 6 | 78 | 188 |
+| Confidentiality and privilege | 6 | 75 | 172 |
+| Compliance and risk | 9 | 113 | 280 |
+| Professional development | 6 | 78 | 180 |
+| **Total** | **60** | **773** | **1859** |

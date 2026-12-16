@@ -25,7 +25,17 @@ Status of the build against the master brief. "Done" means built, tested, and co
 - **Certification**
   - Credential ID, certificate PDF, public verification page, SVG badge with QR code, and a LinkedIn add-to-profile link.
   - Certification, subscription and verification validity are independent attributes.
-- **Active Verification**: monthly or annual subscription, annual revalidation with invite, reminder and expiry emails, and verification history.
+- **Free lesson** ("Your First Day at a Law Firm", `/first-day`)
+  - Anonymous, no sign-up: floor plan, inbox triage, letter check, branching phone call, knowledge check, XP, badges and a competency report.
+  - Marked server-side; anonymous progress is claimed into the account on registration.
+  - Ends with the free account offer, an illustrative certified-profile preview and the two products.
+- **Products and funnel**
+  - ALA Certification and ALA Complete (recommended). Complete is payable upfront or in three interest-free instalments and includes the first 12 months of membership and CPD from certification.
+  - Consented follow-ups, abandoned-checkout recovery and a first-party acquisition funnel (free lesson to purchase, instalment vs upfront, revenue per visitor) in Admin → Analytics.
+- **Annual CPD and active certification** (replaces revalidation)
+  - 60 original CPD units (773 questions) with interactive graphics, exercises, scenarios and auto-marked assessments; a gamified dashboard and a downloadable CPD record.
+  - Active ALA Certified status needs an active membership and 4 units in each annual period. Each unit counts once, in the period of its first pass.
+  - Automatic period renewal, 90/30/7-day reminders, a 3-day renewal-pending grace, lapse, badge expiry and instant reinstatement. The earned qualification is always kept separate from current active status.
 - **Directory**
   - Free, certified and active tiers with entitlements set in the admin.
   - Search and filters, and photo upload to R2.
@@ -50,11 +60,22 @@ Status of the build against the master brief. "Done" means built, tested, and co
 3. **Qualified human review of course content**, starting with `CONTENT_REVIEW_NOTES.md`. Content was AI-drafted and automatically checked, and must not be described publicly as independently reviewed until it has been.
 4. **Gill Sans Nova web licence.** Confirm the Monotype licence covers web embedding at the expected pageviews, or switch `--sans` to a free face.
 5. **Accounts and costs**:
-   - The Cloudflare plan: the bundle is about 2.35 MB gzipped, close to the 3 MB free limit.
+   - The Cloudflare plan: with the CPD library the app is close to the 3 MB free Worker limit, so production will likely need Workers Paid (about $5 a month). The preview stays on the free plan by splitting into two Workers.
    - The Resend domain and DNS.
    - Stripe test mode, then live mode. **Do not switch to live mode without approval.**
 6. **Settings**: `ADMIN_EMAILS`, the secrets in `.dev.vars.example` (`RESEND_API_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, `ANALYTICS_SALT`, `CRON_SECRET`) and the Turnstile keys (optional).
 7. **Trade mark checks** on the name and emblem.
+8. **Instalments and subscriptions**:
+   - The consumer credit position of three interest-free instalments, and the instalment wording in Terms and Refunds.
+   - Whether a refund after certifying revokes the certificate, and whether deleting an account cancels an outstanding instalment plan.
+   - DMCC Act subscription rules for the post-included £9.99/£99 membership (renewal notices, easy cancellation).
+   - Exercise the instalment flow with Stripe test clocks before launch.
+9. **Marketing and pricing copy**:
+   - PECR wording for the unticked marketing-consent box on registration.
+   - The comparison line on the pricing page (Certification plus a separately bought year of membership against ALA Complete). Keep it only if both prices are genuinely offered.
+   - Checkout pre-selects Certification unless the link asks for Complete: confirm, or default to Complete.
+   - Whether discount codes apply to both products.
+10. **CPD content review**: the 60 units were AI-drafted and automatically checked; see the "CPD library" section of `CONTENT_REVIEW_NOTES.md`. Because a unit counts only once, plan new units (`cpd-061` onwards) each year.
 
 ## Known limitations and possible follow-ups
 

@@ -600,3 +600,88 @@ Bring every earlier module together: apply one reliable method to any task, foll
 - **Litigation, tribunals and dispute support** (disputes) — Practice areas
 - **Corporate, commercial and property transactions** (transactions) — Practice areas
 - **Private client, family and personal practice areas** (personal) — Practice areas
+
+## Annual CPD library
+
+An internal Academy standard, not externally accredited. 60 units, 773 assessment questions, about 31.0 hours. Members need 4 units in each annual certification period; each unit counts once.
+
+### Professional competencies
+
+- `cpd-001` Managing a partner's priorities and workload (30 min)
+- `cpd-002` Telephone and reception standards (30 min)
+- `cpd-003` Writing clear, professional client emails (30 min)
+- `cpd-004` Taking accurate attendance notes (30 min)
+- `cpd-005` Handling difficult conversations with clients and callers (32 min)
+- `cpd-006` Working effectively with fee earners and supervisors (30 min)
+- `cpd-007` Accuracy and attention to detail: error-proofing your work (30 min)
+- `cpd-008` Coordinating meetings, completions and signings (32 min)
+- `cpd-009` Escalation: knowing when and how to raise a concern (32 min)
+
+### Legal administration
+
+- `cpd-010` Matter opening essentials (32 min)
+- `cpd-011` File management and records retention (30 min)
+- `cpd-012` Diary management and key dates (30 min)
+- `cpd-013` Time recording narratives that get paid (30 min)
+- `cpd-014` Billing cycles, work in progress and disbursements (30 min)
+- `cpd-015` Client money: what support staff must and must not do (30 min)
+- `cpd-016` Preparing court and hearing bundles (35 min)
+- `cpd-017` Document version control and comparison (30 min)
+- `cpd-018` Dictation, transcription and document production (30 min)
+- `cpd-019` Incoming post and correspondence handling (30 min)
+- `cpd-020` Matter closure and archiving (30 min)
+- `cpd-021` Undertakings: recognising and recording them (30 min)
+
+### Practice areas
+
+- `cpd-022` Residential conveyancing: the transaction timeline (35 min)
+- `cpd-023` Leasehold basics for conveyancing support (35 min)
+- `cpd-024` Wills and probate administration support (35 min)
+- `cpd-025` Lasting powers of attorney: preparation and registration (30 min)
+- `cpd-026` Employment tribunal claims: the support role (35 min)
+- `cpd-027` Civil litigation tracks and the support role (30 min)
+- `cpd-028` Family proceedings: administrative support with sensitivity (35 min)
+- `cpd-029` Immigration matters: document checklists and deadlines (30 min)
+- `cpd-030` Corporate transactions: data rooms and signing logistics (35 min)
+- `cpd-031` Commercial property: completion mechanics (32 min)
+- `cpd-032` Personal injury: pre-action protocol administration (33 min)
+- `cpd-033` Debt recovery: letters before claim and process (31 min)
+
+### Legal technology
+
+- `cpd-034` Getting more from your practice management system (30 min)
+- `cpd-035` Microsoft Word for legal documents: styles, numbering and cross-references (32 min)
+- `cpd-036` PDF and bundling tools: paginating, bookmarking and redacting (33 min)
+- `cpd-037` Electronic signatures: what to check (30 min)
+- `cpd-038` Secure collaboration and external sharing (31 min)
+- `cpd-039` Using legal technology and AI tools responsibly at work (32 min)
+
+### Confidentiality and privilege
+
+- `cpd-040` Confidentiality in everyday practice (32 min)
+- `cpd-041` Legal professional privilege for support staff (30 min)
+- `cpd-042` Misdirected emails and data incidents (30 min)
+- `cpd-043` Clean desk, screens and working in public spaces (25 min)
+- `cpd-044` Handling information requests from third parties (30 min)
+- `cpd-045` Confidentiality and social media (25 min)
+
+### Compliance and risk
+
+- `cpd-046` Client due diligence refresher (35 min)
+- `cpd-047` Spotting money laundering red flags (35 min)
+- `cpd-048` Payment diversion and email fraud (30 min)
+- `cpd-049` Conflicts of interest: the support role (30 min)
+- `cpd-050` Complaints handling and the Legal Ombudsman (30 min)
+- `cpd-051` UK GDPR: handling client personal data lawfully (30 min)
+- `cpd-052` Subject access requests: recognising and routing them (30 min)
+- `cpd-053` Financial sanctions screening awareness (30 min)
+- `cpd-054` Accessibility and reasonable adjustments in client service (30 min)
+
+### Professional development
+
+- `cpd-055` Building your professional reputation (30 min)
+- `cpd-056` Wellbeing and managing pressure in legal roles (30 min)
+- `cpd-057` Effective remote and hybrid working (30 min)
+- `cpd-058` Planning your career as a legal assistant (30 min)
+- `cpd-059` Professional ethics for support staff: the SRA principles in practice (30 min)
+- `cpd-060` Giving and receiving feedback (30 min)

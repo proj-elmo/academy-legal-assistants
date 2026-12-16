@@ -12,9 +12,9 @@ npm run test:e2e             # Playwright journeys against the dev server
 
 ## 1. Content validator — `scripts/validate-content.mjs`
 
-- Checks every module, lesson, question, flashcard, activity, diagram, simulation, revalidation item and resource against `docs/CONTENT_SCHEMA.md` and `docs/SIMULATION_SCHEMA.md`.
+- Checks every module, lesson, question, flashcard, activity, diagram, simulation, CPD unit, resource and the free lesson against `docs/CONTENT_SCHEMA.md` and `docs/SIMULATION_SCHEMA.md`.
 - Also checks: unique ids; that answer keys reference real options; competency and module cross-references; and the brief's minimums (modules, lessons, questions, simulations, diagrams, resources, achievements, hours).
-- Scope it with `node scripts/validate-content.mjs m05`, `sims`, `reval` or `resources`. `--strict` treats warnings as errors.
+- Scope it with `node scripts/validate-content.mjs m05`, `sims`, `reval`, `resources`, `cpd` or one unit such as `cpd-007`. `--strict` treats warnings as errors.
 - Current result: no errors.
 
 ## 2. Typecheck
@@ -27,6 +27,9 @@ npm run test:e2e             # Playwright journeys against the dev server
 |---|---|
 | `scoring.test.ts` | Deterministic marking for every question kind: single/multi choice, true/false, ordering, matching, cloze, numeric, email-compose rubric. Partial credit and pass thresholds. |
 | `srs-time-crypto.test.ts` | SM-2 scheduling (`srsNext`), London-day boundaries for streaks and daily items, token generation, hashing. |
+| `commerce.test.ts` | Instalment schedules (£179 in three: £59.68, £59.66, £59.66), enrolment quotes for both products (settings-driven, discounts before splitting), and Stripe Checkout parameters for upfront and instalment purchases. |
+| `cpd-period.test.ts` | Period arithmetic, counting (each unit counts once, in the period of its first pass), period-end decisions, the 3-day grace, reminders, reinstatement and the state summary. |
+| `free-lesson.test.ts` | Free-lesson marking and competency report; the public lesson payload carries no answers, explanations or feedback. |
 | `content.test.ts` | Registry integrity. **All 179 lesson activities and 188 simulation tasks are proven solvable**: the stored answer scores full marks through the same engine the server uses. |
 
 `cloudflare:workers` is stubbed (`tests/stubs/cloudflare-workers.ts`) so server modules import in Node.
@@ -54,6 +57,10 @@ The suite runs against `astro dev` with local D1/R2 (miniflare), `PAYMENTS_MODE=
   - Revision marking, a flashcard flip and grade, and one daily-challenge answer.
   - Admin changes the certification price, `/pricing` reflects it, and the price is reset.
   - Admin refunds a mock purchase, and it shows as refunded.
+
+- **`04-free-lesson`**: an anonymous visitor completes the whole first-day lesson, the page never contains answer keys, then registers and the attempt is claimed into the account with XP.
+- **`05-commerce-funnel`**: pricing shows both products; pricing reflects settings with the recommended package and instalment toggle; Certification upfront and Complete by instalments through mock checkout; a failed instalment blocks the exam; certifying starts the included membership; refunds cover every instalment paid; the acquisition funnel in Admin → Analytics.
+- **`06-cpd`**: the CPD dashboard, a unit and its assessment, a unit page that never contains the assessment bank, a pass recorded as 1 of 4, period renewal, lapse back to the earned qualification, reinstatement, and a locked library without membership.
 
 Notes:
 
