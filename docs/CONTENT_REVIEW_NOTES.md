@@ -213,3 +213,19 @@ All CPD units were drafted and checked automatically. None has been reviewed by 
 - cpd-058: the SQE requirements (degree or equivalent, SQE1/2, two years' QWE in up to four organisations, character and suitability). The unit states that Academy certificates do not count towards these routes.
 - cpd-059: the seven Principles are paraphrased; the public-interest precedence point; s.43 orders; Code for Firms duties; reserved activities.
 - cpd-055 and cpd-059: SRA Code 7.11 is paraphrased.
+
+### cpd-011 to cpd-020
+- New URLs to verify: CPR PD 39A, CPR Part 6, Solicitors Act 1974 on legislation.gov.uk.
+- cpd-011:
+  - The Code for Firms record-keeping duty is paraphrased (believed para 2.2).
+  - The MLR CDD record retention period is deliberately omitted (believed 5 years, reg 40).
+  - The Limitation Act is described only in general terms.
+- cpd-012:
+  - CPR 2.8 day-counting is described without figures.
+  - The claim that insurers "consistently identify missed dates" as a claims source is qualitative and unsourced. Soften it or source it.
+- cpd-014: the costs information duty is paraphrased (believed Code para 8.7).
+- cpd-015 and cpd-020: the SRA Accounts Rules 2019 principles are stated without rule numbers. The reconciliation frequency and residual-balance threshold are omitted.
+- cpd-016: PD 39A bundles are described generally. The e-bundle good practice is attributed to "published judicial guidance" without a citation.
+- cpd-018: the requirement for regulatory details on letterhead is stated vaguely. Confirm the governing provision.
+- cpd-019: deemed service and email service are described without CPR 6.26 figures. ICO breach reporting is described as "a short time limit" (72 hours is not stated).
+- cpd-020: closed matters "normally remain" searchable on conflict systems. This is practice, not a rule.
