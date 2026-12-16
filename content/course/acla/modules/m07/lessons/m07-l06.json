@@ -1,0 +1,144 @@
+{
+  "id": "m07-l06",
+  "module": "m07",
+  "number": 6,
+  "title": "Version control and bundles",
+  "summary": "How to keep track of drafts so that the right version is always used, and an introduction to preparing indexed, paginated paper and electronic bundles.",
+  "estimatedMinutes": 27,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Version number", "definition": "A number (v1, v2, v3) identifying each saved stage of a document, normally assigned by the document management system, so that each version can be found and compared." },
+    { "term": "Draft stamp", "definition": "A label in the header or footer, such as “Draft (3): 14 May 2026”, showing that the document is not final and which draft it is." },
+    { "term": "Bundle", "definition": "An organised, indexed and paginated collection of documents prepared for a hearing, a meeting, a client or the end of a transaction." },
+    { "term": "Continuous pagination", "definition": "Numbering every page of a bundle in one sequence from the first page to the last, so that any page can be found by a single number." },
+    { "term": "Electronic bundle (e-bundle)", "definition": "A bundle supplied as a PDF with computer-generated page numbers, bookmarks and a hyperlinked index, rather than on paper." }
+  ],
+  "sources": ["cpr-pd32", "judiciary-ebundles-guidance"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Two of the most common causes of serious document mistakes in law firms are **using the wrong version** and **losing track of what was sent**. A fee earner signs off v5, but v4 is printed for signature. A client's comments are typed into a draft that has already been superseded. A bundle goes to court with two pages missing and an index that no longer matches. None of these involve difficult law. All of them come from weak document control.\n\nThis lesson covers the professional habits of version control and gives an overview of bundles. Module 08 covers document management systems and naming conventions in depth, and Module 11 covers the specific court rules on bundles in litigation."
+    },
+    {
+      "type": "text",
+      "md": "### Versions: the basic rules\n\n1. **Never overwrite a version that has left the firm.** Once v3 has been sent to the client or the other side, it is a record of what they received. Further changes go into a new version (v4), so that v3 remains available for comparison and as evidence.\n2. **Save incoming documents separately.** When the other side returns a draft, save it as a new version or a new document. Never save it over your own.\n3. **Work on the latest version, and know which that is.** Before editing, check the DMS version list. Do not work from an attachment in your inbox, a copy on your desktop or a printout.\n4. **Label drafts.** Use a draft stamp in the header or footer, for example “Draft (3): 14 May 2026”, and remove or change it only when the fee earner confirms the document is final or an execution version.\n5. **Record what was sent.** The covering email or letter should identify the version, for example “I attach v4 of the agreement (clean) and a comparison against v2”.\n\nNote that a firm's **draft number** (Draft 3) and the **DMS version number** (v7) may not be the same. Internal saves may create DMS versions that never leave the firm. Follow your firm's convention for which number appears where."
+    },
+    {
+      "type": "diagram",
+      "id": "m07-g05",
+      "kind": "cycle",
+      "title": "The draft cycle",
+      "caption": "Each turn of a negotiation follows the same loop, and every outgoing and incoming draft is kept as its own version.",
+      "nodes": [
+        { "id": "n1", "label": "Open latest version", "detail": "Check the DMS version history and open the current version, not a copy from email or your desktop." },
+        { "id": "n2", "label": "Save new version", "detail": "Create a new version before making changes, so that the previous version, especially one already sent, is preserved." },
+        { "id": "n3", "label": "Edit and stamp draft", "detail": "Make the instructed changes with track changes on if required, and update the draft stamp and date." },
+        { "id": "n4", "label": "Compare and send", "detail": "Produce clean and compared copies against the version the recipient last had, and record in the covering email which version was sent." },
+        { "id": "n5", "label": "Save returned draft", "detail": "Save the other side's or client's draft as a new version or document, then compare it against the version you sent. The cycle starts again." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Firms use different draft-stamp wording and positions. Some put the stamp in the header, others in the footer with the DMS reference, and some add a watermark. Wording such as “Draft for discussion” or “Draft: subject to client review” is used by some firms on the fee earner's instruction. Outside a DMS, for example in shared folders, firms often require file names with a date in year-month-day order so files sort correctly, plus a description and version. Always follow your firm's convention."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m07-c06",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You sent v3 of a lease to the tenant's solicitors yesterday. Today the fee earner asks you to add the client's new comments. What should you do first?",
+        "options": [
+          { "id": "a", "text": "Open v3 and type the changes directly into it, since it is the latest version" },
+          { "id": "b", "text": "Create a new version (v4) from v3 and make the changes there" },
+          { "id": "c", "text": "Open the copy of v3 attached to yesterday's email and edit that" },
+          { "id": "d", "text": "Print v3, mark up the changes by hand and then retype the whole lease" }
+        ],
+        "answer": ["b"],
+        "explanation": "v3 has left the firm, so it must be preserved as a record of what the tenant's solicitors received and as the base for future comparisons. Saving a new version before editing protects it. Editing an email attachment creates an uncontrolled copy outside the DMS, and retyping introduces errors."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a10",
+        "kind": "classify",
+        "title": "Safe or risky version control?",
+        "instructions": "Decide whether each habit is safe practice or creates a version-control risk.",
+        "competency": "documents",
+        "categories": ["Safe practice", "Risky practice"],
+        "items": [
+          { "text": "Saving the other side's returned draft as a new version on the DMS", "category": "Safe practice", "why": "Incoming drafts must be kept separately so they can be compared against what you sent." },
+          { "text": "Editing the copy of a draft saved on your desktop because the DMS is slow", "category": "Risky practice", "why": "Desktop copies are uncontrolled. Colleagues cannot see them, and they can easily be confused with the real latest version." },
+          { "text": "Recording in the covering email which version and comparison you are sending", "category": "Safe practice", "why": "This creates a clear record of what each party received and when." },
+          { "text": "Overwriting v2 with the client's comments because v2 was “only sent to the client”", "category": "Risky practice", "why": "Any version that has left the firm, including to the client, should be preserved." },
+          { "text": "Leaving the draft stamp on until the fee earner confirms the document is final", "category": "Safe practice", "why": "Removing a draft stamp signals finality. That is the fee earner's call." },
+          { "text": "Naming a shared-folder file “Agreement FINAL final (2).docx”", "category": "Risky practice", "why": "Names like this make it impossible to tell which is current. Use a dated, versioned, descriptive name or the DMS." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Bundles: an overview\n\nA **bundle** is an organised set of documents assembled so that everyone using it can find the same page quickly. Bundles appear across legal practice:\n\n- **hearing and trial bundles** in litigation, which the court and all parties use;\n- **meeting bundles** for a client meeting or board meeting;\n- **completion bundles**, sometimes called “bibles”, compiled at the end of a transaction and containing the final signed documents;\n- **review bundles** of documents for a fee earner or counsel to read.\n\nWhatever the purpose, a good bundle has the same features: an **index**, **logical order** (often chronological within sections), **continuous pagination**, and clear **tabs or dividers** between sections. Everyone using it must have an **identical** copy, so that “page 147” means the same page to everyone."
+    },
+    {
+      "type": "text",
+      "md": "### Court bundles: the general picture\n\nCourt bundles are governed by rules and court-specific guides, and Module 11 deals with them in detail. As an overview, in civil trials the Practice Direction to CPR Part 32 sets out general requirements. Unless the court orders otherwise:\n\n- the **claimant** must file the trial bundle not more than 7 days and not less than 3 days before the start of the trial;\n- preparing and producing the bundle is the responsibility of the claimant's legal representative with conduct of the claim, **even where it is delegated**, which is often to a legal assistant or paralegal;\n- the bundle should be **paginated continuously** throughout and **indexed** with a description of each document and its page number;\n- where it exceeds 100 pages, **numbered dividers** should be placed between groups of documents;\n- the party filing it should supply **identical bundles** to the other parties.\n\nIndividual courts, specialist lists, tribunals and family proceedings have their own guides and often their own bundle requirements, and the judge may give specific directions. Always check the order and the applicable guide, and work to the fee earner's instructions. See [Practice Direction 32](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part32/pd_part32)."
+    },
+    {
+      "type": "text",
+      "md": "### Electronic bundles\n\nMost courts now expect or accept **electronic bundles**. The judiciary's *General guidance on electronic court bundles*, which applies to court hearings (not tribunals) unless a court's own guidance says otherwise, includes these points:\n\n- the bundle should be a **PDF**;\n- pages should be **numbered by computer-generated numbering**, starting at page 1 and running sequentially, so that the **bundle page number matches the PDF page number**;\n- all significant documents and sections should be **bookmarked**, with a short description and page number;\n- **index entries** should be **hyperlinked** to the documents they describe;\n- typed pages that are not electronic text should be **OCR**-processed so they can be searched;\n- landscape pages should read left to right, no page should be upside down, and the default view should be 100%;\n- the **file name** should include the case reference, a short case name and a description of the bundle.\n\nCheck the current guidance on judiciary.uk before you prepare a court e-bundle, because it is updated from time to time and courts may add their own requirements."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: late changes to a paginated bundle",
+      "md": "Adding a document in the middle of a paginated bundle after copies have been circulated renumbers every later page and makes the index and any page references in skeleton arguments wrong. If a late document must be added, ask the fee earner how they want it handled. Common approaches are adding it at the end of a section with sub-numbered pages (for example 147A) or issuing a fully replaced bundle with a clear note. The approach should be agreed, not improvised."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a11",
+        "kind": "sequence",
+        "title": "Building a bundle",
+        "instructions": "Put these steps for preparing a paginated electronic bundle into a sensible order.",
+        "competency": "documents",
+        "items": [
+          "Check the court order, the applicable guide and the fee earner's instructions for contents and deadline",
+          "Collect the final versions of each document to be included",
+          "Arrange documents into agreed sections and order, usually chronological within sections",
+          "Draft the index with document descriptions and dates",
+          "Combine into a single PDF and apply OCR where needed",
+          "Apply computer-generated page numbers so bundle pages match PDF pages",
+          "Add page numbers to the index, hyperlink entries and add bookmarks",
+          "Check every page, link and bookmark, then pass to the fee earner for approval before serving or filing"
+        ],
+        "feedback": "Start from the order and instructions, then collect and organise final documents. Paginate only once the contents are fixed, because page numbers drive the index, links and bookmarks. Check everything before the fee earner approves it for filing or service."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate early",
+      "md": "Tell the fee earner straight away if a document that should be in the bundle is missing, if the other side has not agreed the index by the date needed, or if you cannot meet the filing deadline. Bundle deadlines are set by rules and court orders. A problem raised two days early is manageable; one raised on the morning of filing may not be."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m07-f023", "m07-f024", "m07-f025", "m07-f026"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Never overwrite a version that has left the firm. Save incoming drafts separately and always work on the confirmed latest version.",
+        "Use draft stamps and record in covering emails exactly which version was sent.",
+        "A bundle needs an index, logical order, continuous pagination, clear dividers and identical copies for everyone.",
+        "In civil trials, PD 32 requires the claimant's representative to produce a continuously paginated, indexed bundle within a set window before trial, unless the court orders otherwise.",
+        "E-bundles should be PDFs with computer-generated pagination matching the PDF, bookmarks and a hyperlinked index. Check the current judiciary guidance and any court-specific rules."
+      ]
+    }
+  ]
+}

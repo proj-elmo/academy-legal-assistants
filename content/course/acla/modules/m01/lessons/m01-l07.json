@@ -1,0 +1,184 @@
+{
+  "id": "m01-l07",
+  "module": "m01",
+  "number": 7,
+  "title": "Supporting, not advising: the legal assistant's role and limits",
+  "summary": "What legal support professionals are responsible for, where the line between information and legal advice falls, how supervision works after Mazur, and when to escalate.",
+  "estimatedMinutes": 30,
+  "competency": "judgement",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Legal information", "definition": "Factual or procedural information, such as dates, what happens next in a process, or what a document is, that does not apply the law to the client's choices." },
+    { "term": "Legal advice", "definition": "Applying the law to a person's particular circumstances to tell them what their position is or what they should do." },
+    { "term": "Delegation", "definition": "An authorised lawyer giving a task to someone else to carry out on their behalf, while keeping responsibility for it." },
+    { "term": "Holding out", "definition": "Representing yourself, by words or conduct, as having a status or qualification you do not have, such as being a solicitor." },
+    { "term": "Escalation", "definition": "Promptly referring an issue to your supervising fee earner or the appropriate person because it needs their judgement or authority." }
+  ],
+  "sources": ["sra-standards-principles", "sra-code-solicitors", "sra-conducting-litigation", "judiciary-mazur-2026", "legislation-legal-services-act-2007"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Everything in this module leads to one practical question: **what may you, as a legal assistant, actually do?**\n\nThe answer has two parts. First, the law reserves certain activities to authorised persons (Lesson 4). Second, even for work that is not reserved, the firm and your supervising lawyer decide what you do, and the client is entitled to receive *legal advice* from someone qualified, insured and accountable to give it.\n\nThat gives you the working rule for this course and for your career: **legal support professionals support. They do not advise.** The rule protects clients, it protects the firm, and it protects you."
+    },
+    {
+      "type": "text",
+      "md": "### Information versus advice\n\nThe line between giving information and giving advice is not always obvious, so it helps to look at examples.\n\n**Legal information (usually fine within your role):**\n\n- \"Your completion date is Friday 12 June, as set out in the contract.\"\n- \"The court has listed the hearing for 10am on 3 March at the County Court at Leeds.\"\n- \"The form you have received is the other side's defence. Mr Akhtar will review it and contact you.\"\n- \"I can confirm we received your signed documents this morning.\"\n\n**Legal advice (for the fee earner):**\n\n- \"You should accept their offer.\"\n- \"You don't need to worry about that deadline.\"\n- \"If you move out now, you'll lose your claim to the house.\"\n- \"That clause is standard, so it's fine to sign.\"\n\nThe test is simple: **are you telling the client what the law means for them, or what they should do?** If so, stop. Take a clear note of the question and pass it to the fee earner, and tell the client when they can expect to hear back."
+    },
+    {
+      "type": "diagram",
+      "id": "m01-g07",
+      "kind": "matrix",
+      "title": "Task judgement grid: what to do with a task",
+      "caption": "Use this grid to decide how to handle a task. The more legal judgement a task needs and the more harm a mistake could do, the more it belongs with the fee earner. Click each quadrant example.",
+      "axes": { "x": ["Routine and factual", "Needs legal judgement"], "y": ["Lower impact if wrong", "Higher impact if wrong"] },
+      "nodes": [
+        { "id": "q1a", "label": "Filing a document to deadline", "group": "q1", "detail": "Routine, but with serious consequences if it goes wrong. Do it carefully, follow the checklist, get it checked where firm procedure requires, and confirm completion to the fee earner." },
+        { "id": "q1b", "label": "Sending completion funds details", "group": "q1", "detail": "A routine step with high fraud risk. Follow the firm's verification procedure exactly. Never change bank details on the strength of an email." },
+        { "id": "q2a", "label": "Client asks whether to settle", "group": "q2", "detail": "Pure legal advice with major consequences. Record the question and pass it to the fee earner immediately." },
+        { "id": "q2b", "label": "Court asks if client consents", "group": "q2", "detail": "Requires the client's instructions and a lawyer's judgement. Never answer on the client's behalf; escalate at once." },
+        { "id": "q3a", "label": "Booking a client meeting", "group": "q3", "detail": "Routine, low risk. Handle it yourself in line with firm procedure." },
+        { "id": "q3b", "label": "Confirming receipt of documents", "group": "q3", "detail": "Factual information. Confirm promptly and accurately." },
+        { "id": "q4a", "label": "First draft of a standard letter", "group": "q4", "detail": "Involves some judgement, but the fee earner will review it. Draft carefully from the firm's precedent and submit it for approval before it is sent." },
+        { "id": "q4b", "label": "Summarising a long document", "group": "q4", "detail": "Requires judgement about what matters. Do it if asked, flag anything uncertain, and let the fee earner draw the legal conclusions." }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l07-c1",
+        "competency": "judgement",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A client phones and says: \"The landlord has offered me £3,000 to leave by the end of the month. That's fair, isn't it?\" The fee earner is in a meeting. What is the best response?",
+        "options": [
+          { "id": "a", "text": "\"It sounds fair to me, but check with Ms Patel when she's free.\"" },
+          { "id": "b", "text": "\"I can't advise on that, but I'll pass your question and the details of the offer to Ms Patel now. Is there a deadline for responding, and when is a good time for her to call you?\"" },
+          { "id": "c", "text": "\"I'm not allowed to talk to you about your case. Please call back later.\"" },
+          { "id": "d", "text": "\"Most clients accept offers like that, so you probably should.\"" }
+        ],
+        "answer": ["b"],
+        "explanation": "Option b avoids advice, captures the information the fee earner needs (including any deadline) and gives the client a clear next step. Option a still gives an opinion on the merits; option d is plainly advice; option c is unhelpful and wrong, because you can and should help with information and logistics."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Supervision and delegation after Mazur\n\nIn 2025 the High Court decided, in *Mazur v Charles Russell Speechlys*, that unauthorised employees could *support* an authorised solicitor in conducting litigation but could not themselves conduct litigation, even under supervision. The decision caused great concern in the profession, because many firms relied on paralegals and other non-authorised staff (including CILEX members without litigation rights) to run parts of litigation files.\n\nOn 31 March 2026 the **Court of Appeal** allowed an appeal brought by CILEX (*CILEX and others v Mazur and others* [2026] EWCA Civ 369). In summary, the court held that:\n\n- an unauthorised person may lawfully perform tasks within the conduct of litigation **for and on behalf of an authorised individual**, such as a solicitor or appropriately authorised CILEX member;\n- the authorised individual is the person who *carries on* the litigation: they keep **direction, control and responsibility**, including responsibility under the professional principles;\n- delegation requires **proper management, supervision and control**. How close that supervision must be depends on the task. Some steps may need approval in advance; routine work may need less, such as regular meetings and sampling of work. The detail is a matter for the regulators.\n\nThe SRA and the Law Society have responded with statements and guidance, and firms have reviewed their supervision arrangements. The practical message for you is the same as ever: **work within the tasks delegated to you, follow your firm's supervision procedures and keep your fee earner informed.** Check your firm's current policy and the regulators' latest guidance, which may be updated."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Never hold yourself out",
+      "md": "Do not describe yourself, or let anyone describe you, as a solicitor or lawyer if you are not one. Sign emails with your own name and correct job title. If a client calls you \"my solicitor\", gently correct them: \"I'm Ms Okoro's legal assistant. She's the solicitor dealing with your case.\" Clients are entitled to know who is doing their work, and most firms tell them in the client care letter who is dealing with the matter and who supervises it."
+    },
+    {
+      "type": "text",
+      "md": "### What you *are* responsible for\n\nThe limits on advice do not make your role a small one. Legal support professionals are responsible for:\n\n- **Accuracy**: names, dates, figures, references and documents that are right first time.\n- **Confidentiality**: keeping client information secure and sharing it only as the matter requires.\n- **Timeliness**: diarising deadlines, chasing responses and raising risks early.\n- **Honesty**: never misleading anyone, including about mistakes. Report errors promptly; they can almost always be fixed if caught early.\n- **Professional communication**: courteous, clear and accurate contact with clients, courts, counsel and the other side.\n- **Escalation**: recognising when something needs a lawyer's judgement or authority, and passing it on quickly with the information needed.\n\nThe SRA Principles, which include acting with honesty and integrity, upholding public trust and acting in each client's best interests, apply to your firm and set the standard for the way you work. Module 4 covers conduct, confidentiality and the Codes in detail."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a helpful client, a tempting shortcut",
+      "scenario": "Callum Reid is a legal assistant in the private client team at Barrow & Quayle. Mrs Joan Whitfield, whose late husband's estate the firm is administering, calls. She says the probate application is \"just paperwork\" and asks Callum to fill in the form, sign it for the firm and send it off today, because \"the solicitor is too busy and you know what you're doing\".",
+      "steps": [
+        { "label": "Recognise the issue", "md": "Preparing the papers to found a grant of probate is a reserved probate activity. An authorised person must carry it on and approve the application. Callum may help prepare it only as delegated by and under the supervision of the fee earner." },
+        { "label": "Respond helpfully, without overstepping", "md": "Callum thanks Mrs Whitfield, explains that the solicitor must check and approve the application, and says he will tell the solicitor today that she would like it to go in as soon as possible." },
+        { "label": "Escalate with the facts", "md": "He emails the fee earner with a short note: what Mrs Whitfield asked for, why she is concerned about timing, and whether any information is still outstanding for the application." },
+        { "label": "Do the delegated work well", "md": "When the fee earner asks him to prepare a draft from the file, Callum does so carefully, flags two points where the information is unclear, and leaves the final checking, approval and submission to the fee earner." }
+      ],
+      "takeaway": "Being helpful does not mean taking a decision or responsibility that belongs to a lawyer. The client gets a faster, safer result when you escalate clearly and do your delegated part well."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m01-a08",
+        "kind": "branching",
+        "title": "The anxious caller",
+        "instructions": "You are Priya Sandhu, a legal assistant in an employment team. Respond to the caller. Choose the reply you think is best at each stage.",
+        "competency": "judgement",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Mr Daniel Osei (client)",
+            "text": "Hi, it's Daniel Osei. My employer has just sent me a settlement agreement and says I have to sign it by Friday or the offer's gone. Mr Lewis is my solicitor. Is it a good deal? Should I sign it?",
+            "choices": [
+              { "text": "\"I'm sorry, I can't advise on whether to sign. That's for Mr Lewis. Can you send me the agreement and the email setting the Friday deadline? I'll pass them to him straight away.\"", "next": "s2", "score": 2, "feedback": "You set the boundary politely and gathered what the fee earner needs, including the deadline." },
+              { "text": "\"Settlement agreements are usually fine. If the money looks right, I'd sign it.\"", "next": "s3", "score": 0, "feedback": "That is legal advice, and potentially harmful advice. Settlement agreements commonly involve giving up legal claims." },
+              { "text": "\"I can't talk about your case, sorry. You'll have to wait for Mr Lewis.\"", "next": "s2", "score": 1, "feedback": "You avoided advising, but you could have helped far more by collecting the agreement and the deadline and arranging a call back." }
+            ]
+          },
+          "s2": {
+            "speaker": "Mr Daniel Osei",
+            "text": "OK, I'll email it now. But can't you just tell me whether £8,000 is the going rate? I'm really worried.",
+            "choices": [
+              { "text": "\"I understand it's worrying. Mr Lewis is the right person to say whether the offer is reasonable for you. I'll mark your email as urgent because of the Friday deadline and ask him to call you today. What's the best number?\"", "next": "end-good", "score": 2, "feedback": "Empathetic, clear about who will advise, and practical about timing." },
+              { "text": "\"I've seen offers like that before, and £8,000 is about normal.\"", "next": "s3", "score": 0, "feedback": "Comparing his offer with others is still advice on its merits, and it could be wrong for his circumstances." }
+            ]
+          },
+          "s3": {
+            "speaker": "Mr Daniel Osei",
+            "text": "Great, that's what I hoped. I'll sign it and send it back tonight then.",
+            "choices": [
+              { "text": "\"Please hold on. I shouldn't have given a view. Please don't sign anything until Mr Lewis has reviewed it. I'll tell him now and ask him to call you today.\"", "next": "end-recover", "score": 1, "feedback": "Correcting a mistake immediately and honestly is the right thing to do, but the client has already heard an unqualified opinion." },
+              { "text": "\"Great, I'll let Mr Lewis know you've signed.\"", "next": "end-bad", "score": 0, "feedback": "The client may now give up legal rights on the strength of an assistant's opinion." }
+            ]
+          },
+          "end-good": { "text": "Outcome: Mr Lewis receives the agreement with a clear note of the Friday deadline and calls Mr Osei that afternoon. The client feels looked after, and he receives proper advice in time.", "end": true },
+          "end-recover": { "text": "Outcome: Mr Osei waits, and Mr Lewis advises him. You tell Mr Lewis what you said, and he thanks you for being honest. It is a useful lesson in where the line sits.", "end": true },
+          "end-bad": { "text": "Outcome: Mr Osei signs without advice and later discovers he has given up a claim worth far more. He complains, and the firm must deal with a serious service failure. Always pass questions about merits to the fee earner.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m01-a09",
+        "kind": "spot-error",
+        "title": "Spot the boundary problems in an email",
+        "instructions": "This draft email was written by a new legal assistant. Click each segment that oversteps the assistant's role or is otherwise inappropriate.",
+        "competency": "judgement",
+        "document": { "heading": "Draft email to client", "meta": "From: Ella Grant, Legal Assistant, Harcourt Ilves LLP. To: Mr Mohammed Rahman. Re: Your claim against Northfield Builders Ltd" },
+        "segments": [
+          { "text": "Dear Mr Rahman," },
+          { "text": "Thank you for your email this morning." },
+          { "text": "I am the solicitor handling your claim while Ms Kowalski is on leave.", "error": { "fix": "I am Ms Kowalski's legal assistant. While she is on leave this week, Mr Haddad (solicitor) is supervising your matter.", "why": "Ella is not a solicitor. Describing herself as one is holding out, which misleads the client and may be an offence." } },
+          { "text": "I can confirm that we received the defence from Northfield Builders Ltd yesterday." },
+          { "text": "I have read it and, in my view, their arguments are weak, so you should not consider any settlement.", "error": { "fix": "Mr Haddad will review the defence and contact you about it.", "why": "Assessing the merits and advising against settlement is legal advice for the fee earner." } },
+          { "text": "A copy is attached for your information." },
+          { "text": "The court has also sent a directions questionnaire, which I have completed and signed on your behalf to save time.", "error": { "fix": "The court has sent a directions questionnaire. Mr Haddad will go through it with you before it is completed.", "why": "Completing and signing court documents is part of conducting the litigation. It must be done as directed by the authorised person, with the client's instructions, never on the assistant's own initiative." } },
+          { "text": "Please let us know if your contact details have changed." },
+          { "text": "Mr Haddad will call you on Thursday afternoon to discuss next steps." },
+          { "text": "Don't worry about the deadline in the court letter; these are usually flexible.", "error": { "fix": "Mr Haddad will explain the deadline in the court's letter when he calls.", "why": "Court deadlines must never be downplayed. Whether a deadline can be extended is a legal judgement, and most court deadlines are not simply flexible." } },
+          { "text": "If you have any questions in the meantime, please call me on the number below." },
+          { "text": "Kind regards," },
+          { "text": "Ella Grant, Legal Assistant" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate immediately when",
+      "md": "- a client asks what they should do, whether they will win, or whether an offer or document is acceptable;\n- you receive a court order, deadline, hearing notice or anything time-critical;\n- you think a mistake has been made, including by you;\n- anyone asks you to do something that looks like a reserved activity without clear delegation and supervision;\n- something suggests fraud, money laundering, a conflict of interest or a data breach;\n- you are not sure. Asking is always the professional choice."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Delegation varies between firms",
+      "md": "Some firms let experienced paralegals run large parts of routine files with periodic file reviews; others require a fee earner to approve every outgoing letter. Following *Mazur*, many firms have written or revised policies on delegation and supervision. Ask to see your firm's policy, and work within it."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m01-f023", "m01-f024", "m01-f001"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Legal assistants give information and carry out delegated tasks. Legal advice (what the law means for the client and what they should do) comes from the fee earner.",
+        "The test: are you telling the client what the law means for them or what they should do? If so, record the question and escalate.",
+        "In CILEX v Mazur [2026] EWCA Civ 369 the Court of Appeal held that unauthorised staff may perform litigation tasks for and on behalf of an authorised individual who keeps direction, control and responsibility, with proper supervision.",
+        "Never hold yourself out as a solicitor or lawyer; use your correct title.",
+        "Your responsibilities (accuracy, confidentiality, timeliness, honesty, professional communication and escalation) are essential to the firm's service.",
+        "When unsure, escalate. It is always the professional choice."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "m09-l04",
+  "module": "m09",
+  "number": 4,
+  "title": "Prioritising work around deadlines",
+  "summary": "Using the urgent–important matrix, ranking deadlines by consequence, mapping dependencies and planning backwards from a deadline.",
+  "estimatedMinutes": 24,
+  "competency": "deadlines",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Urgent–important matrix", "definition": "A 2×2 grid that sorts tasks by how soon they are needed (urgency) and how much they matter (importance), often called the Eisenhower matrix." },
+    { "term": "Dependency", "definition": "A task or input that must be completed or received before another task can be done." },
+    { "term": "Backward planning", "definition": "Starting from a deadline and working back to set dates for each step that must happen before it." },
+    { "term": "Lead time", "definition": "The time needed between starting a task and finishing it, including waiting for other people." }
+  ],
+  "sources": ["sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal assistants rarely have one thing to do. A typical morning might bring a call from an anxious client, three fee earners asking for documents, a bundle to finish, post to log and a meeting to arrange. You cannot do everything at once, so you need a reliable way of deciding what comes first — and of explaining that decision to others.\n\nThe guiding principle in a law firm is simple: **critical legal deadlines come first**. A missed court deadline or limitation date can cause serious and sometimes irreversible harm to a client. Most other things, however noisy, can be rearranged. This lesson gives you tools for applying that principle in a busy day."
+    },
+    {
+      "type": "diagram",
+      "id": "m09-g04",
+      "kind": "matrix",
+      "title": "The urgent–important matrix in a law firm",
+      "caption": "Sort tasks by importance (consequence of not doing it) and urgency (how soon it is needed). Critical legal deadlines that are close sit in the 'do now' quadrant.",
+      "axes": { "x": ["Low urgency", "High urgency"], "y": ["Low importance", "High importance"] },
+      "nodes": [
+        { "id": "n1", "group": "q1", "label": "Important, not urgent: schedule", "detail": "Work that matters but is not due yet, such as starting a trial bundle due in three weeks or chasing a client for documents needed next month. Book time for it now, or it will become a crisis." },
+        { "id": "n2", "group": "q2", "label": "Urgent and important: do now", "detail": "Critical deadlines that are close: filing a document due at 4pm today, serving a notice due tomorrow, a client's completion today. These take priority over everything else." },
+        { "id": "n3", "group": "q3", "label": "Neither: defer or drop", "detail": "Low-value tasks with no time pressure, such as reorganising an old folder. Do them when time allows, or question whether they need doing at all." },
+        { "id": "n4", "group": "q4", "label": "Urgent, not important: limit", "detail": "Interruptions that feel pressing but have little consequence, such as a non-urgent internal request flagged 'ASAP'. Deal with them quickly, batch them, or agree a later time." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Importance is about consequences\n\nThe matrix only works if you judge importance honestly. In legal work, a useful test is: **what happens if this is not done on time?** Roughly in descending order of seriousness:\n\n1. **Deadlines set by law or the court** — limitation dates, court orders, procedural time limits, statutory filing dates. Missing them can end a claim, lead to sanctions or create liability for the firm.\n2. **Contractual deadlines** — completion dates, notice periods, option expiry dates. Missing them can cost the client money or rights.\n3. **Commitments to clients** — 'we will send you the draft by Friday'. Missing them damages trust and service.\n4. **Internal targets** — file reviews, admin tasks, reports. Important to the firm but usually adjustable.\n\nUrgency is about time: how soon must the task be **finished**, allowing for how long it takes? A task due in five days that needs four days of work is urgent today."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The loudest request is not always the most important",
+      "md": "A partner standing at your desk, or a client ringing for the third time, creates pressure that feels like urgency. Be courteous and take the request seriously, but measure it against the consequences of everything else on your list. If a senior colleague's request would push a critical deadline at risk, say so — politely and immediately."
+    },
+    {
+      "type": "text",
+      "md": "### Dependencies and lead times\n\nMany legal tasks cannot be finished by you alone. A bundle needs final documents from the other side; a witness statement needs the witness to read and sign it; an application needs the fee earner's approval before filing. These are **dependencies**, and they are where deadlines are usually lost.\n\nFor every significant deadline, ask:\n\n- What do I need from other people, and by when?\n- How long will each step take, including printing, checking and any courier or upload time?\n- Who must approve the final version, and are they available?\n- What is the cut-off for the method of delivery — a courier's last collection, a court's filing hours, an online system's working hours?\n\nThe answers give you a series of **intermediate dates**. Diarise them too, so you notice early when something is slipping."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: planning backwards from a bundle deadline",
+      "scenario": "Grace Liu supports Oliver Pemberton, a solicitor at Ashdown Rowe LLP. A court order requires the hearing bundle to be filed by **4pm on Friday 23 April 2027**. Today is Monday 12 April. Oliver says he must approve the index before the bundle is finalised and that he is in a two-day mediation on Wednesday 21 and Thursday 22 April.",
+      "steps": [
+        { "label": "Step 1", "md": "**Deadline:** filed by 4pm Friday 23 April. Grace sets a **target** of noon on Friday to leave margin for upload problems." },
+        { "label": "Step 2", "md": "**Approval dependency:** Oliver is unavailable on 21–22 April, so he must approve the index by close of business on **Tuesday 20 April**." },
+        { "label": "Step 3", "md": "**Documents from others:** the draft index must be sent to the other side for comments in good time. Grace proposes to Oliver that it goes by **Thursday 15 April**, asking for comments by Monday 19 April." },
+        { "label": "Step 4", "md": "**Grace's own work:** collating and paginating will take most of a day, so she blocks **Tuesday 13 and Wednesday 14 April** to prepare the draft index and collate documents." },
+        { "label": "Step 5", "md": "Grace diarises each intermediate date with reminders, and tells Oliver: 'To file by Friday 23rd, I need your sign-off on the index by Tuesday 20th because of your mediation.'" }
+      ],
+      "takeaway": "Working backwards exposes hidden constraints — here, the fee earner's unavailability — early enough to plan around them. Each intermediate date becomes its own mini-deadline."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m09-l04-c1",
+        "competency": "deadlines",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "You are planning backwards from a court filing deadline. Which of the following should you identify and diarise as intermediate dates? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "The date by which the fee earner must approve the final document" },
+          { "id": "b", "text": "The date by which you need documents or comments from other parties" },
+          { "id": "c", "text": "A target completion date before the legal deadline" },
+          { "id": "d", "text": "The date the matter is likely to be billed" },
+          { "id": "e", "text": "Any cut-off for the method of delivery or filing" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "Approval, inputs from others, a safety-margin target and delivery cut-offs are all dependencies that determine whether the deadline is met. The billing date is a finance matter and does not affect whether the filing deadline is achieved."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m09-a04",
+        "kind": "prioritise",
+        "title": "Monday morning triage",
+        "instructions": "Rank these tasks from the one you should deal with first to the one that can wait longest.",
+        "competency": "deadlines",
+        "context": "It is 9:05 on Monday. You support two fee earners in a litigation team. Your inbox and voicemail contain the following.",
+        "items": [
+          { "text": "A witness statement must be served on the other side by 4pm today. It is signed and ready but has not been sent.", "why": "A court-ordered deadline today, and the work is ready — complete it now and save proof of service." },
+          { "text": "The fee earner asks you to arrange urgent signature by a client of a document that must be filed at court tomorrow.", "why": "A court deadline tomorrow with a dependency on the client. Start it now so there is time to chase." },
+          { "text": "A client has left an anxious voicemail asking for an update on their case.", "why": "Important for service and wellbeing. Pass it to the fee earner or return the call promptly once critical tasks are moving." },
+          { "text": "A trial bundle is due in three weeks; documents from the client are still outstanding.", "why": "Important but not yet urgent. Chase the client today and diarise intermediate dates so it does not become a crisis." },
+          { "text": "A colleague asks you to update the team's shared contact list 'when you can'.", "why": "Low urgency and low consequence. Do it when the critical work is done." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Re-prioritising and negotiating\n\nPriorities change during the day: a new order arrives, a client calls with an emergency, a fee earner falls ill. Re-run your list whenever something significant changes.\n\nWhen two people both want something 'first', do not silently choose. Make the trade-off visible: 'I can finish the bundle index for Oliver by 11:00 or start your letters now — not both before 11:00. The bundle has a court deadline on Friday. Which would you like me to do first?' This protects you, respects both fee earners, and puts the decision with the people who are accountable for the matters.\n\nKeep a written task list, whether on paper, in the practice management system or in a task app. Tick items off, note when you are waiting for someone, and review the list at the start and end of each day."
+    },
+    {
+      "type": "text",
+      "md": "### Protecting time for important work\n\nThe 'important, not urgent' quadrant is where good assistants make the biggest difference. If nobody books time for it, it drifts until it becomes urgent — usually at the worst moment. Some practical habits:\n\n- **Block time in your own diary** for substantial tasks, such as two hours on Tuesday morning to collate a bundle, and treat it as a real appointment.\n- **Batch small interruptions.** Answer routine internal queries at set points in the day rather than the moment they arrive, unless they relate to a critical deadline.\n- **Start with the hardest critical task** while you are fresh and before the day's interruptions build up.\n- **Plan for absences.** Before you or a fee earner goes on leave, list the key dates falling during the absence and agree who will cover each one."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When two critical deadlines collide",
+      "md": "If two critical deadlines cannot both be met with the time and people available, tell the fee earners — or your supervisor or team leader — straight away. They may reallocate work, bring in a colleague or, where possible, seek an extension. Choosing which legal deadline to sacrifice is never a decision for you to make alone."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m09-f016", "m09-f017", "m09-f018"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Critical legal deadlines come first; judge importance by the consequences of not acting.",
+        "The urgent–important matrix sorts work into do now, schedule, limit and defer.",
+        "Urgency depends on how long a task takes, not only on when it is due.",
+        "Map dependencies and plan backwards, diarising intermediate dates and a target ahead of the legal deadline.",
+        "Make trade-offs visible and let fee earners decide between competing requests.",
+        "Escalate immediately if two critical deadlines cannot both be met."
+      ]
+    }
+  ]
+}

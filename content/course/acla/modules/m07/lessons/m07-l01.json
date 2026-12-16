@@ -1,0 +1,147 @@
+{
+  "id": "m07-l01",
+  "module": "m07",
+  "number": 1,
+  "title": "Document formatting and house style",
+  "summary": "How law firms keep documents consistent and reliable through house style, styles-based formatting, automatic numbering, defined terms, cross-references and document footers.",
+  "estimatedMinutes": 26,
+  "competency": "documents",
+  "preview": true,
+  "keyTerms": [
+    { "term": "House style", "definition": "A firm's agreed rules for how its documents look and read: fonts, spacing, numbering, date formats, headings, letterheads and wording conventions." },
+    { "term": "Style (paragraph style)", "definition": "A named, saved set of formatting applied to text in one step, so that every heading or clause at the same level looks identical and can be changed globally." },
+    { "term": "Multilevel numbering", "definition": "A linked numbering scheme in which clauses, sub-clauses and paragraphs (for example 1, 1.1, (a), (i)) are numbered automatically and renumber themselves when the document changes." },
+    { "term": "Defined term", "definition": "A word or phrase given a specific meaning in a document, usually capitalised, and then used consistently with that meaning throughout." },
+    { "term": "Cross-reference", "definition": "A reference in one part of a document to another numbered part, such as “subject to clause 7.2”. In professional practice it should be a live, automatically updating reference." },
+    { "term": "Document ID", "definition": "The reference a document management system gives a document, often printed in the footer with its version number." }
+  ],
+  "sources": ["sra-code-solicitors", "gov-uk-style-guide"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal documents are read closely, sometimes by people looking for a weakness. A clause that is numbered wrongly, a definition used in two different ways or a cross-reference to a clause that no longer exists can cause confusion, delay or, in the worst case, a dispute about what the parties agreed. Most of the work of producing a legal document is checking the content, but formatting matters too. Consistent formatting makes a document easier to read, check and change, and it tells the reader the firm is careful.\n\nThis lesson covers the professional practice of formatting legal documents: what house style is for, why firms insist on styles rather than manual formatting, how numbering schemes work, how defined terms and cross-references should be handled, and what goes in headers and footers. Module 17 covers the software features in detail. Here we focus on what a careful legal assistant does and why."
+    },
+    {
+      "type": "text",
+      "md": "### House style\n\nMost firms have a **house style**: a set of rules for how documents look and read. A typical house style guide covers:\n\n- the font, font size and line spacing for body text and headings;\n- the numbering scheme for agreements, letters and reports;\n- how dates are written (for example 3 March 2026, with no “rd” and no comma);\n- how the firm's name, references and contact details appear on letterhead;\n- conventions such as whether “clause” takes a capital letter, how schedules are labelled, and whether headings are bold or in capitals;\n- approved templates for letters, memos, attendance notes and common agreements.\n\nHouse style exists so that any document from the firm looks as though it came from one careful author, whoever typed it. It also saves time: if every agreement uses the same styles and numbering, anyone in the team can pick up a document and work on it without reformatting it first. When you join a firm, ask for the house style guide and the approved templates before you produce anything."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "House styles vary a great deal. One firm writes “clause 4.2”; another writes “Clause 4.2”. One uses Arial 11 with 1.5 line spacing; another uses a serif font with single spacing. Some firms number letters' paragraphs; others never do. There is no single correct house style. The professional skill is to follow **your firm's** style consistently, and to follow the **other side's** style when you are working on their draft, unless your fee earner tells you otherwise."
+    },
+    {
+      "type": "text",
+      "md": "### Styles, not manual formatting\n\nThere are two ways to make a heading bold, 12 point and numbered. You can select the text and apply each format by hand (**manual or direct formatting**), or you can apply a named **style** that already carries all of those settings.\n\nLaw firms strongly prefer styles because:\n\n- **Consistency.** Every Level 2 clause looks the same, because it uses the same style.\n- **Global change.** If the fee earner wants all headings in a different font, changing the style changes every heading at once.\n- **Numbering stability.** Automatic numbering is usually attached to styles. Manual formatting is a common cause of numbering that breaks or restarts unexpectedly.\n- **Navigation and tables of contents.** Heading styles feed the navigation pane and automatic contents pages.\n- **Clean collaboration.** When a document goes back and forth with another firm, styles survive better than a patchwork of manual formatting.\n\nA document built with manual formatting may look fine on screen but becomes fragile. Insert a clause and the numbers do not move. Paste in text from an email and it brings a different font with it. A good habit is to paste text **without its source formatting** and then apply the correct style."
+    },
+    {
+      "type": "text",
+      "md": "### Numbering schemes\n\nLegal agreements are divided into numbered clauses so that each provision can be referred to precisely. A common scheme, which many firms use with local variations, is:\n\n1. **Clause** — 1, 2, 3 (often with a bold heading)\n2. **Sub-clause** — 1.1, 1.2\n3. **Paragraph** — (a), (b), (c)\n4. **Sub-paragraph** — (i), (ii), (iii)\n5. **Further level** — (A), (B), (C)\n\nSchedules are usually numbered separately (Schedule 1, Schedule 2), and within a schedule the paragraphs are often called “paragraphs” rather than “clauses”. The numbering should be **automatic and multilevel**: each level is linked to the one above, so that inserting a new clause 3 turns the old clause 3 into clause 4, and its sub-clauses become 4.1 and 4.2 without anyone retyping them.\n\nTyped numbers (where someone has literally typed “4.2” at the start of a line) are a serious risk. They do not renumber, they do not work with cross-references, and they are easy to duplicate or skip."
+    },
+    {
+      "type": "diagram",
+      "id": "m07-g01",
+      "kind": "hierarchy",
+      "title": "A typical multilevel numbering scheme",
+      "caption": "Each level sits under the one above. Automatic numbering keeps the whole tree in step when clauses are added or deleted. Exact labels vary by house style.",
+      "nodes": [
+        { "id": "n1", "label": "Clause 4 Payment", "detail": "Level 1. The main clause, usually with a bold heading. It is referred to as “clause 4”." },
+        { "id": "n2", "label": "4.1 Sub-clause", "detail": "Level 2. A self-contained provision within clause 4, for example the obligation to pay the fee.", "parent": "n1" },
+        { "id": "n3", "label": "4.2 Sub-clause", "detail": "Level 2. A second provision within clause 4, for example when payment falls due.", "parent": "n1" },
+        { "id": "n4", "label": "4.2(a) Paragraph", "detail": "Level 3. A list item within clause 4.2, often introduced by words such as “within 30 days of:”.", "parent": "n3" },
+        { "id": "n5", "label": "4.2(b) Paragraph", "detail": "Level 3. The next list item. If a new paragraph is inserted before it, automatic numbering changes it to 4.2(c).", "parent": "n3" },
+        { "id": "n6", "label": "4.2(b)(i) Sub-paragraph", "detail": "Level 4. Lower-case roman numerals in brackets are commonly used for the fourth level.", "parent": "n5" }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m07-c01",
+        "competency": "documents",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "You insert a new clause between clauses 6 and 7 of a services agreement. Old clause 7 still shows as clause 7 and the new clause also shows as 7. What is the most likely cause?",
+        "options": [
+          { "id": "a", "text": "The document uses too many heading styles" },
+          { "id": "b", "text": "The clause numbers were typed manually rather than generated by automatic numbering" },
+          { "id": "c", "text": "The other side has locked the document" },
+          { "id": "d", "text": "Track changes is switched on" }
+        ],
+        "answer": ["b"],
+        "explanation": "Typed numbers do not renumber when clauses are inserted, so you get duplicates or gaps. Automatic multilevel numbering would have renumbered old clause 7 as clause 8. Track changes and heading styles do not stop renumbering, and a locked document would not let you insert a clause at all."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Defined terms\n\nAgreements save words and avoid ambiguity by **defining** terms. A definition gives a word or phrase a fixed meaning, and the document then uses that word, usually with a capital letter, every time it means that thing. Definitions appear in two main places:\n\n- a **definitions clause** near the start (“In this Agreement: **Completion Date** means 30 June 2026;”), usually in alphabetical order; or\n- **inline**, where the term first appears, often in bold and quotation marks inside brackets: Brightwater Holdings Limited (the “**Buyer**”).\n\nAs a legal assistant you are not deciding what a term should mean. That is drafting, and it belongs to the fee earner. Your role is to make sure defined terms are **handled consistently**:\n\n- the term is spelled and capitalised the same way every time (not “Buyer”, “buyer” and “Purchaser” in the same document);\n- a term is not defined twice with different meanings;\n- terms in the definitions clause are in alphabetical order, if that is house style;\n- every capitalised term used is actually defined somewhere, and every defined term is actually used.\n\nIf you find an inconsistency, point it out to the fee earner rather than changing it yourself. “buyer” in lower case might be deliberate, for example when it refers to buyers in general rather than the party."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Flag, do not fix, meaning",
+      "md": "If a defined term seems to be used with a different meaning in different places, or a capitalised term has no definition, **flag it to the fee earner** with a comment or a short note listing the clause numbers. Changing a defined term can change the legal effect of the document. Formatting and consistency are yours to check; meaning is the fee earner's decision."
+    },
+    {
+      "type": "text",
+      "md": "### Cross-references\n\nA **cross-reference** points the reader to another part of the document: “subject to clause 9.3”, “as set out in Schedule 2”. When clauses are added or deleted, typed cross-references go out of date. A reference to “clause 9.3” may now point to the wrong provision, which can change what the agreement means.\n\nGood practice is to use **live cross-references**: fields that link to the numbered paragraph and update when the numbering changes. Even with live cross-references you must check them. Fields may need refreshing before printing or converting to PDF, and a reference to a deleted clause may show an error message rather than a number. A standard final check is to **update all fields**, then search the document for error text and read each cross-reference to confirm it still points to the intended provision."
+    },
+    {
+      "type": "text",
+      "md": "### Headers, footers and document IDs\n\nHeaders and footers carry information that should appear on every page:\n\n- **page numbers**, often in the form “Page 3 of 12”, so the reader can tell if a page is missing;\n- a **draft label and date**, such as “Draft (2): 14 May 2026”, while the document is under negotiation;\n- the **document ID** from the firm's document management system (DMS), usually with a version number, for example “LON-4418201v3”;\n- sometimes the short title of the document or the party names.\n\nThe DMS reference lets anyone holding a printout or a PDF find the exact electronic version it came from. It is one of the simplest and most valuable controls in a law firm. If the footer says v3 and you are holding a printout that someone says is the latest, you can check it against the DMS in seconds. Module 08 covers document management systems in depth.\n\nCommon footer problems include a footer showing an **old document ID** because the document was copied from another matter, a different matter's client name left in the header, and a draft label left on a document that is about to be signed. Each of these goes on your final-check list."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: tidying a draft before it goes to the client",
+      "scenario": "Imani Clarke, a senior associate at Fennick & Ward LLP, asks you to “tidy up” a draft supply agreement for her client Orchard Valley Foods Ltd before she sends it at 4pm. It was built by copying an old agreement from another matter and adding clauses.",
+      "steps": [
+        { "label": "Step 1", "md": "You open the navigation pane and find that clauses 1–12 use heading styles but clauses 13–15 were typed with manual bold. You apply the correct clause styles so they join the automatic numbering." },
+        { "label": "Step 2", "md": "Clauses 13–15 now renumber correctly. You update all fields and search for cross-reference errors. Clause 11.2 refers to “clause 14”, which is now the confidentiality clause rather than the termination clause. You do not guess which was intended. You add a comment for Imani." },
+        { "label": "Step 3", "md": "You check the defined terms. “Products” is defined in clause 1, but clause 14 uses “Goods” throughout, apparently copied from the old agreement. You list the clause numbers in a short note to Imani." },
+        { "label": "Step 4", "md": "The footer shows a document ID and client name from the old matter. You replace it with the correct DMS reference and version for this document and confirm the draft label shows today's date." },
+        { "label": "Step 5", "md": "You send Imani a three-line email: what you fixed (styles, numbering, footer) and what needs her decision (the cross-reference in 11.2 and “Goods” versus “Products”)." }
+      ],
+      "takeaway": "You fix formatting and administrative errors yourself. You flag anything that could affect meaning, with precise clause references, so the fee earner can decide quickly."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: copying old documents",
+      "md": "Starting from an old document on another matter is fast but risky. It brings with it the other client's name in headers, old document IDs, comments and tracked changes from another negotiation, and clauses that do not fit. Wherever possible, start from the firm's approved template or precedent, which Lesson 3 covers."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a01",
+        "kind": "match",
+        "title": "Formatting vocabulary",
+        "instructions": "Match each formatting term with the description that best fits it.",
+        "competency": "documents",
+        "pairs": [
+          { "left": "House style", "right": "The firm's agreed rules for how its documents look and read" },
+          { "left": "Paragraph style", "right": "A named set of formatting applied in one step and changeable globally" },
+          { "left": "Multilevel numbering", "right": "Linked clause numbering such as 1, 1.1, (a), (i) that renumbers automatically" },
+          { "left": "Defined term", "right": "A capitalised word given a fixed meaning and used consistently throughout" },
+          { "left": "Live cross-reference", "right": "A field that points to a numbered clause and updates when numbering changes" },
+          { "left": "DMS footer reference", "right": "A document ID and version printed on each page to trace the electronic original" }
+        ],
+        "feedback": "These six concepts are the foundation of reliable legal documents. Styles and automatic numbering keep structure stable, live cross-references keep internal references accurate, and the DMS footer reference lets anyone trace a printout back to its exact version."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m07-f001", "m07-f002", "m07-f003", "m07-f004", "m07-f005", "m07-f006"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Follow your firm's house style consistently. Styles differ between firms and none is universally correct.",
+        "Use named styles rather than manual formatting so that documents are consistent, easy to change and number reliably.",
+        "Use automatic multilevel numbering. Never type clause numbers by hand.",
+        "Check that defined terms are used consistently, but escalate any question about meaning to the fee earner.",
+        "Use live cross-references, update fields and check every reference before a document goes out.",
+        "Headers and footers should show the correct page numbering, draft label and DMS reference for this matter and version."
+      ]
+    }
+  ]
+}

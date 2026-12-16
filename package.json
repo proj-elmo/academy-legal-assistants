@@ -1,16 +1,21 @@
 {
   "name": "academy-legal-assistants",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Academy of Legal Assistants — certification, learning and directory platform",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "validate:content": "node scripts/validate-content.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test --trace off",
+    "deploy": "astro build && cf deploy"
   },
   "repository": {
     "type": "git",
     "url": "git+https://github.com/proj-elmo/academy-legal-assistants.git"
   },
-  "keywords": [],
   "author": "",
   "license": "ISC",
   "bugs": {
@@ -34,5 +39,7 @@
     "typescript": "^5.9.3",
     "vitest": "^5.1.2",
     "wrangler": "^4.174.0"
-  }
+  },
+  "private": true,
+  "type": "module"
 }

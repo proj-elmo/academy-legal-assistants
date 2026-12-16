@@ -1,0 +1,129 @@
+{
+  "id": "m13-l03",
+  "module": "m13",
+  "number": 3,
+  "title": "Title: freehold, leasehold and reading the register",
+  "summary": "Understand tenure, registered and unregistered land, and the structure of HM Land Registry official copies so you can find and check title information accurately.",
+  "estimatedMinutes": 25,
+  "competency": "terminology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Freehold", "definition": "Ownership of the land and buildings on it for an unlimited period." },
+    { "term": "Leasehold", "definition": "Ownership of a property for a fixed term granted by a lease from the landlord, subject to the lease terms such as ground rent and service charge." },
+    { "term": "Title number", "definition": "The unique reference HM Land Registry gives to each registered title, for example a set of letters followed by numbers." },
+    { "term": "Official copies", "definition": "Copies of the register, title plan or documents issued by HM Land Registry that are admissible in evidence to the same extent as the originals." },
+    { "term": "Title plan", "definition": "The plan showing the general position of the boundaries of the registered land, usually edged in red." },
+    { "term": "Restriction", "definition": "An entry in the proprietorship register that limits how the owner can deal with the land, for example requiring a particular consent before a transfer is registered." }
+  ],
+  "sources": ["hmlr-guidance", "hmlr-search-property", "hmlr-oc1", "legislation-lra-2002"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Before anyone can advise a buyer, the fee earner must investigate **title**: proof that the seller owns what they are selling and a picture of the rights and burdens that come with it. Most of that evidence comes from HM Land Registry. As an assistant you will order official copies, check that the details on them match the rest of the file, and pull out key information for the fee earner. To do that well, you need to know how the register is laid out and what each part tells you."
+    },
+    {
+      "type": "text",
+      "md": "### Tenure: freehold and leasehold\n\n**Freehold** is ownership for an unlimited period. Most houses in England and Wales are freehold.\n\n**Leasehold** is ownership for a fixed term, granted by a **lease** from a landlord (the freeholder or a superior leaseholder). Most flats are leasehold, and some houses are too. A leaseholder usually pays **ground rent** and a **service charge**, and must comply with the lease covenants. The remaining length of the lease matters a great deal: lenders have minimum unexpired term requirements, and a short lease can be expensive to extend.\n\nLeasehold transactions involve extra documents, including the lease itself, the TA7, and management information from the landlord or managing agent. Leasehold law is also changing following the Leasehold and Freehold Reform Act 2024, with provisions being brought into force in stages, so check current guidance with the fee earner."
+    },
+    {
+      "type": "text",
+      "md": "### Registered and unregistered land\n\nMost land in England and Wales is now **registered** at HM Land Registry. For registered land, the register itself is the evidence of title, and each title has a **title number**. Under the Land Registration Act 2002, certain events, such as a sale of unregistered land, trigger **compulsory first registration**.\n\nSome land is still **unregistered**. Its title is proved by a bundle of **title deeds**, such as conveyances and mortgages going back to a good root of title. Unregistered titles take longer to investigate, and the original deeds must be kept safely because they are the only proof of ownership. If you find yourself handling a box of old deeds, record exactly what you hold and never let originals leave the firm without the fee earner's authority."
+    },
+    {
+      "type": "diagram",
+      "id": "m13-g02",
+      "kind": "hierarchy",
+      "title": "What official copies of a registered title contain",
+      "caption": "The official copy of the register is divided into three parts, A, B and C, and is accompanied by the title plan.",
+      "nodes": [
+        { "id": "root", "label": "Official copies of a title", "detail": "Issued by HM Land Registry, usually requested through the HM Land Registry portal or by form OC1. They show the register as at a stated date and time." },
+        { "id": "reg", "label": "The register", "parent": "root", "detail": "The written record of the title, identified by the title number and divided into the property, proprietorship and charges registers." },
+        { "id": "plan", "label": "Title plan", "parent": "root", "detail": "Shows the general extent of the land, usually edged in red. Boundaries shown are general boundaries, not precise legal boundaries." },
+        { "id": "a", "label": "A: Property register", "parent": "reg", "detail": "Describes the land and its tenure and refers to the title plan. It can include rights that benefit the land, such as easements, and, for leasehold titles, details of the lease." },
+        { "id": "b", "label": "B: Proprietorship register", "parent": "reg", "detail": "States the class of title, the name and address for service of the registered proprietor, sometimes the price paid, and any restrictions on dealing with the land." },
+        { "id": "c", "label": "C: Charges register", "parent": "reg", "detail": "Records burdens on the land, such as registered charges (mortgages), notices and restrictive covenants." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Reading each part\n\n**Section A, the property register**, tells you what the land is: its address, whether it is freehold or leasehold, and a reference to the title plan. It may note rights the property enjoys over neighbouring land, such as a right of way. For a leasehold title it identifies the lease by date, parties and term.\n\n**Section B, the proprietorship register**, tells you who owns it. Check the **names of the registered proprietors** against your client's identity documents and the contract. Look for **restrictions**: for example, a restriction requiring a certificate from a management company before a transfer can be registered, or the common form restriction indicating that the owners hold as tenants in common. Restrictions affect what documents will be needed to complete and register the transaction.\n\n**Section C, the charges register**, tells you what burdens the land. A **registered charge** is a mortgage. On a sale, every registered charge will normally need to be discharged on completion, so you will be looking for the lender's name and requesting a redemption statement. This section also records **restrictive covenants**, often by reference to an old conveyance, and **notices** of other interests."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: checking official copies for a sale",
+      "scenario": "You act for Graham and Lucy Pemberton on the sale of a freehold house. You download official copies through the HM Land Registry portal. Section B lists the proprietors as Graham Pemberton and Lucy Anne Harding. Section C shows two registered charges: one to a high-street bank and one to a second-charge lender. Section C also refers to restrictive covenants contained in a 1962 conveyance, a copy of which was not supplied.",
+      "steps": [
+        { "label": "Step 1", "md": "**Name discrepancy.** Lucy's surname differs from the register. You ask her for her marriage certificate or other evidence of the change of name, because the buyer's conveyancer and HM Land Registry will need to see the link." },
+        { "label": "Step 2", "md": "**Two charges.** You note both lenders and ask the clients for account numbers so redemption statements can be requested from each. You flag the second charge to the fee earner, because the sale proceeds must clear both." },
+        { "label": "Step 3", "md": "**Missing deed.** You order an official copy of the 1962 conveyance (form OC2 or through the portal) so the covenants can be included in the contract pack." },
+        { "label": "Step 4", "md": "You record all three points in a file note for the fee earner, Marcus Lindqvist, who will consider whether the covenants raise any issue for the sale." }
+      ],
+      "takeaway": "A careful read of the official copies at the start of a sale prevents late surprises: name changes, extra mortgages and missing documents are easy to fix early and very hard to fix on the eve of exchange."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: relying on stale official copies",
+      "md": "Official copies show the register at a specific date and time. If the copies on the file are several months old, the register may have changed, for example a new charge may have been registered. The buyer's conveyancer relies on the date of the official copies when carrying out the pre-completion search, so make sure copies are reasonably up to date and that the search is made against the correct title number. Your fee earner will tell you when fresh copies are needed."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m13-l03-c1",
+        "competency": "terminology",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "Which part of the register would you look at to find out whether the property is subject to a mortgage?",
+        "options": [
+          { "id": "a", "text": "The property register (Section A)" },
+          { "id": "b", "text": "The proprietorship register (Section B)" },
+          { "id": "c", "text": "The charges register (Section C)" },
+          { "id": "d", "text": "The title plan" }
+        ],
+        "answer": ["c"],
+        "explanation": "Registered charges (mortgages) appear in Section C, the charges register, along with notices and restrictive covenants. Section A describes the land and Section B records the owners, the class of title and any restrictions. The title plan shows the extent of the land but not financial burdens."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: HM Land Registry's public search",
+      "md": "Members of the public can obtain title registers and plans through HM Land Registry's **Search for land and property information** service on GOV.UK. Clients sometimes do this themselves and send you a copy. Conveyancers usually use the **HM Land Registry portal**, which links requests to a matter reference and to the firm's account. Check your firm's procedure and never rely on a screenshot or an informal copy in place of proper official copies."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ: who extracts title information",
+      "md": "In some firms the assistant prepares a short **title summary** for every new matter, listing the title number, tenure, proprietors, restrictions, charges and any documents referred to that need to be obtained. In others, the fee earner reads the official copies first and gives the assistant a list of follow-up tasks. Either way, your job is to record facts accurately and highlight discrepancies; deciding whether a covenant, restriction or easement is a problem for the client is legal analysis for the fee earner."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m13-a03",
+        "kind": "match",
+        "title": "Find it on the register",
+        "instructions": "Match each piece of information to where you would normally find it in the official copies.",
+        "competency": "terminology",
+        "pairs": [
+          { "left": "Names of the registered owners", "right": "Proprietorship register (Section B)" },
+          { "left": "A mortgage to a building society", "right": "Charges register (Section C)" },
+          { "left": "Description of the land and whether it is freehold or leasehold", "right": "Property register (Section A)" },
+          { "left": "The general extent of the land edged in red", "right": "Title plan" },
+          { "left": "A restriction requiring a management company certificate", "right": "Proprietorship register (Section B)" },
+          { "left": "Restrictive covenants in an old conveyance", "right": "Charges register (Section C)" }
+        ],
+        "feedback": "Section A describes the land, Section B records who owns it and any limits on their power to deal with it, and Section C records burdens such as mortgages and covenants. The title plan shows general boundaries only."
+      }
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Freehold is ownership for an unlimited period; leasehold is ownership for a fixed term under a lease, with extra documents and lender requirements.",
+        "Registered land is proved by the register and identified by a title number; unregistered land is proved by original title deeds that must be safeguarded.",
+        "Section A describes the property, Section B shows the owners, class of title and restrictions, and Section C shows charges, notices and covenants.",
+        "The title plan shows general boundaries only.",
+        "Check names, title numbers, charges and missing documents early and record discrepancies for the fee earner."
+      ]
+    }
+  ]
+}

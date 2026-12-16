@@ -1,0 +1,176 @@
+{
+  "id": "m04-l04",
+  "module": "m04",
+  "number": 4,
+  "title": "Professional boundaries and appropriate communication",
+  "summary": "Where the line sits between helpful information and legal advice, and how to handle gifts, social media, personal relationships and tone in your communications.",
+  "estimatedMinutes": 27,
+  "competency": "conduct",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Legal advice", "definition": "Advice applying the law to a client's particular circumstances or recommending what they should do. It is given by, or under the authority of, the supervising solicitor." },
+    { "term": "Legal information", "definition": "Factual or procedural information that does not involve judgement about a client's position, such as office hours or confirming a hearing date recorded on the file." },
+    { "term": "Professional boundary", "definition": "The limit of what is appropriate in a working relationship with clients and others, protecting both the client and the independence of the firm." },
+    { "term": "Gifts and hospitality register", "definition": "A record kept by many firms of gifts and hospitality offered to or received by staff." },
+    { "term": "Offensive communications", "definition": "Messages, posts or emails that are derogatory, harassing or plainly inappropriate. The SRA has issued a warning notice on this topic." }
+  ],
+  "sources": ["sra-standards-principles", "sra-code-solicitors", "sra-warning-offensive-communications", "sra-guidance-wills", "legislation-bribery-act-2010", "legislation-legal-services-act-2007"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Clients often see legal assistants as the friendly, reachable face of the firm. That is a strength. It also creates pressure: clients ask you what they should do, offer you thank-you gifts, send friend requests and occasionally blur the line between a professional and a personal relationship.\n\nProfessional boundaries protect the client, who is entitled to advice from a person qualified and accountable for giving it. They protect the firm's **independence** (Principle 3) and the client's **best interests** (Principle 7). And they protect you from being drawn into situations you are not authorised or insured to handle."
+    },
+    {
+      "type": "text",
+      "md": "### Information versus advice\n\nYou will constantly be asked questions. The skill is to tell the difference between information you can give and advice that must come from the fee earner.\n\n- **Information** is factual, procedural or already decided: 'Your completion date is recorded as 14 March', 'The hearing is listed at 10am', 'We have received the signed contract', 'Our office closes at 5.30pm'.\n- **Advice** applies the law or the solicitor's judgement to the client's situation, or recommends a course of action: 'You should accept that offer', 'You don't need to worry about that clause', 'You'll probably win', 'You could just stop paying the rent'.\n\nIt is easy to drift from one to the other, especially when trying to reassure someone. 'Don't worry, that's normal' can sound like comfort but may be heard as advice that a risk can be ignored. If a client could reasonably act on what you say as a judgement about their legal position, it is advice and it belongs with the solicitor."
+    },
+    {
+      "type": "diagram",
+      "id": "m04-g04",
+      "kind": "matrix",
+      "title": "Is this a question I can answer?",
+      "caption": "A thinking tool, not a rule. Top row questions call for judgement; the right-hand column is about this particular client's situation.",
+      "axes": { "x": ["General", "Specific to this client"], "y": ["Factual or procedural", "Evaluative or recommending"] },
+      "nodes": [
+        { "id": "n1", "group": "q1", "label": "General judgement", "detail": "'Is it usually worth making a claim like this?' Sounds general, but the client wants a view on their own position. Pass to the fee earner." },
+        { "id": "n2", "group": "q2", "label": "Legal advice", "detail": "'Should I sign this?', 'Will I win?' This is advice and must come from the supervising solicitor." },
+        { "id": "n3", "group": "q3", "label": "General information", "detail": "Office hours, how to send documents securely, what a firm-approved factsheet says. Usually fine to give." },
+        { "id": "n4", "group": "q4", "label": "File facts", "detail": "'When is my hearing?', 'Have you received my ID?' Usually fine if you check the file, are accurate and are authorised to deal with the client on the matter." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Be clear about your role\n\nClients do not always know who in the firm is a solicitor. Someone who has dealt with you for months may assume you are qualified, and may treat what you say accordingly. Introduce yourself with your correct title, use it in your email signature, and correct any misunderstanding politely ('I'm a legal assistant working with Mr Brennan, who is the solicitor responsible for your matter'). Never describe yourself as a lawyer or solicitor, and never let a client's assumption stand. Being clear about your role is part of not misleading clients, and it helps them understand why some questions must go to the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: phrases that hold the line",
+      "md": "- 'That's a really important question, and it needs Ms Adeyemi's view. I'll make sure she gets it today.'\n- 'I can tell you what's on the file, but I can't advise on what you should do. That has to come from your solicitor.'\n- 'I don't want to give you a half answer. Let me get the right person to call you.'\n\nThen actually pass the message on, with the client's question in their own words and any deadline they mention."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m04-a04",
+        "kind": "branching",
+        "title": "The client who wants a straight answer",
+        "instructions": "You are Ellis, a legal assistant in a litigation team. A client calls about a settlement offer. Choose your responses.",
+        "competency": "conduct",
+        "start": "s1",
+        "nodes": {
+          "s1": { "speaker": "Mrs Gloria Mensah (client)", "text": "The other side have offered £8,000 to settle. Mr Brennan's away until Thursday and they want an answer by Wednesday. You've seen the file. Should I take it?", "choices": [
+            { "text": "Honestly, I think it's a decent offer. I'd take it if I were you.", "next": "s2", "score": 0, "feedback": "This is legal advice on the client's case. You are not authorised to give it, and the client may rely on it." },
+            { "text": "I understand you need an answer quickly. I can't advise on the offer myself, but I can make sure a solicitor looks at it before Wednesday.", "next": "s3", "score": 2, "feedback": "Acknowledges the urgency, holds the boundary and commits to an action." },
+            { "text": "I'm not allowed to talk about that. You'll have to wait for Mr Brennan.", "next": "s4", "score": 1, "feedback": "You held the boundary, but ignoring a deadline that falls before his return does not serve the client's best interests." }
+          ] },
+          "s2": { "speaker": "Mrs Gloria Mensah (client)", "text": "Great, that's a relief. I'll tell them yes, then.", "choices": [
+            { "text": "Wait, sorry. I shouldn't have said that. Please don't act on it until a solicitor has spoken to you. I'll arrange that today.", "next": "s3", "score": 1, "feedback": "Correcting yourself quickly is the honest thing to do. You must also tell your supervisor what you said." },
+            { "text": "Yes, go ahead and let them know.", "next": "end-bad", "score": 0, "feedback": "The client is now acting on unauthorised advice. This must be reported to your supervisor immediately." }
+          ] },
+          "s3": { "speaker": "Mrs Gloria Mensah (client)", "text": "Thank you. Who will call me?", "choices": [
+            { "text": "I'll pass this to Mr Brennan's supervising partner now and ask them to call you by tomorrow. I'll note the Wednesday deadline on the file.", "next": "end-good", "score": 2, "feedback": "Specific, realistic and documented. Avoid promising an outcome or a time you cannot control." },
+            { "text": "Someone will get back to you at some point.", "next": "end-ok", "score": 1, "feedback": "Vague reassurance leaves the client anxious. Give a clear next step." }
+          ] },
+          "s4": { "speaker": "Mrs Gloria Mensah (client)", "text": "But they need an answer by Wednesday!", "choices": [
+            { "text": "Sorry, I understand. I'll get the offer and deadline to another solicitor in the team today so you're not left waiting.", "next": "end-good", "score": 2, "feedback": "Good recovery. Escalating within the team protects the deadline." },
+            { "text": "There's nothing I can do.", "next": "end-bad", "score": 0, "feedback": "There is always something you can do: escalate. A missed deadline could harm the client." }
+          ] },
+          "end-good": { "text": "The offer and deadline reach a solicitor the same day, who calls Mrs Mensah and advises her. The file shows exactly what happened.", "end": true },
+          "end-ok": { "text": "The message gets through, but the client was left uncertain. Clear next steps would have reduced her anxiety.", "end": true },
+          "end-bad": { "text": "The client has been left either relying on unauthorised advice or with no route to meet a deadline. Your supervisor must be told at once.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Gifts and hospitality\n\nGrateful clients sometimes offer gifts: a box of chocolates at Christmas, a bottle of wine at completion, occasionally something far more valuable. Small tokens are a normal part of working life, and most firms allow them within limits. Larger gifts raise real concerns.\n\n- A gift could create, or look like it creates, an **own interest** that affects the firm's independence and judgement.\n- A gift from a **vulnerable** or elderly client may be a sign that someone is taking unfair advantage of them (Code para 1.2 prohibits abusing your position by taking unfair advantage of clients or others).\n- A gift or hospitality from a third party, such as a supplier or the other side, may be an attempt to influence the firm. The Bribery Act 2010 makes offering and accepting bribes criminal offences, and firms have anti-bribery policies as a result.\n- Where a client wants to leave a significant gift in a will to someone at the firm, the SRA's wills guidance says the solicitor should be satisfied that the client has first taken independent legal advice, and that a refusal is likely to mean the firm should not act.\n\nThe practical rule: **declare every gift or hospitality offer in line with your firm's policy, and never accept cash.** If in doubt, ask before accepting."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Firms set their own value thresholds for gifts and hospitality, decide which must be recorded on a register and which need prior approval, and some ban gifts from clients altogether during a live matter. Do not assume the rule at your last employer applies."
+    },
+    {
+      "type": "text",
+      "md": "### Social media and personal relationships\n\nThe SRA's warning notice on offensive communications applies to communications made in the course of business **or outside work**, and to employees as well as solicitors. It warns against communications that are derogatory, harassing or plainly inappropriate, and says that not intending to cause offence is not a justification. Practical points:\n\n- Never post about clients, matters, court cases you are working on, or anything you learned at work, even without names.\n- Do not accept friend or follow requests from clients during a matter. Politely say that your firm's policy keeps professional contact to work channels.\n- Do not check in at a client's premises or a court building in a way that reveals who you are acting for.\n- Remember that if you can be identified as working at a firm, your posts reflect on it.\n\n**Personal relationships** with clients, opponents or witnesses can compromise independence and confidentiality. If you already know a client personally, or a relationship develops, tell your supervising solicitor so that the firm can decide whether you should continue to work on the matter."
+    },
+    {
+      "type": "text",
+      "md": "### Appropriate communication\n\nEvery communication you send represents the firm. Keep it courteous, accurate and professional, whoever you are writing to.\n\n- Be polite to the other side and their representatives, even when they are not. Hostile or sarcastic emails can be forwarded, quoted in court and reported to the SRA.\n- Never say anything you know or suspect to be untrue, and never overstate what the firm has done or will do. The Code prohibits misleading clients, the court or others (para 1.4).\n- Avoid humour, emojis and informality with clients and third parties unless your firm's style allows it.\n- Write as though the client, a judge and the SRA might all read it one day."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m04-a05",
+        "kind": "email-compose",
+        "title": "Responding to a gift offer",
+        "instructions": "Build a reply to a client who has offered you a gift. Choose the best option for each part.",
+        "competency": "communication",
+        "brief": "Mr Farhan Siddiqui, whose house purchase completed last week, emails you: 'You were brilliant throughout. I'd like to send you two tickets to the cup final as a thank you. Which address should I use?' Your firm's policy requires gifts above a modest value to be declined or approved in advance by a partner. Reply warmly without accepting.",
+        "parts": [
+          { "label": "Subject", "options": [
+            { "text": "Re: Thank you", "correct": true, "why": "Keeps the client's thread and is neutral." },
+            { "text": "Re: Tickets, address below!", "correct": false, "why": "Suggests acceptance before any approval." },
+            { "text": "GIFTS POLICY BREACH", "correct": false, "why": "Accusatory and alarming for a well-meaning client." }
+          ] },
+          { "label": "Opening", "options": [
+            { "text": "Dear Mr Siddiqui, thank you so much for your kind message. It was a pleasure to help with your purchase.", "correct": true, "why": "Warm, professional and acknowledges his gesture." },
+            { "text": "Hi Farhan! Wow, amazing!", "correct": false, "why": "Too informal and sounds like acceptance." },
+            { "text": "Dear Sir, we are unable to accept bribes.", "correct": false, "why": "Insulting and inaccurate: a thank-you gift is not a bribe." }
+          ] },
+          { "label": "Key content", "multi": true, "options": [
+            { "text": "Explain that the firm has a policy on gifts from clients, so you are not able to accept the tickets.", "correct": true, "why": "Honest and gives a clear reason without making him feel at fault." },
+            { "text": "Say that your kind words will be passed on to Ms Rahman, who supervised the matter.", "correct": true, "why": "Recognises the gesture in a way the firm welcomes." },
+            { "text": "Suggest he could send them to your home address instead so nobody needs to know.", "correct": false, "why": "Deliberately evading firm policy is dishonest and lacks integrity." },
+            { "text": "Mention that feedback through the firm's review process is always appreciated, if he would like to leave some.", "correct": true, "why": "An acceptable alternative way for him to say thank you, if your firm uses review requests." }
+          ] },
+          { "label": "Close", "options": [
+            { "text": "With best wishes for your new home, Kind regards, Lena Hart, Legal Assistant", "correct": true, "why": "Friendly, professional and correctly identifies your role." },
+            { "text": "Cheers, Lena x", "correct": false, "why": "Inappropriately informal for client correspondence." },
+            { "text": "Regards, Lena Hart, Solicitor", "correct": false, "why": "Misdescribing your role is misleading." }
+          ] }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m04-l04-c1",
+        "competency": "conduct",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "Which of these would amount to giving legal advice rather than information? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "'You don't need to worry about the break clause, it's standard.'" },
+          { "id": "b", "text": "'Our records show the lease was signed on 3 June.'" },
+          { "id": "c", "text": "'I'd reject their offer, you can get more.'" },
+          { "id": "d", "text": "'The hearing is listed for 10am on 12 May at the county court.'" },
+          { "id": "e", "text": "'You could just withhold the deposit until they fix it.'" }
+        ],
+        "answer": ["a", "c", "e"],
+        "explanation": "Options a, c and e apply judgement to the client's position or recommend action, which is advice for the solicitor. Options b and d are factual statements from the file and are information, provided they are accurate and you are authorised to deal with the client."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate when",
+      "md": "Tell your supervising solicitor if a client pushes repeatedly for advice, offers a gift above a token value, tries to contact you through personal channels, or if you have any personal connection with a client, opponent or witness on a matter you are working on."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m04-f012", "m04-f013", "m04-f014"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Information is factual and procedural; advice applies judgement to the client's position or recommends action, and must come from the solicitor.",
+        "Holding the boundary is not enough: pass the question on quickly, with any deadline.",
+        "Declare gifts and hospitality under firm policy, never accept cash, and be alert to gifts from vulnerable clients.",
+        "The SRA's offensive communications warning notice covers employees and conduct outside work, including social media.",
+        "Disclose personal connections to your supervisor, and write every communication as if a judge or the SRA might read it."
+      ]
+    }
+  ]
+}

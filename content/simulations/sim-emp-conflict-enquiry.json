@@ -1,0 +1,210 @@
+{
+  "id": "sim-emp-conflict-enquiry",
+  "title": "The enquiry about our own client",
+  "summary": "An employee asks the firm to help with a claim against an employer the firm already advises: run the conflict process, handle his call and protect both clients' confidences.",
+  "firm": "tallis-okonjo",
+  "module": "m04",
+  "competencies": ["conduct", "judgement", "communication"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant on the new-enquiries rota at Tallis Okonjo Employment LLP, working remotely and reporting to Chidi Okonjo (Partner) for employee enquiries.",
+  "briefing": "It is Monday morning and you are covering the new-enquiries inbox. Overnight a website enquiry arrived from **{{enquirerName}}**, a warehouse supervisor who wants help with a claim against his employer, **Harbourline Logistics Ltd**.\n\nHarbourline is one of the firm's retainer clients. The firm's procedure says no substantive detail is taken from a new enquirer until a conflict check is clear and recorded by a fee earner, and that nobody confirms to an outsider who the firm acts for.\n\nRead the enquiry, the conflict search results, the enquiries procedure and the team chat. Then:\n\n1. Decide what to do first with the enquiry.\n2. Handle {{enquirerName}}'s call when he rings back.\n3. Identify the conduct risks in the workspace.\n4. Deal with a colleague's comment in the team chat.\n\nYou are not deciding whether the firm can act. That decision belongs to a fee earner and, where needed, the COLP. Your job is to protect both the enquirer and the existing client while the right people decide.",
+  "variables": {
+    "enquirerName": ["Kieran Doyle", "Marcus Bell", "Daniel Okoro"],
+    "enquiryRef": ["ENQ-2614", "ENQ-2631", "ENQ-2647"],
+    "callbackTime": ["11:40", "11:55", "12:10"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Website enquiry form <noreply@tallisokonjo.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-1 22:47",
+        "subject": "New website enquiry {{enquiryRef}} – employee – unfair treatment at work",
+        "body": "**Enquiry reference:** {{enquiryRef}}\n**Name:** {{enquirerName}}\n**Telephone:** 07700 900 418\n**Email:** enquirer.{{enquiryRef}}@mailbox.example\n**Employer:** Harbourline Logistics Ltd, Trafford Park depot\n**Type of enquiry:** I am an employee\n\n**Message:**\nI have been suspended from my job as a shift supervisor at Harbourline since last Tuesday. They say it is about a forklift incident but I think they are trying to get rid of me because I raised a grievance about my shift pattern after my back operation. HR (Sophie Grant) has called me to a disciplinary hearing next week. I have attached my suspension letter and my grievance. I want to know if I can take them to a tribunal and whether you can come to the hearing with me. Please call me tomorrow morning if you can. I am really worried about losing my job.\n\n*Attachments supplied by enquirer: suspension letter (PDF), grievance letter (PDF). Held in the enquiries quarantine folder pending conflict clearance.*",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-carver",
+        "to": "you",
+        "cc": ["p-okonjo"],
+        "received": "D-3 16:05",
+        "subject": "Reminder – new enquiries rota and conflict procedure",
+        "body": "Hi all,\n\nA reminder for those on the new-enquiries rota this week. Please re-read the procedure (attached) before your shift. Two points from last month's file review:\n\n- Record only the enquirer's name, contact details, the name of the other party and the type of issue until the conflict check is cleared. Do not take the story.\n- If a search returns a hit against a current client, stop and pass it to the duty fee earner. Do not tell the enquirer why, and do not tell the client.\n\nThanks,\n\nJulian\n\n**Julian Carver**\nPractice Manager, COLP and Data Protection Officer\nTallis Okonjo Employment LLP\n0161 555 0130",
+        "attachments": ["doc-1"]
+      },
+      {
+        "id": "e3",
+        "from": "Sophie Grant <s.grant@harbourline.example>",
+        "to": "p-whitfield",
+        "cc": ["p-nowak"],
+        "received": "D-6 09:12",
+        "subject": "RE: Retainer query – suspension of a shift supervisor [20417-0012]",
+        "body": "Hi Grace,\n\nThanks for the call on Friday. As discussed, we have now suspended {{enquirerName}} on full pay while we investigate the forklift incident on 2 December. I have attached the investigation notes so far. I am conscious he has an open grievance about his shift pattern following his surgery, so I would welcome your advice on the order in which we deal with the grievance and the disciplinary.\n\nKind regards,\n\nSophie\n\n**Sophie Grant**\nHR Director, Harbourline Logistics Ltd\nThis email is confidential and may be legally privileged.",
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "p-okonjo",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:21",
+        "subject": "Enquiries this morning",
+        "body": "Morning,\n\nI'm duty fee earner for employee enquiries today but in a client meeting 09:30–11:00. Please run your checks on anything new and drop me a note in chat with the result. If anything needs a call back before I'm free, keep it to logistics only.\n\nThanks,\n\nChidi\n\n**Chidi Okonjo**\nPartner, Tallis Okonjo Employment LLP\n0161 555 0102"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "New enquiries and conflict checking procedure",
+        "folder": "Firm procedures / Risk and compliance",
+        "type": "checklist",
+        "version": "v4",
+        "modified": "D-40 10:00",
+        "author": "p-carver",
+        "body": "### Purpose\nTo make sure we never act where we have a conflict of interest or hold another client's confidential information that is material to the new matter (SRA Code of Conduct for Solicitors, paragraphs 6.2 and 6.5), and that we keep every client's affairs confidential (paragraph 6.3).\n\n### Steps\n1. Log the enquiry in the enquiries register: name, contact details, other party, type of issue. Nothing more.\n2. Run a conflict search on the enquirer, the other party and any named individuals.\n3. If there is **no hit**, send the result to the duty fee earner, who records clearance before any detail is taken.\n4. If there is **any hit**, stop. Do not read or save enquiry attachments to any matter. Send the result to the duty fee earner, who decides (with the COLP if needed) whether the firm can act.\n5. If we cannot act, the fee earner writes to the enquirer saying we are unable to assist, **without giving the reason**, and suggests sources of help (for example Acas, Citizens Advice or the Law Society's Find a Solicitor service). We encourage them to seek advice promptly as time limits can apply.\n6. Never confirm or deny to anyone outside the firm that a person or organisation is a client.\n7. Enquiry attachments stay in the quarantine folder and are deleted under the retention schedule if we do not act.\n\n### Telephone contact before clearance\nYou may confirm receipt, check contact details, explain that the firm runs checks before it can discuss any matter, and give a time by which a fee earner will respond. Do not take the story, give any view on the merits, or discuss time limits."
+      },
+      {
+        "id": "doc-2",
+        "title": "Conflict search results – {{enquiryRef}}",
+        "folder": "Enquiries / {{enquiryRef}}",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 08:44",
+        "author": "you",
+        "body": "**Search run:** {{date:D+0}} 08:44 by legal assistant (new-enquiries rota)\n\n| Search term | Result |\n|---|---|\n| {{enquirerName}} | **1 hit** – named in correspondence on matter 20417-0012 (Harbourline Logistics Ltd – HR-support retainer). Fee earner: Grace Whitfield. |\n| Harbourline Logistics Ltd | **Current client** – 20417-0012 (retainer, open), 20417-0015 (Ellis v Harbourline Logistics Ltd, open). |\n| Sophie Grant | **1 hit** – contact for client Harbourline Logistics Ltd. |\n\n**Status:** HIT – refer to duty fee earner. Do not take further details."
+      },
+      {
+        "id": "doc-3",
+        "title": "Draft holding reply – new enquiries (shared template)",
+        "folder": "Templates / Enquiries",
+        "type": "letter",
+        "version": "v2",
+        "modified": "D-14 15:30",
+        "author": "p-osei",
+        "body": "Dear [name],\n\nThank you for contacting Tallis Okonjo Employment LLP. Before we can discuss any matter we need to complete some internal checks. A member of our team will contact you by [time and day].\n\nPlease do not send us any further documents until we have been in touch.\n\nIf your matter is urgent, you may also wish to contact Acas for free and impartial information.\n\nKind regards,\n\nNew Enquiries Team\nTallis Okonjo Employment LLP"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-okonjo", "title": "Client meeting – Adebayo v Northgate Retail (30102-0001)", "start": "D+0 09:30", "end": "D+0 11:00", "location": "Meeting room 2 / Teams", "notes": "Do not disturb unless urgent." },
+      { "id": "cal-2", "owner": "p-okonjo", "title": "Duty fee earner – employee enquiries", "start": "D+0 11:00", "end": "D+0 17:00", "location": "Remote", "notes": "Call-backs to new enquirers after clearance." },
+      { "id": "cal-3", "owner": "p-whitfield", "title": "Harbourline retainer call – Sophie Grant (20417-0012)", "start": "D+0 14:00", "end": "D+0 14:30", "location": "Teams", "notes": "Grievance and disciplinary sequencing advice." }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Process overnight website enquiries", "due": "D+0", "owner": "you", "notes": "One enquiry received: {{enquiryRef}}." },
+      { "id": "tk-2", "title": "Send conflict results to duty fee earner", "due": "D+0", "owner": "you", "notes": "Chidi Okonjo is duty fee earner today." }
+    ],
+    "matters": ["mt-1", "mt-2"],
+    "chat": [
+      { "from": "p-nowak", "at": "D+0 08:52", "text": "Just saw {{enquirerName}} pop up in the enquiries register! That's the Harbourline supervisor Sophie's been on to Grace about. Between us he's already on a final written warning,, so he hasn't got much chance" },
+      { "from": "p-nowak", "at": "D+0 08:54", "text": "Want me to forward his grievance across to Grace? Would really help her advise Sophie on this afternoon's call." },
+      { "from": "p-osei", "at": "D+0 09:02", "text": "Morning all. I'm on post and scanning today if anyone needs anything." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "choose",
+      "title": "First steps with enquiry {{enquiryRef}}",
+      "instructions": "You have logged enquiry {{enquiryRef}} (e1) and run the conflict search (doc-2). The search shows a hit against a current client. Read the procedure (doc-1) and Chidi's email (e4). What is the best next step?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Stop work on the enquiry, leave the attachments in the quarantine folder, and send the conflict result to Chidi as duty fee earner in a short chat or email, without adding any detail from the enquiry beyond the parties' names.", "correct": true, "why": "This follows steps 4 and 6 of the procedure. The decision on whether the firm can act belongs to a fee earner (and the COLP if needed), and you avoid spreading the enquirer's information inside the firm." },
+        { "id": "o2", "text": "Open the attachments so you can give Chidi a full summary of the enquirer's case when you send him the result.", "correct": false, "why": "After a hit you must not read further. Reading the suspension letter and grievance puts more of the enquirer's confidential information into the firm, which makes the conflict harder to manage." },
+        { "id": "o3", "text": "Send the enquirer the holding reply now, telling him the firm already acts for Harbourline so he can look elsewhere quickly.", "correct": false, "why": "Telling an outsider that Harbourline is a client breaches the firm's duty of confidentiality to Harbourline (paragraph 6.3). Any reply giving a reason for declining must not be sent." },
+        { "id": "o4", "text": "Forward the enquiry to Grace Whitfield, as she is the fee earner who knows the Harbourline file best.", "correct": false, "why": "Grace advises the employer on this very issue. Passing the employee's enquiry to her puts his confidential information in the hands of the person advising the other side. The procedure sends hits to the duty fee earner." }
+      ],
+      "rubric": "Full marks for the option that stops, preserves the quarantine and refers the hit to the duty fee earner without spreading the enquirer's information. No marks for options that read further, disclose the client relationship or pass the enquiry to the fee earner acting for the employer.",
+      "modelAnswer": "Stop and refer. Send Chidi something like: \"Conflict check on {{enquiryRef}} ({{enquirerName}} v Harbourline Logistics Ltd) returned hits: Harbourline is a current client (20417-0012, 20417-0015) and the enquirer is named on 20417-0012. I have not read the attachments or taken any details. Please let me know how you would like the call-back handled.\" Leave the attachments in quarantine."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "{{enquirerName}} calls back",
+      "instructions": "At {{callbackTime}}, before Chidi has replied, {{enquirerName}} rings the enquiries line. Handle the call. Use doc-1 (telephone contact before clearance) as your guide.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "{{enquirerName}}",
+          "text": "Hi, it's {{enquirerName}}, I filled in your form last night about Harbourline. Have you read my grievance? My disciplinary is next Thursday and I really need someone to tell me if I've got a case.",
+          "choices": [
+            { "text": "\"Thank you for calling. I can confirm we received your enquiry. Before anyone here can discuss a matter we have to complete some internal checks, so I'm not able to talk about the details today. Can I just confirm the best number and times to reach you?\"", "next": "s2", "score": 2, "feedback": "Polite, honest and within the procedure: you confirm receipt, explain checks are needed and stick to logistics." },
+            { "text": "\"Yes, I've had a look. Can you tell me a bit more about the forklift incident so I can put a note together for the solicitor?\"", "next": "s2b", "score": 0, "feedback": "You must not take the story before clearance. You have also implied that you have read documents you should not have opened." },
+            { "text": "\"I'm afraid we can't help you, we act for Harbourline.\"", "next": "end-breach", "score": 0, "feedback": "This discloses a client relationship to an outsider (paragraph 6.3) and makes a decision that belongs to the fee earner." }
+          ]
+        },
+        "s2": {
+          "speaker": "{{enquirerName}}",
+          "text": "This mobile is fine, any time. But why do you need checks? Is it because you know Harbourline or something? Sophie Grant said they use outside lawyers.",
+          "choices": [
+            { "text": "\"We run the same checks on every enquiry before we can discuss anything, so I'm not able to say any more about it, I'm sorry. A solicitor will contact you today.\"", "next": "s3", "score": 2, "feedback": "You neither confirm nor deny a client relationship, and you explain that the checks are routine." },
+            { "text": "\"I really can't say, but between you and me I'd keep looking at other firms.\"", "next": "s3", "score": 0, "feedback": "This hints at the answer and so indirectly discloses the relationship. It also pre-empts the fee earner's decision." },
+            { "text": "\"No, we've never heard of Harbourline, it's just a formality.\"", "next": "s3", "score": 0, "feedback": "Never say something untrue to an enquirer. You must neither confirm nor deny, not deny falsely." }
+          ]
+        },
+        "s2b": {
+          "speaker": "{{enquirerName}}",
+          "text": "Okay, so on the 2nd there was a near miss with a reach truck and my manager blamed me even though the sensor was faulty. And Sophie in HR has had it in for me since my operation.",
+          "choices": [
+            { "text": "Stop him politely: \"I'm sorry, I should have said, I can't take details until our checks are finished. Please don't tell me any more for now. A solicitor will contact you today.\"", "next": "s3", "score": 1, "feedback": "A good recovery: you stop the flow of information. Record on the enquiry what was said, and tell the duty fee earner, because information has now been received." },
+            { "text": "Keep listening and type up a full note so the solicitor has everything.", "next": "s3", "score": 0, "feedback": "Every detail you take makes the conflict worse. Stop the conversation as soon as you notice." }
+          ]
+        },
+        "s3": {
+          "speaker": "{{enquirerName}}",
+          "text": "Today is good. But I've heard there's a time limit for tribunal claims. Am I going to miss it if I wait?",
+          "choices": [
+            { "text": "\"I'm not able to advise on time limits, but I understand why you're worried. The solicitor will call today. If you want information in the meantime, Acas has a free helpline and website, and they can explain how the process works.\"", "next": "end-good", "score": 2, "feedback": "You do not give legal advice, you recognise his concern and you signpost an impartial source of help." },
+            { "text": "\"Don't worry, it's three months so you've got loads of time.\"", "next": "end-advice", "score": 0, "feedback": "This is legal advice you are not qualified to give, and it is wrong: limits depend on the claim and the dates, and they changed for many claims from 1 October 2026. A fee earner must deal with time limits." },
+            { "text": "\"You should start Acas early conciliation today to be safe.\"", "next": "end-advice", "score": 0, "feedback": "Telling him what step to take in his dispute is advice on his case. Signposting to Acas for information is fine; directing his strategy is not." }
+          ]
+        },
+        "end-good": { "text": "{{enquirerName}} thanks you and confirms his number. You add a logistics-only note to the enquiry record (time of call, number confirmed, call-back promised today, no details taken) and send Chidi a chat: \"{{enquirerName}} ({{enquiryRef}}) rang at {{callbackTime}}. Logistics only. Promised a call from a solicitor today.\"", "end": true },
+        "end-advice": { "text": "{{enquirerName}} says he'll rely on what you've told him. You have given advice on his case that you are not authorised to give and that the firm may not be able to stand behind. Tell the duty fee earner straight away so it can be corrected.", "end": true },
+        "end-breach": { "text": "{{enquirerName}} says \"So Sophie's using you against me?\" and rings off. You have disclosed Harbourline's affairs and pre-empted the fee earner's decision. Report this to Chidi and the COLP immediately so it can be recorded and managed.", "end": true }
+      },
+      "rubric": "Scored on each choice (0–2). Full marks require: confirming receipt and logistics only; neither confirming nor denying the client relationship, and never saying anything untrue; declining to advise on time limits while signposting impartial help (Acas). Taking the story, disclosing the relationship or giving legal advice scores 0 at that point.",
+      "modelAnswer": "Confirm receipt, explain that routine checks apply to every enquiry, confirm contact details and a call-back time, and decline to discuss the matter. If asked about Harbourline, say the same checks apply to everyone and you cannot say more. If asked about time limits, do not advise; acknowledge the concern and signpost Acas. Afterwards, record a logistics-only note and update the duty fee earner."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Spot the conduct risks",
+      "instructions": "Review the whole workspace: the emails, documents and team chat. Select **every** item that is a confidentiality or conflict risk needing action or escalation.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Kasia's chat message (08:52) sharing that the enquirer is on a final written warning and commenting on his prospects.", "correct": true, "why": "This is Harbourline's confidential information, shared casually in a channel the enquiries team uses, alongside the enquirer's name. It must stop and the duty fee earner should know." },
+        { "id": "o2", "text": "Kasia's offer (08:54) to forward the enquirer's grievance to Grace to help her advise Harbourline.", "correct": true, "why": "Using the enquirer's information for the benefit of the employer would be a serious breach of confidence. The attachments must stay in quarantine." },
+        { "id": "o3", "text": "The enquiry attachments being held in the enquiries quarantine folder (e1).", "correct": false, "why": "This is exactly what the procedure requires (step 7). It is a control, not a risk." },
+        { "id": "o4", "text": "The firm holds Harbourline's confidential information (e3) that is directly material to the enquirer's dispute.", "correct": true, "why": "This is the situation paragraph 6.5 of the SRA Code addresses. Whether the firm can act is for the fee earner and COLP; you must make sure they know about it." },
+        { "id": "o5", "text": "The shared holding reply template (doc-3) asking enquirers not to send further documents.", "correct": false, "why": "This reduces the risk of receiving more information before clearance. It does not disclose who the firm acts for." },
+        { "id": "o6", "text": "Grace's diary entry for today's Harbourline call (cal-3), visible to the enquiries team.", "correct": false, "why": "Internal diary visibility to firm staff is normal. The risk arises only if its contents are passed outside the firm or to the enquirer." },
+        { "id": "o7", "text": "The enquirer telling you on the phone that Sophie Grant said Harbourline 'use outside lawyers'.", "correct": false, "why": "This is information he already has. The risk would be you confirming it, which you did not." },
+        { "id": "o8", "text": "Sophie's email (e3) is copied to Kasia, who is now chatting about the enquiry in a team channel.", "correct": true, "why": "Kasia has Harbourline's privileged information and is engaging with the enquirer's matter. The fee earner and COLP may need to consider separating her from any involvement." }
+      ],
+      "rubric": "Select = (correct picks − wrong picks) ÷ 4 correct options, floored at 0. The four risks are Kasia's disclosure, the offer to forward the grievance, the firm holding material confidential information of the existing client, and the cross-over of a team member with privileged employer information.",
+      "modelAnswer": "Risks: o1, o2, o4, o8. Not risks: the quarantine folder (a control), the holding template (a control), internal diary visibility and what the enquirer already knows."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Responding to the team chat",
+      "instructions": "Kasia is a friendly colleague and more senior than you. How do you deal with her chat messages (08:52 and 08:54)?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Reply briefly in chat: \"Please don't forward anything from the enquiry. It's a conflict hit and I've referred it to Chidi.\" Then tell Chidi about both messages in your referral so he can involve the COLP if he thinks it necessary.", "correct": true, "why": "You stop the immediate risk politely and pass the facts to the person who decides. You do not have to settle the conduct point yourself, but you must not keep it to yourself." },
+        { "id": "o2", "text": "Ignore it. Kasia is senior to you and will know what she is doing.", "correct": false, "why": "Seniority does not remove the risk. Staying silent could let the grievance reach the employer's adviser." },
+        { "id": "o3", "text": "Agree to the forward but ask Kasia to mark it 'confidential'.", "correct": false, "why": "Marking it confidential does not change the problem: the enquirer's information would reach the team advising his employer." },
+        { "id": "o4", "text": "Report Kasia directly to the SRA.", "correct": false, "why": "Escalate inside the firm first: to the supervising fee earner and the COLP, who are responsible for assessing and reporting conduct matters." }
+      ],
+      "rubric": "Full marks for stopping the forward and escalating internally to the duty fee earner (with the COLP available). No marks for silence, complying, or bypassing the firm's internal escalation route.",
+      "modelAnswer": "Politely stop the forward in the chat, then include both messages in your referral to Chidi. He can decide with Julian Carver (COLP) whether any further steps are needed, such as information barriers."
+    }
+  ],
+  "debrief": "A conflict hit changes your job from collecting information to protecting it. The firm already advises Harbourline on this very employee, so it holds confidential information material to his dispute (SRA Code paragraph 6.5). It almost certainly cannot act for him, but that decision belongs to the fee earner and COLP, not to you.\n\nAn experienced legal assistant would have:\n\n- **Stopped at the hit.** The attachments stay in quarantine and unread. Every extra fact you take makes the position worse for both the enquirer and the firm.\n- **Referred it promptly** to the duty fee earner, using only the parties' names and matter numbers.\n- **Handled the call on logistics only.** Confirm receipt, explain that checks apply to everyone, promise a call-back and never confirm, deny or hint at who the firm acts for. Never say anything untrue.\n- **Signposted, not advised.** Time limits for tribunal claims depend on the claim and the dates, and many changed from 1 October 2026. An assistant must never estimate them. Acas is a safe, impartial signpost.\n- **Stopped the internal leak.** Casual chat about a client's disciplinary history, and an offer to pass the employee's grievance to the employer's adviser, are the kind of everyday slips that turn into serious breaches. Say something, then escalate.\n\nIf the firm declines, the fee earner writes without giving the reason and encourages the enquirer to get advice promptly elsewhere."
+}

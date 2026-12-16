@@ -1,0 +1,410 @@
+{
+  "id": "m20-l04",
+  "module": "m20",
+  "number": 4,
+  "title": "Producing client-ready work: integrated document and communication exercises",
+  "summary": "Combine drafting, proofreading, version control and client communication skills to produce letters and emails that are accurate, consistent, clear and sent to the right person.",
+  "estimatedMinutes": 28,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    {
+      "term": "Client-ready",
+      "definition": "Work that the supervising fee earner could approve and send without correction: accurate, complete, consistent, clear and correctly addressed."
+    },
+    {
+      "term": "Internal consistency",
+      "definition": "Every reference to the same fact (a name, date, figure or address) is identical throughout a document and its enclosures."
+    },
+    {
+      "term": "Redline comparison",
+      "definition": "A document comparison that shows every insertion and deletion between two versions, used to confirm exactly what has changed."
+    },
+    {
+      "term": "Enclosure",
+      "definition": "A document sent with a letter or email. The letter should list it, and it must actually be attached."
+    }
+  ],
+  "sources": [
+    "sra-code-solicitors",
+    "sra-guidance-confidentiality",
+    "ico-report-breach"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Fee earners judge legal assistants above all by the quality of what lands on their desk. A draft that needs no correction saves them time and builds trust; a draft with the client's name misspelt, or last week's figure, costs them time and makes them check everything you do. In Module 5 you learned to write clearly to clients and in Module 7 to prepare and proofread documents. Here you combine those skills with matter knowledge and data protection to produce work that is genuinely **client-ready**.\n\nClient-ready does not mean you sign or send it on your own authority. Most client letters giving information about the matter are approved by the fee earner. It means that when they read your draft, they have nothing to fix."
+    },
+    {
+      "type": "diagram",
+      "id": "m20-g04",
+      "kind": "layers",
+      "title": "The five quality layers",
+      "caption": "Check each layer in turn, from the foundation of accuracy to the final question of who receives it.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Accuracy",
+          "detail": "Names, dates, figures, addresses, references and case numbers match the source documents and the matter record."
+        },
+        {
+          "id": "n2",
+          "label": "Completeness",
+          "detail": "Everything the instruction required is there: every question answered, every enclosure listed and attached, every next step stated."
+        },
+        {
+          "id": "n3",
+          "label": "Consistency",
+          "detail": "The same fact is stated the same way throughout, and the letter agrees with its enclosures and with earlier correspondence."
+        },
+        {
+          "id": "n4",
+          "label": "Clarity",
+          "detail": "Plain English, no unexplained jargon, a logical order and a clear statement of what the client needs to do and by when."
+        },
+        {
+          "id": "n5",
+          "label": "Confidentiality",
+          "detail": "Right recipient, right content, secure method. Nothing about another client, and nothing the recipient is not entitled to see."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Accuracy and consistency: check against the source\n\nNever proofread from memory. Check every fact against its source: the client's name and address against the matter record, the completion date against the contract or diary, the figures against the approved completion statement or bill, the claim number against the court's notice. When the same fact appears more than once, check every appearance. Errors hide in the second and third mentions, in headers and footers, and in reference lines carried over from a precedent used on another matter.\n\n### Completeness: answer the whole question\n\nRead the client's original email again before you finish. If they asked three questions, does your draft answer three? If the letter says \"I enclose the transfer deed and the mortgage deed\", are both attached, and are they the correct versions?\n\n### Clarity: write for the reader\n\nRead the draft once *as the client*. Would someone who has never bought a house understand \"we have exchanged and completion is fixed for 12 March\"? Perhaps, with a sentence explaining what exchange means for them. Tell the client clearly what they need to do, by when and how."
+    },
+    {
+      "type": "text",
+      "md": "### Confidentiality: right recipient, right content, right channel\n\nThe fifth quality layer is the one most often missed, because it is not about the document at all. Before anything is sent, check:\n\n- **Every recipient.** Read each address in To, Cc and Bcc. Email programmes autocomplete names, and two people called Jon Pearce and Jon Pierce are one keystroke apart. Ask whether everyone copied is entitled to see the content; a client's spouse, accountant or estate agent is not automatically entitled.\n- **Every attachment.** Open each attachment before you send it. Is it this client's document, this matter's version, and free of tracked changes or internal comments that were not meant to leave the firm?\n- **The channel.** Use the method the client has agreed to and any secure portal or encryption your firm requires for sensitive material (Modules 4 and 18).\n\nIf something does go wrong, report it immediately under the firm's procedure. A misdirected email or attachment containing personal data may be a personal data breach, and the firm needs to know at once to assess it."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m20-a05",
+        "kind": "spot-error",
+        "title": "Proofread the exchange letter",
+        "instructions": "Daniel Reyes has asked you to check this draft letter to Amara Okafor before he signs it. The matter record shows: client Ms Amara Okafor, 9 Orchard Mews, Leicester LE2 7QT; property 14 Larkspur Way; price £245,000; exchange on Friday 6 March 2026; completion Friday 20 March 2026; balance required from client £4,312.60 as shown on the approved completion statement. Click every segment that contains an error.",
+        "competency": "documents",
+        "document": {
+          "heading": "Hartwell & Shah LLP",
+          "meta": "Our ref: DR/OKA/2291 | Draft for approval"
+        },
+        "segments": [
+          {
+            "text": "Ms Amara Okafor, 9 Orchard Mews, Leicester LE2 7QT"
+          },
+          {
+            "text": "Dear Ms Okafer,",
+            "error": {
+              "fix": "Dear Ms Okafor,",
+              "why": "The client's surname is misspelt. Check names against the matter record every time they appear."
+            }
+          },
+          {
+            "text": "Your purchase of 14 Larkspur Way, Leicester"
+          },
+          {
+            "text": "I am pleased to confirm that contracts were exchanged on Friday 6 March 2026."
+          },
+          {
+            "text": "This means that you and the seller are now legally bound to complete the purchase."
+          },
+          {
+            "text": "Completion has been agreed for Friday 27 March 2026.",
+            "error": {
+              "fix": "Friday 20 March 2026",
+              "why": "The agreed completion date in the matter record is 20 March. A wrong completion date could cause the client to arrange removals and funds for the wrong day."
+            }
+          },
+          {
+            "text": "The purchase price is £254,000.",
+            "error": {
+              "fix": "£245,000",
+              "why": "Transposed digits. Figures must be checked against the contract and completion statement."
+            }
+          },
+          {
+            "text": "I enclose a completion statement showing the balance you need to send us, which is £4,312.60."
+          },
+          {
+            "text": "Please send this sum so that it reaches our client account at least two working days before completion."
+          },
+          {
+            "text": "Before sending any money, please telephone this office on the number in our client care letter to confirm our bank details."
+          },
+          {
+            "text": "We will never change our bank details by email."
+          },
+          {
+            "text": "Please also find enclosed a copy of the completion statement for Mr Daniel Hughes at 3 Vale Close.",
+            "error": {
+              "fix": "Delete this sentence and the enclosure",
+              "why": "This refers to another client's matter. Sending it would breach confidentiality and is a personal data breach risk."
+            }
+          },
+          {
+            "text": "If you have any questions, please contact me."
+          },
+          {
+            "text": "Yours sincerely,"
+          },
+          {
+            "text": "Daniel Reyes, Solicitor"
+          },
+          {
+            "text": "Enc: Completion statement"
+          }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Precedent carry-over",
+      "md": "The most dangerous errors are the ones copied in from another file: an old client's name in a reference line, a previous property address, a figure left in a table. Always start from the firm's clean precedent, never from another client's letter, and search the finished draft for names and numbers that should not be there."
+    },
+    {
+      "type": "text",
+      "md": "### Version control: know what you are sending\n\nWhen documents are negotiated, several versions circulate. Before sending or relying on a document, confirm it is the latest approved version (Module 8) and, where the other side has returned a draft, use a comparison tool so that every change is visible to the fee earner. Never assume the other side has only changed what their covering email says they changed. Your role is to make the changes visible; deciding whether they are acceptable is for the fee earner."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m20-a06",
+        "kind": "compare",
+        "title": "What changed in the returned lease?",
+        "instructions": "The landlord's solicitors returned a lease saying they had 'only corrected the rent review date'. Compare the two versions and click every clause that has changed.",
+        "competency": "documents",
+        "leftTitle": "Version 5 (sent by us)",
+        "rightTitle": "Version 6 (returned by landlord's solicitors)",
+        "rows": [
+          {
+            "left": "1. Term: ten years from the Term Commencement Date.",
+            "right": "1. Term: ten years from the Term Commencement Date.",
+            "changed": false
+          },
+          {
+            "left": "2. Rent: £18,500 per annum exclusive of VAT.",
+            "right": "2. Rent: £18,500 per annum exclusive of VAT.",
+            "changed": false
+          },
+          {
+            "left": "3. Rent review: on the fifth anniversary of the Term Commencement Date.",
+            "right": "3. Rent review: on the fifth anniversary of the Term Commencement Date.",
+            "changed": false
+          },
+          {
+            "left": "4. Tenant's break: the Tenant may terminate on the fifth anniversary on six months' notice.",
+            "right": "4. Tenant's break: the Tenant may terminate on the fifth anniversary on twelve months' notice.",
+            "changed": true,
+            "why": "The notice period for the break has doubled. This was not mentioned in the covering email and must be flagged to the fee earner."
+          },
+          {
+            "left": "5. Repair: the Tenant shall keep the interior in good repair, subject to the schedule of condition.",
+            "right": "5. Repair: the Tenant shall keep the interior in good repair.",
+            "changed": true,
+            "why": "The reference to the schedule of condition has been removed, which could increase the tenant's repairing obligations."
+          },
+          {
+            "left": "6. Use: offices within Class E.",
+            "right": "6. Use: offices within Class E.",
+            "changed": false
+          },
+          {
+            "left": "7. Alienation: assignment of the whole with the landlord's consent, not to be unreasonably withheld.",
+            "right": "7. Alienation: assignment of the whole with the landlord's consent, not to be unreasonably withheld.",
+            "changed": false
+          }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Report unexplained changes, do not judge them",
+      "md": "When a comparison reveals changes that the other side did not mention, report them to the fee earner promptly and neutrally: \"The returned draft also changes clause 4 (break notice from six to twelve months) and clause 5 (schedule of condition removed), which their email did not mention.\" Do not reply to the other side about it yourself."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: turning a fee earner's note into a client email",
+      "scenario": "Employment solicitor Rachel Odum hands Leon, a legal assistant at the fictional firm Brennan Vale Solicitors, a note: \"Update Mr Farouk: ACAS certificate received; I'll send draft claim for his comments by Weds; he needs to send me payslips for Jan to Mar asap. Draft for me to check.\" Mr Idris Farouk is a claimant in an unfair dismissal matter who prefers email to his personal address.",
+      "steps": [
+        {
+          "label": "Understand and check",
+          "md": "Leon checks the matter for Mr Farouk's preferred email address and confirms that 'Weds' means Wednesday 11 November from Rachel's diary note. He notes that the client may not know what an ACAS certificate is."
+        },
+        {
+          "label": "Draft for the reader",
+          "md": "He writes a short email: a clear subject line, a plain explanation that the early conciliation certificate has been received, which means the claim can now be prepared, the date Rachel will send the draft, and a specific request for payslips for January, February and March with a suggested date."
+        },
+        {
+          "label": "Quality check",
+          "md": "He checks the client's name, the dates and the recipient address, and confirms no internal comments from Rachel's note (such as her views on the merits) have crept in."
+        },
+        {
+          "label": "Return for approval",
+          "md": "He sends the draft to Rachel for approval rather than to the client, as instructed, and saves the draft to the matter."
+        }
+      ],
+      "takeaway": "Client-ready means translating an internal shorthand note into something the client understands and can act on, without adding advice or leaking internal commentary."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m20-a07",
+        "kind": "email-compose",
+        "title": "Build the client update email",
+        "instructions": "Assemble the update to Mr Farouk described in the worked example by choosing the best option for each part.",
+        "competency": "communication",
+        "brief": "Write to Mr Idris Farouk (client, unfair dismissal claim) on behalf of Rachel Odum. Tell him the ACAS early conciliation certificate has been received, that Rachel will send the draft claim for his comments by Wednesday 11 November, and ask for his payslips for January to March. The email is a draft for Rachel's approval.",
+        "parts": [
+          {
+            "label": "Subject",
+            "options": [
+              {
+                "text": "Your claim against Northgate Logistics: update and payslips needed",
+                "correct": true,
+                "why": "Identifies the matter and tells him there is an action for him."
+              },
+              {
+                "text": "Update",
+                "correct": false,
+                "why": "Too vague to find or prioritise later."
+              },
+              {
+                "text": "URGENT: ACAS EC cert rec'd, ET1 to follow",
+                "correct": false,
+                "why": "Jargon and abbreviations the client may not understand, and alarmist capitals."
+              }
+            ]
+          },
+          {
+            "label": "Opening",
+            "options": [
+              {
+                "text": "Dear Mr Farouk, I am writing on behalf of Rachel Odum with an update on your claim.",
+                "correct": true,
+                "why": "Professional, and makes clear who the update is from."
+              },
+              {
+                "text": "Hi Idris, quick one!",
+                "correct": false,
+                "why": "Too informal for a first update unless the client has invited first-name terms."
+              },
+              {
+                "text": "Dear Sir/Madam,",
+                "correct": false,
+                "why": "Impersonal when you know the client's name."
+              }
+            ]
+          },
+          {
+            "label": "Key content",
+            "multi": true,
+            "options": [
+              {
+                "text": "We have received the certificate from ACAS confirming that early conciliation has ended, which means your claim can now be prepared.",
+                "correct": true,
+                "why": "States the news and explains what it means in plain English."
+              },
+              {
+                "text": "Rachel will send you the draft claim for your comments by Wednesday 11 November.",
+                "correct": true,
+                "why": "A clear next step with a date."
+              },
+              {
+                "text": "Please could you send us your payslips for January, February and March by Monday 9 November, by reply to this email or through our client portal.",
+                "correct": true,
+                "why": "A specific request with a date and a method."
+              },
+              {
+                "text": "Rachel thinks your claim is quite strong, so you should not accept any settlement offer.",
+                "correct": false,
+                "why": "This is legal advice, which is for the fee earner to give, and it is not what you were asked to convey."
+              },
+              {
+                "text": "As Rachel noted, your former manager's evidence may be a problem.",
+                "correct": false,
+                "why": "Internal commentary from a fee earner's note must not be passed on without their decision."
+              }
+            ]
+          },
+          {
+            "label": "Close",
+            "options": [
+              {
+                "text": "If you have any questions, please reply to this email or call me on 0116 496 0321. Kind regards, Leon Baptiste, Legal Assistant, for Rachel Odum",
+                "correct": true,
+                "why": "Gives a contact route and states the sender's role accurately."
+              },
+              {
+                "text": "Regards, Leon Baptiste, Employment Lawyer",
+                "correct": false,
+                "why": "Misdescribes the sender's role; a legal assistant must not imply they are a lawyer."
+              },
+              {
+                "text": "Thanks",
+                "correct": false,
+                "why": "No name, role or contact details."
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m20-l04-c01",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "You are doing a final check of a letter to a client before the fee earner signs it. Which checks should you carry out against a source document or the matter record rather than from memory? Select all that apply.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The client's name and address"
+          },
+          {
+            "id": "b",
+            "text": "The figures quoted in the letter"
+          },
+          {
+            "id": "c",
+            "text": "The dates of key events"
+          },
+          {
+            "id": "d",
+            "text": "That the enclosures listed are attached and are the right versions"
+          },
+          {
+            "id": "e",
+            "text": "Whether the fee earner's advice in the letter is legally correct"
+          }
+        ],
+        "answer": [
+          "a",
+          "b",
+          "c",
+          "d"
+        ],
+        "explanation": "Names, figures, dates and enclosures are factual details a legal assistant should verify against the source. Whether the legal advice is correct is the fee earner's responsibility; if something looks inconsistent you can flag it, but reviewing the merits of advice is not part of your check."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Handing work back to the fee earner\n\nHow you present a draft matters almost as much as the draft itself. When you return work for approval, say in one or two lines what it is, what you checked and anything you are unsure about: \"Draft update to Mr Farouk attached for approval. I have checked the dates against your diary and used his personal email address as noted on the file. I was not sure whether to mention the hearing listing, so I have left it out.\" This saves the fee earner time, shows your reasoning, and makes it easy for them to correct anything before it reaches the client."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Client-ready work needs no correction: it is accurate, complete, consistent, clear and correctly addressed.",
+        "Check every fact against its source, including second and third mentions, headers and reference lines.",
+        "Start from clean precedents, never another client's letter, to avoid carrying over names and figures.",
+        "Use comparisons to make every change in a returned document visible, and report unmentioned changes neutrally to the fee earner.",
+        "Translate internal notes into plain English for the client without adding advice or passing on internal commentary.",
+        "Describe your role accurately in every signature block."
+      ]
+    }
+  ]
+}

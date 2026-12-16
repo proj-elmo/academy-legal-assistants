@@ -1,0 +1,59 @@
+{
+  "id": "tallis-okonjo",
+  "name": "Tallis Okonjo Employment LLP",
+  "kind": "employment",
+  "tagline": "Specialist employment lawyers for employers and employees",
+  "description": "A specialist employment law practice of eleven people with an office in Manchester and a remote-first support team spread across England and Wales. The firm acts for employers (including on fixed-fee HR-support retainers) and for individual employees, so conflict checks are run on every new enquiry before any substantive detail is taken. Legal assistants and paralegals work from a shared task board and team chat, and each support colleague is assigned to two or three fee earners.",
+  "offices": ["Manchester", "Remote (England and Wales)"],
+  "domain": "tallisokonjo.example",
+  "practiceAreas": ["Employer advisory and HR retainers", "Employment tribunal litigation", "Employee advice and exit negotiations", "Settlement agreements", "Restrictive covenants and confidential information"],
+  "conventions": {
+    "matterRef": "Five-digit client number, hyphen, four-digit matter number, e.g. 20417-0015. Client numbers beginning 2 are employer clients; those beginning 3 are individual clients.",
+    "fileNaming": "YYYYMMDD – Doc type – Description – vN (e.g. 20261214 – Letter – Client update on hearing – v2)",
+    "timeUnits": "6-minute units (0.1 hour)",
+    "notes": [
+      "No substantive detail is taken from a new enquirer until the conflict check is clear and recorded by a fee earner.",
+      "Never confirm or deny to an outsider that an organisation or person is a client of the firm.",
+      "Tribunal dates are diarised exactly as stated in the tribunal's order, with a 7-day and a 2-day reminder, and the supervising fee earner is copied into every diary entry.",
+      "Workload or deadline concerns go to the supervising fee earner first and, if unresolved the same day, to the Practice Manager.",
+      "Suspected phishing is reported with the 'Report phishing' button and to the IT and Information Security Lead; never forward a suspicious email to colleagues.",
+      "Data subject access requests received by the firm are sent the same day to the Data Protection Officer (the Practice Manager), with the date of receipt recorded."
+    ]
+  },
+  "people": [
+    { "id": "p-tallis", "name": "Miranda Tallis", "role": "Senior Partner and MLRO", "team": "Employer advisory and litigation", "email": "m.tallis@tallisokonjo.example", "phone": "0161 555 0101", "rate": 395 },
+    { "id": "p-okonjo", "name": "Chidi Okonjo", "role": "Partner", "team": "Employee advice and litigation", "email": "c.okonjo@tallisokonjo.example", "phone": "0161 555 0102", "rate": 375 },
+    { "id": "p-haldane", "name": "Fiona Haldane", "role": "Senior Associate (Solicitor)", "team": "Employment tribunal litigation", "email": "f.haldane@tallisokonjo.example", "phone": "0161 555 0110", "rate": 295 },
+    { "id": "p-mistry", "name": "Rohan Mistry", "role": "Associate (Solicitor)", "team": "Employee advice and settlement agreements", "email": "r.mistry@tallisokonjo.example", "phone": "0161 555 0114", "rate": 240 },
+    { "id": "p-whitfield", "name": "Grace Whitfield", "role": "Associate (Solicitor)", "team": "Employer advisory and HR retainers", "email": "g.whitfield@tallisokonjo.example", "phone": "0161 555 0116", "rate": 230 },
+    { "id": "p-rahman", "name": "Imran Rahman", "role": "Paralegal", "team": "Employment tribunal litigation", "email": "i.rahman@tallisokonjo.example", "phone": "0161 555 0121", "rate": 140 },
+    { "id": "p-nowak", "name": "Kasia Nowak", "role": "Paralegal", "team": "Employer advisory and HR retainers", "email": "k.nowak@tallisokonjo.example", "phone": "0161 555 0122", "rate": 140 },
+    { "id": "p-evans", "name": "Bethan Evans", "role": "Legal Assistant (remote, Cardiff)", "team": "Support team", "email": "b.evans@tallisokonjo.example", "phone": "Teams", "rate": 95 },
+    { "id": "p-osei", "name": "Ama Osei", "role": "Legal Assistant (remote, Leeds)", "team": "Support team", "email": "a.osei@tallisokonjo.example", "phone": "Teams", "rate": 95 },
+    { "id": "p-carver", "name": "Julian Carver", "role": "Practice Manager, COLP and Data Protection Officer", "team": "Operations", "email": "j.carver@tallisokonjo.example", "phone": "0161 555 0130" },
+    { "id": "p-shah", "name": "Nadia Shah", "role": "Head of Finance and COFA", "team": "Finance", "email": "n.shah@tallisokonjo.example", "phone": "0161 555 0135" },
+    { "id": "p-patel", "name": "Dev Patel", "role": "IT and Information Security Lead", "team": "Operations", "email": "d.patel@tallisokonjo.example", "phone": "0161 555 0140" }
+  ],
+  "clients": [
+    { "id": "c-harbourline", "name": "Harbourline Logistics Ltd", "type": "company", "contact": "Sophie Grant, HR Director", "email": "s.grant@harbourline.example", "notes": "Warehousing and distribution employer (about 600 staff). HR-support retainer client since 2023; also defending a tribunal claim." },
+    { "id": "c-meridale", "name": "Meridale Care Homes Ltd", "type": "company", "contact": "Daniel Achterberg, Operations Director", "email": "d.achterberg@meridalecare.example", "notes": "Operator of six residential care homes in Greater Manchester. Defending a disability discrimination claim." },
+    { "id": "c-quantock", "name": "Quantock Software Ltd", "type": "company", "contact": "Priyanka Desai, Chief Operating Officer", "email": "p.desai@quantocksoftware.example", "notes": "Software company; instructs the firm on senior departures and restrictive covenants." },
+    { "id": "c-bellfield", "name": "Bellfield Academy Trust", "type": "company", "contact": "Mark Ellery, HR Manager", "email": "m.ellery@bellfieldtrust.example", "notes": "Multi-academy trust of four schools. HR-support retainer client." },
+    { "id": "c-adebayo", "name": "Tunde Adebayo", "type": "individual", "contact": "Tunde Adebayo", "email": "tunde.adebayo@mailbox.example", "notes": "Former store manager bringing an unfair dismissal claim against Northgate Retail Ltd (not a client of the firm)." },
+    { "id": "c-farrow", "name": "Leanne Farrow", "type": "individual", "contact": "Leanne Farrow", "email": "leanne.farrow@mailbox.example", "notes": "Claimant in a disability discrimination claim against Castlebrook Hotels Ltd (not a client of the firm). Has told the firm she has anxiety; prefers email follow-up after every call." },
+    { "id": "c-kowalczyk", "name": "Marta Kowalczyk", "type": "individual", "contact": "Marta Kowalczyk", "email": "marta.k@mailbox.example", "notes": "Employee receiving independent advice on a settlement agreement offered by Pellew Foods Ltd (not a client of the firm)." },
+    { "id": "c-hughes", "name": "Gareth Hughes", "type": "individual", "contact": "Gareth Hughes", "email": "gareth.hughes@mailbox.example", "notes": "Former engineering manager at Orrin Marine Engineering Ltd (not a client of the firm); exit dispute and Acas early conciliation." }
+  ],
+  "matters": [
+    { "id": "mt-1", "ref": "20417-0012", "client": "c-harbourline", "title": "HR-support retainer 2026–27", "practiceArea": "Employer advisory and HR retainers", "feeEarner": "p-whitfield", "status": "open", "opened": "D-260" },
+    { "id": "mt-2", "ref": "20417-0015", "client": "c-harbourline", "title": "Ellis v Harbourline Logistics Ltd (employment tribunal – unfair dismissal)", "practiceArea": "Employment tribunal litigation", "feeEarner": "p-haldane", "status": "open", "opened": "D-120" },
+    { "id": "mt-3", "ref": "20533-0003", "client": "c-meridale", "title": "Nwosu v Meridale Care Homes Ltd (employment tribunal – disability discrimination)", "practiceArea": "Employment tribunal litigation", "feeEarner": "p-tallis", "status": "open", "opened": "D-210" },
+    { "id": "mt-4", "ref": "20611-0001", "client": "c-quantock", "title": "Departing employee – restrictive covenants and confidential information", "practiceArea": "Restrictive covenants and confidential information", "feeEarner": "p-tallis", "status": "open", "opened": "D-30" },
+    { "id": "mt-5", "ref": "20288-0009", "client": "c-bellfield", "title": "Support staff restructure and consultation", "practiceArea": "Employer advisory and HR retainers", "feeEarner": "p-whitfield", "status": "open", "opened": "D-45" },
+    { "id": "mt-6", "ref": "30102-0001", "client": "c-adebayo", "title": "Adebayo v Northgate Retail Ltd (employment tribunal – unfair dismissal)", "practiceArea": "Employment tribunal litigation", "feeEarner": "p-okonjo", "status": "open", "opened": "D-160" },
+    { "id": "mt-7", "ref": "30115-0001", "client": "c-farrow", "title": "Farrow v Castlebrook Hotels Ltd (employment tribunal – disability discrimination)", "practiceArea": "Employment tribunal litigation", "feeEarner": "p-okonjo", "status": "open", "opened": "D-190" },
+    { "id": "mt-8", "ref": "30140-0001", "client": "c-kowalczyk", "title": "Settlement agreement advice – Pellew Foods Ltd", "practiceArea": "Settlement agreements", "feeEarner": "p-mistry", "status": "open", "opened": "D-6" },
+    { "id": "mt-9", "ref": "30152-0001", "client": "c-hughes", "title": "Exit dispute and Acas early conciliation – Orrin Marine Engineering Ltd", "practiceArea": "Employee advice and exit negotiations", "feeEarner": "p-haldane", "status": "open", "opened": "D-9" },
+    { "id": "mt-10", "ref": "20288-0006", "client": "c-bellfield", "title": "HR-support retainer 2026–27", "practiceArea": "Employer advisory and HR retainers", "feeEarner": "p-whitfield", "status": "open", "opened": "D-250" }
+  ]
+}

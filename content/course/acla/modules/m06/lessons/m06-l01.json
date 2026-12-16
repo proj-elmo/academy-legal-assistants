@@ -1,0 +1,135 @@
+{
+  "id": "m06-l01",
+  "module": "m06",
+  "number": 1,
+  "title": "The client onboarding workflow",
+  "summary": "Follow a new instruction from first enquiry to open matter and understand why each onboarding control exists.",
+  "estimatedMinutes": 24,
+  "competency": "compliance",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Onboarding", "definition": "The controlled set of steps a firm completes before it agrees to act for a new client or on a new matter." },
+    { "term": "Instruction", "definition": "A client's request that the firm act for them on a particular matter." },
+    { "term": "Matter opening", "definition": "Creating the matter record, code and file in the firm's practice management system." },
+    { "term": "Fee earner", "definition": "The lawyer or other professional responsible for conducting the matter and recording chargeable time on it." },
+    { "term": "Business relationship", "definition": "A business, professional or commercial relationship expected to have an element of duration, as opposed to a one-off occasional transaction." }
+  ],
+  "sources": ["mlr-2017", "sra-code-solicitors", "sra-code-firms", "lsag-aml-guidance", "sra-client-matter-risk-template"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When a prospective client contacts a law firm, it is tempting to think the work starts with the legal problem: the house purchase, the contract dispute, the will. In reality, the work starts with **onboarding**. Before a firm can safely act, it needs to know who the client is, whether it is free to act for them, whether the matter carries money laundering risk, and whether both sides understand the terms of the retainer.\n\nLegal assistants are often at the centre of this process. You may take the first call, run the conflict search, chase identity documents, populate the client and matter opening form and send out the engagement letter for the fee earner's signature. None of those tasks requires you to make the legal or regulatory decisions, but every one of them affects whether those decisions can be made properly. A missed related party in a conflict search, or a passport copy that nobody actually checked, can expose the firm to regulatory action and the client to real harm."
+    },
+    {
+      "type": "text",
+      "md": "### Why onboarding matters\n\nOnboarding controls exist to meet several overlapping obligations:\n\n- **Professional conduct.** The SRA Code of Conduct for Solicitors requires solicitors to identify who they are acting for (paragraph 8.1) and not to act where there is a conflict of interest or a significant risk of one, unless a narrow exception applies (paragraphs 6.1 and 6.2).\n- **Anti-money laundering law.** Where a firm's work falls within the Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 (the **MLR 2017**), it must carry out customer due diligence before establishing a business relationship or carrying out an occasional transaction, subject to limited exceptions.\n- **Client information duties.** Clients must receive the best possible information about how their matter will be priced and about their right to complain, at the time of engagement (paragraphs 8.3 and 8.7 of the Code).\n- **Good business.** Accurate client and matter data drives billing, file management, deadlines and later searches. Errors made at the beginning tend to follow a matter all the way to its end."
+    },
+    {
+      "type": "diagram",
+      "id": "m06-g01",
+      "kind": "flow",
+      "title": "A typical onboarding workflow",
+      "caption": "Click each stage to see what happens and who usually does it. Firms vary in the order of some steps, but no substantive work should start until the firm's required checks are complete.",
+      "nodes": [
+        { "id": "n1", "label": "Enquiry received", "detail": "Record who has contacted the firm, how, about what, and any deadlines mentioned. Capture names of all parties involved so they can be searched." },
+        { "id": "n2", "label": "Conflict check", "detail": "Search the firm's database for the prospective client and all related parties. Any potential match is referred to the fee earner, who decides whether a conflict exists." },
+        { "id": "n3", "label": "CDD and identity", "detail": "Collect and verify identity evidence for the client and any beneficial owners, in line with the firm's policy, and understand the purpose of the matter." },
+        { "id": "n4", "label": "Risk assessment", "detail": "The fee earner completes a client and matter risk assessment. Higher risk may trigger enhanced due diligence and senior approval." },
+        { "id": "n5", "label": "Engagement letter", "detail": "The fee earner approves and sends the engagement letter and terms of business setting out scope, costs and complaints information." },
+        { "id": "n6", "label": "Matter opened", "detail": "The matter is created in the practice management system with an accurate client and matter record, a matter code, and links to the onboarding evidence." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Stage by stage\n\n**1. Enquiry.** The first contact might be a phone call, a web form, an email or a referral from an existing client. Whoever takes it should capture the essentials: the caller's full name and contact details, who they are calling on behalf of, the nature of the matter, the names of any other parties, and any urgent dates. At this stage you are gathering information, not giving advice. If the caller asks whether they have a good case, explain that a fee earner will be in touch.\n\n**2. Conflict check.** Before the firm accepts confidential information about the matter in detail, it should establish that it is free to act. You will search the firm's records for the prospective client and every related party. Lesson 2 covers this in depth.\n\n**3. Customer due diligence (CDD).** For work within the MLR 2017, the firm must identify the client and verify that identity, identify any beneficial owners and understand the purpose and intended nature of the work. Many firms apply identity checks to all new clients as a matter of policy, even where the regulations may not strictly require them.\n\n**4. Risk assessment.** The fee earner considers the risk the client and the matter present, often using a standard client and matter risk assessment form. The SRA has published a template that firms may adapt. You may populate the factual parts, but the risk rating is a judgement for the fee earner.\n\n**5. Engagement letter.** The firm confirms the terms on which it will act, including the scope of the work, who is responsible, costs information and how to complain.\n\n**6. Matter opening.** Finally the matter is opened on the system and a file created. In some firms a matter number is allocated earlier so that time can be recorded on onboarding work, but it is flagged as restricted until the checks are signed off."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms run identity checks before the conflict check; others insist on the conflict check first so that no detailed information is taken from someone the firm cannot act for. Larger firms often have a dedicated **business acceptance** or **new business intake** team that runs checks centrally, while smaller firms rely on the fee earner and their assistant. Always follow your own firm's written procedure, and ask if you are unsure which order it requires."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m06-l01-c1",
+        "competency": "compliance",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A prospective client calls and starts explaining the detail of her dispute with her neighbour. The firm has not yet run any checks. What is the most appropriate first step?",
+        "options": [
+          { "id": "a", "text": "Take a full account of the dispute so the fee earner has everything when they call back." },
+          { "id": "b", "text": "Take her contact details and the names of the parties involved, and explain that the firm needs to run some checks before discussing the matter in detail." },
+          { "id": "c", "text": "Tell her the firm cannot speak to her until she has sent in her passport." },
+          { "id": "d", "text": "Open a matter immediately so her call can be recorded against it." }
+        ],
+        "answer": ["b"],
+        "explanation": "Capturing the parties' names allows a conflict check, and limiting detail protects both the caller and any existing client if a conflict emerges. Taking a full account first risks receiving confidential information the firm cannot use. Demanding a passport before anything else is unhelpful and not the usual order, and opening a matter before checks bypasses the firm's controls."
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a straightforward residential purchase",
+      "scenario": "Ravi Menon, a legal assistant at the fictional firm Hollins Tate LLP, receives a web enquiry from **Grace Okafor**, who is buying a flat in Leeds with her partner **Daniel Price**. The seller is named as **Ashdown Homes Ltd**. Grace wants to exchange contracts within six weeks.",
+      "steps": [
+        { "label": "Step 1: Record the enquiry", "md": "Ravi logs the enquiry in the firm's new business system, noting both buyers, the seller company, the property address, the estate agent and the six-week target date. He notes that the purchase may involve a mortgage lender." },
+        { "label": "Step 2: Conflict search", "md": "He searches for Grace Okafor, Daniel Price, Ashdown Homes Ltd, its directors (found on Companies House) and the property address. Ashdown Homes Ltd appears as a former client of the firm's commercial property team. Ravi does not decide what that means; he refers it to the fee earner, Sophie Clarke, with the search results attached." },
+        { "label": "Step 3: Fee earner decision", "md": "Sophie checks the old matter, which closed two years ago and concerned an unrelated lease. She records that there is no conflict and no relevant confidential information, and authorises Ravi to continue." },
+        { "label": "Step 4: CDD", "md": "Ravi sends both buyers the firm's identity request, explaining the electronic check the firm uses and what documents are needed if the check does not pass. He also asks, as the firm's procedure requires, for information about how the purchase will be funded." },
+        { "label": "Step 5: Risk assessment and engagement", "md": "Once the identity checks pass, Sophie completes the client and matter risk assessment and approves the engagement letter, which Ravi sends with the terms of business." },
+        { "label": "Step 6: Matter opening", "md": "Ravi submits the matter opening form. Accounts allocates matter code OKA001-0001 and the onboarding evidence is linked to the record." }
+      ],
+      "takeaway": "Ravi handled every administrative step, but each decision (conflict, risk, terms) was made and recorded by the fee earner. That division is the pattern you should expect throughout onboarding."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: starting work early",
+      "md": "Under pressure from a client with a deadline, it is easy to begin drafting or to send searches before checks are complete. Do not start substantive work, and never receive money into client account for a new matter, until the firm's onboarding steps are signed off or the fee earner has expressly authorised an exception under the firm's procedure. The MLR 2017 only allow verification to be completed after a relationship is established in limited circumstances, and that is a decision for the fee earner, not something to assume."
+    },
+    {
+      "type": "text",
+      "md": "### Your role and its limits\n\nThe legal assistant's role in onboarding is to make the process **complete, accurate and prompt**. That means:\n\n- capturing names and details exactly as they appear on official documents;\n- searching thoroughly, including variations of names and related parties;\n- chasing missing documents politely and promptly;\n- noting anything unusual you observe and passing it to the fee earner;\n- never signing off a check you are not authorised to sign off.\n\nWhat you must **not** do is decide that a potential conflict is not a real one, decide that a client is low risk, waive a missing document, or decide that something unusual is innocent. Those are judgements reserved to the fee earner, a supervisor, or the firm's compliance staff."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate during onboarding",
+      "md": "Tell the fee earner straight away if a conflict search produces any match, if a client cannot or will not provide identity evidence, if the client's explanation of the matter does not make sense, if money arrives before the matter is open, or if you feel pressured to skip a step. Escalating early is never a mistake; delay often is."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m06-a01",
+        "kind": "sequence",
+        "title": "Put the onboarding steps in order",
+        "instructions": "Arrange these steps in the order a firm that follows the conflict-check-first approach would normally complete them.",
+        "competency": "compliance",
+        "items": [
+          "Record the enquiry and the names of all parties",
+          "Run a conflict search on the client and related parties",
+          "Fee earner confirms the firm is free to act",
+          "Collect and verify identity evidence",
+          "Fee earner completes the client and matter risk assessment",
+          "Send the engagement letter and terms of business",
+          "Open the matter and link the onboarding evidence"
+        ],
+        "feedback": "The conflict check comes early so the firm does not take on confidential information it cannot use. Identity and risk assessment must be done before the firm commits to the retainer, and the matter is opened once the checks support it. Some firms collect identity in parallel with the conflict check, so always follow your own procedure."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Existing clients and new matters\n\nOnboarding is not only for brand-new clients. When an existing client instructs the firm on a **new matter**, a fresh conflict check is still required, because the other parties will be different. The firm will also consider whether its CDD on the client is still up to date. Identity documents may have expired, a company may have changed its directors or owners, and a new matter may carry a different risk profile from earlier work. Firms typically set a period after which CDD must be refreshed, and the MLR 2017 require **ongoing monitoring** of business relationships, so check your firm's policy rather than assuming earlier checks will do."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Onboarding runs from enquiry to open matter: enquiry, conflict check, CDD, risk assessment, engagement letter and matter opening.",
+        "The controls exist to meet SRA conduct duties, the MLR 2017 and client information requirements, and to keep data accurate.",
+        "Legal assistants make the process complete, accurate and prompt; fee earners and compliance staff make the decisions.",
+        "Do not start substantive work or accept money before checks are complete unless the fee earner authorises an exception under firm procedure.",
+        "Existing clients still need a conflict check for every new matter, and their CDD may need refreshing."
+      ]
+    }
+  ]
+}

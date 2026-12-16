@@ -1,0 +1,120 @@
+{
+  "id": "m17-l04",
+  "module": "m17",
+  "number": 4,
+  "title": "Microsoft Word for legal documents",
+  "summary": "Styles, multilevel numbering, cross-references, contents tables, track changes, compare, section breaks, mail merge, protection and metadata removal for accurate legal drafting support.",
+  "estimatedMinutes": 28,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Style", "definition": "A named set of formatting applied consistently, such as Heading 1 or Body Text." },
+    { "term": "Multilevel list", "definition": "Automatic numbering with levels (1, 1.1, (a), (i)) that renumbers itself when clauses are added or removed." },
+    { "term": "Cross-reference", "definition": "A field that refers to a numbered clause or heading and updates when the numbering changes." },
+    { "term": "Redline", "definition": "A document showing the changes between two versions, produced by Compare or by tracking changes." },
+    { "term": "Metadata", "definition": "Hidden information stored in a file, such as author names, comments, tracked changes and document properties." }
+  ],
+  "sources": ["ms-word-compare", "ms-document-inspector", "ico-disclosing-documents-securely"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal documents are long, structured and heavily revised. A 60-page agreement may have hundreds of numbered clauses, dozens of internal references and several rounds of amendments from each side. Formatting it by hand, typing '12.3' and 'see clause 14' as plain text, guarantees errors as soon as a clause is added. Word's structural features exist to keep that work accurate. Many firms also use document automation or drafting add-ins on top of Word; these build on the same features."
+    },
+    {
+      "type": "text",
+      "md": "### Styles and multilevel numbering\n\nA **style** is a named package of formatting. Instead of making a heading bold, 14 point and numbered by hand, you apply the Heading 1 style (or your firm's equivalent, often called something like 'Level 1'). Styles give three benefits: every heading looks the same, the navigation pane shows the document's structure, and features such as the table of contents and automatic numbering can find the headings.\n\n**Multilevel numbering** links numbering levels to styles: Level 1 gives 1, 2, 3; Level 2 gives 1.1, 1.2; Level 3 gives (a), (b); and so on. Add a clause in the middle and everything after it renumbers automatically. Most firms supply a template with numbering already set up; use it rather than building your own, and avoid mixing in manually typed numbers, which will not move when the automatic ones do. If numbering goes wrong (a clause restarts at 1, or shows the wrong level), the usual cause is a paragraph formatted directly rather than with the correct style. Reapply the style before trying anything more drastic."
+    },
+    {
+      "type": "text",
+      "md": "### Cross-references and tables of contents\n\nA **cross-reference** (inserted from the References tab) points to a numbered paragraph or heading and displays its current number. If clause 14 becomes clause 15, the reference updates when fields are updated, for example by selecting all and pressing F9, or when the document is printed if that option is enabled. Typed references ('see clause 14') never update and are a classic source of errors in executed documents.\n\nA **table of contents** is built from heading styles. It does not update itself as you type: after changes, update the table (choosing to update the entire table, not just page numbers, if headings have changed). Before a document goes out, update all fields and check for error messages such as 'Error! Reference source not found', which appears when a cross-reference points to a clause that has been deleted."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: the broken reference",
+      "md": "Deleting a clause that other clauses refer to leaves cross-references pointing at nothing. After updating fields, search the document for 'Error!' before sending. If you find one, do not guess which clause was meant: flag it to the fee earner, because choosing the right clause is a drafting decision."
+    },
+    {
+      "type": "text",
+      "md": "### Track changes, comments and Compare\n\n**Track changes** records insertions, deletions and formatting changes as you make them, attributed to the user name in Word's settings. **Comments** add notes in the margin without changing the text. When you receive a document back with tracked changes, you can review each change and accept or reject it, but in legal work that decision belongs to the fee earner unless they have told you otherwise.\n\nBeware the **display** options. 'Simple Markup' and 'No Markup' views hide the tracked changes on screen, but the changes are still in the document. A file that looks clean on your screen can show every amendment and comment to the recipient. Accepting or rejecting changes and deleting comments is what actually removes them.\n\n**Compare** creates a third document showing the differences between an original and a revised version as revision marks, whether or not the other side tracked their changes. Firms routinely compare a returned draft against the version they sent, because a counterparty may (deliberately or accidentally) make an untracked change. Some firms use specialist comparison software instead of Word's built-in Compare; the principle is identical."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a04",
+        "kind": "compare",
+        "title": "Spot the untracked changes",
+        "instructions": "The tenant's solicitors returned the lease 'with our changes tracked'. Only clause 4 showed tracked changes. Compare the version you sent with the version returned and click every row that changed.",
+        "competency": "documents",
+        "leftTitle": "Version 3 (sent to tenant's solicitors)",
+        "rightTitle": "Version 4 (returned)",
+        "rows": [
+          { "left": "1. The Term is 10 years from and including the Term Commencement Date.", "right": "1. The Term is 10 years from and including the Term Commencement Date.", "changed": false },
+          { "left": "2. The initial rent is £48,000 a year.", "right": "2. The initial rent is £46,000 a year.", "changed": true, "why": "The rent figure has been reduced without being tracked; this must be drawn to the fee earner's attention." },
+          { "left": "3. Rent is payable quarterly in advance on the usual quarter days.", "right": "3. Rent is payable quarterly in advance on the usual quarter days.", "changed": false },
+          { "left": "4. The Tenant may assign the whole of the Premises with the Landlord's consent.", "right": "4. The Tenant may assign the whole of the Premises with the Landlord's consent, such consent not to be unreasonably withheld.", "changed": true, "why": "This was the tracked change the other side told you about." },
+          { "left": "5. The Tenant must keep the Premises in good repair.", "right": "5. The Tenant must keep the Premises in good repair (save for damage by the Insured Risks).", "changed": true, "why": "A carve-out from the repairing covenant was added without tracking." },
+          { "left": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.", "right": "6. The Landlord may break this lease on the fifth anniversary of the Term Commencement Date.", "changed": false },
+          { "left": "7. The Tenant may break this lease on the fifth anniversary on giving six months' notice.", "right": "7. The Tenant may break this lease on the third or fifth anniversary on giving six months' notice.", "changed": true, "why": "An extra tenant break date has been added without tracking." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Report, do not resolve",
+      "md": "If a comparison reveals untracked changes, send the redline to the fee earner and point out that the changes were not tracked. Do not accept, reject or raise them with the other side yourself. Whether to accept a change, and how to respond, are legal decisions."
+    },
+    {
+      "type": "text",
+      "md": "### Section breaks, mail merge and protection\n\n**Section breaks** divide a document into sections that can each have their own page orientation, margins, page numbering and headers and footers. A typical use is a landscape schedule (a wide table of properties, say) inside a portrait agreement: insert a 'next page' section break before and after the schedule and change the orientation only in that section. Headers and footers are linked to the previous section by default ('Link to Previous'); unlink them if the schedule needs a different footer.\n\n**Mail merge** combines a template document with a data source, usually an Excel list, to produce many personalised documents or emails, such as a letter to every leaseholder in a block. The steps are: prepare and check the data, start the merge and choose the document type, connect the data source, insert merge fields, **preview the results**, then complete the merge. Always preview and check several records, including the first and last, before printing or sending: one misaligned column can put the wrong name on every letter.\n\n**Restrict Editing** can make a document read-only, allow only comments, allow only tracked changes, or allow only filling in form fields, optionally with a password. It discourages accidental editing, but it is not strong security. A PDF or the DMS's own permissions are more appropriate for final versions."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: preparing a clean draft to send",
+      "scenario": "Fee earner Hannah Okafor asks legal assistant Mateo Ruiz to send a clean draft of a consultancy agreement to the client. The working draft contains tracked changes, internal comments between Hannah and a partner, and the document properties still show the precedent's original author from another client's matter.",
+      "steps": [
+        { "label": "Step 1", "md": "Mateo saves a new version in the DMS so the working draft with comments is preserved for the file." },
+        { "label": "Step 2", "md": "He confirms with Hannah that all tracked changes should be accepted, then accepts them and deletes all comments, rather than just switching to No Markup view." },
+        { "label": "Step 3", "md": "He updates all fields and the table of contents and searches for 'Error!' to catch broken cross-references." },
+        { "label": "Step 4", "md": "He runs the Document Inspector (from File, Info, Check for Issues, Inspect Document) and removes document properties and personal information, comments and revisions, and hidden text." },
+        { "label": "Step 5", "md": "He reopens the file to check it is clean, then sends it as Hannah instructed and files the sent email to the matter." }
+      ],
+      "takeaway": "Clean means clean in the file, not just on screen. Accept or reject changes, delete comments and inspect for metadata before a draft leaves the firm, always on a copy or new version."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: the Document Inspector",
+      "md": "The Document Inspector finds comments, revisions, document properties and personal information, headers and footers, hidden text and other hidden content in Word (and hidden rows, columns and sheets in Excel). Microsoft warns that removed content may not be recoverable with Undo, so run it on a copy. Many firms also have a metadata-cleaning tool that runs automatically when you email an attachment externally; know whether yours does, and what it removes."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l04-c1",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "Switching Word's Track Changes display to 'No Markup' before sending a document removes the tracked changes and comments from the file.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "Display views only change what you see on screen. The tracked changes and comments remain in the file and the recipient can display them. You must accept or reject the changes and delete the comments, then check with the Document Inspector."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f012", "m17-f013", "m17-f014", "m17-f015"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Use styles and the firm's multilevel numbering so headings, numbering and the table of contents stay consistent.",
+        "Insert cross-references rather than typing clause numbers; update fields and search for 'Error!' before sending.",
+        "Markup display views hide changes but do not remove them; accept, reject and delete instead, with the fee earner's authority.",
+        "Compare a returned draft against the version you sent to catch untracked changes, and report them to the fee earner.",
+        "Section breaks allow different orientation and headers in part of a document; mail merge must always be previewed.",
+        "Restrict Editing discourages edits but is not security; run the Document Inspector on a copy before documents leave the firm."
+      ]
+    }
+  ]
+}

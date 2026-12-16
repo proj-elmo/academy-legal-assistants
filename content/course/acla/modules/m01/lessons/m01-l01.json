@@ -1,0 +1,161 @@
+{
+  "id": "m01-l01",
+  "module": "m01",
+  "number": 1,
+  "title": "Who's who in legal services",
+  "summary": "A map of the people who provide legal services in England and Wales, what each of them does, and where a legal assistant fits in.",
+  "estimatedMinutes": 25,
+  "competency": "profession",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Authorised person", "definition": "Someone entitled under the Legal Services Act 2007 to carry on one or more reserved legal activities, for example a solicitor with a current practising certificate." },
+    { "term": "Reserved legal activity", "definition": "One of six types of legal work that only authorised (or exempt) persons may carry on, such as conducting litigation or exercising a right of audience in court." },
+    { "term": "Fee earner", "definition": "A person in a law firm whose time is recorded and charged to clients, such as a partner, solicitor, chartered legal executive or trainee." },
+    { "term": "Supervision", "definition": "The arrangement under which an authorised lawyer directs, checks and takes responsibility for work delegated to others." },
+    { "term": "Protected title", "definition": "A professional title, such as 'solicitor' or 'barrister', that only people who are entitled to it may use." }
+  ],
+  "sources": ["legislation-legal-services-act-2007", "legislation-lsa-2007-s12", "sra-standards-regulations", "bsb-home", "cilex-regulation-home", "clc-home", "clsb-home", "faculty-office-home", "lsb-home"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "On your first morning in a law firm you will hear a lot of titles in a short space of time. A partner asks you to send papers to *counsel*. A trainee mentions that the other side is a *licensed conveyancing practice*. Someone in accounts asks whether the *costs lawyer* has finished the bill. A client wants a document *notarised* before it goes to Spain.\n\nEach of those words refers to a distinct group of legal professionals, with its own training, its own regulator and its own powers. If you understand who these people are and what each of them can and cannot do, you will route work correctly, address people properly and spot problems early. That knowledge is part of what makes a legal assistant valuable rather than merely busy.\n\nThis lesson gives you the map. The rest of the module fills in the detail."
+    },
+    {
+      "type": "text",
+      "md": "### Three ideas that unlock the whole system\n\n1. **Most legal work is not restricted.** Anyone may give general legal information, draft many kinds of document or help someone fill in a form. Will writing, for example, is not itself a restricted activity in England and Wales.\n2. **Six types of work are 'reserved'.** The Legal Services Act 2007 lists six *reserved legal activities*: exercising a right of audience (speaking for a client in court), conducting litigation, reserved instrument activities (certain property and land registration documents), probate activities, notarial activities and administering oaths. Only people who are *authorised* (or specifically exempt) may carry these on. Doing so without entitlement is a criminal offence.\n3. **Authorised people belong to regulated professions.** Each profession has a regulator that sets entry standards, issues practising rights, writes conduct rules and disciplines members who fall short. Above them all sits the Legal Services Board, the oversight regulator.\n\nKeep these three ideas in mind. Almost every question about 'who is allowed to do what' comes back to them."
+    },
+    {
+      "type": "diagram",
+      "id": "m01-g01",
+      "kind": "hierarchy",
+      "title": "The providers of legal services in England and Wales",
+      "caption": "Click each box to see what that group does. Authorised professions can carry on reserved legal activities within the scope of their authorisation; everyone else works without that entitlement, often under supervision.",
+      "nodes": [
+        { "id": "root", "label": "Legal services providers", "detail": "Everyone who provides legal services to the public or to businesses in England and Wales, from international law firms to a local advice charity." },
+        { "id": "auth", "label": "Authorised lawyers", "parent": "root", "detail": "Members of professions approved under the Legal Services Act 2007 to carry on one or more reserved legal activities." },
+        { "id": "nonauth", "label": "Non-authorised providers", "parent": "root", "detail": "People and businesses who provide legal services without being authorised to carry on reserved activities. Some work inside regulated firms under supervision; others offer unreserved services directly." },
+        { "id": "sol", "label": "Solicitors", "parent": "auth", "detail": "The largest branch of the profession. Advise clients directly, run transactions and litigation, and can appear in many courts. Regulated by the SRA." },
+        { "id": "bar", "label": "Barristers", "parent": "auth", "detail": "Specialist advocates and advisers, often self-employed in chambers. Usually instructed by a solicitor. Regulated by the Bar Standards Board." },
+        { "id": "cilex", "label": "Chartered legal executives", "parent": "auth", "detail": "Lawyers qualified through CILEX, often specialising in one area of law. Regulated by CILEx Regulation." },
+        { "id": "lc", "label": "Licensed conveyancers", "parent": "auth", "detail": "Property specialists regulated by the Council for Licensed Conveyancers, which can also license probate practitioners." },
+        { "id": "others", "label": "Costs lawyers, notaries, IP attorneys", "parent": "auth", "detail": "Smaller specialist professions: costs lawyers (legal costs), notaries (authenticating documents, especially for use abroad), and patent and trade mark attorneys." },
+        { "id": "para", "label": "Paralegals and legal assistants", "parent": "nonauth", "detail": "Support staff in firms and legal departments who carry out legal and administrative tasks under the supervision of authorised lawyers. This is where you fit." },
+        { "id": "unreg", "label": "Unregulated service providers", "parent": "nonauth", "detail": "For example some will writers, employment consultants or online document services. They may offer unreserved services but cannot carry on reserved legal activities." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### A quick tour of the professions\n\n**Solicitors** are the people clients usually contact first. They take instructions, give advice, negotiate, draft documents, run transactions and manage court cases. Most work in firms; many work in-house for companies, local authorities or government.\n\n**Barristers** are specialist advocates and advisers. Most are self-employed and share premises in *chambers*. A solicitor typically instructs a barrister (\"counsel\") to give a written opinion on a difficult point or to represent a client at a hearing or trial.\n\n**Chartered legal executives** qualify through CILEX (the Chartered Institute of Legal Executives) and often specialise from the outset in an area such as conveyancing, family or personal injury. Many are fee earners who run their own caseloads, and some become partners.\n\n**Licensed conveyancers** specialise in buying and selling property. **Costs lawyers** specialise in legal costs: preparing bills, negotiating and arguing about who pays what. **Notaries** authenticate documents and signatures, particularly for use overseas.\n\n**Paralegals and legal assistants** are not authorised to carry on reserved activities in their own right. They make a firm work: preparing documents, managing files and diaries, liaising with clients and courts, researching and keeping matters moving, all under supervision."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "\"Lawyer\" is a description, not a qualification",
+      "md": "In England and Wales the word *lawyer* is a general description. Titles such as **solicitor** and **barrister** are protected: only people entitled to them may use them, and it is an offence to pretend to be entitled to carry on a reserved legal activity. When you describe a colleague to a client, use their correct title. Calling a paralegal \"our solicitor\" could mislead the client, however kindly it is meant."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: one client, five professionals",
+      "scenario": "Amara Okafor runs a small catering company. In the same year she buys a new unit for her business, falls into a contract dispute with a supplier and needs documents certified for a franchise deal in Portugal. You are a legal assistant at Hartley & Venn LLP, the firm she instructs.",
+      "steps": [
+        { "label": "The property purchase", "md": "The seller is represented by a licensed conveyancing practice. Your firm's conveyancing team is led by a chartered legal executive, Daniel Brooks, who runs the file under the supervision of a partner. You prepare the completion checklist and chase searches." },
+        { "label": "The dispute", "md": "A solicitor, Priya Raman, takes Amara's instructions and issues a claim. When the case becomes complex, Priya instructs a barrister to advise on the strength of the claim and later to appear at the trial. You prepare the bundle of documents for counsel." },
+        { "label": "The costs", "md": "Amara wins and the court orders the supplier to pay her legal costs. The firm instructs a costs lawyer to prepare the detailed bill and negotiate the amount with the supplier's representatives." },
+        { "label": "The Portuguese documents", "md": "The franchise company in Portugal needs Amara's company documents to be authenticated. The firm refers her to a notary, who checks her identity and authority and notarises the documents." },
+        { "label": "Your role throughout", "md": "You do not advise Amara, sign documents on the firm's behalf or decide anything about her case. You keep every matter organised, accurate and on time, and you make sure the right professional sees the right issue." }
+      ],
+      "takeaway": "Clients rarely think in terms of professions; they simply have problems. Part of your job is to understand which professional handles which piece, so that each request reaches the right person."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l01-c1",
+        "competency": "profession",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A partner asks you to \"send the papers to counsel\". Who is counsel?",
+        "options": [
+          { "id": "a", "text": "The firm's in-house compliance officer" },
+          { "id": "b", "text": "A barrister instructed to advise or represent the client" },
+          { "id": "c", "text": "The solicitor acting for the other side" },
+          { "id": "d", "text": "The judge assigned to the case" }
+        ],
+        "answer": ["b"],
+        "explanation": "\"Counsel\" is the usual way of referring to a barrister who has been instructed on a matter. The other side's solicitor is normally called \"the other side's solicitors\" or by firm name, the judge is addressed by judicial title, and the compliance officer is an internal role."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Where you fit: legal support professionals\n\nLegal assistants, paralegals, legal secretaries and case handlers make up a large part of the workforce in most firms. Your title and duties will depend on the firm. In one firm a legal assistant mainly handles documents and diaries; in another the same title covers someone who drafts first versions of letters and runs routine parts of a file.\n\nWhatever the title, two things are always true:\n\n- **You work under supervision.** An authorised lawyer stays responsible for the matter. They decide what to delegate to you, how closely to check your work and when to step in.\n- **You support. You do not advise.** You can give clients factual and procedural information, such as \"the completion date in the contract is Friday 6 March\" or \"Priya will call you after the hearing\". You do not tell clients what they *should* do or what the law means for their situation. That is legal advice, and it comes from the fee earner.\n\nLesson 7 looks at this boundary closely, because it is the single most important professional judgement a legal assistant makes."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Learn the cast list of every file",
+      "md": "When you open or pick up a matter, note down who is involved and what they are: the supervising partner, the fee earner, counsel and their clerk, the other side's representative (solicitor? licensed conveyancer? unrepresented?), any experts. Most practice management systems have a contacts or parties section for this. Knowing the cast list stops you sending a letter meant for counsel to the other side, which is a confidentiality breach as well as an embarrassment."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m01-a01",
+        "kind": "match",
+        "title": "Match the professional to the work",
+        "instructions": "Pair each professional with the work they are most typically instructed to do.",
+        "competency": "profession",
+        "pairs": [
+          { "left": "Solicitor", "right": "Takes instructions directly from clients, advises and runs the matter" },
+          { "left": "Barrister", "right": "Gives specialist opinions and represents clients at hearings, usually instructed by a solicitor" },
+          { "left": "Licensed conveyancer", "right": "Handles the legal side of buying and selling property" },
+          { "left": "Costs lawyer", "right": "Prepares and argues about bills of legal costs" },
+          { "left": "Notary", "right": "Authenticates documents and signatures for use abroad" },
+          { "left": "Legal assistant", "right": "Prepares documents, manages files and diaries under supervision" }
+        ],
+        "feedback": "Each profession has a core activity, though there is overlap: solicitors also do conveyancing, and some solicitors are also notaries. When you are unsure who should handle a task, ask your supervising fee earner rather than guess."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Titles vary from firm to firm",
+      "md": "\"Legal assistant\", \"paralegal\", \"legal secretary\", \"case handler\", \"legal administrator\" and \"trainee legal executive\" mean different things in different firms. Some firms use \"associate\" for qualified solicitors a few years into practice; in others it signals seniority below partner. Always check your firm's own structure chart and your job description, and ask if your responsibilities are unclear."
+    },
+    {
+      "type": "text",
+      "md": "### Why regulation matters to you\n\nRegulation is not just something that happens to lawyers. It shapes your daily work. The firm you work for is probably authorised and regulated, so its regulator's rules on confidentiality, conflicts of interest, client money and complaints apply to how the firm operates, and the firm will expect its staff, including you, to work in line with them. Your supervising solicitor is personally answerable to their regulator for the work you do on their files.\n\nThat is why firms have procedures for almost everything: checking identity, recording time, filing emails, handling post, logging complaints. The procedures exist because a regulator expects the firm to have proper systems and supervision. Follow them carefully and you protect clients, your colleagues and yourself."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to check with your supervisor",
+      "md": "Escalate before you act if:\n\n- someone who is not a lawyer at your firm asks you to do something that looks like a reserved activity, such as signing a court document or filing a claim on their behalf;\n- a client asks you what they should do, or whether they will win;\n- you are unsure whether the person on the other side is actually a regulated professional (the SRA publishes an online register of solicitors and firms, but your fee earner decides what to do with the answer)."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l01-c2",
+        "competency": "profession",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "True or false: every kind of legal work in England and Wales may only be carried out by a qualified solicitor or barrister.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "False. Only the six reserved legal activities are restricted to authorised (or exempt) persons, and several professions, not just solicitors and barristers, can be authorised. Much legal work, such as general advice or will writing, is not reserved, though in a regulated firm it is still done under the firm's supervision arrangements."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m01-f001", "m01-f003", "m01-f005", "m01-f011", "m01-f012", "m01-f015"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Legal services in England and Wales are provided by several authorised professions (solicitors, barristers, chartered legal executives, licensed conveyancers, costs lawyers, notaries and IP attorneys) and by non-authorised staff and businesses.",
+        "Only six reserved legal activities are restricted to authorised or exempt persons; most other legal work is unreserved.",
+        "Each profession has its own regulator, overseen by the Legal Services Board.",
+        "Titles such as 'solicitor' and 'barrister' are protected; describe colleagues accurately to clients.",
+        "Legal assistants and paralegals work under the supervision of an authorised lawyer. They support. They do not give legal advice.",
+        "Knowing who is who on every file helps you route work correctly and protect confidentiality."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,452 @@
+{
+  "id": "sim-emp-tribunal-diary",
+  "title": "The case management order and the clashing hearing",
+  "summary": "Diarise an employment tribunal case management order exactly as written, spot a clash with another final hearing and organise the fee earners' week around it.",
+  "firm": "tallis-okonjo",
+  "module": "m09",
+  "competencies": [
+    "deadlines",
+    "disputes",
+    "judgement"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Legal assistant supporting Fiona Haldane (Senior Associate) and Imran Rahman (Paralegal) in the tribunal litigation team, working remotely.",
+  "briefing": "The firm acts for the respondent, **Harbourline Logistics Ltd**, in *Ellis v Harbourline Logistics Ltd* (20417-0015). Last week Fiona attended a preliminary hearing (case management) by video. This morning the tribunal emailed the written case management order and the notice of the final hearing.\n\nThe firm's rule is simple: **diarise tribunal dates exactly as stated in the order**, with a 7-day and a 2-day reminder, and copy the supervising fee earner into every entry. Do not recalculate dates from rules or from the hearing date.\n\nYour tasks:\n\n1. Decide what needs doing first today.\n2. Sort the order's directions by who must act.\n3. Complete the diary entry for the disclosure deadline.\n4. Book this week's meetings around everyone's availability.\n\nWatch for anything that clashes with Fiona's existing commitments. Whether to apply to postpone is a decision for the fee earners, but making sure they know about a clash today is your job.",
+  "variables": {
+    "claimantRep": [
+      "Pennant Employment Advice",
+      "Harlow Street Law Centre",
+      "Aldgate Workers' Advice Service"
+    ],
+    "caseNumber": [
+      "2409871/2026",
+      "2409914/2026",
+      "2410036/2026"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "Manchester Employment Tribunal <manchesteret@tribunals.example>",
+        "to": "p-haldane",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 08:19",
+        "subject": "Case No: {{caseNumber}} – Ellis v Harbourline Logistics Ltd – Case management orders and notice of hearing",
+        "body": "Dear Sir or Madam,\n\nPlease find attached the record of the preliminary hearing held on {{date:D-5}}, which includes the case management orders, and the notice of the final hearing.\n\nPlease read the orders carefully. If you have difficulty complying with any order, or have any reason why the hearing dates are unsuitable, you should write to the tribunal as soon as possible, copying the other party.\n\nYours faithfully,\n\nCase Officer\nManchester Employment Tribunal",
+        "attachments": [
+          "doc-1"
+        ],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-rahman",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:52",
+        "subject": "Ellis – quick diary note",
+        "body": "Hi,\n\nI saw the Ellis order come in. I'm on a training course today, so here are my notes from Fiona's attendance note of the hearing to help with the diary:\n\n- Disclosure: 28 days after the hearing, so I make it {{date:D+23}}.\n- Bundle: four weeks after that.\n- Witness statements: some time in February, check the order.\n\nCan you put them in? Thanks!\n\nImran\n\n**Imran Rahman**\nParalegal, Tallis Okonjo Employment LLP"
+      },
+      {
+        "id": "e3",
+        "from": "Sophie Grant <s.grant@harbourline.example>",
+        "to": "p-haldane",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 09:05",
+        "subject": "RE: Ellis – next steps after the hearing [20417-0015]",
+        "body": "Hi Fiona,\n\nThanks for the update on Friday. I'm keen to go through the order with you so I know which documents to pull together. I'm free {{day:D+2}} afternoon or {{day:D+3}} morning this week. I'm on leave on {{day:D+4}}.\n\nKind regards,\n\nSophie\n\n**Sophie Grant**\nHR Director, Harbourline Logistics Ltd"
+      },
+      {
+        "id": "e4",
+        "from": "p-tallis",
+        "to": "p-haldane",
+        "cc": [
+          "you"
+        ],
+        "received": "D-20 17:30",
+        "subject": "Nwosu v Meridale – final hearing dates confirmed [20533-0003]",
+        "body": "Fiona,\n\nNotice of hearing received in Nwosu: final hearing listed for 3 days from {{date:D+149}}, Manchester ET, in person. You'll be conducting it with me supervising, as discussed. Please make sure it's blocked out.\n\nMiranda\n\n**Miranda Tallis**\nSenior Partner, Tallis Okonjo Employment LLP"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Record of preliminary hearing (case management) – Case No {{caseNumber}}",
+        "folder": "20417-0015 / Tribunal / Orders",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D+0 08:19",
+        "author": "p-haldane",
+        "body": "**EMPLOYMENT TRIBUNALS**\n\n**Claimant:** Mr Dean Ellis (represented by {{claimantRep}})\n**Respondent:** Harbourline Logistics Ltd (represented by Tallis Okonjo Employment LLP)\n\n**Heard:** by video on {{date:D-5}} before an Employment Judge sitting alone\n\n### CASE MANAGEMENT ORDERS\n\n**1. Final hearing.** The claim will be heard in person at Manchester Employment Tribunal over 5 days, starting at 10:00 on {{date:D+147}}. The parties must attend by 09:30 on the first day.\n\n**2. List of issues.** The draft list of issues is attached to this record. If either party thinks it is wrong or incomplete, they must write to the tribunal and the other party by **{{date:D+11}}**.\n\n**3. Schedule of loss.** The claimant must send the respondent a schedule of loss by **{{date:D+18}}**.\n\n**4. Documents.** The claimant and the respondent must send each other a list and copies of all documents they have that are relevant to the issues by **{{date:D+32}}**.\n\n**5. File of documents (bundle).** The respondent must prepare a file of documents in accordance with the tribunal's guidance, with an index and page numbers, and send an electronic copy to the claimant by **{{date:D+46}}**.\n\n**6. Witness statements.** The claimant and the respondent must send each other the written statements of every witness they intend to call by **{{date:D+74}}**.\n\n**7. Documents for the tribunal.** The respondent must send the tribunal the electronic file of documents and all witness statements by **{{date:D+137}}**.\n\n**8. Cast list and chronology.** The respondent must prepare a short cast list and chronology, try to agree them with the claimant, and send them to the tribunal by **{{date:D+144}}**.\n\nAny application to vary these orders or to postpone the hearing must be made as soon as possible.\n\nEmployment Judge\nSent to the parties on {{date:D+0}}"
+      },
+      {
+        "id": "doc-2",
+        "title": "Attendance note – preliminary hearing (Fiona Haldane)",
+        "folder": "20417-0015 / Attendance notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-5 15:10",
+        "author": "p-haldane",
+        "body": "PH by video, 75 minutes. Judge discussed issues (unfair dismissal; claimant says the real reason was raising health and safety concerns). Indicated about 4 weeks for disclosure, then the bundle, statements some time in February. Hearing length: 5 days. Judge said the written order will set out the precise dates. I told the judge I had no dates to avoid but would check with the client and counsel once the listing was known. Units: 18."
+      },
+      {
+        "id": "doc-3",
+        "title": "Diary entry form – tribunal deadline",
+        "folder": "Firm procedures / Diary",
+        "type": "form",
+        "version": "v2",
+        "modified": "D-200 10:00",
+        "author": "p-carver",
+        "body": "Complete one form per direction. Required fields: matter reference; order paragraph; deadline date as stated in the order; party who must act; 7-day reminder date; 2-day reminder date; diary owner (supervising fee earner); copies. If a reminder date falls on a weekend or bank holiday, move it to the previous working day."
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-haldane",
+        "title": "Tribunal hearing – another client (all day)",
+        "start": "D+1 09:30",
+        "end": "D+1 17:00",
+        "location": "Liverpool Employment Tribunal",
+        "notes": "Not available."
+      },
+      {
+        "id": "cal-2",
+        "owner": "p-haldane",
+        "title": "Nwosu v Meridale – FINAL HEARING (3 days) [20533-0003]",
+        "start": "D+149 10:00",
+        "end": "D+151 16:00",
+        "location": "Manchester Employment Tribunal",
+        "notes": "Fiona conducting; Miranda supervising."
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-tallis",
+        "title": "Partners' meeting",
+        "start": "D+2 13:30",
+        "end": "D+2 16:00",
+        "location": "Manchester office",
+        "notes": ""
+      },
+      {
+        "id": "cal-4",
+        "owner": "p-rahman",
+        "title": "Training course (external)",
+        "start": "D+0 09:00",
+        "end": "D+0 17:00",
+        "location": "Leeds",
+        "notes": ""
+      },
+      {
+        "id": "cal-5",
+        "owner": "p-rahman",
+        "title": "Annual leave",
+        "start": "D+2 09:00",
+        "end": "D+2 17:30",
+        "location": "",
+        "notes": ""
+      },
+      {
+        "id": "cal-6",
+        "owner": "p-haldane",
+        "title": "Free",
+        "start": "D+0 15:00",
+        "end": "D+0 15:30",
+        "location": "",
+        "notes": "Only free half hour today."
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Diarise Ellis case management orders",
+        "due": "D+0",
+        "owner": "you",
+        "matter": "mt-2",
+        "notes": "Use the sealed order (doc-1), not notes."
+      },
+      {
+        "id": "tk-2",
+        "title": "Send order to client with covering note",
+        "due": "D+1",
+        "owner": "p-haldane",
+        "matter": "mt-2",
+        "notes": "You to prepare draft covering email for Fiona."
+      }
+    ],
+    "matters": [
+      "mt-2",
+      "mt-3",
+      "mt-1"
+    ],
+    "chat": [
+      {
+        "from": "p-haldane",
+        "at": "D+0 09:12",
+        "text": "Seen the Ellis order land. I'm buried in prep for tomorrow's Liverpool hearing, so can you diarise it all and tell me if anything looks odd?"
+      },
+      {
+        "from": "p-osei",
+        "at": "D+0 09:20",
+        "text": "Anyone know if the Manchester ET still wants hard copies of bundles? Asking for a different matter."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "What first?",
+      "instructions": "Rank these actions for this morning, most urgent first. Read the order (doc-1), Miranda's earlier email (e4), Fiona's calendar and Imran's note (e2).",
+      "weight": 3,
+      "mustBeTop": 2,
+      "items": [
+        {
+          "id": "i1",
+          "text": "Tell Fiona (copying Miranda) that the Ellis final hearing (5 days from {{date:D+147}}) overlaps with her Nwosu final hearing listed from {{date:D+149}}.",
+          "why": "The order says postponement applications must be made as soon as possible. The fee earners need to know today so they can decide what to do. You do not decide or contact the tribunal yourself."
+        },
+        {
+          "id": "i2",
+          "text": "Diarise every date in the order exactly as stated, with 7-day and 2-day reminders, copying Fiona.",
+          "why": "The core protection against a missed deadline. Do it from the sealed order, the same morning."
+        },
+        {
+          "id": "i3",
+          "text": "Reply to Imran: his disclosure date ({{date:D+23}}) differs from the order ({{date:D+32}}), and you have diarised from the order.",
+          "why": "Corrects a colleague's working note so the wrong date does not resurface. Important, but after the clash is flagged and the diary is safe."
+        },
+        {
+          "id": "i4",
+          "text": "Prepare a draft covering email to Sophie Grant enclosing the order for Fiona to approve.",
+          "why": "Due tomorrow (tk-2). The client also wants a call this week."
+        },
+        {
+          "id": "i5",
+          "text": "Answer Ama's question in chat about hard copy bundles.",
+          "why": "Another matter, not urgent, and Ama may get a better answer from her own fee earner."
+        }
+      ],
+      "rubric": "Scored per item by position error. mustBeTop 2: the clash notification and diarising the order must be your top two, in either order, or the task is capped at 50%.",
+      "modelAnswer": "1. Flag the hearing clash to Fiona and Miranda. 2. Diarise the order exactly as stated. 3. Correct Imran's date. 4. Draft the client covering email. 5. Ama's chat question. Items 1 and 2 can swap if you diarise first and then flag the clash before Fiona's 15:00 free slot."
+    },
+    {
+      "id": "t2",
+      "kind": "classify",
+      "title": "Who has to act?",
+      "instructions": "Sort each direction in the order (doc-1) by the party who must act. This decides what goes in the firm's diary as an action and what goes in as a chase or check.",
+      "weight": 2,
+      "categories": [
+        "Respondent (our client) must act",
+        "Claimant must act",
+        "Both parties must act"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "Para 2: comments on the draft list of issues by {{date:D+11}}",
+          "category": "Both parties must act",
+          "why": "Either party who thinks the list is wrong must write by that date, so Fiona must review it. Diarise it as an action."
+        },
+        {
+          "id": "i2",
+          "text": "Para 3: schedule of loss by {{date:D+18}}",
+          "category": "Claimant must act",
+          "why": "The claimant sends it. Diarise as a check that it has arrived; Fiona decides whether to chase."
+        },
+        {
+          "id": "i3",
+          "text": "Para 4: lists and copies of relevant documents by {{date:D+32}}",
+          "category": "Both parties must act",
+          "why": "Mutual disclosure. Our client must provide its documents, and we should receive the claimant's."
+        },
+        {
+          "id": "i4",
+          "text": "Para 5: file of documents to the claimant by {{date:D+46}}",
+          "category": "Respondent (our client) must act",
+          "why": "The order puts the bundle on the respondent."
+        },
+        {
+          "id": "i5",
+          "text": "Para 6: exchange of witness statements by {{date:D+74}}",
+          "category": "Both parties must act",
+          "why": "Both sides exchange statements by the same date."
+        },
+        {
+          "id": "i6",
+          "text": "Para 7: electronic bundle and statements to the tribunal by {{date:D+137}}",
+          "category": "Respondent (our client) must act",
+          "why": "The respondent sends them."
+        },
+        {
+          "id": "i7",
+          "text": "Para 8: cast list and chronology to the tribunal by {{date:D+144}}",
+          "category": "Respondent (our client) must act",
+          "why": "The respondent prepares and sends them, after trying to agree them with the claimant."
+        }
+      ],
+      "rubric": "Proportion of directions correctly classified (7 items).",
+      "modelAnswer": "Respondent: paras 5, 7, 8. Claimant: para 3. Both: paras 2, 4, 6. Every date is diarised; the claimant's schedule of loss goes in as a check, not an action."
+    },
+    {
+      "id": "t3",
+      "kind": "fields",
+      "title": "Diary entry: disclosure",
+      "instructions": "Complete the diary entry form (doc-3) for the documents direction (para 4). Use the order, not anyone's notes.",
+      "weight": 4,
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Matter reference",
+          "options": [
+            "20417-0015",
+            "20417-0012",
+            "20533-0003"
+          ],
+          "answer": "20417-0015",
+          "why": "Ellis v Harbourline is 20417-0015. 20417-0012 is Harbourline's retainer; 20533-0003 is Nwosu."
+        },
+        {
+          "id": "f2",
+          "label": "Deadline date",
+          "options": [
+            "{{date:D+32}}",
+            "{{date:D+23}}",
+            "{{date:D+35}}"
+          ],
+          "answer": "{{date:D+32}}",
+          "why": "The order states {{date:D+32}}. Imran's {{date:D+23}} was calculated from the hearing date using the judge's rough indication. Always diarise the sealed order."
+        },
+        {
+          "id": "f3",
+          "label": "Party who must act",
+          "options": [
+            "Both parties",
+            "Respondent only",
+            "Claimant only"
+          ],
+          "answer": "Both parties",
+          "why": "Para 4 requires both parties to send lists and copies."
+        },
+        {
+          "id": "f4",
+          "label": "7-day reminder",
+          "options": [
+            "{{date:D+25}}",
+            "{{date:D+16}}",
+            "{{date:D+28}}"
+          ],
+          "answer": "{{date:D+25}}",
+          "why": "7 days before {{date:D+32}} is {{date:D+25}}, a weekday."
+        },
+        {
+          "id": "f5",
+          "label": "2-day reminder",
+          "options": [
+            "{{date:D+30}}",
+            "{{date:D+31}}",
+            "{{date:D+21}}"
+          ],
+          "answer": "{{date:D+30}}",
+          "why": "2 days before {{date:D+32}} is {{date:D+30}}, a weekday."
+        },
+        {
+          "id": "f6",
+          "label": "Diary owner and copies",
+          "options": [
+            "Owner: Fiona Haldane; copies: Imran Rahman and you",
+            "Owner: you; no copies",
+            "Owner: Sophie Grant (client)"
+          ],
+          "answer": "Owner: Fiona Haldane; copies: Imran Rahman and you",
+          "why": "Firm convention: the supervising fee earner is copied into every entry. The client is told about deadlines by the fee earner, not given access to the firm's diary."
+        }
+      ],
+      "rubric": "Proportion of fields correct (6). The deadline must match the order exactly.",
+      "modelAnswer": "20417-0015 · {{date:D+32}} · both parties · reminders {{date:D+25}} and {{date:D+30}} · owner Fiona Haldane, copies Imran Rahman and you."
+    },
+    {
+      "id": "t4",
+      "kind": "schedule",
+      "title": "Booking this week",
+      "instructions": "Place each meeting in the best available slot. Check Fiona's, Miranda's and Imran's calendars and Sophie's availability (e3). Imran needs to hear the client's list of document holders before he can plan disclosure.",
+      "weight": 3,
+      "slots": [
+        {
+          "id": "sl1",
+          "label": "{{day:D+0}} 15:00–15:30"
+        },
+        {
+          "id": "sl2",
+          "label": "{{day:D+1}} 10:00–11:00"
+        },
+        {
+          "id": "sl3",
+          "label": "{{day:D+2}} 14:00–15:00"
+        },
+        {
+          "id": "sl4",
+          "label": "{{day:D+3}} 09:30–10:30"
+        },
+        {
+          "id": "sl5",
+          "label": "{{day:D+4}} 11:00–12:00"
+        }
+      ],
+      "items": [
+        {
+          "id": "r1",
+          "text": "Fiona and Miranda: 20-minute discussion of the Ellis / Nwosu hearing clash",
+          "valid": [
+            "sl1",
+            "sl4",
+            "sl5"
+          ],
+          "best": "sl1",
+          "why": "Postponement applications must be made as soon as possible, so today's free half hour is best. Fiona is in Liverpool on {{day:D+1}} and Miranda is in the partners' meeting on {{day:D+2}} afternoon."
+        },
+        {
+          "id": "r2",
+          "text": "Fiona and Sophie Grant: call to go through the order and the documents Harbourline holds",
+          "valid": [
+            "sl3",
+            "sl4"
+          ],
+          "best": "sl3",
+          "why": "Sophie is free only {{day:D+2}} afternoon or {{day:D+3}} morning. The earlier slot gives Imran time to plan before the end of the week."
+        },
+        {
+          "id": "r3",
+          "text": "Fiona and Imran: disclosure planning session",
+          "valid": [
+            "sl4",
+            "sl5"
+          ],
+          "best": "sl4",
+          "why": "It must follow the client call, and Imran is away {{day:D+0}} and {{day:D+2}}. {{day:D+3}} morning is the earliest workable slot, provided the client call took the {{day:D+2}} slot."
+        },
+        {
+          "id": "r4",
+          "text": "Fiona: one hour to review the draft list of issues (comments due {{date:D+11}})",
+          "valid": [
+            "sl3",
+            "sl4",
+            "sl5"
+          ],
+          "best": "sl5",
+          "why": "Important but not urgent this week. Keep the earlier slots for time-sensitive items. It cannot go on {{day:D+1}} (Fiona in Liverpool) or in a half-hour slot."
+        }
+      ],
+      "rubric": "Each item: best slot = 1, another valid slot = 0.7, invalid slot = 0. Constraints: Fiona unavailable all day {{day:D+1}}; Miranda unavailable {{day:D+2}} afternoon; Imran unavailable {{day:D+0}} and {{day:D+2}}; Sophie available only {{day:D+2}} pm and {{day:D+3}} am.",
+      "modelAnswer": "Clash discussion today at 15:00; client call {{day:D+2}} 14:00; disclosure planning {{day:D+3}} 09:30; list of issues review {{day:D+4}} 11:00."
+    }
+  ],
+  "debrief": "Three habits protect a tribunal diary.\n\n**Diarise from the sealed order.** The judge gave rough indications at the hearing, and Imran turned them into dates. The written order then set different, precise dates. Only the order counts. Imran's disclosure date was nine days earlier than the real one. If his date had been later rather than earlier, the firm could have missed the deadline. Diarise each date as written, add the firm's reminders, copy the fee earner and correct anyone working from notes.\n\n**Read every new listing against the existing diary.** The Ellis final hearing runs for five days from {{date:D+147}}. Fiona is already conducting the Nwosu final hearing from {{date:D+149}}. That overlap is the most important thing in the inbox today. The order says postponement applications must be made as soon as possible, and tribunals expect promptness. It is not your decision whether to apply, ask for different dates or brief another advocate. But the fee earners must know today, and you should give them the time to discuss it.\n\n**Know who must act.** Separating our client's obligations from the claimant's tells you what to diarise as an action and what as a check. Both are still diarised.\n\nFinally, scheduling is about constraints. Work out who is unavailable, what depends on what and what is urgent, then place the time-critical items first."
+}

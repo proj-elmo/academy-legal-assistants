@@ -1,0 +1,211 @@
+{
+  "id": "sim-reg-onboarding-review",
+  "title": "New matter sign-off: reviewing two onboarding files",
+  "summary": "Review a residential purchase file and a company share issue file before matter opening, spot CDD gaps, read a conflict report, fix an engagement letter and escalate a money laundering red flag correctly.",
+  "firm": "thewlis-corrigan",
+  "module": "m06",
+  "competencies": ["compliance", "judgement", "matters", "conduct"],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Compliance and onboarding assistant. You review new-matter files for Priya Shah (MLRO) before the fee earner can start chargeable work.",
+  "briefing": "Two matters opened late last week are waiting for onboarding sign-off:\n\n- **30871-0001**: Harjit and Navdeep Sandhu, buying 14 Fernleigh Road, Chorley (Siobhan Brennan, Chorley office).\n- **27311-0002**: Lunecraft Joinery Ltd, share issue to a new investor and a shareholders' agreement (Daniel Corrigan).\n\nThe firm's **Onboarding checklist** sets out what must be on file. Read the checklist, the ID and CDD records, the conflict search report and the draft engagement letter. Identify what is missing, complete the CDD form for the company, check the engagement letter and decide what to do about an email that has just come in from Mr Sandhu.\n\nYou do not decide whether the firm can act. That is for the fee earner, the MLRO and, for conflicts, the COLP. Your job is to spot the gaps and route them correctly.",
+  "variables": {
+    "reviewDeadline": ["12:00", "14:00", "15:30"],
+    "gifterName": ["Kulvinder Sandhu", "Baljit Sandhu", "Manjit Sandhu"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-shah",
+        "to": "you",
+        "received": "D+0 08:30",
+        "subject": "Onboarding sign-off – Sandhu and Lunecraft",
+        "body": "Morning,\n\nPlease review the Sandhu and Lunecraft files against the checklist and send me your findings by **{{reviewDeadline}}**. Siobhan is keen to start searches on Sandhu and Daniel wants the Lunecraft engagement letter out today.\n\nIf anything looks like a money laundering concern, use the internal disclosure form and send it to me only. Please don't discuss it with the fee earner's clients or put it in an email to anyone else.\n\nThanks,\nPriya\n\n**Priya Shah**\nPractice Manager, MLRO and Data Protection Lead\nThewlis Corrigan LLP",
+        "attachments": ["doc-1"]
+      },
+      {
+        "id": "e2",
+        "from": "Harjit Sandhu <harjit.sandhu@mailbox.example>",
+        "to": "s.brennan@thewliscorrigan.example",
+        "cc": ["you"],
+        "received": "D+0 09:12",
+        "subject": "Deposit for Fernleigh Road – 30871-0001",
+        "body": "Hi Siobhan,\n\nGood news, we've got the deposit sorted. The £85,000 won't come from {{gifterName}} after all. My business contact's company, Northgate Trading FZE, is going to send it straight to you in four or five payments over the next fortnight. Can you send me your client account details today so he can get started?\n\nAlso, do we really need to send six months of bank statements? It feels a bit intrusive and Northgate's accountant says it isn't necessary. We'd like to exchange as quickly as possible.\n\nThanks\nHarjit",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "p-corrigan",
+        "to": "you",
+        "received": "D+0 08:50",
+        "subject": "Lunecraft – engagement letter",
+        "body": "Hi,\n\nDraft engagement letter for Lunecraft is on the file (doc-5). Can you check it against the checklist before it goes? I want it out this afternoon.\n\nOn the conflict report, Rowan Pike's name came up. I think that's the Rowan Pike who was in the boardroom on Friday, the new investor. Can you flag whatever the report says?\n\nDaniel\n\n**Daniel Corrigan**\nManaging Partner and COFA\nThewlis Corrigan LLP",
+        "attachments": ["doc-5"]
+      },
+      {
+        "id": "e4",
+        "from": "p-brennan",
+        "to": "you",
+        "received": "D-1 16:10",
+        "subject": "Sandhu – ID docs",
+        "body": "Hi,\n\nI've uploaded what I have for the Sandhus. Harjit came in on Friday with his passport and a utility bill. Navdeep couldn't make it, so I'll get her ID when they sign the contract. The mortgage offer isn't through yet, which is normal at this stage.\n\nThanks,\nSiobhan\n\n**Siobhan Brennan**\nChartered Legal Executive, Residential Property\nThewlis Corrigan LLP | Chorley ext. 402",
+        "attachments": ["doc-2"]
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Onboarding checklist – all new matters",
+        "folder": "Compliance",
+        "type": "checklist",
+        "version": "v9",
+        "modified": "D-200 10:00",
+        "author": "p-shah",
+        "body": "## Onboarding checklist\n\nThis checklist follows the firm's AML policy and risk assessment, which apply the Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017.\n\n**Before chargeable work starts**\n1. Conflict search run on the client, any connected parties and the other side. Any hit must be reviewed by the fee earner. Possible conflicts go to the COLP.\n2. Identity verified for **every** individual client: photo ID plus proof of address dated within the last 3 months (firm policy).\n3. For companies: Companies House extract, certificate of incorporation, and the people with significant control (PSC) register checked. Identify and verify **beneficial owners**, meaning any individual who owns or controls **more than 25%** of the shares or voting rights.\n4. Matter risk assessment completed.\n5. Engagement letter sent, setting out scope, who is responsible for the work and who supervises them, the best possible information on costs, and complaints information (including the right to complain to the Legal Ombudsman and the time limits).\n\n**Property purchases and other matters where money passes through client account**\n6. Source of funds evidenced (usually bank statements covering the period the money was built up). Gifted deposits need a signed gift letter and ID for the person giving the gift.\n7. Client account details are given only in the engagement letter or by telephone from the fee earner. **Never** by email reply.\n8. We do not accept money from third parties other than lenders or approved gifters without MLRO approval.\n\n**Concerns**: report on the internal disclosure form to the MLRO only. Do not tell the client or anyone else about a suspicion, as this may amount to tipping off."
+      },
+      {
+        "id": "doc-2",
+        "title": "CDD record – Sandhu – 30871-0001",
+        "folder": "30871-0001 / Compliance",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-1 16:05",
+        "author": "p-brennan",
+        "body": "| Item | Harjit Sandhu | Navdeep Sandhu |\n|---|---|---|\n| Photo ID | UK passport, checked in person {{date:D-3}} | **Not provided** |\n| Proof of address | Council tax bill dated **eight months ago** | **Not provided** |\n| Electronic ID check | Pass | Not run |\n\n**Purchase price:** £245,000\n**Mortgage:** £160,000 (offer awaited)\n**Deposit:** £85,000, stated at instruction as a gift from {{gifterName}} (uncle)\n**Gift letter:** not on file\n**Gifter ID:** not on file\n**Bank statements:** requested {{date:D-3}}, not received\n**Engagement letter:** sent {{date:D-3}}, signed copy not yet returned\n**Risk assessment:** draft, medium"
+      },
+      {
+        "id": "doc-3",
+        "title": "Conflict search report – 27311-0002 Lunecraft",
+        "folder": "27311-0002 / Compliance",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-3 11:42",
+        "author": "p-shah",
+        "body": "**Names searched:** Lunecraft Joinery Ltd; Mark Jessop; Anna Jessop; Rowan Pike; Pike Ventures Ltd\n\n| Name | Result |\n|---|---|\n| Lunecraft Joinery Ltd | Existing client – 27311-0001 (company formation, closed) |\n| Mark Jessop | Director of client – no separate matter |\n| Anna Jessop | No match |\n| **Rowan Pike** | **Match: current client – 31188-0001 \"Pike – sale of Pike Ventures Ltd shares\", fee earner Daniel Corrigan, open** |\n| Pike Ventures Ltd | Party in 31188-0001 |\n\n**Status:** Possible conflict. Fee earner review required."
+      },
+      {
+        "id": "doc-4",
+        "title": "Companies House extract and PSC register – Lunecraft Joinery Ltd",
+        "folder": "27311-0002 / Compliance",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-3 11:30",
+        "author": "p-shah",
+        "body": "**Lunecraft Joinery Ltd**: private limited company, incorporated in England and Wales.\n**Status:** Active. **Registered office:** Unit 7, Caton Road Trading Estate, Lancaster.\n**Directors:** Mark Jessop, Anna Jessop.\n\n**Current shareholdings (before the proposed share issue)**\n| Shareholder | Shares | % |\n|---|---|---|\n| Mark Jessop | 450 | 45% |\n| Anna Jessop | 300 | 30% |\n| Rowan Pike | 250 | 25% |\n\n**PSC register:** Mark Jessop (more than 25% but not more than 50% of shares); Anna Jessop (more than 25% but not more than 50% of shares).\n\n**ID on file:** Mark Jessop – passport and bank statement, verified {{date:D-3}}. Anna Jessop – none. Rowan Pike – none."
+      },
+      {
+        "id": "doc-5",
+        "title": "Draft engagement letter – Lunecraft Joinery Ltd – v1",
+        "folder": "27311-0002 / Correspondence",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D+0 08:45",
+        "author": "p-corrigan",
+        "body": "Dear Mr Jessop\n\n**Share issue and shareholders' agreement**\n\nThank you for instructing us. This letter sets out the terms on which we will act.\n\n**1. Scope.** We will advise on the company's affairs as needed.\n\n**2. Who will do the work.** Daniel Corrigan, Managing Partner, will have overall responsibility for this matter.\n\n**3. Costs.** Our charges are based on time spent at the hourly rates in our standard terms. We will let you know if costs become significant.\n\n**4. Money on account.** Please pay £1,500 on account to our client account. Our bank details are in our standard terms of business. Please telephone us to confirm them before you make any payment.\n\n**5. Complaints.** If you are unhappy with our service, please tell Daniel Corrigan.\n\nYours sincerely\n\nThewlis Corrigan LLP"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-brennan", "title": "Sandhu – order searches (pending onboarding sign-off)", "start": "D+0 15:00", "end": "D+0 15:30", "location": "Chorley", "notes": "" },
+      { "id": "cal-2", "owner": "p-corrigan", "title": "Lunecraft – call with Mark Jessop", "start": "D+0 16:00", "end": "D+0 16:30", "location": "Preston", "notes": "" },
+      { "id": "cal-3", "owner": "p-shah", "title": "MLRO review slot", "start": "D+0 14:00", "end": "D+0 15:00", "location": "Preston", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Onboarding review – 30871-0001 Sandhu", "due": "D+0", "owner": "you", "matter": "mt-3" },
+      { "id": "tk-2", "title": "Onboarding review – 27311-0002 Lunecraft", "due": "D+0", "owner": "you", "matter": "mt-9" },
+      { "id": "tk-3", "title": "Annual AML training refresher (e-learning)", "due": "D+11", "owner": "you" }
+    ],
+    "matters": ["mt-3", "mt-9"],
+    "chat": [
+      { "from": "p-brennan", "at": "D+0 09:20", "text": "Did you see Harjit's email? Can you send him the client account details so they can get going? I'm in a completion meeting until 11." },
+      { "from": "p-shah", "at": "D+0 09:31", "text": "I'm in all day. Disclosure forms to me only, please." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "Sandhu file: what is missing or not compliant?",
+      "instructions": "Compare the CDD record (doc-2) and Siobhan's email (e4) against the **Onboarding checklist** (doc-1). Select **every** item that needs action before the file can be signed off.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "No identity verification for Navdeep Sandhu", "correct": true, "why": "The checklist requires ID for every individual client before chargeable work. Waiting until contract signing is too late." },
+        { "id": "o2", "text": "Harjit's proof of address is older than the firm's three-month policy", "correct": true, "why": "The council tax bill is eight months old. This is a firm policy requirement, and an up-to-date document is needed." },
+        { "id": "o3", "text": "No gift letter or ID for the stated gifter", "correct": true, "why": "Checklist item 6. The deposit was described as a gift at instruction." },
+        { "id": "o4", "text": "Source of funds bank statements not received", "correct": true, "why": "Checklist item 6. The funds cannot be evidenced without them." },
+        { "id": "o5", "text": "Signed engagement letter not returned", "correct": true, "why": "Chase it. The client should confirm acceptance of the terms." },
+        { "id": "o6", "text": "Mortgage offer not yet received", "correct": false, "why": "As Siobhan says, this is normal at this stage of a purchase. It is a transaction step, not an onboarding requirement." },
+        { "id": "o7", "text": "Local authority search not yet ordered", "correct": false, "why": "Searches are a conveyancing step that follows onboarding. They are not a CDD gap." }
+      ],
+      "rubric": "Score = (correct selections − incorrect selections) ÷ 5, floored at zero. The five correct items come directly from the checklist. The two transaction steps are red herrings.",
+      "modelAnswer": "Select o1–o5: Navdeep's ID; Harjit's out-of-date proof of address; the gift letter and gifter ID; source of funds statements; the signed engagement letter. The mortgage offer and searches are normal transaction steps, not onboarding gaps."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Lunecraft: complete the company CDD summary",
+      "instructions": "Use the Companies House extract and PSC register (doc-4), the conflict report (doc-3) and the checklist (doc-1) to complete the CDD summary for Priya.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Beneficial owners to identify and verify", "options": ["Mark Jessop only", "Mark Jessop and Anna Jessop", "Mark Jessop, Anna Jessop and Rowan Pike", "None – the company itself is the client"], "answer": "Mark Jessop and Anna Jessop", "why": "Beneficial ownership means **more than** 25%. Mark (45%) and Anna (30%) qualify. Rowan Pike holds exactly 25%, which is not more than 25%. The PSC register matches this." },
+        { "id": "f2", "label": "Outstanding ID", "options": ["Anna Jessop", "Mark Jessop", "Nobody – all verified"], "answer": "Anna Jessop", "why": "Mark is verified. Anna is a beneficial owner and director with no ID on file." },
+        { "id": "f3", "label": "Rowan Pike", "options": ["Not a beneficial owner today, but the share issue to the new investor may change the percentages, so the fee earner should re-check after completion", "Must be verified now as a beneficial owner", "Irrelevant – ignore"], "answer": "Not a beneficial owner today, but the share issue to the new investor may change the percentages, so the fee earner should re-check after completion", "why": "Ownership is exactly 25% now. Ownership changes after a share issue, so beneficial ownership should be reviewed when it completes." },
+        { "id": "f4", "label": "Conflict status", "options": ["Possible conflict – refer to Daniel Corrigan and the COLP (Margaret Thewlis) before work starts", "Clear – the hit is a different person", "Clear – conflicts only matter in litigation"], "answer": "Possible conflict – refer to Daniel Corrigan and the COLP (Margaret Thewlis) before work starts", "why": "Rowan Pike is a current client in an open matter, and he is a party to the Lunecraft arrangements. His interests as a shareholder may differ from the company's. The fee earner and COLP must decide whether the firm can act. Conflicts also arise in transactional work." }
+      ],
+      "rubric": "One mark per field. Score is the proportion correct. The key learning points are the 'more than 25%' threshold and that a conflict hit on a current client goes to the fee earner and COLP for a decision.",
+      "modelAnswer": "Beneficial owners: Mark Jessop (45%) and Anna Jessop (30%). Outstanding ID: Anna Jessop. Rowan Pike holds exactly 25%, which is below the 'more than 25%' threshold, so he should be re-checked after the share issue. Conflict: possible. Rowan Pike is a current client on 31188-0001, so refer to Daniel Corrigan and Margaret Thewlis (COLP) before work starts."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "Check the Lunecraft engagement letter",
+      "instructions": "Daniel has asked you to check the draft engagement letter (doc-5) against item 5 of the checklist. Select **every** gap he should fix before it goes out.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Scope is too vague (\"advise on the company's affairs as needed\") and does not describe the share issue and shareholders' agreement", "correct": true, "why": "A clear scope protects the client and the firm. It should name the work and any exclusions." },
+        { "id": "o2", "text": "No estimate of likely overall cost", "correct": true, "why": "The SRA Code of Conduct for Solicitors (paragraph 8.7) requires clients to get the best possible information about pricing and likely overall cost. \"We will let you know if costs become significant\" is not enough." },
+        { "id": "o3", "text": "Complaints section omits the right to complain to the Legal Ombudsman and the time limits", "correct": true, "why": "Paragraph 8.3 of the Code requires clients to be told in writing, at the start, about their right to complain to the firm and to the Legal Ombudsman, and when they can do so." },
+        { "id": "o4", "text": "No supervisor is named for the work", "correct": false, "why": "Daniel is the managing partner with overall responsibility and is doing the work himself. The letter makes that clear." },
+        { "id": "o5", "text": "The letter asks the client to telephone to confirm bank details", "correct": false, "why": "This is good practice that protects against payment diversion fraud. It is not a gap." },
+        { "id": "o6", "text": "It is addressed to Mr Jessop rather than the company", "correct": false, "why": "Writing to the company's director as its contact is normal. The heading and terms make the company the client. Daniel may want to confirm this in the opening line." }
+      ],
+      "rubric": "Score = (correct selections − incorrect selections) ÷ 3, floored at zero. The three gaps are scope, cost information and complaints information. These are core client-care requirements.",
+      "modelAnswer": "Select o1, o2 and o3. Scope should describe the share issue and shareholders' agreement. Costs need an estimate or fee range (Code paragraph 8.7). Complaints must include the Legal Ombudsman and its time limits (paragraph 8.3). The telephone check on bank details is good practice, not a gap."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Harjit Sandhu's deposit email",
+      "instructions": "Read e2 from Harjit Sandhu and Siobhan's chat message. What should you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Reply to Harjit with the client account details as Siobhan asked, and remind him to send the bank statements.", "correct": false, "why": "The checklist says client account details are never given by email reply. Item 8 says third-party money needs MLRO approval. Sending the details invites funds the firm may not be able to accept." },
+        { "id": "o2", "text": "Do not send account details or reply on the funding point. Tell Siobhan you cannot release account details and that the file is not ready for sign-off. Submit an internal disclosure form to Priya (MLRO) setting out the change in source of funds, the overseas third-party company, the split payments and the reluctance to provide statements.", "correct": true, "why": "Several red flags appear together: the funding source changed late, money is coming from an unconnected overseas company in instalments, the client resists source-of-funds evidence, and there is pressure for speed. The MLRO decides what happens next. Do not mention the concern to the client (tipping off risk)." },
+        { "id": "o3", "text": "Email Harjit to say the firm is worried this looks like money laundering and needs an explanation.", "correct": false, "why": "Disclosing a suspicion to the client risks committing the tipping-off offence under the Proceeds of Crime Act 2002. Concerns go to the MLRO only." },
+        { "id": "o4", "text": "Tell Siobhan it is fine because the purchase price is modest and the clients seem genuine.", "correct": false, "why": "The price does not remove the red flags. Personal impressions are not a substitute for the checklist and the MLRO's judgement." }
+      ],
+      "rubric": "Full marks for withholding account details, keeping the file on hold, and reporting the concern to the MLRO without alerting the client. No marks for releasing details, alerting the client or ignoring the red flags.",
+      "modelAnswer": "Do not send the account details. Tell Siobhan neutrally that the file cannot be signed off yet and the account details cannot be released, and that you have referred a point to Priya. Complete the internal disclosure form for Priya with the facts: the late change from a family gift to Northgate Trading FZE, split payments, resistance to statements, and the urgency. Do not discuss the concern with the Sandhus. Priya, as MLRO, decides whether a report to the National Crime Agency is needed and how the matter proceeds."
+    },
+    {
+      "id": "t5",
+      "kind": "sequence",
+      "title": "Order the remaining steps on the Sandhu file",
+      "instructions": "Assume Priya has reviewed your disclosure and told Siobhan the matter may continue only once full CDD is complete. Put the remaining steps in the right order.",
+      "weight": 2,
+      "items": [
+        { "id": "s1", "text": "Obtain ID and current proof of address for both clients" },
+        { "id": "s2", "text": "Obtain source-of-funds evidence for the full deposit, plus any gift letter and gifter ID" },
+        { "id": "s3", "text": "MLRO reviews the evidence and approves the funding route" },
+        { "id": "s4", "text": "Fee earner gives client account details by telephone" },
+        { "id": "s5", "text": "Deposit funds received and matched to the approved source" },
+        { "id": "s6", "text": "Exchange of contracts" }
+      ],
+      "rubric": "Score = longest run in the correct relative order ÷ 6. ID and funds evidence must come before approval. Approval must come before account details are shared. Funds must be received before exchange.",
+      "modelAnswer": "1. ID for both clients. 2. Source-of-funds and gift evidence. 3. MLRO approval. 4. Account details by telephone. 5. Funds received and matched. 6. Exchange."
+    }
+  ],
+  "debrief": "Onboarding is where most compliance failures start, and a careful assistant catches them before money moves.\n\nOn the **Sandhu file**, the gaps were ordinary but each mattered: one client had no ID, a proof of address was out of date under firm policy, there was no gift letter, no statements and no signed engagement letter. The mortgage offer and searches were red herrings, because they are transaction steps, not CDD.\n\nThe **red flag** was the email. Look at the combination: a late change of funding source, money from an overseas company with no clear connection to the purchase, split payments, resistance to source-of-funds evidence, and pressure for speed. You do not have to decide whether it is money laundering. You report it to the MLRO on the internal form and say nothing to the client, because alerting someone to a suspicion can be the offence of tipping off. Pressure from a colleague (\"just send the account details\") does not override the checklist.\n\nOn **Lunecraft**, read percentages precisely. Beneficial ownership means **more than** 25%, so the 25% shareholder is not one today. Note that the share issue may change that. A conflict hit on a **current client** is never yours to clear. Route it to the fee earner and the COLP.\n\nFinally, an engagement letter is a compliance document. Scope, cost information and complaints rights, including the Legal Ombudsman, must be there from the start."
+}

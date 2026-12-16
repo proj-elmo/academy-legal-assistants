@@ -1,0 +1,136 @@
+{
+  "id": "m13-l06",
+  "module": "m13",
+  "number": 6,
+  "title": "Completion day, funds and payment fraud",
+  "summary": "Follow the money on completion day, understand CHAPS transfers, the Code for Completion by Post and the release of keys, and learn the controls that defeat payment diversion and Friday-afternoon fraud.",
+  "estimatedMinutes": 27,
+  "competency": "finance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "CHAPS", "definition": "The UK's same-day high-value payment system, commonly used to send completion monies between conveyancers' client accounts." },
+    { "term": "Code for Completion by Post", "definition": "The Law Society code under which the seller's conveyancer acts as agent for the buyer's conveyancer to complete without a face-to-face meeting." },
+    { "term": "Release of keys", "definition": "The seller's conveyancer's authority to the estate agent to hand over the keys once completion monies have been received." },
+    { "term": "Payment diversion fraud", "definition": "Fraud in which criminals trick a client or firm into sending money to the criminal's bank account, often by impersonating someone in the transaction by email." },
+    { "term": "Friday afternoon fraud", "definition": "A common name for conveyancing payment diversion fraud, so called because many completions take place on Fridays when everyone is busy and recovery over the weekend is harder." }
+  ],
+  "sources": ["law-society-completion-by-post", "sra-scam-alerts", "law-society-scs", "sra-code-solicitors", "sra-accounts-rules"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Completion day brings together everything that has happened on the file. Money arrives from the client and the lender, is sent to the seller's conveyancer, is used to pay off the seller's mortgage and is paid on to the seller or up the chain. Ownership passes, and keys change hands. For an assistant, completion day is about **precision, timing and vigilance**: the right amount, to the right account, at the right time, without falling for a fraudster's email."
+    },
+    {
+      "type": "text",
+      "md": "### Following the money on a purchase\n\nOn completion day, the buyer's conveyancer will normally already hold:\n\n- the **mortgage advance** from the lender, requested in advance by the certificate of title;\n- the **client's balance**, sent in cleared funds by the date in the completion statement;\n- the **deposit**, which was sent on exchange and is already with the seller's conveyancer.\n\nThe fee earner or the accounts team, on the fee earner's authority, sends the balance of the purchase price to the seller's conveyancer, usually by **CHAPS**, a same-day payment system. The seller's conveyancer confirms receipt, telephones the estate agent to **release the keys**, and sends the signed transfer and other completion documents to the buyer's conveyancer.\n\nOn a **sale**, the steps run the other way: receive the purchase money, check the amount against the completion statement, redeem the seller's mortgage using the redemption figure, pay the estate agent if instructed, and send the balance to the seller or use it on the seller's related purchase."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Completion time and the Code for Completion by Post",
+      "md": "The contract fixes the date and usually a latest time for completion; the Standard Conditions of Sale provide a default time, and contracts often specify an earlier one to give a chain time to complete the same day. Most residential completions follow the Law Society **Code for Completion by Post**, under which the seller's conveyancer acts as the buyer's conveyancer's agent to complete once the money arrives. CQS firms must use the Code, and others commonly adopt it. If money arrives late, the contract may require compensation, so delays must be reported to the fee earner immediately."
+    },
+    {
+      "type": "text",
+      "md": "### Why conveyancing attracts payment fraud\n\nCriminals target conveyancing because it combines large sums, predictable timing and many parties communicating by email. Typical attacks include:\n\n- **Client impersonation.** A fraudster hacks or spoofs a client's email and asks the firm to send the sale proceeds to a 'new' account.\n- **Firm impersonation.** A fraudster sends the buyer an email that appears to come from the firm, with 'updated' bank details for the deposit or balance. This is the classic **Friday afternoon fraud**: the client pays, the money vanishes, and nobody notices until Monday.\n- **Other-side impersonation.** A fraudster poses as the seller's conveyancer and supplies false completion bank details on what looks like a genuine form.\n- **Seller impersonation.** A fraudster poses as the owner of a property, often one that is empty, let or mortgage-free, and tries to sell it.\n\nThe Solicitors Regulation Authority publishes scam alerts and has repeatedly warned that cyber-enabled payment fraud is a serious risk for conveyancing firms. Losses can be impossible to recover."
+    },
+    {
+      "type": "diagram",
+      "id": "m13-g04",
+      "kind": "layers",
+      "title": "Layers of defence against payment diversion",
+      "caption": "No single control is enough. Firms combine several layers, from the first client care letter to the moment money is released.",
+      "nodes": [
+        { "id": "l1", "label": "Warn at the outset", "detail": "The client care letter and email footers tell clients that the firm will never change its bank details by email and that they must check details by phone before paying." },
+        { "id": "l2", "label": "Collect details securely", "detail": "Client bank details are obtained at onboarding through a secure method and verified, not taken from a late email." },
+        { "id": "l3", "label": "Verify every change by phone", "detail": "Any request to change bank details is checked by calling the client or firm on a number already held on file or independently sourced, never the number in the email." },
+        { "id": "l4", "label": "Check the other side", "detail": "Confirm the other conveyancer is genuine using the regulator's register or the firm's checking service, and verify their account details through a trusted route." },
+        { "id": "l5", "label": "Authorise and release carefully", "detail": "Payments are approved by an authorised signatory, follow the accounts team's checks and are not rushed by pressure or deadlines." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: the golden rule",
+      "md": "**Never act on bank details received or changed by email without verifying them by telephone**, using a number you already hold or have obtained independently, never the number in the email or its signature block. Record the call in a file note: who you spoke to, the number you called, what was confirmed and when. If anything feels wrong, stop and escalate. A short delay is always better than a payment you cannot recover."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m13-a06",
+        "kind": "branching",
+        "title": "The Friday morning email",
+        "instructions": "It is 10:40 on a Friday. Completion of Kwame Mensah's sale is due today. Choose how to respond at each step.",
+        "competency": "finance",
+        "start": "s1",
+        "nodes": {
+          "s1": { "speaker": "Email from 'Kwame Mensah'", "text": "Hi, my bank has frozen my old account for a security review. Please send my sale proceeds today to my new account below instead. I'm in meetings all day so can't talk, but this is urgent. Thanks, Kwame", "choices": [
+            { "text": "Update the payee details on the completion payment request so the money goes to the new account.", "next": "s2", "score": 0, "feedback": "This is the classic pattern of payment diversion fraud: changed details, urgency and a reason not to speak. Acting on it could send the client's money to a criminal." },
+            { "text": "Do not change anything. Tell the fee earner straight away and call Kwame on the mobile number on the file from onboarding.", "next": "s3", "score": 2, "feedback": "Correct. You verify through an independent channel and escalate at once." },
+            { "text": "Reply to the email asking Kwame to confirm the new details are correct.", "next": "s4", "score": 0, "feedback": "If the email account is compromised, the fraudster will simply reply 'yes'. Verification must use a different channel." }
+          ] },
+          "s2": { "speaker": "Accounts team", "text": "The accounts team asks you to confirm the change has been verified by phone, as the payment procedure requires. What do you do?", "choices": [
+            { "text": "Confirm it has been verified, because the email came from Kwame's usual address.", "next": "end-bad", "score": 0, "feedback": "A familiar email address proves nothing: accounts are hacked and addresses are spoofed. Confirming a check you did not carry out is also a serious conduct issue." },
+            { "text": "Admit it has not been verified, withdraw the change and escalate to the fee earner.", "next": "s3", "score": 1, "feedback": "Better late than never. The accounts check has done its job, but the change should never have been made." }
+          ] },
+          "s3": { "speaker": "Kwame Mensah, on his file mobile number", "text": "What email? I haven't changed anything and my account is fine. Please don't send money anywhere else.", "choices": [
+            { "text": "Reassure Kwame, make a detailed file note, and report the email to the fee earner and the firm's IT or security contact under the firm's procedure, without replying to the email.", "next": "end-good", "score": 2, "feedback": "Exactly right. Preserve the evidence, record the call and let the people responsible for security and reporting take over." },
+            { "text": "Reply to the fraudster's email telling them you know it is a scam.", "next": "end-mixed", "score": 0, "feedback": "Engaging with the fraudster gains nothing and may alert them. Leave the email untouched and report it through the firm's procedure." }
+          ] },
+          "s4": { "speaker": "Email from 'Kwame Mensah'", "text": "Yes, confirmed, please send it to the new account. Very urgent!", "choices": [
+            { "text": "Treat the reply as verification and update the details.", "next": "end-bad", "score": 0, "feedback": "A reply from the same email account is not independent verification." },
+            { "text": "Stop, call Kwame on the number from the file and tell the fee earner.", "next": "s3", "score": 1, "feedback": "Good recovery. The independent phone call is the step that matters." }
+          ] },
+          "end-good": { "text": "The proceeds go to Kwame's verified account on time. The firm logs the attempted fraud, warns staff and decides whether any report is needed. You protected the client and the firm.", "end": true },
+          "end-mixed": { "text": "The money is safe, but replying to the fraudster was unnecessary and could have complicated the firm's response. Next time, report and leave the email alone.", "end": true },
+          "end-bad": { "text": "The sale proceeds are sent to a criminal's account. Recovery is uncertain, the client has lost their money, and the firm faces a claim and regulatory scrutiny. This is exactly the loss that phone verification prevents.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Your role on completion day\n\nCompletion-day tasks vary by firm, but assistants commonly:\n\n- check first thing that the client's balance and the mortgage advance have **arrived and been allocated** to the right matter;\n- confirm the **completion figure** matches the completion statement and the other side's completion information, and flag any difference before payment is authorised;\n- prepare the **payment request** for the accounts team, using bank details that were verified earlier in the matter, not details copied from the latest email;\n- keep a **running file note** of each call and confirmation, with times;\n- on a sale, confirm **receipt of funds** to the fee earner so the keys can be released, and prepare the redemption payment using the lender's verified details;\n- send the client a short, approved confirmation that completion has taken place.\n\nSome banks now offer **Confirmation of Payee**, which checks whether the account name matches the details entered. It is a useful extra check, but it does not replace the telephone verification your firm requires. Pressure is the fraudster's favourite tool: if someone insists that a payment must go **now** to an account you have not verified, that is a reason to slow down, not speed up."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a delayed completion",
+      "scenario": "You work on the purchase side for Ewa Kowalczyk. It is 12:15 on completion day. The lender's mortgage advance has not arrived in the client account, although the certificate of title was sent in good time. The seller's conveyancer has emailed to ask when the money will be sent, because their client is buying another property further up the chain.",
+      "steps": [
+        { "label": "Step 1", "md": "You check with the accounts team that the funds have genuinely not arrived and have not been received under a different reference." },
+        { "label": "Step 2", "md": "You tell the fee earner, Daniel Achterberg, immediately, with the facts: amount expected, lender, time the certificate of title was sent, and the latest completion time in the contract." },
+        { "label": "Step 3", "md": "At Daniel's direction you telephone the lender's completions team to chase, and record who you spoke to and what they said." },
+        { "label": "Step 4", "md": "Daniel, not you, speaks to the seller's conveyancer about the delay and any consequences under the contract. You do not promise that the money will arrive by a particular time." }
+      ],
+      "takeaway": "Late funds affect the whole chain and can have contractual consequences. Gather the facts quickly, escalate immediately and leave commitments to the other side to the fee earner."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m13-l06-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "If an email asking you to change a client's bank details comes from the client's usual email address, it is safe to rely on it without further checks.",
+        "options": [ { "id": "t", "text": "True" }, { "id": "f", "text": "False" } ],
+        "answer": ["f"],
+        "explanation": "False. Email accounts can be hacked and addresses spoofed, so a familiar address proves nothing. Changes to bank details must be verified by telephone using a number already held on file or obtained independently, never one supplied in the email."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "If you suspect money has gone to the wrong account",
+      "md": "Speed matters. Tell the fee earner and the firm's finance or compliance lead **immediately** so the bank can be contacted to try to stop or recall the payment. Do not wait until you are sure. The firm will decide on reporting to the police, the insurer and the regulator; your job is to raise the alarm and preserve the emails and records."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "On completion the buyer's conveyancer sends the balance, usually by CHAPS; the seller's conveyancer confirms receipt, releases the keys, redeems the mortgage and accounts to the seller.",
+        "Most residential completions follow the Law Society Code for Completion by Post, and the contract fixes the date and latest time.",
+        "Payment diversion fraud targets clients, firms and the other side, often on busy Fridays.",
+        "Never act on emailed bank details or changes without verifying them by telephone on an independently sourced number, and record the check.",
+        "Escalate any delay or suspected fraud to the fee earner at once; commitments to the other side are for the fee earner."
+      ]
+    }
+  ]
+}

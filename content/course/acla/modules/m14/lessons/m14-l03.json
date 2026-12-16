@@ -1,0 +1,134 @@
+{
+  "id": "m14-l03",
+  "module": "m14",
+  "number": 3,
+  "title": "Acas early conciliation, time limits and settlement",
+  "summary": "Understand how early conciliation works, how it interacts with tribunal time limits, and the difference between COT3s and settlement agreements.",
+  "estimatedMinutes": 28,
+  "competency": "deadlines",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Early conciliation (EC)", "definition": "The Acas process that most prospective claimants must start before presenting a tribunal claim." },
+    { "term": "EC certificate", "definition": "The numbered certificate Acas issues when conciliation ends without settlement or is declined; the number goes on the ET1." },
+    { "term": "Day A and Day B", "definition": "Statutory shorthand for the date Acas receives the EC notification (Day A) and the date the certificate is received or treated as received (Day B)." },
+    { "term": "COT3", "definition": "A binding settlement recorded by Acas following conciliation." },
+    { "term": "Settlement agreement", "definition": "A written agreement waiving statutory claims, valid only if statutory conditions are met, including independent legal advice." },
+    { "term": "Relevant independent adviser", "definition": "A person qualified under the legislation, such as a qualified lawyer, who advises the individual on a settlement agreement and must be insured and named." }
+  ],
+  "sources": ["acas-early-conciliation", "acas-et-time-limits", "acas-settlement-agreements", "acas-employment-rights-act-2025", "legislation-era-1996", "legislation-equality-act-2010", "gov-employment-tribunal"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In employment work, the single most damaging mistake a firm can make is to miss a time limit. Tribunal time limits are short compared with civil court limitation periods, and Acas warns that they are, in most cases, strictly enforced. A tribunal has only limited power to accept a late claim, and the tests for doing so are demanding. This lesson explains how **Acas early conciliation** works, how it pauses the time limit, and how disputes are settled either through Acas (a **COT3**) or by a **settlement agreement**.\n\nTwo points apply throughout. First, every limitation date on an employment matter must be **calculated and confirmed by the fee earner**, and many firms require a second check by another solicitor. Second, the law on time limits changed on 1 October 2026, so you must check which regime applies to the facts."
+    },
+    {
+      "type": "text",
+      "md": "### Early conciliation\n\nBefore presenting most employment tribunal claims, a prospective claimant must notify Acas. Acas states plainly: \"You must notify Acas if you want to make a claim to an employment tribunal.\" Notification is made using Acas's online form or by phone, and gives the names and addresses of the prospective claimant and respondent. Taking part in conciliation itself is voluntary: either side can decline. A small number of claims and situations are exempt from the requirement, for example an application for interim relief, but whether an exemption applies is a question for the fee earner.\n\nAfter notification, an Acas conciliator contacts the parties separately and tries to help them reach a settlement. Acas states that early conciliation can last **up to 12 weeks** (the period was extended from six weeks to 12 weeks by regulations in force from 1 December 2025, subject to transitional provisions). If the dispute settles, Acas records the terms in a **COT3**. If it does not settle, or either party declines, Acas issues an **early conciliation certificate** with a unique number. That number must be entered on the ET1 claim form; a claim without a valid certificate number may be rejected unless an exemption applies.\n\nEmployers can also contact Acas to start conciliation, and Acas can conciliate after a claim has been presented, right up to the hearing."
+    },
+    {
+      "type": "text",
+      "md": "### Tribunal time limits\n\nAccording to Acas, the time limit depends on when the problem happened:\n\n- for problems that happened **on or after 1 October 2026**, the limit for most claims is **6 months less one day**;\n- for problems that happened **before 1 October 2026**, the limit for most claims is **3 months less one day**, with a few claim types (such as statutory redundancy pay and equal pay) having 6 months less one day.\n\nAcas's own examples: if pay was wrong on 30 September 2026, the limit ran until 11:59pm on 29 December 2026; if pay was wrong on 1 October 2026, the limit runs until 11:59pm on 31 March 2027.\n\nThe **start date** depends on the claim. For unfair dismissal it is usually the effective date of termination (the last day of the notice period, or the date of dismissal if no notice was given). For pay it is the date of the incorrect payment. For discrimination it is generally the most recent act included in the claim. Ongoing or repeated incidents make this complex, which is exactly why the fee earner must decide.\n\n**How early conciliation affects the limit.** If the prospective claimant notifies Acas *within* the time limit, the clock is paused during conciliation. The legislation (for example, section 207B of the Employment Rights Act 1996) uses the labels **Day A** (the day Acas receives the notification) and **Day B** (the day the certificate is received, or treated as received). The period from the day after Day A up to and including Day B does not count. Acas also confirms that once you notify within your time limit, you will have at least one month from receiving the certificate to make your claim. Raising a grievance or appealing internally does **not** pause the time limit."
+    },
+    {
+      "type": "diagram",
+      "id": "m14-g02",
+      "kind": "timeline",
+      "title": "How early conciliation pauses the clock",
+      "caption": "An illustrative unfair dismissal timeline. Dates are fictional and calculations must always be confirmed by the fee earner.",
+      "nodes": [
+        { "id": "n1", "label": "Effective date of termination", "meta": "15 Oct 2026", "detail": "The dismissal takes effect. Because the problem happened after 1 October 2026, the fee earner confirms the six months less one day limit applies." },
+        { "id": "n2", "label": "Unextended limit", "meta": "14 Apr 2027", "detail": "Six months less one day from 15 October 2026. This is the date by which Acas must be notified." },
+        { "id": "n3", "label": "Acas notified (Day A)", "meta": "10 Dec 2026", "detail": "Notification is made within the time limit, so the pause applies. Keep the Acas acknowledgement on file." },
+        { "id": "n4", "label": "Certificate received (Day B)", "meta": "20 Jan 2027", "detail": "Conciliation ends without settlement. The days from 11 December 2026 to 20 January 2027 inclusive (41 days) do not count." },
+        { "id": "n5", "label": "Extended limit", "meta": "25 May 2027", "detail": "14 April 2027 plus 41 days. The fee earner confirms this date, it is diarised with reminders, and a second solicitor checks it." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The limit expires at the end of the last day, not 4pm",
+      "md": "Acas describes limits as running to 11:59pm on the final day, but no firm should plan to file late in the evening. Systems fail and forms get rejected. Most firms set an internal target to present a claim days or weeks before the limit. Never treat the statutory deadline as your working deadline."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m14-l03-c1",
+        "competency": "deadlines",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "A client tells you she has been waiting for the outcome of her internal appeal before contacting a solicitor. True or false: the internal appeal pauses the tribunal time limit.",
+        "options": [ { "id": "t", "text": "True" }, { "id": "f", "text": "False" } ],
+        "answer": ["f"],
+        "explanation": "Acas is clear that grievance, disciplinary and appeal procedures do not change the time limit. Only notifying Acas for early conciliation within the limit pauses it. Escalate the matter to the fee earner urgently."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### COT3 agreements and settlement agreements\n\nEmployment disputes are often settled rather than fought to a hearing. There are two main routes, and both allow statutory claims to be waived, which normally cannot be done by an ordinary contract.\n\n**COT3.** Where Acas has conciliated, the agreed terms are recorded on a COT3 form. Acas describes it as legally binding, and once a case settles the claimant cannot take the settled claims to the tribunal. A COT3 does not require the individual to have independent legal advice, although they often do.\n\n**Settlement agreements.** Outside Acas, a statutory claim can be validly waived only by a settlement agreement that meets conditions set out in legislation (section 203 of the ERA 1996 and section 147 of the Equality Act 2010). Acas summarises them: the agreement must be **in writing**; relate to particular complaints or proceedings; the individual must have received advice from a **relevant independent adviser** on its terms and effect; the adviser must be **insured** and **named** in the agreement; and the agreement must state that the statutory conditions are satisfied. Relevant advisers include qualified lawyers, and certain certified trade union officials and advice centre workers.\n\nWhen your firm advises the individual, the fee earner gives that advice and signs the adviser's certificate. When your firm acts for the employer, you may prepare drafts and track negotiations, but the employee must be advised by their own adviser. Employers commonly contribute towards that adviser's fees; the amount is a matter of negotiation."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Never sign or certify on behalf of a solicitor",
+      "md": "The adviser's certificate in a settlement agreement is given personally by the adviser. If a client asks you to \"just confirm it's fine to sign\", or the other side chases for a signed certificate while the fee earner is away, escalate. Do not sign, date or send a certificate without the adviser's explicit instruction."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: checking a settlement agreement before completion",
+      "scenario": "Rebecca Lindqvist, a partner at Harcourt Vale, is advising former sales manager Tomasz Nowak on a settlement agreement offered by his employer. The employer's solicitors send the engrossment for signature. Rebecca asks you to run the firm's pre-signature checklist.",
+      "steps": [
+        { "label": "Step 1", "md": "You compare the engrossment against the last agreed draft using document comparison software and find that the payment date has changed from 14 to 28 days. You flag it to Rebecca." },
+        { "label": "Step 2", "md": "You check that the adviser named in the agreement is Rebecca, with the firm's correct name and address, and that the insurance statement matches the wording the firm uses." },
+        { "label": "Step 3", "md": "You confirm that the adviser's certificate is attached for Rebecca to sign, and that Tomasz's attendance note records the advice meeting." },
+        { "label": "Step 4", "md": "You diarise the payment date and a reminder to check receipt, ready for when the agreement completes." }
+      ],
+      "takeaway": "The assistant's value is in accurate checking and diarising. The legal advice and the certificate remain the solicitor's responsibility."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m14-a03",
+        "kind": "decision-tree",
+        "title": "New enquiry: what happens next?",
+        "instructions": "Walk through the tree for a new prospective claimant enquiry, then test it against the scenarios.",
+        "competency": "deadlines",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Has the caller given the date of the event they are complaining about (for example, dismissal date)?", "options": [ { "label": "Yes", "next": "q2" }, { "label": "No", "next": "o1" } ] },
+          "q2": { "text": "Is the event more than about four months ago, or does the caller mention a possible earlier event they also complain about?", "options": [ { "label": "Yes", "next": "o2" }, { "label": "No", "next": "q3" } ] },
+          "q3": { "text": "Has the caller already notified Acas and received a certificate?", "options": [ { "label": "Yes", "next": "o3" }, { "label": "No", "next": "o4" } ] },
+          "o1": { "outcome": "Ask for the key date and any documents showing it. Do not assume a date. Pass the enquiry to the fee earner promptly, noting that the date is unconfirmed.", "tone": "caution" },
+          "o2": { "outcome": "Escalate immediately to the fee earner. The limit may be close or may already have passed, and the applicable regime may depend on whether events were before or after 1 October 2026.", "tone": "escalate" },
+          "o3": { "outcome": "Record the certificate number and Day A and Day B dates, request a copy of the certificate, and escalate the same day: once Day B has passed, the remaining time to claim can be short.", "tone": "escalate" },
+          "o4": { "outcome": "Record the facts and pass to the fee earner the same day so they can calculate the limit and decide on Acas notification. Do not notify Acas without instructions.", "tone": "ok" }
+        },
+        "scenarios": [
+          { "text": "A caller dismissed seven months ago says he has only just finished his appeal.", "expected": "o2" },
+          { "text": "A caller dismissed three weeks ago has not contacted Acas.", "expected": "o4" },
+          { "text": "A caller dismissed six weeks ago received her Acas certificate yesterday.", "expected": "o3" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ on limitation controls",
+      "md": "Some firms require the limitation date to be entered in the case management system by the fee earner personally, with a second solicitor signing it off; others allow assistants to enter a date the fee earner has confirmed in writing. Whatever the process, the calculation is never the assistant's alone."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m14-f012", "m14-f013", "m14-f014", "m14-f015", "m14-f016"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Most prospective claimants must notify Acas before presenting a tribunal claim; taking part in conciliation is voluntary and can last up to 12 weeks.",
+        "Acas states that for problems on or after 1 October 2026 most claims have a limit of 6 months less one day; earlier problems may still have 3 months less one day.",
+        "Notifying Acas within the limit pauses the clock between Day A and Day B, and the claimant has at least one month after the certificate to claim.",
+        "Internal grievances and appeals do not pause the time limit.",
+        "A COT3 records an Acas-conciliated settlement; a settlement agreement must meet statutory conditions, including advice from an insured, named relevant independent adviser.",
+        "Limitation dates are always calculated and confirmed by the fee earner, and diarised with early internal targets."
+      ]
+    }
+  ]
+}

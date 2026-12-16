@@ -1,0 +1,134 @@
+{
+  "id": "m12-l02",
+  "module": "m12",
+  "number": 2,
+  "title": "Company documents, registers and decisions",
+  "summary": "Understand a company's constitutional documents and statutory registers and how directors and shareholders make and record decisions.",
+  "estimatedMinutes": 26,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Certificate of incorporation", "definition": "The certificate issued by Companies House confirming that the company has been incorporated, with its name, number and date of incorporation." },
+    { "term": "Statutory registers", "definition": "Registers a company must keep under the Companies Act 2006, such as the register of members and the PSC register." },
+    { "term": "Board minutes", "definition": "The formal written record of a meeting of the directors and the decisions taken." },
+    { "term": "Ordinary resolution", "definition": "A shareholder resolution passed by a simple majority." },
+    { "term": "Special resolution", "definition": "A shareholder resolution passed by a majority of not less than 75%." },
+    { "term": "Stock transfer form", "definition": "The document used to transfer fully paid shares in a private company from one holder to another." }
+  ],
+  "sources": ["legislation-companies-act-2006", "legislation-ca2006-s113", "legislation-ca2006-s248", "legislation-ca2006-s282", "legislation-ca2006-s283", "legislation-ca2006-s288", "legislation-ca2006-s297", "legislation-ca2006-s30", "legislation-ca2006-s790m", "gov-psc-guidance", "gov-articles-of-association"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every corporate transaction depends on the paperwork of the companies involved. Before a buyer pays millions of pounds for shares, someone must check who actually owns those shares, who the directors are and whether the company has the power to do what it is about to do. Legal assistants are often asked to pull, check and update these records, so you need to know what each one is.\n\n### The company's constitution\n\n- **Certificate of incorporation.** Issued by Companies House when the company is formed. It shows the company's name, registered number and date of incorporation. If the company has changed its name, there will also be a certificate of incorporation on change of name.\n- **Articles of association.** The company's rulebook. The articles govern how directors are appointed, how board meetings work, how shares can be transferred (including any pre-emption rights giving existing shareholders first refusal) and how shareholders make decisions. Many private companies use the **model articles** prescribed under the Companies Act 2006, either unchanged or amended; others have fully bespoke articles.\n- **Memorandum of association.** For companies formed under the Companies Act 2006, this is a short statement by the founding subscribers that they wish to form a company. Older companies' memoranda contained much more, including objects clauses, which are now generally treated as part of the articles.\n- **Shareholders' agreement.** Not a public document and not part of the constitution, but often just as important. It is a private contract between shareholders that may require their consent to a sale."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Always check you have the current articles",
+      "md": "Download the articles from the Companies House register and check the filing history for any later special resolutions that changed them. An outdated copy on the client file is a common source of error, for example where a later resolution removed a director's casting vote or added drag-along rights."
+    },
+    {
+      "type": "text",
+      "md": "### Statutory registers\n\nThe Companies Act 2006 requires a company to keep certain registers. The core ones you will meet are:\n\n- **Register of members** (shareholders), showing each member's name, address, the shares held, and the dates they became and ceased to be a member (section 113).\n- **Register of directors** and a separate **register of directors' residential addresses**.\n- **Register of secretaries**, if the company has a secretary (private companies are not required to have one).\n- **Register of people with significant control (PSC register)**, recording individuals or relevant legal entities with significant control, for example those holding more than 25% of the shares or voting rights (section 790M).\n\nPrivate companies can elect to keep some of this information on the public register at Companies House instead of in their own registers. The Economic Crime and Corporate Transparency Act 2023 also contains reforms to registers that are being brought in over time, so check the current position on gov.uk before advising the team on where a register must be kept.\n\nCompanies must also keep **minutes** of directors' meetings for at least ten years (section 248) and records of shareholder resolutions and meetings."
+    },
+    {
+      "type": "diagram",
+      "id": "m12-g02",
+      "kind": "hierarchy",
+      "title": "A company's key records",
+      "caption": "Click each record to see what it contains and why it matters on a transaction.",
+      "nodes": [
+        { "id": "r", "label": "Company records", "detail": "Everything a buyer's team checks to confirm who owns and runs the company and what it can do." },
+        { "id": "c", "label": "Constitution", "parent": "r", "detail": "The documents that create the company and set its internal rules." },
+        { "id": "c1", "label": "Certificate of incorporation", "parent": "c", "detail": "Confirms name, number and date of incorporation. Check for any change-of-name certificates." },
+        { "id": "c2", "label": "Articles of association", "parent": "c", "detail": "The rulebook, including share transfer restrictions and decision-making rules." },
+        { "id": "g", "label": "Statutory registers", "parent": "r", "detail": "Records the Companies Act 2006 requires the company to maintain." },
+        { "id": "g1", "label": "Register of members", "parent": "g", "detail": "Who legally owns the shares. Entry in this register is what makes someone a member." },
+        { "id": "g2", "label": "PSC register", "parent": "g", "detail": "Individuals and relevant legal entities with significant control over the company." },
+        { "id": "g3", "label": "Directors and secretaries", "parent": "g", "detail": "Officer registers, including directors' residential addresses kept separately." },
+        { "id": "d", "label": "Decision records", "parent": "r", "detail": "Evidence that decisions were properly made." },
+        { "id": "d1", "label": "Board minutes", "parent": "d", "detail": "Directors' decisions. Must be kept for at least ten years." },
+        { "id": "d2", "label": "Shareholder resolutions", "parent": "d", "detail": "Ordinary, special and written resolutions; some must be filed at Companies House." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Share certificates and stock transfer forms\n\nA **share certificate** is evidence that the named person holds the shares stated. It is not the same as legal title: legal ownership of shares in a UK company follows the **register of members**. On a sale, the seller signs a **stock transfer form** in favour of the buyer and hands it over at completion with the original share certificate (or an indemnity for a lost certificate). The buyer then pays any stamp duty due, the company's board approves the transfer, the register of members is updated and a new certificate is issued. HMRC's guidance on gov.uk explains how to use a stock transfer form and pay stamp duty; in practice many people call the standard form a \"J30\".\n\n### Who decides what: directors and shareholders\n\nA company acts through two bodies:\n\n- **The board of directors** manages the business day to day. Directors make decisions at **board meetings** (recorded in **board minutes**) or, if the articles allow, by written resolution of the directors.\n- **The shareholders (members)** make certain reserved decisions, mostly set by the Companies Act 2006 and the articles. They decide by **resolution**, either at a **general meeting** or, for a private company, by **written resolution**."
+    },
+    {
+      "type": "text",
+      "md": "### Ordinary and special resolutions\n\n- An **ordinary resolution** needs a **simple majority**, meaning more than 50% (section 282). Examples include removing a director, or authorising directors to allot shares where that authority is needed.\n- A **special resolution** needs a majority of **not less than 75%** (section 283). Examples include changing the articles, changing the company name and disapplying statutory pre-emption rights.\n\nA copy of every special resolution must be sent to Companies House **within 15 days** after it is passed (section 30). Certain ordinary resolutions must also be filed, so check before assuming none is needed.\n\n### Written resolutions\n\nA private company can pass shareholder resolutions in writing instead of holding a meeting (section 288). The resolution is circulated to eligible members, and it is passed when the required majority of eligible members has signified agreement: a simple majority of the total voting rights for an ordinary resolution and 75% for a special resolution. Unless the articles set a different period, a written resolution **lapses if it is not passed within 28 days** of the circulation date (section 297). Two resolutions cannot be passed by written resolution: removing a director and removing an auditor before the end of their term.\n\nNote the voting difference: at a meeting a majority is usually calculated on votes cast, but a written resolution needs agreement from the required proportion of *all* eligible members' voting rights."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: preparing completion board minutes",
+      "scenario": "Tom Okafor asks you to prepare the first draft of the Kestrel Packaging Ltd completion board minutes from the firm's precedent. Kestrel has three directors: Gareth Llewellyn, Mei Chen and Daniel Mensah. Gareth and Mei will resign at completion, and two Brightwater nominees will be appointed.",
+      "steps": [
+        { "label": "Step 1", "md": "Check Kestrel's articles for the **quorum** of board meetings and any rules on directors' conflicts. The model articles for private companies set a quorum of two unless otherwise fixed. Note it for Tom." },
+        { "label": "Step 2", "md": "Insert the correct company name and number from Companies House, not from a previous email. Check the names of the incoming directors against their identity documents." },
+        { "label": "Step 3", "md": "Follow the precedent's order: approve the transfers of shares, approve the appointment of new directors, accept the resignations, change the registered office if required, and instruct the updating of the registers and the issue of new share certificates." },
+        { "label": "Step 4", "md": "Highlight anything you are unsure about, such as whether a shareholder resolution is also needed, and send the draft to Tom with a short covering note." }
+      ],
+      "takeaway": "You prepare the draft from a precedent and check the factual details. The fee earner decides what resolutions are needed and whether the meeting is validly constituted."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m12-l02-c01",
+        "competency": "terminology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A private company wants its shareholders to approve a change to its articles of association by written resolution. What majority is required?",
+        "options": [
+          { "id": "a", "text": "More than 50% of the votes cast" },
+          { "id": "b", "text": "Not less than 75% of the total voting rights of eligible members" },
+          { "id": "c", "text": "All shareholders unanimously" },
+          { "id": "d", "text": "Not less than 75% of the directors" }
+        ],
+        "answer": ["b"],
+        "explanation": "Changing the articles requires a special resolution. Passed as a written resolution, it needs members representing not less than 75% of the total voting rights of eligible members. Directors do not vote on shareholder resolutions, and unanimity is not required unless the articles or a shareholders' agreement say so."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m12-a02",
+        "kind": "classify",
+        "title": "Board decision or shareholder resolution?",
+        "instructions": "Sort each decision according to who normally makes it under the Companies Act 2006 and typical articles. Your firm's precedents and the company's own articles may differ.",
+        "competency": "terminology",
+        "categories": ["Board of directors", "Shareholders: ordinary resolution", "Shareholders: special resolution"],
+        "items": [
+          { "text": "Approving the registration of a share transfer", "category": "Board of directors", "why": "Registration of transfers is usually a board matter under the articles." },
+          { "text": "Changing the company's articles of association", "category": "Shareholders: special resolution", "why": "Amending the articles requires a special resolution." },
+          { "text": "Removing a director from office", "category": "Shareholders: ordinary resolution", "why": "The Companies Act 2006 allows removal of a director by ordinary resolution at a meeting, with special notice." },
+          { "text": "Changing the company's name", "category": "Shareholders: special resolution", "why": "A change of name is usually made by special resolution, although the articles may provide another method." },
+          { "text": "Signing a supply contract in the ordinary course of business", "category": "Board of directors", "why": "Day-to-day management is delegated to the directors." },
+          { "text": "Accepting a director's resignation and appointing a new director under the articles", "category": "Board of directors", "why": "Under the model articles directors can appoint a director; a resignation is accepted by the board." },
+          { "text": "Disapplying statutory pre-emption rights on an allotment of shares", "category": "Shareholders: special resolution", "why": "Disapplication of pre-emption rights requires a special resolution." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When the registers do not match",
+      "md": "If the register of members, the share certificates and the Companies House record show different shareholdings, do not correct anything yourself. Record the discrepancy precisely (which document says what) and tell the fee earner. Rectifying the register can have legal consequences and may itself need a resolution or even a court order."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m12-f008", "m12-f009", "m12-f010", "m12-f011", "m12-f012"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The certificate of incorporation and articles form the core constitution; always use the current articles from Companies House.",
+        "The register of members determines legal ownership of shares; share certificates are evidence, and transfers use a stock transfer form.",
+        "Directors manage the company by board meetings and minutes; shareholders decide reserved matters by resolution.",
+        "Ordinary resolutions need more than 50%; special resolutions need not less than 75% and must be filed within 15 days.",
+        "Written resolutions are for private companies, count all eligible voting rights and lapse after 28 days unless the articles say otherwise.",
+        "Report discrepancies in registers to the fee earner rather than correcting them yourself."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "m01-l06",
+  "module": "m01",
+  "number": 6,
+  "title": "Types of legal practice and roles within a firm",
+  "summary": "How legal businesses are structured (sole practices, partnerships, LLPs, companies, ABSs and in-house teams) and the people you will work with inside a firm.",
+  "estimatedMinutes": 25,
+  "competency": "profession",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Sole practitioner", "definition": "A solicitor who practises on their own account through a sole practice, which must itself be authorised by the SRA if it provides reserved legal activities to the public." },
+    { "term": "General partnership", "definition": "A business carried on by two or more partners in common with a view to profit (Partnership Act 1890). The partners are personally liable for the firm's debts." },
+    { "term": "LLP", "definition": "A limited liability partnership: a separate legal entity whose members generally enjoy limited liability. Many law firms use this structure." },
+    { "term": "ABS", "definition": "An alternative business structure: a licensed body in which non-lawyers may own or manage a firm that provides reserved legal activities." },
+    { "term": "In-house lawyer", "definition": "A lawyer employed by an organisation, such as a company, public body or charity, to advise that organisation rather than external clients." },
+    { "term": "Equity partner", "definition": "A partner (or LLP member) who owns a share of the business and shares in its profits, as distinct from a salaried or fixed-share partner." }
+  ],
+  "sources": ["legislation-partnership-act-1890", "legislation-llp-act-2000", "legislation-legal-services-act-2007", "sra-code-firms", "sra-standards-regulations"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Law firms range from a single solicitor working from a high-street office to international businesses with thousands of lawyers. Legal services are also delivered by in-house legal teams, law centres, local authorities and businesses owned partly by non-lawyers. The way an organisation is set up affects who owns it, who is liable if something goes wrong, who the regulator holds responsible and what goes on the letterhead.\n\nThis lesson gives you an overview of the main structures and the main roles. Module 2 looks at how firms are organised and managed internally in more depth."
+    },
+    {
+      "type": "text",
+      "md": "### The main structures\n\n**Sole practice.** One solicitor owns and runs the business. A sole practice that offers reserved legal activities to the public must be authorised by the SRA, and the sole practitioner is personally responsible for everything, including the firm's debts. Since 2019 the SRA has also allowed some individual solicitors to work on a *freelance* basis without a separately authorised firm, subject to conditions.\n\n**General partnership.** Two or more partners carry on the business together. Under the Partnership Act 1890, partners share profits and are personally liable for the firm's debts and obligations, which can extend to their personal assets. This was the traditional model for law firms and is still used, especially by smaller firms.\n\n**Limited liability partnership (LLP).** Created by the Limited Liability Partnerships Act 2000, an LLP is a separate legal entity. Its owners are technically *members*, though firms usually still call them partners. Members' liability for the LLP's debts is generally limited, although individuals can still be personally responsible for their own wrongdoing. LLPs must file accounts and information at Companies House, and must say that they are an LLP on their letterhead and website. Many medium and large firms are LLPs.\n\n**Company.** Some firms are limited companies, owned by shareholders and run by directors. A few legal businesses are even listed on the stock market.\n\n**Alternative business structure (ABS).** The Legal Services Act 2007 allowed non-lawyers, such as accountants, managers, investors or other businesses, to own or help manage firms that provide reserved legal activities. ABSs must be licensed by a licensing authority, such as the SRA or the CLC, which checks the suitability of non-lawyer owners. An ABS can use any of the structures above."
+    },
+    {
+      "type": "diagram",
+      "id": "m01-g06",
+      "kind": "matrix",
+      "title": "Ownership and liability: comparing practice structures",
+      "caption": "A simplified comparison. 'Limited' liability is never total: individuals remain responsible for their own conduct, and regulated firms must hold professional indemnity insurance. Click each structure.",
+      "axes": { "x": ["Owned by lawyers only", "Non-lawyer owners permitted"], "y": ["Owners personally liable", "Liability generally limited"] },
+      "nodes": [
+        { "id": "m1", "label": "LLP of lawyers", "group": "q1", "detail": "A traditional law firm LLP whose members are all lawyers. Members' liability for the firm's debts is generally limited." },
+        { "id": "m2", "label": "Lawyer-owned company", "group": "q1", "detail": "A limited company owned and managed by lawyers. Shareholders' liability is limited to their investment." },
+        { "id": "m3", "label": "ABS company or LLP", "group": "q2", "detail": "A licensed body with non-lawyer owners or managers, set up as a company or LLP. For example, a firm part-owned by an accountancy practice or an outside investor." },
+        { "id": "m4", "label": "Sole practice", "group": "q3", "detail": "A solicitor practising alone. The sole practitioner is personally responsible for the business and its liabilities." },
+        { "id": "m5", "label": "General partnership", "group": "q3", "detail": "Two or more lawyers in partnership under the Partnership Act 1890. Partners are personally liable for the firm's debts." },
+        { "id": "m6", "label": "ABS partnership", "group": "q4", "detail": "A partnership with at least one non-lawyer partner, licensed as an ABS. Less common, because most investors prefer the protection of limited liability." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### In-house and other settings\n\nNot all lawyers work in private practice. **In-house lawyers** are employed by companies, banks, charities, universities, local authorities and central government (including the Government Legal Department and the Crown Prosecution Service). Their client is their employer. In-house solicitors remain individually regulated by the SRA, but the employer itself is usually not an SRA-regulated firm. In-house legal teams employ legal assistants and paralegals too, often handling contract management, company secretarial work, litigation support and compliance.\n\nLegal services are also provided by **law centres** and other not-for-profit advice organisations, often funded by grants or legal aid, and by **barristers' chambers**, which (as you saw in Lesson 2) are groups of self-employed individuals rather than firms."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l06-c1",
+        "competency": "profession",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "Brightwater Legal is a law firm part-owned by an accountancy group whose directors are not lawyers. It provides conveyancing and litigation services to the public. Which description fits Brightwater?",
+        "options": [
+          { "id": "a", "text": "An in-house legal department" },
+          { "id": "b", "text": "An alternative business structure licensed by a licensing authority" },
+          { "id": "c", "text": "A general partnership that needs no authorisation because the owners are not lawyers" },
+          { "id": "d", "text": "A barristers' chambers" }
+        ],
+        "answer": ["b"],
+        "explanation": "A firm with non-lawyer owners that provides reserved legal activities (conveyancing and litigation) to the public must be licensed as an ABS. It is not in-house, because it serves external clients. Having non-lawyer owners increases the regulatory requirements rather than removing them, and chambers are groups of self-employed barristers."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Who's who inside a firm\n\nJob titles vary, but most firms have something like the following:\n\n- **Partners or members.** The owners (equity partners) and senior lawyers who may share in profits on a fixed basis (salaried or fixed-share partners). One may be the *managing partner* or *senior partner*.\n- **Consultants.** Often experienced lawyers working flexibly or part-time, sometimes former partners.\n- **Senior associates, associates and solicitors.** Qualified lawyers running their own caseloads under partner supervision. Titles and seniority differ from firm to firm.\n- **Chartered legal executives and CILEX lawyers.** Qualified lawyers who often run specialist caseloads.\n- **Trainees and SQE candidates.** People working towards qualification as solicitors.\n- **Paralegals, legal assistants and legal secretaries.** The support roles described in Lesson 3.\n- **Business services.** Accounts or cashiering, IT, HR, marketing and business development, facilities, records management, and risk and compliance.\n\nThe people whose time is charged to clients are called **fee earners**. Your supervising fee earner is your first point of contact for work on their matters."
+    },
+    {
+      "type": "text",
+      "md": "### Compliance roles you need to know\n\nEvery SRA-authorised firm must have a **Compliance Officer for Legal Practice (COLP)** and a **Compliance Officer for Finance and Administration (COFA)**. The COLP helps the firm comply with the regulatory arrangements generally; the COFA deals with compliance on accounts and client money. In a small firm one person may hold both roles.\n\nFirms within the Money Laundering Regulations must also appoint a **money laundering reporting officer (MLRO)**, the person to whom staff report suspicions of money laundering, and usually a money laundering compliance officer. Firms often have a data protection lead or Data Protection Officer as well. You will study these roles in later modules. For now, know that they exist and find out who holds them in your firm."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: first-week routing",
+      "scenario": "Sofia Mendes has just started as a legal assistant at Thornbury Gale LLP, a 60-person regional firm. In her first week she faces four situations and needs to know who to go to.",
+      "steps": [
+        { "label": "A client asks why their bill is higher than estimated", "md": "This is about fees and possibly a complaint, so Sofia passes it to the **fee earner** responsible for the matter, not to accounts. The fee earner decides how to respond." },
+        { "label": "A bank transfer from a client arrives from an unexpected third party", "md": "Unexplained payments can be a money laundering warning sign. Sofia tells her fee earner straight away. If anyone has a suspicion, it must be reported to the **MLRO** under the firm's procedure." },
+        { "label": "Sofia clicks a link in an email that then asks for her password", "md": "She stops, does not enter anything and reports it immediately to **IT** (and follows any data breach procedure), whatever the time of day." },
+        { "label": "Sofia notices that a court deadline was missed on a colleague's file", "md": "She raises it promptly and factually with her **supervisor** or the matter's fee earner. Depending on what happened, the firm may need to involve the **COLP**." }
+      ],
+      "takeaway": "Knowing the roles in your firm means problems reach the right person quickly. When in doubt, tell your supervising fee earner. They will know where it needs to go."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m01-a07",
+        "kind": "match",
+        "title": "Who handles it?",
+        "instructions": "Match each situation to the person or team in a typical SRA-regulated firm who would normally deal with it.",
+        "competency": "profession",
+        "pairs": [
+          { "left": "A suspicion that a client's funds may be the proceeds of crime", "right": "Money laundering reporting officer (MLRO)" },
+          { "left": "A possible breach of the SRA Accounts Rules on the client account", "right": "Compliance Officer for Finance and Administration (COFA)" },
+          { "left": "A possible serious breach of the firm's wider regulatory obligations", "right": "Compliance Officer for Legal Practice (COLP)" },
+          { "left": "A client asking what they should do about the other side's offer", "right": "The supervising fee earner" },
+          { "left": "Posting a payment from a client into the correct ledger", "right": "Accounts or cashiers team" },
+          { "left": "A suspected phishing email that has been opened", "right": "IT or information security team" }
+        ],
+        "feedback": "In practice your first step is usually to tell your supervising fee earner, who will make sure the right person is involved. But some matters, such as a phishing email or a money laundering suspicion, must reach the specialist role quickly, and your firm's procedures may tell you to report them directly."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Structures and titles vary",
+      "md": "In one firm an 'associate' has two years' experience; in another, it means a senior lawyer just below partner. Some firms call all fee earners 'lawyers'; some have 'legal directors' or 'counsel' who are neither partners nor associates. Some firms have dedicated risk teams; in a small firm the senior partner may be the COLP, COFA and MLRO. Learn your own firm's structure chart early."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Check the letterhead",
+      "md": "A firm's letterhead, email footer and website show its legal structure and regulatory status, for example \"Smith Hale LLP is a limited liability partnership registered in England and Wales\" followed by an SRA number. When you produce correspondence, always use the firm's approved templates. Never edit the regulatory wording."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l06-c2",
+        "competency": "profession",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "True or false: every SRA-authorised firm must have a COLP and a COFA.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["t"],
+        "explanation": "True. The SRA requires authorised firms to have a Compliance Officer for Legal Practice and a Compliance Officer for Finance and Administration. In a small firm the same person can hold both roles."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m01-f019", "m01-f020", "m01-f021", "m01-f022"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Legal services are delivered through sole practices, general partnerships, LLPs, companies and ABSs, as well as in-house teams, law centres and chambers.",
+        "Partners in a general partnership are personally liable; LLP members and company shareholders generally have limited liability.",
+        "ABSs allow non-lawyer ownership or management of firms providing reserved activities and must be licensed.",
+        "Fee earners range from partners to trainees and paralegals; business services teams support the firm.",
+        "Every SRA-authorised firm has a COLP and a COFA; firms in the AML regime have an MLRO. Find out who holds these roles in your firm."
+      ]
+    }
+  ]
+}

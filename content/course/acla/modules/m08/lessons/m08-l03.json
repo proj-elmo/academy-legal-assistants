@@ -1,0 +1,156 @@
+{
+  "id": "m08-l03",
+  "module": "m08",
+  "number": 3,
+  "title": "The matter lifecycle",
+  "summary": "Follow a matter from opening through active work, dormant review, closure and archive to eventual destruction, and know what each stage requires.",
+  "estimatedMinutes": 24,
+  "competency": "matters",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Matter status", "definition": "The stage recorded on the system, such as open, dormant, closing, closed or archived, which controls what can be done on the matter." },
+    { "term": "Dormant matter", "definition": "An open matter with no recent activity, flagged for review under firm policy." },
+    { "term": "Archive", "definition": "Storage of a closed file, paper or electronic, for the retention period, with restricted access and a record of its location." },
+    { "term": "Destruction", "definition": "Secure, recorded disposal of a closed file once its retention period has expired and any exceptions have been checked." }
+  ],
+  "sources": ["sra-code-firms", "sra-accounts-rules", "ico-storage-limitation"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Every matter has a life\n\nA matter is not just open or closed. It moves through stages, and each stage has its own tasks and risks. Firms record the stage as a **status** on the practice management system. The status controls what people can do: time cannot usually be recorded on a closed matter, and an archived matter may need a request to the records team before anyone can see it.\n\nThe typical lifecycle is **open → active → dormant review → closing → archive → destruction**. Not every matter passes through dormant review, and some go straight from active to closing when the work ends neatly. But every matter should end up archived and, eventually, destroyed in line with the firm's retention policy."
+    },
+    {
+      "type": "diagram",
+      "id": "m08-g03",
+      "kind": "timeline",
+      "title": "The matter lifecycle",
+      "caption": "Timings are illustrative. Review intervals and retention periods are set by each firm's policy.",
+      "nodes": [
+        { "id": "t1", "label": "Open", "meta": "Day 1", "detail": "Client linked, matter details captured, number issued, workspace created and client care sent." },
+        { "id": "t2", "label": "Active", "meta": "Weeks to years", "detail": "Work is done, time recorded, documents filed and the client kept informed. Estimates and key dates are monitored." },
+        { "id": "t3", "label": "Dormant review", "meta": "When activity stops", "detail": "A matter with no recent activity is flagged so that the fee earner decides whether to chase, continue or close." },
+        { "id": "t4", "label": "Closing", "meta": "End of work", "detail": "Closure checklist: undertakings, client money, originals, final bill, closing letter, file review." },
+        { "id": "t5", "label": "Archive", "meta": "Retention period", "detail": "The closed file is stored securely, its location and destruction review date recorded." },
+        { "id": "t6", "label": "Destruction", "meta": "After review", "detail": "Once the retention period has expired and no exception applies, the file is securely destroyed and the destruction logged." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Open and active\n\nWhile a matter is active your job is to keep the file **current and complete**. That means filing correspondence the day it arrives, saving drafts with the right version, writing attendance notes, recording time against the correct matter, and keeping the matter record up to date when anything changes: a new fee earner, a revised estimate, a new party, a change of client address.\n\nMany firms also run **periodic file reviews**, in which a supervisor or compliance colleague checks a sample of live files against a checklist: is client care on file, are estimates being updated, are key dates in the diary, are attendance notes present? Supervisors are often asked to sign off the review. A tidy, consistently named file makes these reviews quick and helps the firm show that it supervises client matters effectively, as the SRA Code of Conduct for Firms requires."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: when the matter changes shape",
+      "md": "Matters evolve. A dispute may settle and become a transaction; an estate administration may lead to a new trust; a client may ask for unrelated advice part-way through. If the scope changes significantly, ask the fee earner whether the existing matter should be updated or a new matter opened. Recording new work on an old matter distorts the estimate, the conflict record and the retention period."
+    },
+    {
+      "type": "text",
+      "md": "### Dormant review\n\nMatters often go quiet. A client stops responding, the other side goes silent, a transaction stalls, or the work is actually finished but nobody closed the file. Open matters with no activity create real risks:\n\n- **Missed deadlines** on matters everyone assumed were dead.\n- **Client money** sitting on a ledger with no reason to hold it. The SRA Accounts Rules require client money to be returned promptly once there is no longer any proper reason to hold it.\n- **Unbilled work in progress** that becomes harder to recover the older it gets.\n- **Data held longer than necessary**, contrary to the storage limitation principle in UK GDPR.\n\nFirms therefore run a **dormant matter report**: a list of open matters with no time, documents or ledger movement for a set period. The period is a matter of firm policy, for example three or six months. Assistants often run the report, contact fee earners and record the decision for each matter."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some systems flag dormant matters automatically and email the fee earner; others rely on a monthly report run by the accounts or records team. The inactivity period, the people who must sign off and the follow-up process all vary. Some practice areas, such as long-running trusts or lasting powers of attorney held for registration, are expected to be quiet for long periods and may be excluded from the report."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: working through a dormant matter report",
+      "scenario": "Your supervisor, Grace Adeyemi, asks you to work through this month's dormant matter report for the private client team. Three matters show no activity for six months.",
+      "steps": [
+        { "label": "Matter A", "md": "**Will for Mr Arjun Mehta.** The will was signed in March; the original is in the strongroom and the file note confirms the final bill was paid. Nobody closed the matter. You prepare it for closure using the closure checklist and send it to the fee earner, Owen Price, to approve." },
+        { "label": "Matter B", "md": "**Estate of Mrs Doreen Walsh.** The ledger shows £1,240 in client account and the last letter, to HMRC, has had no reply. This is not finished: you flag to Owen that a reply is outstanding and that client money is held, and diary a chaser date with his agreement." },
+        { "label": "Matter C", "md": "**Lasting power of attorney for Ms Sunita Rao.** The client asked the firm to hold the signed LPA and not register it yet. The matter is quiet by design. You record that the fee earner confirms it should stay open, with a review date, as the firm's policy allows." },
+        { "label": "Record", "md": "You update the report with the decision, the person who made it and the date, and return it to Grace." }
+      ],
+      "takeaway": "Dormant review is a decision for the fee earner, not an automatic closure. Your role is to gather the facts, especially money held, outstanding actions and originals, so that the decision is quick and well informed."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a03",
+        "kind": "decision-tree",
+        "title": "What should happen to this dormant matter?",
+        "instructions": "Walk through the questions for a matter flagged on the dormant matter report, then test the tree against the scenarios.",
+        "competency": "matters",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Is there any client money or other money held on the matter ledger?", "options": [{ "label": "Yes", "next": "o1" }, { "label": "No", "next": "q2" }] },
+          "q2": { "text": "Is any action outstanding, such as a reply awaited, an undertaking or a court or transaction step?", "options": [{ "label": "Yes", "next": "o2" }, { "label": "No", "next": "q3" }] },
+          "q3": { "text": "Has the fee earner confirmed that all work is complete and the final bill has been delivered?", "options": [{ "label": "Yes", "next": "o3" }, { "label": "No", "next": "o4" }] },
+          "o1": { "outcome": "Escalate to the fee earner with the ledger balance. Money must not sit on a dormant matter; the fee earner decides how it is to be dealt with under the Accounts Rules before anything else happens.", "tone": "escalate" },
+          "o2": { "outcome": "Keep open. Flag the outstanding action to the fee earner, agree a chaser or review date, and record the decision on the report.", "tone": "caution" },
+          "o3": { "outcome": "Prepare the matter for closure using the closure checklist and send it to the fee earner to approve.", "tone": "ok" },
+          "o4": { "outcome": "Ask the fee earner to confirm the position and bill any outstanding work. Record the response and review again next cycle.", "tone": "caution" }
+        },
+        "scenarios": [
+          { "text": "A property sale completed eight months ago. The ledger shows £86.40 left in client account after the final bill.", "expected": "o1" },
+          { "text": "A debt recovery matter: the ledger is nil, a letter before action went out five months ago and no reply has been received.", "expected": "o2" },
+          { "text": "A will matter: nil ledger, the will was signed and stored, and the fee earner's file note confirms the bill was paid and nothing remains to do.", "expected": "o3" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Closing, archive and destruction\n\nWhen the work is done, the matter moves to **closing**. This is a controlled process driven by a closure checklist, covered in detail later in this module: undertakings discharged, client money dealt with, originals returned or placed in safe custody, final bill delivered, closing letter sent. Only when the fee earner signs off does the matter become **closed**.\n\nThe closed file is then **archived**. Electronic workspaces are locked or moved to an archive status; paper files are boxed, indexed and sent to the file store or an off-site storage provider. Each file is given a **destruction review date** based on the firm's retention policy.\n\nAt that date the file is reviewed, not destroyed automatically. If no exception applies, such as a complaint, a claim, a litigation hold or an original document that belongs to the client, the file is **securely destroyed** and the destruction is recorded."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m08-l03-c1",
+        "competency": "matters",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A matter on the dormant report shows a nil ledger, no outstanding actions and a paid final bill, but the client care letter is missing from the file. What is the best next step?",
+        "options": [
+          { "id": "a", "text": "Close the matter immediately, because the work is finished and nothing is owed." },
+          { "id": "b", "text": "Delete the matter from the report so that it does not appear again." },
+          { "id": "c", "text": "Prepare the matter for closure and tell the fee earner the client care letter cannot be found on the file." },
+          { "id": "d", "text": "Draft a new client care letter dated today and save it to the file." }
+        ],
+        "answer": ["c"],
+        "explanation": "The matter looks ready to close, but a missing client care letter is a gap the fee earner needs to know about, for example by checking whether it was sent and saved elsewhere. Closing without mentioning it hides a compliance gap, removing it from the report loses the review, and creating a back-dated or replacement letter would misrepresent the record."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a04",
+        "kind": "sequence",
+        "title": "Put the lifecycle in order",
+        "instructions": "Arrange the stages of a matter's life in the order they normally occur.",
+        "competency": "matters",
+        "items": [
+          "Matter opened and number issued",
+          "Active work, filing and time recording",
+          "Dormant matter review",
+          "Closure checklist completed and signed off",
+          "File archived with a destruction review date",
+          "Destruction review and secure destruction"
+        ],
+        "feedback": "Dormant review is not inevitable, but when it happens it sits between active work and closure. Destruction is never automatic: the file is reviewed at the destruction date first."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Do not close it yourself",
+      "md": "Even if you have system access to change a matter's status, do not close, reopen or archive a matter without the fee earner's approval. If you discover money on a dormant ledger, an undertaking that may not have been met, or a document you think the firm should not still be holding, report it to the fee earner or your supervisor the same day."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m08-f009", "m08-f010"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Matters move through open, active, dormant review, closing, archive and destruction, recorded as a status on the system.",
+        "While active, keep the file current: file promptly, record time accurately and update the matter record when anything changes.",
+        "Dormant matter reports catch stalled matters, forgotten client money, unbilled work and data held too long.",
+        "Dormant review and closure are decisions for the fee earner; your role is to gather the facts and record the decision.",
+        "Archived files are given a destruction review date, and destruction happens only after a check for exceptions."
+      ]
+    }
+  ]
+}

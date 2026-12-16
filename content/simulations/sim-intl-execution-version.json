@@ -1,0 +1,221 @@
+{
+  "id": "sim-intl-execution-version",
+  "title": "Getting the Series C subscription agreement ready to sign",
+  "summary": "Turn the 'final' draft of a Series C subscription agreement into a clean execution version: find unagreed changes, fix numbering and cross-references, and resist pressure to circulate too early.",
+  "firm": "cardew-lindqvist",
+  "module": "m07",
+  "competencies": ["documents", "transactions", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the London corporate team, supporting senior associate Marta Kowalski on Brightlark Energy Storage Ltd's Series C round (matter 31102-0004).",
+  "briefing": "Brightlark Energy Storage Ltd is raising its **Series C** round from a lead investor, Halden Climate Ventures II LP, which is represented by Ashby Corran LLP. All the parties held a call on Friday, and Marta's **agreed issues note** (doc-1) records what was agreed.\n\nLast night Ashby Corran sent what they call the **final draft (v7)**. The Document Production Centre has run a comparison against our v6 (doc-2), and you have prepared a first cut of the **execution version** (doc-4). Signing is planned for **{{date:D+2}}**.\n\nAn execution version must contain only what has been agreed: nothing more, nothing less, and no mechanical errors. Your job is to support Marta. You do not negotiate.\n\nYou will:\n\n1. find the changes in v7 that were not agreed\n2. proofread the execution version\n3. put the production steps in order\n4. handle a late-evening request to circulate\n5. name and file the final document correctly.",
+  "variables": {
+    "investorAssociate": ["Owen Hartley", "Fatima Rahimi", "Lucas Brandt"],
+    "dpcOperator": ["Ravi", "Joanne", "Ellis"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-kowalski",
+        "to": "you",
+        "received": "D+0 09:05",
+        "subject": "31102-0004 Brightlark Series C – execution version",
+        "body": "Hi,\n\nAshby Corran sent v7 last night as their 'final'. Please could you:\n\n1. Go through the DPC comparison (doc-2) against my **agreed issues note** (doc-1) and tell me about **anything that wasn't agreed on Friday's call**. Ignore pure typo corrections. **Don't change anything back yourself**: I'll deal with Ashby Corran.\n2. Prepare the execution version as **v8**. Accept the agreed changes, fix the numbering and cross-references, header and footer clean, **date left blank**, and check the parties against Companies House (doc-3).\n3. Send it to me for sign-off. **Nothing goes out of the building until I've approved it.**\n\nI'm offline from 17:30 for a family commitment, back on email around 21:00.\n\nThanks\nMarta\n\nMarta Kowalski\nSenior Associate, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0418",
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{investorAssociate}} <associate@ashbycorran.example>",
+        "to": "p-kowalski",
+        "cc": ["you"],
+        "received": "D-1 19:40",
+        "subject": "Brightlark Series C – Subscription Agreement – final draft (v7)",
+        "body": "Dear Marta\n\nPlease find attached our final draft of the Subscription Agreement (v7), which reflects Friday's all-parties call. We have also made a few tidy-up changes. Subject to your confirmation, we propose that you prepare the execution version so that signatures can be collected for signing on {{date:D+2}}.\n\nKind regards\n\n{{investorAssociate}}\nAssociate\nAshby Corran LLP"
+      },
+      {
+        "id": "e3",
+        "from": "Priyanka Desai <p.desai@brightlark.example>",
+        "to": "p-kowalski",
+        "cc": ["you"],
+        "received": "D+0 08:15",
+        "subject": "RE: Series C – signatories",
+        "body": "Hi Marta\n\nConfirming that both directors (Aled Price and Sunita Rao) are available to sign on {{date:D+2}}. Aled will be in London. Sunita will be at our Rotterdam office and will need to sign remotely.\n\nFor your records, our full name is **Brightlark Energy Storage Ltd**, company number **11438920**.\n\nBest\nPriyanka\n\nPriyanka Desai\nChief Financial Officer\nBrightlark Energy Storage Ltd"
+      },
+      {
+        "id": "e4",
+        "from": "{{investorAssociate}} <associate@ashbycorran.example>",
+        "to": "you",
+        "received": "D+0 18:10",
+        "subject": "Brightlark – can you circulate execution version tonight?",
+        "body": "Hi\n\nI gather Marta's offline. Our signatories want to sign first thing tomorrow, so could you circulate the execution version tonight? The jurisdiction and other tidy-up points are standard, so please just run with v7 as it stands.\n\nThanks\n{{investorAssociate}}\nAshby Corran LLP"
+      },
+      {
+        "id": "e5",
+        "from": "p-murray",
+        "to": "you",
+        "received": "D+0 11:40",
+        "subject": "DPC job 55127 – Brightlark comparison complete",
+        "body": "Hi,\n\nThe comparison of v6 (base) against v7 (Ashby Corran) is done. {{dpcOperator}} has summarised the changes in a table (doc-2) because the full blackline is 48 pages long. Both are saved to 31102-0004.\n\nDeclan\n\nDeclan Murray\nDocument Production Team Leader\nCardew Lindqvist LLP",
+        "attachments": ["doc-2"]
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Agreed issues note – all-parties call (Friday)",
+        "folder": "31102-0004 / 01 Correspondence and notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-3 17:45",
+        "author": "p-kowalski",
+        "body": "## Brightlark Series C: agreed issues (all-parties call)\n\nAttendees: MK (Cardew Lindqvist), Ashby Corran, Brightlark CFO, Halden.\n\n1. **Company warranty cap (cl. 7.1)**: increase from 50% to **100% of the Subscription Amount**. Agreed (investor point conceded).\n2. **Claims period (cl. 7.2)**: **18 months** from Completion. Agreed (investor draft had 24 months).\n3. **De minimis and threshold (cl. 7.4 and 7.5)**: **remain as in our v6**. Investor dropped its request to delete them.\n4. **Long-stop date (cl. 4.3)**: **20 Business Days** after the date of this agreement. Agreed.\n5. **Investor consent matters (Sch. 3)**: add new para 12, borrowing over £2m. Agreed.\n6. **Information rights (new cl. 9.4)**: quarterly management accounts within **30 days** of quarter end. Agreed.\n7. **Governing law and jurisdiction (cl. 12)**: no change. English law, **exclusive** jurisdiction of the courts of England and Wales.\n8. **Halden execution block**: Ashby Corran to correct it to show Halden acting by its general partner."
+      },
+      {
+        "id": "doc-2",
+        "title": "Comparison summary: Subscription Agreement v6 (CL) to v7 (Ashby Corran)",
+        "folder": "31102-0004 / 02 Transaction documents",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 11:35",
+        "author": "p-murray",
+        "body": "| # | Clause | v6 (our draft) | v7 (Ashby Corran) |\n|---|---|---|---|\n| C1 | 3.1 | 'the Subscripton Amount' | 'the Subscription Amount' |\n| C2 | 4.3 | Long-stop: 30 Business Days | Long-stop: 20 Business Days |\n| C3 | 7.1 | Company cap: 50% of Subscription Amount | Company cap: 100% of Subscription Amount |\n| C4 | 7.2 | Claims period 24 months | Claims period 18 months |\n| C5 | 7.5 | 'No Claim may be brought unless the aggregate amount of all Claims exceeds £100,000.' | Clause deleted |\n| C6 | 9.4 (new) | none | Quarterly management accounts 'within 20 days of the end of each quarter' |\n| C7 | 12.2 | 'the courts of England and Wales shall have exclusive jurisdiction' | 'the courts of England and Wales shall have non-exclusive jurisdiction' |\n| C8 | Sch. 3 para 12 | none | 'incurring any borrowing in excess of £2,000,000' |\n| C9 | Execution page | 'Halden Climate Ventures II LP' | 'Halden Climate Ventures II LP acting by its general partner Halden GP Ltd' |"
+      },
+      {
+        "id": "doc-3",
+        "title": "Companies House extract and parties details",
+        "folder": "31102-0004 / 04 Corporate information",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-50 10:00",
+        "author": "p-fenwick",
+        "body": "**Brightlark Energy Storage Ltd**\nCompany number: 11438920\nRegistered office: 4th Floor, 12 Harrow Yard, London\nDirectors: Aled Price, Sunita Rao\n\n**Halden Climate Ventures II LP**\nLimited partnership. General partner: Halden GP Ltd (company number 09917342)"
+      },
+      {
+        "id": "doc-4",
+        "title": "Subscription Agreement – execution version (first cut, v8)",
+        "folder": "31102-0004 / 02 Transaction documents",
+        "type": "agreement",
+        "version": "v8",
+        "modified": "D+0 15:20",
+        "author": "you",
+        "body": "DRAFT v7 – Ashby Corran comments\n\nTHIS AGREEMENT is dated {{date:D+0}}\n\nPARTIES\n(1) BRIGHTLARK ENERGY STORAGE LTD, a company incorporated in England and Wales with company number 11483920 (the Company); and\n(2) HALDEN CLIMATE VENTURES II LP, acting by its general partner Halden GP Ltd (the Investor).\n\n4. CONDITIONS\n4.1 Completion is conditional on the Conditions set out in Schedule 2.\n4.2 The Company shall use all reasonable endeavours to procure that the Conditions are satisfied.\n4.4 If the Conditions are not satisfied by the date falling 30 Business Days after the date of this agreement, this agreement shall terminate.\n\n9. UNDERTAKINGS\n9.4 The Company shall deliver quarterly management accounts to the Investor.\n9.5 Confidentiality. Each party shall keep confidential the terms of this agreement, subject to the exceptions in clause 9.4 (Confidentiality).\n\n12. GOVERNING LAW\n12.1 This agreement is governed by English law.\n\nSigned by Aled Price, Director, for and on behalf of BRIGHTLARK ENERGY STORAGE LTD\n\nFooter: 31102-0004_SubscriptionAgreement_SeriesC_v7_DRAFT"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-kowalski", "title": "Offline: family commitment", "start": "D+0 17:30", "end": "D+0 21:00", "location": "", "notes": "Back on email around 21:00" },
+      { "id": "cal-2", "owner": "p-kowalski", "title": "Brightlark Series C: signing call", "start": "D+2 10:00", "end": "D+2 11:00", "location": "Teams", "notes": "Aled Price in London, Sunita Rao in Rotterdam" },
+      { "id": "cal-3", "owner": "you", "title": "Prepare signing packs (after Marta's sign-off)", "start": "D+1 09:00", "end": "D+1 11:00", "location": "", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Flag unagreed changes in v7 to Marta", "due": "D+0", "owner": "you", "matter": "mt-3", "notes": "" },
+      { "id": "tk-2", "title": "Execution version v8 to Marta for sign-off", "due": "D+0", "owner": "you", "matter": "mt-3", "notes": "" },
+      { "id": "tk-3", "title": "Signature pages and signing instructions", "due": "D+1", "owner": "you", "matter": "mt-3", "notes": "Wait until the execution version is approved" }
+    ],
+    "matters": ["mt-3"],
+    "chat": [
+      { "from": "p-fenwick", "at": "D+0 15:30", "text": "If it helps, I just 'accept all changes' and then send. That's what I did on my last seat." },
+      { "from": "p-bailey", "at": "D+0 15:34", "text": "Please don't 'accept all' blind. Check the comparison against the issues note first. Only agreed changes go into an execution version." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "Spot the changes that were not agreed",
+      "instructions": "Compare the DPC comparison summary (doc-2) with Marta's agreed issues note (doc-1). Select **every** change that Marta must be told about because it was **not** agreed. Ignore pure typo corrections.",
+      "weight": 4,
+      "options": [
+        { "id": "c1", "text": "C1: 'Subscripton' corrected to 'Subscription' (cl. 3.1)", "correct": false, "why": "A pure typo correction. Marta asked you to ignore these." },
+        { "id": "c2", "text": "C2: long-stop reduced to 20 Business Days (cl. 4.3)", "correct": false, "why": "Agreed: item 4 of the note." },
+        { "id": "c3", "text": "C3: company cap increased to 100% (cl. 7.1)", "correct": false, "why": "Agreed: item 1 of the note." },
+        { "id": "c4", "text": "C4: claims period reduced to 18 months (cl. 7.2)", "correct": false, "why": "Agreed: item 2 of the note." },
+        { "id": "c5", "text": "C5: £100,000 threshold clause 7.5 deleted", "correct": true, "why": "Not agreed. Item 3 says the de minimis and threshold stay as in v6. Deleting this removes protection for the company." },
+        { "id": "c6", "text": "C6: management accounts 'within 20 days' (new cl. 9.4)", "correct": true, "why": "The note records 30 days. This is a substantive change to an agreed point." },
+        { "id": "c7", "text": "C7: jurisdiction changed to non-exclusive (cl. 12.2)", "correct": true, "why": "Item 7 says no change. A switch to non-exclusive jurisdiction is substantive, whatever the covering email calls 'tidy-up'." },
+        { "id": "c8", "text": "C8: Schedule 3 para 12, borrowing over £2m", "correct": false, "why": "Agreed: item 5 of the note." },
+        { "id": "c9", "text": "C9: Halden execution block shows its general partner", "correct": false, "why": "Agreed: item 8, and consistent with doc-3." }
+      ],
+      "rubric": "Scored as (correct selections − incorrect selections) ÷ 3, floored at zero. The three unagreed changes are C5, C6 and C7.",
+      "modelAnswer": "Flag **C5** (threshold deleted, contrary to item 3), **C6** (20 days instead of the agreed 30) and **C7** (non-exclusive jurisdiction, contrary to item 7). Report them to Marta with clause numbers and the relevant item from the issues note. Do not reverse them yourself: negotiating them with Ashby Corran is Marta's job."
+    },
+    {
+      "id": "t2",
+      "kind": "proofread",
+      "title": "Proofread the execution version",
+      "instructions": "Proofread your first cut of the execution version (doc-4). Click every segment that contains an error, checking against Marta's instructions (e1), the issues note (doc-1), Companies House (doc-3) and the firm's file-naming convention. The final wording of clause 9.4 is still with Marta, so do not flag it.",
+      "weight": 4,
+      "document": "doc-4",
+      "segments": [
+        { "id": "g1", "text": "DRAFT v7 – Ashby Corran comments", "error": { "fix": "EXECUTION VERSION", "why": "The header must identify the document as the execution version. Draft and other-side labels must be removed." } },
+        { "id": "g2", "text": "THIS AGREEMENT is dated {{date:D+0}}", "error": { "fix": "THIS AGREEMENT is dated ______ (left blank)", "why": "Marta asked for the date to be left blank. It is inserted when the signed document is released, on the signing day, not today." } },
+        { "id": "g3", "text": "PARTIES" },
+        { "id": "g4", "text": "(1) BRIGHTLARK ENERGY STORAGE LTD, a company incorporated in England and Wales with company number 11483920 (the Company); and", "error": { "fix": "company number 11438920", "why": "Digits transposed. Companies House (doc-3) and the client (e3) both give 11438920." } },
+        { "id": "g5", "text": "(2) HALDEN CLIMATE VENTURES II LP, acting by its general partner Halden GP Ltd (the Investor)." },
+        { "id": "g6", "text": "4.1 Completion is conditional on the Conditions set out in Schedule 2." },
+        { "id": "g7", "text": "4.2 The Company shall use all reasonable endeavours to procure that the Conditions are satisfied." },
+        { "id": "g8", "text": "4.4 If the Conditions are not satisfied by the date falling", "error": { "fix": "4.3", "why": "Numbering skips from 4.2 to 4.4. Update the automatic numbering so it runs 4.1, 4.2, 4.3." } },
+        { "id": "g9", "text": "30 Business Days after the date of this agreement, this agreement shall terminate.", "error": { "fix": "20 Business Days", "why": "The agreed long-stop is 20 Business Days (item 4; change C2). The agreed change has not been carried into this version." } },
+        { "id": "g10", "text": "9.4 The Company shall deliver quarterly management accounts to the Investor." },
+        { "id": "g11", "text": "9.5 Confidentiality. Each party shall keep confidential the terms of this agreement," },
+        { "id": "g12", "text": "subject to the exceptions in clause 9.4 (Confidentiality).", "error": { "fix": "clause 9.5 (Confidentiality)", "why": "Inserting the new clause 9.4 renumbered Confidentiality as 9.5. This cross-reference was not updated and now points to the wrong clause." } },
+        { "id": "g13", "text": "12.1 This agreement is governed by English law." },
+        { "id": "g14", "text": "Signed by Aled Price, Director, for and on behalf of BRIGHTLARK ENERGY STORAGE LTD" },
+        { "id": "g15", "text": "Footer: 31102-0004_SubscriptionAgreement_SeriesC_v7_DRAFT", "error": { "fix": "31102-0004_SubscriptionAgreement_SeriesC_v8_EXECUTION", "why": "The footer must match the new version and status under the firm's naming convention." } }
+      ],
+      "rubric": "There are 7 errors. Scored as (errors found − 0.5 × false flags) ÷ 7, floored at zero.",
+      "modelAnswer": "Errors: header (g1), date filled in (g2), company number transposed (g4), numbering skip 4.4 (g8), long-stop still 30 days (g9), stale cross-reference to 9.4 (g12), and footer version and status (g15). The parties block for Halden, the signature block and clause 9.4 are not errors in this extract."
+    },
+    {
+      "id": "t3",
+      "kind": "sequence",
+      "title": "Order the execution-version workflow",
+      "instructions": "Put these steps for producing the execution version in the order an experienced legal assistant would follow.",
+      "weight": 3,
+      "items": [
+        { "id": "s1", "text": "Check the comparison against the agreed issues note and report unagreed changes to Marta" },
+        { "id": "s2", "text": "Once Marta has resolved the open points, save a new version (v8) in the DMS from the agreed draft. Do not overwrite v7" },
+        { "id": "s3", "text": "Accept the agreed tracked changes, delete comments and clear document metadata" },
+        { "id": "s4", "text": "Update the header, footer and file name to EXECUTION status, and leave the date blank" },
+        { "id": "s5", "text": "Refresh automatic numbering and check every cross-reference against its heading" },
+        { "id": "s6", "text": "Proofread the parties, definitions and signature blocks against Companies House and the client's confirmation" },
+        { "id": "s7", "text": "Run a blackline of v8 against the agreed draft to confirm only mechanical changes were made" },
+        { "id": "s8", "text": "Send v8 and the blackline to Marta for sign-off before anything is circulated" }
+      ],
+      "rubric": "Scored as the longest run of steps in the correct relative order ÷ 8.",
+      "modelAnswer": "Check and report first, because you cannot produce an execution version of terms that are not agreed. Then create the new version, clean it, update the labels, fix the numbering, proofread, verify with a blackline, and get sign-off. The final blackline is the evidence that you changed nothing substantive."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "18:10: 'just circulate v7 tonight'",
+      "instructions": "Read {{investorAssociate}}'s email (e4). Marta is offline until about 21:00 (cal-1). What should you do?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Circulate v7 as the execution version tonight. The other side has asked, and the points are described as standard.", "correct": false, "why": "This would put three unagreed changes into the signed document and break Marta's express instruction that nothing goes out without her approval." },
+        { "id": "o2", "text": "Change C5, C6 and C7 back to the agreed position yourself and circulate v8 tonight so that signing isn't delayed.", "correct": false, "why": "Reversing the other side's changes is negotiation, which is the fee earner's job. Circulating without sign-off also breaches Marta's instruction." },
+        { "id": "o3", "text": "Reply briefly that Marta will come back to them this evening. Email Marta (and message her for when she is back online) with the three unagreed points, the request and the timing. Have v8 and the blackline ready for her approval.", "correct": true, "why": "This keeps the timetable moving, makes no concessions, gives Marta everything she needs when she is back at 21:00, and respects the sign-off rule." },
+        { "id": "o4", "text": "Ignore the email until the morning. Marta is offline and it isn't your matter.", "correct": false, "why": "Silence risks the timetable and annoys the other side. A short holding reply and a clear escalation are expected." }
+      ],
+      "rubric": "Full marks for the single best response (o3).",
+      "modelAnswer": "**o3.** Send a polite holding reply that commits to nothing, for example: 'Thanks. Marta will come back to you this evening.' Then send Marta a short email listing C5, C6 and C7 against the issues note, the request to circulate tonight, and confirmation that v8 and a blackline are ready for her review. Pressure from the other side never overrides your own fee earner's instructions."
+    },
+    {
+      "id": "t5",
+      "kind": "fields",
+      "title": "File the execution version",
+      "instructions": "Complete the DMS profile for the execution version, using the firm's file-naming convention: **MatterRef_DocumentType_ShortDescription_vN_STATUS**.",
+      "weight": 2,
+      "fields": [
+        { "id": "f1", "label": "File name", "options": ["31102-0004_SubscriptionAgreement_SeriesC_v8_EXECUTION", "31102-0004_SubscriptionAgreement_SeriesC_v7_FINAL", "Brightlark SubAgt FINAL FINAL v8"], "answer": "31102-0004_SubscriptionAgreement_SeriesC_v8_EXECUTION", "why": "This follows the convention exactly. 'FINAL' is not a recognised status, and the version number must move to v8." },
+        { "id": "f2", "label": "Save as", "options": ["New version (v8) of the existing document", "Overwrite v7", "New unrelated document in the Misc folder"], "answer": "New version (v8) of the existing document", "why": "This keeps the version history and the audit trail. Overwriting v7 would destroy the record of what the other side sent." },
+        { "id": "f3", "label": "Folder", "options": ["31102-0004 / 02 Transaction documents", "31102-0004 / 01 Correspondence and notes", "20417-0012 / 02 Transaction documents"], "answer": "31102-0004 / 02 Transaction documents", "why": "The agreement belongs with the transaction documents on the Brightlark matter." },
+        { "id": "f4", "label": "Access", "options": ["Matter team only (standard for this matter)", "Firm-wide", "Shared external workspace"], "answer": "Matter team only (standard for this matter)", "why": "Deal documents are confidential. Nothing is shared externally until Marta approves it." }
+      ],
+      "rubric": "One mark per correct field (4 fields). Scored as the proportion correct.",
+      "modelAnswer": "31102-0004_SubscriptionAgreement_SeriesC_v8_EXECUTION, saved as a new version in 02 Transaction documents, with access restricted to the matter team."
+    }
+  ],
+  "debrief": "An execution version is the version people actually sign, so it must contain **everything that was agreed and nothing that was not**. The most valuable thing you did today was compare the other side's 'final' draft against the agreed issues note. Ashby Corran's three 'tidy-up' changes were substantive: they removed a protection for the company, shortened an agreed deadline and weakened the jurisdiction clause. Catching them is a document-accuracy skill, not legal advice. Deciding what to do about them is Marta's job.\n\nThe mechanical work matters too. Leaving the date blank avoids dating a document before anyone has signed it. Transposed company numbers end up on Companies House filings and closing sets. Inserting a clause renumbers everything after it, so cross-references must be checked against their headings rather than trusted. A final blackline of your execution version against the agreed draft is your proof that you changed nothing of substance.\n\nAt 18:10 the pressure came from outside, with a deadline and the word 'standard'. An experienced assistant answers politely, concedes nothing, and makes sure the fee earner has everything she needs the moment she is back. Sophie's 'accept all and send' habit is how unagreed terms get signed."
+}

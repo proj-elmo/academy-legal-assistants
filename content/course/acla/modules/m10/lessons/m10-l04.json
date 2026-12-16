@@ -1,0 +1,132 @@
+{
+  "id": "m10-l04",
+  "module": "m10",
+  "number": 4,
+  "title": "Disbursements and VAT awareness",
+  "summary": "What disbursements are, how they are requested, recorded and recovered, and why VAT treatment is a decision for the accounts team.",
+  "estimatedMinutes": 25,
+  "competency": "finance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Disbursement", "definition": "A payment made by the firm to a third party on the client's behalf, recharged to the client." },
+    { "term": "Payment request", "definition": "An internal request (sometimes called a cheque or payment requisition) asking accounts to make a payment on a matter." },
+    { "term": "Money on account", "definition": "Money a client pays in advance towards costs or disbursements; it is client money until a bill or written notification of costs is given and it is properly transferred." },
+    { "term": "Unpaid disbursement", "definition": "A disbursement incurred and invoiced by the supplier but not yet paid by the firm." }
+  ],
+  "sources": ["hmrc-vat-notice-700", "gov-court-fees", "sra-accounts-rules"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### What is a disbursement?\n\nA **disbursement** is a payment the firm makes to someone else on the client's behalf in the course of the matter, which is then recharged to the client. Typical examples include:\n\n- **court fees**, such as the fee to issue a claim or make an application;\n- **search fees** in property work, such as local authority, drainage and environmental searches, and HM Land Registry fees;\n- **counsel's fees** for a barrister's advice or advocacy;\n- **experts' fees**, such as a medical expert, surveyor or forensic accountant;\n- **other third-party costs**, such as process servers, translators, court transcripts and official copies of documents.\n\nDisbursements are not the firm's profit. They are passed on to the client, usually at cost, and they appear separately from the firm's own fees on the bill. Accuracy matters because errors either leave the firm out of pocket or overcharge the client."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Court fees change",
+      "md": "Court and tribunal fees are set by the government and are revised from time to time. Never rely on a figure from memory or an old file. Check the current fee on GOV.UK (start with the 'Court fees: what they are' page and the current fees list) and confirm it with the fee earner before raising a payment request. Some clients may be eligible for Help with Fees; that is a question for the fee earner."
+    },
+    {
+      "type": "text",
+      "md": "### The disbursement journey\n\nFirms organise this differently, but the steps below are typical.\n\n1. **Authority.** The fee earner confirms the disbursement is needed. For larger items, such as an expert's fee, the client is usually told the likely cost in advance and may be asked for money on account.\n2. **Funds check.** Many firms will not incur a significant disbursement unless enough money is held on account for that client, or the fee earner authorises the firm to fund it from its own (business) money.\n3. **Payment request.** You complete the firm's payment request form or system entry: matter number, payee, amount, what it is for, and whether the payment is from client or office (business) funds. You attach the supplier's invoice or fee note.\n4. **Approval and payment.** An authorised person approves and the accounts team makes the payment. Assistants do not make payments.\n5. **Recording.** The payment is posted to the correct matter ledger with a clear description, so it appears on the next bill.\n6. **Recovery.** The disbursement is billed to the client and, once paid, the firm is reimbursed."
+    },
+    {
+      "type": "diagram",
+      "id": "m10-g04",
+      "kind": "flow",
+      "title": "The disbursement journey",
+      "caption": "Assistants prepare and record; approval and payment sit with authorised people and the accounts team.",
+      "nodes": [
+        { "id": "n1", "label": "Fee earner authorises", "detail": "The fee earner confirms the cost is needed and, for larger items, that the client has been told." },
+        { "id": "n2", "label": "Funds checked", "detail": "Accounts or the fee earner checks whether money is held on account for this client, or whether the firm will fund it." },
+        { "id": "n3", "label": "Payment request raised", "detail": "The assistant completes the request with matter, payee, amount, description and the supplier invoice attached." },
+        { "id": "n4", "label": "Approved and paid", "detail": "An authorised signatory approves; the accounts team makes the payment." },
+        { "id": "n5", "label": "Posted to ledger", "detail": "The payment is recorded on the correct matter with a clear description." },
+        { "id": "n6", "label": "Billed and recovered", "detail": "The disbursement appears on the client's bill, separately from fees, and is recovered." }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Worked example: Raising a payment request for a search",
+      "scenario": "Sofia Almeida is a conveyancing assistant at fictional firm Cardew & Lowe. Her fee earner, Ben Okonkwo, asks her to order a local authority search for client Ms Imogen Price's purchase of 14 Orchard Way. Ms Price paid £400 on account of searches when she instructed the firm.",
+      "steps": [
+        { "label": "Step 1", "md": "Sofia orders the search through the firm's usual search provider and receives the provider's invoice." },
+        { "label": "Step 2", "md": "She checks the matter ledger and sees £400 held for Ms Price on client account, more than the search cost." },
+        { "label": "Step 3", "md": "She raises a payment request: matter PRI/0003, payee the search provider, the exact invoice amount, description 'Local authority search, 14 Orchard Way', marked to be paid from client funds held for Ms Price, with the invoice attached." },
+        { "label": "Step 4", "md": "Ben approves the request and accounts make the payment. Sofia files the invoice and diarises to chase the search result." }
+      ],
+      "takeaway": "Correct matter, exact amount, clear description, supporting invoice and approval by an authorised person. Sofia never moves the money herself."
+    },
+    {
+      "type": "text",
+      "md": "### VAT: awareness, not decisions\n\nVAT is a tax on supplies of goods and services, administered by HM Revenue & Customs (HMRC). Law firms registered for VAT charge VAT on their fees. Whether VAT is charged on a **disbursement** depends on its treatment for VAT purposes, which is technical.\n\nHMRC's VAT guide (VAT Notice 700, section 25) explains that a payment to a third party can be treated as a **disbursement for VAT purposes** only if **all** of a list of conditions are met. They include that the firm acted as the client's agent when paying, the client received and used the goods or services, the client was responsible for paying, the client authorised the payment, the outlay is **separately itemised** on the invoice, and the firm recovers **only the exact amount** paid.\n\nWhere a payment meets the conditions, it is passed on outside the VAT calculation on the firm's own fees. Where it does not, it is treated as part of the firm's own supply and VAT may be due on it. HMRC gives examples of items that cannot be treated as disbursements, such as a solicitor's personal search of official records, where the supply is made to the solicitor rather than to the client.\n\nThe point for you is simple: **the accounts team decides VAT treatment**. Your job is to describe each disbursement accurately, attach the supplier's invoice, and record what the supplier charged (including any VAT shown on their invoice) so that accounts can code it correctly."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to ask accounts",
+      "md": "Ask the accounts team, rather than guessing, if a supplier's invoice is addressed to the firm rather than the client, shows VAT you did not expect, is in a foreign currency, or relates to something the firm used itself (for example travel or couriers). Counsel's fees and some search fees can be treated differently depending on how they are invoiced, so let accounts decide."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m10-l04-c1",
+        "competency": "finance",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "You are raising a payment request for an expert's fee on a litigation matter. Which details should you include? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "The correct matter number and client name" },
+          { "id": "b", "text": "The exact amount on the expert's invoice, with the invoice attached" },
+          { "id": "c", "text": "A clear description, such as 'Fee of Dr Rana for medical report on claimant'" },
+          { "id": "d", "text": "Your own decision on whether the fee is a disbursement for VAT purposes" },
+          { "id": "e", "text": "Whether the payment should come from client funds held or from the firm's business account, as instructed" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "A payment request needs the matter, exact amount and supporting invoice, a clear description and the funding source as instructed. VAT treatment is decided by the accounts team, not the assistant."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Recording disbursements correctly\n\nMost disbursement problems come from poor recording rather than bad intentions. Common errors include:\n\n- posting to the wrong matter, especially for clients with several matters;\n- vague descriptions such as 'fee' or 'search', which the client cannot understand on the bill;\n- recording an estimated amount instead of the supplier's actual invoice;\n- recording the same invoice twice, once from an email and once from the post;\n- forgetting **unpaid disbursements**, such as an expert's invoice received but not yet paid, so they are left off the bill;\n- adding a mark-up to a disbursement, which is inconsistent with recovering the exact amount paid.\n\nA clear description names the supplier and what was supplied, for example 'Court fee on issue of claim (County Court Money Claims Centre)' or 'Counsel's fee: advice on quantum (Ms R. Danso)'."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a04",
+        "kind": "match",
+        "competency": "finance",
+        "title": "Match the disbursement to its description",
+        "instructions": "Match each disbursement to the best bill description.",
+        "pairs": [
+          { "left": "Fee paid to HM Courts & Tribunals Service to start a claim", "right": "Court fee on issue of claim" },
+          { "left": "Barrister's fee for written advice on liability", "right": "Counsel's fee: advice on liability" },
+          { "left": "Fee to obtain official copies of a registered title", "right": "HM Land Registry fee: official copies" },
+          { "left": "Surveyor's fee for a report commissioned for a dispute", "right": "Expert's fee: surveyor's report" },
+          { "left": "Fee paid to an agent to serve proceedings personally", "right": "Process server's fee: personal service of claim" },
+          { "left": "Fee for a local authority search on a property purchase", "right": "Local authority search fee" }
+        ],
+        "feedback": "Good descriptions name what was supplied and by whom, so the client can see exactly what they are paying for."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms require money on account before any disbursement; others fund small disbursements from business money and recover them on the bill. Payment request forms, approval limits and whether assistants or accounts upload supplier invoices all vary. Follow your firm's finance manual."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m10-f012", "m10-f013"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Disbursements are third-party costs paid on the client's behalf, such as court, search, counsel's and expert fees.",
+        "Check current court fees on GOV.UK rather than relying on memory.",
+        "Raise payment requests with the right matter, exact amount, clear description, supplier invoice and funding source; never make payments yourself.",
+        "HMRC VAT Notice 700 sets conditions for treating a payment as a disbursement for VAT purposes; the accounts team decides VAT treatment.",
+        "Record disbursements accurately and promptly, including unpaid ones, without mark-ups or duplication."
+      ]
+    }
+  ]
+}

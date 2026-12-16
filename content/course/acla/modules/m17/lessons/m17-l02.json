@@ -1,0 +1,145 @@
+{
+  "id": "m17-l02",
+  "module": "m17",
+  "number": 2,
+  "title": "Document management systems: workspaces, profiles, versions and walls",
+  "summary": "How a document management system organises matter documents and emails, and how to profile, version, check out, file and secure them correctly.",
+  "estimatedMinutes": 25,
+  "competency": "matters",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Workspace", "definition": "The DMS container for a client or matter, holding its folders, documents and filed emails." },
+    { "term": "Profile", "definition": "The metadata recorded for a document: client, matter, document type, author, description and similar fields." },
+    { "term": "Version", "definition": "A saved iteration of the same document (v1, v2, v3) kept under one document number, so the history is preserved." },
+    { "term": "Check-out", "definition": "Locking a document so that only you can edit it until you check it back in." },
+    { "term": "Ethical wall", "definition": "Access restrictions that stop specified people seeing a matter, used to protect confidentiality where a conflict risk exists." }
+  ],
+  "sources": ["sra-code-solicitors", "ncsc-small-business-guide"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A law firm produces and receives huge numbers of documents: drafts, executed agreements, court papers, letters, attendance notes and thousands of emails. A **document management system (DMS)**, such as iManage or NetDocuments, is designed to keep them controlled. Some firms use SharePoint libraries or the document area of their practice management system instead (lesson 6 covers SharePoint), but the principles are the same.\n\nA DMS does four jobs that a shared network drive does badly. It **organises** documents by client and matter. It **describes** each document with a profile so it can be searched. It **controls versions** so nobody overwrites anyone else's work. And it **secures** documents with permissions, ethical walls and an audit trail showing who opened what and when."
+    },
+    {
+      "type": "diagram",
+      "id": "m17-g02",
+      "kind": "hierarchy",
+      "title": "A typical matter workspace",
+      "caption": "Folder structures vary between firms and practice areas, but most follow a client, matter, folder pattern. Select a node for detail.",
+      "nodes": [
+        { "id": "n1", "label": "Client: Kestrel Foods Ltd", "detail": "The client-level container. Client-wide documents such as terms of business and identity records may sit here, depending on firm policy." },
+        { "id": "n2", "label": "Matter 004512-0003", "parent": "n1", "detail": "One workspace per matter, named with the matter number and a short description, for example 'Supply dispute with Ardent Logistics'." },
+        { "id": "n3", "label": "Correspondence", "parent": "n2", "detail": "Filed emails and letters in and out. Many DMSs file emails here automatically when you use the email filing tool." },
+        { "id": "n4", "label": "Drafts", "parent": "n2", "detail": "Working documents with full version history. Each draft keeps one document number while its versions increase." },
+        { "id": "n5", "label": "Executed documents", "parent": "n2", "detail": "Signed and dated final documents. Often restricted so they cannot be edited." },
+        { "id": "n6", "label": "Court documents", "parent": "n2", "detail": "Statements of case, orders, witness statements and bundles in a litigation matter." },
+        { "id": "n7", "label": "Attendance notes", "parent": "n2", "detail": "Records of calls and meetings, profiled with the date and people involved." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Profiling: the document's label\n\nWhen you save a new document into a DMS, you will usually be asked to **profile** it. Typical fields are client and matter number, document type (letter, agreement, attendance note), a description, the author and sometimes the date or a confidentiality class. Many fields are pre-filled from the workspace you are saving into, which is why saving from the correct workspace matters.\n\nThe **description** is the field people get wrong. 'Letter' or 'Draft v2' is useless when someone searches in three years' time. A good description says what the document is and who it is to or from: 'Letter to Ardent Logistics' solicitors responding to letter of claim' or 'Share purchase agreement: buyer's comments 14 March'. Do not put a version number in the description: the DMS tracks versions for you, and a description that says 'v2' will still say 'v2' when the document reaches version 7."
+    },
+    {
+      "type": "text",
+      "md": "### Versions, check-out and check-in\n\nVersion control is the heart of a DMS. When you edit a document, you choose whether to **save as a new version** of the same document (v1 becomes v2, with v1 kept intact), to **replace the current version** (sensible only for trivial corrections to your own unsent work, if your firm permits it) or to **save as a new document** (when you are creating something genuinely different, such as using one agreement as the starting point for another matter).\n\nTo stop two people editing at once, a DMS **checks out** a document when you open it for editing. Others can usually view it read-only and see that it is checked out to you. When you finish, you **check it in**, which saves your work and releases the lock. Problems arise when someone checks out a document to work on it offline, or simply forgets it is open, and then goes on leave: the rest of the team is locked out. Check documents back in as soon as you finish, and before leaving for the day.\n\nIf you need a document that a colleague has checked out, ask them to check it in. Administrators can force a check-in, but any unsaved changes the colleague made may be lost, so this is a last resort agreed with the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: the desktop copy",
+      "md": "Downloading a document to your desktop, editing it there and emailing it out creates an uncontrolled copy. The DMS does not know about your changes, the next person edits the old version, and two inconsistent drafts circulate. Always edit within the DMS, or check out properly and check back in."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: which version went to the other side?",
+      "scenario": "Kwame Asante, a trainee legal assistant, is asked by solicitor Isabel Ferreira to send the other side 'the latest draft' of a distribution agreement. The DMS shows the document at version 6, last edited by Isabel this morning. Version 5 was the one sent to the client for comments last week.",
+      "steps": [
+        { "label": "Step 1", "md": "Kwame opens the version history. Version 6 contains Isabel's internal comments and a highlighted clause marked 'check with client'." },
+        { "label": "Step 2", "md": "He does not assume 'latest' means 'ready to send'. He asks Isabel: 'Version 6 still has internal comments and a query for the client. Should I send v6 clean, or is there another version you want to go out?'" },
+        { "label": "Step 3", "md": "Isabel confirms she will remove the comments and save v7 for sending. Kwame waits for v7, runs a metadata check, converts it to PDF as instructed and sends it." },
+        { "label": "Step 4", "md": "He files the sent email to the matter so the DMS records exactly which version left the firm and when." }
+      ],
+      "takeaway": "The version history is a record of what happened. Use it to confirm exactly which version is approved for sending, and file the outgoing email so the trail is complete."
+    },
+    {
+      "type": "text",
+      "md": "### Filing emails\n\nMost DMSs integrate with Outlook so you can file an email to a matter by dragging it to a matter folder, using a filing button, or accepting a **suggested folder** that the system predicts from earlier emails in the same conversation. Filed emails are profiled automatically with the sender, recipients, date and subject, and attachments travel with them. Some firms file automatically when you send an email with the matter number in the subject line, or when you choose a matter as you send.\n\nGood practice: file both incoming and outgoing emails, file promptly, and do not rely on suggestions blindly. A suggested folder is a guess based on history; if the client has a second matter, the guess can be wrong."
+    },
+    {
+      "type": "text",
+      "md": "### Security and ethical walls\n\nBy default, many firms let everyone see most matters, because open access helps collaboration. Some matters are restricted, for example an employment matter about a member of staff, or a high-profile transaction. An **ethical wall** (also called an information barrier) goes further: it is set up where the firm has decided it can act despite a potential conflict, and it stops named people, or a whole team, from accessing a matter's documents and data. Walls are applied by the risk or compliance team and the systems enforce them, but the human side matters too: people behind a wall must not discuss the matter, print documents to shared printers or leave papers on desks. Whether a wall is appropriate is a decision for the firm's risk team and senior solicitors, never for an assistant."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate immediately",
+      "md": "If you find you can open a document on a matter you believe you are walled off from, or you discover a document profiled to the wrong client, stop, do not open further documents, and tell your supervisor and the risk team. A wall failure or misfiled document can be a confidentiality breach, and the firm needs to assess it quickly."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l02-c1",
+        "competency": "matters",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "You are saving a new letter into the DMS. Which of these are good profiling practice? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Save from within the correct matter workspace so the client and matter fields are pre-filled correctly." },
+          { "id": "b", "text": "Describe it as 'Letter to HMRC enclosing signed form for Mrs Abara's estate'." },
+          { "id": "c", "text": "Describe it as 'Letter v1' so everyone knows it is the first version." },
+          { "id": "d", "text": "Choose the correct document type, such as Letter rather than Agreement." },
+          { "id": "e", "text": "Leave the author field blank to save time, as the system records who saved it." }
+        ],
+        "answer": ["a", "b", "d"],
+        "explanation": "Saving from the right workspace, using a specific description and choosing the right document type make the document findable and correctly secured. Version numbers belong to the DMS's version control, not the description, and the author field is part of the record the firm relies on, so it should be completed accurately."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a02",
+        "kind": "decision-tree",
+        "title": "New version, replace, or new document?",
+        "instructions": "Walk through the tree to decide how to save your edits in the DMS. Then test it on the scenarios.",
+        "competency": "matters",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Are you creating a genuinely different document (different matter, different deal, or a new document type)?", "options": [{ "label": "Yes", "next": "o1" }, { "label": "No", "next": "q2" }] },
+          "q2": { "text": "Has the current version been sent outside the firm or relied on by anyone else?", "options": [{ "label": "Yes", "next": "o2" }, { "label": "No", "next": "q3" }] },
+          "q3": { "text": "Is your change a substantive amendment rather than a trivial correction to your own unsent work?", "options": [{ "label": "Yes", "next": "o2" }, { "label": "No", "next": "q4" }] },
+          "q4": { "text": "Does your firm's policy permit replacing the current version for trivial corrections?", "options": [{ "label": "Yes", "next": "o3" }, { "label": "No or not sure", "next": "o2" }] },
+          "o1": { "outcome": "Save as a new document, profiled to the correct matter with its own description. Never edit another matter's document in place to reuse it.", "tone": "ok" },
+          "o2": { "outcome": "Save as a new version, so the earlier version stays intact as a record of what was sent or relied on.", "tone": "ok" },
+          "o3": { "outcome": "Replacing the current version is acceptable here, but if in any doubt choose a new version: it costs nothing and preserves the history.", "tone": "caution" }
+        },
+        "scenarios": [
+          { "text": "You fix a typo in a letter you drafted ten minutes ago that nobody else has seen, and your firm allows replacing versions for this.", "expected": "o3" },
+          { "text": "The fee earner marks up the share purchase agreement that went to the buyer's solicitors yesterday.", "expected": "o2" },
+          { "text": "You want to use a completed lease from one client's matter as the starting point for a different client's lease.", "expected": "o1" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Folder structures, profile fields, whether replacing a version is allowed, and whether emails are filed automatically all vary between firms and products. Your firm's DMS guide or IT training is the authority; the principles in this lesson tell you why the rules exist."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f005", "m17-f006", "m17-f007", "m17-f008"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "A DMS organises documents into client and matter workspaces, profiles them, controls versions and secures them with permissions and audit trails.",
+        "Profile carefully: save from the right workspace, choose the right document type and write a specific description without version numbers.",
+        "Save substantive changes, and changes to anything already sent, as a new version; create a new document only for genuinely different work.",
+        "Check documents back in promptly; never edit uncontrolled desktop copies.",
+        "File incoming and outgoing emails promptly and check suggested folders rather than accepting them blindly.",
+        "Ethical walls are set by the risk team; report any apparent wall failure or misfiled document immediately."
+      ]
+    }
+  ]
+}

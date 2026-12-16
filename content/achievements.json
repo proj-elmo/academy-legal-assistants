@@ -1,0 +1,612 @@
+{
+ "achievements": [
+  {
+   "id": "first-brief",
+   "title": "First Brief",
+   "description": "Complete your first lesson.",
+   "category": "Progress",
+   "tier": "bronze",
+   "icon": "quill",
+   "rule": {
+    "type": "lessons",
+    "count": 1
+   },
+   "xp": 10
+  },
+  {
+   "id": "ten-lessons",
+   "title": "Steady Practice",
+   "description": "Complete ten lessons.",
+   "category": "Progress",
+   "tier": "bronze",
+   "icon": "stack",
+   "rule": {
+    "type": "lessons",
+    "count": 10
+   },
+   "xp": 20
+  },
+  {
+   "id": "foundations-laid",
+   "title": "Foundations Laid",
+   "description": "Complete every lesson in the Foundations stage (Modules 1\u20133).",
+   "category": "Progress",
+   "tier": "silver",
+   "icon": "column",
+   "rule": {
+    "type": "stage",
+    "stage": "foundations"
+   },
+   "xp": 40
+  },
+  {
+   "id": "halfway",
+   "title": "Halfway There",
+   "description": "Complete sixty lessons.",
+   "category": "Progress",
+   "tier": "silver",
+   "icon": "compass",
+   "rule": {
+    "type": "lessons",
+    "count": 60
+   },
+   "xp": 50
+  },
+  {
+   "id": "every-lesson",
+   "title": "The Complete Curriculum",
+   "description": "Complete every lesson in the programme.",
+   "category": "Progress",
+   "tier": "gold",
+   "icon": "laurel",
+   "rule": {
+    "type": "lessons",
+    "count": "all"
+   },
+   "xp": 100
+  },
+  {
+   "id": "practice-areas",
+   "title": "Across the Practice",
+   "description": "Complete every lesson in the Practice Areas stage (Modules 11\u201316).",
+   "category": "Progress",
+   "tier": "silver",
+   "icon": "map",
+   "rule": {
+    "type": "stage",
+    "stage": "areas"
+   },
+   "xp": 40
+  },
+  {
+   "id": "document-accuracy",
+   "title": "Document Accuracy",
+   "description": "Master document preparation: pass Module 7 and reach 80% mastery in document accuracy.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "page",
+   "rule": {
+    "type": "competency",
+    "competency": "documents",
+    "min": 80,
+    "module": "m07"
+   },
+   "xp": 60
+  },
+  {
+   "id": "deadline-management",
+   "title": "Deadline Management",
+   "description": "Pass Module 9 and reach 80% mastery in diary and deadline management.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "clock",
+   "rule": {
+    "type": "competency",
+    "competency": "deadlines",
+    "min": 80,
+    "module": "m09"
+   },
+   "xp": 60
+  },
+  {
+   "id": "client-communication",
+   "title": "Client Communication",
+   "description": "Pass Module 5 and reach 80% mastery in client communication.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "speech",
+   "rule": {
+    "type": "competency",
+    "competency": "communication",
+    "min": 80,
+    "module": "m05"
+   },
+   "xp": 60
+  },
+  {
+   "id": "matter-organisation",
+   "title": "Matter Organisation",
+   "description": "Pass Module 8 and reach 80% mastery in matter and file management.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "folder",
+   "rule": {
+    "type": "competency",
+    "competency": "matters",
+    "min": 80,
+    "module": "m08"
+   },
+   "xp": 60
+  },
+  {
+   "id": "confidentiality-awareness",
+   "title": "Confidentiality Awareness",
+   "description": "Pass Module 4 and reach 80% mastery in professional conduct and confidentiality.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "lock",
+   "rule": {
+    "type": "competency",
+    "competency": "conduct",
+    "min": 80,
+    "module": "m04"
+   },
+   "xp": 60
+  },
+  {
+   "id": "litigation-knowledge",
+   "title": "Litigation Knowledge",
+   "description": "Pass Module 11 and reach 80% mastery in dispute support.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "pillar",
+   "rule": {
+    "type": "competency",
+    "competency": "disputes",
+    "min": 80,
+    "module": "m11"
+   },
+   "xp": 60
+  },
+  {
+   "id": "billing-administration",
+   "title": "Billing Administration",
+   "description": "Pass Module 10 and reach 80% mastery in billing and financial administration.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "ledger",
+   "rule": {
+    "type": "competency",
+    "competency": "finance",
+    "min": 80,
+    "module": "m10"
+   },
+   "xp": 60
+  },
+  {
+   "id": "compliance-ready",
+   "title": "Compliance Ready",
+   "description": "Pass Module 6 and reach 80% mastery in onboarding, AML and compliance.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "shield",
+   "rule": {
+    "type": "competency",
+    "competency": "compliance",
+    "min": 80,
+    "module": "m06"
+   },
+   "xp": 60
+  },
+  {
+   "id": "security-minded",
+   "title": "Security Minded",
+   "description": "Pass Module 18 and reach 80% mastery in data protection and information security.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "key",
+   "rule": {
+    "type": "competency",
+    "competency": "infosec",
+    "min": 80,
+    "module": "m18"
+   },
+   "xp": 60
+  },
+  {
+   "id": "technology-fluent",
+   "title": "Technology Fluent",
+   "description": "Pass Module 17 and reach 80% mastery in legal technology.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "grid",
+   "rule": {
+    "type": "competency",
+    "competency": "technology",
+    "min": 80,
+    "module": "m17"
+   },
+   "xp": 60
+  },
+  {
+   "id": "transaction-support",
+   "title": "Transaction Support",
+   "description": "Pass Module 12 and reach 80% mastery in transactional support.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "seal",
+   "rule": {
+    "type": "competency",
+    "competency": "transactions",
+    "min": 80,
+    "module": "m12"
+   },
+   "xp": 60
+  },
+  {
+   "id": "private-client-care",
+   "title": "Private Client Care",
+   "description": "Pass Module 15 and reach 80% mastery in private client and family support.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "hearth",
+   "rule": {
+    "type": "competency",
+    "competency": "personal",
+    "min": 80,
+    "module": "m15"
+   },
+   "xp": 60
+  },
+  {
+   "id": "precise-terminology",
+   "title": "Precise Terminology",
+   "description": "Pass Module 3 and reach 80% mastery in legal terminology.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "lexicon",
+   "rule": {
+    "type": "competency",
+    "competency": "terminology",
+    "min": 80,
+    "module": "m03"
+   },
+   "xp": 60
+  },
+  {
+   "id": "remote-professional",
+   "title": "Remote Professional",
+   "description": "Pass Module 19 and reach 80% mastery in remote working and prioritisation.",
+   "category": "Competency",
+   "tier": "silver",
+   "icon": "signal",
+   "rule": {
+    "type": "competency",
+    "competency": "organisation",
+    "min": 80,
+    "module": "m19"
+   },
+   "xp": 60
+  },
+  {
+   "id": "professional-judgement",
+   "title": "Professional Judgement",
+   "description": "Reach 80% mastery in professional judgement and score 80% or more in three simulations.",
+   "category": "Competency",
+   "tier": "gold",
+   "icon": "scales-free",
+   "rule": {
+    "type": "judgement",
+    "min": 80,
+    "sims": 3
+   },
+   "xp": 80
+  },
+  {
+   "id": "first-pass",
+   "title": "First Pass",
+   "description": "Pass your first graded module assessment.",
+   "category": "Assessment",
+   "tier": "bronze",
+   "icon": "tick",
+   "rule": {
+    "type": "assessments",
+    "count": 1
+   },
+   "xp": 20
+  },
+  {
+   "id": "perfect-paper",
+   "title": "Perfect Paper",
+   "description": "Score 100% in a graded module assessment.",
+   "category": "Assessment",
+   "tier": "silver",
+   "icon": "star",
+   "rule": {
+    "type": "perfect"
+   },
+   "xp": 40
+  },
+  {
+   "id": "ten-assessments",
+   "title": "Ten Assessments",
+   "description": "Pass ten module assessments.",
+   "category": "Assessment",
+   "tier": "silver",
+   "icon": "stack",
+   "rule": {
+    "type": "assessments",
+    "count": 10
+   },
+   "xp": 50
+  },
+  {
+   "id": "all-assessments",
+   "title": "Assessment Complete",
+   "description": "Pass all twenty module assessments.",
+   "category": "Assessment",
+   "tier": "gold",
+   "icon": "laurel",
+   "rule": {
+    "type": "assessments",
+    "count": "all"
+   },
+   "xp": 100
+  },
+  {
+   "id": "first-day",
+   "title": "First Day at the Firm",
+   "description": "Complete your first virtual law firm simulation.",
+   "category": "Simulation",
+   "tier": "bronze",
+   "icon": "door",
+   "rule": {
+    "type": "sims",
+    "count": 1
+   },
+   "xp": 20
+  },
+  {
+   "id": "sim-regular",
+   "title": "Trusted Pair of Hands",
+   "description": "Complete ten simulations.",
+   "category": "Simulation",
+   "tier": "silver",
+   "icon": "briefcase",
+   "rule": {
+    "type": "sims",
+    "count": 10
+   },
+   "xp": 50
+  },
+  {
+   "id": "high-distinction",
+   "title": "High Distinction",
+   "description": "Score 90% or more in a simulation.",
+   "category": "Simulation",
+   "tier": "silver",
+   "icon": "star",
+   "rule": {
+    "type": "sim_score",
+    "min": 90
+   },
+   "xp": 40
+  },
+  {
+   "id": "six-firms",
+   "title": "Six Firms",
+   "description": "Complete a simulation at each of the six virtual firms.",
+   "category": "Simulation",
+   "tier": "gold",
+   "icon": "globe",
+   "rule": {
+    "type": "sim_firms",
+    "count": 6
+   },
+   "xp": 80
+  },
+  {
+   "id": "certification-ready-sims",
+   "title": "Ready for Practice",
+   "description": "Pass every certification simulation.",
+   "category": "Simulation",
+   "tier": "gold",
+   "icon": "seal",
+   "rule": {
+    "type": "cert_sims"
+   },
+   "xp": 80
+  },
+  {
+   "id": "streak-3",
+   "title": "Three-Day Rhythm",
+   "description": "Learn on three consecutive days.",
+   "category": "Habit",
+   "tier": "bronze",
+   "icon": "flame",
+   "rule": {
+    "type": "streak",
+    "days": 3
+   },
+   "xp": 10
+  },
+  {
+   "id": "streak-7",
+   "title": "A Week of Practice",
+   "description": "Maintain a seven-day learning streak.",
+   "category": "Habit",
+   "tier": "silver",
+   "icon": "flame",
+   "rule": {
+    "type": "streak",
+    "days": 7
+   },
+   "xp": 30
+  },
+  {
+   "id": "streak-30",
+   "title": "Thirty Days",
+   "description": "Maintain a thirty-day learning streak.",
+   "category": "Habit",
+   "tier": "gold",
+   "icon": "flame",
+   "rule": {
+    "type": "streak",
+    "days": 30
+   },
+   "xp": 100
+  },
+  {
+   "id": "daily-10",
+   "title": "Daily Discipline",
+   "description": "Complete ten daily challenges.",
+   "category": "Habit",
+   "tier": "bronze",
+   "icon": "calendar",
+   "rule": {
+    "type": "daily",
+    "count": 10
+   },
+   "xp": 20
+  },
+  {
+   "id": "daily-50",
+   "title": "Fifty Mornings",
+   "description": "Complete fifty daily challenges.",
+   "category": "Habit",
+   "tier": "gold",
+   "icon": "calendar",
+   "rule": {
+    "type": "daily",
+    "count": 50
+   },
+   "xp": 80
+  },
+  {
+   "id": "goal-keeper",
+   "title": "Goal Keeper",
+   "description": "Meet your weekly learning goal four times.",
+   "category": "Habit",
+   "tier": "silver",
+   "icon": "target",
+   "rule": {
+    "type": "weekly_goals",
+    "count": 4
+   },
+   "xp": 40
+  },
+  {
+   "id": "revision-5",
+   "title": "Deliberate Practice",
+   "description": "Complete five personalised revision sessions.",
+   "category": "Habit",
+   "tier": "bronze",
+   "icon": "loop",
+   "rule": {
+    "type": "revision",
+    "count": 5
+   },
+   "xp": 20
+  },
+  {
+   "id": "flashcards-100",
+   "title": "Card Sharp",
+   "description": "Review one hundred flashcards.",
+   "category": "Habit",
+   "tier": "bronze",
+   "icon": "cards",
+   "rule": {
+    "type": "flashcards",
+    "count": 100
+   },
+   "xp": 20
+  },
+  {
+   "id": "comeback",
+   "title": "Back at the Desk",
+   "description": "Return to your studies after a break of a week or more.",
+   "category": "Habit",
+   "tier": "bronze",
+   "icon": "door",
+   "rule": {
+    "type": "comeback"
+   },
+   "xp": 10,
+   "secret": true
+  },
+  {
+   "id": "xp-1000",
+   "title": "1,000 XP",
+   "description": "Earn 1,000 experience points.",
+   "category": "Progress",
+   "tier": "bronze",
+   "icon": "spark",
+   "rule": {
+    "type": "xp",
+    "amount": 1000
+   },
+   "xp": 0
+  },
+  {
+   "id": "xp-5000",
+   "title": "5,000 XP",
+   "description": "Earn 5,000 experience points.",
+   "category": "Progress",
+   "tier": "silver",
+   "icon": "spark",
+   "rule": {
+    "type": "xp",
+    "amount": 5000
+   },
+   "xp": 0
+  },
+  {
+   "id": "exam-passed",
+   "title": "Examination Passed",
+   "description": "Pass the final certification examination.",
+   "category": "Milestone",
+   "tier": "gold",
+   "icon": "laurel",
+   "rule": {
+    "type": "exam"
+   },
+   "xp": 150
+  },
+  {
+   "id": "certified",
+   "title": "ALA Certified Legal Assistant",
+   "description": "Earn the ALA Certified Legal Assistant designation.",
+   "category": "Milestone",
+   "tier": "gold",
+   "icon": "seal",
+   "rule": {
+    "type": "certified"
+   },
+   "xp": 0
+  },
+  {
+   "id": "active-verified",
+   "title": "Actively Verified",
+   "description": "Hold current ALA Active Verification.",
+   "category": "Milestone",
+   "tier": "gold",
+   "icon": "shield",
+   "rule": {
+    "type": "active"
+   },
+   "xp": 0
+  },
+  {
+   "id": "revalidated",
+   "title": "Revalidated",
+   "description": "Complete an annual professional revalidation.",
+   "category": "Milestone",
+   "tier": "gold",
+   "icon": "loop",
+   "rule": {
+    "type": "revalidated"
+   },
+   "xp": 50
+  }
+ ]
+}

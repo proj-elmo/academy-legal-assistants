@@ -1,0 +1,63 @@
+{
+  "id": "cardew-lindqvist",
+  "name": "Cardew Lindqvist LLP",
+  "kind": "international",
+  "tagline": "International commercial law firm headquartered in London",
+  "description": "Cardew Lindqvist LLP is an international commercial law firm of around 420 lawyers, headquartered in London with offices in Paris, Dubai, Singapore and New York. It acts mainly for private equity houses, banks, listed companies and fast-growing technology and life-sciences businesses. Work is organised in practice groups, each supported by legal assistants who sit with the team, a 24-hour document production centre, a central conflicts and business intake team and a risk and compliance function. Legal assistants are expected to own their team's diary, filing and checklists, route requests to the right specialist team and escalate anything touching confidentiality, money or deadlines immediately.",
+  "offices": ["London", "Paris", "Dubai", "Singapore", "New York"],
+  "domain": "cardewlindqvist.example",
+  "practiceAreas": ["Corporate", "Banking and finance", "Disputes", "Intellectual property", "Real estate", "Regulatory"],
+  "conventions": {
+    "matterRef": "Five-digit client number, hyphen, four-digit matter number, e.g. 20417-0012. Every email, document, time entry and file name carries the matter reference.",
+    "fileNaming": "MatterRef_DocumentType_ShortDescription_vN_STATUS, e.g. 20417-0012_SPA_Tessellate_v7_DRAFT. STATUS is one of DRAFT, AGREED, EXECUTION, SIGNED, COMPLETED.",
+    "timeUnits": "6-minute units (0.1 hour). Narratives must say what was done, for whom and why, without abbreviations the client would not understand.",
+    "notes": [
+      "New clients and new matters for existing clients must be cleared by the Conflicts and Business Intake team before any work is done or any information is received.",
+      "Document production requests go through the DMS request form with the matter reference, required output and turnaround. Standard turnaround is 4 working hours; urgent work must be agreed with the document production team leader.",
+      "Any request to change payee bank details is treated as suspected fraud until verified by telephone, using a number already held on file, and approved by Finance. Never act on bank details received by email alone.",
+      "Suspected data breaches and misdirected emails are reported immediately to the COLP and the IT security team using the incident form. Do not delete anything and do not try to fix it quietly.",
+      "Media and other third-party enquiries about clients or matters are never confirmed or denied by support staff; they are passed to the matter partner and the marketing team.",
+      "Overseas colleagues' deadlines are stated in their local time. Check the world clock before diarising and record times in both zones."
+    ]
+  },
+  "people": [
+    { "id": "p-marsden", "name": "Helena Marsden", "role": "Partner", "team": "Corporate (London)", "email": "h.marsden@cardewlindqvist.example", "phone": "ext. 4410", "rate": 950 },
+    { "id": "p-tan", "name": "Wei Ling Tan", "role": "Partner", "team": "Banking and finance (Singapore)", "email": "w.tan@cardewlindqvist.example", "phone": "+65 ext. 8820", "rate": 900 },
+    { "id": "p-brennan", "name": "Conor Brennan", "role": "Partner", "team": "Disputes (London)", "email": "c.brennan@cardewlindqvist.example", "phone": "ext. 4630", "rate": 900 },
+    { "id": "p-adeyemi", "name": "Folasade Adeyemi", "role": "Partner and Compliance Officer for Legal Practice (COLP)", "team": "Regulatory (London)", "email": "f.adeyemi@cardewlindqvist.example", "phone": "ext. 4702", "rate": 920 },
+    { "id": "p-kowalski", "name": "Marta Kowalski", "role": "Senior Associate", "team": "Corporate (London)", "email": "m.kowalski@cardewlindqvist.example", "phone": "ext. 4418", "rate": 720 },
+    { "id": "p-hussain", "name": "Imran Hussain", "role": "Senior Associate", "team": "Intellectual property (London)", "email": "i.hussain@cardewlindqvist.example", "phone": "ext. 4555", "rate": 700 },
+    { "id": "p-delacroix", "name": "Juliette Delacroix", "role": "Associate", "team": "Real estate (London)", "email": "j.delacroix@cardewlindqvist.example", "phone": "ext. 4781", "rate": 560 },
+    { "id": "p-fenwick", "name": "Sophie Fenwick", "role": "Trainee Solicitor", "team": "Corporate (London)", "email": "s.fenwick@cardewlindqvist.example", "phone": "ext. 4423", "rate": 310 },
+    { "id": "p-bailey", "name": "Grace Bailey", "role": "Senior Legal Assistant", "team": "Corporate (London)", "email": "g.bailey@cardewlindqvist.example", "phone": "ext. 4415", "rate": 190 },
+    { "id": "p-murray", "name": "Declan Murray", "role": "Document Production Team Leader", "team": "Document Production Centre", "email": "d.murray@cardewlindqvist.example", "phone": "ext. 4100" },
+    { "id": "p-ahmed", "name": "Nadia Ahmed", "role": "Conflicts and Business Intake Manager", "team": "Risk and Compliance", "email": "n.ahmed@cardewlindqvist.example", "phone": "ext. 4730" },
+    { "id": "p-osei", "name": "Kwame Osei", "role": "Director of Risk and Money Laundering Reporting Officer (MLRO)", "team": "Risk and Compliance", "email": "k.osei@cardewlindqvist.example", "phone": "ext. 4735" },
+    { "id": "p-whitlock", "name": "Simon Whitlock", "role": "Billing and Client Accounts Manager", "team": "Finance", "email": "s.whitlock@cardewlindqvist.example", "phone": "ext. 4250" },
+    { "id": "p-novak", "name": "Petra Novak", "role": "Information Security Manager", "team": "IT and Information Security", "email": "p.novak@cardewlindqvist.example", "phone": "ext. 4999" }
+  ],
+  "clients": [
+    { "id": "c-oriel", "name": "Oriel Capital Partners LLP", "type": "company", "contact": "Thomas Achterberg, General Counsel", "email": "t.achterberg@orielcapital.example", "notes": "Mid-market private equity house. Buying Tessellate Software Ltd through a new acquisition vehicle, Oriel Bidco Ltd." },
+    { "id": "c-brightlark", "name": "Brightlark Energy Storage Ltd", "type": "company", "contact": "Priyanka Desai, Chief Financial Officer", "email": "p.desai@brightlark.example", "notes": "Battery storage developer raising a Series C round." },
+    { "id": "c-calder", "name": "Calder Harbour Bank plc", "type": "company", "contact": "Gareth Lowther, Director, Leveraged Finance", "email": "g.lowther@calderharbour.example", "notes": "Lender client. The firm acts for the bank on the Sunda Strait facility." },
+    { "id": "c-sunda", "name": "Sunda Strait Logistics Pte Ltd", "type": "company", "contact": "Rahul Menon, Group CFO", "email": "r.menon@sundastrait.example", "notes": "Singapore logistics group. The firm acts for it only on a UK warehouse lease. It is the borrower on the Calder Harbour facility, where the firm acts for the lender." },
+    { "id": "c-veltro", "name": "Veltro Pharmaceuticals Ltd", "type": "company", "contact": "Dr Elin Sørensen, Head of Legal", "email": "e.sorensen@veltropharma.example", "notes": "Speciality pharmaceuticals company. The firm manages its UK trade mark portfolio." },
+    { "id": "c-quillon", "name": "Quillon Payments Ltd", "type": "company", "contact": "Bethany Kerr, Chief Compliance Officer", "email": "b.kerr@quillonpay.example", "notes": "FCA-authorised payments firm responding to an information requirement from the regulator." },
+    { "id": "c-ardent", "name": "Ardent Hotels Group Ltd", "type": "company", "contact": "Luis Carvalho, Property Director", "email": "l.carvalho@ardenthotels.example", "notes": "Hotel operator with a portfolio of leasehold sites." },
+    { "id": "c-kittering", "name": "Kittering Foods Ltd", "type": "company", "contact": "Hannah Doyle, Legal Counsel", "email": "h.doyle@kitteringfoods.example", "notes": "Food manufacturer bringing a claim against a packaging supplier, Pellow Packaging Ltd." },
+    { "id": "c-lacombe", "name": "Mirelle Lacombe", "type": "individual", "contact": "Mirelle Lacombe", "email": "mirelle@lacombestudio.example", "notes": "Founder of Lacombe Studio Ltd, a design agency. Private individual client: handle her personal data with particular care." }
+  ],
+  "matters": [
+    { "id": "mt-1", "ref": "20417-0012", "client": "c-oriel", "title": "Acquisition of Tessellate Software Ltd", "practiceArea": "Corporate", "feeEarner": "p-marsden", "status": "open", "opened": "D-74" },
+    { "id": "mt-2", "ref": "20417-0013", "client": "c-oriel", "title": "Oriel Fund III: investor side letters", "practiceArea": "Corporate", "feeEarner": "p-kowalski", "status": "open", "opened": "D-30" },
+    { "id": "mt-3", "ref": "31102-0004", "client": "c-brightlark", "title": "Series C subscription", "practiceArea": "Corporate", "feeEarner": "p-kowalski", "status": "open", "opened": "D-52" },
+    { "id": "mt-4", "ref": "18855-0021", "client": "c-calder", "title": "£85m term and revolving facilities for Sunda Strait Logistics group", "practiceArea": "Banking and finance", "feeEarner": "p-tan", "status": "open", "opened": "D-61" },
+    { "id": "mt-5", "ref": "40219-0002", "client": "c-sunda", "title": "Lease of warehouse unit, Thurrock", "practiceArea": "Real estate", "feeEarner": "p-delacroix", "status": "open", "opened": "D-120" },
+    { "id": "mt-6", "ref": "27760-0031", "client": "c-veltro", "title": "UK trade mark portfolio: renewals and maintenance", "practiceArea": "Intellectual property", "feeEarner": "p-hussain", "status": "open", "opened": "D-900" },
+    { "id": "mt-7", "ref": "27760-0034", "client": "c-veltro", "title": "Trade mark licence to Asterion Health GmbH", "practiceArea": "Intellectual property", "feeEarner": "p-hussain", "status": "open", "opened": "D-45" },
+    { "id": "mt-8", "ref": "35590-0003", "client": "c-quillon", "title": "FCA information requirement: safeguarding arrangements", "practiceArea": "Regulatory", "feeEarner": "p-adeyemi", "status": "open", "opened": "D-21" },
+    { "id": "mt-9", "ref": "22014-0008", "client": "c-ardent", "title": "Lease renewals: Manchester and Leeds hotels", "practiceArea": "Real estate", "feeEarner": "p-delacroix", "status": "open", "opened": "D-80" },
+    { "id": "mt-10", "ref": "29931-0005", "client": "c-kittering", "title": "Claim against Pellow Packaging Ltd (defective film)", "practiceArea": "Disputes", "feeEarner": "p-brennan", "status": "open", "opened": "D-210" },
+    { "id": "mt-11", "ref": "41870-0001", "client": "c-lacombe", "title": "Lacombe Studio Ltd: shareholders' agreement", "practiceArea": "Corporate", "feeEarner": "p-kowalski", "status": "open", "opened": "D-15" }
+  ]
+}

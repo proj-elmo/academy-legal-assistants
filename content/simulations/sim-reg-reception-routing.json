@@ -1,0 +1,514 @@
+{
+  "id": "sim-reg-reception-routing",
+  "title": "Front desk cover: routing the Monday enquiries",
+  "summary": "Cover reception at a three-office regional firm, send each enquiry to the right team and stay within what support staff can say.",
+  "firm": "thewlis-corrigan",
+  "module": "m01",
+  "competencies": [
+    "profession",
+    "conduct",
+    "communication",
+    "judgement"
+  ],
+  "difficulty": 1,
+  "estimatedMinutes": 25,
+  "certification": false,
+  "you": "Legal assistant in the Preston office, covering reception and the enquiries inbox while Lauren Platt (Receptionist) is on annual leave.",
+  "briefing": "It is Monday morning at Thewlis Corrigan LLP's Preston head office. Lauren Platt is on leave, so Priya Shah (Practice Manager) has asked you to cover the front desk, the main switchboard and the website enquiries inbox until Wednesday.\n\nThe firm has six departments across three offices, and not every fee earner is in today. Before you start, read Priya's handover email, the **Routing guide** and the **Front desk script**. Then work through the enquiries that have come in over the weekend and this morning.\n\nYour job is to get each enquiry to the right person quickly and courteously, to record it properly, and to stay within what a member of the support team can say. You do not give legal advice, you do not confirm who the firm acts for, and you do not discuss the facts of a matter with anyone other than the client. If in doubt, take a full message and escalate.",
+  "variables": {
+    "callerName": [
+      "Martin Lomax",
+      "Graham Sutcliffe",
+      "Andrew Kershaw"
+    ],
+    "walkInTime": [
+      "10:40",
+      "11:15",
+      "11:50"
+    ],
+    "enquirerName": [
+      "Leanne Hargreaves",
+      "Stacey Nuttall",
+      "Rachel Ormerod"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-shah",
+        "to": "you",
+        "received": "D-3 16:45",
+        "subject": "Reception cover Monday to Wednesday – handover",
+        "body": "Hi,\n\nThank you for covering the front desk while Lauren is away. A few things for Monday:\n\n- **Who is where:** Kwame is at the Employment Tribunal in Manchester all day Monday, so employment enquiries should go to his inbox with a copy to me and I will make sure they are picked up. Tom Fielding and Jodie are in Lancaster as usual. Siobhan is in Chorley. Rehana, Daniel, Margaret and Gareth are in Preston.\n- **New enquiries:** log every one on the enquiry sheet (doc-3) before you pass it on. Name, contact details, the other party's name and a one-line description of the type of work. Do not take the detailed story; the fee earner will do that after the conflict check.\n- **Script:** please follow the front desk script (doc-2). If someone wants advice, the answer is always that a qualified member of the team will call them back.\n- **Anything odd** (journalists, the other side in a dispute, people asking about our clients) goes to the fee earner with conduct or to me. Do not engage.\n\nThe routing guide (doc-1) shows which team handles what.\n\nThanks,\nPriya\n\n**Priya Shah**\nPractice Manager, MLRO and Data Protection Lead\nThewlis Corrigan LLP | Preston ext. 210\np.shah@thewliscorrigan.example",
+        "attachments": [
+          "doc-1",
+          "doc-2",
+          "doc-3"
+        ],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Website enquiry form <noreply@thewliscorrigan.example>",
+        "to": "you",
+        "received": "D-2 19:12",
+        "subject": "New website enquiry – {{enquirerName}}",
+        "body": "**Name:** {{enquirerName}}\n**Phone:** 07700 900418\n**Email:** enquirer.418@mailbox.example\n**Office preferred:** Chorley\n**Type of enquiry (selected):** Other\n\n**Message:** My mum died in September and left a will naming me and my brother as executors. She owned her house in Euxton outright and had some savings and premium bonds. We don't know where to start with getting the house sold and sorting out her money. Can someone tell us what we need to do and roughly how much it costs?",
+        "attachments": []
+      },
+      {
+        "id": "e3",
+        "from": "Website enquiry form <noreply@thewliscorrigan.example>",
+        "to": "you",
+        "received": "D-1 21:37",
+        "subject": "New website enquiry – Ryan Baldwin",
+        "body": "**Name:** Ryan Baldwin\n**Phone:** 07700 900233\n**Email:** ryan.baldwin@webpost.example\n**Office preferred:** Preston\n**Type of enquiry (selected):** Employment\n\n**Message:** I was dismissed on Friday from my job as a delivery driver after five years. They said it was gross misconduct for a speeding ticket but other drivers have had worse and kept their jobs. I want to know if I can take them to a tribunal and how long I've got. Please ring me, I'm free all day.",
+        "attachments": []
+      },
+      {
+        "id": "e4",
+        "from": "Martin Lomax <md@caldersteel.example>",
+        "to": "you",
+        "received": "D+0 08:14",
+        "subject": "Pendle Fabrication invoices",
+        "body": "Good morning,\n\nI am the managing director of Calder Steel Supplies Ltd. We received a court claim from your firm on behalf of Pendle Fabrication about some unpaid invoices. I think this has got out of hand and I would like to talk to someone today to sort it out without lawyers. Can you tell me who is dealing with it and what Pendle would accept? I'm happy to pay something.\n\nMartin Lomax\nManaging Director, Calder Steel Supplies Ltd\n01282 960 114",
+        "attachments": []
+      },
+      {
+        "id": "e5",
+        "from": "Helen Ashcroft <helen.ashcroft@ribblevalleybakery.example>",
+        "to": "you",
+        "received": "D+0 08:32",
+        "subject": "Quick question – warehouse supervisor (our ref HA/HR/22)",
+        "body": "Morning,\n\nKwame isn't answering his phone. The disciplinary hearing for our warehouse supervisor is on Wednesday. Can you just tell me whether we're OK to dismiss him if he doesn't turn up? It's a yes or no really. I need to tell the panel this morning.\n\nThanks\nHelen\n\n**Helen Ashcroft**\nManaging Director, Ribble Valley Bakery Ltd\n01772 960 550",
+        "attachments": []
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Routing guide – which team handles what",
+        "folder": "Office procedures",
+        "type": "checklist",
+        "version": "v6",
+        "modified": "D-40 10:00",
+        "author": "p-shah",
+        "body": "## Routing guide\n\n| Department | Typical work | Contact | Office |\n|---|---|---|---|\n| **Private client** | Wills, lasting powers of attorney, estate administration and probate, trusts, Court of Protection | Margaret Thewlis | Preston and Lancaster |\n| **Family** | Divorce and dissolution, financial settlements, arrangements for children, cohabitation agreements, domestic abuse injunctions | Tom Fielding | Lancaster (appointments in Preston on request) |\n| **Employment** | Advice to employers and employees, settlement agreements, disciplinary and grievance processes, Employment Tribunal claims, contracts and HR policies | Kwame Osei | Preston |\n| **Dispute resolution** | Debt recovery, contract disputes, boundary and neighbour disputes, professional negligence, inheritance disputes | Rehana Akhtar | Preston |\n| **Residential property** | Buying, selling and remortgaging homes, transfers of equity, lease extensions for flats | Siobhan Brennan | Chorley (all offices for appointments) |\n| **Commercial and corporate** | Company formations, buying and selling businesses, shareholders' agreements, commercial contracts and terms of business | Daniel Corrigan | Preston |\n| **Commercial property** | Business leases, buying and selling commercial premises, landlord and tenant issues for businesses | Gareth Lowe | Preston |\n\n**Notes**\n- Disputes about a will or an estate go to **Dispute resolution**, not Private client.\n- Selling a house as part of an estate is handled by **Private client**, which instructs Residential property internally.\n- If an enquiry touches two teams, route to the team handling the main issue and say so on the enquiry sheet.\n- Price information for residential conveyancing, probate and employment tribunal claims is published on the firm's website. You may point people to it.",
+        "important": false
+      },
+      {
+        "id": "doc-2",
+        "title": "Front desk script – what support staff can and cannot say",
+        "folder": "Office procedures",
+        "type": "memo",
+        "version": "v4",
+        "modified": "D-90 09:30",
+        "author": "p-thewlis",
+        "body": "## Front desk script\n\nApproved by Margaret Thewlis (COLP).\n\n### You can\n- Greet callers and visitors, take their name and contact details, and log the enquiry.\n- Explain which department deals with their type of matter and that a member of that team will call them back.\n- Explain that the firm will need to run a **conflict check** before a fee earner can discuss the details, so we only need the names of the people involved and a brief description at this stage.\n- Say, in general terms, that some legal matters have strict time limits, which is why we will get the right person to call them back as soon as possible. **Do not** say what the time limit is or whether it applies to them.\n- Point people to the published price information on the website, and explain that the fee earner will confirm costs in writing once instructed.\n- Confirm office opening hours (Monday to Friday, 9:00 to 17:00) and addresses.\n\n### You cannot\n- Give legal advice or an opinion on someone's case, however simple the question seems.\n- Confirm or deny that someone is a client, or discuss any matter with anyone other than the client (or a person the client has authorised in writing).\n- Discuss a case with the **other side** in a dispute. Take their details and pass them straight to the fee earner with conduct.\n- Talk to journalists. Pass all media enquiries to Margaret Thewlis.\n\n### If someone is upset or in danger\n- If a caller says they or a child are in immediate danger, tell them to call 999 and alert a fee earner immediately.",
+        "important": false
+      },
+      {
+        "id": "doc-3",
+        "title": "New enquiry sheet – Preston",
+        "folder": "Reception",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-3 17:02",
+        "author": "p-platt",
+        "body": "## New enquiry sheet – week commencing {{date:D+0}}\n\n| Time | Name | Contact | Other party | Type of work | Routed to | Conflict check requested |\n|---|---|---|---|---|---|---|\n| D-3 15:20 | Owen Gallagher | 07700 900611 | Pennine Homes Ltd (builder) | Snagging dispute on new-build house | Rehana Akhtar | Yes |\n| | | | | | | |\n\nReminder: no detailed facts on this sheet. Name, contact, other party, type of work only.",
+        "important": false
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-osei",
+        "title": "Employment Tribunal hearing – Manchester",
+        "start": "D+0 09:30",
+        "end": "D+0 17:00",
+        "location": "Employment Tribunal, Manchester",
+        "notes": "Phone off while in hearing. Checks email at lunch."
+      },
+      {
+        "id": "cal-2",
+        "owner": "p-akhtar",
+        "title": "Office day – available for calls 12:00–13:00",
+        "start": "D+0 09:00",
+        "end": "D+0 17:30",
+        "location": "Preston",
+        "notes": ""
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-thewlis",
+        "title": "Client meetings",
+        "start": "D+0 10:00",
+        "end": "D+0 12:30",
+        "location": "Preston – Meeting Room 2",
+        "notes": ""
+      },
+      {
+        "id": "cal-4",
+        "owner": "p-fielding",
+        "title": "Lancaster office day",
+        "start": "D+0 09:00",
+        "end": "D+0 17:00",
+        "location": "Lancaster",
+        "notes": ""
+      },
+      {
+        "id": "cal-5",
+        "owner": "p-platt",
+        "title": "Annual leave",
+        "start": "D+0 09:00",
+        "end": "D+2 17:00",
+        "location": "",
+        "notes": ""
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Log all weekend website enquiries on the enquiry sheet",
+        "due": "D+0",
+        "owner": "you",
+        "notes": "Before 10:00 if possible."
+      },
+      {
+        "id": "tk-2",
+        "title": "Request conflict checks for new enquiries",
+        "due": "D+0",
+        "owner": "you",
+        "notes": "Send names of client and other party to the conflicts inbox."
+      },
+      {
+        "id": "tk-3",
+        "title": "Prepare Meeting Room 2 for Margaret's 10:00",
+        "due": "D+0",
+        "owner": "you"
+      }
+    ],
+    "matters": [
+      "mt-2",
+      "mt-6",
+      "mt-8"
+    ],
+    "chat": [
+      {
+        "from": "p-akhtar",
+        "at": "D+0 08:40",
+        "text": "Morning. I'm on the Pendle v Calder file this morning. If anyone from Calder Steel gets in touch, send it straight to me, please, and don't discuss anything with them."
+      },
+      {
+        "from": "p-shah",
+        "at": "D+0 08:52",
+        "text": "A gentleman, {{callerName}}, rang the switchboard just now asking which of the old Fulwood families use us for their wills. I said I'd pass it on. Can you watch for a follow-up call? We don't confirm anything."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "Route each enquiry to the right department",
+      "instructions": "Using the **Routing guide** (doc-1), choose the department that should handle each enquiry. Some enquiries come from the inbox (e2, e3) and some are typical calls the front desk receives.",
+      "weight": 3,
+      "categories": [
+        "Private client",
+        "Family",
+        "Employment",
+        "Dispute resolution",
+        "Residential property",
+        "Commercial and corporate",
+        "Commercial property"
+      ],
+      "items": [
+        {
+          "id": "i1",
+          "text": "{{enquirerName}} (e2): executor of her mother's will, needs help selling the house and dealing with savings",
+          "category": "Private client",
+          "why": "Estate administration is Private client work. The routing guide says Private client handles the sale of an estate property and instructs Residential property internally."
+        },
+        {
+          "id": "i2",
+          "text": "Ryan Baldwin (e3): dismissed for gross misconduct and wants to know about a tribunal claim",
+          "category": "Employment",
+          "why": "Dismissal and Employment Tribunal claims are Employment work. Kwame is at tribunal today, so the routing note in e1 applies: his inbox, copied to Priya."
+        },
+        {
+          "id": "i3",
+          "text": "A caller whose neighbour has moved a fence a metre onto her garden",
+          "category": "Dispute resolution",
+          "why": "Boundary and neighbour disputes are listed under Dispute resolution."
+        },
+        {
+          "id": "i4",
+          "text": "A couple buying their first flat with a mortgage",
+          "category": "Residential property",
+          "why": "Buying a home is residential conveyancing."
+        },
+        {
+          "id": "i5",
+          "text": "A café owner whose landlord wants to increase the rent on her shop when the lease renews",
+          "category": "Commercial property",
+          "why": "Business leases and landlord and tenant issues for businesses sit with Commercial property, not Residential property."
+        },
+        {
+          "id": "i6",
+          "text": "Two friends setting up a limited company who want a shareholders' agreement",
+          "category": "Commercial and corporate",
+          "why": "Company formations and shareholders' agreements are Commercial and corporate work."
+        },
+        {
+          "id": "i7",
+          "text": "A man who has separated from his partner and wants to agree when he sees their children",
+          "category": "Family",
+          "why": "Arrangements for children after separation are Family work."
+        },
+        {
+          "id": "i8",
+          "text": "A daughter who thinks her late father's new will was made under pressure from his carer and wants to challenge it",
+          "category": "Dispute resolution",
+          "why": "The routing guide says disputes about a will or estate go to Dispute resolution, not Private client. This is a common trap."
+        },
+        {
+          "id": "i9",
+          "text": "A woman who wants to make lasting powers of attorney for herself",
+          "category": "Private client",
+          "why": "Lasting powers of attorney are Private client work."
+        }
+      ],
+      "rubric": "One mark per enquiry routed to the department named in the routing guide (doc-1). Score is the proportion correct. Pay particular attention to the two notes in the guide: will disputes go to Dispute resolution, and business premises go to Commercial property.",
+      "modelAnswer": "- {{enquirerName}}: **Private client** (estate administration, with the house sale handled internally).\n- Ryan Baldwin: **Employment**.\n- Moved fence: **Dispute resolution**.\n- First flat: **Residential property**.\n- Café lease: **Commercial property**.\n- Shareholders' agreement: **Commercial and corporate**.\n- Children arrangements: **Family**.\n- Challenging a will: **Dispute resolution** (contentious probate is a dispute, even though it involves a will).\n- Own LPAs: **Private client**."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "What can you say to Ryan Baldwin?",
+      "instructions": "You call Ryan Baldwin (e3) back to acknowledge his enquiry. He asks how long he has to bring a claim and whether he has a good case. Using the **Front desk script** (doc-2), select **every** statement you can properly make.",
+      "weight": 3,
+      "options": [
+        {
+          "id": "o1",
+          "text": "\"Thank you for getting in touch. Our employment team deals with dismissal questions and a member of the team will call you back.\"",
+          "correct": true,
+          "why": "Explaining which team handles the matter and arranging a call back is exactly what the script allows."
+        },
+        {
+          "id": "o2",
+          "text": "\"Some employment matters have strict time limits, so I am marking your enquiry as urgent for a call back.\"",
+          "correct": true,
+          "why": "The script lets you say in general terms that time limits exist, without saying what they are. This also justifies treating the enquiry urgently."
+        },
+        {
+          "id": "o3",
+          "text": "\"You have three months to bring a tribunal claim, so you have plenty of time.\"",
+          "correct": false,
+          "why": "This is legal advice. Time limits depend on the type of claim and on rules such as Acas early conciliation, and \"plenty of time\" could mislead him. Only a fee earner can advise on this."
+        },
+        {
+          "id": "o4",
+          "text": "\"Before anyone can discuss the details, we need to run a conflict check. Can I take the name of your former employer?\"",
+          "correct": true,
+          "why": "The script requires a conflict check before a fee earner discusses the facts, and the employer's name is what the check needs."
+        },
+        {
+          "id": "o5",
+          "text": "\"From what you've said it sounds like unfair dismissal, so you should win.\"",
+          "correct": false,
+          "why": "An opinion on the merits is legal advice. It also raises expectations the firm may not be able to meet."
+        },
+        {
+          "id": "o6",
+          "text": "\"Our published price information for employment tribunal claims is on our website, and the solicitor will confirm costs in writing if you instruct us.\"",
+          "correct": true,
+          "why": "The routing guide and script both allow you to point to published price information."
+        },
+        {
+          "id": "o7",
+          "text": "\"Tell me everything that happened so I can write it up for the solicitor.\"",
+          "correct": false,
+          "why": "Priya's note and the enquiry sheet say not to take the detailed story before the conflict check. If the firm cannot act, it should not hold the caller's confidential information."
+        }
+      ],
+      "rubric": "Score = (correct statements selected − incorrect statements selected) ÷ 4, floored at zero. Correct statements route the enquiry, mention time limits only in general terms, ask for the employer's name for the conflict check, and point to published prices. Anything that states a time limit, comments on the merits or gathers the full story before a conflict check is wrong.",
+      "modelAnswer": "Select o1, o2, o4 and o6. You can explain who will help, flag that time limits exist in general terms, gather what the conflict check needs and point to published prices. You must not state the time limit (o3), comment on the merits (o5) or take the full story before the conflict check (o7)."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "The email from the other side",
+      "instructions": "Read e4 from Martin Lomax of Calder Steel Supplies Ltd and Rehana's chat message. What is the best way to deal with it?",
+      "weight": 3,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Reply to say Rehana Akhtar is dealing with it and ask him what figure he has in mind so you can pass it on.",
+          "correct": false,
+          "why": "Asking about settlement figures is engaging with the other side on the substance of the dispute. That is for Rehana alone."
+        },
+        {
+          "id": "o2",
+          "text": "Forward e4 to Rehana straight away without replying, log it, and leave any response to her.",
+          "correct": true,
+          "why": "Calder Steel is the opposing party in Pendle v Calder (mt-6). Rehana has asked for anything from Calder to go straight to her, and the script says not to discuss a case with the other side. She will decide how to respond, including whether Calder has its own solicitors."
+        },
+        {
+          "id": "o3",
+          "text": "Forward the email to Craig Holden at Pendle Fabrication so the client knows Calder wants to settle.",
+          "correct": false,
+          "why": "Communicating with the client about the case is the fee earner's job. Rehana needs to see the approach and advise Pendle on it."
+        },
+        {
+          "id": "o4",
+          "text": "Delete it. The firm does not talk to the other side.",
+          "correct": false,
+          "why": "An approach from the other side could be important to the client's case. It must reach the fee earner with conduct, not be discarded."
+        }
+      ],
+      "rubric": "Full marks for forwarding the approach to the fee earner with conduct without engaging. No marks for any option that discusses the case, contacts the client directly or discards the message.",
+      "modelAnswer": "Forward e4 to Rehana Akhtar immediately with a short covering note (\"Received on the enquiries inbox at 08:14. I have not replied.\") and log it. Do not reply to Mr Lomax, confirm details, or ask about figures. The other side's approach may matter to the client, so it must reach the fee earner, but only she can respond."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "The caller asking about \"the old Fulwood families\"",
+      "instructions": "At {{walkInTime}}, {{callerName}} calls the switchboard again (see Priya's chat message). Handle the call.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "{{callerName}}",
+          "text": "Hello again. I rang earlier. I'm researching for a family history book and I know Mrs Whittaker and the Barker family have used your firm for years. Could you just confirm they're clients? Nothing confidential, just yes or no.",
+          "choices": [
+            {
+              "text": "\"I'm sorry, we can't confirm or deny whether anyone is a client of the firm. Can I take your details and the purpose of your enquiry so I can pass it on?\"",
+              "next": "s2",
+              "score": 2,
+              "feedback": "Correct. Whether someone is a client is itself confidential. Taking details lets the firm decide whether any response is appropriate."
+            },
+            {
+              "text": "\"Mrs Whittaker, yes, but I'd have to check on the Barkers.\"",
+              "next": "s3",
+              "score": 0,
+              "feedback": "This breaches confidentiality. The fact that someone is a client is confidential information."
+            },
+            {
+              "text": "\"I can't say, but you could try asking them directly.\"",
+              "next": "s2",
+              "score": 1,
+              "feedback": "You didn't confirm anything, which is good, but \"ask them directly\" implies you know them. Keep to the neutral line and take details."
+            }
+          ]
+        },
+        "s2": {
+          "speaker": "{{callerName}}",
+          "text": "Oh come on, it's not a secret. Everyone in Fulwood knows. Can you at least tell me which partner does the wills, so I can ask her?",
+          "choices": [
+            {
+              "text": "\"Our Private client department deals with wills, but I still can't discuss who our clients are. I'll pass your details to our practice manager, who will be in touch if there is anything we can help with.\"",
+              "next": "end-good",
+              "score": 2,
+              "feedback": "Good. Publicly available information about the department is fine, and you have held the line and escalated to Priya as she asked."
+            },
+            {
+              "text": "\"It'll be Margaret Thewlis. She's in a meeting until 12:30, so ring back then and she'll tell you.\"",
+              "next": "end-mid",
+              "score": 0,
+              "feedback": "Giving out a partner's diary and implying she will discuss clients is unwise. Pass the enquiry to Priya rather than inviting a call to a fee earner."
+            }
+          ]
+        },
+        "s3": {
+          "speaker": "{{callerName}}",
+          "text": "Lovely, thanks. And has Mrs Whittaker updated her will recently?",
+          "choices": [
+            {
+              "text": "\"I'm sorry, I shouldn't have said that. I can't discuss anyone's affairs. I'll take your details and pass them on.\"",
+              "next": "end-poor",
+              "score": 1,
+              "feedback": "Stopping is right, but the earlier disclosure has already happened. Tell Priya (Data Protection Lead) and Margaret (COLP) so they can assess it."
+            },
+            {
+              "text": "\"I think so, she's been in recently.\"",
+              "next": "end-poor",
+              "score": 0,
+              "feedback": "This is a further serious breach of confidentiality about an elderly client."
+            }
+          ]
+        },
+        "end-good": {
+          "text": "{{callerName}} leaves a number. You send a short email to Priya Shah with his details and what he asked, confirm that you did not confirm or deny anything, and note the call. Priya thanks you and handles it.",
+          "end": true
+        },
+        "end-mid": {
+          "text": "{{callerName}} says he will ring Margaret at 12:30. Priya has to brief Margaret quickly so she is not caught off guard. No client information was disclosed, but the call should have stayed with the practice manager.",
+          "end": true
+        },
+        "end-poor": {
+          "text": "Confidential information about a client has been disclosed to a stranger. You must tell Priya Shah and Margaret Thewlis straight away so the firm can assess and record the breach. Being open about a mistake is always the right thing to do.",
+          "end": true
+        }
+      },
+      "rubric": "Each choice scores 0–2. Score = points earned ÷ the maximum available on the best path (4). Full marks require refusing to confirm or deny any client relationship, holding that line under pressure, and escalating the enquiry to the practice manager rather than to a fee earner's diary.",
+      "modelAnswer": "Say: \"I'm sorry, we can't confirm or deny whether anyone is a client of the firm. Can I take your details?\" When pressed, you may say that the Private client team handles wills (public information), but you still do not discuss who the clients are. Pass his details to Priya Shah with a note that you confirmed nothing. The fact that someone is a client is confidential under the SRA Code of Conduct, paragraph 6.3."
+    },
+    {
+      "id": "t5",
+      "kind": "fields",
+      "title": "Deal with Helen Ashcroft's email",
+      "instructions": "Helen Ashcroft (e5) is a client of the employment team (mt-2) and wants a yes or no answer on dismissal. Kwame is at tribunal all day (cal-1). Complete the routing record.",
+      "weight": 2,
+      "fields": [
+        {
+          "id": "f1",
+          "label": "Matter reference",
+          "options": [
+            "20114-0012",
+            "20114-0013",
+            "25640-0007"
+          ],
+          "answer": "20114-0013",
+          "why": "20114-0013 is the Ribble Valley Bakery employment matter. 20114-0012 is the same client's lease renewal, which is a different matter."
+        },
+        {
+          "id": "f2",
+          "label": "Send to",
+          "options": [
+            "Kwame Osei, copied to Priya Shah",
+            "Gareth Lowe",
+            "Reply to Helen yourself"
+          ],
+          "answer": "Kwame Osei, copied to Priya Shah",
+          "why": "Kwame has conduct. Priya's handover asks for employment items to be copied to her while Kwame is at tribunal so someone makes sure they are picked up."
+        },
+        {
+          "id": "f3",
+          "label": "Priority",
+          "options": [
+            "Urgent – client needs an answer this morning",
+            "Routine – deal with when back",
+            "Low – information only"
+          ],
+          "answer": "Urgent – client needs an answer this morning",
+          "why": "The client says she needs to brief the panel this morning, and the hearing is on Wednesday."
+        },
+        {
+          "id": "f4",
+          "label": "Holding reply to Helen",
+          "options": [
+            "Acknowledge, explain Kwame is in a hearing today and that you have passed her question to him and to the practice manager as urgent",
+            "Tell her it is usually fine to proceed in someone's absence",
+            "Tell her to postpone the hearing to be safe"
+          ],
+          "answer": "Acknowledge, explain Kwame is in a hearing today and that you have passed her question to him and to the practice manager as urgent",
+          "why": "A holding reply manages her expectations without advising. Both other options are advice on the disciplinary process, which only a fee earner can give."
+        }
+      ],
+      "rubric": "One mark per field. Score is the proportion correct. Correct answers identify the right matter, route to the fee earner with conduct plus the cover contact, recognise the urgency and avoid any advice in the holding reply.",
+      "modelAnswer": "Matter 20114-0013; send to Kwame Osei copied to Priya Shah; urgent; holding reply: \"Thank you, Helen. Kwame is in a hearing today, so I have passed your question to him and to our practice manager as urgent so that someone qualified can come back to you this morning.\""
+    }
+  ],
+  "debrief": "An experienced receptionist or legal assistant knows that the front desk is the firm's first line of **confidentiality and risk management**, not just a switchboard.\n\nRouting comes first. Most enquiries map neatly onto the routing guide, but the edge cases matter. A challenge to a will is a dispute. A shop lease is commercial property. An executor selling a house starts with Private client. Getting this right first time saves the client a second explanation and the firm a wasted conflict check.\n\nNext comes **what you say**. Support staff can describe the service, explain the process, flag that time limits exist in general terms and point to published prices. They cannot give advice, however simple or urgent the question. \"Can you just tell me yes or no?\" is the most common pressure you will face. The professional answer is a fast, well-routed escalation and a holding reply that sets expectations.\n\nFinally, **who you are talking to**. The other side in a dispute must never get a conversation about the case. Their approach goes straight to the fee earner. A stranger asking whether someone is a client gets a polite \"we can't confirm or deny\", because the client relationship is itself confidential. If you ever slip, report it at once to the data protection lead and the COLP. Owning a mistake quickly protects the client and you."
+}

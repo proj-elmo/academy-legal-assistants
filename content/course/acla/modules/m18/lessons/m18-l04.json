@@ -1,0 +1,171 @@
+{
+  "id": "m18-l04",
+  "module": "m18",
+  "number": 4,
+  "title": "Passwords, multi-factor authentication and access",
+  "summary": "Build strong passphrases, use a password manager and MFA properly, and refuse every request to share or reveal your credentials.",
+  "estimatedMinutes": 22,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Passphrase", "definition": "A password made from several words, such as three random words, which is long and hard to guess but easy to remember." },
+    { "term": "Password manager", "definition": "Software that generates, stores and fills in unique passwords, protected by one strong master password and ideally MFA." },
+    { "term": "Credential stuffing", "definition": "Attackers trying usernames and passwords leaked from one website on many other services, which works whenever people reuse passwords." },
+    { "term": "MFA fatigue", "definition": "An attack in which a criminal who already has your password triggers repeated MFA prompts, hoping you will approve one to make them stop." },
+    { "term": "Delegated access", "definition": "A controlled permission, set up by IT, allowing one person to work in another's mailbox or diary without knowing their password." }
+  ],
+  "sources": ["ncsc-three-random-words", "ncsc-password-managers", "ncsc-2sv", "ico-data-security"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Your login is the front door to everything the firm trusts you with: client files, the case management system, the firm's email domain and sometimes the accounts system. Criminals know that it is usually easier to steal or guess a password than to break encryption, and a single compromised mailbox in a law firm can be used to divert completion monies, harvest client documents or send convincing fraudulent emails to every contact in the address book.\n\nThe National Cyber Security Centre (NCSC) publishes straightforward guidance on passwords and authentication. This lesson turns it into habits."
+    },
+    {
+      "type": "text",
+      "md": "### Strong passwords: three random words\n\nThe NCSC recommends creating passwords by combining **three random words**, for example a phrase like *teapotcanyonviolet*. Length makes a password hard to crack, and three unconnected words are far easier to remember than a short string of symbols such as *Tr0ub!e7*. Good passphrases:\n\n- use words that are **genuinely random** and unconnected to you; avoid your children's names, pets, football teams, the firm's name or the month;\n- can add numbers or symbols if a system requires them, but length and randomness do most of the work;\n- are **unique**: never reuse your work password anywhere else, and never reuse the password for your email account, because whoever controls your email can reset almost everything else.\n\nReuse is the real danger. When a shopping website is breached, criminals try the leaked email and password combinations on email services, banking sites and corporate login pages. This is **credential stuffing**, and it only works if you have reused the password."
+    },
+    {
+      "type": "text",
+      "md": "### Password managers\n\nNobody can remember dozens of unique passphrases. The NCSC recommends using a **password manager**, which generates strong passwords, stores them securely and fills them in for you. You then need to remember only one strong **master password**, which itself should be long (three random words works well), never stored in the manager and protected with MFA.\n\nAt work, use only the password manager your firm provides or approves. Do not store work credentials in a personal app, a spreadsheet, a Word document called *passwords*, or a notebook in your desk drawer."
+    },
+    {
+      "type": "text",
+      "md": "### Multi-factor authentication\n\n**Multi-factor authentication (MFA)**, which the NCSC also calls 2-step verification, asks for a second proof that it is really you, such as a code from an authenticator app, a push notification on your phone, a text message code or a physical security key. Even if a criminal learns your password, they cannot log in without the second factor. The NCSC advises turning it on wherever it is offered.\n\nMFA only protects you if you treat the second factor as seriously as the password:\n\n- **Never approve a prompt you did not start.** An unexpected push notification means someone else has your password. Deny it and report it to IT immediately.\n- **Never read out or forward a code** to anyone who calls, texts or emails you, however official they sound. Genuine IT teams and banks do not need your one-time codes.\n- Watch for **MFA fatigue**: a burst of repeated prompts late at night is an attack, not a glitch.\n- Report a lost or replaced phone straight away so that IT can remove it as an authentication device."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l04-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "At 11.40pm your phone shows three login approval requests for your work account in a row. You are not trying to log in. What should you do?",
+        "options": [
+          { "id": "a", "text": "Approve one so the notifications stop, then mention it to IT in the morning" },
+          { "id": "b", "text": "Deny the requests and report them to IT or the security team at once, using the out-of-hours route if there is one" },
+          { "id": "c", "text": "Ignore them, because MFA means nobody can get in without your approval" },
+          { "id": "d", "text": "Turn off MFA on your account so it does not happen again" }
+        ],
+        "answer": ["b"],
+        "explanation": "Unexpected prompts mean someone has your password and is trying to get in. Approving one hands them access; ignoring it leaves your compromised password in place. Deny, report immediately so IT can reset the password and check the account, and never disable MFA."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Never share credentials\n\nSharing a login is one of the commonest security failures in busy legal teams. It usually happens with good intentions: a partner on holiday asks a secretary to log in as them to check emails, or a temp is given a colleague's password because their own account is not ready yet. The problems are serious:\n\n- the firm loses its **audit trail**, so it cannot show who accessed or changed a file, which undermines the accountability principle;\n- the person using the account may see matters they have **no need to know** about, including matters behind an ethical wall;\n- once a password is known by more than one person, nobody can be sure where it has been written down or reused.\n\nThe right solution is **delegated access**, set up by IT, which lets an assistant manage a fee earner's inbox or diary under their own login. If a fee earner asks for your password, or offers you theirs, explain politely that firm policy does not allow it and ask IT to set up delegation."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the urgent temp",
+      "scenario": "On Monday, Joanne Pritchard, team secretary in the private client team at Holloway Marsh LLP, is asked to help a new temp, Kofi Mensah, whose network account will not be ready until Wednesday. The team leader, Robert Ellis, suggests Kofi should just use Joanne's login in the meantime.",
+      "steps": [
+        { "label": "Step 1: recognise the risk", "md": "Joanne's account has access to every private client matter, including wills and lasting powers of attorney for vulnerable clients. Anything Kofi did would appear to be done by Joanne." },
+        { "label": "Step 2: say no politely", "md": "Joanne tells Robert: \"I'm not able to share my login under the IT policy, but I'll ask IT whether they can speed up Kofi's account.\"" },
+        { "label": "Step 3: solve the real problem", "md": "She calls the IT service desk, explains the business need and asks for the account to be prioritised. In the meantime she gives Kofi paper-free tasks, such as reading the team's procedures manual and shadowing her." },
+        { "label": "Step 4: record", "md": "She sends Robert a short email confirming the position, so the decision and the reason are documented." }
+      ],
+      "takeaway": "The pressure to share credentials is usually about a practical problem. Solve the problem through IT rather than solving it with your password."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: password hygiene at a glance",
+      "md": "- Lock your screen every time you leave your desk.\n- Never type a password while someone can see your keyboard.\n- If you think a password has been seen or compromised, change it straight away and tell IT.\n- Never log in to work systems from a shared or public computer.\n- Use the firm's self-service reset process rather than asking a colleague to reset it for you."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "The NCSC advises organisations against forcing users to change passwords on a fixed schedule, because it encourages weak, predictable passwords; it recommends changing a password when there is reason to suspect it is compromised. Some firms still require regular changes, use single sign-on, or issue physical security keys. Follow your firm's policy; if it seems to conflict with good practice, raise it with IT rather than working around it."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a05",
+        "kind": "match",
+        "title": "Threats and defences",
+        "instructions": "Match each threat to the habit that best defends against it.",
+        "competency": "infosec",
+        "pairs": [
+          { "left": "Credential stuffing using passwords leaked from another website", "right": "A unique password for every account, stored in a password manager" },
+          { "left": "A criminal who has your password tries to log in", "right": "Multi-factor authentication on the account" },
+          { "left": "Repeated late-night approval prompts", "right": "Deny every unexpected prompt and report it to IT" },
+          { "left": "A caller claiming to be IT asks for your one-time code", "right": "Never disclose codes; end the call and report it" },
+          { "left": "A colleague using your account while you are on leave", "right": "Delegated access set up by IT under their own login" },
+          { "left": "Guessing attacks against short passwords", "right": "Long passphrases built from three random words" }
+        ],
+        "feedback": "Each defence targets a different weakness. Together, unique passphrases, a password manager, MFA and a refusal to share credentials close the most common routes into a firm's systems."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a06",
+        "kind": "branching",
+        "title": "The call from IT",
+        "instructions": "You are a legal assistant working late. Choose how to respond at each point.",
+        "competency": "judgement",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Caller",
+            "text": "Hi, it's Dan from the IT service desk. We've spotted suspicious activity on your account and need to lock it down quickly. I'm sending a code to your phone now; can you read it back to me so I can verify you?",
+            "choices": [
+              { "text": "Read out the code, because the caller says it is urgent and knows your name", "next": "s2", "score": 0, "feedback": "Anyone can find your name on the firm's website. Reading out the code gives the caller your second factor, which is exactly what they need to log in." },
+              { "text": "Say you never share codes, and offer to call the service desk back on the number on the intranet", "next": "s3", "score": 2, "feedback": "Correct. Genuine IT staff do not need your one-time codes, and calling back on a known number verifies who you are dealing with." },
+              { "text": "Ask the caller for his employee number before deciding", "next": "s4", "score": 1, "feedback": "Better than complying, but a fraudster can invent a number. Verification should come from a channel you control, not information the caller supplies." }
+            ]
+          },
+          "s2": {
+            "speaker": "Caller",
+            "text": "Great, thanks, that's all sorted. You may get logged out for a bit.",
+            "choices": [
+              { "text": "Carry on working and say nothing", "next": "end-bad", "score": 0, "feedback": "The attacker now has access to your mailbox. Every minute of silence lets them read files or send fraudulent emails." },
+              { "text": "Realise something is wrong and report it to the real IT desk immediately", "next": "end-recover", "score": 1, "feedback": "Reporting quickly limits the damage. Owning up straight away is always the right call." }
+            ]
+          },
+          "s3": {
+            "speaker": "Caller",
+            "text": "There isn't time for that. If you don't help me now, your account will be wiped and you'll lose all your work.",
+            "choices": [
+              { "text": "Hold firm, end the call and report it to IT using the known number", "next": "end-good", "score": 2, "feedback": "Pressure and threats are classic social engineering signals. Ending the call is the safe choice." },
+              { "text": "Give in and read out the code to avoid losing your work", "next": "s2", "score": 0, "feedback": "The urgency was manufactured to stop you thinking. Genuine IT would wait while you verify." }
+            ]
+          },
+          "s4": {
+            "speaker": "Caller",
+            "text": "Sure, it's 44817. Now the code, please, quickly.",
+            "choices": [
+              { "text": "Accept the number and read out the code", "next": "s2", "score": 0, "feedback": "A number the caller made up proves nothing." },
+              { "text": "Say you will call the service desk back on the intranet number and end the call", "next": "end-good", "score": 2, "feedback": "Correct. Verify through a channel you already trust." }
+            ]
+          },
+          "end-good": { "text": "You report the call to the real service desk, which confirms nobody called you. IT checks your account, finds a failed login attempt from overseas and resets your password. Your caution stopped an account takeover.", "end": true },
+          "end-recover": { "text": "IT locks your account within minutes, resets your password and reviews the activity. Some emails were read, so the privacy team assesses whether there has been a personal data breach. Quick reporting kept the damage limited.", "end": true },
+          "end-bad": { "text": "Overnight, the attacker sends payment instructions from your mailbox to several clients. The firm discovers it only when a client queries the change of bank details. The incident now involves possible client losses, ICO notification and a report to the SRA.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Report to IT straight away if",
+      "md": "You receive an MFA prompt you did not trigger; you think you have entered your password on a fake page; someone asks for your password or code; your phone or authentication device is lost; or you notice emails in your sent items or rules in your mailbox that you did not create."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f015", "m18-f016"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Use long, unique passphrases such as three random words, and never reuse your work or email password anywhere else.",
+        "Store passwords in the firm's approved password manager, protected by a strong master password and MFA.",
+        "MFA stops most account takeovers, but only if you never approve unexpected prompts or share one-time codes.",
+        "Never share your login or use someone else's; ask IT for delegated access instead.",
+        "Verify any caller who asks for credentials by calling back on a number you already know.",
+        "Report suspected compromise immediately; speed limits the damage."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,279 @@
+{
+  "id": "sim-reg-client-calls",
+  "title": "Partner at mediation: a day of client calls and correspondence",
+  "summary": "Hold the fort for a disputes partner and an employment solicitor: take accurate messages, calm an upset client and send a holding email that sets the right expectations.",
+  "firm": "thewlis-corrigan",
+  "module": "m05",
+  "competencies": ["communication", "judgement", "conduct", "organisation"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the Preston office supporting Rehana Akhtar (Partner, Dispute resolution) and Kwame Osei (Associate Solicitor, Employment).",
+  "briefing": "Rehana Akhtar is at an all-day mediation for another client and her phone is off except at breaks. Kwame Osei is out at a client's premises until 14:00. You are the first point of contact for both of them today.\n\nYour inbox already has a message from an upset client, Paul Greenhalgh (boundary dispute, 30655-0001), who says his neighbour has started putting up a fence on his land. Dr Ifeoma Okoro (settlement agreement, 31045-0001) has phoned with a question, and Pendle Fabrication wants an update.\n\nRead the inbox, the file notes and Rehana's chat message. Then take an accurate message, handle Mr Greenhalgh's call, send him a holding email and plan the rest of your day. Remember: you can listen, reassure, record and escalate, but advice on what a client should do comes from the fee earner.",
+  "variables": {
+    "okoroCallTime": ["09:20", "09:35", "09:50"],
+    "neighbourName": ["Mr Draper", "Mr Haworth", "Mr Pilling"],
+    "okoroMobile": ["07700 900127", "07700 900364", "07700 900582"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-akhtar",
+        "to": "you",
+        "received": "D-3 17:20",
+        "subject": "Monday – I'm at mediation all day",
+        "body": "Hi,\n\nReminder that I'm at the Holloway mediation in Manchester all day Monday. My phone will be off during sessions. I'll check messages at the **11:00 and 13:00 breaks** and when we finish, probably around 17:00. If something is genuinely urgent, Teams-message me and I'll pick it up at the next break.\n\nEwa knows the Greenhalgh and Pendle files if you need someone to look something up, but she can't advise clients.\n\nThanks,\nRehana\n\n**Rehana Akhtar**\nPartner, Dispute Resolution\nThewlis Corrigan LLP | Preston ext. 215\nr.akhtar@thewliscorrigan.example",
+        "attachments": []
+      },
+      {
+        "id": "e2",
+        "from": "Paul Greenhalgh <paul.greenhalgh@northmail.example>",
+        "to": "r.akhtar@thewliscorrigan.example; you",
+        "received": "D+0 08:47",
+        "subject": "URGENT – he's building the fence NOW",
+        "body": "Rehana,\n\nI have heard NOTHING from you in three weeks. This morning {{neighbourName}} has a contractor digging post holes along the line he says is the boundary, which is at least a metre into my garden. I told you this would happen. I am paying you to protect my property and nobody is answering the phone.\n\nI want someone to ring me NOW. Do I go out and stop them? Do I call the police?\n\nPaul Greenhalgh\n07700 900845",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "Craig Holden <c.holden@pendlefab.example>",
+        "to": "r.akhtar@thewliscorrigan.example",
+        "cc": ["you"],
+        "received": "D+0 08:05",
+        "subject": "Calder Steel – any news? (your ref 25640-0007)",
+        "body": "Morning Rehana,\n\nOur board meets on Thursday. Could you send me a short update on where we are with Calder Steel before then, including whether they have responded to the claim?\n\nThanks,\nCraig\n\n**Craig Holden**\nFinance Director, Pendle Fabrication Ltd",
+        "attachments": []
+      },
+      {
+        "id": "e4",
+        "from": "Linda Greenhalgh <lindag@northmail.example>",
+        "to": "you",
+        "received": "D+0 09:58",
+        "subject": "Paul's boundary case",
+        "body": "Hello,\n\nI'm Paul's wife. He's very stressed about all this. Can you send me copies of all the letters from the neighbour's solicitors so I can read them properly? Paul's too wound up to explain.\n\nThanks,\nLinda",
+        "attachments": []
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "File note – Greenhalgh – letter received from Barlow Keane Solicitors",
+        "folder": "30655-0001 / File notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-4 15:10",
+        "author": "p-nowak",
+        "body": "**Matter:** 30655-0001 – Greenhalgh – boundary dispute, 22 Moss Lane, Leyland\n**Date:** {{date:D-4}}\n\nLetter received today from Barlow Keane Solicitors, who act for {{neighbourName}} (the neighbour at 24 Moss Lane). They say their client relies on the title plan and an old fence line and intends to \"reinstate the historic boundary\". The letter does not give a date for any works.\n\nScanned to file and placed in RA's tray for review. **Not yet reported to client.** RA to consider whether to propose a joint surveyor or a site meeting.\n\nEN"
+      },
+      {
+        "id": "doc-2",
+        "title": "Client care letter – Greenhalgh (extract)",
+        "folder": "30655-0001 / Correspondence",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-40 11:00",
+        "author": "p-akhtar",
+        "body": "**Who is authorised to give us instructions**\n\nWe will take instructions only from you, Mr Paul Greenhalgh. If you would like us to discuss your matter with anyone else, including members of your family, please confirm this to us in writing.\n\n**Keeping you informed**\n\nWe will update you when there are significant developments and in any event at least every four weeks."
+      },
+      {
+        "id": "doc-3",
+        "title": "Telephone message standard – how to record a message",
+        "folder": "Office procedures",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-120 09:00",
+        "author": "p-shah",
+        "body": "Every message must be logged against the matter in the case management system and include:\n\n1. **Who called**, with their role and a confirmed call-back number (read it back).\n2. **Matter reference**.\n3. **Who the message is for.**\n4. **What they want**, in their own words where it matters, with any dates or deadlines they mention.\n5. **What you told them**, including when they can expect a call back.\n6. **Urgency**, with the reason.\n\nNever promise a call back from a fee earner at a fixed time unless you have checked their diary and can make it happen."
+      },
+      {
+        "id": "doc-4",
+        "title": "Attendance note – Okoro – initial meeting",
+        "folder": "31045-0001 / File notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-5 16:30",
+        "author": "p-osei",
+        "body": "Met Dr Okoro. Employer has offered a settlement agreement. Employer's letter asks for the signed agreement and adviser's certificate by **17:00 on {{date:D+3}}**. Dr Okoro wants to negotiate the reference wording and the payment date. I will send written advice by {{date:D+1}}.\n\nKO"
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-akhtar", "title": "Mediation – Holloway v Fenwick Builders (Manchester)", "start": "D+0 09:30", "end": "D+0 17:00", "location": "Manchester", "notes": "Breaks around 11:00 and 13:00." },
+      { "id": "cal-2", "owner": "p-osei", "title": "Client site visit – HR policy review (Ribble Valley Bakery)", "start": "D+0 09:00", "end": "D+0 14:00", "location": "Longridge", "notes": "" },
+      { "id": "cal-3", "owner": "p-osei", "title": "Free for calls", "start": "D+0 14:30", "end": "D+0 17:00", "location": "Preston", "notes": "" },
+      { "id": "cal-4", "owner": "p-akhtar", "title": "Pendle – prepare update for client board meeting", "start": "D+2 09:00", "end": "D+2 10:00", "location": "Preston", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Scan and file morning post", "due": "D+0", "owner": "you" },
+      { "id": "tk-2", "title": "Book Meeting Room 1 for Rehana – Thursday 10:00", "due": "D+1", "owner": "you" },
+      { "id": "tk-3", "title": "Submit Rehana's mileage claim for November", "due": "D+4", "owner": "you" }
+    ],
+    "matters": ["mt-10", "mt-6", "mt-7"],
+    "chat": [
+      { "from": "p-nowak", "at": "D+0 08:55", "text": "Saw Mr Greenhalgh's email. The Barlow Keane letter from last week is in Rehana's tray and hasn't been reported to him yet. I can't advise him but I can help you pull the file." },
+      { "from": "p-akhtar", "at": "D+0 09:25", "text": "Going in now. Phone off. Back at about 11." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "prioritise",
+      "title": "Plan your morning",
+      "instructions": "It is 09:30. Put these items in the order you will deal with them, most urgent first.",
+      "weight": 2,
+      "mustBeTop": 2,
+      "items": [
+        { "id": "i1", "text": "Call Paul Greenhalgh back about the fence works happening now (e2)", "why": "A distressed client and a live situation. He needs a human response now, even if only to listen, record and escalate." },
+        { "id": "i2", "text": "Teams-message Rehana with an urgent summary of Mr Greenhalgh's situation, for her 11:00 break", "why": "Only Rehana can advise. The message must be waiting when she switches her phone on at 11:00." },
+        { "id": "i3", "text": "Log Dr Okoro's telephone message for Kwame (deadline {{date:D+3}})", "why": "There is a fixed deadline in three days and Kwame is back at 14:00. It must be logged accurately this morning, but it is less time-critical than a situation unfolding right now." },
+        { "id": "i4", "text": "Acknowledge Craig Holden's update request (e3)", "why": "Routine. The board meets Thursday and Rehana has time in her diary on Wednesday to prepare the update. A short acknowledgement today is courteous." },
+        { "id": "i5", "text": "Scan and file the morning post (tk-1)", "why": "Important, but there is nothing to suggest it is urgent." },
+        { "id": "i6", "text": "Book Meeting Room 1 for Thursday (tk-2)", "why": "Due tomorrow. Takes a minute later in the day." },
+        { "id": "i7", "text": "Submit Rehana's mileage claim (tk-3)", "why": "Due Friday. Lowest priority." }
+      ],
+      "rubric": "Each item scores 1 − (positions out ÷ 6). If the two Greenhalgh items are not both in the top two positions (in either order), the task is capped at 50%. They are the only items involving something happening right now.",
+      "modelAnswer": "1. Call Mr Greenhalgh. 2. Teams-message Rehana for the 11:00 break. These two can be swapped. 3. Log Dr Okoro's message. 4. Acknowledge Craig Holden. 5. Post. 6. Room booking. 7. Mileage claim."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "Call with Paul Greenhalgh",
+      "instructions": "You ring Mr Greenhalgh back on 07700 900845. Handle the call.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Paul Greenhalgh",
+          "text": "Finally! Three weeks and nothing, and now there's a digger outside my window. Where is Rehana? Why does nobody ever answer?",
+          "choices": [
+            { "text": "\"Mr Greenhalgh, thank you for picking up. I'm Rehana's assistant. I'm sorry you've been worried and haven't been able to reach anyone. Rehana is at a mediation today, but I'm here now and I'll make sure she gets this. Can you tell me what's happening?\"", "next": "s2", "score": 2, "feedback": "You acknowledge his frustration, apologise for how he feels without blaming anyone, explain where Rehana is and invite him to talk." },
+            { "text": "\"Rehana is very busy with other clients today. She'll call when she can.\"", "next": "s2b", "score": 0, "feedback": "Dismissive. It confirms his fear that he is not a priority and does nothing to help." },
+            { "text": "\"I'm sorry, we should have told you about the letter from the neighbour's solicitors last week. It's been sitting in her tray.\"", "next": "s2", "score": 0, "feedback": "Do not volunteer internal criticism or admit fault on the firm's behalf. Rehana needs to explain the letter and its significance." }
+          ]
+        },
+        "s2": {
+          "speaker": "Paul Greenhalgh",
+          "text": "They're digging post holes a metre into my garden. Should I go out and stop them? Do I ring the police? Just tell me what to do!",
+          "choices": [
+            { "text": "\"I can't advise you on what to do, but I'm sending Rehana an urgent message now so she sees it at her 11 o'clock break. Can I take down exactly what's happening, and is it safe for you to take some dated photos from your side?\"", "next": "s3", "score": 2, "feedback": "Clear about your limits and a firm plan. Taking photos is factual record-keeping, not legal advice. Anything about confronting the neighbour or calling the police must come from the fee earner, unless there is an immediate threat to safety." },
+            { "text": "\"Go out and tell them to stop. It's your land, they can't do that.\"", "next": "s3b", "score": 0, "feedback": "This is legal advice and could put the client at risk of a confrontation. The boundary position is disputed." },
+            { "text": "\"If you feel you or anyone is in danger, call 999. Otherwise, I can't advise, but I'll get Rehana to call you this afternoon at 2pm.\"", "next": "s3", "score": 1, "feedback": "Mentioning 999 for genuine danger is sensible. But you cannot promise a 2pm call from Rehana without checking with her, and the firm's message standard says not to promise fixed times." }
+          ]
+        },
+        "s2b": {
+          "speaker": "Paul Greenhalgh",
+          "text": "That's not good enough. I'm going out there to stop them myself.",
+          "choices": [
+            { "text": "\"I understand. Please don't put yourself at risk. I'm sending Rehana an urgent message now for her 11 o'clock break. Can you tell me exactly what's happening?\"", "next": "s3", "score": 1, "feedback": "A good recovery. You've de-escalated and moved to recording and escalating." },
+            { "text": "\"That's up to you.\"", "next": "end-poor", "score": 0, "feedback": "This abandons a distressed client at a risky moment." }
+          ]
+        },
+        "s3": {
+          "speaker": "Paul Greenhalgh",
+          "text": "Fine. A contractor's van is from \"Ribble Fencing\". They started at 8. They've marked a line with spray paint about a metre past the old hedge. {{neighbourName}} is out there too. So when will I hear something?",
+          "choices": [
+            { "text": "\"Thank you, I've got all that. I'm messaging Rehana now and she'll see it at about 11. I'll ring you back by 11:30 to tell you what's happening, even if it's only to say she's on it. I'll also send you an email confirming this call.\"", "next": "end-good", "score": 2, "feedback": "You promise only what you can control: your own call back. The confirming email gives him something in writing." },
+            { "text": "\"Rehana will sort it all out today, don't worry.\"", "next": "end-mid", "score": 0, "feedback": "You can't promise an outcome. False reassurance will make things worse if the works continue." }
+          ]
+        },
+        "s3b": {
+          "speaker": "Paul Greenhalgh",
+          "text": "Right, I'm going out there.",
+          "choices": [
+            { "text": "\"Please wait. Your safety matters most. I'll message Rehana urgently now. If you feel threatened at any point, call 999.\"", "next": "end-mid", "score": 1, "feedback": "You've tried to undo the earlier advice. Tell Rehana exactly what you said so she can correct it." },
+            { "text": "End the call.", "next": "end-poor", "score": 0, "feedback": "The client has been given advice and left alone." }
+          ]
+        },
+        "end-good": { "text": "Mr Greenhalgh calms down and thanks you. You send Rehana a concise urgent Teams message (what is happening, since when, the contractor's name, that he is distressed, your promised 11:30 call back) and log the call on 30655-0001. At 11:02 Rehana replies that she will ring him herself at 11:15.", "end": true },
+        "end-mid": { "text": "The call ends with the client unsure what will happen. Rehana has to manage expectations you set. Tell her exactly what was said so she can correct it.", "end": true },
+        "end-poor": { "text": "The client is left distressed and without a plan. Tell Rehana and Priya straight away, and log the call accurately, including what was said.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Score = points earned ÷ 6 (the best path). Full marks need empathy without blaming colleagues, a clear boundary on advice, gathering facts, and a commitment you can actually keep.",
+      "modelAnswer": "Acknowledge and apologise for his worry, then explain where Rehana is. Say clearly that you cannot advise, mention 999 only if there is danger, and offer to record the facts. Suggest dated photos only as factual record-keeping. Take the details (time, contractor, the marked line). Commit to what you control: an urgent message to Rehana for her 11:00 break and your own call back by 11:30. Confirm by email and log the call. Do not mention the unreported letter. That is for Rehana."
+    },
+    {
+      "id": "t3",
+      "kind": "compose",
+      "title": "Holding email to Mr Greenhalgh",
+      "instructions": "Build the email confirming your call with Mr Greenhalgh. Choose the best option for each part. For **Key content**, choose every suitable sentence.",
+      "weight": 3,
+      "to": "Paul Greenhalgh <paul.greenhalgh@northmail.example>",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Our call this morning – 22 Moss Lane (our ref 30655-0001)", "correct": true, "why": "Specific, calm and includes the matter reference." },
+            { "text": "URGENT – fence", "correct": false, "why": "Mirrors his panic and has no reference." },
+            { "text": "Re: URGENT – he's building the fence NOW", "correct": false, "why": "Replying to his subject line repeats the alarm and gives no reference for the file." }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            { "text": "Dear Mr Greenhalgh, thank you for speaking to me this morning. I am sorry this has been such a worrying start to your day.", "correct": true, "why": "Warm, professional and acknowledges how he feels." },
+            { "text": "Dear Paul, as discussed, please stop emailing in capitals as it doesn't speed things up.", "correct": false, "why": "Patronising and likely to escalate a complaint." },
+            { "text": "Dear Mr Greenhalgh, we apologise for our failure to tell you about the neighbour's letter last week.", "correct": false, "why": "Not your call to make, and it raises a substantive issue Rehana needs to explain." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "As I explained, Rehana is at a mediation today. I have sent her an urgent message with the details you gave me, and she will see it at her 11:00 break.", "correct": true, "why": "Accurate and reassuring without overpromising." },
+            { "text": "I will call you by 11:30 to let you know what is happening.", "correct": true, "why": "A commitment you control, confirmed in writing." },
+            { "text": "I have noted that the works started at 8:00, the contractor is Ribble Fencing and a line has been marked about a metre past the hedge.", "correct": true, "why": "Confirms the facts recorded, so he can correct anything that is wrong." },
+            { "text": "The neighbour has no right to do this and Rehana will get an injunction today.", "correct": false, "why": "Legal advice and a promised outcome. Neither is yours to give." },
+            { "text": "Please do not approach the contractors. Leave it to us.", "correct": false, "why": "Telling the client what to do about the works is advice. Rehana will give it." },
+            { "text": "Your wife Linda has asked for copies of the correspondence. Shall I send them to her?", "correct": false, "why": "Better raised separately and neutrally, and only after checking with Rehana. Putting it in this email mixes issues and may upset him." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "Kind regards, [your name], Legal Assistant to Rehana Akhtar, Thewlis Corrigan LLP, Preston ext. 215", "correct": true, "why": "Professional sign-off that makes your role clear." },
+            { "text": "Cheers", "correct": false, "why": "Too informal for a distressed client." },
+            { "text": "Rehana Akhtar, Partner", "correct": false, "why": "Never sign as the fee earner when you sent the email." }
+          ]
+        }
+      ],
+      "rubric": "Single-choice parts score 1 if correct. Key content scores (correct picks − wrong picks) ÷ 3. A good holding email confirms facts and next steps you control, sets no expectations about outcome and gives no advice.",
+      "modelAnswer": "**Subject:** Our call this morning – 22 Moss Lane (our ref 30655-0001)\n\nDear Mr Greenhalgh, thank you for speaking to me this morning. I am sorry this has been such a worrying start to your day.\n\nAs I explained, Rehana is at a mediation today. I have sent her an urgent message with the details you gave me, and she will see it at her 11:00 break. I have noted that the works started at 8:00, the contractor is Ribble Fencing and a line has been marked about a metre past the hedge. I will call you by 11:30 to let you know what is happening.\n\nKind regards, Legal Assistant to Rehana Akhtar."
+    },
+    {
+      "id": "t4",
+      "kind": "fields",
+      "title": "Log Dr Okoro's telephone message",
+      "instructions": "At {{okoroCallTime}} Dr Okoro rang. She asked whether the employer can be asked to include an agreed reference in the settlement agreement, because she is worried about the {{date:D+3}} deadline. She asked for a call back on {{okoroMobile}} (you read it back to her). Use the **Telephone message standard** (doc-3) and the attendance note (doc-4) to complete the log.",
+      "weight": 2,
+      "fields": [
+        { "id": "f1", "label": "Matter reference", "options": ["31045-0001", "30655-0001", "20114-0013"], "answer": "31045-0001", "why": "Dr Okoro's settlement agreement matter. 20114-0013 is a different employment matter for Ribble Valley Bakery." },
+        { "id": "f2", "label": "Message for", "options": ["Kwame Osei", "Rehana Akhtar", "Ewa Nowak"], "answer": "Kwame Osei", "why": "Kwame has conduct of the settlement agreement." },
+        { "id": "f3", "label": "Deadline to note", "options": ["Employer wants signed agreement by 17:00 on {{date:D+3}}", "Tribunal claim must be issued by {{date:D+3}}", "No deadline"], "answer": "Employer wants signed agreement by 17:00 on {{date:D+3}}", "why": "Taken from the employer's letter recorded in doc-4. Do not turn a commercial deadline into a legal limitation date." },
+        { "id": "f4", "label": "What you told her", "options": ["Kwame is out until 14:00; I will pass this on as a priority for when he is back", "Yes, a reference can always be included", "Kwame will call at exactly 14:00"], "answer": "Kwame is out until 14:00; I will pass this on as a priority for when he is back", "why": "Accurate and without advice. Kwame's diary shows him free from 14:30, so do not promise an exact time." },
+        { "id": "f5", "label": "Urgency", "options": ["High – client deadline in three days; written advice due {{date:D+1}}", "Low – routine query", "Emergency – interrupt the client site visit"], "answer": "High – client deadline in three days; written advice due {{date:D+1}}", "why": "Important and time-bound, but it can wait until 14:00. It does not justify interrupting Kwame at a client's premises." }
+      ],
+      "rubric": "One mark per field. Score is the proportion correct. Marks reward accurate matter details, correct routing, the deadline recorded exactly as the documents state it, no advice and no promises you cannot keep.",
+      "modelAnswer": "31045-0001 · for Kwame Osei · Dr Okoro called at {{okoroCallTime}}, call back on {{okoroMobile}} (confirmed). She asks whether the employer can be asked to include an agreed reference in the settlement agreement. The employer wants the signed agreement by 17:00 on {{date:D+3}}. Told her Kwame is out until 14:00 and I would pass this on as a priority. Urgency: high."
+    },
+    {
+      "id": "t5",
+      "kind": "choose",
+      "title": "The email from Mr Greenhalgh's wife",
+      "instructions": "Read e4 from Linda Greenhalgh and the client care letter extract (doc-2). What should you do?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Send her the letters. She is his wife and it's obviously a joint home.", "correct": false, "why": "The client care letter says the firm takes instructions only from Mr Greenhalgh unless he authorises someone else in writing. Being married to him does not give her that authority." },
+        { "id": "o2", "text": "Reply politely that you are not able to share information about the matter without Mr Greenhalgh's written authority, and tell Rehana about the request.", "correct": true, "why": "This protects confidentiality, is courteous, and lets Rehana raise authority with the client if he wants Linda involved." },
+        { "id": "o3", "text": "Ignore the email.", "correct": false, "why": "Discourteous. It also leaves a family member in the dark and may cause another complaint." },
+        { "id": "o4", "text": "Ring Mr Greenhalgh and ask him to confirm verbally that you can send them, then send them.", "correct": false, "why": "The client care letter asks for written confirmation, and Rehana should know before family members are brought in. A verbal okay in a stressful moment is not enough here." }
+      ],
+      "rubric": "Full marks for protecting confidentiality courteously and escalating. Zero for sending documents without written authority or ignoring the request.",
+      "modelAnswer": "Reply: \"Dear Mrs Greenhalgh, thank you for your email. I'm sorry, but we can only discuss Mr Greenhalgh's matter with him unless he gives us written authority to speak to someone else. I have let Rehana Akhtar know you have been in touch.\" Then tell Rehana."
+    }
+  ],
+  "debrief": "Days like this test whether a legal assistant can be the **calm centre** while the fee earners are unavailable.\n\nStart with the live situation. An upset client with works happening right now outranks everything else. Ring him, listen, and get an urgent message to the fee earner for her next break. A complaint often begins when nobody answers, not when the news is bad.\n\nOn the call, acknowledge feelings without blaming colleagues. Saying \"I'm sorry you've been worried\" is right. Announcing that a letter has sat in a tray is not. Be clear and kind about your limits: you cannot tell him to confront the neighbour or call the police (unless there is immediate danger), but you can record the facts precisely. The most important habit is promising only what you control. \"I will call you by 11:30\" is a promise you can keep. \"Rehana will ring at 2\" or \"she'll get an injunction\" is not.\n\nFollow up in writing. A short holding email confirms the facts, the next step and the reference, and gives the client something to hold on to.\n\nTelephone messages need the full set: who called, a call-back number read back to them, the matter reference, the request in the caller's words, the exact deadline from the documents, what you said and the urgency. Finally, family members are not clients. Without written authority, politely decline and tell the fee earner."
+}

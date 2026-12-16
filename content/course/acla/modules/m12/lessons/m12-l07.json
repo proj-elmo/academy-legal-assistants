@@ -1,0 +1,145 @@
+{
+  "id": "m12-l07",
+  "module": "m12",
+  "number": 7,
+  "title": "Commercial agreements and version control",
+  "summary": "Recognise the main types of commercial agreement, how they are structured and what boilerplate clauses do, and manage versions in multi-party drafting.",
+  "estimatedMinutes": 26,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Supply agreement", "definition": "A contract under which one business supplies goods or services to another on agreed terms." },
+    { "term": "Distribution agreement", "definition": "A contract under which a distributor buys products from a supplier and resells them on its own account." },
+    { "term": "Agency agreement", "definition": "A contract under which an agent negotiates or concludes sales on behalf of a principal." },
+    { "term": "Licence", "definition": "Permission from the owner of a right, such as intellectual property, for another to use it on agreed terms." },
+    { "term": "Standard terms and conditions", "definition": "A business's pre-prepared terms intended to apply to all its contracts of a particular type." },
+    { "term": "Redline", "definition": "A comparison document showing changes between two versions, also called a blackline." }
+  ],
+  "sources": ["legislation-commercial-agents-regs-1993", "sra-code-solicitors", "legislation-companies-act-2006"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Not all corporate and commercial work is about buying companies. Much of a commercial team's day is spent on the contracts that businesses use to trade: buying and selling goods and services, appointing distributors and agents, licensing technology and brands, and protecting confidential information. As an assistant you will format, proofread, compare and manage these documents, so recognising the main types and their structure makes you faster and more accurate.\n\n### Common commercial agreements\n\n- **Supply agreements.** One business supplies goods or services to another. Key terms include specifications, ordering process, price and payment, delivery, acceptance, warranties as to quality, liability limits and termination.\n- **Distribution agreements.** The supplier sells products to a **distributor**, which resells them **on its own account**, taking the profit margin and the risk of not selling them. Terms often cover territory, exclusivity, minimum purchase targets and use of the supplier's trade marks.\n- **Agency agreements.** An **agent** finds customers or concludes contracts **on behalf of a principal**; the customer contracts with the principal, and the agent is usually paid commission. Commercial agents selling goods may have statutory rights, including on termination, under the Commercial Agents (Council Directive) Regulations 1993. Whether those regulations apply is a question for the fee earner.\n- **Licensing agreements.** The owner of intellectual property (such as software, a patent, a brand or content) permits a licensee to use it, often in exchange for a fee or royalty, within limits on scope, territory and duration.\n- **Standard terms and conditions.** A business's own terms for selling or buying, designed to apply to every transaction without negotiation.\n- **NDAs.** As in corporate deals, a non-disclosure agreement protects confidential information shared during negotiations or a collaboration. NDAs can be one-way (unilateral) or mutual."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Agent or distributor? Do not guess from the title",
+      "md": "Businesses often call a distributor an \"agent\" or vice versa. The legal relationship depends on what the contract actually does, not on its title. If a client document is labelled inconsistently, flag it to the fee earner rather than correcting the label yourself."
+    },
+    {
+      "type": "diagram",
+      "id": "m12-g06",
+      "kind": "layers",
+      "title": "The anatomy of a commercial agreement",
+      "caption": "Most English-law commercial agreements follow this order from top to bottom. Click each layer.",
+      "nodes": [
+        { "id": "n1", "label": "Title, date and parties", "detail": "Each party's full legal name, company number and registered office. Check these against Companies House. The date is usually left blank until completion or signing." },
+        { "id": "n2", "label": "Background (recitals)", "detail": "A short narrative explaining why the parties are entering the agreement. Usually not operative." },
+        { "id": "n3", "label": "Definitions and interpretation", "detail": "Defined terms with initial capitals, and rules of interpretation. Defined terms must be used consistently throughout." },
+        { "id": "n4", "label": "Operative provisions", "detail": "The commercial heart: what is supplied, price, payment, obligations, warranties, liability, intellectual property, term and termination." },
+        { "id": "n5", "label": "Boilerplate", "detail": "General clauses such as entire agreement, notices, assignment, variation, counterparts, third-party rights, governing law and jurisdiction." },
+        { "id": "n6", "label": "Execution and schedules", "detail": "Signature blocks for each party, then schedules with detail such as specifications, price lists or service levels." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Boilerplate clauses\n\n\"Boilerplate\" sounds like filler, but these clauses can decide disputes. You should recognise the common ones:\n\n- **Entire agreement**: the written agreement contains the whole deal, limiting reliance on earlier discussions.\n- **Notices**: how formal notices must be given (for example by hand, by post or by email to specified addresses) and when they are treated as received. Assistants often check that notice addresses are current.\n- **Assignment**: whether a party can transfer its rights to someone else, often only with consent. This matters later in due diligence on a sale.\n- **Variation**: changes must be in writing and signed by both parties.\n- **Counterparts**: the agreement may be signed in several copies which together form one agreement. Essential for virtual signings.\n- **Severance**: if one provision is invalid, the rest survives.\n- **Third-party rights**: whether anyone other than the parties can enforce terms, by reference to the Contracts (Rights of Third Parties) Act 1999.\n- **Force majeure**: relief from liability where performance is prevented by events beyond a party's control.\n- **Governing law and jurisdiction**: which country's law applies and which courts decide disputes, typically England and Wales for our clients.\n\n### Formatting and consistency checks\n\nCommercial agreements are easy to break with small errors. Typical checks you might be asked to make include: cross-references point to the right clauses after renumbering; defined terms are capitalised and used consistently; party names match Companies House exactly; schedules referred to in the body actually exist; and the signature blocks match the parties."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: managing versions in a three-party negotiation",
+      "scenario": "Hartwell Lane LLP acts for **Orchid Bio Ltd** on a licensing agreement with **Pennant Pharma Ltd**, with **Halden University** as a third party contributing patents. Each party has its own solicitors. Lauren Price, the associate, asks you to manage the drafts.",
+      "steps": [
+        { "label": "Step 1", "md": "Agree a naming convention with Lauren: document name, draft number, which side's draft and date, for example \"Licence Agreement, Draft 4 (Pennant comments), 9 June\"." },
+        { "label": "Step 2", "md": "When a new draft arrives, save it immediately with the correct name in the document management system, keeping every previous version. Never overwrite a received draft." },
+        { "label": "Step 3", "md": "Run a **comparison** (redline) against the last draft *we sent*, not the last draft we received, so Lauren sees exactly what the other side has changed." },
+        { "label": "Step 4", "md": "Check for changes made without tracking. If the comparison shows edits that Pennant's covering email did not mention, highlight them for Lauren." },
+        { "label": "Step 5", "md": "Update the draft log: draft number, from whom, date received or sent, and where it is saved, so that anyone on the team can find the current version." }
+      ],
+      "takeaway": "In multi-party deals, version confusion is a real risk. A naming convention, saving every draft, comparing against the right base and a draft log keep everyone working from the same text."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m12-l07-c01",
+        "competency": "terminology",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "Which arrangement describes a distributor rather than an agent?",
+        "options": [
+          { "id": "a", "text": "It buys the supplier's products and resells them to customers on its own account." },
+          { "id": "b", "text": "It introduces customers who then contract directly with the supplier, in return for commission." },
+          { "id": "c", "text": "It signs customer contracts in the supplier's name." },
+          { "id": "d", "text": "It is employed by the supplier as a member of its sales staff." }
+        ],
+        "answer": ["a"],
+        "explanation": "A distributor buys and resells on its own account, bearing the risk. An agent introduces customers or concludes contracts on behalf of the principal, usually for commission. An employee is neither."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m12-a09",
+        "kind": "compare",
+        "title": "What changed in the returned draft?",
+        "instructions": "Pennant Pharma's solicitors returned draft 5 saying they had \"only made the agreed change to the royalty rate\". Compare it with draft 4 that we sent and click every clause that has changed.",
+        "competency": "documents",
+        "leftTitle": "Draft 4 (sent by Orchid Bio's solicitors)",
+        "rightTitle": "Draft 5 (returned by Pennant Pharma's solicitors)",
+        "rows": [
+          { "left": "1. Definitions. \"Territory\" means the United Kingdom.", "right": "1. Definitions. \"Territory\" means the United Kingdom.", "changed": false },
+          { "left": "3.1 The Licensor grants the Licensee a non-exclusive licence to use the Patents in the Territory.", "right": "3.1 The Licensor grants the Licensee an exclusive licence to use the Patents in the Territory.", "changed": true, "why": "Non-exclusive has become exclusive, a significant change not mentioned in the covering email." },
+          { "left": "5.1 The Licensee shall pay a royalty of 6% of Net Sales.", "right": "5.1 The Licensee shall pay a royalty of 5% of Net Sales.", "changed": true, "why": "This is the agreed royalty change." },
+          { "left": "5.3 Royalties are payable within 30 days after the end of each quarter.", "right": "5.3 Royalties are payable within 30 days after the end of each quarter.", "changed": false },
+          { "left": "12.2 Either party may terminate on 6 months' written notice.", "right": "12.2 Either party may terminate on 3 months' written notice.", "changed": true, "why": "The notice period has been halved, another unannounced change." },
+          { "left": "18. Notices shall be sent to the addresses set out above.", "right": "18. Notices shall be sent to the addresses set out above.", "changed": false },
+          { "left": "22. This agreement is governed by the law of England and Wales.", "right": "22. This agreement is governed by the law of England and Wales.", "changed": false }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Unannounced changes",
+      "md": "If a comparison reveals changes the other side did not flag, report them to the fee earner neutrally and precisely, with clause numbers. Do not contact the other side about them yourself, and do not assume the changes were deliberate or accidental."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m12-a10",
+        "kind": "fill-blank",
+        "title": "Boilerplate in brief",
+        "instructions": "Choose the correct clause for each gap.",
+        "competency": "terminology",
+        "text": "The [[1]] clause says the written document is the whole deal. The [[2]] clause lets the parties sign separate copies that together form one agreement. The [[3]] clause sets out how formal communications must be given. The [[4]] clause states which country's law applies.",
+        "blanks": [
+          { "id": "1", "options": ["entire agreement", "severance", "variation"], "answer": "entire agreement" },
+          { "id": "2", "options": ["assignment", "counterparts", "force majeure"], "answer": "counterparts" },
+          { "id": "3", "options": ["notices", "third-party rights", "entire agreement"], "answer": "notices" },
+          { "id": "4", "options": ["jurisdiction only", "governing law", "severance"], "answer": "governing law" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "House styles differ",
+      "md": "Firms have their own precedents, house style and clause ordering, and some place boilerplate in a schedule. Many firms use document automation and comparison tools. Follow the house style for your firm and the precedent the fee earner selects, rather than mixing styles from different sources."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m12-f023", "m12-f024", "m12-f025"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Supply, distribution, agency, licensing, standard terms and NDAs are the core commercial agreements; know what each does.",
+        "A distributor buys and resells on its own account; an agent acts on behalf of a principal, and commercial agents may have statutory rights.",
+        "Agreements follow a standard structure: parties, recitals, definitions, operative clauses, boilerplate, execution and schedules.",
+        "Boilerplate clauses such as notices, counterparts, entire agreement and governing law have real legal effect.",
+        "In multi-party drafting, name and save every version, compare against the last draft you sent and report unannounced changes to the fee earner."
+      ]
+    }
+  ]
+}

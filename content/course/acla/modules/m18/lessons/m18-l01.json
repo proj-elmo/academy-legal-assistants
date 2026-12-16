@@ -1,0 +1,156 @@
+{
+  "id": "m18-l01",
+  "module": "m18",
+  "number": 1,
+  "title": "Data protection essentials for legal assistants",
+  "summary": "What personal, special category and criminal offence data are, who is the controller and who the processor, and how the data protection principles and lawful bases shape everyday work in a law firm.",
+  "estimatedMinutes": 26,
+  "competency": "infosec",
+  "preview": true,
+  "keyTerms": [
+    { "term": "UK GDPR", "definition": "The retained version of the General Data Protection Regulation that, together with the Data Protection Act 2018, governs the processing of personal data in the UK." },
+    { "term": "Processing", "definition": "Almost anything done with personal data: collecting, recording, storing, consulting, using, sharing, altering, retrieving or destroying it." },
+    { "term": "Data subject", "definition": "The living individual whom personal data is about." },
+    { "term": "ICO", "definition": "The Information Commissioner's Office, the UK regulator for data protection, which issues guidance and can take enforcement action." },
+    { "term": "DPO", "definition": "Data protection officer: the person a firm designates to advise on and monitor data protection compliance. Not every firm must appoint one, but most have a named privacy lead." }
+  ],
+  "sources": ["ico-uk-gdpr-guide", "ico-what-is-personal-data", "ico-special-category-data", "ico-criminal-offence-data", "ico-controllers-processors", "ico-principles", "ico-lawful-basis", "legislation-uk-gdpr", "legislation-dpa-2018"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every matter file in a law firm is full of information about people. A conveyancing file holds names, addresses, bank details and mortgage offers. A personal injury file holds medical records. A family file may hold details of children, finances and allegations of abuse. An employment file may hold disciplinary records and sickness absence. Handling that information well is not an IT problem that sits somewhere else in the building: it happens at your desk, in your inbox and on your screen, dozens of times a day.\n\nIn the UK, the use of personal data is governed by the **UK GDPR** and the **Data Protection Act 2018** (DPA 2018), as amended by the **Data (Use and Access) Act 2025**. The regulator is the **Information Commissioner's Office (ICO)**. This lesson gives you the core vocabulary. You do not need to advise anyone on the law, and you must not try to: your job is to recognise when data protection is engaged, handle information the way your firm's policies require, and know when to pass something to the people who make the decisions."
+    },
+    {
+      "type": "text",
+      "md": "### What counts as personal data?\n\n**Personal data** is any information relating to an identified or identifiable **living** individual. Someone is identifiable if they can be picked out directly, for example by name, or indirectly, by combining details such as a matter reference, a postcode and a job title. The ICO's guidance stresses that context matters: a first name alone may not identify anyone in a city of millions, but it may well do so in a small team.\n\nPersonal data includes facts and opinions. A fee earner's attendance note recording that a client \"seemed confused and anxious\" is personal data about the client. An email complaining about a colleague's performance is personal data about the colleague. It also covers people who are not your client at all: the other side, witnesses, children named in a statement, a neighbour in a boundary dispute.\n\nThe definition of **processing** is deliberately wide. Opening a file, scanning a letter, forwarding an email, saving a document to the case management system, printing it and shredding it are all processing."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g01",
+      "kind": "hierarchy",
+      "title": "The information a law firm holds",
+      "caption": "Click each box. Personal data sits inside the wider category of confidential information, and two types of personal data attract extra protection.",
+      "nodes": [
+        { "id": "n1", "label": "Information on a matter", "detail": "Everything on the file. All of it is confidential to the client under the solicitor's professional duty (Module 04), whether or not data protection law applies." },
+        { "id": "n2", "label": "Non-personal information", "parent": "n1", "detail": "Information that does not relate to a living identifiable individual, such as a company's anonymised sales figures or a template clause. Still confidential, but outside the UK GDPR." },
+        { "id": "n3", "label": "Personal data", "parent": "n1", "detail": "Information relating to an identified or identifiable living individual: names, contact details, bank details, opinions about a person, identification numbers and online identifiers." },
+        { "id": "n4", "label": "Ordinary personal data", "parent": "n3", "detail": "Most personal data, such as contact details, bank details or employment history. Processing it needs a lawful basis under Article 6." },
+        { "id": "n5", "label": "Special category data", "parent": "n3", "detail": "Health, racial or ethnic origin, religious or philosophical beliefs, political opinions, trade union membership, genetic data, biometric data used for identification, sex life and sexual orientation. Needs a lawful basis and an Article 9 condition." },
+        { "id": "n6", "label": "Criminal offence data", "parent": "n3", "detail": "Information about criminal allegations, proceedings and convictions. Not special category data, but it can only be processed where a condition in the Data Protection Act 2018 or official authority applies." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Special category and criminal offence data\n\nArticle 9 of the UK GDPR lists **special category data**: information revealing racial or ethnic origin, political opinions, religious or philosophical beliefs or trade union membership, genetic data, biometric data used to identify someone, data concerning health, and data concerning a person's sex life or sexual orientation. Because misuse could cause serious harm, this data needs both a lawful basis and a separate condition. For law firms, a common condition is that processing is necessary for establishing, exercising or defending legal claims, but which condition applies is a decision for the firm, not for you.\n\n**Criminal offence data** is treated separately under Article 10 and the DPA 2018. It covers allegations, proceedings and convictions. A spent conviction mentioned in an employment tribunal bundle, a police caution recorded in a family file or a fraud allegation in a commercial dispute are all examples.\n\nIn practical terms, these categories mean **extra care**: tighter access, more caution about who receives copies, and more serious consequences if something goes wrong."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Deceased clients are still confidential",
+      "md": "The UK GDPR protects only living individuals, so information solely about a deceased person in a probate file is not personal data. Do not treat that as permission to be careless. The duty of confidentiality continues after death, and probate files are full of personal data about the living: executors, beneficiaries and family members."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l01-c1",
+        "competency": "infosec",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A personal injury file contains a GP letter describing a client's anxiety and back injury. How is this information best classified?",
+        "options": [
+          { "id": "a", "text": "Ordinary personal data, because it is about a client" },
+          { "id": "b", "text": "Special category data, because it concerns health" },
+          { "id": "c", "text": "Criminal offence data, because it may be used in court" },
+          { "id": "d", "text": "Not personal data, because it was written by a doctor" }
+        ],
+        "answer": ["b"],
+        "explanation": "Data concerning health is one of the special categories in Article 9. Who wrote the letter does not matter; it relates to an identifiable living client. Being used in proceedings does not make it criminal offence data."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Controllers and processors\n\nThe **controller** decides why and how personal data is processed, and carries primary responsibility for compliance. A law firm is normally the controller of the personal data it holds about clients, opponents, witnesses and staff.\n\nA **processor** processes personal data on the controller's behalf and on its documented instructions. Typical processors for a law firm include an outsourced digital dictation and typing service, a managed IT support company, a cloud document storage provider and a confidential waste company. The controller must have a written contract with each processor setting out what it may do with the data.\n\nSome recipients are neither: they are **separate controllers** with their own obligations. A barrister instructed on a matter, a medical expert and HM Land Registry each decide for themselves how to use the data they receive. Working out which label applies is a job for your DPO or privacy team, but knowing the difference helps you understand why the firm insists on approved suppliers and why you must never upload client documents to a tool the firm has not approved."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the free transcription website",
+      "scenario": "Priya Shah is a legal assistant at Ashcombe & Reyes LLP. She has a long voicemail from a client in a clinical negligence matter describing her symptoms and treatment. The firm's typing pool is overloaded, and Priya finds a free website that will transcribe audio in seconds.",
+      "steps": [
+        { "label": "Step 1: identify the data", "md": "The voicemail contains the client's name, voice and detailed health information. It is personal data and special category data." },
+        { "label": "Step 2: identify the roles", "md": "Ashcombe & Reyes is the controller. Uploading the file would make the website operator a processor, or even an independent controller, with no contract, no vetting and unknown storage locations." },
+        { "label": "Step 3: apply the principles", "md": "The upload would breach the security principle and the firm's accountability obligations. The client never expected her health information to go to an unknown third party." },
+        { "label": "Step 4: act", "md": "Priya does not upload the file. She tells her supervising fee earner, Daniel Okafor, that the transcription is delayed and asks whether it can be prioritised with the approved typing service." }
+      ],
+      "takeaway": "Free online tools, including AI tools, are only acceptable if your firm has approved them for that kind of data. If you would not hand the papers to a stranger in the street, do not upload them to a stranger's website."
+    },
+    {
+      "type": "text",
+      "md": "### The seven principles\n\nArticle 5 of the UK GDPR sets out the principles that run through every rule in this module:\n\n1. **Lawfulness, fairness and transparency**: have a lawful basis, do not use data in ways people would not reasonably expect, and tell them what you do (usually through the firm's privacy notice and client care letter).\n2. **Purpose limitation**: collect data for specified purposes and do not reuse it for something incompatible. Client identity documents gathered for anti-money laundering checks should not be used for marketing.\n3. **Data minimisation**: hold only what is adequate, relevant and necessary. Do not ask a client for their full medical history when the matter concerns a lease.\n4. **Accuracy**: keep data accurate and up to date. Updating a client's address on the system promptly is a data protection task.\n5. **Storage limitation**: do not keep data longer than needed. Your firm's retention schedule decides when closed files are destroyed (see Module 08).\n6. **Integrity and confidentiality (security)**: protect data against unauthorised access, loss and damage. Most of this module is about this principle.\n7. **Accountability**: the controller must be able to demonstrate compliance, which is why firms keep registers, logs, training records and breach records."
+    },
+    {
+      "type": "text",
+      "md": "### Lawful bases\n\nThe controller must have a **lawful basis** under Article 6 for each purpose for which it processes personal data. There are six: **consent**, **contract**, **legal obligation**, **vital interests**, **public task** and **legitimate interests**. The Data (Use and Access) Act 2025 added a further basis, **recognised legitimate interests**, for a defined list of purposes such as certain crime prevention and safeguarding activities.\n\nFor a typical law firm, carrying out the client's instructions relies on contract; identity and source of funds checks rely on legal obligation under the money laundering regulations; and handling an opponent's data in litigation usually relies on legitimate interests. Consent is often **not** the right basis, because it must be freely given and can be withdrawn at any time. You will not choose lawful bases yourself, but understanding them explains why you should not, for example, add a client's personal email to a newsletter list without checking the firm's marketing rules."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Only some organisations are legally required to appoint a DPO (for example, where their core activities involve large-scale processing of special category or criminal offence data). Many law firms appoint one anyway; others have a privacy manager, a risk and compliance team or a partner with data protection responsibility. Find out in your first week who your firm's contact is and how to reach them, including out of hours."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a01",
+        "kind": "classify",
+        "title": "Sort the information",
+        "instructions": "Place each item into the category that best describes it under the UK GDPR.",
+        "competency": "infosec",
+        "categories": ["Ordinary personal data", "Special category data", "Criminal offence data", "Not personal data"],
+        "items": [
+          { "text": "A client's mobile number and home address on the matter opening form", "category": "Ordinary personal data", "why": "Contact details relate to an identifiable living person but are not in the Article 9 list." },
+          { "text": "A witness statement mentioning that the claimant is a practising Sikh", "category": "Special category data", "why": "Religious belief is a special category." },
+          { "text": "A DBS certificate showing an unspent conviction for theft", "category": "Criminal offence data", "why": "Convictions fall under Article 10 and the DPA 2018 conditions." },
+          { "text": "An occupational health report on an employee's diabetes", "category": "Special category data", "why": "Data concerning health is special category data." },
+          { "text": "An anonymised table of a company's quarterly sales by region", "category": "Not personal data", "why": "It does not relate to an identifiable individual. It may still be commercially confidential." },
+          { "text": "Bank sort code and account number for a property buyer", "category": "Ordinary personal data", "why": "Financial details are personal data and high-risk for fraud, but they are not a special category." },
+          { "text": "A note that the opponent was arrested last month on suspicion of assault", "category": "Criminal offence data", "why": "Allegations and proceedings count, not only convictions." },
+          { "text": "A client's trade union membership card copied for an employment claim", "category": "Special category data", "why": "Trade union membership is listed in Article 9." }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l01-c2",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "A firm that uses an outsourced typing service is the controller, and the typing service is a processor acting on the firm's instructions.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["t"],
+        "explanation": "The firm decides why and how the dictations are processed; the typing service simply processes them on the firm's behalf under a written contract, which makes it a processor."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to ask",
+      "md": "Ask your supervising fee earner or the DPO before you: use a new tool or website for client information; send personal data to anyone outside the firm who is not already an expected recipient on the matter; collect extra information a client has not been asked for before; or reuse data from one matter for a different purpose."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f001", "m18-f002", "m18-f003", "m18-f004", "m18-f005", "m18-f006", "m18-f007"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Personal data is any information relating to an identified or identifiable living individual, including opinions and data about non-clients.",
+        "Special category data (such as health and religion) and criminal offence data need extra care and extra legal conditions.",
+        "A law firm is usually the controller of its matter data; suppliers acting on its instructions are processors; barristers and experts are often separate controllers.",
+        "The seven principles run through everything: lawfulness, purpose limitation, minimisation, accuracy, storage limitation, security and accountability.",
+        "Lawful bases are chosen by the firm, not by you. Consent is often not the right basis in legal work.",
+        "When in doubt about a new use, tool or recipient, ask the fee earner or DPO before acting."
+      ]
+    }
+  ]
+}

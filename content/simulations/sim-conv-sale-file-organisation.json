@@ -1,0 +1,274 @@
+{
+  "id": "sim-conv-sale-file-organisation",
+  "title": "Sorting out a sale file: folders, names and the right version",
+  "summary": "Take over a disorganised sale file, file every document in the right place, fix non-compliant names, identify the current TA6 and contract, and deal with a misfiled document from another client.",
+  "firm": "quillfield-property",
+  "module": "m08",
+  "competencies": ["matters", "documents", "infosec", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Conveyancing assistant covering Kwame Osei's caseload while his usual assistant, Bethany Taylor, is on annual leave.",
+  "briefing": "Rosalind Gallagher is selling **7 Wycliffe Road, Knighton** (matter **23950-001**). The buyer's solicitors, {{buyerFirm}}, want to exchange contracts soon. Bethany went on leave on Friday and left around fifteen documents in the matter's *Unfiled* folder, some with names that don't follow the firm's convention.\n\nKwame needs the file in order today so that he can send the buyer's solicitors the current Property Information Form (TA6) and prepare the contract for Rosalind to sign. Your job is to sort the file, identify which versions are current, and raise anything Kwame must decide.\n\nThe firm's convention is **Document type - Short description - vN**. The document management system adds the save date, so dates, 'final' and 'copy' should never appear in a file name. Folders run 01 to 06 (see the matter's folder list in doc-1).",
+  "variables": {
+    "buyerFirm": ["Corran & Pike Solicitors", "Ellery Marsh Solicitors", "Thornbury Lane Conveyancing"],
+    "buyerLawyer": ["Hannah Corrie", "Matthew Obi", "Priya Lakhani"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-osei",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:30",
+        "subject": "23950-001 Gallagher – sale file needs sorting today",
+        "body": "Hi,\n\nThanks for picking up Bethany's files. Gallagher is the priority. The buyer's side wants to exchange next week and I want the file clean before then.\n\n1. Please file everything in Unfiled into the right folders and rename anything that doesn't follow our convention.\n2. {{buyerLawyer}} has asked us to confirm the current TA6. Tell me which one it is and I'll reply.\n3. Tell me which contract draft is agreed so we can prepare Rosalind's signing copy.\n\nIf anything looks wrong, flag it, don't fix it quietly.\n\nKwame\n\n**Kwame Osei** | Senior Conveyancing Executive\nQuillfield Property Lawyers LLP | ext. 221",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{buyerLawyer}} <conveyancing@buyerside.example>",
+        "to": "p-osei",
+        "cc": ["you"],
+        "received": "D-9 15:44",
+        "subject": "RE: 7 Wycliffe Road – draft contract (your ref 23950-001)",
+        "body": "Dear Kwame,\n\nThank you for draft contract **v3**, returned to us with your comments on our amendments. We approve v3 as drafted, including your wording for special condition 4 (removal of the garden shed before completion). Please send us your client's signed contract when ready and we will report to our clients.\n\nKind regards,\n{{buyerLawyer}}\nConveyancer | {{buyerFirm}}",
+        "attachments": ["doc-6"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "{{buyerLawyer}} <conveyancing@buyerside.example>",
+        "to": "p-osei",
+        "cc": ["you"],
+        "received": "D-1 10:02",
+        "subject": "7 Wycliffe Road – TA6 and a document sent in error",
+        "body": "Dear Kwame,\n\nTwo points.\n\n1. The TA6 in the contract pack says the boiler was installed in 2009 with no service history, but your replies to our enquiries mention a boiler replaced in 2024 and a loft conversion. Please send the current, signed TA6.\n\n2. Your last bundle (sent on {{date:D-5}}) included a mortgage offer for a Mr and Mrs Whitcombe at 18 Ashfield Drive, Wigston. We assume it was sent in error. We have not read it beyond identifying it and have deleted our copy.\n\nKind regards,\n{{buyerLawyer}}\n{{buyerFirm}}",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "Rosalind Gallagher <ros.gallagher@hedgerow.example>",
+        "to": "p-taylor",
+        "cc": [],
+        "received": "D-6 18:20",
+        "subject": "Shed and moving date",
+        "body": "Hi Bethany,\n\nFurther to our chat – I've now decided I'd rather leave the shed and let the buyers deal with it, as my brother can't help me move it after all. Could you change that in the paperwork? Also the shed was taken down on the TA6 as \"to be removed\" – does that need changing too?\n\nThanks,\nRos",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "p-taylor",
+        "to": "you",
+        "cc": [],
+        "received": "D-3 17:28",
+        "subject": "Handover – Gallagher",
+        "body": "Hi! Sorry the Unfiled folder is a mess. I scanned a load of stuff on Friday. I started a v4 contract and a new TA6 after Ros's shed email but didn't get to show Kwame. Have a lovely week!\n\nBeth",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Matter folder structure – residential sale (firm standard)",
+        "folder": "Firm templates",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-200",
+        "author": "p-adeyemi",
+        "body": "**01 Client care and ID** – client care letter, terms, ID and AML records, authority to act\n**02 Title and property information** – official copies, title plan, TA6, TA10, TA7 (leasehold), EPC, guarantees, building regulations and FENSA certificates\n**03 Contract and transfer** – draft and agreed contracts, TR1, amendments\n**04 Enquiries and replies** – buyer's solicitors' enquiries and our replies\n**05 Correspondence** – letters and emails with the client, agent and other side that do not belong elsewhere\n**06 Completion and accounts** – redemption statements, completion statement, estate agent's invoice, client account records\n\nDocuments belonging to another matter must never be saved here. Move them to the correct matter, tell the fee earner on both matters, and follow the data incident procedure if a document has gone outside the firm."
+      },
+      {
+        "id": "doc-2",
+        "title": "TA6 FINAL FINAL",
+        "folder": "Unfiled",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-78 11:15",
+        "author": "p-taylor",
+        "body": "Scanned copy of the Law Society Property Information Form (TA6) for 7 Wycliffe Road, signed by Rosalind Gallagher and dated in the week the file was opened.\n\nSection 4 (alterations, planning and building control): \"No alterations.\"\nSection 13 (heating): \"Gas central heating. Boiler installed 2009. Last serviced: don't know.\"\nSection 6 (garden): \"Timber shed – to be removed by seller before completion.\""
+      },
+      {
+        "id": "doc-3",
+        "title": "TA6 - Property Information Form signed - v2",
+        "folder": "Unfiled",
+        "type": "form",
+        "version": "v2",
+        "modified": "D-20 14:02",
+        "author": "p-taylor",
+        "body": "Revised TA6 for 7 Wycliffe Road, signed by Rosalind Gallagher after Kwame's review on {{date:D-21}}. File note on the front sheet: *Client corrected sections 4 and 13 after locating paperwork. Approved by KO.*\n\nSection 4: \"Loft conversion completed 2019 – building regulations completion certificate enclosed.\"\nSection 13: \"Boiler replaced 2024 by a Gas Safe registered engineer – certificate and warranty enclosed. Serviced annually.\"\nSection 6: \"Timber shed – to be removed by seller before completion.\""
+      },
+      {
+        "id": "doc-4",
+        "title": "TA6 draft v3 (shed)",
+        "folder": "Unfiled",
+        "type": "form",
+        "version": "v3",
+        "modified": "D-5 16:40",
+        "author": "p-taylor",
+        "body": "Unsigned working draft prepared by Bethany after the client's email of {{date:D-6}}. Section 6 changed to \"Timber shed – to remain\". Not reviewed by the fee earner. Not signed by the client."
+      },
+      {
+        "id": "doc-5",
+        "title": "Contract - Draft for buyer approval - v1",
+        "folder": "Unfiled",
+        "type": "agreement",
+        "version": "v1",
+        "modified": "D-75 10:00",
+        "author": "p-osei",
+        "body": "Draft contract incorporating the Standard Conditions of Sale, sent in the contract pack. Special condition 4: \"The seller will remove the timber shed from the garden before completion.\""
+      },
+      {
+        "id": "doc-6",
+        "title": "Contract - Draft with buyer amendments agreed - v3",
+        "folder": "Unfiled",
+        "type": "agreement",
+        "version": "v3",
+        "modified": "D-14 12:30",
+        "author": "p-osei",
+        "body": "Draft contract v3. Incorporates the buyer's solicitors' amendments in v2 (deposit to be held as stakeholder; completion date to be agreed) and Kwame's response to them. Special condition 4: \"The seller will remove the timber shed and its base from the garden before completion and leave the area clear.\" Approved by the buyer's solicitors on {{date:D-9}}."
+      },
+      {
+        "id": "doc-7",
+        "title": "Contract v4 draft (Beth)",
+        "folder": "Unfiled",
+        "type": "agreement",
+        "version": "v4",
+        "modified": "D-5 16:55",
+        "author": "p-taylor",
+        "body": "Bethany's working copy of v3 with special condition 4 deleted, following the client's email about leaving the shed. Not reviewed by Kwame. Not sent to the buyer's solicitors."
+      },
+      {
+        "id": "doc-8",
+        "title": "Scan_0045",
+        "folder": "Unfiled",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-3 16:10",
+        "author": "p-taylor",
+        "body": "Redemption statement from Harbourne Bank plc for the mortgage over 7 Wycliffe Road, account in the name of Rosalind Gallagher. Gives the amount needed to redeem on the stated date, a daily interest figure and the bank's payment details for redemption."
+      },
+      {
+        "id": "doc-9",
+        "title": "Mortgage offer – Northfold – Whitcombe",
+        "folder": "Unfiled",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-6 09:30",
+        "author": "p-taylor",
+        "body": "Mortgage offer from Northfold Building Society to Peter and Linda Whitcombe for the remortgage of 18 Ashfield Drive, Wigston, with loan details, special conditions and borrower personal information. Belongs to matter 23702-002 (Ewa Novak)."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-osei", "title": "Client signing meeting – Rosalind Gallagher (contract and TR1)", "start": "D+2 10:00", "end": "D+2 10:30", "location": "Leicester office, Room 1", "notes": "Signing copy of the agreed contract needed by D+1" },
+      { "id": "cal-2", "owner": "p-taylor", "title": "Annual leave – Bethany", "start": "D-3 09:00", "end": "D+4 17:30", "location": "", "notes": "" },
+      { "id": "cal-3", "owner": "p-osei", "title": "Team huddle", "start": "D+0 09:15", "end": "D+0 09:30", "location": "Teams", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "File Unfiled documents and correct names", "due": "D+0", "owner": "you", "matter": "mt-gallagher-sale", "notes": "Per Kwame's email" },
+      { "id": "tk-2", "title": "Prepare signing copy of agreed contract", "due": "D+1", "owner": "you", "matter": "mt-gallagher-sale", "notes": "Kwame to check before the signing meeting" },
+      { "id": "tk-3", "title": "Reply to buyer's solicitors on TA6", "due": "D+0", "owner": "p-osei", "matter": "mt-gallagher-sale", "notes": "" }
+    ],
+    "matters": ["mt-gallagher-sale", "mt-whitcombe-remo"],
+    "chat": [
+      { "from": "p-novak", "at": "D+0 08:52", "text": "Has anyone seen the Whitcombe Northfold offer? It's not in my matter and I need it for the certificate of title." },
+      { "from": "p-osei", "at": "D+0 09:05", "text": "Anything you find from another file, tell me and the other fee earner straight away please." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "File the Unfiled documents",
+      "instructions": "Using the firm's folder structure (doc-1), put each document from the Unfiled folder in the correct place.",
+      "weight": 3,
+      "categories": ["01 Client care and ID", "02 Title and property information", "03 Contract and transfer", "04 Enquiries and replies", "05 Correspondence", "06 Completion and accounts", "Not this matter – move and report"],
+      "items": [
+        { "id": "i1", "text": "Official copies of the register and title plan for 7 Wycliffe Road", "category": "02 Title and property information", "why": "Title documents belong in folder 02." },
+        { "id": "i2", "text": "TA6 Property Information Form signed v2 (doc-3)", "category": "02 Title and property information", "why": "Property information forms are filed with title." },
+        { "id": "i3", "text": "FENSA certificate for the replacement front windows", "category": "02 Title and property information", "why": "Certificates and guarantees go in folder 02 under doc-1." },
+        { "id": "i4", "text": "Draft contract v3 approved by the buyer's solicitors (doc-6)", "category": "03 Contract and transfer", "why": "Contracts and amendments are filed in folder 03." },
+        { "id": "i5", "text": "Draft TR1 transfer deed", "category": "03 Contract and transfer", "why": "The transfer belongs with the contract." },
+        { "id": "i6", "text": "Buyer's solicitors' additional enquiries and our replies", "category": "04 Enquiries and replies", "why": "Folder 04 is for enquiries." },
+        { "id": "i7", "text": "Signed client care letter and ID verification result for Rosalind Gallagher", "category": "01 Client care and ID", "why": "Onboarding records belong in folder 01." },
+        { "id": "i8", "text": "Harbourne Bank redemption statement (Scan_0045, doc-8)", "category": "06 Completion and accounts", "why": "Redemption figures are needed for the completion statement." },
+        { "id": "i9", "text": "Estate agent's commission invoice", "category": "06 Completion and accounts", "why": "It is paid from sale proceeds on the client's authority, so it is a completion item." },
+        { "id": "i10", "text": "Rosalind's email about the shed and moving date (e4)", "category": "05 Correspondence", "why": "Client correspondence that isn't an enquiry, form or accounts document goes in folder 05." },
+        { "id": "i11", "text": "Northfold mortgage offer for Peter and Linda Whitcombe (doc-9)", "category": "Not this matter – move and report", "why": "Another client's document. Move it to 23702-002, tell Kwame and Ewa, and follow the data incident procedure because it went outside the firm (e3)." }
+      ],
+      "rubric": "One mark per correctly placed item (11). Score = proportion correct. The Whitcombe offer must not be filed in any Gallagher folder.",
+      "modelAnswer": "01: client care and ID. 02: official copies, TA6 v2, FENSA certificate. 03: contract v3, TR1. 04: enquiries and replies. 05: client's shed email. 06: redemption statement, agent's invoice. Whitcombe offer: not this matter, so move it and report."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Which file names break the convention?",
+      "instructions": "The firm's convention is **Document type - Short description - vN**, with no dates, 'final' or 'copy' in the name. Select **every** file name below that needs renaming.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "TA6 - Property Information Form signed - v2", "correct": false, "why": "Follows the convention." },
+        { "id": "o2", "text": "TA6 FINAL FINAL", "correct": true, "why": "'Final' is banned because it misleads. This was in fact the superseded first version." },
+        { "id": "o3", "text": "Scan_0045", "correct": true, "why": "A scanner's default name says nothing about the document. It should be 'Redemption statement - Harbourne Bank - v1'." },
+        { "id": "o4", "text": "Contract - Draft with buyer amendments agreed - v3", "correct": false, "why": "Follows the convention." },
+        { "id": "o5", "text": "Enquiries - Replies to buyer additional enquiries", "correct": true, "why": "The version number is missing." },
+        { "id": "o6", "text": "EPC - Energy Performance Certificate - v1", "correct": false, "why": "Follows the convention." },
+        { "id": "o7", "text": "Contract v4 draft (Beth)", "correct": true, "why": "A personal name in brackets and the wrong order. Kwame also needs to decide whether this draft should exist at all." },
+        { "id": "o8", "text": "TR1 - Draft transfer - v1", "correct": false, "why": "Follows the convention." },
+        { "id": "o9", "text": "Contract - Draft for buyer approval - v1 - Copy", "correct": true, "why": "'Copy' suffixes create duplicates and confuse version control. Delete the duplicate or rename it." }
+      ],
+      "rubric": "Five names break the convention. Score = (correct picks − wrong picks) ÷ 5, floored at 0.",
+      "modelAnswer": "Rename o2, o3, o5, o7 and o9. The other four already comply."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "Which TA6 is current?",
+      "instructions": "The buyer's solicitors (e3) want the current signed TA6. Using doc-2, doc-3, doc-4 and the emails, what should you tell Kwame?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "'TA6 FINAL FINAL' (doc-2), because it is marked final", "correct": false, "why": "It is the original form from the start of the matter, superseded by v2. Its name is exactly why the buyer's solicitors received the wrong version." },
+        { "id": "o2", "text": "TA6 v2 (doc-3), signed by the client and approved by Kwame, is the current signed form. The unsigned v3 draft (doc-4) reflects the client's change of mind about the shed and needs Kwame's decision before it goes anywhere", "correct": true, "why": "v2 is the latest version that is signed and approved. v3 is an unreviewed working draft about a point that also affects the agreed contract." },
+        { "id": "o3", "text": "TA6 v3 (doc-4), because it is the most recent", "correct": false, "why": "It is unsigned and unreviewed, and it would contradict special condition 4 in the agreed contract." },
+        { "id": "o4", "text": "Send all three so the buyer's solicitors can see the history", "correct": false, "why": "Sending unsigned drafts causes confusion and may disclose unapproved changes. The fee earner decides what goes out." }
+      ],
+      "rubric": "Single best answer: 1 mark for o2.",
+      "modelAnswer": "o2. v2 is current. Flag v3 and the client's shed email to Kwame for a decision."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Which contract goes in the signing pack?",
+      "instructions": "Rosalind signs on {{day:D+2}}. Using e2, e4, e5, doc-5, doc-6 and doc-7, what is the right course?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Prepare the signing copy from v4 (doc-7), because it reflects the client's latest wishes", "correct": false, "why": "v4 has not been reviewed by Kwame or agreed by the buyer's side. Signing it would create a contract that doesn't match what the other side approved." },
+        { "id": "o2", "text": "Prepare the signing copy from v3 (doc-6), the version approved by the buyer's solicitors, and before the signing meeting tell Kwame that the client has asked to leave the shed, which conflicts with special condition 4", "correct": true, "why": "v3 is the agreed draft. Rosalind's request is a change to agreed terms that only Kwame can take up with her and the other side." },
+        { "id": "o3", "text": "Prepare the signing copy from v1 (doc-5), the original contract", "correct": false, "why": "v1 has been superseded by the negotiated amendments." },
+        { "id": "o4", "text": "Email the buyer's solicitors yourself to say the shed will now remain", "correct": false, "why": "Agreeing changes to a contract is the fee earner's job, and Rosalind hasn't had advice on the effect of the change." }
+      ],
+      "rubric": "Single best answer: 1 mark for o2.",
+      "modelAnswer": "o2. Use v3, and raise the shed request with Kwame before the signing meeting."
+    },
+    {
+      "id": "t5",
+      "kind": "choose",
+      "title": "The Whitcombe mortgage offer",
+      "instructions": "Ewa is looking for the Whitcombe offer (chat), and the buyer's solicitors say it was sent to them in error (e3). What should you do first?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Quietly move it to the Whitcombe matter. The other side says they deleted it, so there's nothing more to do", "correct": false, "why": "Personal data has left the firm. Whether it needs reporting is for the firm to decide under its data incident procedure, not for you to decide quietly." },
+        { "id": "o2", "text": "Move it to matter 23702-002, tell Ewa and Kwame straight away, and report the disclosure under the firm's data incident procedure, including the other side's confirmation that they deleted it", "correct": true, "why": "This follows doc-1 and Kwame's instruction. Reporting promptly lets the firm assess the risk and any notification duties within the required timescales." },
+        { "id": "o3", "text": "Email Linda Whitcombe to apologise and explain what happened", "correct": false, "why": "The firm decides whether and how to tell the client, through the fee earner and the person responsible for data protection." },
+        { "id": "o4", "text": "Ask the buyer's solicitors to send the offer back so the file is complete", "correct": false, "why": "That would circulate the data again. The firm already holds the original." }
+      ],
+      "rubric": "Single best answer: 1 mark for o2.",
+      "modelAnswer": "o2. Correct the file, tell both fee earners and report the incident the same day."
+    }
+  ],
+  "debrief": "Good file management is risk management. Three things went wrong on this file, and each started with a bad name or a document in the wrong place.\n\nFirst, a file called **'TA6 FINAL FINAL'** was the out-of-date form. Because it was labelled final, it went into the contract pack, and the buyer's solicitors noticed the inconsistency. Names that state a status ('final', 'agreed') go out of date. Version numbers and the fee earner's approval note do not.\n\nSecond, the **current version** is not simply the latest file. It is the latest version that has been approved and, for client forms, signed. Bethany's v3 TA6 and v4 contract were sensible working drafts, but they reflect a client instruction that changes agreed terms. Only Kwame can take that up with Rosalind and the buyer's side, so the signing copy must be the agreed v3 and the shed question goes to Kwame first.\n\nThird, **another client's mortgage offer** sat in the Unfiled folder and went out in a bundle. A careful assistant moves it, tells both fee earners and reports it under the data incident procedure straight away, even though the recipient says they deleted it. The firm, not the assistant, decides what happens next."
+}

@@ -1,0 +1,237 @@
+{
+  "id": "sim-lit-reading-the-order",
+  "title": "Reading the order: who is who in Mehta v Fenwick",
+  "summary": "Read a sealed case management order and the correspondence that followed it, classify each document correctly and identify every party and role before the file is updated.",
+  "firm": "halberd-row",
+  "module": "m03",
+  "competencies": ["terminology", "disputes", "documents"],
+  "difficulty": 1,
+  "estimatedMinutes": 25,
+  "certification": false,
+  "you": "Litigation assistant in the professional negligence team, supporting Sophie Harlow (Associate) and Marcus Lindqvist (Partner).",
+  "briefing": "It is Monday morning. Last week the court held the case management conference (CMC) in **Mehta v Fenwick & Co Chartered Surveyors Ltd** (matter 24061-0001). The sealed order arrived on Friday afternoon, and since then several letters and emails have come in.\n\nSophie Harlow is in a mediation on another matter until lunchtime. She has asked you to:\n\n- file each new document in the right place on the matter file;\n- update the parties and roles screen, which still shows the case as it was before the Part 20 claim;\n- check a short explanation of terminology that the trainee, Ellen Nakamura, has drafted for the client.\n\nRead the order carefully. Who is a party, who represents whom and what each heading means all matter, because a document filed in the wrong folder can end up in front of the judge.",
+  "variables": {
+    "masterName": ["Master Pemberton", "Master Ellison", "Master Okoye"],
+    "defSolicitor": ["Laura Kitson", "James Oduya", "Hannah Rees"],
+    "counselName": ["Ms Priya Venkatesh", "Mr Alastair Moon"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-harlow",
+        "to": "you",
+        "cc": ["p-nakamura"],
+        "received": "D+0 07:48",
+        "subject": "Mehta v Fenwick (24061-0001) – sealed CMC order and post",
+        "body": "Morning,\n\nThe sealed order from last week's CMC came in on Friday (attached). Could you please:\n\n1. File the order and everything that has come in since in the correct folders. Be careful with the Brayford Lisle letters: there are two and they are not the same kind of letter.\n2. Update the parties screen. We now have a Part 20 claim, so there is a new party and new solicitors on the record.\n3. Look over Ellen's draft note to Mr Mehta explaining the terms in the order. I want it accurate before I send it under my name. Flag anything wrong; don't rewrite it.\n\nI'm in a mediation until about 1pm, but I'll check messages at the break.\n\nThanks,\nSophie\n\n**Sophie Harlow** | Associate | Halberd Row LLP\nT: 020 7946 0222 (ext. 222) | s.harlow@halberdrow.example\nHalberd Row LLP is authorised and regulated by the Solicitors Regulation Authority.",
+        "attachments": ["doc-1"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{defSolicitor}} <litigation@brayfordlisle.example>",
+        "to": "p-harlow",
+        "cc": ["you"],
+        "received": "D-3 16:12",
+        "subject": "Mehta v Fenwick – KB-2025-002417 – draft Amended Defence",
+        "body": "Dear Ms Harlow\n\nFurther to the order of {{masterName}}, please find attached our client's Amended Defence in the form permitted by paragraph 2 of the order. A copy has been served on Penrose Gage LLP for the Part 20 Defendant.\n\nYours sincerely\n\n{{defSolicitor}}\nPartner, Brayford Lisle LLP\nSolicitors for the Defendant and Part 20 Claimant\nRef: BL/FEN/4471",
+        "attachments": ["doc-3"]
+      },
+      {
+        "id": "e3",
+        "from": "{{defSolicitor}} <litigation@brayfordlisle.example>",
+        "to": "p-harlow",
+        "received": "D-3 17:40",
+        "subject": "WITHOUT PREJUDICE SAVE AS TO COSTS – Mehta v Fenwick",
+        "body": "Dear Ms Harlow\n\nPlease see the attached letter, which is written without prejudice save as to costs.\n\nYours sincerely\n\n{{defSolicitor}}\nPartner, Brayford Lisle LLP\nRef: BL/FEN/4471",
+        "attachments": ["doc-4"],
+        "important": true
+      },
+      {
+        "id": "e4",
+        "from": "Gareth Penrose <g.penrose@penrosegage.example>",
+        "to": "p-harlow",
+        "cc": ["{{defSolicitor}} <litigation@brayfordlisle.example>"],
+        "received": "D-3 15:05",
+        "subject": "Mehta v Fenwick – Part 20 claim – notice of acting",
+        "body": "Dear Sirs\n\nWe confirm that we act for Oakfield Structural Engineers Ltd, the Part 20 Defendant, and are instructed to accept service on its behalf. Please address all future correspondence about the Part 20 claim to the writer.\n\nYours faithfully\n\nPenrose Gage LLP\nSolicitors for the Part 20 Defendant\nRef: GP/OAK/118"
+      },
+      {
+        "id": "e5",
+        "from": "Mr Rohan Mehta <rohan.mehta@inbox.example>",
+        "to": "p-harlow",
+        "cc": ["you"],
+        "received": "D+0 06:55",
+        "subject": "Order – what does it mean?",
+        "body": "Hi Sophie,\n\nI've read the order you forwarded and I'm a bit lost. Why is the engineering firm suddenly involved, and what does 'costs in the case' mean? Does it mean I'm paying their costs?\n\nAlso, Fenwick's insurer phoned me directly on Saturday wanting to 'have a chat'. I didn't say anything. Was that right?\n\nRohan"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Sealed order – Case Management Conference",
+        "folder": "Court documents",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D-3 14:30",
+        "author": "Court",
+        "body": "**IN THE HIGH COURT OF JUSTICE**\n**KING'S BENCH DIVISION**\nClaim No. KB-2025-002417\n\nBefore {{masterName}}\nDated {{date:D-5}}\n\n**BETWEEN**\n\n**ROHAN MEHTA** – Claimant\n\n– and –\n\n**FENWICK & CO CHARTERED SURVEYORS LIMITED** – Defendant / Part 20 Claimant\n\n– and –\n\n**OAKFIELD STRUCTURAL ENGINEERS LIMITED** – Part 20 Defendant\n\n**ORDER**\n\nUPON the Case Management Conference\n\nAND UPON hearing {{counselName}} of counsel for the Claimant, counsel for the Defendant and the solicitor for the Part 20 Defendant\n\n**IT IS ORDERED THAT:**\n\n1. The claim and the Part 20 claim shall be case managed together and tried together.\n2. The Defendant has permission to amend its Defence in the form of the draft annexed to this order. The Amended Defence shall be filed and served by 4pm on {{date:D-2}}.\n3. The Claimant may file and serve a Reply to the Amended Defence by 4pm on {{date:D+18}}.\n4. Each party shall give standard disclosure by list by 4pm on {{date:D+46}}.\n5. Signed statements of the witnesses of fact on whom each party intends to rely shall be exchanged by 4pm on {{date:D+88}}.\n6. The Claimant and the Defendant each have permission to rely on the written evidence of one expert chartered building surveyor.\n7. Evidence on structural engineering shall be given by a single joint expert, to be instructed jointly by all parties by 4pm on {{date:D+32}}.\n8. The trial shall be listed in a window to be fixed by the listing office, time estimate 4 days.\n9. Costs in the case.\n10. The Claimant's solicitors shall draw up and serve this order."
+      },
+      {
+        "id": "doc-2",
+        "title": "Particulars of Claim (served)",
+        "folder": "Court documents",
+        "type": "form",
+        "version": "FINAL",
+        "modified": "D-300 11:00",
+        "author": "p-harlow",
+        "body": "Claim No. KB-2025-002417\n\n**PARTICULARS OF CLAIM**\n\n1. The Claimant is the owner of 14 Larchmont Road, Twickenham (\"the Property\").\n2. The Defendant is a firm of chartered surveyors. By a contract made on or about the date stated in paragraph 3, the Defendant agreed to carry out a building survey of the Property for the Claimant, who was proposing to buy it.\n3. The Defendant's report failed to identify significant cracking to the rear elevation and movement in the rear extension, which a reasonably competent surveyor would have identified and reported.\n4. In reliance on the report the Claimant bought the Property at a price that did not reflect the defects. He has suffered loss and damage.\n\n**Statement of truth**\nThe Claimant believes that the facts stated in these Particulars of Claim are true. The Claimant understands that proceedings for contempt of court may be brought against anyone who makes, or causes to be made, a false statement in a document verified by a statement of truth without an honest belief in its truth.\n\nSigned: Sophie Harlow, Halberd Row LLP, Claimant's solicitors"
+      },
+      {
+        "id": "doc-3",
+        "title": "Amended Defence (served by Brayford Lisle LLP)",
+        "folder": "Court documents",
+        "type": "form",
+        "version": "Amended",
+        "modified": "D-3 16:12",
+        "author": "Brayford Lisle LLP",
+        "body": "Claim No. KB-2025-002417\n\n**AMENDED DEFENCE**\n\n1. Paragraphs 1 and 2 of the Particulars of Claim are admitted.\n2. Paragraph 3 is denied. The Defendant's surveyor reported that the rear extension should be inspected by a structural engineer before exchange of contracts.\n3. <u>Further or alternatively, any loss was caused or contributed to by the negligence of Oakfield Structural Engineers Ltd, which inspected the extension before purchase. The Defendant has brought a Part 20 claim against Oakfield for a contribution or indemnity.</u>\n4. The Claimant is required to prove his loss.\n\n(Amendments shown underlined, as permitted by paragraph 2 of the order of {{masterName}}.)"
+      },
+      {
+        "id": "doc-4",
+        "title": "Letter – Brayford Lisle LLP – without prejudice save as to costs",
+        "folder": "Correspondence",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-3 17:40",
+        "author": "Brayford Lisle LLP",
+        "body": "**WITHOUT PREJUDICE SAVE AS TO COSTS**\n\nDear Ms Harlow\n\n**Mehta v Fenwick & Co Chartered Surveyors Ltd**\n\nWithout any admission of liability, our client is prepared to settle your client's claim for a payment in full and final settlement, together with a contribution to his costs, on the terms set out in the schedule to this letter. The offer is open for 21 days.\n\nWe reserve the right to refer to this letter on the question of costs.\n\nYours sincerely\n\n{{defSolicitor}}\nBrayford Lisle LLP"
+      },
+      {
+        "id": "doc-5",
+        "title": "Advice on evidence – counsel",
+        "folder": "Privileged – internal",
+        "type": "memo",
+        "version": "v1",
+        "modified": "D-20 18:10",
+        "author": "{{counselName}}",
+        "body": "**PRIVILEGED AND CONFIDENTIAL – PREPARED FOR THE PURPOSE OF LITIGATION**\n\n**Mehta v Fenwick – Advice on evidence**\n\n1. I am asked to advise on the evidence the Claimant will need for trial.\n2. The key factual witness is Mr Mehta himself. A short statement from his partner about the viewing of the Property would also help.\n3. I recommend we press for structural engineering evidence from a single joint expert. A party-appointed engineer would add cost without much benefit, given that the issue is what the surveyor should have seen.\n4. On quantum, the surveying expert should value the Property both as reported and with the defects."
+      },
+      {
+        "id": "doc-6",
+        "title": "Expert report – Claimant's chartered building surveyor (draft for comment)",
+        "folder": "Evidence",
+        "type": "report",
+        "version": "v2 draft",
+        "modified": "D-12 09:30",
+        "author": "Natasha Greaves MRICS",
+        "body": "**Report of Natasha Greaves MRICS – DRAFT for comment by instructing solicitors**\n\n1. I have been instructed by Halberd Row LLP on behalf of the Claimant to give my opinion on whether the Defendant's building survey met the standard of a reasonably competent chartered surveyor.\n2. I understand that my duty is to help the court on matters within my expertise and that this duty overrides any obligation to those instructing or paying me.\n3. In my opinion the stepped cracking to the rear elevation was visible from ground level and should have been reported, with a recommendation for further investigation."
+      },
+      {
+        "id": "doc-7",
+        "title": "Draft note to client – terms used in the CMC order",
+        "folder": "Drafts",
+        "type": "memo",
+        "version": "v1",
+        "modified": "D+0 08:20",
+        "author": "p-nakamura",
+        "body": "**DRAFT – for Sophie Harlow to review before sending**\n\nDear Rohan, thank you for your email. This note explains the main terms in the order made at the case management conference.\n\nAs the Plaintiff, you brought the claim against Fenwick for the negligent survey. Fenwick has brought what is called a Part 20 claim against Oakfield Structural Engineers, which inspected the extension before you bought the house. This makes Oakfield a second defendant to your claim, so you can now recover your losses directly from them.\n\nThe Master gave Fenwick permission to amend its Defence, and the Amended Defence has now been served. 'Standard disclosure by list' means each side must provide a list of the relevant documents it holds by the date in the order. A single joint expert means each side instructs its own structural engineer and the experts then meet. 'Costs in the case' means each side pays its own costs of the hearing, whatever happens.\n\nFenwick's solicitors have also sent an offer, which the Master will see at trial so that the court knows Fenwick tried to settle.\n\nSophie will call you on {{day:D+1}} to go through the order and answer any questions."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-harlow", "title": "Mediation – Ormsby Family Settlement (not this matter)", "start": "D+0 09:30", "end": "D+0 13:00", "location": "Fleet Street mediation rooms", "notes": "Available by text at breaks." },
+      { "id": "cal-2", "owner": "p-harlow", "title": "Call with Mr Mehta – explain CMC order", "start": "D+1 10:00", "end": "D+1 10:30", "location": "Telephone", "notes": "Send him the terminology note before the call." },
+      { "id": "cal-3", "owner": "you", "title": "Diary check of new CMC deadlines with Grace Fairweather (two-key rule)", "start": "D+0 14:00", "end": "D+0 14:30", "location": "PN team area" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "File CMC order and post-CMC correspondence", "due": "D+0", "owner": "you", "matter": "mt-7", "notes": "WP letters go in the WP sub-folder." },
+      { "id": "tk-2", "title": "Update parties and roles screen for Part 20 claim", "due": "D+0", "owner": "you", "matter": "mt-7" },
+      { "id": "tk-3", "title": "Draw up and serve the CMC order (para 10)", "due": "D+1", "owner": "p-harlow", "matter": "mt-7", "notes": "Sophie to approve the drawn-up order before service." }
+    ],
+    "matters": ["mt-7", "mt-3"],
+    "chat": [
+      { "from": "p-nakamura", "at": "D+0 08:24", "text": "Hi! My draft note for Mr Mehta is in Drafts. I wrote it quickly from memory of my GDL notes, so please be brutal." },
+      { "from": "p-fairweather", "at": "D+0 08:40", "text": "Reminder: the Part 20 Defendant's solicitors need adding to the parties screen or the system won't let us generate the service letter for the order." },
+      { "from": "p-nakamura", "at": "D+0 08:52", "text": "Also, should the WP letter go in the 'Correspondence' folder with the other Brayford Lisle letter? It's from the same firm." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "File each document in the right place",
+      "instructions": "Classify each item from the inbox and documents panel into the folder it belongs in on the matter file. Read the headings and the content: who wrote it, and for what purpose?",
+      "weight": 3,
+      "categories": ["Statements of case", "Court orders", "Evidence", "Open correspondence", "Without prejudice correspondence", "Privileged – internal"],
+      "items": [
+        { "id": "i1", "text": "Sealed order following the CMC (doc-1)", "category": "Court orders", "why": "A document made by the court and sealed by it. It sets the timetable that everything else follows." },
+        { "id": "i2", "text": "Particulars of Claim (doc-2)", "category": "Statements of case", "why": "A statement of case sets out a party's case and is verified by a statement of truth. Particulars of Claim, a Defence and a Reply are all statements of case." },
+        { "id": "i3", "text": "Amended Defence served by Brayford Lisle (doc-3)", "category": "Statements of case", "why": "It is served under the order and amends the Defence, so it is still a statement of case. The covering email (e2) is open correspondence." },
+        { "id": "i4", "text": "Brayford Lisle letter headed 'Without prejudice save as to costs' (doc-4)", "category": "Without prejudice correspondence", "why": "A genuine attempt to settle, marked without prejudice. It must not be shown to the judge deciding the case, so it goes in the WP sub-folder, not general correspondence. Ellen's question in chat is exactly the trap: same sender does not mean same folder." },
+        { "id": "i5", "text": "Penrose Gage notice of acting for the Part 20 Defendant (e4)", "category": "Open correspondence", "why": "An ordinary open letter confirming who acts and accepts service. Nothing in it is privileged or without prejudice." },
+        { "id": "i6", "text": "Counsel's advice on evidence (doc-5)", "category": "Privileged – internal", "why": "Advice from counsel to the client's lawyers about the litigation is protected by legal professional privilege. It must never be disclosed or bundled by mistake." },
+        { "id": "i7", "text": "Claimant's surveying expert's report, draft v2 (doc-6)", "category": "Evidence", "why": "Expert evidence goes in the evidence folder. Because this is a draft for comment, label it clearly as a draft and keep it apart from any final served version." },
+        { "id": "i8", "text": "Covering email from Brayford Lisle enclosing the Amended Defence (e2)", "category": "Open correspondence", "why": "The covering email is open correspondence. The document it encloses is a statement of case. File each separately." }
+      ],
+      "rubric": "One mark per item filed in the correct folder; score = proportion correct. The key discriminators are the without prejudice letter (doc-4), which must not go in general correspondence, and counsel's advice (doc-5), which must go in the privileged folder.",
+      "modelAnswer": "- **Court orders:** sealed CMC order (doc-1).\n- **Statements of case:** Particulars of Claim (doc-2); Amended Defence (doc-3).\n- **Evidence:** surveying expert's draft report (doc-6), labelled as a draft.\n- **Open correspondence:** Penrose Gage notice of acting (e4); Brayford Lisle covering email (e2).\n- **Without prejudice correspondence:** Brayford Lisle WP save as to costs letter (doc-4).\n- **Privileged – internal:** counsel's advice on evidence (doc-5).\n\nFolders are a safeguard as well as a filing system. Whoever builds the trial bundle later will pull from Court orders, Statements of case, Evidence and Open correspondence. A WP letter or counsel's advice that has been misfiled can end up in front of the judge."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Update the parties and roles screen",
+      "instructions": "The practice management system's parties screen still shows the case before the Part 20 claim. Using the order heading (doc-1) and the correspondence (e2, e4), choose the correct entry for each field.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Claimant", "options": ["Rohan Mehta", "Fenwick & Co Chartered Surveyors Ltd", "Oakfield Structural Engineers Ltd"], "answer": "Rohan Mehta", "why": "The order heading names Mr Mehta as Claimant. He is our client." },
+        { "id": "f2", "label": "Defendant", "options": ["Oakfield Structural Engineers Ltd", "Fenwick & Co Chartered Surveyors Ltd", "Brayford Lisle LLP"], "answer": "Fenwick & Co Chartered Surveyors Ltd", "why": "Fenwick is the Defendant to the main claim and also the Part 20 Claimant. Brayford Lisle are its solicitors, not a party." },
+        { "id": "f3", "label": "Oakfield Structural Engineers Ltd – role", "options": ["Second Defendant", "Part 20 Defendant", "Co-claimant", "Interested non-party"], "answer": "Part 20 Defendant", "why": "Oakfield was brought in by the Defendant's additional claim (a Part 20 claim) for contribution or indemnity. Mr Mehta has not sued Oakfield, so it is not a second defendant to his claim." },
+        { "id": "f4", "label": "Solicitors on the record for the Part 20 Defendant", "options": ["Brayford Lisle LLP", "Penrose Gage LLP", "Halberd Row LLP"], "answer": "Penrose Gage LLP", "why": "Penrose Gage confirmed in e4 that they act for Oakfield and accept service." },
+        { "id": "f5", "label": "Judge who made the order", "options": ["{{masterName}}", "{{counselName}}", "The listing office"], "answer": "{{masterName}}", "why": "The order is made 'Before' the Master. Counsel appeared at the hearing but does not make orders." },
+        { "id": "f6", "label": "Who must draw up and serve the order", "options": ["The court", "The Claimant's solicitors (us)", "The Defendant's solicitors"], "answer": "The Claimant's solicitors (us)", "why": "Paragraph 10 directs the Claimant's solicitors to draw up and serve the order. This is our task, and it is already on the task list (tk-3) for Sophie to approve." },
+        { "id": "f7", "label": "Structural engineering expert – type", "options": ["Party-appointed expert for the Claimant", "Single joint expert", "No permission given"], "answer": "Single joint expert", "why": "Paragraph 7 directs a single joint expert, instructed jointly by all parties. Do not record it as 'our' expert." }
+      ],
+      "rubric": "One mark per field; score = proportion correct. Parties and roles must come from the order heading and the notices of acting, not from assumptions.",
+      "modelAnswer": "Claimant: Rohan Mehta. Defendant (and Part 20 Claimant): Fenwick & Co Chartered Surveyors Ltd, represented by Brayford Lisle LLP. Part 20 Defendant: Oakfield Structural Engineers Ltd, represented by Penrose Gage LLP. Judge: the Master named in the order. The order is drawn up and served by us. Structural engineering evidence will come from a single joint expert.\n\nWhen a Part 20 claim is added, update the parties screen straight away. Service letters, bundle covers and correspondence templates all draw on it, and a wrong role will be copied into every document produced afterwards."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "What does 'costs in the case' mean?",
+      "instructions": "Mr Mehta asks (e5) whether 'costs in the case' (paragraph 9 of the order) means he is paying the other side's costs. Which explanation should go in the note for Sophie to approve?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Whoever is awarded their costs at the end of the case will also get their costs of the CMC. Nobody pays the CMC costs now.", "correct": true, "why": "This reflects the general effect of a 'costs in the case' order described in the table to Practice Direction 44: the party in whose favour the court makes a costs order at the end of the proceedings is entitled to its costs of the part of the proceedings to which the order relates." },
+        { "id": "o2", "text": "Each party pays its own costs of the CMC, whatever happens at trial.", "correct": false, "why": "That describes 'no order as to costs' (each side bears its own costs), not costs in the case." },
+        { "id": "o3", "text": "Mr Mehta must pay Fenwick's costs of the CMC now.", "correct": false, "why": "Nothing in paragraph 9 makes an immediate order against him." },
+        { "id": "o4", "text": "The Master will decide the costs of the CMC at a later hearing.", "correct": false, "why": "That is closer to 'costs reserved', where the decision is put off to a later occasion. It is a different order." }
+      ],
+      "rubric": "Full marks for o1 only. The note must use the standard meaning of the order. Sophie will decide how to explain the costs risk to Mr Mehta; the assistant's job is to make sure the terminology in the draft is right.",
+      "modelAnswer": "**o1.** 'Costs in the case' means the CMC costs follow the final costs order: whoever wins costs at the end also recovers the costs of this stage. Different costs orders have different meanings, so check the exact words in the order. Mr Mehta's other point, the direct call from Fenwick's insurer, is not something to answer in a terminology note. Flag it to Sophie so she can deal with it, probably by writing to Brayford Lisle."
+    },
+    {
+      "id": "t4",
+      "kind": "proofread",
+      "title": "Check Ellen's draft terminology note",
+      "instructions": "Here is Ellen's draft note for Mr Mehta (doc-7). Click every segment that uses a term incorrectly or misdescribes the order. Do not flag segments that are accurate.",
+      "weight": 4,
+      "document": "doc-7",
+      "segments": [
+        { "id": "g1", "text": "Dear Rohan, thank you for your email. This note explains the main terms in the order made at the case management conference." },
+        { "id": "g2", "text": "As the Plaintiff, you brought the claim against Fenwick for the negligent survey.", "error": { "fix": "As the Claimant, you brought the claim", "why": "'Plaintiff' was replaced by 'Claimant' when the Civil Procedure Rules came into force in 1999. The order calls Mr Mehta the Claimant." } },
+        { "id": "g3", "text": "Fenwick has brought what is called a Part 20 claim against Oakfield Structural Engineers, which inspected the extension before you bought the house." },
+        { "id": "g4", "text": "This makes Oakfield a second defendant to your claim, so you can now recover your losses directly from them.", "error": { "fix": "Oakfield is the Part 20 Defendant to Fenwick's additional claim; you have not sued Oakfield.", "why": "The Part 20 claim is Fenwick's claim against Oakfield for contribution or indemnity. Mr Mehta has no claim against Oakfield unless he brings one, which would be a matter for Sophie to advise on. As written, the sentence is wrong and comes close to giving advice." } },
+        { "id": "g5", "text": "The Master gave Fenwick permission to amend its Defence, and the Amended Defence has now been served." },
+        { "id": "g6", "text": "'Standard disclosure by list' means each side must provide a list of the relevant documents it holds by the date in the order." },
+        { "id": "g7", "text": "A single joint expert means each side instructs its own structural engineer and the experts then meet.", "error": { "fix": "A single joint expert is one expert instructed jointly by all parties.", "why": "The sentence describes separate party-appointed experts, which is the opposite of a single joint expert. Paragraph 7 of the order directs one expert instructed jointly." } },
+        { "id": "g8", "text": "'Costs in the case' means each side pays its own costs of the hearing, whatever happens.", "error": { "fix": "'Costs in the case' means whoever is awarded costs at the end of the case also recovers the costs of this hearing.", "why": "That is the meaning of 'no order as to costs'. See task 3." } },
+        { "id": "g9", "text": "Fenwick's solicitors have also sent an offer, which the Master will see at trial so that the court knows Fenwick tried to settle.", "error": { "fix": "Delete. Without prejudice correspondence is not shown to the trial judge on the merits; Sophie will advise on the offer separately.", "why": "A 'without prejudice save as to costs' letter can be referred to only on the question of costs, after the merits have been decided. The trial judge does not see it when deciding liability. Advice on the offer is for Sophie, not a terminology note." } },
+        { "id": "g10", "text": "Sophie will call you on {{day:D+1}} to go through the order and answer any questions." }
+      ],
+      "rubric": "Score = (errors found − false flags × 0.5) / 5, floored at 0. There are five errors: 'Plaintiff' (g2), Oakfield as second defendant (g4), single joint expert (g7), costs in the case (g8) and the WP offer being shown at trial (g9).",
+      "modelAnswer": "Flag g2, g4, g7, g8 and g9. The rest is accurate. When you send this back to Sophie, list each flagged sentence with a one-line reason, as Sophie asked, rather than rewriting the note yourself. Also mention, separately, Mr Mehta's report that Fenwick's insurer called him directly. A represented party should normally be contacted through their solicitors, so Sophie needs to know about it."
+    }
+  ],
+  "debrief": "An experienced litigation assistant reads the **heading of the order first**. It tells you who the parties are, in what capacity they appear, which court and judge made the order, and the claim number. Everything else follows from that. Here the Part 20 claim changed the cast: Fenwick is now both Defendant and Part 20 Claimant, and Oakfield is the Part 20 Defendant with its own solicitors. Recording Oakfield as a 'second defendant' would be copied into every template and service letter the system produces.\n\nThe headings on correspondence matter just as much. Two letters from the same firm can belong in different folders. An open covering letter is filed with general correspondence. A letter marked **without prejudice save as to costs** goes in the WP folder, because the trial judge must not see it while deciding the merits. Counsel's advice is privileged and should never be anywhere near a bundle.\n\nFinally, terminology in client-facing notes has to be exact. 'Plaintiff' has been obsolete for over 25 years. 'Costs in the case', 'no order as to costs' and 'costs reserved' mean different things. You are not there to advise the client, but you are the last check before the fee earner signs, so flag errors clearly and pass anything that needs advice, such as the insurer's direct call, to Sophie."
+}

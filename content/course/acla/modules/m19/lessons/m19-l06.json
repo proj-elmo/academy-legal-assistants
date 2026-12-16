@@ -1,0 +1,142 @@
+{
+  "id": "m19-l06",
+  "module": "m19",
+  "number": 6,
+  "title": "Service delivery and working safely across many matters",
+  "summary": "Deliver client-ready work on time, check it before it leaves you, learn from feedback and prevent cross-matter errors such as wrong attachments and wrong references.",
+  "estimatedMinutes": 26,
+  "competency": "organisation",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Turnaround time", "definition": "The time between receiving a confirmed instruction and returning the finished work." },
+    { "term": "Client-ready", "definition": "Work that a fee earner can approve and send without needing to correct it." },
+    { "term": "Cross-matter error", "definition": "A mistake in which information, documents or references from one matter end up on another." },
+    { "term": "Feedback loop", "definition": "The cycle of delivering work, receiving feedback, changing how you work and checking the change has worked." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-confidentiality-guidance", "ico-working-from-home", "ico-report-breach"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A remote assistant is judged almost entirely on output. Fee earners cannot see your effort; they see what arrives in their inbox and when. Good service delivery comes down to three things: **reliable turnaround**, **work that does not need correcting**, and **learning from feedback** so that the same issue never needs raising twice.\n\nWhen you support many matters for several fee earners, a fourth element becomes critical: making sure that each piece of work belongs to the right matter and contains nothing from any other. Sending the wrong attachment or using another client's details is one of the most common, and most damaging, errors in remote legal support."
+    },
+    {
+      "type": "text",
+      "md": "### Turnaround times\n\nTurnaround starts from the confirmed instruction, not from when you get round to it. Agree realistic times (Lesson 1), then aim to deliver slightly early. Early delivery gives the fee earner time to review and you time to make changes before the real deadline.\n\nIf you will miss a time you have given, say so **before** the time passes, with a revised time and the reason. \"The Patel bundle will be with you at 15:00 rather than 13:00, as two exhibits arrived late; everything else is indexed\" is far better than silence followed by an apology. A pattern of missed times without warning damages trust quickly, especially when fee earners cannot see you working."
+    },
+    {
+      "type": "text",
+      "md": "### Quality checks before work leaves you\n\nBefore you return any work, check it against three things:\n\n1. **The instruction**: is it what was asked for, in the format asked for, covering everything requested?\n2. **The matter**: are the client name, matter reference, addresses, dates, parties and figures correct, and taken from the file rather than memory?\n3. **The presentation**: spelling, formatting, page numbering, firm template, enclosures listed and actually attached.\n\nRead important work in a different view (for example, print preview or a PDF) and, if possible, after a short break. Proofreading on screen straight after drafting misses errors. Keep a personal checklist for recurring tasks such as bundles, completion statements or court forms, and add to it every time you or a fee earner spots a new kind of error."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Say what you checked",
+      "md": "When you return work, tell the fee earner briefly what you checked and anything you could not resolve: \"Figures checked against the lender's offer and the estate agent's memorandum. One query: the deposit in the memorandum differs from the client's instructions by £500, flagged in yellow.\" This saves the fee earner duplicating your checks and draws their attention to the point that needs their judgement."
+    },
+    {
+      "type": "text",
+      "md": "### Working across multiple matters safely\n\nWorking remotely across many matters increases the chance of cross-matter errors. Common examples include:\n\n- attaching a document from the wrong matter folder, often because two files have similar names;\n- autocomplete in the email address bar picking the wrong recipient with a similar name;\n- reusing a letter from another matter as a starting point and leaving the previous client's name, address or figures in it;\n- quoting the wrong matter reference, so that a reply is filed to another client's matter;\n- saving a document to the wrong matter, where the fee earner will not find it and another client's file now contains it.\n\nThese are not just embarrassing. Sending one client's information to another person is a breach of confidentiality (Code for Solicitors 6.3) and is likely to be a personal data breach, which the firm must assess quickly. Module 18 covers the security side; here the focus is on habits."
+    },
+    {
+      "type": "text",
+      "md": "### Habits that prevent cross-matter errors\n\n- **Matter references on everything**: task names, email subject lines, document names, file notes and chat messages. A reference is far more precise than a client surname.\n- **One matter at a time**: finish, save and close one matter's documents before opening the next. Context switching is where most cross-matter errors start.\n- **Start from the firm's precedent, not another client's document**. If you must adapt a previous letter, search it for the previous client's name, address and references before sending.\n- **Attach from the matter, check the attachment**: open each attachment from the sent-items preview or before sending to confirm it is the right document and version.\n- **Check recipients last**: add or confirm the recipient's address after the email is written, and check autocomplete has not substituted someone else.\n- **Pause before sending anything external**: a ten-second check of recipient, matter reference, attachments and the opening name catches most errors."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m19-a07",
+        "kind": "spot-error",
+        "title": "Check the outgoing email",
+        "instructions": "This email is about to be sent to a client on the Delacroix purchase (matter DEL/4410-2). Click each segment that contains an error.",
+        "competency": "documents",
+        "document": { "heading": "Draft email to client", "meta": "From: Joanna Pike, legal assistant, on behalf of Imran Siddiqui, associate | Matter: DEL/4410-2" },
+        "segments": [
+          { "text": "To: Mr Henri Delacroix <henri.delacroix@mail.example>" },
+          { "text": "Subject: DEL/4410-1 Purchase of 7 Harbour View: replies to enquiries",
+            "error": { "fix": "Subject: DEL/4410-2 Purchase of 7 Harbour View: replies to enquiries", "why": "The matter reference is wrong. DEL/4410-1 is a different matter, so the client's reply could be filed in the wrong place." } },
+          { "text": "Attachments: Replies to enquiries v3.pdf; Fernandez lease summary.pdf",
+            "error": { "fix": "Attachments: Replies to enquiries v3.pdf", "why": "The lease summary belongs to another client (Fernandez). Sending it would breach that client's confidentiality and is likely to be a personal data breach." } },
+          { "text": "Dear Mr Delacroix," },
+          { "text": "Imran has asked me to send you the seller's solicitors' replies to our enquiries, attached." },
+          { "text": "Imran will review the replies and write to you with his comments by Friday." },
+          { "text": "In the meantime, the replies look fine to me and I think you can go ahead and exchange.",
+            "error": { "fix": "Delete this sentence. If the client asks about exchange, say Imran will advise.", "why": "Assessing replies and recommending exchange is legal advice. An assistant supports the fee earner and must not advise the client." } },
+          { "text": "Please let us know if you have any questions in the meantime." },
+          { "text": "As we discussed, we will need your signed transfer for 12 Elm Grove before completion.",
+            "error": { "fix": "As we discussed, we will need your signed transfer for 7 Harbour View before completion.", "why": "Wrong property address, probably copied from another matter. Always check details against the matter file." } },
+          { "text": "Kind regards," },
+          { "text": "Joanna Pike, legal assistant to Imran Siddiqui" }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the near miss",
+      "scenario": "**Ben Carrow** supports two fee earners with clients called Harrison: **Leon Harrison** (employment claim, HAR/1202-1) and **Leona Harrison** (divorce, HAR/1388-1). Ben has both matters' documents open while preparing two emails.",
+      "steps": [
+        { "label": "What nearly happened", "md": "Ben types \"Harr\" in the address bar and autocomplete offers Leona's address first. He has attached the employment settlement draft. He is about to click send." },
+        { "label": "The check that saved it", "md": "His pre-send habit is to read the recipient's full email address against the matter record. He spots that the address does not match HAR/1202-1." },
+        { "label": "What he changes", "md": "He closes all documents for HAR/1388-1 before finishing the employment email, adds the matter reference to both draft subject lines, and tells his supervisor about the near miss so the team can consider whether to flag the similar names in the system." }
+      ],
+      "takeaway": "Habits beat good intentions. Working one matter at a time and checking recipients against the matter record turned a likely confidentiality breach into a near miss that improved the team's process."
+    },
+    {
+      "type": "diagram",
+      "id": "m19-g06",
+      "kind": "cycle",
+      "title": "The service feedback loop",
+      "caption": "Each piece of delivered work is a chance to improve the next one.",
+      "nodes": [
+        { "id": "n1", "label": "Deliver checked work", "detail": "Return work on time, with a note of what you checked and any open points." },
+        { "id": "n2", "label": "Invite feedback", "detail": "Ask specific questions: 'Was the index format what you wanted?' rather than 'Was that OK?'. Remote fee earners rarely volunteer feedback unless asked." },
+        { "id": "n3", "label": "Record the lesson", "detail": "Note the preference or correction in your checklist or a fee earner preference note, so it is not lost." },
+        { "id": "n4", "label": "Adjust your method", "detail": "Change your template, checklist or habit, for example adding a recipient check or a different file naming step." },
+        { "id": "n5", "label": "Confirm it worked", "detail": "Check on the next similar task that the problem has not recurred, and tell the fee earner you have built it in." }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m19-l06-c1",
+        "competency": "organisation",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You realise at 13:30 that you cannot deliver a bundle by the 14:00 time you promised a fee earner, because the client sent several documents late. What is the best course?",
+        "options": [
+          { "id": "a", "text": "Keep working and send it as soon as it is ready, apologising then" },
+          { "id": "b", "text": "Tell the fee earner now, explain the reason, say what is complete and give a realistic revised time" },
+          { "id": "c", "text": "Send the incomplete bundle at 14:00 without comment so the deadline is technically met" },
+          { "id": "d", "text": "Ask a colleague to finish it without telling the fee earner" }
+        ],
+        "answer": ["b"],
+        "explanation": "Warning before the promised time lets the fee earner plan around the delay. Silence, sending incomplete work without explanation or handing it on without telling anyone all undermine trust and may cause the fee earner to rely on something that is not ready."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "If a wrong email or attachment has gone",
+      "md": "Do not wait. Tell your supervising fee earner immediately by phone, follow your firm's breach or incident procedure and, if your firm allows, recall the message or ask the recipient to delete it unread. The firm will decide whether the client must be told and whether a report to the ICO is needed. Speed matters because the firm's time to assess and report starts when it becomes aware."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms use email tools that warn about external recipients or check attachments against the matter; some require a second person to check anything sent to the other side; others rely on individual care. Some fee earners like a detailed note of your checks, others just want the document. Learn each fee earner's preferences and record them."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m19-f022", "m19-f023", "m19-f024"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Agree realistic turnaround times, aim to deliver early, and warn before a time slips, not after.",
+        "Check work against the instruction, the matter file and presentation standards, and tell the fee earner what you checked.",
+        "Cross-matter errors, such as wrong attachments, recipients or references, can breach confidentiality and data protection law.",
+        "Prevent them with matter references on everything, one matter at a time, firm precedents, attachment and recipient checks, and a pre-send pause.",
+        "Use a feedback loop: invite specific feedback, record it, change your method and confirm the change worked."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,399 @@
+{
+  "id": "m20-l05",
+  "module": "m20",
+  "number": 5,
+  "title": "Compliance and judgement casebook",
+  "summary": "Work through mixed dilemmas involving confidentiality, anti-money laundering, data breaches, conflicts of interest and integrity, and learn to take the right first step and escalate to the right person.",
+  "estimatedMinutes": 30,
+  "competency": "judgement",
+  "preview": false,
+  "keyTerms": [
+    {
+      "term": "MLRO",
+      "definition": "Money laundering reporting officer: the firm's nominated officer who receives internal reports of suspected money laundering and decides whether to report externally."
+    },
+    {
+      "term": "COLP",
+      "definition": "Compliance officer for legal practice: the person responsible for the firm's regulatory compliance and for reporting serious breaches to the SRA."
+    },
+    {
+      "term": "Data protection lead",
+      "definition": "The person (in some firms a formally appointed data protection officer) who manages personal data breaches and data subject requests."
+    },
+    {
+      "term": "Tipping off",
+      "definition": "Disclosing that a suspicious activity report has been made, or that an investigation is under way, in a way likely to prejudice it."
+    }
+  ],
+  "sources": [
+    "sra-code-solicitors",
+    "sra-code-firms",
+    "sra-standards-principles",
+    "sra-guidance-confidentiality",
+    "sra-guidance-conflicts",
+    "sra-guidance-reporting",
+    "legislation-poca-2002-s333a",
+    "law-society-aml-guidance",
+    "legislation-uk-gdpr-art-33",
+    "ico-report-breach"
+  ],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The hardest moments in legal support are rarely technical. They are moments of judgement: a caller who seems entitled to information but is not, a payment that feels wrong, an email sent to the wrong person, a colleague who asks you to do something you are uneasy about. In earlier modules you studied each risk area separately. In real life they arrive mixed together, without labels, and often when you are busy.\n\nThis casebook gives you a consistent way to respond. In almost every case, the right first step is one of three things: **protect** (stop the harm getting worse), **preserve** (keep the evidence and the facts), and **pass it to the right person** promptly. You are rarely the person who makes the final decision, but you are often the first person who can see the problem."
+    },
+    {
+      "type": "diagram",
+      "id": "m20-g05",
+      "kind": "hierarchy",
+      "title": "Who to escalate to",
+      "caption": "Your first port of call is usually your supervising fee earner, but specific issues have specific owners. Firms name these roles differently; learn who holds each one in your firm.",
+      "nodes": [
+        {
+          "id": "n1",
+          "label": "Something is wrong",
+          "detail": "Any concern about conduct, compliance, data or risk that you cannot resolve within your own role."
+        },
+        {
+          "id": "n2",
+          "label": "Supervising fee earner",
+          "parent": "n1",
+          "detail": "The default route for matter-related concerns, instructions you are unsure about and anything needing legal judgement."
+        },
+        {
+          "id": "n3",
+          "label": "MLRO",
+          "parent": "n1",
+          "detail": "Suspicions of money laundering or terrorist financing. Report internally under the firm's procedure; do not investigate or alert the client."
+        },
+        {
+          "id": "n4",
+          "label": "Data protection lead",
+          "parent": "n1",
+          "detail": "Personal data breaches, subject access requests and other data protection matters. Report breaches immediately."
+        },
+        {
+          "id": "n5",
+          "label": "COLP or compliance team",
+          "parent": "n1",
+          "detail": "Possible serious breaches of regulatory requirements, including concerns about a colleague's integrity, and situations where the usual route is not appropriate."
+        },
+        {
+          "id": "n6",
+          "label": "IT or security lead",
+          "parent": "n1",
+          "detail": "Suspected phishing, malware, lost devices and suspicious payment-change emails, alongside the fee earner and accounts."
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Case 1: the caller who 'just wants to know'\n\nA man telephones Calder Brook LLP. He says he is the husband of a client, Mrs Leila Haddad, and asks whether her divorce papers have been sent yet because he \"needs to plan\". The SRA Code requires solicitors to keep the affairs of current and former clients confidential unless disclosure is required or permitted by law or the client consents (paragraph 6.3), and firms extend that duty to all staff. Even confirming that Mrs Haddad is a client could harm her, particularly in a family matter. The right response is to neither confirm nor deny, take a message and pass it to the fee earner. Module 4 covered this; the integrated lesson is that the caller's confidence, and your wish to be helpful, are not consent.\n\n### Case 2: the overpayment and refund\n\nA new client, Felix Brandt Trading Ltd, pays £15,000 on account of costs for a small contract review that the client care letter estimated at £2,500. Two days later the director asks for the 'excess' to be refunded urgently to a different company's account abroad. Unexplained overpayments, followed by requests to return funds to a third party, are recognised warning signs of money laundering. You should not process the refund or discuss suspicions with the client. Tell the fee earner and report to the MLRO under the firm's procedure. Be careful what you say to the client meanwhile: disclosing that a report has been made, in a way likely to prejudice an investigation, can be the offence of tipping off (section 333A, Proceeds of Crime Act 2002)."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not investigate on your own",
+      "md": "When something feels suspicious, the instinct is to find out more: ask the client searching questions, search the internet, or delay the transaction without explanation. Resist it. Your obligation is to report your concern internally and promptly; the MLRO decides what happens next. Holding a transaction or answering the client is for the fee earner and MLRO to manage."
+    },
+    {
+      "type": "text",
+      "md": "### Case 3: the misdirected email\n\nOn a busy afternoon, legal assistant Mei Lin sends a witness statement containing a client's health details to \"Jon Pearce\" at the other side's solicitors instead of \"Jon Pierce\", a medical expert. The UK GDPR requires a reportable personal data breach to be notified to the Information Commissioner's Office without undue delay and, where feasible, within 72 hours of the controller becoming aware of it (Article 33). That decision is for the firm, not for Mei. Her job is to report internally **immediately**, with the facts: what was sent, to whom, when, and what has happened since. Trying to fix it quietly wastes time the firm needs, and the firm cannot assess what it has not been told.\n\n### Case 4: the friendly new enquiry\n\nA prospective client calls asking the firm to act for him in buying a commercial unit. While taking details, Sam, a legal assistant, realises the seller is an existing client of the firm on another matter. This is a potential conflict of interest (Module 4) and possibly a confidentiality risk. Sam does not say anything about the seller, completes the enquiry record and conflict search, and passes it to the fee earner. Whether the firm can act, and on what terms, is a decision for the fee earner and the firm's conflict procedures, applying the SRA rules on conflicts and confidentiality.\n\n### Case 5: the request to backdate\n\nA stressed associate asks Kwame to \"just date this attendance note last Tuesday, when the call actually happened\" because it was never written up. Writing a note now and recording when it was made is fine; *backdating* it so it appears contemporaneous would mislead anyone who relies on the file, including the court, the client or the regulator. The SRA Principles require acting with honesty and integrity. Kwame should decline politely, offer to help write an accurate note dated today that records when the call took place, and if pressed, raise it with his supervisor or the COLP."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When the usual route is the problem",
+      "md": "If the concern is about the person you would normally escalate to (for example, your supervisor asks you to do something dishonest), go to someone else: another partner, the COLP or the compliance team. Firms should have clear arrangements for raising concerns, and the SRA publishes guidance on the reporting and notification obligations that apply to firms and individuals."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m20-a08",
+        "kind": "branching",
+        "title": "The anxious caller",
+        "instructions": "You answer the phone at Hartwell & Shah LLP. Choose your responses. Think about confidentiality, identity and escalation.",
+        "competency": "conduct",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Caller",
+            "text": "Hello, this is Grace Okafor. My daughter Amara is buying a house through you. She's at work and asked me to find out whether you've got the mortgage money yet. Can you tell me?",
+            "choices": [
+              {
+                "text": "I'm sorry, I'm not able to discuss any client's affairs without their authority. I can take a message and pass it on to the person dealing with the matter.",
+                "next": "s2",
+                "score": 2,
+                "feedback": "Good. You have neither confirmed nor discussed the matter and you have offered a helpful route forward."
+              },
+              {
+                "text": "Let me check the file for you. Yes, the mortgage funds arrived this morning.",
+                "next": "end-bad",
+                "score": 0,
+                "feedback": "You have disclosed confidential client information to a third party without verified authority, however plausible the caller."
+              },
+              {
+                "text": "Can you confirm Amara's date of birth and address so I know it's really her mother?",
+                "next": "s3",
+                "score": 1,
+                "feedback": "Security questions verify who the caller is, not whether the client has authorised them to receive information. Knowing personal details is not consent."
+              }
+            ]
+          },
+          "s2": {
+            "speaker": "Caller",
+            "text": "But I'm paying part of the deposit! Surely I'm entitled to know?",
+            "choices": [
+              {
+                "text": "I understand, and I'm sorry to be unhelpful. Without Amara's authority I can't discuss her matter. I'll pass on your message today so that Daniel Reyes or Amara can get back to you.",
+                "next": "s4",
+                "score": 2,
+                "feedback": "Correct. Contributing funds does not make someone the client. You stay polite, firm and helpful."
+              },
+              {
+                "text": "Oh, if you're paying the deposit then that's different. The funds are in.",
+                "next": "end-bad",
+                "score": 0,
+                "feedback": "Contributing money does not give a third party a right to information about the client's matter. This is a breach of confidentiality."
+              }
+            ]
+          },
+          "s3": {
+            "speaker": "Caller",
+            "text": "Of course. It's the fourth of June 1997, and she lives at 9 Orchard Mews. So, has the money arrived?",
+            "choices": [
+              {
+                "text": "Thank you, but I'm afraid I still can't discuss Amara's matter without her authority. I'll pass a message to the team today.",
+                "next": "s4",
+                "score": 2,
+                "feedback": "Good recovery. You realised that knowing personal details does not amount to the client's consent."
+              },
+              {
+                "text": "Thanks, that matches. Yes, it arrived this morning.",
+                "next": "end-bad",
+                "score": 0,
+                "feedback": "Matching details proves nothing about authority. You have disclosed confidential information."
+              }
+            ]
+          },
+          "s4": {
+            "speaker": "Caller",
+            "text": "Well, all right. Please do ask them to call me.",
+            "choices": [
+              {
+                "text": "Record the message on the matter and email Daniel with the caller's name, number, what she asked and what you told her.",
+                "next": "end-good",
+                "score": 2,
+                "feedback": "You closed the loop: recorded and reported back so the fee earner can check with Amara what she wants."
+              },
+              {
+                "text": "Make a mental note to mention it to Daniel when you next see him.",
+                "next": "end-ok",
+                "score": 0,
+                "feedback": "Unrecorded messages get lost, and the call itself should be on the file."
+              }
+            ]
+          },
+          "end-good": {
+            "text": "Daniel checks with Amara, who confirms in writing that her mother may be told about funds. Confidentiality was protected and the client stayed in control of her information.",
+            "end": true
+          },
+          "end-ok": {
+            "text": "You protected confidentiality, but the message was forgotten until Amara's mother called again, frustrated. Recording and reporting are part of the job.",
+            "end": true
+          },
+          "end-bad": {
+            "text": "Amara later complains that her mother knew details of her purchase that Amara had chosen not to share. The firm must deal with a confidentiality breach and a complaint.",
+            "end": true
+          }
+        }
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m20-a09",
+        "kind": "decision-tree",
+        "title": "First step decision tree",
+        "instructions": "Walk through the tree to find the right first step for a concern you have spotted. Then test it against the practice scenarios.",
+        "competency": "judgement",
+        "start": "q1",
+        "nodes": {
+          "q1": {
+            "text": "Could client money be lost or sent to the wrong place in the next few hours?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o1"
+              },
+              {
+                "label": "No",
+                "next": "q2"
+              }
+            ]
+          },
+          "q2": {
+            "text": "Has personal data been sent, lost or accessed where it should not have been?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o2"
+              },
+              {
+                "label": "No",
+                "next": "q3"
+              }
+            ]
+          },
+          "q3": {
+            "text": "Do you suspect the funds or transaction may involve money laundering?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o3"
+              },
+              {
+                "label": "No",
+                "next": "q4"
+              }
+            ]
+          },
+          "q4": {
+            "text": "Are you being asked to do something dishonest or misleading?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o4"
+              },
+              {
+                "label": "No",
+                "next": "q5"
+              }
+            ]
+          },
+          "q5": {
+            "text": "Does the issue need a decision about the client's legal position or the firm's ability to act?",
+            "options": [
+              {
+                "label": "Yes",
+                "next": "o5"
+              },
+              {
+                "label": "No",
+                "next": "o6"
+              }
+            ]
+          },
+          "o1": {
+            "outcome": "Stop the payment process and alert the fee earner and accounts immediately; verify any bank details through independently sourced contact details.",
+            "tone": "escalate"
+          },
+          "o2": {
+            "outcome": "Report it at once to the data protection lead under the firm's breach procedure, with the facts of what happened. Do not try to resolve it alone.",
+            "tone": "escalate"
+          },
+          "o3": {
+            "outcome": "Make an internal report to the MLRO under the firm's procedure and say nothing to the client that could alert them.",
+            "tone": "escalate"
+          },
+          "o4": {
+            "outcome": "Decline politely and raise it with your supervisor, or with the COLP or compliance team if the request came from your supervisor.",
+            "tone": "escalate"
+          },
+          "o5": {
+            "outcome": "Record the facts and pass the issue to the supervising fee earner promptly before taking any further step.",
+            "tone": "caution"
+          },
+          "o6": {
+            "outcome": "This is likely within your role. Handle it using the firm's procedures, record what you did and report back.",
+            "tone": "ok"
+          }
+        },
+        "scenarios": [
+          {
+            "text": "A client's 'accountant' emails new bank details for a refund due today.",
+            "expected": "o1"
+          },
+          {
+            "text": "You realise you uploaded a client's passport to the wrong matter in a shared folder that the client's ex-business partner can access.",
+            "expected": "o2"
+          },
+          {
+            "text": "A buyer's funds arrive from an unconnected overseas company and she cannot explain why.",
+            "expected": "o3"
+          },
+          {
+            "text": "A new enquiry turns out to be from the opponent in an existing client's dispute.",
+            "expected": "o5"
+          },
+          {
+            "text": "A fee earner asks you to file a routine document in the matter's correspondence folder.",
+            "expected": "o6"
+          }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Case 6: \"What would you do?\"\n\nA long-standing private client, Mr Arthur Penhaligon, calls while his solicitor is on leave. He has been offered a sum to settle a dispute with his neighbour and asks Sam, whom he knows well, \"Off the record, what would you do? Should I take it?\" It is natural to want to help someone you know. But whether to accept a settlement is exactly the kind of question that needs legal advice from the fee earner, who knows the merits, the risks and the costs. Sam should explain kindly that he cannot advise, check whether the offer has a deadline, and make sure another fee earner covering the matter knows today if the solicitor will not be back in time. A deadline on an offer turns a routine message into an urgent one.\n\n### The pattern behind the cases\n\nLook back at the six cases. In none of them did the legal assistant make the final decision. In every one, the assistant was the first to notice the issue, and the quality of the outcome depended on what they did in the next few minutes: whether they disclosed or protected, acted alone or escalated, recorded or forgot. That is why these scenarios carry so much weight in the simulations and the final examination."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m20-l05-c01",
+        "competency": "compliance",
+        "difficulty": 3,
+        "format": "mcq",
+        "stem": "You have reported a suspicion about a client's funds to your firm's MLRO. The next day the client phones and asks why his transaction is taking longer than expected. What is the most appropriate response?",
+        "options": [
+          {
+            "id": "a",
+            "text": "Explain that the firm has concerns about his funds and is looking into them."
+          },
+          {
+            "id": "b",
+            "text": "Tell him there is nothing to worry about and that everything will complete this week."
+          },
+          {
+            "id": "c",
+            "text": "Take a message without commenting on the reasons for any delay, and pass it to the fee earner and MLRO for them to decide how to respond."
+          },
+          {
+            "id": "d",
+            "text": "Advise him to contact his bank to check where the funds came from."
+          }
+        ],
+        "answer": [
+          "c"
+        ],
+        "explanation": "Saying anything that discloses the suspicion or report risks tipping off, which is an offence in the regulated sector. False reassurance is misleading and may also be untrue. Suggesting he check his funds hints at the suspicion. Taking a neutral message and passing it to the fee earner and MLRO lets those responsible manage the communication."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Small firms may combine roles: the senior partner may also be the COLP, MLRO and data protection lead. Large firms have specialist risk and compliance teams with intranet reporting forms. Find out on your first day who holds each role and how to reach them out of hours."
+    },
+    {
+      "type": "flashcards",
+      "cards": [
+        "m20-f014",
+        "m20-f015",
+        "m20-f016",
+        "m20-f017"
+      ]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "In compliance dilemmas the first step is usually to protect, preserve and pass the issue to the right person promptly.",
+        "A third party's plausibility, relationship to the client or financial contribution is not client consent to disclose information.",
+        "Report money laundering suspicions to the MLRO and avoid saying anything that could amount to tipping off.",
+        "Report personal data breaches internally at once; the 72-hour window for notifying a reportable breach runs from when the firm becomes aware.",
+        "Potential conflicts are passed to the fee earner with the enquiry record; never reveal one client's affairs to another.",
+        "Never backdate or falsify records; if the usual escalation route is the problem, go to the COLP or compliance team."
+      ]
+    }
+  ]
+}

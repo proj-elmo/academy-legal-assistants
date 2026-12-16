@@ -1,0 +1,151 @@
+{
+  "id": "m09-l02",
+  "module": "m09",
+  "number": 2,
+  "title": "Where deadlines come from and how time is counted",
+  "summary": "The sources of legal deadlines, the principles in CPR 2.8 for calculating periods of time in civil proceedings, and why every critical deadline must be checked by the fee earner.",
+  "estimatedMinutes": 28,
+  "competency": "deadlines",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Clear days", "definition": "Under CPR 2.8(3), a way of counting in which the day the period begins and, where the end is defined by reference to an event, the day of that event, are not included." },
+    { "term": "Bank Holiday", "definition": "A public holiday on which banks and most courts close. Dates for England and Wales are published on gov.uk and change each year." },
+    { "term": "Court office", "definition": "The administrative office of a court where documents are filed. Practice Direction 2A sets out when court offices are closed." },
+    { "term": "Calendar month", "definition": "Under CPR 2.10, the meaning of 'month' in any judgment, order, direction or other document in civil proceedings." },
+    { "term": "Critical deadline", "definition": "A deadline whose breach could harm the client's case or rights, or expose the firm to a claim — for example a limitation date or a date in a court order." }
+  ],
+  "sources": ["cpr-part-2", "cpr-pd-2a", "gov-bank-holidays", "legislation-limitation-act-1980"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Deadlines are the backbone of legal work. Miss one and a client may lose the right to bring a claim, have their case struck out, lose a property purchase or pay a penalty. Many claims against law firms arise not from bad legal analysis but from dates that were never diarised, were diarised wrongly, or were overlooked.\n\nYour role is to **record, remind and check** — not to decide what a deadline is. Deciding which rule applies, when a period starts and whether it can be extended is a matter of legal judgement for the fee earner. But you can only support that process well if you understand where deadlines come from and the basic principles of counting time."
+    },
+    {
+      "type": "diagram",
+      "id": "m09-g02",
+      "kind": "layers",
+      "title": "Where legal deadlines come from",
+      "caption": "Deadlines on a single matter can come from several layers at once. Each layer has its own rules for counting time.",
+      "nodes": [
+        { "id": "n1", "label": "Statute", "detail": "Acts of Parliament set some fundamental time limits. The Limitation Act 1980, for example, sets the periods within which many types of claim must be started." },
+        { "id": "n2", "label": "Procedure rules", "detail": "Rules of court such as the Civil Procedure Rules (CPR), the Family Procedure Rules and tribunal procedure rules set time limits for steps in proceedings and explain how time is counted." },
+        { "id": "n3", "label": "Court orders and directions", "detail": "Judges make orders setting dates for steps in a specific case. Under CPR 2.9 these should, wherever practicable, give a calendar date and time of day." },
+        { "id": "n4", "label": "Contracts", "detail": "Agreements set dates for completion, notices, payments and options. The contract itself usually defines terms such as 'business day', and those definitions govern." },
+        { "id": "n5", "label": "Agreed and internal targets", "detail": "Dates promised to clients, agreed with the other side, or set by the firm's own procedures. They may not be legally binding but still matter to service and reputation." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Never calculate a critical deadline alone",
+      "md": "If you are asked to work out a date — or you spot one that needs diarising — prepare your calculation, show your working, and **have the fee earner check and approve it** before it is treated as final. The fee earner decides which rule applies and when the period starts. A second pair of eyes is a standard safeguard in well-run firms, not a sign of weakness."
+    },
+    {
+      "type": "text",
+      "md": "### CPR 2.8: the basic counting rules\n\nIn civil proceedings in England and Wales, **CPR 2.8** explains how to calculate any period of time for doing an act that is specified by the rules, by a practice direction, or by a judgment or order of the court.\n\nThe key principles are:\n\n- **Clear days (rule 2.8(2) and (3)).** A period expressed as a number of days is computed as clear days. That means you do **not** count the day on which the period begins, and, if the end of the period is defined by reference to an event (such as a hearing), you do **not** count the day of that event either.\n- **Short periods (rule 2.8(4)).** Where the period is **5 days or less** and includes a Saturday or Sunday, or a Bank Holiday, Christmas Day or Good Friday, that day does not count.\n- **Longer periods.** For periods of more than 5 days, weekends and holidays inside the period are counted like any other day.\n- **Court office closed (rule 2.8(5)).** If the period for doing an act at the court office ends on a day when the office is closed, the act is in time if done on the next day the court office is open.\n\nThe rule itself contains short examples. Read them on the [CPR Part 2 page](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/part02) — they are worth working through with a calendar."
+    },
+    {
+      "type": "example",
+      "title": "Worked example 1: a short period counted back from a hearing",
+      "scenario": "Hollis & Grant LLP acts for a client in county court proceedings. An application is listed to be heard on **Thursday 3 June 2027**. Assume the applicable requirement is that notice must be served **at least 3 days before the hearing**. Monday 31 May 2027 is the spring bank holiday. The fee earner, Ruth Adeyemi, asks her assistant Tomasz Wilk to prepare a draft calculation of the last date for service.",
+      "steps": [
+        { "label": "Step 1", "md": "The period is 3 days, so it is a short period. Under CPR 2.8(4), Saturdays, Sundays and Bank Holidays inside it do not count." },
+        { "label": "Step 2", "md": "The end of the period is defined by an event (the hearing), so the hearing day itself — Thursday 3 June — is not counted (rule 2.8(3)(b))." },
+        { "label": "Step 3", "md": "Count back in clear days: Wednesday 2 June (1), Tuesday 1 June (2). Monday 31 May is a Bank Holiday and Sunday 30 and Saturday 29 May are weekend days, so none of them counts. Friday 28 May is day (3)." },
+        { "label": "Step 4", "md": "The day of service is also excluded, so service must take place on the day before the three clear days: **Thursday 27 May 2027** is the last date for service." },
+        { "label": "Step 5", "md": "Tomasz writes out his working and sends it to Ruth to check, noting the Bank Holiday. Once Ruth confirms it, the date is diarised with reminders." }
+      ],
+      "takeaway": "In short periods, weekends and Bank Holidays fall away, so the deadline can be much earlier than a quick count suggests. Always show your working so the fee earner can check each step."
+    },
+    {
+      "type": "example",
+      "title": "Worked example 2: a longer period running forward",
+      "scenario": "On another matter, Ruth tells Tomasz that a step must be taken **within 14 days** of an event that she confirms took place on **Monday 8 February 2027**. (Which event starts a period, and on what date, is a legal question for the fee earner — in litigation it often depends on the rules about when documents are treated as served, covered in Module 11.)",
+      "steps": [
+        { "label": "Step 1", "md": "The period is more than 5 days, so weekends inside it count as normal days." },
+        { "label": "Step 2", "md": "The day the period begins — Monday 8 February — is not counted. Day 1 is Tuesday 9 February." },
+        { "label": "Step 3", "md": "Counting forward, day 14 is **Monday 22 February 2027**." },
+        { "label": "Step 4", "md": "Monday 22 February is a normal working day, so no adjustment is needed. Tomasz records the calculation and Ruth approves it." }
+      ],
+      "takeaway": "For longer periods, count every calendar day after the start day. Weekends only matter if the last day itself falls on a day the court office is closed."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m09-l02-c1",
+        "competency": "deadlines",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "Under CPR 2.8, when counting a period of 14 days, any Saturdays and Sundays that fall within the period are left out of the count.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "False. Rule 2.8(4) excludes Saturdays, Sundays, Bank Holidays, Christmas Day and Good Friday only where the period is 5 days or less. For a 14-day period, weekends are counted as normal days."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### When the court office is closed\n\nPractice Direction 2A explains when court offices are open. In outline, court offices are closed at weekends, on Good Friday, Christmas Day and an additional day over the Christmas period, on Bank Holidays in England and Wales, and on any other day the Lord Chancellor directs. The PD contains a table of Christmas and New Year closures because the exact dates vary from year to year. Opening hours also vary: PD 2A sets hours for the Royal Courts of Justice, and for county court hearing centres refers to the hours published on the HM Courts & Tribunals Service website.\n\nBank Holiday dates for England and Wales are published each year on [gov.uk](https://www.gov.uk/bank-holidays). Keep that page bookmarked: Bank Holidays move (Easter changes every year, and a holiday falling on a weekend is usually replaced by a substitute day)."
+    },
+    {
+      "type": "example",
+      "title": "Worked example 3: the last day falls on a closure day",
+      "scenario": "A fee earner, Marcus Bell, confirms that a document must be filed at the court office within 14 days of an event on **Friday 12 March 2027**. His assistant, Leah Morgan, is asked to draft the calculation.",
+      "steps": [
+        { "label": "Step 1", "md": "This is a period of more than 5 days, so weekends inside it count. Day 1 is Saturday 13 March; day 14 is **Friday 26 March 2027**." },
+        { "label": "Step 2", "md": "Leah checks gov.uk: Friday 26 March 2027 is Good Friday and Monday 29 March 2027 is Easter Monday. The court office is closed on both, and on the weekend between." },
+        { "label": "Step 3", "md": "Under CPR 2.8(5), an act to be done at the court office is in time if done on the next day the office is open: **Tuesday 30 March 2027**." },
+        { "label": "Step 4", "md": "Leah's note to Marcus sets out both dates, explains the reasoning, and recommends that the team works to the earlier date. Marcus decides how the deadline is recorded." }
+      ],
+      "takeaway": "Rule 2.8(5) can move the last day, but it is safest to plan to finish before the closure. Whether a step is an act 'at the court office' is for the fee earner to decide."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not plan to use the last possible day",
+      "md": "Even where the rules allow a later date, diarise a **target date** comfortably before the legal deadline. Systems fail, couriers are late and fee earners fall ill. Record the true deadline and the target date separately, and label them clearly so nobody confuses the two."
+    },
+    {
+      "type": "text",
+      "md": "### Other rules you will meet in Part 2\n\n- **CPR 2.9** — where the court imposes a time limit, the last date for compliance should, wherever practicable, be expressed as a **calendar date** and include the **time of day** by which the act must be done. If an order says 'by 4pm on 5 March', diarise the time as well as the date.\n- **CPR 2.10** — where 'month' appears in a judgment, order, direction or other document, it means a **calendar month**.\n- **CPR 2.11** — unless the rules, a practice direction or the court say otherwise, the time for doing an act may be varied by **written agreement** of the parties. The rule itself notes that some time limits cannot be varied by agreement, including certain case management dates. Whether an extension is possible or has been validly agreed is always for the fee earner; your job is to make sure any agreed change is recorded in writing on the file and the diary is updated."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Different rules, different counting",
+      "md": "CPR Part 2 applies to civil proceedings. Family proceedings, tribunals and some specialist courts have their own procedure rules, and contracts define their own terms, such as 'business day' or 'working day'. Never assume that the CPR counting method applies. Ask the fee earner which rules govern each deadline."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m09-a02",
+        "kind": "fill-blank",
+        "title": "Counting time under CPR Part 2",
+        "instructions": "Choose the correct word or phrase for each gap.",
+        "competency": "deadlines",
+        "text": "Under CPR 2.8, a period expressed as a number of days is computed as [[1]] days. The day on which the period begins is [[2]]. Where the period is [[3]] days or less, a Saturday, Sunday or Bank Holiday within it does not count. If the period for doing an act at the court office ends on a day the office is closed, the act is in time if done on the [[4]] day the office is open. Under CPR 2.10, 'month' means a [[5]] month.",
+        "blanks": [
+          { "id": "1", "options": ["clear", "working", "business"], "answer": "clear" },
+          { "id": "2", "options": ["not included", "counted as day 1", "counted only if it is a weekday"], "answer": "not included" },
+          { "id": "3", "options": ["5", "7", "10"], "answer": "5" },
+          { "id": "4", "options": ["next", "previous", "fifth"], "answer": "next" },
+          { "id": "5", "options": ["calendar", "lunar", "30-day"], "answer": "calendar" }
+        ]
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m09-f001", "m09-f002", "m09-f003", "m09-f004", "m09-f005", "m09-f006"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Deadlines come from statute, procedure rules, court orders, contracts and agreed or internal targets — often several at once.",
+        "In civil proceedings, CPR 2.8 counts periods in clear days: the start day and any end event day are excluded.",
+        "For periods of 5 days or less, weekends, Bank Holidays, Christmas Day and Good Friday do not count.",
+        "If the last day for an act at the court office falls on a closure day, CPR 2.8(5) allows the act on the next open day — but plan to finish earlier.",
+        "Other rule sets and contracts count time differently; always ask which rules apply.",
+        "Show your working and have every critical deadline checked and approved by the fee earner."
+      ]
+    }
+  ]
+}

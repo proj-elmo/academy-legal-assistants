@@ -1,0 +1,143 @@
+{
+  "id": "m18-l05",
+  "module": "m18",
+  "number": 5,
+  "title": "Phishing, CEO fraud and payment diversion",
+  "summary": "Spot the signs of phishing and impersonation, stop payment diversion fraud by verifying bank details on a known number, and report suspicious messages the right way.",
+  "estimatedMinutes": 27,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Spoofing", "definition": "Disguising an email so it appears to come from someone else, for example by using a lookalike domain such as harrow-legal.co.uk instead of harrowlegal.co.uk." },
+    { "term": "Business email compromise", "definition": "A criminal gains access to, or convincingly imitates, a genuine business email account and uses it to request payments or information." },
+    { "term": "Friday afternoon fraud", "definition": "Payment diversion targeting property completions, which often take place on Fridays when staff are busy and funds move in large amounts." },
+    { "term": "Known number", "definition": "A telephone number obtained independently of the message being checked, such as from the original client care documents or the firm's verified records, never from the suspicious email itself." }
+  ],
+  "sources": ["ncsc-phishing", "ncsc-suspicious-email-actions", "gov-report-phishing", "sra-cybersecurity-advice"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Law firms move large sums of client money and hold valuable information, so they are targeted constantly. The SRA has reported that email modification fraud, where criminals intercept or imitate emails to change payment details, is the most common type of cyber incident reported to it. Conveyancing is the classic target, but the SRA notes attacks on litigation, probate and other work too.\n\nMost attacks do not rely on clever technology. They rely on **people**: a busy assistant who clicks a link, approves a payment or changes bank details because the email looks routine. This lesson teaches you to slow down at exactly the right moments."
+    },
+    {
+      "type": "text",
+      "md": "### What phishing looks like\n\nPhishing is a message designed to make you click a link, open an attachment, enter your password or send money. The NCSC highlights the levers fraudsters pull:\n\n- **Authority**: the message claims to come from a partner, a bank, HMRC, the court or the IT team.\n- **Urgency**: \"within the hour\", \"before completion\", \"your account will be suspended\".\n- **Emotion**: fear, curiosity, or a wish to be helpful.\n- **Scarcity or secrecy**: \"don't discuss this with anyone yet\".\n- **Current events**: messages themed on tax deadlines, deliveries or news stories.\n\nPractical signs to check include a sender address that does not match the display name or uses a **lookalike domain**; links whose real destination (hover over them without clicking) is not what the text says; **unexpected attachments**, especially ones that ask you to enable content or log in to view; a change in tone or signature; and any **request to change bank details** or make an unusual payment. A message can pass every visual check and still be fraudulent, because it may come from a genuine account that has been compromised. That is why the response to any payment instruction is verification, not inspection."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a07",
+        "kind": "spot-error",
+        "title": "Spot the phishing signs",
+        "instructions": "This email arrived in a conveyancing assistant's inbox. Click every segment that contains a warning sign.",
+        "competency": "infosec",
+        "document": { "heading": "RE: Completion Friday - 14 Larch Avenue", "meta": "Received Friday 13:52. Your file records the seller's solicitors' email domain as harrowlegal.co.uk." },
+        "segments": [
+          { "text": "Hi Amira," },
+          { "text": "Following our call earlier this week, I attach the updated completion statement for 14 Larch Avenue." },
+          { "text": "From: Sarah Whitlock <sarah.whitlock@harrow-legal.co.uk>", "error": { "fix": "Check the full address against the domain held on the file: harrowlegal.co.uk", "why": "A lookalike domain with an added hyphen is a classic spoofing technique." } },
+          { "text": "Please note that our client account is currently under audit, so funds must be sent to our new account below instead of the details in our letter of 12 March.", "error": { "fix": "Treat any change of bank details by email as suspicious and verify by phone on a known number", "why": "Firms almost never change client account details mid-transaction, and a plausible excuse is a hallmark of payment diversion fraud." } },
+          { "text": "Sort code: 20-45-77  Account: 83019264  Account name: HL Client Services" },
+          { "text": "It is essential that funds are received by 2pm today or completion will fail and your client will be liable for the costs.", "error": { "fix": "Pause: genuine solicitors expect funds to be verified before they are sent", "why": "Artificial urgency and threats are designed to stop you following verification procedures." } },
+          { "text": "Please do not call the office as our phone lines are being upgraded today; reply to this email only.", "error": { "fix": "Call the firm on the number held on the file or from an independent source regardless", "why": "Discouraging a phone call is a strong sign the sender wants to stop you verifying." } },
+          { "text": "Kind regards," },
+          { "text": "Sarah Whitlock, Senior Conveyancer" },
+          { "text": "Mobile: 07700 900461 (please use this number if you need me)", "error": { "fix": "Use only the number held on the file from the start of the transaction", "why": "A number supplied in the suspicious email will be answered by the fraudster." } },
+          { "text": "Attachment: Completion_Statement_Final.pdf.html", "error": { "fix": "Do not open; report the email", "why": "A double extension disguises a web page, typically a fake login page designed to steal your credentials." } },
+          { "text": "This email and any attachments are confidential and intended solely for the addressee." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Payment diversion and Friday afternoon fraud\n\nIn **payment diversion fraud**, a criminal tells someone that bank details have changed so that money goes to the criminal's account. It can target the firm (a fake email from the other side's solicitors, a supplier or a client giving new details for a refund or sale proceeds) or the firm's clients (a fake email apparently from the firm telling a buyer where to send the deposit). It is often called **Friday afternoon fraud** because many property completions happen on Fridays, when large sums move and everyone is under time pressure.\n\nThe criminal frequently has access to a genuine email account and has been reading the correspondence for weeks, so the fake message may quote the right names, addresses and amounts. The defence is a firm rule applied every single time: **bank details received or changed by email are never acted on until verified by telephone, on a number known to be genuine, with someone you can identify.** A known number is one you obtained independently: from the client care documents at the start of the matter, the firm's verified records or the other firm's official website, never from the email you are checking."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g04",
+      "kind": "flow",
+      "title": "Verifying bank details before any payment",
+      "caption": "Click each step. Verification is done by the firm's authorised staff under its own procedure; your role is to trigger it and never to skip it.",
+      "nodes": [
+        { "id": "n1", "label": "Details received or changed", "detail": "Any bank details arriving by email, or any message saying details have changed, are treated as unverified." },
+        { "id": "n2", "label": "Stop: no payment", "detail": "Do not set up the payee or pass the details to accounts as confirmed. Tell the fee earner." },
+        { "id": "n3", "label": "Find a known number", "detail": "Use a number from the original client care documents, the file opened at the start of the matter or an independent official source, never from the email." },
+        { "id": "n4", "label": "Call and confirm", "detail": "Speak to the person you know, read back the details from your side and ask them to confirm, rather than asking them to read the details to you." },
+        { "id": "n5", "label": "Record verification", "detail": "Record who verified the details, when, how and on which number, as the firm's procedure requires." },
+        { "id": "n6", "label": "Authorised payment", "detail": "Payment is approved and made by authorised staff only. Any doubt at any stage goes back to the fee earner and the COLP or COFA." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Confirmation of Payee is not verification",
+      "md": "Banks' Confirmation of Payee checks whether an account name matches. The SRA has warned firms not to rely on it alone: fraudsters can open accounts in plausible names, and a no-match result is easily explained away. Telephone verification on a known number is still required."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the client who changed her account",
+      "scenario": "Amira Haddad is a conveyancing assistant at Linton Grove Solicitors. On Thursday afternoon an email arrives from the seller client, Mrs Joan Baptiste, saying: \"Please send my sale proceeds to my new Nationwide account instead, details below, as my old account has been closed.\" The email comes from Mrs Baptiste's usual address and mentions the correct property.",
+      "steps": [
+        { "label": "Step 1: pause", "md": "The email comes from the right address, but that proves nothing: Mrs Baptiste's account may have been hacked. Amira does not update the payee details." },
+        { "label": "Step 2: tell the fee earner", "md": "She forwards the email to the supervising conveyancer, Graham Fischer, flagged as a change of bank details." },
+        { "label": "Step 3: verify", "md": "Under the firm's procedure, Graham asks Amira to call Mrs Baptiste on the landline taken from the client care form at the start of the matter. Mrs Baptiste is shocked: she sent no such email." },
+        { "label": "Step 4: escalate", "md": "Graham informs the COLP and the IT team, and the firm warns Mrs Baptiste that her email account appears compromised. The privacy team assesses whether personal data has been exposed." }
+      ],
+      "takeaway": "A message from a genuine address can still be fraudulent. Verification on a known number is what protects the client, not how convincing the email looks."
+    },
+    {
+      "type": "text",
+      "md": "### CEO fraud\n\nIn **CEO fraud** (also called whaling or authority fraud), the criminal impersonates a senior person: \"Hi, it's Catherine. I'm in a meeting and can't talk. I need you to arrange an urgent transfer for a confidential acquisition. Don't mention it to the rest of the team yet.\" Variants ask for gift cards, client lists, staff payroll data or the firm's bank login details.\n\nThe signs are the same as any phishing: authority, urgency, secrecy and a request to bypass normal procedures. A genuine partner will understand if you follow the payment procedure, and every firm would rather you verified a real request than paid a fake one. Call the person on their known extension or mobile, or ask your supervisor, before doing anything."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l05-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "Which of the following are reliable ways of verifying a change of bank details received by email? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Calling the number in the signature of the email that gave the new details" },
+          { "id": "b", "text": "Calling the client on the number recorded on the client care documents at the start of the matter" },
+          { "id": "c", "text": "Replying to the email to ask the sender to confirm the details are correct" },
+          { "id": "d", "text": "Calling the other firm on the number listed on its official website and asking for the named fee earner" },
+          { "id": "e", "text": "Relying on a positive Confirmation of Payee match" }
+        ],
+        "answer": ["b", "d"],
+        "explanation": "Verification must use a channel independent of the suspicious message: a number held from the start of the matter or obtained from an official source. Numbers in the email and replies to it reach the fraudster, and Confirmation of Payee alone is not enough."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Reporting suspicious messages\n\nAt work, report suspicious emails through your **firm's process**, often a report button in the email client or a forward to the IT or security mailbox. Do not reply, do not click, and do not forward the email to colleagues to ask whether it looks odd, which spreads the risk. The NCSC's Suspicious Email Reporting Service accepts suspicious emails forwarded to **report@phishing.gov.uk**, and suspicious text messages can be forwarded free to **7726**; follow your firm's policy on whether staff should also use these for work emails.\n\nIf you **have** clicked a link, opened an attachment or entered your password, tell IT **immediately**. The NCSC is clear that people should not be blamed for being caught out, and fast reporting lets IT contain the problem. If money may have been lost, the firm will contact its bank immediately and report to Report Fraud (the national fraud and cyber crime reporting service that replaced Action Fraud), and the COLP or COFA will consider reports to the SRA."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate immediately",
+      "md": "Any change of bank details by email, any unusual payment request from a senior person, any message discouraging you from calling, and any situation in which you may have clicked, entered credentials or sent money. Tell your fee earner and IT at once, and the COLP or COFA if client money is involved. Minutes matter when funds are being moved."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Firms differ in who may verify and authorise payments, whether two people must sign off a change of bank details, and whether client care letters include a warning that the firm will never change its bank details by email. Learn your firm's payment and verification procedure before you are involved in a completion."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f017", "m18-f018", "m18-f019", "m18-f020"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Phishing exploits authority, urgency, emotion and secrecy; check sender domains, hover over links and distrust unexpected attachments.",
+        "A message from a genuine address can still be fraudulent if the account has been compromised.",
+        "Never act on bank details received or changed by email until they have been verified by phone on a known number, under the firm's procedure.",
+        "Confirmation of Payee is helpful but is not a substitute for telephone verification.",
+        "CEO fraud relies on pressure to bypass procedure; verify with the person on a known number or ask your supervisor.",
+        "Report suspicious messages through the firm's route, and report any click, credential entry or payment immediately."
+      ]
+    }
+  ]
+}

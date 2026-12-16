@@ -1,0 +1,135 @@
+{
+  "id": "m12-l03",
+  "module": "m12",
+  "number": 3,
+  "title": "Supporting due diligence",
+  "summary": "Organise due diligence requests, data rooms, indexes and issues lists so the deal team can find, review and report on the target quickly.",
+  "estimatedMinutes": 25,
+  "competency": "matters",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Due diligence", "definition": "The buyer's investigation of the target's legal, financial, tax and commercial position before committing to buy." },
+    { "term": "Due diligence questionnaire (DDQ)", "definition": "A structured list of questions and document requests sent to the seller, also called a request list or information request." },
+    { "term": "Virtual data room (VDR)", "definition": "A secure online repository where the seller makes documents available to the buyer's advisers." },
+    { "term": "Issues list", "definition": "A running log of points found in due diligence, with references, owners and status." },
+    { "term": "Due diligence report", "definition": "The report to the buyer client summarising the findings, often focusing on material issues (a red flag report)." }
+  ],
+  "sources": ["sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In a share purchase the buyer inherits everything inside the target company. **Due diligence** is how the buyer finds out what that is before it signs. Lawyers review the legal position (constitution, contracts, employees, property, intellectual property, disputes, regulatory matters), while accountants and tax advisers usually review the financial and tax position.\n\nDue diligence generates a huge volume of material: hundreds or thousands of documents, multiple rounds of questions and answers, and findings from several specialist teams. The assistant's job is to make that material **organised, traceable and current**, so that the solicitors spend their time analysing rather than searching.\n\n### Why it matters\n\nDue diligence feeds directly into the deal documents. A problem found in due diligence might lead to a price reduction, a specific indemnity in the SPA, a new condition, a requirement for the seller to fix the problem before completion, or in extreme cases a decision not to proceed. If a finding is lost or recorded inaccurately, the buyer may sign without the protection it needed."
+    },
+    {
+      "type": "diagram",
+      "id": "m12-g03",
+      "kind": "cycle",
+      "title": "The due diligence request cycle",
+      "caption": "Due diligence runs in rounds. Click each stage to see the assistant's role.",
+      "nodes": [
+        { "id": "n1", "label": "Issue questionnaire", "detail": "The buyer's solicitors send a DDQ or request list. You check it is the latest version and log the date sent." },
+        { "id": "n2", "label": "Seller uploads documents", "detail": "The seller populates the data room and gives written replies. You monitor new uploads and update the tracker." },
+        { "id": "n3", "label": "Index and allocate", "detail": "Documents are indexed and allocated to reviewers by topic, such as employment, property or commercial contracts." },
+        { "id": "n4", "label": "Review and log issues", "detail": "Reviewers record findings. You keep the issues list consistent, with references to data room numbers." },
+        { "id": "n5", "label": "Follow-up requests", "detail": "Gaps and new questions become supplemental requests, which start the next round." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### The questionnaire and request tracker\n\nThe buyer's solicitors usually send a **due diligence questionnaire (DDQ)** or **request list** organised by topic, for example: corporate, financial, commercial contracts, employees and pensions, property, IP and IT, data protection, litigation and regulatory. Each request has a number, such as 4.3 for the third request in section 4.\n\nThe seller replies by answering questions in writing and uploading documents. You may be asked to keep a **request tracker** showing, for each request: number, description, date requested, response received (yes, partial or no), data room reference, reviewer, and any follow-up. A good tracker lets the partner see at a glance which areas are complete and which are waiting on the seller.\n\n### Data rooms and indexing\n\nMost deals now use a **virtual data room (VDR)**: a secure online platform where documents are uploaded into a numbered folder structure, often mirroring the DDQ. Each document receives an index number, such as 6.2.4. Access is controlled by user, and the platform records who viewed or downloaded what.\n\nYour tasks may include:\n\n- requesting access for team members and removing it when they leave the deal;\n- monitoring new uploads, which many platforms flag by notification, and logging them;\n- downloading the **data room index** at regular intervals, because the index is often attached to the disclosure letter at the end of the deal, and the team needs to know exactly what was in the data room at a given date;\n- checking that documents are complete (all pages, all schedules, signed copies rather than drafts) and flagging gaps."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Confidentiality in the data room",
+      "md": "Data room contents are highly confidential and usually covered by the NDA. Do not download material to personal devices, forward data room documents outside the deal team, or share log-in details. Data room platforms log activity, and a breach can damage the client relationship and the firm's position under the NDA."
+    },
+    {
+      "type": "text",
+      "md": "### The issues list\n\nAs reviewers work through the documents they record findings on a shared **issues list**. A well-run issues list has consistent columns, for example: **reference number, topic, description of the issue, source (data room reference), reviewer, severity, proposed treatment and status**.\n\nTypical findings include a customer contract that can be terminated on a change of control, a missing signed copy of a key lease, an employee with an unusually long notice period, or a dispute the seller has not mentioned. Severity is often graded (for example red, amber, green) by the reviewing solicitor, not by the assistant.\n\nThe assistant keeps the list tidy: correcting references, merging duplicates (with the reviewers' agreement), ensuring every issue has an owner and a status, and circulating the latest version with a clear version number and date.\n\n### The due diligence report\n\nFindings are reported to the client in a **due diligence report**. Many buyers prefer a shorter **red flag** or exceptions-only report focused on material issues. Assistants commonly help by preparing schedules (for example, a schedule of material contracts with their change of control and termination provisions), cross-referencing every statement to the data room, and proofreading the final version."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a change of control clause turns up late",
+      "scenario": "On the Kestrel Packaging deal, the seller uploads 40 new documents to folder 7 (Commercial contracts) late on Thursday. While logging them you notice that one, a supply agreement with Norland Retail plc, has a heading in the index that reads \"Termination on change of control\". Kestrel's turnover analysis shows Norland is its third-largest customer.",
+      "steps": [
+        { "label": "Step 1", "md": "Log all 40 uploads in the tracker with their data room numbers and allocate them according to the review plan." },
+        { "label": "Step 2", "md": "Do not interpret the clause. Instead, send Aisha Bello (the trainee reviewing commercial contracts) and Tom Okafor a short email: \"New upload 7.4.12, Norland Retail supply agreement, index heading refers to termination on change of control. Norland is shown as the third-largest customer in 2.1.3. Flagging so it can be prioritised.\"" },
+        { "label": "Step 3", "md": "When Aisha adds the issue to the issues list, check that the data room reference and document date are recorded correctly." },
+        { "label": "Step 4", "md": "Add a note to the conditions checklist draft that a further customer consent may be needed, marked \"for Tom to confirm\"." }
+      ],
+      "takeaway": "Your value is speed and accuracy: you spotted and routed a potentially material document quickly, with precise references, without stepping into legal analysis."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m12-l03-c01",
+        "competency": "matters",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "Which of the following are appropriate tasks for a legal assistant supporting due diligence? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Downloading and saving the data room index at agreed intervals" },
+          { "id": "b", "text": "Deciding whether an issue should be rated red or amber" },
+          { "id": "c", "text": "Checking that uploaded contracts are signed copies with all schedules" },
+          { "id": "d", "text": "Keeping the request tracker up to date with responses received" },
+          { "id": "e", "text": "Telling the client that a finding is not a concern" }
+        ],
+        "answer": ["a", "c", "d"],
+        "explanation": "Saving the index, checking completeness and maintaining the tracker are administrative and organisational tasks. Rating the severity of an issue and telling the client whether a finding matters are judgements about legal risk, which belong to the solicitors."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m12-a03",
+        "kind": "spot-error",
+        "title": "Proofread the issues list extract",
+        "instructions": "This extract from the Kestrel Packaging issues list was circulated as version 6. Click every entry that contains an error. The data room index shows: 7.4.12 is the Norland Retail supply agreement dated 3 May 2022; 5.1.2 is the Unit 4 lease; 8.2.1 is the employment contract of the operations director, Rhys Morgan.",
+        "competency": "documents",
+        "document": { "heading": "Kestrel Packaging Ltd: legal due diligence issues list", "meta": "Version 6, circulated 14 February. Prepared for Brightwater Foods Ltd. Privileged and confidential." },
+        "segments": [
+          { "text": "Issue 1. Topic: Commercial contracts." },
+          { "text": "Norland Retail supply agreement dated 3 May 2022 may be terminated by Norland on a change of control of Kestrel." },
+          { "text": "Source: data room 7.4.21.", "error": { "fix": "Source: data room 7.4.12.", "why": "The reference digits have been transposed. The Norland agreement is at 7.4.12." } },
+          { "text": "Reviewer: Aisha Bello. Status: open." },
+          { "text": "Issue 2. Topic: Property." },
+          { "text": "Only an unsigned draft of the Unit 4 lease has been provided.", "error": { "fix": "Add the data room reference: source 5.1.2.", "why": "Every issue must cite its source so the reviewer and client can check it. This entry has no reference." } },
+          { "text": "Reviewer: Fatima Hussain. Status: follow-up request 5.3 sent." },
+          { "text": "Issue 3. Topic: Employment." },
+          { "text": "The operations director, Rhys Morgan, has a 12-month notice period." },
+          { "text": "Source: data room 8.2.1." },
+          { "text": "Reviewer: none. Status: open.", "error": { "fix": "Reviewer: name the allocated reviewer (check the review plan).", "why": "Every issue needs an owner, or it will not be followed up." } },
+          { "text": "Issue 4. Topic: Commercial contracts." },
+          { "text": "Norland Retail supply agreement may be terminated on change of control. Source: 7.4.12.", "error": { "fix": "Merge with issue 1, with the reviewers' agreement.", "why": "This is a duplicate of issue 1. Duplicates create confusion about status and owner." } },
+          { "text": "Reviewer: Tom Okafor. Status: open." },
+          { "text": "Next version will be circulated after the reviewers' call on Monday." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### From due diligence to disclosure\n\nDue diligence and disclosure are two sides of the same exercise. The seller's solicitors use the data room as the basis of the **disclosure bundle**, and the disclosure letter often states that everything in the data room at a certain date is treated as disclosed (a **general disclosure**), alongside **specific disclosures** against individual warranties. Buyers' solicitors frequently resist general disclosure of the whole data room, and the extent of it is a point for negotiation between the solicitors.\n\nFor the assistant this has a practical consequence: the team must be able to prove **exactly** what was in the data room and when. That is why you save dated copies of the index, keep a record of the closing date for uploads agreed between the solicitors, and may be asked to arrange for the data room to be archived to a secure electronic copy at completion for both sides.\n\n### Keeping due diligence under control\n\nA few habits prevent most problems:\n\n- **One master tracker and one master issues list**, with any working copies clearly marked as such.\n- **Consistent referencing**: always cite the data room number, not just the document title, because several documents can share a title.\n- **Dated versions**: put the version number and date in the file name and header of every list you circulate.\n- **Clear allocation**: every topic and every new upload has a named reviewer.\n- **A gaps list**: requests not yet answered, ready to become the next supplemental request list.\n\nIf you notice something odd, such as documents that appear to relate to a different company, personal data that seems excessive for the purpose, or material that looks privileged, stop and tell the fee earner before doing anything further with it."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms use different tools",
+      "md": "Some firms run due diligence entirely within the data room platform's question-and-answer module; others use spreadsheets, a matter collaboration site or specialist review software that can extract clauses from contracts. The principles of consistent referencing, a single current version and a clear owner for every item apply whatever the tool."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m12-f013", "m12-f014"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Due diligence lets the buyer discover what it is taking on; findings can change the price, the SPA or the decision to proceed.",
+        "Track every request: number, date, response, data room reference, reviewer and follow-up.",
+        "Monitor the data room, keep dated copies of the index and check documents are complete and signed.",
+        "Keep the issues list accurate and versioned, with a source reference and an owner for every item.",
+        "Flag potentially material documents quickly with precise references; leave risk assessment to the solicitors."
+      ]
+    }
+  ]
+}

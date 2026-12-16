@@ -1,0 +1,128 @@
+{
+  "id": "m19-l02",
+  "module": "m19",
+  "number": 2,
+  "title": "Communicating well when you are not in the room",
+  "summary": "Choose the right channel for each message, write status updates and handovers that work asynchronously, and handle time zones and video calls professionally.",
+  "estimatedMinutes": 25,
+  "competency": "communication",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Synchronous communication", "definition": "Communication in which both people take part at the same time, such as a phone or video call." },
+    { "term": "Asynchronous communication", "definition": "Communication that the other person reads and answers when they are able, such as email, task comments or a shared tracker." },
+    { "term": "Status update", "definition": "A short, structured message telling people what is done, what is in progress, what is blocked and what happens next." },
+    { "term": "Handover note", "definition": "A written summary that allows a colleague to continue your work without needing to speak to you." }
+  ],
+  "sources": ["sra-effective-supervision", "sra-code-solicitors", "ncsc-home-working"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Module 5 covered the basics of professional email and telephone etiquette. This lesson builds on it for remote teams, where almost every interaction is written or on screen. In a distributed team you cannot rely on overhearing, catching someone at the kettle or reading body language. Good remote communicators make up for that by being **deliberate**: they choose the channel on purpose, they write messages that stand on their own, and they keep people informed before anyone has to ask.\n\nThe two most common remote communication failures are opposite problems. One is **silence**: the fee earner has no idea whether a task has been started, and starts chasing. The other is **noise**: a stream of half-formed chat messages, each interrupting someone's concentration and none of them complete enough to act on. The skills in this lesson aim for the middle ground: fewer, better messages."
+    },
+    {
+      "type": "text",
+      "md": "### Choosing the channel\n\nAsk two questions about any message: **how urgent is it**, and **how complex or sensitive is it?**\n\n- **Email or the matter record** is right for anything detailed, anything that must sit on the client file, anything going outside the firm and anything someone will need to find again. Email is asynchronous: do not use it for something that needs an answer in ten minutes.\n- **Chat or instant messaging** (for example Microsoft Teams or Slack, if your firm uses them) is right for quick internal coordination: \"Are you free for five minutes?\", \"The courier has collected the deeds.\" Chat is fast but informal, easily lost and, depending on the firm's set-up, may not be saved to the matter. If a chat exchange contains an instruction or a decision, record it on the file.\n- **A call or video call** is right when something is urgent *and* complicated, when tone matters (a mistake, a difficult client, a sensitive personal matter) or when a chat thread has gone back and forth more than two or three times without resolving.\n- **Task comments** in the practice management system or task board are right for progress notes that belong with a specific task."
+    },
+    {
+      "type": "diagram",
+      "id": "m19-g02",
+      "kind": "matrix",
+      "title": "Choosing a channel: urgency against complexity",
+      "caption": "Plot the message, then pick the channel. If a message is urgent and complex, talk first and confirm in writing afterwards.",
+      "axes": { "x": ["Less urgent", "More urgent"], "y": ["Simple or routine", "Complex or sensitive"] },
+      "nodes": [
+        { "id": "n1", "label": "Email or matter record", "group": "q1", "detail": "Detailed or sensitive but not needed this minute: a summary of documents received, a query about scope, a draft for review. Easy to find later and can be saved to the file." },
+        { "id": "n2", "label": "Call, then confirm", "group": "q2", "detail": "Urgent and complex or sensitive: a mistake that needs containing, a deadline at risk, a distressed client. Speak first, then confirm the outcome in writing on the matter." },
+        { "id": "n3", "label": "Task comment or tracker", "group": "q3", "detail": "Routine progress that nobody needs to act on immediately: 'Index updated', 'Searches ordered'. Keeps the record with the task without interrupting anyone." },
+        { "id": "n4", "label": "Chat message", "group": "q4", "detail": "Quick, simple and time-sensitive internal coordination: 'Client is in reception for you', 'Are you free at 11:00?'. Record any instruction or decision on the file." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Chat is not a filing system",
+      "md": "A common mistake is to receive a clear instruction in a chat message, act on it, and never record it anywhere else. Weeks later, nobody can show who asked for what. If a chat contains an instruction, a decision, a client's information or anything you would want on the file, copy it into the matter record or confirm it by email. Never paste client documents or sensitive personal data into a chat tool unless your firm has approved that use. Remote security is covered fully in Module 18."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m19-a02",
+        "kind": "classify",
+        "title": "Which channel?",
+        "instructions": "Sort each message into the most suitable channel.",
+        "competency": "communication",
+        "categories": ["Email or matter record", "Chat message", "Phone or video call"],
+        "items": [
+          { "text": "Letting a fee earner know that their 14:00 client has arrived early and is waiting in the video lobby", "category": "Chat message", "why": "Quick, simple and needs to be seen now. Nothing here needs to go on the file." },
+          { "text": "Summarising the 40 documents the client has uploaded and listing the six still missing", "category": "Email or matter record", "why": "Detailed, needs to be kept on the matter and read carefully. Not urgent enough to interrupt anyone." },
+          { "text": "Telling the supervising solicitor that you have just emailed a draft to the wrong client", "category": "Phone or video call", "why": "Urgent and serious. Speak at once so containment can start; confirm the facts in writing afterwards." },
+          { "text": "Asking which of two meeting rooms to book for Friday", "category": "Chat message", "why": "A simple, low-risk internal question that needs a quick answer." },
+          { "text": "Confirming to a fee earner the instruction they gave you during this morning's team call", "category": "Email or matter record", "why": "A confirmation is a record. It belongs where it can be found against the matter." },
+          { "text": "Raising that a completion on Friday cannot happen because the lender's funds have not been requested, and you have only just noticed", "category": "Phone or video call", "why": "Urgent, consequential and needs a decision. Talk now, then record what was agreed." },
+          { "text": "Sending the weekly status update on all your open tasks for one fee earner", "category": "Email or matter record", "why": "A structured written summary is easy to scan and keep. Some firms use a shared tracker instead." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Status updates that prevent chasing\n\nWhen you are not visible, people cannot see progress. A short status update, sent before anyone has to ask, builds trust faster than anything else. A reliable structure is:\n\n- **Done**: what has been completed since the last update.\n- **In progress**: what you are working on and when it will be ready.\n- **Waiting or blocked**: what you cannot finish and who or what you are waiting for.\n- **Risks**: anything that may affect a deadline, flagged early.\n\nKeep each line to one sentence and always include matter references. Agree a rhythm with each fee earner: some like an end-of-day note, others a Monday plan and Friday wrap-up. The SRA's effective supervision guidance mentions, as good practice some firms use, supervisees sharing an up-to-date to-do list at the end of each day and having a quick daily discussion about what they are working on, when it is due and who is reviewing it."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: an end-of-day update",
+      "scenario": "**Marcus Hale** supports partner **Ruth Adeyemi** in a private client team, working from home. At 17:15 he sends this update by email.",
+      "steps": [
+        { "label": "Done", "md": "\"ADE/3310-2 Whitcombe estate: asset schedule updated with the three bank valuations received today and saved as v4.\"" },
+        { "label": "In progress", "md": "\"ADE/3297-1 Nakamura will: engrossment being prepared, with you by 11:00 tomorrow for checking.\"" },
+        { "label": "Waiting", "md": "\"ADE/3310-2: still waiting for the building society valuation. Chased by phone today; they promised it by Thursday.\"" },
+        { "label": "Risk", "md": "\"ADE/3315-1 Fairbairn LPA: the attorney has not returned the signed form, and the signing meeting is on Monday. Would you like me to call her tomorrow morning?\"" }
+      ],
+      "takeaway": "Ruth can read this in thirty seconds, knows exactly where every task stands and can make the one decision she is asked for. Marcus has also created a record of his day's work."
+    },
+    {
+      "type": "text",
+      "md": "### Handovers\n\nRemote teams hand work over constantly: at the end of a day, before leave, when you are off sick or when a task moves to a colleague in another office. A handover must work **without a conversation**, because the person picking it up may be reading it when you are unavailable. A good handover note includes, for each matter:\n\n- the client name and matter reference;\n- what is outstanding and the next step;\n- any deadline, with its source;\n- where the relevant documents are saved (a precise folder path or document number, not \"on the system\");\n- who is waiting for what, and what has been promised to them;\n- anything sensitive, such as a vulnerable client or a strained relationship with the other side.\n\nCopy the supervising fee earner, so they know who is now dealing with their work."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m19-l02-c1",
+        "competency": "communication",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "True or false: if a fee earner gives you an instruction in a chat message, the chat message itself is always a sufficient record of that instruction.",
+        "options": [ { "id": "t", "text": "True" }, { "id": "f", "text": "False" } ],
+        "answer": ["f"],
+        "explanation": "False. Chat messages are easily lost and may not be saved to the matter, depending on how the firm's systems are set up. Record instructions and decisions on the matter file or confirm them by email so they can be found later."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Time zones and asynchronous working\n\nIf you support a fee earner travelling abroad, a colleague in another office, or overseas clients, time zones matter. State times with the zone (\"by 16:00 UK time\") and check the clocks: the UK moves between GMT and BST, and other countries change on different dates or not at all. When there is little overlap in working hours, plan the handoff: send your questions at the end of your day so the answers are waiting at the start of the next. Write messages that can be acted on without a reply wherever possible."
+    },
+    {
+      "type": "text",
+      "md": "### Video etiquette\n\nVideo calls are where clients and colleagues see you, so treat them as you would an office meeting. Join a minute or two early and test your audio. Use a neutral or blurred background and make sure nothing confidential is visible behind you or on a shared screen. Before sharing your screen, close unrelated emails and documents, and share a single window rather than the whole desktop. Mute when not speaking in larger meetings. If you are taking a note, say so. Make sure no one else in your home can overhear a confidential discussion; if they can, move or use headphones."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Make every message self-contained",
+      "md": "Write as if the reader has no context, because often they do not. Lead with the matter reference and the point (\"MOR/0718-2: lender's report is ready for your signature\") and put the detail underneath. Avoid messages that just say \"Hi, have you got a minute?\" and then wait. Say what you need in the first message so the other person can answer when they are free."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m19-f005", "m19-f006", "m19-f007", "m19-f008"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Choose the channel by urgency and complexity: email for detail and records, chat for quick coordination, calls for urgent or sensitive issues, task comments for routine progress.",
+        "Record any instruction or decision received by chat on the matter or by email.",
+        "Send structured status updates (done, in progress, waiting, risks) before people need to chase.",
+        "Write handover notes that work without a conversation, with matter references, deadlines, locations and promises made.",
+        "State time zones, plan for limited overlap and follow sound video etiquette, including protecting confidential information on screen and in the room."
+      ]
+    }
+  ]
+}

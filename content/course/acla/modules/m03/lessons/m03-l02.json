@@ -1,0 +1,135 @@
+{
+  "id": "m03-l02",
+  "module": "m03",
+  "number": 2,
+  "title": "Parties and legal relationships",
+  "summary": "The correct names for the parties to claims, applications, appeals and tribunal cases, and for the people in common legal relationships, and how to use them consistently in correspondence.",
+  "estimatedMinutes": 25,
+  "competency": "terminology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Claimant", "definition": "The party who brings a civil claim." },
+    { "term": "Defendant", "definition": "The party against whom a civil claim (or a criminal prosecution) is brought." },
+    { "term": "Applicant", "definition": "The party who makes an application to a court or tribunal." },
+    { "term": "Appellant", "definition": "The party who appeals against a decision." },
+    { "term": "Agent", "definition": "A person authorised to act on behalf of another, the principal." },
+    { "term": "Trustee", "definition": "A person who holds property on trust for beneficiaries." },
+    { "term": "Personal representative", "definition": "An executor or administrator dealing with a deceased person's estate." },
+    { "term": "Deponent", "definition": "The person who makes an affidavit." }
+  ],
+  "sources": ["cpr", "cpr-glossary", "gov-employment-tribunal", "sra-jargon-buster"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal documents are built around **parties**: the people and organisations whose rights and obligations are in issue. Every role has a precise name, and the name changes with the type of proceedings or relationship. Calling the wrong person the \"respondent\" on a court form, or describing a tenant as a \"licensee\" in a letter, is not just untidy. It can misdescribe the legal relationship and must be corrected before anything is filed or sent.\n\nThis lesson works through the parties you will meet most often, first in disputes, then in everyday legal relationships."
+    },
+    {
+      "type": "text",
+      "md": "### Parties in civil claims\n\n- **Claimant**: the person or organisation that starts a civil claim. Before the Civil Procedure Rules came into force in April 1999 this party was called the **plaintiff**; you will still see the old word in older cases and in other common law countries, but it should not appear in a current court document in England and Wales.\n- **Defendant**: the party against whom the claim is brought. In criminal cases the defendant is the person accused, and the case is brought by the **prosecution** (in most cases the Crown Prosecution Service).\n- Where there are several claimants or defendants they are numbered: **First Defendant**, **Second Defendant** and so on, in the order shown in the title of the proceedings.\n- A defendant who brings its own claim against the claimant makes a **counterclaim**. A claim against someone who is not yet a party, such as a claim for a contribution, is an **additional claim** under CPR Part 20, and that person becomes a **third party**.\n- A person who acts without a solicitor or barrister is a **litigant in person**."
+    },
+    {
+      "type": "text",
+      "md": "### Applications, appeals and tribunals\n\n- **Applicant / respondent**: the party who asks the court for an order by making an **application** is the applicant; the party on the other side is the respondent. In civil claims this happens *within* existing proceedings (for example, an application for more time), so the claimant can be the respondent to the defendant's application. Many family proceedings, including divorce, also use applicant and respondent.\n- **Appellant / respondent**: on an appeal, the party appealing is the appellant and the other party is the respondent, whatever they were called at first instance.\n- **Employment tribunal**: the person bringing the claim is the **claimant** and the employer (or other party) is the **respondent**, not the defendant.\n\nNotice that \"respondent\" appears in three different settings. Always check which kind of proceedings you are dealing with before using it."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m03-l02-c1",
+        "competency": "terminology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "Dalton Freight Ltd sued Marisa Okafor in the county court and lost. Dalton Freight is now appealing. How should the parties be described in the appeal?",
+        "options": [
+          { "id": "a", "text": "Dalton Freight is the claimant and Ms Okafor is the defendant." },
+          { "id": "b", "text": "Dalton Freight is the appellant and Ms Okafor is the respondent." },
+          { "id": "c", "text": "Dalton Freight is the applicant and Ms Okafor is the defendant." },
+          { "id": "d", "text": "Dalton Freight is the plaintiff and Ms Okafor is the appellee." }
+        ],
+        "answer": ["b"],
+        "explanation": "On an appeal, the party appealing is the appellant and the other party is the respondent, regardless of their roles at first instance. 'Plaintiff' is no longer used in England and Wales, and 'appellee' is a United States term."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Legal relationships outside court\n\nMost legal work is not litigation, and the parties to transactions and arrangements have their own names. A useful habit is to think in **pairs**: one side grants, owns, promises or acts; the other receives, benefits or relies.\n\n- **Principal / agent**: an agent is authorised to act for the principal and can bind the principal to contracts within the agent's authority. Estate agents, company directors acting for the company and, in many respects, solicitors acting for clients are all agents.\n- **Settlor / trustee / beneficiary**: the settlor creates a trust; the trustee holds the legal title to the trust property and owes duties to manage it properly; the beneficiary is entitled to benefit from it.\n- **Landlord / tenant** (also **lessor / lessee**): a lease grants the tenant exclusive possession of property for a term. A **licensor / licensee** relationship, by contrast, is a personal permission to occupy that does not usually create an interest in land, so the words are not interchangeable.\n- **Employer / employee**: an employee works under a contract of employment. Employment law also recognises **workers** and the genuinely **self-employed**, who have fewer statutory rights, so status matters.\n- **Buyer / seller**: in conveyancing the traditional words were **purchaser** and **vendor**; many firms now use buyer and seller in client correspondence.\n- **Creditor / debtor**, and **guarantor**: a guarantor promises to pay or perform if the debtor does not. A guarantee must be in writing, or evidenced in writing, and signed by or on behalf of the guarantor.\n- **Testator / executor / administrator**: the testator makes a will. An **executor** is appointed by the will and applies for a **grant of probate**. Where there is no valid will, or no executor able and willing to act, an **administrator** applies for **letters of administration**. Together they are **personal representatives**.\n- **Donor / attorney**: the donor of a power of attorney appoints the attorney to act on their behalf."
+    },
+    {
+      "type": "diagram",
+      "id": "m03-g02",
+      "kind": "matrix",
+      "title": "Who is acting, and who for?",
+      "caption": "A quick way to sort relationships: does the role act for someone else, and does it arise from a court process or from a private arrangement? Click each quadrant.",
+      "axes": { "x": ["Private arrangement", "Court or tribunal process"], "y": ["Acts on own behalf", "Acts for or holds for another"] },
+      "nodes": [
+        { "id": "q1n", "label": "Agent, trustee, attorney", "detail": "These roles act for, or hold property for, someone else and owe duties to that person. An attorney acts for a donor; a trustee holds for beneficiaries.", "group": "q1" },
+        { "id": "q2n", "label": "Litigation friend, PR", "detail": "A litigation friend conducts proceedings for a child or a person who lacks capacity. Personal representatives act for an estate and usually need a grant of representation from the Probate Registry to prove their authority.", "group": "q2" },
+        { "id": "q3n", "label": "Buyer, landlord, guarantor", "detail": "These parties contract in their own right: they take on their own rights and obligations under the transaction.", "group": "q3" },
+        { "id": "q4n", "label": "Claimant, appellant, applicant", "detail": "These parties bring proceedings, appeals or applications in their own name and are bound by the outcome.", "group": "q4" }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Witnesses and deponents\n\nEvidence is given by people with their own titles too:\n\n- A **witness** gives evidence, for example in a **witness statement** signed with a statement of truth.\n- A **deponent** is the person who makes an **affidavit**, a statement sworn or affirmed before an authorised person. (You will sometimes hear \"deponent\" used loosely for anyone giving written evidence.)\n- A **declarant** makes a **statutory declaration**.\n- An **expert witness** gives opinion evidence on a specialist matter and owes an overriding duty to the court, not to the party paying them.\n\nYou will look at the documents themselves in the next lesson."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: getting party names right in a letter",
+      "scenario": "You are asked to prepare a covering letter enclosing a draft defence. The file shows the claim is *Harbour Lane Properties Ltd v (1) Tomasz Nowak (2) Aisha Begum*. Your firm acts for Mr Nowak. The first draft of the letter, prepared from an old template, begins: *\"We act for the Respondent, Mr Nowak, in the claim brought by your client, the Plaintiff...\"*",
+      "steps": [
+        { "label": "Step 1", "md": "**Check the type of proceedings.** This is a civil claim, so the parties are claimant and defendant, not applicant and respondent." },
+        { "label": "Step 2", "md": "**Replace obsolete terms.** \"Plaintiff\" has not been used in civil proceedings in England and Wales since 1999. Replace it with \"Claimant\"." },
+        { "label": "Step 3", "md": "**Use the numbering in the title.** Mr Nowak is named first among the defendants, so he is the **First Defendant**. Ms Begum is the Second Defendant and is not your client." },
+        { "label": "Step 4", "md": "**Be consistent.** Once you have written \"the First Defendant\", use it throughout, or use \"our client\" consistently. The corrected opening reads: *\"We act for the First Defendant, Mr Nowak, in the claim brought by your client, the Claimant.\"*" }
+      ],
+      "takeaway": "Party labels come from the type of proceedings and from the title of the case. Templates go out of date, so check every label against the court documents on the file."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: defined terms in correspondence",
+      "md": "Many letters define each party once (\"Harbour Lane Properties Ltd (the Claimant)\") and then use the defined term with a capital letter. Follow the defined terms already used on the file and in the court documents. If the other side's letters use different labels, do not copy them without checking."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m03-a02",
+        "kind": "classify",
+        "title": "Which setting does each party label belong to?",
+        "instructions": "Sort each description into the setting where that party label is correctly used.",
+        "competency": "terminology",
+        "categories": ["Civil claim", "Appeal", "Employment tribunal", "Non-contentious relationship"],
+        "items": [
+          { "text": "The person who started a claim for an unpaid invoice in the county court (claimant)", "category": "Civil claim", "why": "The party bringing a civil claim is the claimant." },
+          { "text": "A former employee claiming unfair dismissal (claimant)", "category": "Employment tribunal", "why": "In the employment tribunal the person bringing the claim is also the claimant." },
+          { "text": "The employer defending an unfair dismissal claim (respondent)", "category": "Employment tribunal", "why": "Employers responding to a tribunal claim are respondents, not defendants." },
+          { "text": "The party challenging a High Court decision in the Court of Appeal (appellant)", "category": "Appeal", "why": "The party appealing is the appellant." },
+          { "text": "A person sued in the county court for damages for negligence (defendant)", "category": "Civil claim", "why": "A party against whom a civil claim is brought is the defendant." },
+          { "text": "The party opposing an appeal (respondent)", "category": "Appeal", "why": "The other side in an appeal is the respondent." },
+          { "text": "A person appointed under a will to deal with the estate (executor)", "category": "Non-contentious relationship", "why": "Executors are appointed by a will; no dispute is involved." },
+          { "text": "A person who promises to pay a company's bank debt if the company cannot (guarantor)", "category": "Non-contentious relationship", "why": "A guarantee is a contractual relationship, not a court role." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Watch for look-alike roles",
+      "md": "Executor and administrator; tenant and licensee; employee and worker; guarantor and indemnifier. Each pair sounds similar but has a different legal meaning and consequence. If an instruction or a client uses one of these words and the file suggests the other, raise it with the fee earner rather than silently choosing one."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m03-f009", "m03-f010", "m03-f011", "m03-f012", "m03-f013", "m03-f014"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Civil claims have a claimant and a defendant; 'plaintiff' has not been used in England and Wales since the CPR came into force in 1999.",
+        "Applicant and respondent are used for applications and in many family cases; appellant and respondent are used on appeal; claimant and respondent in the employment tribunal.",
+        "Multiple parties are numbered in the order they appear in the title of the proceedings.",
+        "Relationship pairs include principal/agent, trustee/beneficiary, landlord/tenant, employer/employee, buyer/seller and donor/attorney.",
+        "Executors are appointed by a will and obtain probate; administrators obtain letters of administration; both are personal representatives.",
+        "A deponent makes an affidavit; a declarant makes a statutory declaration; a witness signs a witness statement."
+      ]
+    }
+  ]
+}

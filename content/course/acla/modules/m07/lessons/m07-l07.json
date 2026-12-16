@@ -1,0 +1,155 @@
+{
+  "id": "m07-l07",
+  "module": "m07",
+  "number": 7,
+  "title": "Document quality assurance, final checks and execution versions",
+  "summary": "How firms build quality into document work through checklists, four-eyes checks and final pre-send checks, and what a legal assistant needs to know about execution versions and signature blocks.",
+  "estimatedMinutes": 28,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Four-eyes check", "definition": "A check by a second person of work prepared by the first, used for higher-risk documents so that no single person's error goes out unchecked." },
+    { "term": "Execution version", "definition": "The final, agreed form of a document prepared for signature, with draft stamps removed, compared against the last agreed draft and clearly labelled." },
+    { "term": "Signature block", "definition": "The wording at the end of a document, or on a signature page, showing who signs, in what capacity and how, for example on behalf of a company or as a deed with a witness." },
+    { "term": "Pre-send check", "definition": "A short routine immediately before a document leaves the firm, confirming the recipient, attachments, version, format and that metadata has been cleaned." }
+  ],
+  "sources": ["sra-code-solicitors", "legislation-companies-act-2006-s44", "law-society-virtual-execution"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Everything in this module comes together at the moment a document leaves the firm. Formatting, precedent work, comparison, proofreading and version control all aim at one thing: the **right document**, in the **right version** and the **right form**, going to the **right person**. Firms do not rely on individual care alone to achieve this. They build **quality assurance** into the process with checklists, second-person checks and fixed pre-send routines.\n\nThis lesson covers those controls, then introduces execution versions and signature blocks, where errors can be particularly costly."
+    },
+    {
+      "type": "text",
+      "md": "### Checklists\n\nA checklist turns good intentions into a routine. Many firms have document checklists for particular tasks, such as a completion checklist, a court-filing checklist or a pre-send checklist for agreements. Where none exists, many careful assistants keep their own. A good document checklist is:\n\n- **specific** — “Party names match Companies House”, not “Check names”;\n- **short enough to use** every time, with the highest-risk items first;\n- **completed**, not just read, ideally with initials and date for high-risk documents;\n- **updated** when a new type of error is found.\n\nChecklists are especially valuable under time pressure, when experienced people skip steps they would normally take."
+    },
+    {
+      "type": "text",
+      "md": "### Four-eyes checks\n\nFor higher-risk documents, many firms require a **four-eyes check**, where a second person checks the work. Typical examples are completion statements and financial figures, documents being filed at court or registered, execution versions, and anything going to a large number of recipients. The checker should:\n\n- check against the **sources**, not just read the document for sense;\n- be told **what** to check (figures, names, version) and what has changed;\n- record that the check was done, if the firm's process requires it.\n\nA four-eyes check does not move responsibility away from the person who prepared the document. Both people are part of the control. As the preparer, give the checker a clean, final document and the sources. Do not hand over something “nearly finished” and expect them to finish it."
+    },
+    {
+      "type": "diagram",
+      "id": "m07-g06",
+      "kind": "matrix",
+      "title": "Matching the level of checking to the risk",
+      "caption": "The more external the audience and the harder an error is to undo, the more formal the checks should be. Firms set their own rules for which documents need which checks.",
+      "axes": { "x": ["Internal audience", "External audience"], "y": ["Easily corrected if wrong", "Hard to undo if wrong"] },
+      "nodes": [
+        { "id": "n1", "label": "Internal, hard to undo", "detail": "For example, a memo on which a partner will base advice, or key dates entered on a matter. Self-check against sources and ask the fee earner to review.", "group": "q1" },
+        { "id": "n2", "label": "External, hard to undo", "detail": "Execution versions, completion statements, court filings and registrations. Full checklist, four-eyes check and fee earner sign-off.", "group": "q2" },
+        { "id": "n3", "label": "Internal, easily corrected", "detail": "Working notes, internal task lists and first drafts for a colleague. A careful self-check is usually enough.", "group": "q3" },
+        { "id": "n4", "label": "External, easily corrected", "detail": "Routine letters and covering emails. Use the template, proofread yourself and have the fee earner approve before sending.", "group": "q4" }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### The pre-send check\n\nThe last minute before sending is when many avoidable errors happen. A short, fixed pre-send routine helps:\n\n1. **Recipient.** Is every address correct? Email clients autocomplete addresses, and similar names cause misdirected emails, which can be a data breach. Is anyone copied who should not be?\n2. **Attachments.** Are they the right documents, in the right versions, and all of them? Is anything attached that should not be, such as an internal memo or comparison meant only for the client?\n3. **Version and labels.** Does the attachment match the version referred to in the email? Is the draft stamp correct?\n4. **Format.** Word or PDF, as instructed? Has the firm's metadata-cleaning process run? Is password protection or secure file transfer required by firm policy?\n5. **Content.** Does the covering message match the attachments: names, dates and what is “enclosed”?\n6. **Authority.** Has the fee earner approved it for sending?\n\nMany firms add a short delay on outgoing email or prompt for confirmation when sending external attachments. These are safety nets, not substitutes for the routine."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a12",
+        "kind": "prioritise",
+        "title": "Five minutes before sending",
+        "instructions": "Rank these checks from first to last for a pre-send routine.",
+        "competency": "documents",
+        "context": "It is 5.40pm. Laila Haddad has approved the clean and compared copies of a shareholders' agreement (v6) and asked you to email them to the other side's solicitors before 6pm. Rank these checks in the order you would do them.",
+        "items": [
+          { "text": "Confirm the email is going only to the correct recipients at the other side's firm", "why": "Sending to the wrong person cannot be undone. Check recipients first, because autocomplete errors are common." },
+          { "text": "Confirm the attachments are v6 clean and the comparison of v6 against the version they last received", "why": "Wrong attachments are the next most damaging error. Check versions against the DMS." },
+          { "text": "Check that no internal memo or client-only document is attached", "why": "Internal or privileged documents must never go to the other side." },
+          { "text": "Confirm the metadata-cleaning process has run and the files have no comments", "why": "Hidden comments can reveal the client's negotiating position." },
+          { "text": "Read the covering email to make sure it describes the attachments correctly", "why": "The email is the record of what was sent, so it must match the attachments." },
+          { "text": "Check that the email signature and subject line follow house style", "why": "Still worth checking, but far less risky than the other points if time is short." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Execution versions\n\nWhen the parties have agreed a document, the fee earner will ask for an **execution version**, the form that will actually be signed. Preparing one typically involves:\n\n- creating it as a **new version** from the last agreed draft;\n- removing the draft stamp and replacing it with a label such as “Execution version”, following house style;\n- **comparing** it against the last agreed draft to show that nothing has changed except the agreed final tidying;\n- updating fields and checking numbering, cross-references and pagination in the final format;\n- leaving blanks, such as the date, exactly as the fee earner instructs. The date is often inserted only on completion, on the fee earner's instruction;\n- checking the **signature blocks**.\n\nThe comparison is essential. If the execution version differs from the agreed draft, a party could sign something different from what was negotiated."
+    },
+    {
+      "type": "text",
+      "md": "### Signature blocks: what you need to know\n\nThe form of signature block depends on who is signing and whether the document is a deed or a simple contract. Choosing the right form is the fee earner's decision. But you should recognise the common forms so that you can spot inconsistencies:\n\n- A **company** can execute a document under section 44 of the Companies Act 2006 by the signature of **two authorised signatories** (any two directors, or a director and the company secretary), or by **one director in the presence of a witness** who attests the signature. A company may also execute by affixing its common seal.\n- An **individual** signing a **deed** signs in the presence of a **witness** who attests the signature.\n- A person may sign on behalf of someone else under a **power of attorney**, which needs its own form of wording.\n\nYour checks: does each party's name in the signature block match the parties clause exactly? Is there a block for every party? Are the names and capacities of signatories consistent with the file (for example, is the named director actually a director)? Is the form consistent with what the fee earner has said, such as deed or simple contract? Raise any mismatch. Do not change the form yourself.\n\nWhere documents are signed remotely or electronically, firms follow structured procedures. The Law Society's practice note on execution of documents by virtual means is widely used, and some documents, particularly those to be registered, have additional requirements. These arrangements are set by the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Stop and escalate",
+      "md": "Stop and speak to the fee earner if the execution version comparison shows any change you were not told about, if a signature block names a person who does not appear as an officer or authorised signatory on the file, if a party has no signature block, or if anyone asks you to send a document for signature before the fee earner has approved the execution version."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: preparing an execution version",
+      "scenario": "Pemberton Grey LLP is acting for Kestrel Marine Engineering Limited on a shareholders' agreement. Laila Haddad tells you v8 is agreed and asks you to prepare the execution version for signing on Thursday.",
+      "steps": [
+        { "label": "Step 1", "md": "You create v9 from v8 on the DMS, replace “Draft (8)” with “Execution version” in the footer and update the fields." },
+        { "label": "Step 2", "md": "You run a comparison of v9 against v8. It shows only the footer change, which is what you expect." },
+        { "label": "Step 3", "md": "You check the signature page. There are blocks for the company and three shareholders, but the parties clause lists four shareholders. You also notice that one block names “T. Achterburg”, while the file and Companies House show “Thomas Achterberg”." },
+        { "label": "Step 4", "md": "You send Laila a short note with the comparison and the two signature-page points. She adds the missing shareholder's block and corrects the name. You re-run the comparison and send her the final PDF for approval." }
+      ],
+      "takeaway": "An execution version is a controlled, compared, labelled document. Signature blocks are checked against the parties and the file, and any discrepancy goes to the fee earner."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m07-c07",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have prepared an execution version from the last agreed draft. Which step best shows that nothing has changed except the agreed final tidying?",
+        "options": [
+          { "id": "a", "text": "Reading the execution version from start to finish" },
+          { "id": "b", "text": "Running a comparison of the execution version against the last agreed draft" },
+          { "id": "c", "text": "Checking the page count matches the last draft" },
+          { "id": "d", "text": "Asking the other side to confirm they have not changed anything" }
+        ],
+        "answer": ["b"],
+        "explanation": "A comparison against the last agreed draft shows every difference objectively, so it is the reliable control. Reading the whole document is useful but can miss a small change. Page counts can match even when wording has changed. The other side's confirmation does not replace your own check."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a13",
+        "kind": "branching",
+        "title": "“Just send it”",
+        "instructions": "Work through the conversation and choose the most professional response at each point.",
+        "competency": "judgement",
+        "start": "s1",
+        "nodes": {
+          "s1": { "speaker": "Marcus Bell, associate", "text": "It's 5.50 and the buyer's solicitors want the completion statement tonight. I've changed the apportionment figure, but there's no time for the four-eyes check. Just send it.", "choices": [
+            { "text": "Say that the firm's process needs a second check on completion figures, and offer to do a quick check against the apportionment calculation now while he waits.", "next": "s2", "score": 2, "feedback": "You follow the control and offer a fast, practical way to meet the deadline." },
+            { "text": "Send it as instructed. He is the fee earner, so it is his responsibility.", "next": "end-risk", "score": 0, "feedback": "Completion figures are high risk, and skipping a required check under pressure is exactly when errors get through. You share responsibility for following the process." },
+            { "text": "Refuse and go home, because it is nearly 6pm.", "next": "end-poor", "score": 0, "feedback": "Refusing without offering a solution is unhelpful. The aim is to meet the deadline safely." }
+          ] },
+          "s2": { "speaker": "Marcus Bell, associate", "text": "Fine, but be quick. The calculation is on the file.", "choices": [
+            { "text": "Check the new figure against the calculation and the statement totals, then tell him the result before sending.", "next": "s3", "score": 2, "feedback": "A focused check on the changed figure and the totals is the right use of limited time." },
+            { "text": "Skim the statement for typing errors and send it.", "next": "end-risk", "score": 1, "feedback": "Skimming for typing errors misses the point. The risk is in the changed figure and the totals." }
+          ] },
+          "s3": { "speaker": "You", "text": "The apportionment matches the calculation, but the balance due line has not been updated, so it is £214.60 too high.", "choices": [
+            { "text": "Show Marcus the discrepancy, let him correct and approve the statement, then send it with a note of the time sent.", "next": "end-good", "score": 2, "feedback": "The fee earner corrects and approves, and the error is caught before it leaves the firm." },
+            { "text": "Correct the balance yourself and send it without telling him, to save time.", "next": "end-risk", "score": 0, "feedback": "Changing a financial figure without the fee earner's approval is not appropriate, however obvious the fix." }
+          ] },
+          "end-good": { "text": "The corrected statement goes out at 6.05pm. The buyer's solicitors confirm the figures the next morning, and completion goes ahead without a dispute about the balance.", "end": true },
+          "end-risk": { "text": "The statement goes out with an error or without a proper check. The next day the buyer's solicitors query the balance and the firm has to issue a corrected statement and explain the mistake to the client.", "end": true },
+          "end-poor": { "text": "The statement is not sent, the other side complains about the delay, and Marcus has to send it himself unchecked.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m07-f027", "m07-f028", "m07-f029", "m07-f030"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Use specific, short checklists every time, especially under time pressure.",
+        "Four-eyes checks compare against sources and are reserved for higher-risk documents. Both preparer and checker share responsibility.",
+        "Before anything leaves the firm, check recipients, attachments, version, format, metadata, content and authority.",
+        "An execution version is a new, labelled version compared against the last agreed draft, prepared only on the fee earner's instruction.",
+        "Check that signature blocks match the parties and the file, and escalate inconsistencies. The form of execution is the fee earner's decision."
+      ]
+    }
+  ]
+}

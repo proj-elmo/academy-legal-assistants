@@ -1,0 +1,256 @@
+{
+  "id": "sim-intl-first-week-corporate",
+  "title": "First week in the corporate team: who does what",
+  "summary": "Your first Monday at an international firm: work out who's who, route a morning's requests to the right people and handle a conflict, a phishing email and a press call correctly.",
+  "firm": "cardew-lindqvist",
+  "module": "m02",
+  "competencies": ["profession", "judgement", "conduct", "organisation"],
+  "difficulty": 1,
+  "estimatedMinutes": 25,
+  "certification": false,
+  "you": "New legal assistant in the London corporate team at Cardew Lindqvist LLP, supporting partner Helena Marsden and senior associate Marta Kowalski, with senior legal assistant Grace Bailey as your buddy.",
+  "briefing": "It is 08:40 on your first Monday in the London corporate team of **Cardew Lindqvist LLP**, a large international firm with offices in London, Paris, Dubai, Singapore and New York.\n\nGrace Bailey, your buddy, has sent you the **Corporate team support protocol** (doc-1). It explains who does what and where requests should go. Read it first. Your inbox is already busy: a partner request with a 10:30 deadline, an email from a client contact you did not expect, a finance query and a few things that look wrong.\n\nIn a firm this size, much of a legal assistant's value lies in sending each request to the right person or team quickly, and in recognising what you must **not** deal with yourself: conflicts, confidential information, possible fraud and press enquiries. You will:\n\n1. route a batch of requests to the right person or team\n2. decide how to handle an unexpected email from a borrower client\n3. put your first-hour actions in order\n4. handle a call from a journalist\n5. complete a document production request form.",
+  "variables": {
+    "trainingRoom": ["Room 3B", "Room 5A", "Room 6C"],
+    "journalistName": ["Kirsty Allard", "Owen Pryce", "Tamsin Gale"],
+    "publication": ["Deal Ledger", "Mid-Market Wire", "The Buyout Brief"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-bailey",
+        "to": "you",
+        "received": "D-3 17:10",
+        "subject": "Welcome! Start here: support protocol and Monday plan",
+        "body": "Hi, and welcome to Corporate!\n\nI've attached our **support protocol** (doc-1). Please read it before you touch anything else on Monday. The routing table on page 2 will save you a lot of trouble. The short version is:\n\n- **Never** start work for a new client or new matter until Nadia's team (Conflicts and Business Intake) has cleared it.\n- Document Production need the request form (doc-3). Standard turnaround is 4 working hours, so anything faster has to be agreed with Declan.\n- Money questions go to Simon Whitlock in Finance. Questions about the *amount* or *wording* of a bill go to the matter partner.\n- Anything that might be a data breach goes straight to Folasade Adeyemi (COLP) and Petra in IT security.\n- The press get nothing from us. Pass them to the matter partner.\n\nYour induction is at 09:30 in {{trainingRoom}}. I'm in a completion meeting until 10:00 but I'm on chat.\n\nGrace\n\nGrace Bailey\nSenior Legal Assistant, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0415",
+        "attachments": ["doc-1", "doc-3"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-marsden",
+        "to": "you",
+        "cc": ["p-kowalski"],
+        "received": "D+0 08:21",
+        "subject": "20417-0012 Tessellate: SPA blackline for 11:00 call + Thursday call",
+        "body": "Morning, and welcome aboard.\n\nTwo things on **20417-0012 (Oriel / Tessellate)**:\n\n1. I have a call with Oriel at 11:00. Please get Document Production to run a **blackline of the seller's SPA v7 (received Friday, now in the DMS) against our v6**, plus a **clean PDF of v7**. I need both in my inbox by **10:30**. They must not go to the client before I've reviewed them.\n2. Please set up a 45-minute call on **Thursday afternoon** with Thomas Achterberg (Oriel's GC), me and Marta. Thomas's PA is Lena Fischer.\n\nThanks\nHelena\n\nHelena Marsden\nPartner, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0410",
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "Rahul Menon <r.menon@sundastrait.example>",
+        "to": "you",
+        "received": "D+0 07:55",
+        "subject": "Refinancing and Calder Harbour term sheet",
+        "body": "Dear Cardew Lindqvist team,\n\nJuliette's team has been excellent on our Thurrock warehouse lease, and I gather from your website that you also have a strong banking practice.\n\nWe are looking at refinancing the Calder Harbour facilities next year and would like your firm to act for us. To help us prepare, could you send me any comments Calder Harbour's credit team has made on our covenant package? I believe your Singapore office has seen them.\n\nI'm travelling, so email is best.\n\nRegards\nRahul Menon\nGroup CFO, Sunda Strait Logistics Pte Ltd\nSingapore"
+      },
+      {
+        "id": "e4",
+        "from": "p-murray",
+        "to": "you",
+        "received": "D+0 08:05",
+        "subject": "Welcome from Document Production",
+        "body": "Hello,\n\nA quick welcome from the Document Production Centre (DPC). We run 24 hours a day on weekdays and do formatting, blacklines, PDFs, bundles and signature packs for every team.\n\n- Submit every request through the form (doc-3). Requests by chat or phone are not logged and can get lost.\n- **Standard turnaround is 4 working hours.** If you need it sooner, call me or message me and I will confirm whether we can meet your deadline.\n- Always tell us which version is the *base* and which is the *comparison* document. Blacklines run the wrong way round are the most common error we see.\n\nDeclan Murray\nDocument Production Team Leader\nCardew Lindqvist LLP | London\nT +44 20 7946 0100"
+      },
+      {
+        "id": "e5",
+        "from": "IT Service Desk <it-helpdesk@cardewlindqvist-support.example>",
+        "to": "you",
+        "received": "D+0 07:41",
+        "subject": "ACTION REQUIRED: mailbox quota exceeded – re-validate your password within 2 hours",
+        "body": "Dear user,\n\nYour mailbox has exceeded its storage quota. To avoid losing incoming mail, re-validate your network password within **2 hours** using the secure link below:\n\n[Re-validate now](https://cardewlindqvist-support.example/validate)\n\nIT Service Desk"
+      },
+      {
+        "id": "e6",
+        "from": "Oriel Accounts Payable <ap@orielcapital.example>",
+        "to": "you",
+        "received": "D+0 08:12",
+        "subject": "Invoice 88213 – copy and remittance details please",
+        "body": "Hello,\n\nWe are processing invoice 88213 (matter 20417-0012). Please could you send a copy of the invoice and confirm your client account remittance details.\n\nKind regards\nAccounts Payable\nOriel Capital Partners LLP"
+      },
+      {
+        "id": "e7",
+        "from": "p-kowalski",
+        "to": "you",
+        "received": "D+0 08:30",
+        "subject": "Mirelle Lacombe – money on account",
+        "body": "Hi, welcome!\n\nOne for your list. Mirelle Lacombe (41870-0001) called on Friday. She says her father will send us £15,000 on account of costs from his bank account in Monaco, because her own account is being changed over. I told her I'd come back to her. Could you route it to the right place so it gets dealt with properly? I'm in meetings until 1.\n\nMarta\n\nMarta Kowalski\nSenior Associate, Corporate\nCardew Lindqvist LLP | London\nT +44 20 7946 0418"
+      },
+      {
+        "id": "e8",
+        "from": "Thomas Achterberg <t.achterberg@orielcapital.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:34",
+        "subject": "Quick one – W&I cover",
+        "body": "Hi there,\n\nHelena's EA mentioned you've just joined the team. Welcome. Quick question so I don't have to bother Helena: does the W&I policy we bound last week cover the tax indemnity in the SPA, or do we need a separate tax policy? A yes or no is fine.\n\nThanks\nThomas\n\nThomas Achterberg\nGeneral Counsel, Oriel Capital Partners LLP"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Corporate team support protocol (London)",
+        "folder": "Team knowledge / Support",
+        "type": "memo",
+        "version": "v4",
+        "modified": "D-20 11:00",
+        "author": "p-bailey",
+        "body": "## Corporate team support protocol\n\n### 1. Who's who (London corporate)\n- **Helena Marsden**, Partner: Oriel Capital (20417), plus Tessellate acquisition lead.\n- **Marta Kowalski**, Senior Associate: Brightlark (31102), Oriel Fund III side letters, Lacombe Studio (41870).\n- **Sophie Fenwick**, Trainee Solicitor: supports Helena and Marta.\n- **Grace Bailey**, Senior Legal Assistant: team diary, checklists, onboarding of new support staff.\n\n### 2. Routing table\n| Request | Goes to |\n|---|---|\n| New client, new matter, or an existing client asking us to act on something new | **Conflicts and Business Intake** (Nadia Ahmed). No work and no confidential information until cleared. |\n| Formatting, blacklines, PDFs, bundles, signature packs | **Document Production Centre** via form (doc-3) |\n| Invoice copies, statements, payment and remittance queries | **Finance** (Simon Whitlock) |\n| Challenge to the amount or narrative of a bill | **Matter partner** |\n| Legal questions from clients, however simple they look | **Matter partner / supervising fee earner** |\n| Press or other third-party enquiries about clients | **Matter partner**, who involves Marketing. Never confirm or deny. |\n| Suspicious emails, links, attachments, lost devices | **IT and Information Security** (Petra Novak), using the Report Phishing button |\n| Possible data breach, misdirected email, conduct concern | **COLP** (Folasade Adeyemi) and IT security, immediately |\n| Unusual payments, third-party funds, cash, source-of-funds concerns | **MLRO** (Kwame Osei), copying Finance. Do not discuss suspicions with the client. |\n\n### 3. Escalation\nIf in doubt, ask Grace or the supervising fee earner **before** acting. Never guess on conflicts, money or confidentiality.\n\n### 4. Information barriers\nThe firm acts for **Calder Harbour Bank** (lender) on the Sunda Strait facility (18855-0021) and for **Sunda Strait Logistics** on a property lease only (40219-0002). Banking information on 18855-0021 is restricted to the Singapore and London banking teams."
+      },
+      {
+        "id": "doc-2",
+        "title": "Matter list extract: London corporate",
+        "folder": "Team knowledge / Support",
+        "type": "schedule",
+        "version": "v1",
+        "modified": "D-1 18:00",
+        "author": "p-bailey",
+        "body": "| Ref | Client | Matter | Fee earner |\n|---|---|---|---|\n| 20417-0012 | Oriel Capital Partners LLP | Acquisition of Tessellate Software Ltd | Helena Marsden |\n| 20417-0013 | Oriel Capital Partners LLP | Fund III investor side letters | Marta Kowalski |\n| 31102-0004 | Brightlark Energy Storage Ltd | Series C subscription | Marta Kowalski |\n| 41870-0001 | Mirelle Lacombe | Lacombe Studio Ltd shareholders' agreement | Marta Kowalski |"
+      },
+      {
+        "id": "doc-3",
+        "title": "Document Production Centre request form (guidance)",
+        "folder": "Team knowledge / Document Production",
+        "type": "form",
+        "version": "v3",
+        "modified": "D-90 09:00",
+        "author": "p-murray",
+        "body": "## DPC request form: how to complete it\n\n1. **Matter reference**: the five-digit client number and four-digit matter number.\n2. **Requesting fee earner**: the lawyer responsible for the output, even when a legal assistant submits the form.\n3. **Source documents**: DMS references. For blacklines, state the **base (earlier) version** and the **comparison (later) version**.\n4. **Output required**: for example, a blackline PDF, a clean PDF or a Word document.\n5. **Turnaround**: Standard (4 working hours) or Urgent. Urgent requests **must** be agreed with the DPC team leader first, and the form must record who agreed.\n6. **Delivery**: internal recipients only. The DPC never sends documents outside the firm.\n7. Save the output to the matter folder in the DMS."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "you", "title": "New joiner induction", "start": "D+0 09:30", "end": "D+0 10:00", "location": "{{trainingRoom}}", "notes": "Bring laptop. HR and Risk and Compliance welcome." },
+      { "id": "cal-2", "owner": "p-marsden", "title": "Oriel / Tessellate: SPA call with client", "start": "D+0 11:00", "end": "D+0 12:00", "location": "Teams", "notes": "Needs blackline v6 to v7 by 10:30." },
+      { "id": "cal-3", "owner": "you", "title": "IT security induction and MFA set-up", "start": "D+0 14:00", "end": "D+0 14:45", "location": "IT floor 2", "notes": "Petra Novak" },
+      { "id": "cal-4", "owner": "p-marsden", "title": "Board meeting: Oriel Bidco Ltd", "start": "D+3 14:00", "end": "D+3 15:00", "location": "Meeting room 7.02", "notes": "Thursday 14:00–15:00 busy" },
+      { "id": "cal-5", "owner": "p-kowalski", "title": "Brightlark completion call", "start": "D+3 16:30", "end": "D+3 17:30", "location": "Teams", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Complete AML and sanctions e-learning", "due": "D+4", "owner": "you", "notes": "Mandatory for all new joiners in week one." },
+      { "id": "tk-2", "title": "Read corporate support protocol (doc-1)", "due": "D+0", "owner": "you", "notes": "" },
+      { "id": "tk-3", "title": "Set up email signature and voicemail greeting", "due": "D+2", "owner": "you", "notes": "Template on the intranet." }
+    ],
+    "matters": ["mt-1", "mt-2", "mt-3", "mt-11"],
+    "chat": [
+      { "from": "p-bailey", "at": "D+0 08:36", "text": "Morning! If anything in your inbox looks odd, ask me before you click on it or reply. I'm on chat even while I'm in the meeting." },
+      { "from": "p-murray", "at": "D+0 08:44", "text": "Saw Helena's diary. If that blackline is for her 11:00, send the form marked Urgent and put my name as agreeing. We can turn it round by 10:15." },
+      { "from": "p-fenwick", "at": "D+0 08:47", "text": "Hi, I'm Sophie, the trainee. I think I've just sent the draft Oriel Bidco board minutes to the wrong Thomas (an external one!). Do you know who I should tell?" }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "classify",
+      "title": "Route the morning's requests",
+      "instructions": "Using the routing table in the **support protocol (doc-1)**, send each request to the person or team who should deal with it **first**.",
+      "weight": 3,
+      "categories": ["Matter partner / supervising fee earner", "Conflicts and Business Intake", "Document Production Centre", "Finance", "IT and Information Security", "Risk and Compliance (COLP / MLRO)"],
+      "items": [
+        { "id": "i1", "text": "Rahul Menon (Sunda Strait) asks the firm to act for Sunda Strait on refinancing its Calder Harbour facilities (e3).", "category": "Conflicts and Business Intake", "why": "This is an existing client asking the firm to act on something new, and the firm already acts for the lender on those facilities. Conflicts must clear it before anything happens. (Wei Ling Tan, as the banking partner, should also be told. See task 2.)" },
+        { "id": "i2", "text": "Blackline of SPA v7 against v6 and a clean PDF for Helena by 10:30 (e2).", "category": "Document Production Centre", "why": "Blacklines and PDFs are DPC work, requested on the form. The urgent turnaround has been agreed with Declan." },
+        { "id": "i3", "text": "Oriel Accounts Payable want a copy of invoice 88213 and remittance details (e6).", "category": "Finance", "why": "Invoice copies and payment details are Finance's job. Finance issue bank details through their own verified process, never in an ad hoc email from you." },
+        { "id": "i4", "text": "'IT Service Desk' email asking you to re-validate your password within 2 hours (e5).", "category": "IT and Information Security", "why": "The sender domain (cardewlindqvist-support.example) is not the firm's domain, and the email uses urgency and a password link. Report it with the Report Phishing button and do not click the link." },
+        { "id": "i5", "text": "Mirelle Lacombe's father will pay £15,000 on account from his bank account in Monaco (e7).", "category": "Risk and Compliance (COLP / MLRO)", "why": "Funds from a third party, coming from overseas, are a source-of-funds issue. The protocol sends unusual payments to the MLRO, copying Finance. Do not discuss any concern with the client." },
+        { "id": "i6", "text": "Thomas Achterberg asks you whether the W&I policy covers the tax indemnity (e8).", "category": "Matter partner / supervising fee earner", "why": "This is a request for legal advice, however simple the question looks. Acknowledge it politely and pass it to Helena. Do not answer it yourself." },
+        { "id": "i7", "text": "Sophie Fenwick has sent draft board minutes to the wrong external recipient (chat).", "category": "Risk and Compliance (COLP / MLRO)", "why": "A misdirected email containing client information may be a data breach and a confidentiality issue. It goes to the COLP, with IT security, immediately." }
+      ],
+      "rubric": "One mark for each request routed to the correct first destination (7 items). Scored as the proportion correct.",
+      "modelAnswer": "Conflicts: i1. DPC: i2. Finance: i3. IT and Information Security: i4. Risk and Compliance: i5 (MLRO, copying Finance) and i7 (COLP, with IT security). Matter partner: i6. In every case you pass the matter on promptly with a clear note. You do not deal with the substance yourself."
+    },
+    {
+      "id": "t2",
+      "kind": "choose",
+      "title": "The borrower's email",
+      "instructions": "Read Rahul Menon's email (e3) alongside section 4 of the support protocol (doc-1). What is the best response?",
+      "weight": 4,
+      "options": [
+        { "id": "o1", "text": "Reply to Rahul thanking him, confirming you have passed his request on, and attach any Calder Harbour comments you can find in the DMS so he has them before he travels.", "correct": false, "why": "This would disclose the lender client's confidential information to the opposing party. It is a serious breach of confidentiality and of the information barrier." },
+        { "id": "o2", "text": "Do not reply on the substance. Forward the email straight away to Nadia Ahmed (Conflicts) and Wei Ling Tan (banking partner for the lender), copying Juliette Delacroix as Sunda Strait's relationship lawyer. Explain that it asks for the lender's information and for the firm to act against the lender's interests, and let them decide how to respond.", "correct": true, "why": "This gives the conflict to the people who decide on it. It also protects the lender's confidential information and keeps the relationship lawyer informed. A legal assistant does not decide conflicts or confirm whether the firm will act." },
+        { "id": "o3", "text": "Reply to Rahul explaining that the firm cannot act for him because it acts for Calder Harbour Bank on the facilities.", "correct": false, "why": "Deciding and communicating a conflict is for the conflicts team and the partners. Your reply could also reveal more than the firm would choose to say." },
+        { "id": "o4", "text": "Forward it to Juliette Delacroix only, because Sunda Strait is her client and she will know how to answer.", "correct": false, "why": "Juliette should know, but sending it only to her leaves out Conflicts and the banking partner who protects the lender's information. The request concerns her client's opponent on another matter." }
+      ],
+      "rubric": "Full marks for the single best response (o2). It must keep the lender's information protected, put the conflict before Conflicts and Business Intake, and involve the relevant partner.",
+      "modelAnswer": "**o2.** Rahul wants two things you cannot give him: confidential material belonging to another client (the lender), and a decision on whether the firm will act for him against that client's interests. Forward the email at once to Conflicts and the banking partner, copy the relationship lawyer, and do not reply on the substance. If anyone suggests a holding acknowledgement, the fee earner decides on its wording."
+    },
+    {
+      "id": "t3",
+      "kind": "prioritise",
+      "title": "Your first hour",
+      "instructions": "It is 08:50. Your induction starts at 09:30. Put these actions in the order you would do them. The **top three** must be the three most urgent, in any order.",
+      "weight": 3,
+      "mustBeTop": 3,
+      "items": [
+        { "id": "p1", "text": "Submit the DPC form for Helena's blackline and clean PDF, marked Urgent and agreed with Declan (e2, chat).", "why": "There is a hard 10:30 deadline and the DPC needs time. It takes a few minutes to submit." },
+        { "id": "p2", "text": "Forward Rahul Menon's email to Conflicts and Wei Ling Tan, copying Juliette (e3).", "why": "This is a conflict and confidentiality risk. The sooner the right people have it, the less chance someone answers it wrongly." },
+        { "id": "p3", "text": "Tell Sophie to report the misdirected minutes to the COLP and IT security now, and offer to help her find the incident form (chat).", "why": "A possible breach must be reported immediately, because the chance to contain it shrinks quickly." },
+        { "id": "p4", "text": "Report the fake 'IT Service Desk' email with the Report Phishing button (e5).", "why": "Quick and important, because other people may have received it. It can wait a few minutes behind the three items that carry deadlines and confidentiality risk." },
+        { "id": "p5", "text": "Send Thomas Achterberg's W&I question to Helena and acknowledge Thomas politely (e8).", "why": "Helena is with Oriel at 11:00 anyway, so she should have it before that call." },
+        { "id": "p6", "text": "Pass the Lacombe payment issue to the MLRO, copying Finance (e7).", "why": "No money has arrived yet and Marta is not back until 13:00, but it must be routed today." },
+        { "id": "p7", "text": "Email Lena Fischer to find Thursday afternoon times for Helena, Marta and Thomas (e2).", "why": "This is needed this week but is not urgent this morning. Helena is busy 14:00–15:00 and Marta from 16:30 on Thursday." },
+        { "id": "p8", "text": "Forward the invoice copy request to Finance (e6).", "why": "Routine. Finance will handle it today." }
+      ],
+      "rubric": "Scored on how close each item is to its model position. If p1, p2 and p3 (in any order) are not all in the top three, the task is capped at 50%.",
+      "modelAnswer": "1. DPC request (hard deadline). 2. Sunda Strait conflict email. 3. Sophie's misdirected minutes. 4. Report phishing. 5. W&I question to Helena. 6. Lacombe funds to the MLRO. 7. Thursday call. 8. Invoice copy to Finance. The first three carry deadline, conflict and breach risk. Items 4–8 each take a minute or two and can all be done before your induction."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "A call from the press",
+      "instructions": "At 09:10 your phone rings. It is {{journalistName}} from *{{publication}}*. Choose how to handle the call.",
+      "weight": 3,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "{{journalistName}}",
+          "text": "Hi, I'm writing a piece on Oriel's bid for Tessellate Software. I understand Cardew Lindqvist is advising and that completion is this week. Can you just confirm that for me?",
+          "choices": [
+            { "text": "I'm afraid I can't comment on whether we act for anyone. I can take your details and pass your enquiry to the right person.", "next": "s2", "score": 2, "feedback": "Correct. You neither confirm nor deny, and you offer a proper route." },
+            { "text": "Yes, Helena Marsden's team is on it, but I can't say any more than that.", "next": "end-bad", "score": 0, "feedback": "You have confirmed a confidential retainer and named the partner. That is a breach of confidentiality." },
+            { "text": "I'm new, so let me check with the team and call you back to confirm.", "next": "s2", "score": 1, "feedback": "Better than confirming, but it suggests a confirmation is coming. The answer is never yours to give." }
+          ]
+        },
+        "s2": {
+          "speaker": "{{journalistName}}",
+          "text": "Understood. Off the record then: is it still on track for Friday? Even just a hint would help.",
+          "choices": [
+            { "text": "There's nothing I can say, on or off the record. Could I take your name, publication, number and deadline so I can pass your enquiry on?", "next": "s3", "score": 2, "feedback": "Right. 'Off the record' does not change your duty of confidentiality." },
+            { "text": "I really can't say, but I wouldn't plan anything for Friday afternoon if I were you.", "next": "end-bad", "score": 0, "feedback": "A hint is still a disclosure. It could also be market-sensitive." }
+          ]
+        },
+        "s3": {
+          "speaker": "You (after the call)",
+          "text": "You have the journalist's details. What do you do now?",
+          "choices": [
+            { "text": "Email Helena and the marketing team, marked confidential, with the caller's details, exactly what was asked and exactly what you said. Take no further action yourself.", "next": "end-good", "score": 2, "feedback": "This follows the protocol and leaves the matter partner and Marketing in control." },
+            { "text": "Call Thomas Achterberg at Oriel to warn him that the press have heard about the deal.", "next": "end-mid", "score": 0, "feedback": "Contacting the client about this is for Helena to decide. You could alarm the client or make the situation worse." },
+            { "text": "Nothing. You didn't confirm anything, so there is nothing to report.", "next": "end-mid", "score": 0, "feedback": "The partner needs to know the press are asking. A possible leak is important information for the deal team." }
+          ]
+        },
+        "end-good": { "text": "Helena thanks you. Marketing will respond with the firm's standard 'no comment' line, and Helena warns Oriel herself. You handled it exactly as the protocol requires.", "end": true },
+        "end-mid": { "text": "The confidentiality line held, but the people who needed to know did not hear about it from you. Helena finds out from Oriel later in the day.", "end": true },
+        "end-bad": { "text": "The article runs the next day, citing 'a source at the firm'. Oriel's GC calls Helena, and the firm opens a conduct investigation into the disclosure.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Full marks require: no confirmation of the retainer, no hint on or off the record, taking the caller's details, and reporting to the matter partner and Marketing without contacting the client yourself.",
+      "modelAnswer": "Neither confirm nor deny. Say that you cannot comment, take the caller's name, publication, number and deadline, and pass a confidential note to the matter partner and Marketing recording exactly what was asked and said. Never give hints, whether 'off the record' or not."
+    },
+    {
+      "id": "t5",
+      "kind": "fields",
+      "title": "Complete the Document Production request",
+      "instructions": "Complete the DPC request form for Helena's request (e2), following the guidance in doc-3 and Declan's chat message.",
+      "weight": 2,
+      "fields": [
+        { "id": "f1", "label": "Matter reference", "options": ["20417-0012", "20417-0013", "31102-0004"], "answer": "20417-0012", "why": "Tessellate acquisition for Oriel. 0013 is the Fund III side letters matter." },
+        { "id": "f2", "label": "Requesting fee earner", "options": ["Helena Marsden", "Grace Bailey", "Declan Murray"], "answer": "Helena Marsden", "why": "The form names the lawyer responsible for the output, even when you submit it." },
+        { "id": "f3", "label": "Source documents", "options": ["Base: SPA v6 (our draft). Comparison: SPA v7 (seller's draft)", "Base: SPA v7 (seller's draft). Comparison: SPA v6 (our draft)", "SPA v7 only"], "answer": "Base: SPA v6 (our draft). Comparison: SPA v7 (seller's draft)", "why": "The blackline shows what the seller changed in v7 compared with our v6. Running it the other way round reverses every change." },
+        { "id": "f4", "label": "Output required", "options": ["Blackline PDF (v6 to v7) and clean PDF of v7", "Clean Word version of v7", "Blackline PDF only"], "answer": "Blackline PDF (v6 to v7) and clean PDF of v7", "why": "Helena asked for both." },
+        { "id": "f5", "label": "Turnaround", "options": ["Urgent: by 10:15, agreed with Declan Murray", "Standard: 4 working hours", "Urgent: by 10:30 (not yet agreed)"], "answer": "Urgent: by 10:15, agreed with Declan Murray", "why": "Standard turnaround would miss the 10:30 deadline. Urgent work must be agreed and recorded, and Declan has agreed 10:15." },
+        { "id": "f6", "label": "Deliver to", "options": ["Helena Marsden and you; save to the 20417-0012 DMS folder", "Thomas Achterberg at Oriel, copying Helena", "Print three copies for the 11:00 call"], "answer": "Helena Marsden and you; save to the 20417-0012 DMS folder", "why": "The DPC delivers internally only, and Helena wants to review before anything reaches the client." }
+      ],
+      "rubric": "One mark per correctly completed field (6 fields). Scored as the proportion correct.",
+      "modelAnswer": "Matter 20417-0012. Requesting fee earner Helena Marsden. Base v6, comparison v7. Output: blackline PDF and clean v7 PDF. Urgent by 10:15, agreed with Declan Murray. Deliver to Helena and you, saved to the matter folder."
+    }
+  ],
+  "debrief": "In a large firm, much of your first week is about knowing **where things go**. The protocol exists because routing mistakes are expensive. A conflict handled by the wrong person can breach a duty to another client. A blackline submitted without agreement can miss a partner's call. A payment from an unexpected third party is an anti-money laundering issue, not a cashiering one.\n\nAn experienced legal assistant would have sent the DPC form first, because it was the only item with a hard deadline that depended on someone else's work. Next would come the Sunda Strait email, which mixes a new-instruction request with a request for **another client's confidential information**. That combination goes to Conflicts and the responsible partner and never gets a substantive reply from you. Sophie's misdirected email needs reporting straight away. Breaches get harder to contain with every minute, and reporting is a duty, not an admission of fault.\n\nThe press call and Thomas's 'yes or no' question test the same instinct. Being helpful does not mean answering. You protect confidentiality, you never give legal advice, and you pass the enquiry to the person whose job it is, with a clear note of what was said.\n\nFinally, look closely at sender domains. 'cardewlindqvist-support' is not 'cardewlindqvist'. Report suspicious emails. Do not delete them quietly."
+}

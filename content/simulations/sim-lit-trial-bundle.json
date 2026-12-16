@@ -1,0 +1,436 @@
+{
+  "id": "sim-lit-trial-bundle",
+  "title": "Bundle week: finishing the trial bundle in Corvane v Pellham",
+  "summary": "Take over a half-finished trial bundle, put the sections in the order the court directed, spot missing and wrong-version documents, check the pagination and deal with a late request from the other side.",
+  "firm": "halberd-row",
+  "module": "m07",
+  "competencies": [
+    "documents",
+    "disputes",
+    "judgement"
+  ],
+  "difficulty": 2,
+  "estimatedMinutes": 35,
+  "certification": false,
+  "you": "Litigation assistant in the commercial disputes team, supporting Folasade Adeyemi (Senior Partner) and Daniel Mwangi (Associate).",
+  "briefing": "Trial in **Corvane Logistics Ltd v Pellham Systems Ltd** (matter 24017-0003, Claim No. BL-2025-000412) starts in three weeks. The pre-trial review (PTR) order requires us, as Claimant, to lodge the agreed electronic trial bundle by **4pm on {{date:D+7}}**.\n\nPiotr Kowalski built version 3 of the index last week but is off sick until further notice. Daniel Mwangi has asked you to pick it up. You have the PTR order, the firm's bundle protocol, Piotr's index v3 and the matter's document folders.\n\nYour job is to get the index right **before** anything is sent to Pellham's solicitors for agreement. Errors in a bundle index are copied into counsel's skeleton arguments, witness references and the judge's reading list, so fixing them now saves everyone time later.",
+  "variables": {
+    "counselName": [
+      "Edward Strang KC",
+      "Miriam Osei KC"
+    ],
+    "oppContact": [
+      "Rachel Dunmore",
+      "Callum Fry",
+      "Neha Bassi"
+    ],
+    "piotrNote": [
+      "off sick until further notice",
+      "on unexpected leave this week"
+    ]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-mwangi",
+        "to": "you",
+        "cc": [
+          "p-adeyemi"
+        ],
+        "received": "D+0 08:05",
+        "subject": "Corvane v Pellham (24017-0003) – trial bundle – please take over from Piotr",
+        "body": "Hi,\n\nPiotr is {{piotrNote}}, so please take over the trial bundle. His index v3 is in the Bundle folder. Before anything goes to Pellham's solicitors for agreement, I need you to:\n\n1. Check the section order against paragraph 4 of the PTR order and our bundle protocol.\n2. Tell me what is missing or is the wrong version.\n3. Check the pagination. The e-bundle platform paginates automatically, but Piotr typed the page ranges into the index by hand.\n\nThe bundle must be lodged by 4pm on {{date:D+7}}. I'd like a clean index to send to {{oppContact}} at Kerridge Hale by {{day:D+1}} lunchtime.\n\nThanks,\nDaniel\n\n**Daniel Mwangi** | Associate | Halberd Row LLP\next. 221 | d.mwangi@halberdrow.example",
+        "attachments": [
+          "doc-1",
+          "doc-2",
+          "doc-3"
+        ],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "{{oppContact}} <disputes@kerridgehale.example>",
+        "to": "p-mwangi",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 09:41",
+        "subject": "Corvane v Pellham – BL-2025-000412 – additional documents for trial bundle",
+        "body": "Dear Mr Mwangi\n\nWe attach a further 46 pages of documents which our client wishes to be included in the trial bundle, comprising internal Corvane emails obtained through disclosure and a supplementary note from Mr Fenton (our expert). Please include them in section D and the correspondence section respectively and send us a revised index.\n\nWe would be grateful for confirmation today.\n\nYours sincerely\n\n{{oppContact}}\nKerridge Hale LLP\nSolicitors for the Defendant\nRef: KH/PEL/2290",
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "Lucy Barnard <clerks@fetterchambers.example>",
+        "to": "p-mwangi",
+        "cc": [
+          "you"
+        ],
+        "received": "D+0 10:15",
+        "subject": "Corvane v Pellham – counsel's bundle requirements",
+        "body": "Dear Daniel\n\n{{counselName}} asks that the electronic bundle be bookmarked by tab and document, with the index hyperlinked, and that a hard copy core bundle of the statements of case and the key contract documents be delivered to chambers. She would be grateful for a draft index as soon as one is available.\n\nKind regards\n\nLucy Barnard\nSenior Clerk, Fetter Chambers"
+      },
+      {
+        "id": "e4",
+        "from": "p-kowalski",
+        "to": "you",
+        "received": "D-3 17:52",
+        "subject": "Bundle handover notes (in case)",
+        "body": "Quick notes in case anyone needs to pick this up:\n\n- Index v3 is nearly there. I used the Defence from the original pleadings folder.\n- The experts' joint statement came in on Thursday. I haven't added it yet.\n- I put Marek Doyle's statement in from the drafts folder because I couldn't find the served version quickly.\n- Correspondence section: I swept in everything from the Pellham correspondence folder.\n\nPiotr"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Order following Pre-Trial Review (sealed)",
+        "folder": "Court documents",
+        "type": "form",
+        "version": "Sealed",
+        "modified": "D-4 15:00",
+        "author": "Court",
+        "body": "**IN THE HIGH COURT OF JUSTICE**\n**BUSINESS AND PROPERTY COURTS OF ENGLAND AND WALES**\n**BUSINESS LIST (ChD)**\nClaim No. BL-2025-000412\n\n**CORVANE LOGISTICS LIMITED** – Claimant\n**PELLHAM SYSTEMS LIMITED** – Defendant\n\n**ORDER**\n\nUPON the Pre-Trial Review\n\n**IT IS ORDERED THAT:**\n\n1. The trial shall commence on {{date:D+21}}, time estimate 5 days.\n2. Skeleton arguments shall be exchanged and filed by 4pm on {{date:D+14}}.\n3. The Claimant shall lodge an agreed electronic trial bundle by 4pm on {{date:D+7}}.\n4. The trial bundle shall be divided into sections in the following order: (A) statements of case; (B) orders; (C) witness statements of fact, Claimant's witnesses first; (D) expert evidence, including the experts' joint statement; (E) contract documents; (F) inter partes correspondence, in chronological order.\n5. Only the final, signed and served version of each witness statement and expert report shall be included.\n6. No document shall be included in the trial bundle that is the subject of a claim to privilege or that is without prejudice, save by agreement of the parties.\n7. Any party wishing to rely on a document not disclosed by 4pm on {{date:D-10}} must apply to the court for permission.\n8. Costs in the case."
+      },
+      {
+        "id": "doc-2",
+        "title": "Halberd Row bundle protocol (extract)",
+        "folder": "Know-how",
+        "type": "checklist",
+        "version": "v6",
+        "modified": "D-200 12:00",
+        "author": "p-rahman",
+        "body": "**Trial bundles – Halberd Row protocol (extract)**\n\n1. The court's order governs. If the order sets a structure, follow it exactly; otherwise use the relevant court guide and check with the fee earner.\n2. Page 1 of the bundle is the index. Pagination is continuous through the whole bundle and must match the e-bundle page numbers exactly.\n3. Statements of case go in this order: claim form, particulars of claim, defence, any reply. Where a statement of case has been amended, include the **current amended version**. Include superseded versions only if the fee earner instructs.\n4. Orders go in chronological order, earliest first.\n5. Witness statements and expert reports: final, signed, served versions only. Check the 'Served' folder, never 'Drafts'.\n6. Never include WP correspondence, counsel's advice, attendance notes or internal emails. If in doubt, ask.\n7. Remove duplicates, but keep the top copy of any email chain that adds a new message.\n8. Any request from the other side to add or remove documents goes to the fee earner. Support staff do not agree or refuse changes to the bundle's content."
+      },
+      {
+        "id": "doc-3",
+        "title": "Trial bundle index – v3 (Piotr Kowalski)",
+        "folder": "Bundle",
+        "type": "schedule",
+        "version": "v3",
+        "modified": "D-3 17:40",
+        "author": "p-kowalski",
+        "body": "**Corvane Logistics Ltd v Pellham Systems Ltd – Trial bundle index (v3)**\n\n| Tab | Document | Date | Pages |\n|---|---|---|---|\n| A1 | Claim Form | {{date:D-560}} | 1–4 |\n| A2 | Particulars of Claim | {{date:D-560}} | 5–22 |\n| A3 | Defence | {{date:D-520}} | 22–38 |\n| B1 | Order (CCMC) | {{date:D-380}} | 39–44 |\n| B2 | Order (permission to amend Defence) | {{date:D-450}} | 45–46 |\n| B3 | Order (PTR) | {{date:D-4}} | 47–50 |\n| C1 | Witness statement of Helena Price (Defendant) | {{date:D-120}} | 51–70 |\n| C2 | Witness statement of Marek Doyle (v4 draft) | {{date:D-130}} | 71–85 |\n| C3 | Witness statement of Simon Achterberg | {{date:D-120}} | 87–99 |\n| C3 | Witness statement of Priya Lal | {{date:D-120}} | 100–110 |\n| D1 | Expert report – Dr Ines Kavanagh (Claimant) | {{date:D-60}} | 111–160 |\n| D2 | Expert report – Mr Robert Fenton (Defendant) | {{date:D-60}} | 161–205 |\n| E1 | Master Services Agreement | {{date:D-900}} | 206–260 |\n| E2 | Statement of Work No. 1 | {{date:D-880}} | 261–275 |\n| F1 | Letter of claim (Halberd Row) | {{date:D-600}} | 276–280 |\n| F2 | Letter of response (Kerridge Hale) | {{date:D-580}} | 281–287 |\n| F3 | Letter (Kerridge Hale) – without prejudice save as to costs | {{date:D-300}} | 288–290 |\n| F4 | Counsel's note on cross-examination themes | {{date:D-20}} | 291–295 |\n| F5 | Email chain re go-live failures | {{date:D-700}} | 296–310 |"
+      },
+      {
+        "id": "doc-4",
+        "title": "Amended Defence (served)",
+        "folder": "Served",
+        "type": "form",
+        "version": "FINAL",
+        "modified": "D-440 16:00",
+        "author": "Kerridge Hale LLP",
+        "body": "Claim No. BL-2025-000412\n\n**AMENDED DEFENCE**\n\nAmended pursuant to the order dated {{date:D-450}}.\n\n1. It is admitted that the parties entered into the Master Services Agreement.\n2. It is denied that the warehouse management system failed to meet the acceptance criteria in Statement of Work No. 1. <u>Further, any delay to go-live was caused by the Claimant's failure to provide clean data by the migration date.</u>"
+      },
+      {
+        "id": "doc-5",
+        "title": "Reply (served)",
+        "folder": "Served",
+        "type": "form",
+        "version": "FINAL",
+        "modified": "D-420 11:20",
+        "author": "p-mwangi",
+        "body": "Claim No. BL-2025-000412\n\n**REPLY TO AMENDED DEFENCE**\n\n1. Save as admitted, the Claimant joins issue with the Amended Defence.\n2. It is denied that the Claimant failed to provide clean data. The data was delivered in the format agreed in Annex 3 to Statement of Work No. 1."
+      },
+      {
+        "id": "doc-6",
+        "title": "Experts' joint statement – Kavanagh and Fenton",
+        "folder": "Served",
+        "type": "report",
+        "version": "FINAL signed",
+        "modified": "D-4 12:15",
+        "author": "Dr Ines Kavanagh / Mr Robert Fenton",
+        "body": "**Joint statement of the IT experts**\n\n1. Agreed: the system did not complete the acceptance tests in Annex 2 on the first or the second attempt.\n2. Not agreed: whether the cause of the failures lay in the software configuration (Dr Kavanagh) or the quality of the migrated data (Mr Fenton)."
+      },
+      {
+        "id": "doc-7",
+        "title": "Witness statement of Marek Doyle – signed and served",
+        "folder": "Served",
+        "type": "form",
+        "version": "FINAL signed",
+        "modified": "D-120 16:45",
+        "author": "Marek Doyle",
+        "body": "Witness statement of Marek Doyle, Head of Warehouse Operations, Corvane Logistics Ltd. Signed with statement of truth and served on {{date:D-120}}. 15 pages."
+      }
+    ],
+    "calendar": [
+      {
+        "id": "cal-1",
+        "owner": "p-mwangi",
+        "title": "Send draft index to Kerridge Hale for agreement",
+        "start": "D+1 12:00",
+        "end": "D+1 12:30",
+        "location": "Desk"
+      },
+      {
+        "id": "cal-2",
+        "owner": "you",
+        "title": "KEY DATE: lodge agreed e-bundle – 4pm",
+        "start": "D+7 09:00",
+        "end": "D+7 16:00",
+        "location": "Court e-bundle upload",
+        "notes": "PTR order para 3. Warnings at D+0 and D+5."
+      },
+      {
+        "id": "cal-3",
+        "owner": "p-adeyemi",
+        "title": "Trial – Corvane v Pellham (day 1)",
+        "start": "D+21 10:30",
+        "end": "D+21 16:30",
+        "location": "Rolls Building"
+      }
+    ],
+    "tasks": [
+      {
+        "id": "tk-1",
+        "title": "Finalise trial bundle index v4",
+        "due": "D+1",
+        "owner": "you",
+        "matter": "mt-1"
+      },
+      {
+        "id": "tk-2",
+        "title": "Hard copy core bundle to Fetter Chambers",
+        "due": "D+8",
+        "owner": "you",
+        "matter": "mt-1",
+        "notes": "Statements of case and key contract documents, per counsel's clerk."
+      }
+    ],
+    "matters": [
+      "mt-1",
+      "mt-2"
+    ],
+    "chat": [
+      {
+        "from": "p-nakamura",
+        "at": "D+0 09:50",
+        "text": "Saw Kerridge Hale's email about the extra 46 pages. Shall I just add them? It's only a few emails."
+      },
+      {
+        "from": "p-mwangi",
+        "at": "D+0 10:02",
+        "text": "I'm in a client call until 11. Please don't send anything to Kerridge Hale until I've seen the index."
+      }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "sequence",
+      "title": "Put the bundle sections in the directed order",
+      "instructions": "Using paragraph 4 of the PTR order (doc-1) and the firm's protocol (doc-2), put these sections in the order in which they must appear in the trial bundle.",
+      "weight": 2,
+      "items": [
+        {
+          "id": "s1",
+          "text": "Index (page 1 of the bundle)"
+        },
+        {
+          "id": "s2",
+          "text": "Section A – Statements of case (claim form, particulars, amended defence, reply)"
+        },
+        {
+          "id": "s3",
+          "text": "Section B – Orders, earliest first"
+        },
+        {
+          "id": "s4",
+          "text": "Section C – Witness statements of fact, Claimant's witnesses first"
+        },
+        {
+          "id": "s5",
+          "text": "Section D – Expert evidence, including the joint statement"
+        },
+        {
+          "id": "s6",
+          "text": "Section E – Contract documents"
+        },
+        {
+          "id": "s7",
+          "text": "Section F – Inter partes correspondence, chronological"
+        }
+      ],
+      "rubric": "Score = longest run of sections in the correct relative order / 7. The order is set by paragraph 4 of the PTR order. The protocol puts the index first.",
+      "modelAnswer": "Index, then A statements of case, B orders, C witness statements (Claimant first), D expert evidence, E contract documents, F correspondence. Where the court's order sets a structure, follow it to the letter, even if counsel or your own team usually do it differently. If something in the order is unclear, ask the fee earner. Don't guess."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "Find the missing and wrong-version documents",
+      "instructions": "Compare Piotr's index v3 (doc-3) with the PTR order (doc-1), the protocol (doc-2), the Served folder (doc-4 to doc-7) and Piotr's handover note (e4). Select **every** problem with the content of the index.",
+      "weight": 4,
+      "options": [
+        {
+          "id": "o1",
+          "text": "A3 is the original Defence, but the Amended Defence (doc-4) is the current statement of case.",
+          "correct": true,
+          "why": "The protocol requires the current amended version. Piotr's note confirms he used the original pleadings folder."
+        },
+        {
+          "id": "o2",
+          "text": "The Reply to Amended Defence (doc-5) is missing from section A.",
+          "correct": true,
+          "why": "A Reply was served and is a statement of case. It belongs at A4."
+        },
+        {
+          "id": "o3",
+          "text": "C2 is Marek Doyle's unsigned v4 draft, not the signed, served statement (doc-7).",
+          "correct": true,
+          "why": "Paragraph 5 of the order allows only final, signed, served versions. Piotr took it from Drafts."
+        },
+        {
+          "id": "o4",
+          "text": "The experts' joint statement (doc-6) is missing from section D.",
+          "correct": true,
+          "why": "Paragraph 4(D) of the order expressly includes the joint statement. It arrived on Thursday and was never added."
+        },
+        {
+          "id": "o5",
+          "text": "F3, the Kerridge Hale 'without prejudice save as to costs' letter, must be removed.",
+          "correct": true,
+          "why": "Paragraph 6 of the order and protocol point 6 both exclude WP material. If it were included, the trial judge would see settlement correspondence."
+        },
+        {
+          "id": "o6",
+          "text": "F4, counsel's note on cross-examination themes, must be removed.",
+          "correct": true,
+          "why": "It is privileged work product. Including it would put our trial strategy in front of the other side and the judge."
+        },
+        {
+          "id": "o7",
+          "text": "Section B orders are not in chronological order: the amendment order (B2) predates the CCMC order (B1).",
+          "correct": true,
+          "why": "The protocol requires orders earliest first. The amendment order dated D-450 should come before the CCMC order dated D-380."
+        },
+        {
+          "id": "o8",
+          "text": "The Master Services Agreement should be moved to section F because it was sent under cover of a letter.",
+          "correct": false,
+          "why": "The MSA is a contract document and belongs in section E, however it was sent."
+        },
+        {
+          "id": "o9",
+          "text": "F5, the email chain from D-700, is out of chronological order in section F.",
+          "correct": true,
+          "why": "Section F must be chronological. An email chain dated D-700 should come before the letter of claim dated D-600."
+        },
+        {
+          "id": "o10",
+          "text": "The Claim Form should be removed because it is superseded by the Particulars of Claim.",
+          "correct": false,
+          "why": "The claim form is a statement of case in its own right and always goes in section A."
+        }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) / 8, floored at 0. Eight genuine problems: wrong Defence version, missing Reply, draft witness statement, missing joint statement, WP letter, privileged counsel's note, orders out of sequence, correspondence out of sequence.",
+      "modelAnswer": "Problems: o1, o2, o3, o4, o5, o6, o7 and o9. The WP letter (F3) and counsel's note (F4) are the most serious. Either one reaching the court could prejudice the client and would need explaining to the judge. Piotr's handover note shows how these errors happen: documents taken from the wrong folders ('original pleadings', 'Drafts') and a whole folder swept in without checking each document. Always check against the Served folder and look at every document's heading."
+    },
+    {
+      "id": "t3",
+      "kind": "proofread",
+      "title": "Check the index entries and pagination",
+      "instructions": "These are the index lines from v3 as they will appear once the content issues are fixed, still with Piotr's hand-typed page ranges. Pagination must be continuous with no gaps or overlaps (protocol point 2). Click every line with an error in tab number, page range or description.",
+      "weight": 3,
+      "document": "doc-3",
+      "segments": [
+        {
+          "id": "g1",
+          "text": "A1 | Claim Form | 1–4"
+        },
+        {
+          "id": "g2",
+          "text": "A2 | Particulars of Claim | 5–22"
+        },
+        {
+          "id": "g3",
+          "text": "A3 | Amended Defence | 22–38",
+          "error": {
+            "fix": "A3 | Amended Defence | 23–38",
+            "why": "Page 22 is already the last page of A2, so the ranges overlap. A3 starts at 23."
+          }
+        },
+        {
+          "id": "g4",
+          "text": "A4 | Reply to Amended Defence | 39–42"
+        },
+        {
+          "id": "g5",
+          "text": "C1 | Witness statement of Helena Price (Defendant) | 55–74",
+          "error": {
+            "fix": "C1 | Witness statement of Helena Price (Claimant)",
+            "why": "Helena Price is Corvane's Legal Director and a Claimant witness. A wrong party label in the index misleads the judge and counsel."
+          }
+        },
+        {
+          "id": "g6",
+          "text": "C2 | Witness statement of Marek Doyle (signed) | 75–89"
+        },
+        {
+          "id": "g7",
+          "text": "C3 | Witness statement of Simon Achterberg | 90–102"
+        },
+        {
+          "id": "g8",
+          "text": "C3 | Witness statement of Priya Lal | 103–113",
+          "error": {
+            "fix": "C4 | Witness statement of Priya Lal | 103–113",
+            "why": "Tab C3 is used twice. Duplicate tab numbers break counsel's cross-references and the e-bundle bookmarks."
+          }
+        },
+        {
+          "id": "g9",
+          "text": "D1 | Expert report – Dr Ines Kavanagh (Claimant) | 114–163"
+        },
+        {
+          "id": "g10",
+          "text": "D2 | Expert report – Mr Robert Fenton (Defendant) | 164–208"
+        },
+        {
+          "id": "g11",
+          "text": "D3 | Experts' joint statement | 210–213",
+          "error": {
+            "fix": "D3 | Experts' joint statement | 209–212",
+            "why": "There is a gap: D2 ends at 208, so D3 must start at 209. A one-page gap usually means a blank or a missing page somewhere in the bundle."
+          }
+        }
+      ],
+      "rubric": "Score = (errors found − false flags × 0.5) / 4, floored at 0. The four errors are the A2/A3 overlap, Helena Price's party label, the duplicate tab C3, and the gap before D3.",
+      "modelAnswer": "Flag g3, g5, g8 and g11. Once the e-bundle is generated, check that the index page numbers match the platform's page stamps. Never rely on hand-typed ranges. Adding the Reply and the joint statement and removing F3 and F4 moves every page number after them, so check the index again after the final build."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Kerridge Hale's 46 extra pages",
+      "instructions": "Read Kerridge Hale's email (e2), the PTR order paragraph 7, the protocol point 8 and the chat. Ellen has offered to 'just add them'. What do you do?",
+      "weight": 3,
+      "options": [
+        {
+          "id": "o1",
+          "text": "Add the pages as requested. Kerridge Hale is entitled to have its documents in the bundle.",
+          "correct": false,
+          "why": "Bundle content is agreed between the solicitors, and paragraph 7 of the order may require a court application if any of these documents were not disclosed in time. Adding them is not your decision."
+        },
+        {
+          "id": "o2",
+          "text": "Reply to Kerridge Hale refusing the request because the documents came in late.",
+          "correct": false,
+          "why": "Refusing is also a decision for the fee earner. Replying at all goes against Daniel's instruction in chat."
+        },
+        {
+          "id": "o3",
+          "text": "Ask Ellen not to add anything. Forward e2 to Daniel with a short note: 46 pages requested, includes a supplementary expert note and Corvane internal emails, possible paragraph 7 issue, they want a reply today. Hold the index until he decides.",
+          "correct": true,
+          "why": "This follows the protocol and Daniel's instruction. It gives him the facts he needs (volume, type, the possible paragraph 7 and expert evidence point) and keeps the timetable visible."
+        },
+        {
+          "id": "o4",
+          "text": "Add them to a separate 'disputed' section without telling anyone, to save time.",
+          "correct": false,
+          "why": "Changing the bundle quietly means the fee earner loses control of its content. A supplementary expert note may need the court's permission before it can be used at all."
+        }
+      ],
+      "rubric": "Full marks for o3 only. The judgement point: the content of a trial bundle is the fee earner's decision, and late documents (especially new expert material) may raise procedural issues that only the fee earner can assess.",
+      "modelAnswer": "**o3.** Escalate with the facts and hold. A good escalation is short: what came in, from whom, how many pages, what kind of documents, which paragraph of the order may be relevant, and what deadline the other side is asking for. Daniel may agree, refuse or propose a separate section for disputed documents, but that is his decision, made with counsel if needed."
+    }
+  ],
+  "debrief": "Bundles look like an administrative job, but they are where litigation risk becomes visible. An experienced litigation assistant starts with the **order** (structure, versions, exclusions), then the **firm protocol**, and checks every entry against the **Served** folder, not the drafts or the original pleadings.\n\nIn this bundle, two errors were serious enough to embarrass the firm in court: a without prejudice letter and counsel's privileged note on cross-examination. Both came from sweeping an entire correspondence folder into section F. Others were quieter but still damaging: a superseded Defence, an unsigned draft statement and a missing joint statement mean counsel and the judge would work from the wrong documents.\n\nPagination is a detail that matters. Overlaps, gaps and duplicate tabs break every cross-reference in skeleton arguments and witness examination. Let the e-bundle platform paginate, then check that the index matches its page stamps after every rebuild.\n\nFinally, the request from the other side is a decision point. Deciding what goes into an agreed bundle, especially late expert material that may need the court's permission, is for the fee earner. Your value is in escalating quickly and clearly, and keeping the deadline in view."
+}

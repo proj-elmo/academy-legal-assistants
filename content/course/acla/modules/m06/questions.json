@@ -1,0 +1,730 @@
+{
+  "module": "m06",
+  "questions": [
+    {
+      "id": "m06-q001", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Why do most firms run the conflict check before taking detailed information about a new matter?",
+      "options": [
+        { "id": "a", "text": "So the firm does not receive confidential information from someone it may be unable to act for" },
+        { "id": "b", "text": "Because the MLR 2017 require conflict checks before identity checks" },
+        { "id": "c", "text": "So that the client can be charged for the conflict check" },
+        { "id": "d", "text": "Because the engagement letter cannot be drafted until the conflict check is complete" }
+      ],
+      "answer": ["a"],
+      "explanation": "Taking detailed confidential information before the firm knows it is free to act can create problems for the firm and for existing clients if a conflict emerges. Conflict checks are a conduct requirement under the SRA Code, not an MLR 2017 rule about order. Charging and drafting are not the reason for running the check early.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q002", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "When an existing client instructs the firm on a new matter, no new conflict check is needed because the client has already been checked.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Each new matter involves different parties and facts, so a fresh conflict check is required. The firm will also consider whether the client's CDD needs refreshing as part of ongoing monitoring.",
+      "sources": ["sra-code-solicitors", "mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q003", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 2, "format": "order", "pools": ["practice"],
+      "stem": "Put these onboarding stages in the order a firm following a conflict-check-first procedure would normally complete them.",
+      "options": [
+        { "id": "a", "text": "Record the enquiry and the names of all parties" },
+        { "id": "b", "text": "Run the conflict search" },
+        { "id": "c", "text": "Verify identity and identify beneficial owners" },
+        { "id": "d", "text": "Fee earner completes the client and matter risk assessment" },
+        { "id": "e", "text": "Send the engagement letter" },
+        { "id": "f", "text": "Open the matter" }
+      ],
+      "answer": ["a", "b", "c", "d", "e", "f"],
+      "explanation": "Names are captured first so they can be searched; the conflict check confirms the firm is free to act; CDD and the risk assessment establish who the client is and how risky the matter is; only then does the firm confirm its terms and open the matter. Some firms run CDD in parallel with the conflict check, so always follow your firm's procedure.",
+      "sources": ["sra-code-solicitors", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q004", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "Accounts tell you that £15,000 has arrived in client account referencing a prospective client whose identity checks are not yet complete and whose matter has not been opened. What should you do?",
+      "options": [
+        { "id": "a", "text": "Ask accounts to post it to a general suspense ledger and carry on chasing the ID" },
+        { "id": "b", "text": "Tell the fee earner straight away so they can decide, with accounts and compliance staff as needed, how to deal with the money" },
+        { "id": "c", "text": "Return the money to the sender yourself by asking accounts to make a transfer" },
+        { "id": "d", "text": "Open the matter now so the money can be allocated to it" }
+      ],
+      "answer": ["b"],
+      "explanation": "Money arriving before onboarding is complete is something the fee earner must know about immediately, and may need compliance input. Returning funds can itself raise money laundering issues, so it is not a step to take on your own. Opening the matter early bypasses the firm's controls.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q005", "module": "m06", "lesson": "m06-l02", "competency": "conduct", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Under paragraph 6.1 of the SRA Code of Conduct for Solicitors, what is the position where there is an own interest conflict or a significant risk of one?",
+      "options": [
+        { "id": "a", "text": "The solicitor may act if the client gives informed written consent" },
+        { "id": "b", "text": "The solicitor does not act" },
+        { "id": "c", "text": "The solicitor may act if an information barrier is put in place" },
+        { "id": "d", "text": "The solicitor may act if the COLP approves" }
+      ],
+      "answer": ["b"],
+      "explanation": "Paragraph 6.1 states that you do not act if there is an own interest conflict or a significant risk of one. Unlike client conflicts under paragraph 6.2, there is no consent-based exception, and neither safeguards nor internal approval can override it.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q006", "module": "m06", "lesson": "m06-l02", "competency": "compliance", "difficulty": 2, "format": "msq", "pools": ["practice"],
+      "stem": "You need to run a conflict search for a proposed opponent called \"Muhammad Al-Rashid\". Which search approaches would improve the reliability of the search? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Searching common spelling variants such as Mohammed and Mohamed" },
+        { "id": "b", "text": "Searching the surname with and without the hyphen and prefix" },
+        { "id": "c", "text": "Searching only the exact full name as given, to avoid irrelevant results" },
+        { "id": "d", "text": "Saving the search report with the terms used and the date" },
+        { "id": "e", "text": "Asking the client whether the opponent has used any other names" }
+      ],
+      "answer": ["a", "b", "d", "e"],
+      "explanation": "Names are recorded inconsistently across systems, so variants and alternative forms make a search more reliable, and asking about other names fills gaps. Recording terms and date makes the search auditable. Searching only the exact name is the most common way conflicts are missed.",
+      "sources": ["sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q007", "module": "m06", "lesson": "m06-l02", "competency": "compliance", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "To find the directors, former names and shareholders of a UK company before running a conflict search, you would normally check the public register at ____ House.",
+      "answer": ["Companies", "Companies House"],
+      "explanation": "Companies House holds the public register of UK companies, including officers, persons with significant control and former names. Searching these connected persons is often how hidden conflicts are found.",
+      "sources": ["sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q008", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Which of the following is part of customer due diligence under the MLR 2017, in addition to identifying and verifying the client?",
+      "options": [
+        { "id": "a", "text": "Obtaining a credit score for the client" },
+        { "id": "b", "text": "Assessing the purpose and intended nature of the business relationship or transaction" },
+        { "id": "c", "text": "Confirming the client has instructed no other firm" },
+        { "id": "d", "text": "Agreeing the fee before the identity check" }
+      ],
+      "answer": ["b"],
+      "explanation": "CDD includes identifying and verifying the client, identifying beneficial owners, understanding the purpose and intended nature of the relationship or transaction, and ongoing monitoring. Credit scores, other firms and fees are not CDD elements.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q009", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "The MLR 2017 contain a single list of identity documents that every law firm must accept and no others.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "The regulations require verification from a reliable, independent source but do not prescribe a list of documents. Firms set their own policies, guided by the Legal Sector Affinity Group guidance, which is why acceptable evidence varies between firms.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q010", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A new corporate client, Tallis Engineering Ltd, has three shareholders: Ana Sousa (60%), Ben Ward (30%) and Chris Lowe (10%). Mr Lowe is a director but has no other control. Based on the shareholding threshold in the MLR 2017, who are the beneficial owners?",
+      "options": [
+        { "id": "a", "text": "Ana Sousa only" },
+        { "id": "b", "text": "Ana Sousa and Ben Ward" },
+        { "id": "c", "text": "All three shareholders" },
+        { "id": "d", "text": "Chris Lowe only, as the director" }
+      ],
+      "answer": ["b"],
+      "explanation": "A beneficial owner of a company includes any individual who ultimately owns or controls more than 25% of the shares or voting rights. Ana (60%) and Ben (30%) exceed that threshold; Chris (10%) does not and has no other control. Being a director does not by itself make someone a beneficial owner, although the fee earner will consider control in the round.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q011", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A client brings in her passport to be copied. You notice it expired three months ago. Under a typical CDD policy, what should you do?",
+      "options": [
+        { "id": "a", "text": "Copy it and certify it, as the photograph is still recognisable" },
+        { "id": "b", "text": "Explain that the firm needs current identity evidence, ask whether she has an alternative such as a photocard driving licence, and tell the fee earner" },
+        { "id": "c", "text": "Refuse to act for her" },
+        { "id": "d", "text": "Accept it and note on the file that it is expired" }
+      ],
+      "answer": ["b"],
+      "explanation": "Most policies require current identity documents, so an expired passport should not simply be accepted. Asking for an alternative under the firm's policy and keeping the fee earner informed is the right approach. Refusing to act is not your decision, and some policies do allow exceptions with fee earner approval.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q012", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 1, "format": "fill", "pools": ["practice"],
+      "stem": "In most law firms the nominated officer who receives internal reports of suspected money laundering is known by the abbreviation ____.",
+      "answer": ["MLRO"],
+      "explanation": "The MLRO (money laundering reporting officer) is the nominated officer who receives internal reports and decides whether to make a suspicious activity report to the National Crime Agency.",
+      "sources": ["mlr-2017", "sra-aml-firm-requirements"], "version": 1
+    },
+    {
+      "id": "m06-q013", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 1, "format": "match", "pools": ["practice"],
+      "stem": "Match each term to its meaning.",
+      "options": [
+        { "id": "a", "text": "Source of funds" },
+        { "id": "b", "text": "Source of wealth" },
+        { "id": "c", "text": "Enhanced due diligence" },
+        { "id": "d", "text": "Ongoing monitoring" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Where the money for this transaction comes from" },
+        { "id": "x", "text": "How the client acquired their overall assets" },
+        { "id": "y", "text": "Additional measures required in higher-risk situations" },
+        { "id": "z", "text": "Keeping CDD current and checking transactions fit the client's profile" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Source of funds is transaction-specific; source of wealth is about the client's overall financial position. EDD applies where risk is higher, and ongoing monitoring continues throughout every business relationship.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q014", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "A client is buying a flat using £180,000 from the sale of shares and a £220,000 mortgage. The fee earner asks you to request source of funds evidence. Which request best fits?",
+      "options": [
+        { "id": "a", "text": "Five years of payslips to show how the client built up their wealth" },
+        { "id": "b", "text": "Evidence of the share sale proceeds reaching the client's account, and the mortgage offer" },
+        { "id": "c", "text": "A copy of the client's passport" },
+        { "id": "d", "text": "A reference from the client's employer" }
+      ],
+      "answer": ["b"],
+      "explanation": "Source of funds evidence traces the money being used in this transaction: here, the share sale proceeds and the mortgage. Payslips over years go to source of wealth, and a passport is identity evidence. An employer reference does not show where the purchase money comes from.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q015", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 1, "format": "tf", "pools": ["practice"],
+      "stem": "Money saved by evading tax can be criminal property for the purposes of the Proceeds of Crime Act 2002.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "Criminal property is a person's benefit from criminal conduct, which includes tax evasion, fraud and bribery, not just drug offences. That is why unexplained funds of any kind need explanation.",
+      "sources": ["poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q016", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 1, "format": "msq", "pools": ["practice"],
+      "stem": "Which of these are commonly recognised money laundering red flags that should be escalated? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "A deposit paid by an unconnected overseas company with no explanation" },
+        { "id": "b", "text": "A client who will not provide identification but wants to proceed urgently" },
+        { "id": "c", "text": "A client who asks for the fee earner's direct dial number" },
+        { "id": "d", "text": "A transaction abandoned after funds are deposited, with a request to refund to a different account" },
+        { "id": "e", "text": "A client who asks for documents to be sent by post rather than email" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "Unexplained third-party payments, reluctance to provide ID combined with urgency, and refunds to a different account are classic warning signs. Asking for a direct dial or a postal preference are ordinary client requests.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q017", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 2, "format": "mcq", "pools": ["practice"],
+      "stem": "You have reported a concern about a client's funds to the MLRO. Which note on the general matter file is most appropriate?",
+      "options": [
+        { "id": "a", "text": "\"Client is probably laundering money. SAR likely.\"" },
+        { "id": "b", "text": "\"Funds of £42,000 received 3 March from an account in a third party's name. Referred to fee earner 3 March.\"" },
+        { "id": "c", "text": "\"Reported to MLRO, do not tell client.\"" },
+        { "id": "d", "text": "No note at all, ever, about the funds" }
+      ],
+      "answer": ["b"],
+      "explanation": "A factual note about the funds and the referral is appropriate. Speculation and references to the MLRO or a SAR should not go on the general file, which the client may later see; internal reports are kept separately by the MLRO. A complete absence of any factual record of the money would leave the file inaccurate.",
+      "sources": ["lsag-aml-guidance", "poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q018", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["practice"],
+      "stem": "You have made an internal report about a client. In the kitchen, a colleague from another department says, \"I heard there's an issue with your Stanton client. What's going on?\" What should you do?",
+      "options": [
+        { "id": "a", "text": "Explain briefly, since they work for the same firm" },
+        { "id": "b", "text": "Say you cannot discuss it and, if you are concerned about how they heard, mention it to the fee earner or MLRO" },
+        { "id": "c", "text": "Deny there is any issue" },
+        { "id": "d", "text": "Tell them the MLRO is involved so they understand it is serious" }
+      ],
+      "answer": ["b"],
+      "explanation": "Information about internal reports is shared only with those who need to know, even within the firm, because wider circulation increases the risk of tipping off. Politely declining and flagging any leak is correct. Explaining or naming the MLRO spreads the information; an outright untrue denial is unnecessary and unprofessional.",
+      "sources": ["poca-2002", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q019", "module": "m06", "lesson": "m06-l06", "competency": "communication", "difficulty": 1, "format": "mcq", "pools": ["practice"],
+      "stem": "Paragraph 8.3 of the SRA Code of Conduct for Solicitors requires clients to be told in writing at the time of engagement about which of the following?",
+      "options": [
+        { "id": "a", "text": "Their right to complain, how and to whom to complain, and any right to complain to the Legal Ombudsman and when" },
+        { "id": "b", "text": "The names of every member of staff who might work on the file" },
+        { "id": "c", "text": "The firm's annual turnover" },
+        { "id": "d", "text": "The outcome the firm expects to achieve" }
+      ],
+      "answer": ["a"],
+      "explanation": "Paragraph 8.3 covers complaints information: the right to complain to the firm about services and charges, how and to whom, and any right to complain to the Legal Ombudsman and when. The other items are not required by that paragraph.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q020", "module": "m06", "lesson": "m06-l06", "competency": "compliance", "difficulty": 2, "format": "fill", "pools": ["practice"],
+      "stem": "Under regulation 40 of the MLR 2017, CDD records must be kept for ____ years from when the business relationship ends (write the number in figures or words).",
+      "answer": ["5", "five"],
+      "explanation": "Regulation 40 requires the records to be kept for five years beginning when the firm knows, or has reasonable grounds to believe, that the business relationship has ended or the occasional transaction is complete.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+
+    {
+      "id": "m06-q021", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "A new client, Mr Desmond Clarke, asks you to \"get started on the share transfer documents today\" because his buyer is ready. His identity checks have not been completed. What should you do?",
+      "options": [
+        { "id": "a", "text": "Start drafting, since the checks will probably be fine" },
+        { "id": "b", "text": "Explain that the firm must complete its checks first, chase the outstanding evidence, and tell the fee earner about the time pressure" },
+        { "id": "c", "text": "Tell Mr Clarke the firm cannot act for him" },
+        { "id": "d", "text": "Ask a colleague to draft the documents so the work is not in your name" }
+      ],
+      "answer": ["b"],
+      "explanation": "Substantive work should not start until checks are complete unless the fee earner authorises an exception within the firm's procedure. Chasing the evidence and telling the fee earner about the deadline lets them decide. Refusing to act is not your decision, and passing the work to a colleague does not change the position.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q022", "module": "m06", "lesson": "m06-l01", "competency": "judgement", "difficulty": 3, "format": "msq", "pools": ["assessment"],
+      "stem": "Which of these onboarding tasks would normally be appropriate for a legal assistant to carry out? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Running the conflict search and saving the results" },
+        { "id": "b", "text": "Deciding that a conflict search match is a different person and clearing the check" },
+        { "id": "c", "text": "Sending the client the firm's identity verification request" },
+        { "id": "d", "text": "Setting the client's AML risk rating as low" },
+        { "id": "e", "text": "Completing the matter opening form for the fee earner's approval" }
+      ],
+      "answer": ["a", "c", "e"],
+      "explanation": "Assistants commonly run searches, request identity evidence and prepare matter opening forms. Deciding whether a conflict match matters and setting the risk rating are judgements for the fee earner or compliance staff.",
+      "sources": ["sra-code-solicitors", "sra-client-matter-risk-template"], "version": 1
+    },
+    {
+      "id": "m06-q023", "module": "m06", "lesson": "m06-l02", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "Your conflict search for a new employment claim against Lisle Retail Ltd shows the firm acted for Lisle Retail Ltd six years ago on a dispute with a different employee. The matter is closed. What should you do?",
+      "options": [
+        { "id": "a", "text": "Treat the search as clear because the earlier matter is closed and involved a different employee" },
+        { "id": "b", "text": "Refer the match to the fee earner with the search report, without opening the matter, so they can consider any conflict or confidential information issue" },
+        { "id": "c", "text": "Contact Lisle Retail Ltd to ask whether it objects" },
+        { "id": "d", "text": "Decline the instruction on the firm's behalf" }
+      ],
+      "answer": ["b"],
+      "explanation": "A former client match may involve confidential information relevant to the new claim, such as the company's HR practices. The fee earner must assess it. Contacting the former client would disclose the new client's matter, and declining is not your decision.",
+      "sources": ["sra-code-solicitors", "sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q024", "module": "m06", "lesson": "m06-l02", "competency": "conduct", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "While opening a boundary dispute matter, you realise the neighbour on the other side is your aunt's husband. The firm's database shows no match. What is the best course of action?",
+      "options": [
+        { "id": "a", "text": "Say nothing, as the database search was clear" },
+        { "id": "b", "text": "Tell the fee earner about the connection so they can decide how to manage it" },
+        { "id": "c", "text": "Phone your aunt to see whether it would cause a problem" },
+        { "id": "d", "text": "Quietly ask a colleague to take over the file" }
+      ],
+      "answer": ["b"],
+      "explanation": "A personal connection to a party is exactly the kind of information a database cannot capture, and it may raise own interest or confidentiality concerns. Disclosing it to the fee earner lets them manage it. Contacting your relative would breach confidentiality, and swapping files without explanation hides the issue.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q025", "module": "m06", "lesson": "m06-l02", "competency": "conduct", "difficulty": 2, "format": "tf", "pools": ["assessment"],
+      "stem": "When the firm declines an instruction because of a conflict, the decline letter should explain which other client the firm acts for so the prospective client understands.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Revealing the identity or affairs of another client would breach the firm's duty of confidentiality. Decline letters are deliberately brief and do not explain the conflict.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q026", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 2, "format": "msq", "pools": ["assessment"],
+      "stem": "You receive a certified copy of a client's driving licence. Under a typical CDD policy, which features should you check? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "The certifier has signed and dated the copy" },
+        { "id": "b", "text": "The certifier's name, occupation and contact details are given" },
+        { "id": "c", "text": "The certifier is a member of the client's family" },
+        { "id": "d", "text": "The licence is current and the name matches the instruction" },
+        { "id": "e", "text": "The photograph is clear enough to be useful" }
+      ],
+      "answer": ["a", "b", "d", "e"],
+      "explanation": "A useful certification is signed, dated and identifies the certifier so it can be checked, and the document must be current, consistent and legible. Firm policies normally exclude family members as certifiers because they are not independent.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q027", "module": "m06", "lesson": "m06-l03", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "A client, Ms Petra Novak, has ignored three requests for identity evidence over two weeks but keeps emailing instructions. The fee earner is on leave. What should you do?",
+      "options": [
+        { "id": "a", "text": "Carry on with the work, as the client is clearly engaged" },
+        { "id": "b", "text": "Raise it with the fee earner's supervisor or cover, as the firm cannot proceed without CDD and must consider whether there is anything to report" },
+        { "id": "c", "text": "Close the file and write to the client terminating the retainer" },
+        { "id": "d", "text": "Wait until the fee earner returns" }
+      ],
+      "answer": ["b"],
+      "explanation": "Under regulation 31, a firm that cannot complete CDD must not proceed and must consider whether a disclosure is required. Repeated non-compliance is therefore a matter to escalate now, to whoever is covering. Terminating the retainer is a fee earner decision, and continuing or waiting both carry risk.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q028", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 1, "format": "tf", "pools": ["assessment"],
+      "stem": "The MLR 2017 do not apply to every type of legal work, although many firms carry out identity checks on all new clients as a matter of policy.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["t"],
+      "explanation": "The regulations apply to independent legal professionals when they participate in certain financial or real property transactions, and to tax advice and trust or company services. Much other work, such as most litigation, falls outside, but firm policies often require checks for every client.",
+      "sources": ["sra-aml-scope", "mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q029", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Screening shows that a new client is a serving member of a foreign national parliament. Which measure does the MLR 2017 specifically require before the firm establishes the relationship?",
+      "options": [
+        { "id": "a", "text": "Approval from the firm's senior management" },
+        { "id": "b", "text": "A report to the National Crime Agency" },
+        { "id": "c", "text": "Written consent from the client's government" },
+        { "id": "d", "text": "Payment of fees in advance" }
+      ],
+      "answer": ["a"],
+      "explanation": "For a PEP, regulation 35 requires senior management approval, adequate measures to establish source of wealth and source of funds, and enhanced ongoing monitoring. Being a PEP is not itself suspicious, so no report is required just for that reason.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q030", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 2, "format": "match", "pools": ["assessment"],
+      "stem": "Match each provision of the Proceeds of Crime Act 2002 to the conduct it covers.",
+      "options": [
+        { "id": "a", "text": "Section 327" },
+        { "id": "b", "text": "Section 328" },
+        { "id": "c", "text": "Section 329" },
+        { "id": "d", "text": "Section 333A" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Concealing, disguising, converting or transferring criminal property" },
+        { "id": "x", "text": "Being concerned in an arrangement facilitating another's acquisition, retention, use or control of criminal property" },
+        { "id": "y", "text": "Acquiring, using or possessing criminal property" },
+        { "id": "z", "text": "Tipping off in the regulated sector" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Sections 327 to 329 are the principal money laundering offences, with section 328 (arrangements) the most relevant to law firms acting on transactions. Section 333A is the regulated sector tipping off offence.",
+      "sources": ["poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q031", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["assessment"],
+      "stem": "What is the firm-wide risk assessment required by regulation 18 of the MLR 2017?",
+      "options": [
+        { "id": "a", "text": "A risk assessment of each individual client carried out at onboarding" },
+        { "id": "b", "text": "A written assessment of the money laundering and terrorist financing risks the firm faces across its business" },
+        { "id": "c", "text": "An annual review of the firm's professional indemnity insurance" },
+        { "id": "d", "text": "A health and safety assessment of the firm's offices" }
+      ],
+      "answer": ["b"],
+      "explanation": "The firm-wide risk assessment looks at the risks across the business, considering clients, services, transactions, delivery channels and geography. Individual client and matter risk assessments are separate and are informed by it.",
+      "sources": ["mlr-2017", "sra-aml-firm-requirements"], "version": 1
+    },
+    {
+      "id": "m06-q032", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 2, "format": "order", "pools": ["assessment"],
+      "stem": "You notice that a client's explanation of where purchase funds came from has changed twice. Put these steps in the order you should take them.",
+      "options": [
+        { "id": "a", "text": "Note the facts: what was said, when and in which documents" },
+        { "id": "b", "text": "Tell the fee earner promptly, or the MLRO if your procedure requires" },
+        { "id": "c", "text": "Make or support an internal report to the MLRO" },
+        { "id": "d", "text": "Follow the MLRO's instructions on whether and how the matter proceeds" }
+      ],
+      "answer": ["a", "b", "c", "d"],
+      "explanation": "Capturing the facts allows accurate escalation, which should happen promptly. The internal report puts the decision with the nominated officer, whose instructions you then follow, while behaving normally with the client.",
+      "sources": ["poca-2002", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q033", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["assessment"],
+      "stem": "A client sends £50,000 for a £5,000 payment on account, says it was a mistake and asks for £45,000 to be refunded to a different bank account in a relative's name. What is the best response?",
+      "options": [
+        { "id": "a", "text": "Ask accounts to make the refund promptly to keep the client happy" },
+        { "id": "b", "text": "Refund to the original paying account instead and say nothing" },
+        { "id": "c", "text": "Do not arrange any refund; tell the fee earner straight away, as this pattern is a recognised red flag and the MLRO may need to be involved" },
+        { "id": "d", "text": "Ask the client to explain in writing why they want to use the relative's account" }
+      ],
+      "answer": ["c"],
+      "explanation": "Overpayment followed by a request to refund to a different account is a classic laundering pattern, because it makes funds appear to come from a law firm. Any refund decision belongs to the fee earner and potentially the MLRO. Questioning the client yourself risks investigating independently.",
+      "sources": ["lsag-aml-guidance", "poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q034", "module": "m06", "lesson": "m06-l05", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "Which of the following would NOT be tipping off?",
+      "options": [
+        { "id": "a", "text": "Telling the client that the firm has made a report to the National Crime Agency" },
+        { "id": "b", "text": "Asking the client for routine bank statements that the firm's CDD procedure requires" },
+        { "id": "c", "text": "Telling the client's business partner that the firm's MLRO is looking into the funds" },
+        { "id": "d", "text": "Hinting to the client that \"compliance has concerns\" about the money" }
+      ],
+      "answer": ["b"],
+      "explanation": "Routine CDD requests are a normal part of practice and do not disclose that a report has been made or an investigation is in prospect. Each of the other options reveals or signals a report or investigation and risks the offence.",
+      "sources": ["poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q035", "module": "m06", "lesson": "m06-l06", "competency": "matters", "difficulty": 2, "format": "mcq", "pools": ["assessment"],
+      "stem": "The managing director of Copperfield Print Ltd instructs the firm to renew the company's lease. How should the client be recorded on the matter opening form?",
+      "options": [
+        { "id": "a", "text": "The managing director as the client, with the company as a related party" },
+        { "id": "b", "text": "Copperfield Print Ltd as the client, with the managing director as an authorised contact" },
+        { "id": "c", "text": "Both the company and the managing director as joint clients" },
+        { "id": "d", "text": "Whichever the managing director prefers" }
+      ],
+      "answer": ["b"],
+      "explanation": "The lease belongs to the company, so the company is the client, and the director is recorded as the person authorised to give instructions. Getting this wrong affects conduct duties, CDD, the engagement letter and billing.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q036", "module": "m06", "lesson": "m06-l06", "competency": "compliance", "difficulty": 1, "format": "msq", "pools": ["assessment"],
+      "stem": "For which of these services do the SRA Transparency Rules require firms that offer them to publish price and service information? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Residential conveyancing" },
+        { "id": "b", "text": "Uncontested probate (collecting and distributing a deceased person's assets within the UK)" },
+        { "id": "c", "text": "Debt recovery up to £100,000 for businesses" },
+        { "id": "d", "text": "Complex commercial litigation in the High Court" },
+        { "id": "e", "text": "Large corporate mergers and acquisitions" }
+      ],
+      "answer": ["a", "b", "c"],
+      "explanation": "The Transparency Rules list specific services, including residential conveyancing, uncontested probate and debt recovery up to £100,000. Complex commercial litigation and large corporate deals are not on the list, although clients must still receive the best possible costs information under the Code.",
+      "sources": ["sra-transparency-rules"], "version": 1
+    },
+
+    {
+      "id": "m06-q037", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Which onboarding decision is normally reserved to the fee earner rather than the legal assistant?",
+      "options": [
+        { "id": "a", "text": "Which name variants to include in a conflict search" },
+        { "id": "b", "text": "The client and matter risk rating" },
+        { "id": "c", "text": "How to format the matter opening form" },
+        { "id": "d", "text": "When to send a reminder for outstanding identity documents" }
+      ],
+      "answer": ["b"],
+      "explanation": "The risk rating is a professional judgement made by the fee earner, often using a standard form. Search terms, form preparation and chasing documents are administrative tasks assistants commonly handle.",
+      "sources": ["sra-client-matter-risk-template"], "version": 1
+    },
+    {
+      "id": "m06-q038", "module": "m06", "lesson": "m06-l01", "competency": "compliance", "difficulty": 2, "format": "tf", "pools": ["exam"],
+      "stem": "Under the MLR 2017, a firm may always complete identity verification after work starts if the client is in a hurry.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Verification should generally take place before the relationship is established. There is a limited exception where it is necessary not to interrupt the normal conduct of business and there is little risk, with verification completed as soon as practicable. A client's hurry alone does not satisfy it, and the decision is the fee earner's.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q039", "module": "m06", "lesson": "m06-l01", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Your firm has allocated a restricted matter number for a new purchase while CDD is outstanding. A colleague suggests you send the local authority search now \"to save time\". What should you do?",
+      "options": [
+        { "id": "a", "text": "Send it, because a matter number exists" },
+        { "id": "b", "text": "Check with the fee earner, because the restricted status means substantive work should not start until checks are signed off or an exception is authorised" },
+        { "id": "c", "text": "Send it but do not record the time" },
+        { "id": "d", "text": "Ask the client whether they mind the search being sent early" }
+      ],
+      "answer": ["b"],
+      "explanation": "A restricted matter number exists for recording onboarding time, not to start substantive work. Ordering searches is substantive work and incurs disbursements, so the fee earner must decide. The client's view does not override the firm's procedure.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q040", "module": "m06", "lesson": "m06-l02", "competency": "conduct", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Two existing clients both want the firm to act for them in bidding for the same business. Under paragraph 6.2 of the SRA Code, which statement is correct?",
+      "options": [
+        { "id": "a", "text": "The firm can never act for both" },
+        { "id": "b", "text": "The firm may be able to act for both if they are competing for the same objective, all give informed consent given or evidenced in writing, appropriate safeguards protect confidential information, and the solicitor is satisfied it is reasonable to act" },
+        { "id": "c", "text": "The firm may act for both provided the assistant runs a conflict check" },
+        { "id": "d", "text": "The firm may act for both as long as different fee earners are used, without any consent" }
+      ],
+      "answer": ["b"],
+      "explanation": "Competing for the same objective is one of the two exceptions in paragraph 6.2, but only if all its conditions are met. That is a senior professional decision. A conflict check alone, or simply using different fee earners without consent, does not satisfy the Code.",
+      "sources": ["sra-code-solicitors", "sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q041", "module": "m06", "lesson": "m06-l02", "competency": "compliance", "difficulty": 1, "format": "msq", "pools": ["exam"],
+      "stem": "The proposed opponent in a commercial dispute is Redwell Haulage Ltd. Besides the company name, which related parties would typically be searched? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Its directors" },
+        { "id": "b", "text": "Its parent company" },
+        { "id": "c", "text": "Its former company names" },
+        { "id": "d", "text": "The court where the claim may be issued" },
+        { "id": "e", "text": "Any guarantor of the obligations in dispute" }
+      ],
+      "answer": ["a", "b", "c", "e"],
+      "explanation": "Directors, group companies, former names and guarantors can all reveal a connection to an existing or former client. The court is not a party and is not searched.",
+      "sources": ["sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q042", "module": "m06", "lesson": "m06-l02", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "Midway through a loan transaction, the lender's solicitors announce that a personal guarantee will be given by Mr Femi Adebayo, who was not mentioned at onboarding. What should happen?",
+      "options": [
+        { "id": "a", "text": "Nothing, because the conflict check was cleared at onboarding" },
+        { "id": "b", "text": "A conflict search on Mr Adebayo, with any match referred to the fee earner and the party added to the matter record" },
+        { "id": "c", "text": "Ask Mr Adebayo whether he has ever been a client of the firm" },
+        { "id": "d", "text": "Wait until completion and then search him" }
+      ],
+      "answer": ["b"],
+      "explanation": "Conflict checks must be re-run when new parties emerge, because the original clearance only covered the parties known at the time. Asking the guarantor directly is unreliable and inappropriate, and waiting until completion defeats the purpose.",
+      "sources": ["sra-code-solicitors", "sra-conflicts-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q043", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "A client's passport is in the name Joanne Price but she instructs as Joanne Okoro and her electronic check is in that name. What is the most appropriate step?",
+      "options": [
+        { "id": "a", "text": "Reject the passport as it is in the wrong name" },
+        { "id": "b", "text": "Note the discrepancy, ask under the firm's policy for evidence linking the names (such as a marriage certificate), and tell the fee earner" },
+        { "id": "c", "text": "Change the instruction to the passport name without asking" },
+        { "id": "d", "text": "Ignore it, as name changes are common" }
+      ],
+      "answer": ["b"],
+      "explanation": "Name changes often have an innocent explanation, but the link must be evidenced and the fee earner made aware. Rejecting the passport or ignoring the discrepancy are both wrong, and changing the client's name without asking creates inaccurate records.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q044", "module": "m06", "lesson": "m06-l03", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Under the MLR 2017, a client's identity must be verified on the basis of documents or information obtained from what kind of source?",
+      "options": [
+        { "id": "a", "text": "A reliable source which is independent of the client" },
+        { "id": "b", "text": "Any source the client chooses" },
+        { "id": "c", "text": "The client's own written statement" },
+        { "id": "d", "text": "A social media profile" }
+      ],
+      "answer": ["a"],
+      "explanation": "Regulation 28 requires verification on the basis of documents or information obtained from a reliable source which is independent of the customer. Self-declarations and social media do not meet that standard.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q045", "module": "m06", "lesson": "m06-l03", "competency": "judgement", "difficulty": 3, "format": "msq", "pools": ["exam"],
+      "stem": "A new corporate client is owned by a company registered overseas, which is in turn owned by a trust. The director instructing you says the owners \"prefer privacy\". Which actions are appropriate for you as the legal assistant? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "Record the ownership structure as far as it is known and pass it to the fee earner" },
+        { "id": "b", "text": "Flag the layered ownership and the privacy comment as factors the fee earner should consider" },
+        { "id": "c", "text": "Accept the director's identity alone as sufficient CDD" },
+        { "id": "d", "text": "Request the information the firm's policy requires to identify the beneficial owners" },
+        { "id": "e", "text": "Research the trust's beneficiaries yourself through online searches before telling anyone" }
+      ],
+      "answer": ["a", "b", "d"],
+      "explanation": "The firm must understand ownership and control and identify beneficial owners, and opaque structures are a risk factor the fee earner must weigh. Your role is to record, request what policy requires and flag. Accepting the director alone fails CDD, and independent investigation is not your role.",
+      "sources": ["mlr-2017", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q046", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "Since January 2024, what does the MLR 2017 say about the starting point for assessing a PEP entrusted with a prominent public function by the UK?",
+      "options": [
+        { "id": "a", "text": "They are automatically high risk and must be reported" },
+        { "id": "b", "text": "The starting point is that they present a lower level of risk than a non-domestic PEP, unless other factors increase it" },
+        { "id": "c", "text": "They are no longer treated as PEPs at all" },
+        { "id": "d", "text": "They are exempt from customer due diligence" }
+      ],
+      "answer": ["b"],
+      "explanation": "An amendment in force from January 2024 sets a lower-risk starting point for domestic PEPs. They remain PEPs, so enhanced measures still apply, and other risk factors can increase the assessment. Nothing exempts them from CDD.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q047", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 1, "format": "tf", "pools": ["exam"],
+      "stem": "Enhanced measures for a PEP stop on the day the person leaves their public office.",
+      "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+      "answer": ["f"],
+      "explanation": "Regulation 35 requires the enhanced measures to continue for at least 12 months after the person ceases to hold the prominent public function, and longer if the firm considers it appropriate given the risk.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q048", "module": "m06", "lesson": "m06-l04", "competency": "compliance", "difficulty": 2, "format": "match", "pools": ["exam"],
+      "stem": "Match each person to their usual AML responsibility in a law firm.",
+      "options": [
+        { "id": "a", "text": "MLRO" },
+        { "id": "b", "text": "MLCO" },
+        { "id": "c", "text": "Fee earner" },
+        { "id": "d", "text": "Legal assistant" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Decides whether to make a suspicious activity report to the NCA" },
+        { "id": "x", "text": "Responsible for the firm's overall compliance with the MLR 2017" },
+        { "id": "y", "text": "Carries out the client and matter risk assessment and applies CDD" },
+        { "id": "z", "text": "Follows procedures and reports concerns internally without delay" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "The MLRO handles external reporting decisions; the MLCO owns overall compliance; fee earners assess risk and apply CDD on their matters; and every member of staff, including assistants, must follow procedures and report internally.",
+      "sources": ["mlr-2017", "sra-aml-firm-requirements"], "version": 1
+    },
+    {
+      "id": "m06-q049", "module": "m06", "lesson": "m06-l04", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "While preparing a CDD file, you feel that a client's lifestyle seems inconsistent with her stated job. You are tempted to search her social media and property records to find out more. What is the right approach?",
+      "options": [
+        { "id": "a", "text": "Carry out the searches so you can give the fee earner a full picture" },
+        { "id": "b", "text": "Record the specific facts that prompted your concern and pass them to the fee earner, leaving any further enquiries to them or the MLRO" },
+        { "id": "c", "text": "Ask the client how she can afford her lifestyle" },
+        { "id": "d", "text": "Ignore your concern, as it is only a feeling" }
+      ],
+      "answer": ["b"],
+      "explanation": "Concerns should be escalated with the facts that prompted them, but independent investigation is not the assistant's role and may compromise later enquiries. Questioning the client risks tipping off, and ignoring a genuine concern may breach the duty to report.",
+      "sources": ["poca-2002", "lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q050", "module": "m06", "lesson": "m06-l05", "competency": "compliance", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Which best describes the tipping off offence in section 333A of the Proceeds of Crime Act 2002?",
+      "options": [
+        { "id": "a", "text": "Failing to report a suspicion to the MLRO" },
+        { "id": "b", "text": "Disclosing that a report has been made, or that an investigation is contemplated or under way, where that is likely to prejudice an investigation" },
+        { "id": "c", "text": "Accepting a cash payment over a set limit" },
+        { "id": "d", "text": "Acting for a client without a signed engagement letter" }
+      ],
+      "answer": ["b"],
+      "explanation": "Section 333A covers disclosures in the regulated sector that a report has been made or an investigation is contemplated or under way, where likely to prejudice an investigation. Failing to report is a different offence (section 330), and the other options are not tipping off.",
+      "sources": ["poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q051", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 2, "format": "msq", "pools": ["exam"],
+      "stem": "A report about a client has been made to the MLRO. Which of these statements to the client would risk tipping off? Select all that apply.",
+      "options": [
+        { "id": "a", "text": "\"Our money laundering officer is reviewing your file.\"" },
+        { "id": "b", "text": "\"I'll ask the fee earner to call you about that.\"" },
+        { "id": "c", "text": "\"Between us, I think they're worried about where your money came from.\"" },
+        { "id": "d", "text": "\"We may have to wait to hear back from the authorities before we can proceed.\"" },
+        { "id": "e", "text": "\"Thank you, I have received your email.\"" }
+      ],
+      "answer": ["a", "c", "d"],
+      "explanation": "Mentioning the MLRO's review, hinting at concerns about funds, or referring to waiting for the authorities all signal that a report or investigation exists. Referring the call to the fee earner and acknowledging an email are normal, neutral responses.",
+      "sources": ["poca-2002"], "version": 1
+    },
+    {
+      "id": "m06-q052", "module": "m06", "lesson": "m06-l05", "competency": "judgement", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "You notice that the fee earner you support has accepted several large third-party payments on a matter without the approvals the firm's policy requires, and has asked you not to mention it. What should you do?",
+      "options": [
+        { "id": "a", "text": "Comply with the request, as the fee earner is responsible for the matter" },
+        { "id": "b", "text": "Report your concern directly to the MLRO using the firm's internal reporting procedure" },
+        { "id": "c", "text": "Raise it with the client to check the payments are legitimate" },
+        { "id": "d", "text": "Discuss it with other assistants to see whether they have noticed anything similar" }
+      ],
+      "answer": ["b"],
+      "explanation": "Where the concern involves the fee earner, the internal reporting procedure allows, and requires, you to go directly to the MLRO. Your personal reporting obligation cannot be overridden by a colleague's request. Contacting the client or discussing it widely risks tipping off and breaches confidentiality.",
+      "sources": ["poca-2002", "mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q053", "module": "m06", "lesson": "m06-l05", "competency": "compliance", "difficulty": 2, "format": "order", "pools": ["exam"],
+      "stem": "An unexpected payment arrives on a matter from a party who is not the client. Put the assistant's actions in the correct order.",
+      "options": [
+        { "id": "a", "text": "Take no action that moves or confirms the funds" },
+        { "id": "b", "text": "Record the amount, payer and date" },
+        { "id": "c", "text": "Tell the fee earner in writing, marked confidential" },
+        { "id": "d", "text": "Refer any client questions about the funds to the fee earner" },
+        { "id": "e", "text": "Follow the fee earner's or MLRO's instructions on how to proceed" }
+      ],
+      "answer": ["a", "b", "c", "d", "e"],
+      "explanation": "First avoid doing anything with the money, then capture the facts and escalate them in writing. While the fee earner considers it, refer client queries to them so nothing is said that could tip off, and then act only on instructions.",
+      "sources": ["lsag-aml-guidance"], "version": 1
+    },
+    {
+      "id": "m06-q054", "module": "m06", "lesson": "m06-l06", "competency": "matters", "difficulty": 2, "format": "mcq", "pools": ["exam"],
+      "stem": "When opening a matter for \"Dr Samuel Ito\", you find an existing client record for \"S. Ito\" at the same address. What should you do?",
+      "options": [
+        { "id": "a", "text": "Create a new client record to keep things simple" },
+        { "id": "b", "text": "Check with the fee earner whether it is the same client, and if so open the matter under the existing record" },
+        { "id": "c", "text": "Delete the old record and create a new one" },
+        { "id": "d", "text": "Merge the records yourself without telling anyone" }
+      ],
+      "answer": ["b"],
+      "explanation": "Duplicate records split a client's history, weakening future conflict searches and CDD reviews. Confirming the match and using the existing record keeps data accurate. Deleting or merging records without authority may breach retention policies and lose data.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q055", "module": "m06", "lesson": "m06-l06", "competency": "compliance", "difficulty": 3, "format": "mcq", "pools": ["exam"],
+      "stem": "A colleague asks you to delete the CDD records of a former client to tidy the system. The firm last acted for the client three years ago and the relationship ended then. What should you do?",
+      "options": [
+        { "id": "a", "text": "Delete them, as the client is no longer active" },
+        { "id": "b", "text": "Do not delete them; under regulation 40 they must be kept for five years from the end of the relationship, and deletion must follow the firm's retention schedule" },
+        { "id": "c", "text": "Delete the identity documents but keep the matter file" },
+        { "id": "d", "text": "Ask the former client whether they want the records deleted" }
+      ],
+      "answer": ["b"],
+      "explanation": "The five-year period runs from the end of the relationship, so these records are still within it. Deletion should only follow the firm's retention schedule and authorisation. Partial deletion has the same problem, and the client's preference does not override the legal requirement.",
+      "sources": ["mlr-2017"], "version": 1
+    },
+    {
+      "id": "m06-q056", "module": "m06", "lesson": "m06-l06", "competency": "communication", "difficulty": 1, "format": "mcq", "pools": ["exam"],
+      "stem": "Paragraph 8.7 of the SRA Code of Conduct for Solicitors requires that clients receive what?",
+      "options": [
+        { "id": "a", "text": "A fixed fee for every matter" },
+        { "id": "b", "text": "The best possible information about how their matter will be priced and about the likely overall cost, at engagement and as the matter progresses" },
+        { "id": "c", "text": "A guarantee that the final bill will not exceed the estimate" },
+        { "id": "d", "text": "A free first consultation" }
+      ],
+      "answer": ["b"],
+      "explanation": "Paragraph 8.7 is about the quality of costs information, at the outset and as appropriate as the matter progresses. It does not require fixed fees, guarantees or free consultations.",
+      "sources": ["sra-code-solicitors"], "version": 1
+    },
+    {
+      "id": "m06-q057", "module": "m06", "lesson": "m06-l06", "competency": "communication", "difficulty": 2, "format": "match", "pools": ["exam"],
+      "stem": "Match each part of an engagement letter to the purpose it serves.",
+      "options": [
+        { "id": "a", "text": "Client name" },
+        { "id": "b", "text": "Scope of work" },
+        { "id": "c", "text": "Costs estimate" },
+        { "id": "d", "text": "Complaints section" }
+      ],
+      "targets": [
+        { "id": "w", "text": "Identifies who the firm is acting for" },
+        { "id": "x", "text": "Sets out what the firm will and will not do" },
+        { "id": "y", "text": "Gives the best possible information about likely overall cost" },
+        { "id": "z", "text": "Explains how to complain and any right to go to the Legal Ombudsman" }
+      ],
+      "answer": ["a:w", "b:x", "c:y", "d:z"],
+      "explanation": "Each section of the letter helps meet an outcome in the SRA Code: identifying the client (8.1), informed decisions about the services (8.6), costs information (8.7) and complaints information (8.3).",
+      "sources": ["sra-code-solicitors", "sra-client-care-letters"], "version": 1
+    }
+  ]
+}

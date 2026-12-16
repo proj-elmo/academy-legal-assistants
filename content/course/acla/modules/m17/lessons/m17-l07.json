@@ -1,0 +1,146 @@
+{
+  "id": "m17-l07",
+  "module": "m17",
+  "number": 7,
+  "title": "PDFs, redaction, e-signatures, dictation and specialist tools",
+  "summary": "Building bookmarked PDF bundles, using OCR, applying and checking true redaction, supporting e-signature and dictation workflows, and understanding e-disclosure and legal research tools.",
+  "estimatedMinutes": 28,
+  "competency": "technology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Bundle", "definition": "An organised, indexed and paginated collection of documents, for example for a hearing, a meeting or completion." },
+    { "term": "OCR", "definition": "Optical character recognition: turning images of text into searchable, selectable text." },
+    { "term": "True redaction", "definition": "Permanently removing content from a copy of a document, including the underlying text and metadata, rather than covering it." },
+    { "term": "Audit trail (e-signature)", "definition": "The platform's record of who was sent the document, when it was opened and signed, and from where." },
+    { "term": "Digital dictation", "definition": "Recording dictated work as audio files that are routed to typists or speech recognition for transcription." }
+  ],
+  "sources": ["ico-disclosing-documents-securely", "law-society-electronic-signature", "cpr", "legislation-gov-uk", "tna-find-case-law"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The final group of tools is varied, but they share one feature: each turns a routine task into something faster and more reliable, provided you understand what the software is really doing. A redaction that only looks black, an OCR layer full of misread numbers or an e-signature sent to the wrong address can cause more harm than the manual process it replaced. PDF products, e-signature platforms and dictation systems come from many vendors; the concepts below apply to all of them."
+    },
+    {
+      "type": "text",
+      "md": "### PDF bundles: combine, paginate, bookmark\n\nA PDF bundle gathers documents into one file in a defined order, with an index, consistent page numbering and bookmarks. Courts and tribunals often specify bundle requirements, for example in practice directions, court guides or specific directions in the case, covering matters such as index format, pagination, bookmarking and file size. Those requirements come from the relevant rules and directions and the fee earner's instructions; check them every time rather than relying on the last bundle you made.\n\nThe typical workflow in PDF software is: convert each document to PDF (from the DMS, not from a stray copy), **combine** them in the index order, apply **page numbers** (often as a stamp in a fixed position so they do not obscure text), add a **bookmark** for each document matching the index entry, run **OCR** on any scanned pages so the bundle is searchable, then check the index against the bookmarks and page numbers. Finally, reduce the file size if required and save the bundle to the matter."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a08",
+        "kind": "sequence",
+        "title": "Build the electronic bundle",
+        "instructions": "Put the steps for preparing an electronic hearing bundle into the correct order.",
+        "competency": "disputes",
+        "items": [
+          "Confirm the bundle requirements and document list with the fee earner",
+          "Export the final version of each document from the DMS to PDF",
+          "Combine the PDFs in index order",
+          "Run OCR on scanned pages so the text is searchable",
+          "Apply page numbers to the combined bundle",
+          "Add a bookmark for each document matching the index",
+          "Check the index, page numbers and bookmarks against each other",
+          "Save the bundle to the matter and send it to the fee earner for approval"
+        ],
+        "feedback": "Requirements come first, and the content must be final before you combine it. OCR before numbering means any page-numbering stamp is applied to the finished pages. The cross-check at the end catches mismatches between the index, numbering and bookmarks, which are the most common bundle errors."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### OCR: searchable, but check it\n\nA scanned letter is just a picture of text. **OCR** adds a hidden text layer so you can search and copy from it. It is invaluable for large bundles and disclosure, but it is not perfect: poor scans, handwriting, stamps and tables produce errors, and digits are easily misread (5 and 6, 1 and 7, 0 and 8). Never copy a figure, date or name from OCR text into a document without checking it against the image.\n\nThat hidden text layer has a second consequence: it is part of what redaction must remove."
+    },
+    {
+      "type": "text",
+      "md": "### Redaction: true redaction versus black boxes\n\nRedaction means **permanently removing** information from a copy of a document before it is disclosed, for example personal data of third parties, or privileged or irrelevant material that the fee earner has decided to withhold. The ICO's guidance on disclosing documents securely warns that ineffective redaction is a common cause of accidental personal data breaches.\n\nThe classic failure is the **black box**. Drawing a black rectangle over text in a PDF, applying black highlighting in Word, or changing the text colour to white **covers** the words but leaves them in the file. Anyone can copy and paste the 'redacted' area, search for the words, remove the shape, or read the text layer. Similar traps: hidden rows and columns in a spreadsheet, earlier tracked changes, comments, document properties and the OCR layer of a scan.\n\n**True redaction** uses a dedicated redaction tool that removes the selected content from the file, typically in two stages: **mark** areas for redaction, then **apply** the redactions, which deletes the underlying content and replaces it with a box. Many tools can also remove hidden information and metadata at the same time. The ICO also describes alternatives where software is not available, such as redacting a printed copy and scanning it.\n\nAfter applying redactions, **verify**: save the redacted copy as a new file, then search it for a redacted word, try selecting and copying text from under a redaction box, check the document properties and confirm the original unredacted file is still safe on the matter."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a09",
+        "kind": "spot-error",
+        "title": "Check the redaction log",
+        "instructions": "Precious Nwosu prepared this log of the steps she took to redact third-party personal data from documents for disclosure, as instructed by the fee earner. Click each step that would leave information exposed or break good practice.",
+        "competency": "infosec",
+        "document": { "heading": "Redaction log: Halvorsen v Brightline Retail Ltd", "meta": "Prepared by P. Nwosu | Redactions marked up by fee earner T. Adebayo" },
+        "segments": [
+          { "text": "1. Saved a copy of each document as a new file marked 'REDACTED' in the matter workspace; originals untouched." },
+          { "text": "2. Document 4 (PDF letter): drew black rectangles over the third-party names using the comment shape tool.", "error": { "fix": "Use the PDF software's redaction tool to mark and then apply redactions", "why": "Drawn shapes only cover the text; it can still be copied, searched or revealed by moving the shape." } },
+          { "text": "3. Document 7 (PDF scan): used the redaction tool to mark and apply redactions, including on the OCR text layer." },
+          { "text": "4. Document 9 (Word file): highlighted the employee's home address in black and saved as PDF.", "error": { "fix": "Delete or truly redact the text, then convert and apply redaction in the PDF", "why": "Black highlighting leaves the text in place; it carries into the PDF text layer and can be copied out." } },
+          { "text": "5. Document 11 (spreadsheet): hid the column containing salaries before sending as an Excel file.", "error": { "fix": "Delete the column from the copy (or produce a PDF of the needed data) and check with the Document Inspector", "why": "Hidden columns can be unhidden by anyone who opens the workbook." } },
+          { "text": "6. Ran the sanitise or remove-hidden-information option on all PDFs to clear metadata." },
+          { "text": "7. Tested each redacted file by searching for a redacted name and trying to copy text from under the boxes." },
+          { "text": "8. Decided that the witness's mobile number in document 12 was not relevant and redacted it as well, without telling the fee earner.", "error": { "fix": "Raise it with the fee earner, who decides what is redacted", "why": "What to redact is a legal decision. Unauthorised redactions can be a disclosure failure." } },
+          { "text": "9. Recorded on the log each document, page and reason code supplied by the fee earner." },
+          { "text": "10. Sent the redacted set to the fee earner for final review before disclosure." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Redaction decisions belong to the fee earner",
+      "md": "You may carry out redaction, but the fee earner decides what is redacted and why, because redaction can affect disclosure obligations, privilege and data protection. If you notice something that looks as though it should be redacted but has not been marked, raise it; do not decide yourself. If you discover that a poorly redacted document has already been sent, tell the fee earner immediately, as it may be a personal data breach."
+    },
+    {
+      "type": "text",
+      "md": "### E-signature platforms\n\nE-signature platforms send a document to signatories in a defined order, capture their signatures and produce a completed document with an **audit trail** or certificate showing who signed, when and from what email address. Your role is usually to prepare the envelope: upload the final version, add signatories' names and email addresses accurately, place signature, date and initial fields, set the signing order and any authentication (such as an access code sent by text), and monitor progress.\n\nThe Law Society's practice note on executing documents using an electronic signature explains that electronic signatures can validly execute many commercial documents, and discusses deeds and witnessing, where best practice is for the witness to be physically present. Not every document can be signed this way: some documents, wills for example, have formal execution requirements that e-signature platforms do not meet, and bodies such as HM Land Registry set their own requirements. Whether a document may be signed electronically, and how, is the fee earner's decision.\n\nPractical checks: confirm every signatory's email address independently (not from an unverified email in the inbox), send the correct final version, check that every required field is present, and save the completed document and its audit trail to the matter."
+    },
+    {
+      "type": "diagram",
+      "id": "m17-g05",
+      "kind": "cycle",
+      "title": "The digital dictation cycle",
+      "caption": "Dictation moves from fee earner to transcription and back for review until the document is approved. Select each stage for detail.",
+      "nodes": [
+        { "id": "n1", "label": "Fee earner dictates", "detail": "Recorded on a dictation app or handset, tagged with the matter number, document type and priority, and any spellings of names spelled out." },
+        { "id": "n2", "label": "Routed to queue", "detail": "The dictation system sends the file to a typing pool, a named assistant or speech recognition, ordered by priority and deadline." },
+        { "id": "n3", "label": "Transcribed", "detail": "Typed into the correct template from the PMS or DMS, or produced by speech recognition and then corrected by a person." },
+        { "id": "n4", "label": "Checked and returned", "detail": "Proofread against the audio, especially names, numbers and dates, and queries flagged, then returned to the fee earner." },
+        { "id": "n5", "label": "Fee earner reviews", "detail": "The fee earner amends or approves. Corrections may go back round the cycle before the document is sent and filed." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Dictation and transcription\n\nDigital dictation systems record audio, attach details such as matter number and priority, and route the file to whoever will transcribe it. **Speech recognition** can produce a first draft automatically, but it mishears legal terms, names and homophones ('fourteen' and 'forty', 'the defendant's' and 'the defendants''). Treat machine transcription as a draft to be checked against the audio. If you cannot hear a word, mark it clearly for the fee earner rather than guessing. Do not use free consumer transcription apps for client audio unless your firm has approved them."
+    },
+    {
+      "type": "text",
+      "md": "### E-disclosure and legal research: awareness\n\nIn litigation with large volumes of electronic documents, firms use **e-disclosure** (or e-discovery) platforms. These process collected data (emails, attachments, files), remove duplicates, allow keyword and concept searching, let reviewers **tag** documents (for example as relevant or privileged) and produce documents in an agreed format with consistent numbering. In the Business and Property Courts, disclosure is governed by Practice Direction 57AD. Assistants may run searches, apply tags as instructed or prepare productions, always under the direction of the fee earner or a specialist team.\n\n**Legal research databases**, including subscription services such as Westlaw, Lexis or Practical Law, provide case law, legislation, commentary and precedents. Free authoritative sources include legislation.gov.uk for legislation and The National Archives' Find Case Law service for judgments. Assistants may be asked to retrieve a judgment, a statute or a practice note; interpreting what it means for the client is the lawyer's job. When retrieving legislation, check whether the version shown is up to date or as originally enacted."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l07-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have applied redactions to a PDF with a dedicated redaction tool and saved it as a new file. What is the best way to check the redaction has worked?",
+        "options": [
+          { "id": "a", "text": "Look at the pages on screen: if the boxes are black, the text is gone." },
+          { "id": "b", "text": "Search the new file for a redacted word and try to select and copy text from under the boxes, and check the document properties." },
+          { "id": "c", "text": "Print one page and check it is black." },
+          { "id": "d", "text": "Ask the recipient to confirm they cannot read the redacted parts." }
+        ],
+        "answer": ["b"],
+        "explanation": "A black box looks the same whether or not the text beneath it has been removed, on screen or in print. Searching and attempting to copy text tests whether the content is truly gone, and checking properties catches metadata. Asking the recipient means the data has already been disclosed."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f021", "m17-f022", "m17-f023", "m17-f024"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Build bundles from final DMS versions: combine, OCR, paginate, bookmark, then cross-check index, numbers and bookmarks against the applicable requirements.",
+        "OCR makes scans searchable but makes errors; check figures, dates and names against the image.",
+        "Black boxes, black highlighting and hidden columns are not redaction; use a true redaction tool, remove metadata and verify by searching and copying.",
+        "The fee earner decides what is redacted and whether and how a document may be signed electronically.",
+        "Prepare e-signature envelopes carefully, verify signatory addresses and file the completed document with its audit trail.",
+        "Treat speech recognition as a draft; check names, numbers and dates against the audio.",
+        "E-disclosure platforms and research databases are specialist tools used under the fee earner's direction; free sources include legislation.gov.uk and Find Case Law."
+      ]
+    }
+  ]
+}

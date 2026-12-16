@@ -1,0 +1,131 @@
+{
+  "id": "m10-l02",
+  "module": "m10",
+  "number": 2,
+  "title": "Chargeable and non-chargeable work",
+  "summary": "How to tell chargeable from non-chargeable time, why both are recorded, and who decides what is actually billed.",
+  "estimatedMinutes": 24,
+  "competency": "finance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Chargeable time", "definition": "Time on client work that may be charged under the agreed terms with the client." },
+    { "term": "Non-chargeable time", "definition": "Recorded time that is not charged to any client, such as training, business development and internal administration." },
+    { "term": "Billable hours target", "definition": "A firm's expectation of how much chargeable time an individual records over a period." },
+    { "term": "Client care letter", "definition": "The letter or terms of business sent at the start of a matter setting out scope, charges and other key terms." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-transparency-rules"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Two kinds of recorded time\n\nMost firms ask everyone who records time to record **all** of their working day, not just client work. The time then falls into two broad categories.\n\n**Chargeable time** is time spent working on a client's matter that the firm is entitled to charge for under the terms agreed with that client. Drafting, reviewing documents, attending meetings and calls about the matter, preparing bundles, researching a point for the fee earner and travelling where the terms allow it are typical examples.\n\n**Non-chargeable time** is time that the firm does not charge to any client. It includes training, team meetings, business development, marketing, internal administration, supervision of trainees in some firms, and time spent putting right the firm's own errors.\n\nRecording both gives the firm an honest picture of how people spend their time, which helps with workload planning, pricing and fair appraisal."
+    },
+    {
+      "type": "diagram",
+      "id": "m10-g02",
+      "kind": "hierarchy",
+      "title": "Where recorded time goes",
+      "caption": "A typical breakdown. Your firm's activity codes may group these differently.",
+      "nodes": [
+        { "id": "r", "label": "All recorded time", "detail": "Every working hour captured on the time recording system, whether or not a client will pay for it." },
+        { "id": "c", "label": "Chargeable", "parent": "r", "detail": "Time on a client matter that may be charged under the agreed terms. It becomes work in progress (WIP)." },
+        { "id": "n", "label": "Non-chargeable", "parent": "r", "detail": "Time the firm will not charge to any client. It is recorded against internal codes, not client matters." },
+        { "id": "c1", "label": "Billed", "parent": "c", "detail": "WIP that the fee earner includes on a bill to the client." },
+        { "id": "c2", "label": "Written off", "parent": "c", "detail": "Chargeable time the fee earner or partner decides not to bill, for example because it exceeds an estimate or was inefficient." },
+        { "id": "n1", "label": "Training and development", "parent": "n", "detail": "Courses, webinars, induction and learning new systems." },
+        { "id": "n2", "label": "Business and admin", "parent": "n", "detail": "Marketing, pitches, team meetings, office administration and similar internal work." },
+        { "id": "n3", "label": "Firm error correction", "parent": "n", "detail": "Putting right the firm's own mistakes, which should not normally be charged to the client." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### What makes work chargeable?\n\nWhether a task can be charged depends on **the agreement with the client** rather than on the task in the abstract. The client care letter and terms of business set out the scope of the work, the basis of charging and often which activities are charged. Some points that commonly arise:\n\n- **Routine administration.** Many firms treat purely clerical tasks (photocopying, booking couriers, filing) as part of overheads and do not charge them, even on an hourly-rate matter. Others charge assistant time for substantive support such as preparing bundles or schedules. Firm policy decides.\n- **Travel and waiting.** Some agreements charge travel at a reduced rate; others do not charge it at all.\n- **Fixed fee matters.** Time is still recorded on the matter, but the client pays the fixed fee. The time shows whether the fee was realistic and whether extra work falls outside the agreed scope.\n- **Work outside the scope.** If a client asks for something not covered by the original instructions, the fee earner needs to agree how it will be charged before it is done.\n\nThe key point for an assistant is that **you record; the fee earner decides**. You record the time accurately against the right matter and activity code. Whether it ends up on a bill, at what rate, or is written off is the fee earner's decision."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms do not record assistant time as chargeable at all; assistants' costs are treated as overheads. Others have assistants with their own charge-out rate and chargeable targets. A few use different codes for 'chargeable but not to be billed'. Check your firm's time recording policy and activity codes rather than assuming."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m10-l02-c1",
+        "competency": "finance",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "On a fixed fee matter there is no need to record time, because the client will pay the same amount whatever happens.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "Most firms still record time on fixed fee matters. The records show whether the fee covers the work, identify work outside the agreed scope that may need a separate charge, and inform future pricing."
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: Correcting the firm's mistake",
+      "scenario": "Grace Mensah is an assistant at fictional firm Penrose Clarke Solicitors. Last week she sent a completion statement to the wrong buyer's email address on a residential purchase for client Mr Hussain. Her supervisor, solicitor Lewis Brandt, dealt with the data incident. Today she spends 40 minutes re-sending the correct statement, logging the incident and updating the file.",
+      "steps": [
+        { "label": "Step 1", "md": "Grace recognises that the work arose only because of the firm's error. Mr Hussain should not pay for it." },
+        { "label": "Step 2", "md": "She records 0.7 against the firm's non-chargeable code for error correction, with the narrative 'Re-sending completion statement and updating file following misdirected email (see incident log ref. 2026-114).'" },
+        { "label": "Step 3", "md": "She mentions to Lewis that she has recorded it as non-chargeable so that he is not surprised when reviewing the matter's WIP." }
+      ],
+      "takeaway": "Recording honestly as non-chargeable protects the client and keeps the firm's records accurate. Hiding the time, or recording it to the client's matter, would both be wrong."
+    },
+    {
+      "type": "text",
+      "md": "### Why non-chargeable time is still recorded\n\nIt can feel pointless to record time that nobody pays for, but it matters for several reasons:\n\n- **Fairness.** If you spend a day on training or on an office move, recording it shows why your chargeable time was lower that week.\n- **Pricing.** If a team spends hours each week on internal reporting, the firm needs to know that when it sets rates.\n- **Accuracy of client records.** If non-chargeable work is not given its own code, it tends to drift onto client matters, which risks overcharging.\n\nMany firms also set **targets** for chargeable hours. Targets are a management tool, not a reason to change how you record. If you are struggling to meet a target because of the work you are given, raise it with your manager rather than recording non-chargeable work as chargeable."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not let targets distort records",
+      "md": "Recording internal work on client matters to hit a chargeable-hours target is inaccurate and can lead to clients being overcharged. The SRA Code of Conduct requires that you do not mislead clients and do not take unfair advantage of them. A shortfall honestly recorded is a management conversation; a falsified record is a conduct problem."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a02",
+        "kind": "classify",
+        "competency": "finance",
+        "title": "Chargeable or non-chargeable?",
+        "instructions": "You work at a firm where assistants record chargeable time on hourly-rate matters, but purely clerical tasks and the firm's own error corrections are non-chargeable. Sort each task.",
+        "categories": ["Chargeable", "Non-chargeable"],
+        "items": [
+          { "text": "Preparing a paginated trial bundle for a client's county court claim", "category": "Chargeable", "why": "Substantive support work on the client's matter, which this firm charges for." },
+          { "text": "Attending the firm's annual data protection training", "category": "Non-chargeable", "why": "Training benefits the firm generally, not a particular client." },
+          { "text": "Drafting a first-draft letter to the other side's solicitors for the fee earner to review", "category": "Chargeable", "why": "Drafting correspondence on the matter is client work." },
+          { "text": "Re-doing a schedule because you used the wrong spreadsheet version", "category": "Non-chargeable", "why": "Correcting the firm's own error should not be charged to the client." },
+          { "text": "Preparing slides for the firm's seminar for local businesses", "category": "Non-chargeable", "why": "Business development and marketing are internal." },
+          { "text": "Telephone call with the client to collect information for a witness statement", "category": "Chargeable", "why": "Taking instructions and gathering information on the matter is client work." },
+          { "text": "Booking a courier to collect documents", "category": "Non-chargeable", "why": "At this firm, purely clerical tasks are treated as overheads." },
+          { "text": "Weekly team meeting about workload allocation", "category": "Non-chargeable", "why": "Internal management time is not charged to clients." },
+          { "text": "Comparing a client's bank statements against a schedule of loss and listing discrepancies", "category": "Chargeable", "why": "Analytical work on the client's matter supports the fee earner's case work." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Grey areas and who decides\n\nSome tasks sit in a grey area. Examples include a long internal discussion about a client's case between two fee earners, time spent learning an unfamiliar area of law for a particular client, or a call where the client mainly wanted to complain about the firm's service. Firms take different views, and the client agreement may say something specific.\n\nYour role is to record the time against the client matter with a clear and honest narrative, or against a non-chargeable code if firm policy is clear that it belongs there, and to **flag** anything you are unsure about. The fee earner reviewing the draft bill can then decide. A narrative such as 'Telephone call with Ms Patel regarding her complaint about delay in replying to her email of 3 June' gives the fee earner what they need to make a fair decision.\n\nRemember also that clients are entitled to clear information about how they will be charged. The SRA Code of Conduct requires clients to receive the best possible information about pricing, and the SRA Transparency Rules require many firms to publish price information for certain services. Accurate chargeable and non-chargeable recording is part of making that information honest."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate",
+      "md": "Ask your supervising fee earner before recording if a client has asked you to do something that seems outside the work described in the client care letter, or if you are asked to record clerical or error-correction work as chargeable. Scope and charging are decisions for the fee earner, and the client may need to be told about extra costs before the work is done."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m10-f004", "m10-f005"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Record all working time: chargeable time against client matters and non-chargeable time against internal codes.",
+        "Whether work is chargeable depends on the client agreement and firm policy, not just the nature of the task.",
+        "Time on fixed fee matters is still recorded to monitor profitability and scope.",
+        "Correcting the firm's own mistakes is normally non-chargeable.",
+        "You record accurately; the fee earner decides what is billed or written off.",
+        "Targets never justify recording internal work on client matters. Flag grey areas and scope questions."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "id": "m19-l04",
+  "module": "m19",
+  "number": 4,
+  "title": "Prioritising workload and managing your time",
+  "summary": "Triage incoming work, resolve conflicting requests from different fee earners openly, escalate overload early and protect your focus with time blocking, batching and realistic estimates.",
+  "estimatedMinutes": 28,
+  "competency": "organisation",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Triage", "definition": "Rapidly sorting incoming work by consequence and timing so that the most critical items are handled first." },
+    { "term": "Hard deadline", "definition": "A deadline set by a court, tribunal, rule, contract or third party that cannot be moved by the firm alone." },
+    { "term": "Context switching", "definition": "Moving attention from one task or matter to another. Each switch costs time and increases the risk of error." },
+    { "term": "Time blocking", "definition": "Reserving set periods in your calendar for specific kinds of work." }
+  ],
+  "sources": ["sra-effective-supervision", "sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "When you work for one fee earner, priorities are usually set for you. When you work for three, each of them believes their work is the most important, and each sees only their own requests. You are the only person who sees the whole picture. That gives you a responsibility: not to decide silently whose work matters more, but to **make the competing demands visible** and help the right people decide.\n\nThis lesson covers four linked skills: triaging work as it arrives, handling conflicting requests, escalating overload early, and managing your own time so that the work you have accepted actually gets done."
+    },
+    {
+      "type": "text",
+      "md": "### Triage: sorting by consequence and timing\n\nWhen you open your inbox or task list, sort before you start. For each item ask:\n\n- **What happens if this is late?** A missed court or tribunal deadline, a failed completion, a lapsed priority period or a client left without funds is far more serious than a delayed internal report.\n- **Is the deadline hard or soft?** Hard deadlines come from a court order, rules, a contract or a third party. Soft deadlines are preferences (\"I'd like it by Wednesday\"). Ask what drives a date if you are not sure.\n- **How long will it take, and does anyone else depend on it?** A ten-minute task that unblocks a colleague may be worth doing first.\n- **Is it actually mine?** Some requests need to be redirected to another team or back to the fee earner.\n\nAnything involving a hard deadline that is close, or something that is going wrong, goes to the top. Diary and limitation-sensitive work is never left in a pile to be looked at later; that is the subject of the deadlines module, and the principle applies remotely just as much."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m19-a04",
+        "kind": "prioritise",
+        "title": "Monday morning triage",
+        "instructions": "Rank these items from what you should deal with first to what can wait longest.",
+        "competency": "organisation",
+        "context": "It is 09:05 on Monday. You support three fee earners in a commercial property and litigation team, working from home. Your task list and inbox contain the following.",
+        "items": [
+          { "text": "Litigation partner: the court's order received on Friday sets a deadline of 16:00 today for filing a document; it is not yet in the diary", "why": "A court deadline today that is not yet diarised is the most urgent and consequential item. Diarise it and confirm with the partner straight away." },
+          { "text": "Property associate: completion is due at 12:00 today and the completion statement needs a final check against the lender's figures", "why": "A same-day completion with a hard time is next. Delay could cause the transaction to fail." },
+          { "text": "Trainee: asks you to book a meeting room and video link for a client meeting on Wednesday", "why": "Quick to do and needed soon, but not today. Batch it with other admin after the urgent items." },
+          { "text": "Property associate: wants a draft report on title by Thursday for the client meeting on Friday", "why": "A soft internal deadline with several days' notice. Schedule focused time for it." },
+          { "text": "Team leader: asks everyone to update their training record by the end of the month", "why": "Low consequence and a distant deadline. Schedule it, but it goes last." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Conflicting requests from different fee earners\n\nSooner or later two fee earners will both need you at the same time. The worst responses are to say yes to both and quietly miss one, or to decide yourself whose work matters more without telling anyone. The better approach is **transparent negotiation**:\n\n1. **Lay out the facts**: both tasks, their deadlines and what drives them, and how long each will take.\n2. **Propose an order** based on consequence and timing, with realistic delivery times.\n3. **Ask for confirmation** from the fee earners, or from your supervisor or team leader if the fee earners disagree or one is more senior.\n4. **Confirm the outcome in writing** to everyone affected and update your task system.\n\nYou are not refusing work; you are giving the people responsible for the matters the information they need to decide."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: two urgent requests",
+      "scenario": "At 10:30, partner **Helen Ashworth** asks you to prepare a bundle for a mediation tomorrow at 09:00 (about four hours' work). At 10:45, associate **Kwame Mensah** asks you to prepare and check a set of company filings that he says must be done today (about three hours). You have about five productive hours left in the day.",
+      "steps": [
+        { "label": "Step 1", "md": "Check the drivers. Helen's mediation is fixed for 09:00 tomorrow. You ask Kwame what drives \"today\"; he says the client asked for it this week, but there is no statutory deadline today." },
+        { "label": "Step 2", "md": "Write to both: \"I have Helen's mediation bundle (HAS/7712-1, needed for 09:00 tomorrow, about four hours) and Kwame's filings (MEN/2093-4, about three hours). I can't complete both to a good standard today. I suggest the bundle today and the filings by 12:00 tomorrow. Does that work for you both?\"" },
+        { "label": "Step 3", "md": "Kwame replies that tomorrow at 12:00 is fine. If he had said the filings genuinely had to go today, you would have raised it with your team leader so that someone could decide whether another assistant could help." },
+        { "label": "Step 4", "md": "Update the task system with the agreed due times and send a one-line confirmation." }
+      ],
+      "takeaway": "Openness turned a clash into a plan agreed by the people responsible. Nobody was surprised, and the decision about priority was made by those accountable for the matters."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m19-a05",
+        "kind": "branching",
+        "title": "The late-afternoon pile-up",
+        "instructions": "Choose how to respond at each stage. Aim for the most professional route.",
+        "competency": "judgement",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Fee earner (chat, 15:10)",
+            "text": "Fatima Begum, associate: \"Can you turn round the disclosure list for the Lyle matter by 17:00? Sorry it's late.\" You are already committed to finishing a completion pack for another associate by 17:00, which will take most of the afternoon.",
+            "choices": [
+              { "text": "Reply \"No problem!\" and plan to work late to fit both in", "next": "s2", "score": 0, "feedback": "Agreeing without checking hides the clash. If either task slips, two fee earners are let down and neither had warning." },
+              { "text": "Reply explaining that you are committed to the completion pack until 17:00, ask what drives the 17:00 deadline and when the list is actually needed", "next": "s3", "score": 2, "feedback": "Good. You make the clash visible and find out whether the deadline is hard or soft." },
+              { "text": "Ignore the message until you have finished the completion pack", "next": "s2", "score": 0, "feedback": "Silence leaves Fatima assuming the work is in hand. Always acknowledge a request, even if you cannot do it immediately." }
+            ]
+          },
+          "s2": {
+            "speaker": "Fee earner (chat, 16:50)",
+            "text": "Fatima: \"How's the list coming along? I need to send it at 17:00.\" You have not started it.",
+            "choices": [
+              { "text": "Tell her immediately that you have not been able to start it, explain why and ask whether to escalate to the team leader for help", "next": "end-late", "score": 1, "feedback": "Honest and prompt now, but the warning came too late for Fatima to make other arrangements." },
+              { "text": "Say it is nearly done and rush something out", "next": "end-bad", "score": 0, "feedback": "Misleading a fee earner about progress is a serious trust and integrity issue, and rushed work risks errors in a document going to the other side." }
+            ]
+          },
+          "s3": {
+            "speaker": "Fee earner (chat, 15:20)",
+            "text": "Fatima: \"Ah, I didn't know about the completion. It's due to the other side under a court order by 4pm tomorrow, I just wanted it early.\"",
+            "choices": [
+              { "text": "Propose delivering the draft list by 11:00 tomorrow for her review, and confirm in writing", "next": "end-good", "score": 2, "feedback": "A realistic, specific time that leaves room for review before the 16:00 court deadline." },
+              { "text": "Say you will do it first thing tomorrow, with no specific time", "next": "end-ok", "score": 1, "feedback": "Better than nothing, but 'first thing' is vague. A specific time lets Fatima plan her review." }
+            ]
+          },
+          "end-good": { "text": "Both pieces of work are delivered on time, both fee earners knew the plan, and there is a written record of what was agreed.", "end": true },
+          "end-ok": { "text": "The work is delivered, but Fatima chases twice in the morning because she did not know when to expect it.", "end": true },
+          "end-late": { "text": "Fatima has to ask the other side for a short extension. She is frustrated that she was not told earlier, when she could have made other arrangements.", "end": true },
+          "end-bad": { "text": "The rushed list contains errors and has to be corrected after service. Fatima learns that the 'nearly done' message was not true and loses trust in your updates.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate overload early",
+      "md": "If you can see that your workload will put a deadline at risk, tell your supervisor or team leader **as soon as you see it**, not when the deadline is missed. Give the facts (tasks, deadlines, estimates), say what you can realistically deliver and suggest options, such as moving a soft deadline or asking a colleague to help. The SRA's effective supervision guidance lists encouraging people to be open when they are finding it difficult to juggle priorities as good practice for remote teams. Raising overload is professional, not a failure."
+    },
+    {
+      "type": "text",
+      "md": "### Managing your time\n\nWorking from home brings a constant stream of notifications: email, chat, calendar alerts, the practice management system. Each interruption pulls your attention from one matter to another. This **context switching** costs time, as you have to remember where you were, and it increases the risk of errors, especially in detailed work such as proofreading, form filling or preparing figures.\n\nPractical techniques:\n\n- **Time blocking**: reserve periods in your calendar for specific work, for example a focused drafting block in the morning and an email processing block after lunch. Shared calendars show colleagues when you are in focus time.\n- **Batching**: group similar small tasks (chasers, courier bookings, filing, diary updates) and do them together.\n- **Focus time**: during a focus block, close email and set chat to do not disturb, but agree an urgent route (such as a phone call) so genuine emergencies still reach you.\n- **Realistic estimates**: estimate how long tasks take, then compare with how long they actually took. Most people underestimate. Add a buffer for checking and for interruptions, and never plan 100% of your day."
+    },
+    {
+      "type": "diagram",
+      "id": "m19-g04",
+      "kind": "timeline",
+      "title": "A time-blocked day for a remote assistant",
+      "caption": "One example structure. Adapt the times to your core hours and your fee earners' rhythms.",
+      "nodes": [
+        { "id": "n1", "label": "Triage and plan", "meta": "09:00", "detail": "Process overnight email, capture tasks, check today's diary deadlines and send a short plan to fee earners if your team uses one." },
+        { "id": "n2", "label": "Focus block 1", "meta": "09:30", "detail": "Your most demanding task, such as a bundle or a detailed form, with notifications paused and an urgent route agreed." },
+        { "id": "n3", "label": "Email and chat batch", "meta": "11:30", "detail": "Reply to messages, acknowledge new requests and update task statuses." },
+        { "id": "n4", "label": "Calls and admin batch", "meta": "13:30", "detail": "Chasers, bookings, filing and diary updates grouped together." },
+        { "id": "n5", "label": "Focus block 2", "meta": "14:30", "detail": "Second substantive task, or checking work completed earlier with fresh eyes." },
+        { "id": "n6", "label": "Wrap-up and update", "meta": "16:45", "detail": "Update tasks, send status updates, capture tomorrow's priorities and file anything left in the inbox." }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m19-l04-c1",
+        "competency": "organisation",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "Which of these are sensible ways to reduce the risks of context switching when supporting several fee earners remotely? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Batching similar small tasks such as chasers and courier bookings" },
+          { "id": "b", "text": "Reserving focus blocks for detailed work, with an agreed urgent route" },
+          { "id": "c", "text": "Replying to every chat message the moment it arrives, whatever you are doing" },
+          { "id": "d", "text": "Finishing and saving one matter's document before opening the next matter" },
+          { "id": "e", "text": "Keeping documents from several matters open at once so you can move between them quickly" }
+        ],
+        "answer": ["a", "b", "d"],
+        "explanation": "Batching, focus blocks and finishing one matter before starting another all reduce switching. Answering every message instantly fragments your attention, and keeping several matters' documents open at once invites cross-matter errors such as editing or attaching the wrong file."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The optimistic estimate",
+      "md": "A common mistake is to give a time based on how long the task takes if nothing goes wrong. Remote assistants are interrupted by calls, chat and new urgent requests, and documents often turn out to be incomplete. If a bundle took you three hours last time, do not promise it in two. Keep a simple log for a fortnight of estimated against actual time for your common tasks; you will quickly learn your own multiplier and your promises will become reliable."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some teams hold a short daily call where the team leader sets priorities across all fee earners; others expect assistants to agree priorities directly with each fee earner; some use a shared board where fee earners can see the whole queue. If you support several people and there is no agreed way to settle clashes, ask your supervisor to set one before the first serious conflict arises."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m19-f012", "m19-f013", "m19-f014", "m19-f015", "m19-f016"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Triage by consequence and timing; hard deadlines that are close and things going wrong come first.",
+        "When fee earners' requests conflict, lay out the facts, propose an order and let the people responsible decide; confirm in writing.",
+        "Escalate overload as soon as you see a deadline at risk, with facts and options.",
+        "Context switching costs time and causes errors; use time blocking, batching and focus time with an urgent route.",
+        "Estimate realistically, add buffers for checking and interruptions, and never plan every minute of the day."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "m05-l07",
+  "module": "m05",
+  "number": 7,
+  "title": "Vulnerable clients and professional boundaries",
+  "summary": "How to recognise signs of vulnerability, make communication accessible, deal properly with third parties, escalate safeguarding concerns, and keep professional boundaries with clients.",
+  "estimatedMinutes": 27,
+  "competency": "communication",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Vulnerability", "definition": "Circumstances, temporary or permanent, that make a person more likely to suffer harm or disadvantage, or less able to protect their own interests, in dealing with a service." },
+    { "term": "Reasonable adjustments", "definition": "Changes to the way a service is provided so that disabled people are not put at a substantial disadvantage. Service providers have a duty to make them under the Equality Act 2010." },
+    { "term": "Safeguarding", "definition": "Action to protect children and adults at risk from abuse, neglect or exploitation. Firms usually have a procedure and a named person for concerns." },
+    { "term": "Lasting power of attorney (LPA)", "definition": "A legal document by which a person appoints one or more attorneys to make decisions for them. The firm must check its scope before acting on an attorney's instructions." },
+    { "term": "Professional boundaries", "definition": "The limits that keep the relationship between firm staff and clients professional, such as not socialising with clients, accepting significant gifts or sharing personal contact details." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-vulnerable-clients", "legislation-equality-act-2010-s20", "legislation-mental-capacity-act-2005", "legislation-care-act-2014-s42", "law-society-vulnerable-clients"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Any client can be vulnerable. Vulnerability is not a fixed label attached to certain groups of people; it is about **circumstances**. A confident company director can become vulnerable after a sudden bereavement. An elderly client may be perfectly able to manage their affairs, while a young client with a learning disability may need extra support. The SRA Code of Conduct for Solicitors requires solicitors to consider and take account of a client's attributes, needs and circumstances (paragraph 3.4), and you are often the person best placed to notice when something has changed.\n\nYour job is not to diagnose, assess capacity or make judgements about a client's life. It is to **notice, adapt how you communicate, and tell the fee earner**."
+    },
+    {
+      "type": "diagram",
+      "id": "m05-g05",
+      "kind": "hierarchy",
+      "title": "Common sources of vulnerability",
+      "caption": "Vulnerability often comes from a combination of factors. These categories are a way of thinking about it, not a checklist to label clients.",
+      "nodes": [
+        { "id": "root", "label": "Client vulnerability", "detail": "Circumstances that may put a client at greater risk of harm or disadvantage, or make it harder for them to engage with the service." },
+        { "id": "h", "label": "Health", "parent": "root", "detail": "Physical or mental illness, disability, cognitive decline, or the effects of medication or addiction." },
+        { "id": "l", "label": "Life events", "parent": "root", "detail": "Bereavement, relationship breakdown, job loss, serious illness in the family, becoming a carer." },
+        { "id": "c", "label": "Capability", "parent": "root", "detail": "Low literacy or numeracy, limited English, little experience of legal processes, or difficulty using digital services." },
+        { "id": "r", "label": "Resilience and risk", "parent": "root", "detail": "Financial pressure, social isolation, or being under the influence or control of another person, including domestic abuse or coercion." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Signs you might notice\n\nOn the phone, by email or in reception, you might notice that a client:\n\n- seems confused about things they understood before, or repeats the same questions;\n- has difficulty hearing, reading or understanding written information;\n- is very distressed, or mentions not sleeping, eating or coping;\n- always has another person present or speaking for them, and seems reluctant to speak freely;\n- gives instructions that seem out of character, rushed or under pressure (for example a sudden change to a will in favour of a new acquaintance);\n- mentions money worries, isolation, or fear of someone.\n\nNone of these proves anything. They are reasons to **adapt** and to **record and report** what you have observed, factually, to the fee earner.\n\n### Accessibility and reasonable adjustments\n\nUnder the Equality Act 2010, service providers, including law firms, must make **reasonable adjustments** where a disabled person would otherwise be at a substantial disadvantage. Many adjustments help clients whether or not they are disabled. Examples include:\n\n- letters in large print, plain English or an easy-read format;\n- allowing extra time on calls, or booking longer appointments;\n- using email instead of phone for a client with hearing loss, or phone instead of email for a client who struggles to read;\n- arranging accessible meeting rooms, or meeting at a different location if the firm's procedure allows;\n- using a professional interpreter rather than a family member, where language is a barrier and the matter is sensitive.\n\nAsk clients what helps them: *\"Is there anything that would make it easier for you to deal with us?\"* Record their preferences on the file so that everyone in the team follows them."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms record vulnerability and communication needs in a dedicated field on the practice management system; others rely on a file note or a flag. Some have a vulnerability policy and specialist training; others handle it case by case. Find out where your firm records communication preferences and make sure you check it before contacting a client."
+    },
+    {
+      "type": "text",
+      "md": "### Third parties\n\nVulnerable clients are often supported by family, friends or carers. That support is valuable, but the client remains the client. The SRA's guidance on accepting instructions from vulnerable clients and third parties emphasises that the firm should usually have the client's **signed authority** before sharing information with, or taking instructions from, a third party, and should check instructions directly with the client where possible.\n\nWhere someone says they act **with legal authority**, such as an attorney under a lasting power of attorney or a deputy appointed by the Court of Protection, the fee earner must check the document and whether its scope covers the matter. As an assistant, you should: ask for a copy of the document if the caller has not provided one; not act on their instructions until the fee earner has confirmed the position; and remember that a family relationship is not, by itself, authority.\n\nThe Mental Capacity Act 2005 starts from the principle that a person must be **assumed to have capacity** unless it is established that they lack it. Deciding capacity is never your role. If you have concerns, describe what you observed in a file note and tell the fee earner."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m05-a07",
+        "kind": "decision-tree",
+        "title": "Someone is calling on behalf of a client",
+        "instructions": "Walk through the tree for a call from someone who says they are acting for a client, then test it against the practice scenarios.",
+        "competency": "judgement",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Is there any immediate risk to someone's safety (for example a threat of harm or a medical emergency)?", "options": [ { "label": "Yes", "next": "o1" }, { "label": "No", "next": "q2" } ] },
+          "q2": { "text": "Does the file record the client's signed authority for this person, covering what they are asking about?", "options": [ { "label": "Yes", "next": "q3" }, { "label": "No", "next": "q4" } ] },
+          "q3": { "text": "Have you verified that the caller is the authorised person, using your firm's checks?", "options": [ { "label": "Yes", "next": "o2" }, { "label": "No", "next": "o3" } ] },
+          "q4": { "text": "Does the caller say they hold legal authority, such as a lasting power of attorney or a deputyship order?", "options": [ { "label": "Yes", "next": "o4" }, { "label": "No", "next": "o5" } ] },
+          "o1": { "outcome": "Follow your firm's emergency procedure: if life is in danger, call 999. Then tell your supervisor and the firm's safeguarding lead at once.", "tone": "escalate" },
+          "o2": { "outcome": "You may share factual information within the scope of the authority, following firm procedure. Record the call and tell the fee earner of anything significant.", "tone": "ok" },
+          "o3": { "outcome": "Complete verification first, for example by calling back on the number on file. Do not discuss the matter until you have.", "tone": "caution" },
+          "o4": { "outcome": "Take their details, ask for a copy of the document, and pass it to the fee earner to check scope and validity. Do not act on their instructions or share information until the fee earner confirms.", "tone": "caution" },
+          "o5": { "outcome": "Do not discuss the matter. Take a message, explain kindly that you need the client's authority, and pass it to the fee earner, noting any concerns.", "tone": "caution" }
+        },
+        "scenarios": [
+          { "text": "A man says he is the client's son and wants to know when his mother's house sale completes. There is nothing on file about him.", "expected": "o5" },
+          { "text": "A woman says she is the attorney under her father's LPA and wants to change his instructions. She has not sent the LPA.", "expected": "o4" },
+          { "text": "A neighbour calls to say the elderly client has collapsed during a call with him and is not responding.", "expected": "o1" },
+          { "text": "The client's accountant, named in the client's signed authority on file, rings about the completion statement. He answers the firm's security questions correctly.", "expected": "o2" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Safeguarding concerns",
+      "md": "If something you see or hear suggests a child or an adult at risk may be suffering abuse, neglect or exploitation, including financial abuse, tell the fee earner and your firm's safeguarding or designated lead **the same day**, or immediately if there is a risk of immediate harm. Record what was said in the person's own words. Do not investigate, do not confront anyone, and do not promise the client that you will keep what they tell you secret. Decisions about whether and how to involve other agencies, such as the local authority or police, are made by the firm, taking account of the client's confidentiality and wishes and the legal framework. Local authorities have duties to make enquiries about adults at risk under section 42 of the Care Act 2014."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the client who sounds different",
+      "scenario": "Mrs Edith Lambourne, 84, has been a private client of the firm for years. Shauna, a legal assistant, takes her call. Mrs Lambourne says she wants to change her will urgently to leave her house to 'my friend Gary who's been helping me'. She sounds hesitant, asks Shauna the same question three times, and at one point a man's voice in the background says 'tell them it has to be this week'.",
+      "steps": [
+        { "label": "Step 1", "md": "Shauna speaks slowly and kindly, and lets Mrs Lambourne take her time. She does not comment on the proposed change." },
+        { "label": "Step 2", "md": "She explains that the solicitor, Ms Ferreira, will need to speak to Mrs Lambourne about any change to her will, and asks when would be a good time to call her, **on her own**, on the number on file." },
+        { "label": "Step 3", "md": "She makes a factual file note: the request, the repetition, the background voice and his exact words. She does not write 'client has dementia' or 'Gary is exploiting her'." },
+        { "label": "Step 4", "md": "She tells Ms Ferreira the same day, flagging that she has concerns about undue pressure, and follows the firm's procedure for raising safeguarding concerns." }
+      ],
+      "takeaway": "Shauna noticed, adapted, recorded and escalated. The fee earner can now decide how to take instructions, for example by seeing Mrs Lambourne alone."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m05-l07-c1",
+        "competency": "judgement",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "During a call, a client tells you that her partner checks her phone and controls all their money, and asks you to promise not to tell anyone. What should you do?",
+        "options": [
+          { "id": "a", "text": "Promise to keep it confidential so that she continues to trust you." },
+          { "id": "b", "text": "Call the police straight away without telling anyone at the firm." },
+          { "id": "c", "text": "Explain kindly that you cannot promise to keep it to yourself but will only share it with the people at the firm who need to know to help her, record what she said, and tell the fee earner and safeguarding lead promptly." },
+          { "id": "d", "text": "Advise her to leave her partner and apply for a protective order." }
+        ],
+        "answer": ["c"],
+        "explanation": "You must not promise secrecy, because you may need to pass the information on to protect her. Unless there is immediate danger, decisions about involving other agencies are made by the firm. Advising her on her relationship or on court orders would be legal advice outside your role."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Professional boundaries\n\nClients who are anxious, lonely or grateful may try to make the relationship more personal: asking for your mobile number, adding you on social media, offering gifts, inviting you for a drink, or telling you things they want kept from the fee earner. You can be warm without stepping outside your role.\n\n- Use the firm's phone and email only; do not give personal numbers or connect with clients on personal social media.\n- Follow your firm's **gifts and hospitality** policy. Small tokens such as a box of chocolates for the team are often allowed but may need to be recorded; anything more should be declined or referred. Gifts from clients connected to their wills need particular care.\n- Do not become a client's friend, adviser or confidant. If they tell you something relevant to their matter, it must go to the fee earner.\n- Do not act for, or give favours to, friends and family as clients outside the firm's procedures. If someone you know becomes a client, tell your supervisor.\n- Do not discuss your own opinions on their case, their opponent or the fee earner."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m05-a08",
+        "kind": "fill-blank",
+        "title": "Keeping it professional",
+        "instructions": "Choose the best word or phrase for each gap.",
+        "competency": "conduct",
+        "text": "A grateful client asks for your personal mobile number so she can text you 'whenever she's worried'. You give her the [[1]] instead. She later offers you a valuable watch as a thank-you; you [[2]] and follow the firm's gifts policy. When she tells you something about her case and asks you not to tell the solicitor, you explain that you [[3]].",
+        "blanks": [
+          { "id": "1", "options": ["firm's contact details", "your partner's number", "fee earner's personal mobile"], "answer": "firm's contact details" },
+          { "id": "2", "options": ["accept it quietly", "politely decline or refer it", "accept it and share it with the team"], "answer": "politely decline or refer it" },
+          { "id": "3", "options": ["will keep it secret", "will need to pass it on", "will think about it"], "answer": "will need to pass it on" }
+        ]
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m05-f021", "m05-f022", "m05-f023", "m05-f024"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Vulnerability is about circumstances and can affect any client, temporarily or permanently.",
+        "Notice, adapt how you communicate, record observations factually and tell the fee earner.",
+        "The Equality Act 2010 requires reasonable adjustments; ask clients what helps and record it.",
+        "Third parties need the client's authority; claimed legal authority such as an LPA must be checked by the fee earner.",
+        "Capacity is presumed and is never assessed by the assistant.",
+        "Escalate safeguarding concerns promptly, never promise secrecy, and call 999 if life is in danger.",
+        "Keep boundaries: firm contact channels only, follow the gifts policy, and pass on anything relevant to the matter."
+      ]
+    }
+  ]
+}

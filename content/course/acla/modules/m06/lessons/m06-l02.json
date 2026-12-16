@@ -1,0 +1,142 @@
+{
+  "id": "m06-l02",
+  "module": "m06",
+  "number": 2,
+  "title": "Conflict checks",
+  "summary": "Run thorough conflict searches, identify related parties and escalate every potential conflict to the fee earner.",
+  "estimatedMinutes": 24,
+  "competency": "compliance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Conflict search", "definition": "A search of the firm's client, matter and party records to find any existing or past connection with the people involved in a new matter." },
+    { "term": "Client conflict", "definition": "A conflict between the duties the firm owes to two or more clients in the same or a related matter." },
+    { "term": "Own interest conflict", "definition": "A conflict between a client's interests and the interests of the firm or someone working in it." },
+    { "term": "Related party", "definition": "Any person or organisation connected to the matter or the client who should also be searched." },
+    { "term": "Information barrier", "definition": "Arrangements that keep confidential information about one client from people working for another client." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-conflicts-guidance", "sra-code-firms"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "A law firm cannot act for everyone. If it is already acting for a landlord, it cannot also act for the tenant the landlord is suing. If it holds confidential information about a company from a past transaction, it may not be able to act against that company now. If a partner has a personal financial stake in the outcome, the firm may not be able to act at all.\n\nThe **conflict check** is the control that catches these problems before they arise. It is one of the most important tasks a legal assistant performs in onboarding, because a conflict discovered late can force a firm to stop acting part-way through a matter, leaving clients without representation and the firm facing complaints, regulatory scrutiny or even claims."
+    },
+    {
+      "type": "text",
+      "md": "### The rules in outline\n\nThe SRA Code of Conduct for Solicitors deals with two kinds of conflict:\n\n- **Own interest conflicts** (paragraph 6.1). You do not act if there is an own interest conflict or a significant risk of one. Examples include a fee earner who owns shares in the company on the other side, or a firm asked to advise on a claim against itself. There is no consent exception.\n- **Conflicts between clients** (paragraph 6.2). You do not act where there is a conflict or a significant risk of conflict between two or more clients, unless the clients have a *substantially common interest* or are *competing for the same objective*, and strict conditions are met: every client gives informed consent, given or evidenced in writing; effective safeguards protect confidential information where appropriate; and the solicitor is satisfied it is reasonable to act for all of them.\n\nSeparately, a firm owes continuing duties of **confidentiality** to current and former clients (covered in Module 04). Even when a former client is not technically in conflict, the firm may hold confidential information that would be material to a new client, and that can also prevent the firm from acting.\n\nWhether any of these applies is a **professional judgement for the fee earner**, sometimes with input from the firm's compliance officer for legal practice (COLP) or a conflicts team. Your job is to produce a complete, accurate search and put the results in front of them."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "You do not decide whether a match matters",
+      "md": "It is tempting to dismiss a hit as \"obviously a different person\" or \"an old matter\". Do not. A former client from five years ago may be the source of confidential information that matters today, and two people with the same name may in fact be the same person at a new address. Report every potential match and let the fee earner decide."
+    },
+    {
+      "type": "diagram",
+      "id": "m06-g02",
+      "kind": "hierarchy",
+      "title": "Who to search: a matter and its related parties",
+      "caption": "A conflict search covers far more than the client's name. Click each branch to see who typically needs to be searched.",
+      "nodes": [
+        { "id": "r", "label": "New matter", "detail": "Start from the matter and work outwards. Every party with an interest in the outcome, and anyone closely connected to them, is a candidate for searching." },
+        { "id": "c", "label": "Prospective client", "parent": "r", "detail": "Search the full name, any former or alternative names, and previous addresses. For a company, search its current and former registered names." },
+        { "id": "c1", "label": "Client's connected persons", "parent": "c", "detail": "Spouses or civil partners, joint buyers, directors and shareholders of a corporate client, and its parent and subsidiary companies." },
+        { "id": "o", "label": "Other side", "parent": "r", "detail": "Every opposing or counter party: the seller, buyer, landlord, tenant, defendant or employer, including their former names." },
+        { "id": "o1", "label": "Other side's connections", "parent": "o", "detail": "Directors and group companies of a corporate opponent, and guarantors or co-defendants. Some firms also record the opponent's solicitors." },
+        { "id": "t", "label": "Third parties", "parent": "r", "detail": "Lenders, guarantors, insurers, beneficiaries of an estate, trustees, and anyone funding the transaction." },
+        { "id": "p", "label": "Property or subject", "parent": "r", "detail": "Many firms also search a property address or asset, because the firm may already act on another transaction involving it." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Running a good search\n\nMost firms use the conflict search function in their practice management system, which looks across client records, matter parties and sometimes historic data. The quality of the result depends almost entirely on the quality of what you search for.\n\n- **Search names in more than one form.** Try surname only, initials, common variants (Mohammed, Muhammad, Mohamed), maiden names and hyphenated names in both orders. For companies, search key words rather than the full name, so \"Bramley Logistics\" finds \"Bramley Logistics (UK) Limited\".\n- **Use official sources for corporate parties.** Check Companies House to identify directors, former names and parent companies, then search those too.\n- **Search the related parties**, not just the client. The diagram above is a good checklist.\n- **Keep a record.** Save or print the search results, note the terms you used, the date and time, and who ran the search. Many systems attach the report to the new business record automatically.\n- **Re-run the search** if new parties emerge later, for example a guarantor who appears part-way through a transaction, or a new defendant added to a claim."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: circulating new matters",
+      "md": "Databases only know what has been entered into them. Some firms supplement the system search by circulating a short daily list of proposed new matters to all fee earners, asking them to flag any personal connection or knowledge. If your firm does this, make sure the list is accurate and goes out promptly, and pass any response straight to the fee earner."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the hidden connection",
+      "scenario": "At the fictional firm Marlow & Byrne, legal assistant **Chloe Adeyemi** is asked to open a matter for **Fenwick Joinery Ltd**, which wants to sue a supplier, **Northgate Timber Ltd**, for late delivery. A search for both company names returns no matches.",
+      "steps": [
+        { "label": "Step 1: Go beyond the names given", "md": "Chloe checks Companies House. Northgate Timber Ltd has a sole director, **Marcus Hale**, and its shareholder is **Hale Holdings Ltd**." },
+        { "label": "Step 2: Search the connections", "md": "She searches Marcus Hale and Hale Holdings Ltd. Hale Holdings Ltd is a current client of the firm's corporate team on a share purchase." },
+        { "label": "Step 3: Record and escalate", "md": "Chloe saves both search reports to the new business record and emails the fee earner, **Tom Achebe**, setting out the facts: the corporate team acts for Hale Holdings Ltd, which owns the proposed opponent. She does not express a view on whether the firm can act." },
+        { "label": "Step 4: Fee earner decision", "md": "Tom discusses it with the corporate partner and the COLP. They conclude the firm should not act against a company wholly owned by a current client and decline the instruction, recording the reasons. Chloe sends the decline letter Tom approves, which gives no detail of the conflict." }
+      ],
+      "takeaway": "A search on the names supplied would have shown a clean result. The conflict was only found because Chloe identified and searched the related parties. Note also that the decline letter does not explain the conflict, because doing so would reveal confidential information about another client."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m06-l02-c1",
+        "competency": "compliance",
+        "difficulty": 2,
+        "format": "msq",
+        "stem": "You are running a conflict search for a new client, Mrs Helen Strachan, who is buying a house from Mr and Mrs Patel with the help of a mortgage from a building society. Which of these should you search? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Helen Strachan, including any former surname" },
+          { "id": "b", "text": "Mr and Mrs Patel, the sellers" },
+          { "id": "c", "text": "The address of the property being bought" },
+          { "id": "d", "text": "The estate agent's office manager" },
+          { "id": "e", "text": "The lending building society, if your firm's procedure covers lenders" }
+        ],
+        "answer": ["a", "b", "c", "e"],
+        "explanation": "The client (including former names), the other side and, where the firm's procedure requires, the property and the lender should all be searched. Lenders matter because conveyancing firms often act for the lender as well as the buyer. The estate agent's staff are not parties to the transaction and would not normally be searched."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### What happens after a potential conflict is found\n\nWhen the search produces a match, the fee earner will usually review the earlier or current matter, speak to the responsible partner, and decide one of the following:\n\n- **No conflict.** The match is a different person, or the earlier work is unrelated and the firm holds no relevant confidential information. The decision and reasons are recorded.\n- **Act with consent and safeguards.** Exceptionally, where the Code permits it, the firm acts for more than one client with their informed written consent, sometimes with an information barrier. This is a senior decision.\n- **Decline to act.** The firm declines the instruction. The decline letter must not reveal confidential information about the other client.\n\nWhichever outcome applies, the conflict record should show the search, the match, the decision, who made it and when. Your role is often to file that record correctly and to make sure the matter is not opened until clearance is given."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate immediately if",
+      "md": "Escalate to the fee earner as soon as you see: any match against a current client; any match against a former client in a related matter; any connection between a party and someone in the firm (including you); or a client who seems to be asking the firm to act for both sides. If you have a personal connection to a party, say so, even if it seems minor."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m06-a02",
+        "kind": "decision-tree",
+        "title": "Conflict search results: what next?",
+        "instructions": "Walk through the tree using a conflict search result, then test it against the scenarios below.",
+        "competency": "judgement",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Did the search (including related parties and name variants) return any match?", "options": [ { "label": "Yes", "next": "q2" }, { "label": "No", "next": "q3" } ] },
+          "q2": { "text": "Have you saved the search report and the terms used?", "options": [ { "label": "Yes", "next": "o1" }, { "label": "No", "next": "o2" } ] },
+          "q3": { "text": "Has the client mentioned any other party, funder or guarantor you have not yet searched?", "options": [ { "label": "Yes", "next": "o3" }, { "label": "No", "next": "o4" } ] },
+          "o1": { "outcome": "Refer the match to the fee earner with the report. Do not open the matter or take further detail until they confirm the firm is free to act.", "tone": "escalate" },
+          "o2": { "outcome": "Save the report and note the search terms, date and time first, then refer the match to the fee earner.", "tone": "caution" },
+          "o3": { "outcome": "Search the additional parties before treating the check as clear. A clean result on incomplete names is not a clean result.", "tone": "caution" },
+          "o4": { "outcome": "Save the clear search report to the new business record and pass it to the fee earner for sign-off under the firm's procedure.", "tone": "ok" }
+        },
+        "scenarios": [
+          { "text": "Your search on a new tenant client finds the landlord as a former client of the firm. You have already saved the report.", "expected": "o1" },
+          { "text": "A search on a probate client and the deceased shows nothing, but the client mentioned a brother who is challenging the will, and you have not searched him.", "expected": "o3" },
+          { "text": "You searched the client, the other side, their directors and the lender. All clear, and no other parties have been mentioned.", "expected": "o4" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms have a central conflicts team who run every search and issue clearance; in others the assistant runs the search and the fee earner signs it off. Some firms search property addresses and lenders as standard; others only for certain departments. Learn your firm's procedure and the exact search fields its system uses."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Conflict checks prevent the firm acting where there is an own interest conflict or a conflict between clients, as restricted by paragraphs 6.1 and 6.2 of the SRA Code.",
+        "Search the client, the other side, connected persons, third parties and, where your firm requires, the property, using name variants and Companies House.",
+        "Record the search terms, date and results, and re-run searches when new parties appear.",
+        "Report every potential match to the fee earner; you do not decide whether a conflict exists.",
+        "Decline letters must never reveal another client's confidential information."
+      ]
+    }
+  ]
+}

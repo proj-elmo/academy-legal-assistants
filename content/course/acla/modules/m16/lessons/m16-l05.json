@@ -1,0 +1,73 @@
+{
+  "id": "m16-l05",
+  "module": "m16",
+  "number": 5,
+  "title": "Regulatory investigations: information requests, productions and privilege review",
+  "summary": "Who the main UK regulators are, how investigations generate information requests and document productions, and how assistants support preservation, collection and first-pass privilege review.",
+  "estimatedMinutes": 25,
+  "competency": "disputes",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Information request / notice", "definition": "A formal requirement from a regulator to provide information or documents by a stated deadline, often backed by statutory powers." },
+    { "term": "Production", "definition": "A set of documents provided to a regulator or other party, usually numbered and indexed." },
+    { "term": "Legal advice privilege", "definition": "Protects confidential communications between lawyer and client made for the purpose of giving or obtaining legal advice." },
+    { "term": "Litigation privilege", "definition": "Protects confidential communications and documents created for the dominant purpose of actual or reasonably contemplated adversarial litigation." },
+    { "term": "Privilege log", "definition": "A schedule of documents withheld on privilege grounds, describing each without revealing its privileged content." },
+    { "term": "Custodian", "definition": "A person whose documents and data are collected for review, such as an employee involved in the events." }
+  ],
+  "sources": ["fca-home", "legislation-fsma-2000-s165", "gov-cma", "hse-home", "ico-home", "gov-ofsted", "cqc-home", "sra-code-solicitors"],
+  "blocks": [
+    { "type": "text", "md": "Regulatory lawyers advise organisations and individuals who are being supervised, inspected or investigated by a regulator, or who want to stay compliant. When something goes wrong — a data breach, a workplace accident, a suspected competition infringement, a failed inspection or concerns about financial misconduct — the client may face an investigation that runs for months or years and may end in fines, enforcement notices, loss of a licence or prosecution.\n\nRegulatory work sits between advisory, contentious and sometimes criminal practice. For support staff, it means **large volumes of documents**, **firm deadlines set by the regulator** and **intense confidentiality**: the fact of an investigation is often itself highly sensitive and may be price-sensitive for a listed company." },
+    { "type": "text", "md": "### Regulators you are likely to meet\n\n- **Financial Conduct Authority (FCA)** — conduct regulation of financial services firms and markets. It can require information and documents from authorised persons, for example under section 165 of the Financial Services and Markets Act 2000, within a reasonable period it specifies ([legislation.gov.uk](https://www.legislation.gov.uk/ukpga/2000/8/section/165)).\n- **Competition and Markets Authority (CMA)** — competition and consumer law, including investigations into suspected cartels and abuse of dominance, and merger control.\n- **Health and Safety Executive (HSE)** — workplace health and safety, including investigations after serious incidents and improvement or prohibition notices.\n- **Information Commissioner's Office (ICO)** — data protection and freedom of information, including personal data breach investigations.\n- **Ofsted** — inspection and regulation of education, children's services and some childcare providers.\n- **Care Quality Commission (CQC)** — registration, inspection and enforcement for health and adult social care providers in England.\n\nEach regulator has its own statutory powers, procedures and published enforcement guidance. Do not assume that a rule from one applies to another." },
+    { "type": "callout", "variant": "caution", "title": "Never destroy, alter or 'tidy up' documents", "md": "Once an investigation is anticipated, documents must be preserved. Deleting, altering or concealing relevant material can be a criminal offence under some regulatory regimes and will always seriously damage the client's position. If anyone — a client employee or a colleague — suggests deleting or editing documents, stop and escalate to the supervising partner immediately." },
+    { "type": "text", "md": "### How an investigation generates work\n\n1. **Notification** — a regulator writes to the client, visits, inspects or (in some regimes) carries out an unannounced inspection of premises.\n2. **Preservation** — the firm helps the client issue a **document preservation notice** (legal hold) to relevant staff and IT, suspending routine deletion.\n3. **Scoping** — the fee earner analyses the request, identifies **custodians**, date ranges and data sources (email, chat, shared drives, phones), and may negotiate scope and timing with the regulator.\n4. **Collection and processing** — data is collected forensically, often by a specialist eDisclosure provider, and loaded onto a review platform.\n5. **Review** — documents are reviewed for relevance, privilege and confidentiality, frequently in several passes.\n6. **Production** — documents are numbered, redacted where approved, indexed and delivered securely, with a covering letter from the fee earner.\n7. **Interviews and responses** — the regulator may interview individuals; the firm prepares written responses and representations.\n\nDeadlines in regulatory notices are real and enforced. Only the fee earner can ask a regulator for an extension, and it must be requested in good time, never on the day." },
+    { "type": "diagram", "id": "m16-g05", "kind": "layers", "title": "Layers of a document review", "caption": "From the widest data set at the top to the final production at the bottom.",
+      "nodes": [
+        { "id": "n1", "label": "Preserved data", "detail": "Everything held by relevant custodians and systems, protected from deletion by the legal hold." },
+        { "id": "n2", "label": "Collected and filtered set", "detail": "Data collected and narrowed by agreed custodians, date ranges and search terms. Search terms are agreed by the fee earner, sometimes with the regulator." },
+        { "id": "n3", "label": "First-pass review", "detail": "Reviewers, sometimes including trained paralegals and assistants, tag documents as relevant, not relevant or potentially privileged, following a written review protocol." },
+        { "id": "n4", "label": "Second-level and privilege review", "detail": "Lawyers check first-pass decisions, decide privilege claims, and approve any redactions." },
+        { "id": "n5", "label": "Production set", "detail": "The approved documents, numbered and indexed, plus a privilege log if required, delivered securely under a covering letter." }
+      ] },
+    { "type": "text", "md": "### Privilege review support\n\nLegal professional privilege lets a client withhold certain documents. The two main heads are **legal advice privilege**, for confidential lawyer-client communications made for the purpose of legal advice, and **litigation privilege**, for confidential documents created for the dominant purpose of actual or reasonably contemplated adversarial litigation. Whether a document is privileged — and whether privilege has been waived — is a **legal decision**.\n\nAt first-pass level your task is to *flag*, not decide. Review protocols typically ask you to tag as 'potentially privileged' anything involving the client's in-house or external lawyers, documents marked privileged, or discussions of legal advice, and to escalate any document you are unsure about. Inconsistent tagging causes real harm: a privileged document produced by mistake may be hard to retrieve, and over-claiming privilege can damage credibility with the regulator." },
+    { "type": "example", "title": "Worked example: a section 165 request lands", "scenario": "Kestrel Wealth Partners Ltd, an FCA-authorised firm, receives an information requirement asking for documents about the sale of a particular investment product over two years, within 21 days. Senior associate Ifeoma Nwosu at Calder Grieve LLP asks you to help.",
+      "steps": [
+        { "label": "Step 1", "md": "Diarise the deadline stated in the notice and internal milestones (collection complete, first pass complete, lawyer review complete, production ready) working backwards from it." },
+        { "label": "Step 2", "md": "Prepare the draft preservation notice from the firm's template for Ifeoma to approve, and a tracker of custodians and the date each acknowledged it." },
+        { "label": "Step 3", "md": "Set up a secure, restricted matter workspace. Limit access to the matter team, because the investigation is confidential." },
+        { "label": "Step 4", "md": "During review, apply the protocol consistently and keep a log of questions. Escalate borderline privilege calls instead of guessing." },
+        { "label": "Step 5", "md": "Prepare the production index and check numbering and redactions against the lawyer-approved list before Ifeoma signs off the covering letter." }
+      ],
+      "takeaway": "Work backwards from the regulator's deadline, protect confidentiality, flag privilege rather than decide it, and leave extension requests to the fee earner." },
+    { "type": "check", "question": { "id": "m16-l05-c1", "format": "msq", "competency": "disputes", "difficulty": 2,
+        "stem": "During a first-pass review, which documents should you tag as potentially privileged for lawyer review? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "An email from the client's general counsel to the CEO discussing legal risk in the product sale" },
+          { "id": "b", "text": "A routine marketing brochure for the product" },
+          { "id": "c", "text": "A memo headed 'Privileged and confidential – prepared at the request of external solicitors'" },
+          { "id": "d", "text": "A sales spreadsheet attached to an email to external solicitors asking for advice" },
+          { "id": "e", "text": "A canteen menu circulated to all staff" }
+        ],
+        "answer": ["a", "c", "d"],
+        "explanation": "Communications with in-house or external lawyers about legal advice, documents marked as prepared for lawyers, and attachments sent to lawyers for advice should all be flagged so a lawyer can decide. A pre-existing attachment may not itself be privileged, which is exactly why a lawyer must decide. Marketing material and general circulars are not candidates." } },
+    { "type": "activity", "activity": { "id": "m16-a05", "kind": "prioritise", "title": "Monday morning on an investigation", "instructions": "Rank these tasks from most to least urgent.", "competency": "organisation",
+        "context": "It is 9:00 on Monday. Your team is acting for a care home group under CQC scrutiny and also running an FCA production due on Wednesday. Your fee earner is in a client meeting until 11:00.",
+        "items": [
+          { "text": "A client IT manager emails asking whether he can go ahead with the scheduled deletion of old mailboxes tonight", "why": "Possible destruction of evidence subject to a legal hold. Escalate immediately, interrupting the meeting if necessary." },
+          { "text": "The review platform shows 400 documents still unreviewed for Wednesday's FCA production", "why": "A hard regulator deadline in two days. Flag the volume risk early so the fee earner can add reviewers or consider seeking more time." },
+          { "text": "Prepare the production index template for Wednesday", "why": "Needed for the deadline but can be done once the urgent risks are raised." },
+          { "text": "Update the custodian acknowledgement tracker for the CQC matter", "why": "Important housekeeping that supports the legal hold, but not time-critical this morning." },
+          { "text": "Collate press cuttings about the regulator's recent enforcement cases", "why": "Useful background but no deadline." }
+        ] } },
+    { "type": "callout", "variant": "practice", "title": "In practice: a clean production", "md": "Before any production leaves the firm, check that:\n\n- every document carries a unique production number in sequence, with no gaps or duplicates;\n- the index matches the documents actually being sent, including attachments;\n- only lawyer-approved redactions appear, and the redactions cannot be removed (for example, the text underneath has been removed rather than covered with a black box);\n- documents withheld for privilege are listed in the privilege log if one is required;\n- the delivery method is the secure route agreed with the regulator, and any passwords are sent separately.\n\nKeep an exact copy of what was produced and a record of when and how it was delivered. Months later, the team will need to prove precisely what the regulator received." },
+    { "type": "callout", "variant": "variation", "title": "Firms differ", "md": "Some firms have dedicated eDisclosure or litigation support teams who run review platforms; others rely on external providers and expect assistants to coordinate them. Who may conduct first-pass review, and what training they need first, is set by each firm's protocol." },
+    { "type": "flashcards", "cards": ["m16-f017", "m16-f018", "m16-f019"] },
+    { "type": "summary", "points": [
+        "Key regulators include the FCA, CMA, HSE, ICO, Ofsted and CQC, each with its own powers and procedures.",
+        "Investigations create preservation, collection, review and production work against deadlines set by the regulator.",
+        "Never delete or alter potentially relevant documents; escalate any suggestion to do so.",
+        "At first-pass review you flag potential privilege; lawyers decide privilege and approve redactions.",
+        "Only the fee earner negotiates scope or extensions with a regulator, and confidentiality is paramount."
+      ] }
+  ]
+}

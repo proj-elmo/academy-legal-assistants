@@ -1,0 +1,175 @@
+{
+  "id": "m10-l05",
+  "module": "m10",
+  "number": 5,
+  "title": "Invoices, sending bills and credit control",
+  "summary": "What a law firm invoice contains, how to check and send it, and how to chase payment politely and persistently.",
+  "estimatedMinutes": 27,
+  "competency": "finance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "VAT invoice", "definition": "An invoice showing the details HMRC requires, including VAT registration number, VAT rate and VAT amount." },
+    { "term": "Credit control", "definition": "Monitoring unpaid bills and chasing payment in line with firm policy." },
+    { "term": "Payment terms", "definition": "When payment is due, as set out in the terms of business and on the bill." },
+    { "term": "Debtor", "definition": "A client who owes the firm money on an unpaid bill." }
+  ],
+  "sources": ["hmrc-vat-notice-700-21", "legislation-solicitors-act-1974", "sra-code-solicitors", "legal-ombudsman"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### What goes on a law firm bill\n\nA bill (or invoice) tells the client what they owe and why. Practice management systems produce bills from templates, but you still need to know what should be there so you can spot problems. A typical bill shows:\n\n- the firm's name, address and, if VAT-registered, its **VAT registration number**;\n- a **unique bill number** and the **date**;\n- the client's name and billing address, and the matter reference and description;\n- the **period** or stage covered;\n- a description of the work done (sometimes with a time breakdown attached);\n- **professional fees**, the **VAT rate** and **VAT amount** on those fees;\n- **disbursements**, itemised separately, showing any VAT where applicable;\n- any **money held on account** and how it has been applied;\n- the **total due**, payment terms and how to pay;\n- often, information about the client's right to complain about the bill."
+    },
+    {
+      "type": "text",
+      "md": "### VAT invoices: awareness\n\nFor VAT-registered firms, HMRC's guidance on record keeping (VAT Notice 700/21) lists the details a VAT invoice must show. They include a unique sequential number, the time of supply, the date of issue if different, the supplier's name, address and VAT registration number, the customer's name and address, a description of the services, the VAT rate and amount payable excluding VAT for each item, the total excluding VAT and the total VAT. HMRC says a VAT invoice should normally be issued within 30 days of the supply.\n\nYour firm's billing system and accounts team are responsible for VAT compliance. Your role is to make sure the information that feeds the bill is correct: right client, right address, right matter, clear descriptions. If a client asks for a VAT invoice to be re-addressed (for example to a different group company), pass it to accounts, because re-issuing VAT invoices has rules of its own."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "Bills and the Solicitors Act 1974",
+      "md": "The Solicitors Act 1974 contains rules about solicitors' bills, including requirements a bill must meet before the firm can sue on it and the client's right to ask the court to assess a bill. These are technical points for the fee earner and the firm's finance or legal team. Make sure bills are produced through the firm's approved process so they meet those requirements."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a05",
+        "kind": "spot-error",
+        "competency": "finance",
+        "title": "Check the draft invoice",
+        "instructions": "This draft bill has been passed to you for checking before the fee earner sees it. Click every line that contains an error.",
+        "document": { "heading": "Draft bill: Kestrel & Moore LLP", "meta": "Client: Ashworth Bakeries Ltd. Matter ASH/0014, Dispute with equipment supplier. Billing period agreed: 1 to 31 October 2026. VAT rate on fees: 20%." },
+        "segments": [
+          { "text": "Kestrel & Moore LLP, 22 Quay Street, Bristol. VAT registration number: [missing]", "error": { "fix": "Insert the firm's VAT registration number.", "why": "A VAT invoice must show the supplier's VAT registration number." } },
+          { "text": "Bill number: KM-2026-04418" },
+          { "text": "Date: 4 November 2026" },
+          { "text": "To: Ashworth Bakeries Ltd, Unit 3, Millfield Estate, Bath" },
+          { "text": "Matter: ASH/0014, Dispute with equipment supplier" },
+          { "text": "Period: 1 September to 31 October 2026", "error": { "fix": "1 to 31 October 2026", "why": "The agreed billing period is October only; September work may already have been billed." } },
+          { "text": "Reviewing supplier's letter of claim and preparing chronology for Mr Faulkner, 1.8 hours" },
+          { "text": "Telephone conference with client's operations director regarding machine failures, 0.6 hours" },
+          { "text": "Drafting response to letter of claim, 2.4 hours" },
+          { "text": "Drafting response to letter of claim, 2.4 hours", "error": { "fix": "Delete the duplicate entry.", "why": "The same entry appears twice, which would double-charge the client." } },
+          { "text": "Admin, wasted time waiting for client to send documents, 0.5 hours", "error": { "fix": "Remove the internal comment and flag the entry for the fee earner to decide whether it is chargeable.", "why": "The narrative is an internal remark that should never appear on a bill, and the time may not be chargeable." } },
+          { "text": "Professional fees: £2,450.00" },
+          { "text": "VAT on fees at 20%: £245.00", "error": { "fix": "£490.00", "why": "20% of £2,450.00 is £490.00; £245.00 is only 10%." } },
+          { "text": "Disbursement: process server's fee for personal service, £95.00" },
+          { "text": "Less money held on account and applied: £500.00" },
+          { "text": "Payment terms: 30 days from the date of this bill, by bank transfer to the account shown" },
+          { "text": "Information about how to complain about this bill is set out in our terms of business" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Sending the bill\n\nOnce approved, bills are sent in the way agreed with the client: by email as a PDF, through a client portal, or by post. Some corporate clients require bills to be uploaded to an e-billing platform with specific codes, or to quote a purchase order number. A bill sent to the wrong person, in the wrong format, or without a required reference may simply not be paid.\n\nGood practice when sending:\n\n- use the billing contact and address on the matter, not whoever last emailed the fee earner;\n- send a short, professional covering email that says what the bill is for and how to pay;\n- **never include bank details in the body of an email** if your firm prohibits it; many firms state their bank details on the bill and warn clients that they will never change them by email, because of the risk of payment diversion fraud;\n- save the sent email and bill to the matter file and note the date sent."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Payment diversion fraud",
+      "md": "Fraudsters impersonate firms and clients to redirect payments. If a client tells you they have received an email from the firm with 'new bank details', or if you receive a request to change a client's or supplier's bank details, do not act on it. Report it immediately to the fee earner and your firm's accounts or security team, following firm procedure."
+    },
+    {
+      "type": "text",
+      "md": "### Handling bill queries\n\nClients often contact the assistant first when they have a question about a bill. Many queries are administrative and easy to resolve within your role: a request for a copy of the bill, a question about how to pay, a request to add a purchase order number, or confirmation of which matter a bill relates to. You can deal with these, following firm procedure, and note what you did on the file.\n\nOther queries go beyond administration. If the client questions **the amount**, asks why particular work was charged, says the bill is higher than they were told, or asks for a reduction, that is a matter for the fee earner. The SRA Code requires firms to tell clients at the start of a matter of their right to complain about charges, and a costs query handled badly can become a formal complaint and, if unresolved, a complaint to the Legal Ombudsman. Thank the client, record exactly what they said, tell them who will respond and by when, and pass it to the fee earner the same day. Then pause any automated or routine chasing on that bill until the fee earner says otherwise, so that the client is not sent a reminder about a bill they are actively disputing."
+    },
+    {
+      "type": "text",
+      "md": "### Credit control: chasing politely and persistently\n\nCredit control means making sure bills are paid. In larger firms a credit control team does most chasing; in smaller firms assistants often help. A typical approach, which varies between firms, is:\n\n- confirm the bill was received and is with the right person;\n- send a polite reminder shortly after the due date;\n- follow up by phone if there is no response, keeping a note of each contact;\n- escalate to the fee earner, who knows the client relationship, if the bill remains unpaid or the client raises a query or complaint;\n- refer long-overdue debts for a partner or credit control decision about next steps.\n\nTone matters. Most late payments are due to an administrative problem at the client's end, a missing purchase order, or a query nobody has answered. A friendly, clear reminder resolves most of them."
+    },
+    {
+      "type": "diagram",
+      "id": "m10-g05",
+      "kind": "timeline",
+      "title": "An example credit control timeline",
+      "caption": "Illustrative only. Each firm sets its own payment terms and chasing stages.",
+      "nodes": [
+        { "id": "t1", "label": "Bill issued", "meta": "Day 0", "detail": "Approved bill sent to the billing contact with a covering email and saved to the file." },
+        { "id": "t2", "label": "Receipt confirmed", "meta": "Day 3 to 7", "detail": "For larger bills or new clients, check the bill arrived and is with the right person or system." },
+        { "id": "t3", "label": "Payment due", "meta": "Day 30", "detail": "Due date under the payment terms. Accounts records payments as they arrive." },
+        { "id": "t4", "label": "Polite reminder", "meta": "About day 37", "detail": "A courteous written reminder quoting the bill number, amount and due date." },
+        { "id": "t5", "label": "Follow-up call", "meta": "About day 45", "detail": "A call to find out whether there is a problem; note the outcome on the file." },
+        { "id": "t6", "label": "Fee earner escalation", "meta": "About day 60", "detail": "The fee earner contacts the client, deals with any query and decides on next steps." },
+        { "id": "t7", "label": "Partner decision", "meta": "Day 90 and over", "detail": "A partner or credit committee decides on further action, payment plans or write-off." }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m10-l05-c1",
+        "competency": "finance",
+        "difficulty": 3,
+        "format": "mcq",
+        "stem": "You call a client about a bill that is 20 days overdue. The client says they will not pay because they think the bill is far higher than the estimate they were given. What should you do?",
+        "options": [
+          { "id": "a", "text": "Explain that the bill is correct because it reflects time recorded, and ask for payment by Friday." },
+          { "id": "b", "text": "Offer a 10% discount to settle the matter quickly." },
+          { "id": "c", "text": "Thank them, note the concern accurately, pause chasing and pass the query promptly to the fee earner." },
+          { "id": "d", "text": "Tell the client they can complain to the Legal Ombudsman straight away." }
+        ],
+        "answer": ["c"],
+        "explanation": "A dispute about the amount, especially against an estimate, is a potential complaint and must go to the fee earner, who is responsible for costs information and can respond properly. Assistants do not defend or discount bills, and clients are normally expected to use the firm's complaints procedure before going to the Legal Ombudsman."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a06",
+        "kind": "email-compose",
+        "competency": "communication",
+        "title": "Write a polite payment reminder",
+        "instructions": "Build a reminder email by choosing the best option for each part.",
+        "brief": "Bill KM-2026-03977 for £1,860.00 (including VAT) was sent to **Mrs Eleanor Whitby**, finance manager at client **Dunmore Farms Ltd**, on 2 September 2026, payable within 30 days. It is now 9 October and no payment has been received. Your fee earner, **Mr Faulkner**, has asked you to send a first reminder.",
+        "parts": [
+          { "label": "Subject", "options": [
+            { "text": "Bill KM-2026-03977: payment reminder", "correct": true, "why": "Clear, specific and quotes the bill number so it can be found easily." },
+            { "text": "URGENT: overdue account", "correct": false, "why": "Too aggressive for a first reminder and gives no reference." },
+            { "text": "Quick question", "correct": false, "why": "Vague; the recipient cannot tell what it is about." }
+          ] },
+          { "label": "Opening", "options": [
+            { "text": "Dear Mrs Whitby, I hope you are well. I am writing on behalf of Mr Faulkner about our bill dated 2 September 2026.", "correct": true, "why": "Polite, professional and identifies the bill." },
+            { "text": "Dear Mrs Whitby, you have not paid our bill and it is now late.", "correct": false, "why": "Accusatory in tone for a first reminder." },
+            { "text": "Hi Eleanor, just chasing!", "correct": false, "why": "Too informal and unclear for a finance contact." }
+          ] },
+          { "label": "Key content", "multi": true, "options": [
+            { "text": "The bill number, amount (£1,860.00 including VAT) and the due date of 2 October 2026", "correct": true, "why": "Gives the client everything needed to locate and pay the bill." },
+            { "text": "A copy of the bill attached for convenience", "correct": true, "why": "Helpful if it was not received or has been mislaid." },
+            { "text": "An invitation to let us know if there is any query about the bill", "correct": true, "why": "Brings any problem to the surface early so the fee earner can deal with it." },
+            { "text": "Our bank details typed into the email body", "correct": false, "why": "Many firms prohibit this because of payment diversion fraud; refer to the details on the bill instead." },
+            { "text": "A warning that court proceedings will be issued in seven days", "correct": false, "why": "Not authorised and wholly disproportionate for a first reminder; only the fee earner or partner decides on enforcement." }
+          ] },
+          { "label": "Close", "options": [
+            { "text": "If payment has already been made, please accept our thanks and disregard this email. Kind regards, [your name], Legal Assistant to Mr Faulkner", "correct": true, "why": "Courteous, allows for crossed payments and identifies you and your role." },
+            { "text": "Pay now please.", "correct": false, "why": "Curt and unprofessional." }
+          ] }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate",
+      "md": "Pass to the fee earner straight away if a client disputes a bill, complains about service or cost, asks for a discount or payment plan, says they cannot pay, or mentions financial difficulty or insolvency. Do not agree to anything or threaten action yourself. Record exactly what the client said and when."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Payment terms (14, 30 or 60 days), reminder templates, who chases, and when debts are referred for recovery differ widely between firms and even between clients, as some large clients negotiate their own terms. Always check the terms of business on the matter before chasing."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m10-f014", "m10-f015"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Bills show who owes what, for which period and work, with fees, VAT and disbursements set out separately.",
+        "HMRC VAT Notice 700/21 lists what a VAT invoice must show; billing systems and accounts handle VAT compliance.",
+        "Check draft bills for wrong periods, duplicates, internal comments, missing details and arithmetic errors.",
+        "Send bills to the right billing contact in the agreed format, and never act on emailed changes of bank details.",
+        "Chase politely and persistently, record each contact, and escalate disputes, complaints and payment difficulties to the fee earner."
+      ]
+    }
+  ]
+}

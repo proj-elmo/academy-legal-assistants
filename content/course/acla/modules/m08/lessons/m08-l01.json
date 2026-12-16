@@ -1,0 +1,137 @@
+{
+  "id": "m08-l01",
+  "module": "m08",
+  "number": 1,
+  "title": "Opening a matter",
+  "summary": "Capture the right information at the start of a matter so that it is correctly numbered, linked to its client and set up for supervision, billing and key dates.",
+  "estimatedMinutes": 25,
+  "competency": "matters",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Client", "definition": "The person or organisation the firm acts for. A client is set up once and can have many matters." },
+    { "term": "Matter", "definition": "A distinct piece of work for a client, with its own number, fee earner, matter type and file." },
+    { "term": "Client-matter number", "definition": "The unique reference that ties a matter to its client and to every document, time entry and ledger on that matter." },
+    { "term": "Matter type", "definition": "The classification of the work, used to drive templates, risk checks, reporting and retention." },
+    { "term": "Costs estimate", "definition": "The fee estimate or budget given to the client, recorded so that progress against it can be monitored." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-code-firms", "sra-accounts-rules"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Why matter opening matters\n\nEvery letter, email, time entry, invoice and payment in a law firm must belong to a **matter**. The matter record is the spine of the file: it tells the firm who the client is, who is doing the work, who supervises it, how it is being charged and when it must be reviewed. If the record is wrong at the start, the errors spread. Time gets posted to the wrong ledger, documents are saved to the wrong workspace, and client money may be credited to the wrong client, which is a serious breach of the SRA Accounts Rules.\n\nAs a legal assistant you will often be the person who completes the matter opening form, chases missing details and creates the electronic file. You are not deciding whether the firm should take the work on. That decision belongs to the fee earner and, for higher-risk work, to the supervisor or risk team. Your job is to make sure the record is **complete, accurate and consistent** before work starts."
+    },
+    {
+      "type": "text",
+      "md": "### Client first, then matter\n\nMost practice management systems separate the **client** from the **matter**. The client record holds information that stays the same across all of that client's work: legal name, address, contact details, company number for an organisation, identity and due diligence status, and billing preferences. The matter record holds information about one piece of work.\n\nA typical matter opening captures:\n\n- **Client link** – the existing client record, or a new one once onboarding checks are complete.\n- **Matter description** – short and specific, for example *Purchase of 14 Fenwick Road, Harrogate* rather than *Property*.\n- **Matter type** – the work type code, such as residential conveyancing or employment advice.\n- **Responsible fee earner** – the person who has conduct of the matter day to day.\n- **Supervisor** – the partner or senior lawyer who oversees the work.\n- **Department and office** – for reporting and file location.\n- **Other parties** – the other side, their representatives and related parties, recorded so that conflict searches on future matters will find them.\n- **Funding and charging basis** – hourly rate, fixed fee, conditional fee, legal aid or insurer-funded.\n- **Costs estimate or budget** – the figure given to the client.\n- **Key dates** – for example a limitation date, completion target or hearing date, passed to the diary system.\n- **Source of instruction** – how the work came in, which helps marketing and risk reporting."
+    },
+    {
+      "type": "diagram",
+      "id": "m08-g01",
+      "kind": "flow",
+      "title": "From enquiry to open matter",
+      "caption": "A typical sequence. The checks themselves are covered in the onboarding module; here the focus is the matter record.",
+      "nodes": [
+        { "id": "n1", "label": "Instruction received", "detail": "A new or existing client asks the firm to act. The fee earner confirms the scope of the work." },
+        { "id": "n2", "label": "Identify the client", "detail": "Search the system for an existing client record before creating a new one, to avoid duplicates." },
+        { "id": "n3", "label": "Conflict and risk checks", "detail": "Search the client, other parties and related names. Any potential conflict is referred to the fee earner or risk team." },
+        { "id": "n4", "label": "Onboarding checks complete", "detail": "Identity and due diligence must be satisfied in line with firm policy before the matter goes live." },
+        { "id": "n5", "label": "Matter details captured", "detail": "Fee earner, supervisor, matter type, charging basis, estimate, other parties and key dates are entered." },
+        { "id": "n6", "label": "Number issued, file created", "detail": "The system issues the client-matter number and the electronic workspace and any paper file are created." },
+        { "id": "n7", "label": "Client care sent", "detail": "The fee earner sends the engagement or client care letter confirming scope, costs and who is responsible." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Matter numbering and linking\n\nThe system normally generates the number. A common pattern is a **client number plus a matter suffix**. If Kestrel Joinery Ltd is client 10482, its third matter might be **10482-0003**. Other firms use a single running number, or add a department prefix such as *EMP-* or *CONV-*. Whatever the format, three rules apply:\n\n1. **One matter, one number.** Do not reuse a closed matter for new work, even for the same client. A new instruction needs a new matter so that time, costs and retention are tracked separately.\n2. **Link to the correct legal entity.** Kestrel Joinery Ltd and its director, Mr Ewan Kestrel, are different clients. A company and its subsidiary are different clients. Check the company number, not just the name.\n3. **Use the number everywhere.** Every document, email, time entry, cheque requisition and paper file label carries it. This is what lets you find everything later."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms let assistants open matters directly in the practice management system; others route every request through a central new business or risk team who issue the number. Some open a provisional matter so that limited work can begin while checks finish, and others forbid any work until the matter is live. Follow your firm's procedure manual, and ask if you are not sure which route applies."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a second matter for an existing client",
+      "scenario": "Priya Nair, an employment solicitor at Ashworth Kemp LLP, emails you: *Kestrel Joinery want us to defend a tribunal claim brought by a former employee, Daniel Osei. Please open a matter. I'm fee earner, Hannah Brooke supervises. Estimate £8,500 plus VAT to the end of the preliminary hearing. ET3 response due 3 February.*",
+      "steps": [
+        { "label": "Step 1", "md": "Search the client list. You find **Kestrel Joinery Ltd**, client 10482, and confirm the company number matches the one on the instruction email signature. You also notice a separate client record for **Kestrel Joinery (Holdings) Ltd**. You do not guess: you check with Priya which entity is the employer, and she confirms it is the trading company." },
+        { "label": "Step 2", "md": "Check the onboarding status on the client record. The identity checks were completed last year. Your firm's policy says they must be refreshed after two years, so they are still in date. You note this on the opening form." },
+        { "label": "Step 3", "md": "Enter the other party, **Daniel Osei**, and his representatives if known, so the conflict search covers him. Priya reviews the search results before the matter is approved." },
+        { "label": "Step 4", "md": "Complete the matter fields: description *Defence of ET claim – Daniel Osei*, matter type *Employment – tribunal (respondent)*, fee earner Priya Nair, supervisor Hannah Brooke, charging basis hourly, estimate £8,500 plus VAT to the preliminary hearing." },
+        { "label": "Step 5", "md": "Record the response deadline as a key date and pass it to the diary system for Priya to confirm. You do not calculate or change the deadline yourself." },
+        { "label": "Step 6", "md": "The system issues **10482-0004**. You create the DMS workspace from the employment template and email Priya the number so that she can draft the client care letter." }
+      ],
+      "takeaway": "The value you add is accuracy and completeness: the right legal entity, the other party recorded for conflicts, the estimate captured for monitoring, and the key date handed to the person responsible for it."
+    },
+    {
+      "type": "text",
+      "md": "### People, budgets and dates\n\n**Fee earner and supervisor.** The SRA Code of Conduct for Firms requires firms to have effective systems for supervising client matters, and recording who supervises each matter is part of that. If the fee earner leaves or is absent, the supervisor field tells everyone who is accountable. Keep these fields up to date when work is reallocated.\n\n**Costs estimate or budget.** The SRA Code of Conduct for Solicitors requires that clients receive the best possible information about how their matter will be priced and the likely overall cost, both at the time of engagement and when appropriate as the matter progresses. Recording the estimate on the matter lets the system warn the fee earner as work in progress approaches it, so the client can be updated before the estimate is exceeded, not after.\n\n**Key dates.** Matter opening is often the first point at which a critical date is known: a limitation date, a tribunal response date, an exchange target. Capture the date and pass it to the diary system immediately. Diary and deadline management is covered fully in the next module."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: the duplicate client",
+      "md": "Creating a new client record because a search for *Kestrel Joinery Limited* did not find *Kestrel Joinery Ltd* leads to split histories, missed conflicts and money posted to the wrong ledger. Search by partial name, company number, postcode and previous names before creating anything new, and ask if two records look like the same entity."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m08-l01-c1",
+        "competency": "matters",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "An existing client, Mrs Farah Siddiqui, whose house purchase completed and was closed last year, now asks the firm to prepare her will. What should happen on the system?",
+        "options": [
+          { "id": "a", "text": "Reopen the closed purchase matter and record the will work on it." },
+          { "id": "b", "text": "Open a new matter under her existing client record, with its own matter type and fee earner." },
+          { "id": "c", "text": "Create a new client record for her, because private client is a different department." },
+          { "id": "d", "text": "Record the work on a general miscellaneous matter until the will is signed." }
+        ],
+        "answer": ["b"],
+        "explanation": "New instructions need a new matter so that time, costs, supervision and retention are tracked separately, but the client record is reused so her history stays in one place. Reopening the closed matter mixes two pieces of work, a duplicate client record splits her history, and miscellaneous matters hide work from supervision."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a01",
+        "kind": "classify",
+        "title": "Client record or matter record?",
+        "instructions": "Sort each piece of information into the record where it normally belongs.",
+        "competency": "matters",
+        "categories": ["Client record", "Matter record"],
+        "items": [
+          { "text": "Registered company number", "category": "Client record", "why": "The company number identifies the legal entity and stays the same across all of its matters." },
+          { "text": "Responsible fee earner", "category": "Matter record", "why": "Different matters for the same client may be handled by different fee earners." },
+          { "text": "Identity verification status", "category": "Client record", "why": "Identity is verified for the client, although firms may require refreshed checks for new matters." },
+          { "text": "Costs estimate given to the client", "category": "Matter record", "why": "Each piece of work has its own estimate or budget." },
+          { "text": "Name of the other side's solicitors", "category": "Matter record", "why": "Other parties and their representatives are specific to the matter and must be searchable for conflicts." },
+          { "text": "Client's preferred correspondence address", "category": "Client record", "why": "Contact details usually sit on the client record so that they update everywhere at once." },
+          { "text": "Hearing or completion target date", "category": "Matter record", "why": "Key dates relate to a specific piece of work." },
+          { "text": "Matter type code", "category": "Matter record", "why": "The work type classifies the matter, not the client." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate before opening",
+      "md": "Stop and refer to the fee earner if: the client entity is unclear; a conflict search returns a hit on the other party or a related name; onboarding checks are incomplete or out of date; no estimate or charging basis has been given; or you are asked to start work, receive money or send documents before the matter is approved. These are judgement calls for a qualified person, not for the assistant opening the file."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m08-f001", "m08-f002", "m08-f003", "m08-f004", "m08-f005", "m08-f006"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The client record holds stable information about the client; each piece of work has its own matter with its own number.",
+        "Link the matter to the correct legal entity and search thoroughly to avoid duplicate client records.",
+        "Capture fee earner, supervisor, matter type, charging basis, estimate, other parties and key dates accurately at the start.",
+        "Never reuse a closed matter for new instructions.",
+        "Pass key dates to the diary system straight away and escalate any conflict, onboarding or entity doubt before work starts."
+      ]
+    }
+  ]
+}

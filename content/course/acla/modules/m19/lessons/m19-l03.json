@@ -1,0 +1,136 @@
+{
+  "id": "m19-l03",
+  "module": "m19",
+  "number": 3,
+  "title": "Task management: capture, track and finish",
+  "summary": "Build a reliable task system using task lists, Kanban boards and practice management task features, capture every request from email and define when a task is genuinely done.",
+  "estimatedMinutes": 24,
+  "competency": "organisation",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Task list", "definition": "A list of actions, each with a matter reference, owner, due date and status." },
+    { "term": "Kanban board", "definition": "A board with columns representing stages of work, on which task cards move from left to right as work progresses." },
+    { "term": "Definition of done", "definition": "An agreed checklist of what must be true before a task counts as complete." },
+    { "term": "Work in progress limit", "definition": "A cap on how many tasks you allow yourself to have in progress at once, to keep work flowing and avoid half-finished jobs." }
+  ],
+  "sources": ["sra-effective-supervision", "sra-code-firms"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Supporting several fee earners remotely means juggling dozens of small commitments: a letter here, a bundle there, three chasers, a form to check, a meeting to arrange. None is difficult. The danger is that one is forgotten. A missed chaser can delay a completion; a forgotten diary entry can contribute to a missed court deadline. Your memory is not a system. A **task system** is.\n\nA good task system has three properties. It is **complete**: every commitment you have made is in it. It is **trusted**: you, your fee earners and, if needed, a colleague covering for you can rely on what it shows. And it is **current**: status is updated as work moves, not reconstructed at the end of the week."
+    },
+    {
+      "type": "text",
+      "md": "### Tools you are likely to use\n\n- **Practice management task features.** Systems such as Clio, LEAP and Actionstep let you create tasks against a matter, assign them to people, set due dates and reminders and, in some cases, build workflows that generate tasks automatically when a matter reaches a stage. Because the task is linked to the matter, others can see it, and it forms part of the matter's history. Where your firm uses these features, they should normally be your primary task list.\n- **Simple task lists** in a to-do application or the task feature of your email software. Useful for personal administration, but less visible to others and not linked to matters.\n- **Kanban boards**, either inside the practice management system or in a separate board tool approved by the firm. A board makes the flow of work visible at a glance, which is especially useful for a remote team.\n\nWhatever the tool, avoid running parallel systems. If a task is on a sticky note, in a flagged email and in the practice management system, sooner or later the three will disagree."
+    },
+    {
+      "type": "diagram",
+      "id": "m19-g03",
+      "kind": "flow",
+      "title": "A Kanban board for a remote legal assistant",
+      "caption": "Cards move left to right. The Waiting and For review columns make hidden delays visible to everyone.",
+      "nodes": [
+        { "id": "n1", "label": "Inbox / new", "detail": "Requests captured but not yet clarified or scheduled. Empty this column at least daily so nothing sits unacknowledged." },
+        { "id": "n2", "label": "To do", "detail": "Clarified and confirmed tasks with a matter reference and due date, in priority order." },
+        { "id": "n3", "label": "In progress", "detail": "Tasks you are actively working on. Keep this column short; many people use a limit of two or three cards." },
+        { "id": "n4", "label": "Waiting", "detail": "Tasks you cannot finish because you are waiting for someone else: a client, the other side, a search provider. Each card shows who and the chase date." },
+        { "id": "n5", "label": "For review", "detail": "Work sent to the fee earner to check or approve. It is not done until it has been reviewed and any changes made." },
+        { "id": "n6", "label": "Done", "detail": "Tasks that meet the definition of done: saved, checked, sent or handed back, task closed and time recorded." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Capturing tasks from emails\n\nMost remote instructions arrive in email, and many emails contain more than one request, often buried in the middle of a paragraph. Develop a habit for processing your inbox:\n\n1. **Read the whole email** before acting on the first request you notice.\n2. **Extract each action** as a separate task with its own matter reference and due date. An email asking you to \"chase the searches, update the client and book a call with the agent\" contains three tasks.\n3. **Link or file the email** to the matter so the task can point back to the source.\n4. **Acknowledge** to the sender, confirming the tasks you have taken on and when.\n5. **Clear the email** from your inbox by filing it. An inbox used as a to-do list hides tasks among newsletters and replies-all."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: one email, four tasks",
+      "scenario": "Senior associate **Tomasz Nowak** emails you at 08:52: \"Morning. On the Greaves dispute (GRE/5521-1), the expert's report came in last night, can you save it and send it to the client with our usual covering letter once I've approved the letter? Also the hearing on the 12th has moved to 2pm, please update everything. And can you get me the costs to date before my call with the client on Thursday?\"",
+      "steps": [
+        { "label": "Task 1", "md": "Save the expert's report to GRE/5521-1 in the correct folder, named under the firm's convention. Due today." },
+        { "label": "Task 2", "md": "Draft the covering letter to the client and send it to Tomasz for approval. Due today. The letter and report go to the client **only after** his approval (this is a dependency, so it moves to For review, not Done)." },
+        { "label": "Task 3", "md": "Update the hearing time in the matter diary and calendar, and check who else needs to know (counsel, the client, any witness). Confirm with Tomasz who should be told. Due today, as diary changes should never wait." },
+        { "label": "Task 4", "md": "Prepare a costs-to-date summary for Tomasz. Due Wednesday at the latest so he has it before Thursday's call." }
+      ],
+      "takeaway": "Read to the end, split the email into separate tasks and note the dependencies. A reply listing all four tasks with due times shows Tomasz nothing was missed."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The half-captured task",
+      "md": "A frequent error is capturing a task as \"Greaves: hearing\" with no detail. A week later you cannot remember whether it meant updating the diary, telling counsel or preparing a bundle. Write tasks as actions with a verb and an outcome: \"Update hearing time to 14:00 on 12 January in diary and notify counsel (GRE/5521-1)\"."
+    },
+    {
+      "type": "text",
+      "md": "### The definition of done\n\nMany tasks look finished long before they are. A letter is drafted, but not saved to the matter. A form is completed, but not checked. A bundle is sent, but nobody recorded the time. A **definition of done** is a short checklist that you, and ideally your team, agree applies to every task. A typical one for a legal assistant might be:\n\n- the output meets the instruction (scope, format, deadline);\n- it has been checked against the source documents and the matter details;\n- it is saved in the right place on the correct matter, with the correct name and version;\n- it has been sent or handed back to the right person, by the agreed route;\n- any follow-up (chase date, diary entry, next step) is captured as a new task;\n- the task is closed in the system and time is recorded if your firm requires it.\n\nUntil every point is true, the card stays in progress, waiting or for review."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m19-a03",
+        "kind": "sequence",
+        "title": "From email to done",
+        "instructions": "Put these steps for handling an emailed instruction in the correct order.",
+        "competency": "organisation",
+        "items": [
+          "Read the whole email and identify every request in it",
+          "Create a separate task for each request with matter reference and due date",
+          "File the email to the matter and acknowledge the tasks to the sender",
+          "Carry out the work and check it against the instruction and source documents",
+          "Send the work to the fee earner for review and move the card to For review",
+          "Make any changes, save the final version and send or hand back as agreed",
+          "Capture any follow-up as a new task, close the task and record time"
+        ],
+        "feedback": "Capture and confirm before you start, check before you send, and only close the task once follow-ups are captured and the work is saved and recorded. Skipping the early steps loses tasks; skipping the late ones creates tasks that look done but are not."
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m19-l03-c1",
+        "competency": "organisation",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have emailed a draft letter to the fee earner for approval. Where should the task sit on your Kanban board?",
+        "options": [
+          { "id": "a", "text": "Done, because your part of the work is finished" },
+          { "id": "b", "text": "For review, until the fee earner approves it and you complete the remaining steps" },
+          { "id": "c", "text": "To do, because the letter has not been sent yet" },
+          { "id": "d", "text": "It should be removed from the board until the fee earner replies" }
+        ],
+        "answer": ["b"],
+        "explanation": "The task is not done until it has been approved, any changes made, the final version saved and sent. Moving it to Done hides the fact that you are waiting for approval, and removing it risks it being forgotten. The For review column shows exactly where it is."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Managing the Waiting column\n\nRemote work is full of dependencies: a client who has not returned a form, a search result not yet received, a fee earner who has not approved a draft. These tasks are the ones most likely to be forgotten, because there is nothing for you to do today. Give every waiting task three things: **who** you are waiting for, **what** exactly you need, and a **chase date** recorded in the task system. On the chase date, chase politely and record that you have done so. If a waiting item threatens a deadline, tell the fee earner early so they can decide whether to escalate with the client or the other side. A weekly review of the Waiting column, perhaps on Friday afternoon, catches anything that has slipped and gives you material for your status updates."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms mandate a single practice management system for all tasks and discourage separate board tools; others encourage teams to use approved collaboration tools. Some automatically create tasks from workflow templates (for example, a conveyancing file that generates search and pre-exchange tasks). Use the tools your firm approves and do not move client information into a personal or unapproved app, however convenient."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Make your task list visible",
+      "md": "The SRA's effective supervision guidance lists sharing an up-to-date to-do list at the end of each day as one good practice for remote supervision. If your tasks live in a shared system, your supervisor and fee earners can see your workload without asking, and a colleague can cover if you are unexpectedly away."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m19-f009", "m19-f010", "m19-f011"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Your memory is not a system: keep every commitment in one complete, trusted and current task system.",
+        "Practice management task features link tasks to matters and make them visible; avoid running parallel lists.",
+        "A Kanban board shows the flow of work, especially items waiting on others or awaiting review.",
+        "Read emails to the end and split them into separate, specific tasks with matter references and due dates.",
+        "Apply a definition of done: checked, saved correctly, sent or handed back, follow-ups captured, task closed and time recorded."
+      ]
+    }
+  ]
+}

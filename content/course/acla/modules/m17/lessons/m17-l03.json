@@ -1,0 +1,138 @@
+{
+  "id": "m17-l03",
+  "module": "m17",
+  "number": 3,
+  "title": "Microsoft Outlook for matter correspondence and diaries",
+  "summary": "Using folders, rules, categories, flags, shared mailboxes, delegate access, the Scheduling Assistant and sensitivity labels to keep legal correspondence and diaries under control.",
+  "estimatedMinutes": 25,
+  "competency": "technology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Rule", "definition": "An instruction that makes Outlook act automatically on messages that meet conditions, such as moving emails from a sender to a folder." },
+    { "term": "Category", "definition": "A coloured, named tag you can apply to emails, meetings and tasks to group them, for example by matter or status." },
+    { "term": "Follow-up flag", "definition": "A marker with an optional due date that turns an email into a to-do item." },
+    { "term": "Delegate", "definition": "A person given permission to manage someone else's calendar or mail at a defined level." },
+    { "term": "Scheduling Assistant", "definition": "The meeting-planning view that shows attendees' and rooms' free and busy time side by side." }
+  ],
+  "sources": ["ms-outlook-delegates", "ms-sensitivity-labels", "ncsc-small-business-guide"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "For most fee earners, the inbox is where instructions arrive, deadlines are set and clients are kept informed. Many legal assistants also manage a fee earner's diary, monitor a team mailbox and file correspondence to matters. Outlook is powerful, but an unmanaged inbox is a risk: an email from the court buried under newsletters, a meeting booked in the wrong time zone, or a confidential letter sent to the wrong 'J. Smith'.\n\nThis lesson covers the features that make Outlook a dependable working tool. The examples describe classic and new Outlook in general terms; menus differ between versions and between desktop, web and mobile, so look for the feature rather than a fixed button."
+    },
+    {
+      "type": "diagram",
+      "id": "m17-g03",
+      "kind": "flow",
+      "title": "The life of a matter email",
+      "caption": "Every email should move from arrival to a filed, closed state. Select each stage for detail.",
+      "nodes": [
+        { "id": "n1", "label": "Arrives", "detail": "Rules may already have sorted it, for example court emails moved to a priority folder or newsletters moved out of the inbox." },
+        { "id": "n2", "label": "Triage", "detail": "Read it, identify the matter, and decide: act now, act later (flag with a date), pass on, or file. Look for deadlines and urgent requests." },
+        { "id": "n3", "label": "Act or delegate", "detail": "Reply, forward to the fee earner with a note, add a key date to the PMS, or create a task. Categories can show status at a glance." },
+        { "id": "n4", "label": "File to matter", "detail": "File the email, and your reply, to the matter in the DMS or PMS so the whole team can see it. Outlook folders are personal; the matter file is the record." },
+        { "id": "n5", "label": "Clear the flag", "detail": "Mark the flag complete once the action is done, so your to-do list only shows live items." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Folders, rules and Quick Steps\n\n**Folders** help you work, but in a law firm the authoritative record is the matter file in the DMS or PMS, not a personal Outlook folder. Use Outlook folders for working queues ('To file', 'Awaiting reply') and file to the matter promptly.\n\n**Rules** act on messages automatically when conditions are met: from a sender, with words in the subject, sent only to you, and so on. Sensible rules move newsletters out of the inbox, colour-code emails from a key client, or copy court notifications to a priority folder. Some rules run on the mail server and work even when Outlook is closed; others run only in the desktop app while it is open, so test a new rule and check how your version handles it. Be cautious with rules that **forward** mail automatically, especially outside the firm: many firms block external auto-forwarding because it is a common way for data to leak.\n\n**Quick Steps** (in desktop Outlook) bundle several actions into one click, such as 'reply, flag for follow-up in two days and move to Awaiting reply'."
+    },
+    {
+      "type": "text",
+      "md": "### Categories and flags\n\n**Categories** are coloured labels you apply to emails, meetings and tasks. A diary manager might use a category for client meetings, another for court hearings and another for internal meetings, so the fee earner sees the shape of their week at a glance. Categories in a mailbox are visible to others who have access to that mailbox or calendar, which makes them useful in shared mailboxes for showing status, such as 'Allocated: Priya' or 'Done'.\n\n**Flags** turn an email into a to-do item. You can choose Today, Tomorrow, This Week or a custom date, and add a reminder. Flagged items appear in your task list. A flag is a personal reminder, not a matter key date: a limitation date or court deadline belongs in the firm's diary system with the fee earner's confirmation, not only on a flag in your inbox."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice",
+      "md": "Put the matter number in the subject line of emails you send, and keep it there in replies. It makes filing suggestions more accurate, helps rules work and lets anyone searching find the whole conversation."
+    },
+    {
+      "type": "text",
+      "md": "### Shared mailboxes and delegate access\n\nA **shared mailbox** is a mailbox that several people can open, such as a property team inbox or a mailbox for a large matter. It means correspondence does not depend on one person, and the team can see what has been handled. Agree a system for allocation (categories or moving to named folders) so two people do not reply to the same email, and know whether your firm wants you to send 'as' the shared mailbox or 'on behalf of' it. Depending on configuration, a message you send from a shared mailbox may be saved to your own Sent Items rather than the shared mailbox's, so check how your firm has set it up before relying on the shared Sent Items as the record.\n\n**Delegate access** lets a mailbox owner, such as a partner, grant you permission to manage their calendar or mail. Microsoft describes permission levels including **Reviewer** (can read items), **Author** (can read and create items, and change and delete items they created) and **Editor** (can do everything an Author can, and also change and delete items the owner created). Diary managers usually need Editor on the calendar. By default, items the owner marks **private** are not shown to delegates. The owner can also choose whether meeting requests go to the delegate, to themselves, or both. Delegate access is granted by the owner or IT; never use someone else's log-in instead."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: booking a meeting with the Scheduling Assistant",
+      "scenario": "Ama Boateng manages the diary of litigation partner Daniel Whitcombe, with Editor delegate access. Daniel asks her to set up a 90-minute meeting next week with colleague Leila Haddad, the client's finance director Carlos Mendes and a meeting room.",
+      "steps": [
+        { "label": "Step 1", "md": "Ama opens Daniel's calendar, creates a new meeting and adds Leila and the meeting room. In the Scheduling Assistant view she sees their free and busy blocks side by side and finds a slot clear for both and the room." },
+        { "label": "Step 2", "md": "Carlos is external, so the Scheduling Assistant cannot show his availability. Ama emails him two or three options first rather than sending a fixed invitation." },
+        { "label": "Step 3", "md": "Once Carlos chooses, she sends the invitation from Daniel's calendar with the matter number in the subject, a Teams link (because Carlos will join remotely) and the agenda. She applies the firm's Client meeting category." },
+        { "label": "Step 4", "md": "She does not attach the confidential draft settlement figures to the invitation, because a calendar invitation may be forwarded or visible to others with calendar access. Daniel will share them securely in the meeting." }
+      ],
+      "takeaway": "The Scheduling Assistant only shows people inside the organisation, so external attendees need a quick availability check first. Treat calendar invitations as low-security: keep confidential detail out of them."
+    },
+    {
+      "type": "text",
+      "md": "### Sensitivity labels\n\nMany firms use **sensitivity labels**, a Microsoft 365 feature configured by the organisation, with names such as Public, Internal, Confidential or Highly Confidential. You apply a label from the Sensitivity option when writing an email or working on a file. Depending on how the firm has set them up, labels can add a header or watermark, encrypt the content or restrict who can open or forward it. Only one sensitivity label applies to an item at a time, the labels you see depend on your firm's configuration, and some firms require a label on every email. A label is not a substitute for care: an encrypted email sent to the wrong person is still a misdirected email."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The misdirected email",
+      "md": "Sending an email to the wrong recipient is one of the most common causes of confidentiality breaches in law firms. Autocomplete suggestions make it easy to pick the wrong 'Sam' or an old address. Before sending, read the recipient list, check any external addresses, and look at what is attached. Do not rely on message recall: it only works in limited circumstances and the recipient may already have read the message. If you send something to the wrong person, tell your supervisor at once."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l03-c1",
+        "competency": "technology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have Editor delegate access to a partner's calendar. Which statement is accurate?",
+        "options": [
+          { "id": "a", "text": "You can see the details of every appointment, including those the partner marked private, because Editor is the highest level." },
+          { "id": "b", "text": "You can create meetings and change or delete items in the calendar, including ones the partner created, but by default you cannot see the details of items marked private." },
+          { "id": "c", "text": "You can only read the calendar; Editor does not allow you to create appointments." },
+          { "id": "d", "text": "You can create meetings but cannot change anything the partner created." }
+        ],
+        "answer": ["b"],
+        "explanation": "Editor lets a delegate create items and change or delete any items, including the owner's. Private items are hidden from delegates by default. Read-only access is Reviewer, and being able to change only your own items describes Author."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a03",
+        "kind": "classify",
+        "title": "Pick the right Outlook feature",
+        "instructions": "Sort each task into the Outlook feature best suited to it.",
+        "competency": "technology",
+        "categories": ["Rule", "Category", "Follow-up flag", "Scheduling Assistant", "Sensitivity label"],
+        "items": [
+          { "text": "Automatically move weekly legal update newsletters out of the inbox into a Reading folder.", "category": "Rule", "why": "A rule acts automatically on every message meeting the condition, with no manual effort." },
+          { "text": "Show at a glance which emails in the team mailbox have been allocated to Priya.", "category": "Category", "why": "Categories are visible labels that others with mailbox access can see, ideal for allocation." },
+          { "text": "Remind yourself on Thursday to chase the other side for their replies to enquiries.", "category": "Follow-up flag", "why": "A flag with a due date and reminder turns the email into a personal to-do." },
+          { "text": "Find a time when three colleagues and the boardroom are all free.", "category": "Scheduling Assistant", "why": "It shows internal attendees' and rooms' free and busy times side by side." },
+          { "text": "Mark an email containing medical records as Highly Confidential so the firm's encryption applies.", "category": "Sensitivity label", "why": "Labels classify content and, if the firm configures them, apply protection such as encryption." },
+          { "text": "Colour every court hearing in the partner's diary red.", "category": "Category", "why": "Categories colour-code calendar items as well as emails." },
+          { "text": "Send all emails with 'Notice of hearing' in the subject to a Court folder as they arrive.", "category": "Rule", "why": "Conditions on subject words are a classic use for a rule." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate",
+      "md": "Escalate to the fee earner immediately if an email contains a deadline, a court notice or a request you cannot deal with, rather than flagging it for later. Tell your supervisor or IT at once if you suspect a phishing email, especially one asking you to change bank details or log in through a link. Never change client payment details on the strength of an email alone."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f009", "m17-f010", "m17-f011"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Move every matter email from arrival through triage and action to filing on the matter; Outlook folders are working areas, not the record.",
+        "Rules automate sorting; test them, and avoid automatic external forwarding.",
+        "Categories show status and type at a glance; flags are personal reminders, not substitutes for diarised key dates.",
+        "Shared mailboxes need an allocation system; check where sent items are saved.",
+        "Delegate levels include Reviewer, Author and Editor; private items are hidden from delegates by default.",
+        "The Scheduling Assistant shows internal availability only; keep confidential detail out of invitations.",
+        "Sensitivity labels classify and may protect content, but they never replace checking recipients before you send."
+      ]
+    }
+  ]
+}

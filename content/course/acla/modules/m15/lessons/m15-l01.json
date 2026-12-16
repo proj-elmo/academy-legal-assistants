@@ -1,0 +1,132 @@
+{
+  "id": "m15-l01",
+  "module": "m15",
+  "number": 1,
+  "title": "The language of wills and probate",
+  "summary": "The core vocabulary of wills, intestacy and probate, so that you can read a will, label a file and speak to clients and the probate registry with precision.",
+  "estimatedMinutes": 24,
+  "competency": "terminology",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Testator", "definition": "The person who makes a will." },
+    { "term": "Personal representative", "definition": "The umbrella term for an executor or an administrator: the person legally responsible for dealing with a deceased person's estate." },
+    { "term": "Residue", "definition": "What remains of an estate after debts, expenses, tax and specific gifts have been paid." },
+    { "term": "Grant of representation", "definition": "The court document that confirms who has legal authority to deal with an estate. Grants of probate and letters of administration are both grants of representation." },
+    { "term": "Intestacy", "definition": "Dying without a valid will, so that the estate passes under the statutory rules." }
+  ],
+  "sources": ["gov-applying-for-probate", "gov-intestacy", "legislation-aea-1925-s46", "gov-make-will"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Private client work is the part of legal practice that serves individuals and families rather than businesses: wills, probate and estate administration, lasting powers of attorney, trusts and tax planning. It is also one of the most terminology-heavy areas you will meet. Many of the words are centuries old, several look alike, and some change meaning depending on whether there is a will.\n\nGetting the vocabulary right matters for three practical reasons:\n\n- **Accuracy on the file.** A letter that calls someone the 'executor' when they are in fact an administrator misdescribes their legal authority.\n- **Dealing with institutions.** Banks, pension providers, HMRC and the Probate Service all expect the correct terms, and an imprecise letter is often returned or delayed.\n- **Client confidence.** Bereaved families are frequently anxious and confused. If you use terms consistently and can explain them in plain English, you make a difficult time easier.\n\nThis lesson builds the vocabulary that the rest of the module relies on. Later lessons apply it to estate administration, will signing and lasting powers of attorney."
+    },
+    {
+      "type": "text",
+      "md": "### The will and the people in it\n\nA **will** is a document in which a person sets out how their property should be dealt with after death. The person who makes it is the **testator**. You may still see 'testatrix' in older wills for a woman, but current practice uses testator for everyone.\n\nThe will usually appoints one or more **executors**: the people chosen to collect in the property, pay the debts and distribute what is left. Executors are often family members, close friends or professionals such as the firm's partners. An executor can also be a beneficiary, which is common and perfectly proper.\n\nA **beneficiary** is anyone who receives something under the will (or under the intestacy rules). Gifts in a will fall into two broad groups:\n\n- **Legacies** (also called **bequests**): gifts of a particular item ('my grandfather's clock to my nephew Samuel') or of a fixed sum of money ('one thousand pounds to the Fenwick Animal Sanctuary'). A gift of a fixed sum is a **pecuniary legacy**; a gift of a particular item is a **specific legacy**.\n- **Residue**: everything that is left after debts, funeral costs, administration expenses, any inheritance tax and the legacies have been paid. The people who take the residue are the **residuary beneficiaries**. In most estates the residue is by far the largest part.\n\nA **codicil** is a separate, shorter document that adds to or changes an existing will, for example to change an executor or add a legacy. A codicil must be signed and witnessed with the same formalities as a will, which you will study in Lesson 3. Where a will has one or more codicils, they are read together as one set of testamentary wishes."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Look-alike words",
+      "md": "Do not confuse **executor** (appointed by the will) with **administrator** (appointed under the rules when there is no executor able to act), or **legacy** (a specific or money gift) with **residue** (what is left). Another common slip is calling the deceased the 'client'. In an estate administration the firm's clients are normally the personal representatives, not the beneficiaries and not the deceased. That affects who you can share information with."
+    },
+    {
+      "type": "text",
+      "md": "### When there is no will: intestacy\n\nA person who dies without a valid will dies **intestate**, and their estate passes under the **intestacy rules** in section 46 of the Administration of Estates Act 1925. You do not need to apply the rules yourself, but you should know their general shape so that you can recognise why a fee earner is asking for certain family information.\n\nIn outline:\n\n- A surviving **spouse or civil partner** has the first entitlement. If there are no children or other descendants, the spouse or civil partner generally takes the whole estate. If there are children, the spouse or civil partner takes the personal possessions, a fixed sum known as the **statutory legacy** and half of the remainder, and the children share the other half.\n- If there is no spouse or civil partner, the estate passes down a fixed order of relatives: children (and the descendants of a child who has died), then parents, then brothers and sisters, and so on to more distant relatives.\n- If no qualifying relative can be found, the estate passes to the Crown as **bona vacantia** (ownerless property).\n\nTwo points surprise many clients. First, **unmarried partners** have no automatic entitlement under the intestacy rules, however long the relationship. Second, **stepchildren** who were not legally adopted do not inherit under the rules. In both cases a separate court claim may be possible, which is a matter for the solicitor.\n\nThe amount of the statutory legacy is set by legislation and is changed from time to time. Never quote a figure from memory; the fee earner will check the current amount, and gov.uk has an interactive tool for working out who inherits."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Who inherits is legal advice",
+      "md": "If a family member asks you 'Do I get anything?' or 'Is the partner entitled to the house?', do not attempt an answer, even if you think you know the rule. Entitlement depends on the precise family tree, the date of death, how assets were owned and whether any claim might be brought. Take a full note of the question and pass it to the supervising solicitor."
+    },
+    {
+      "type": "diagram",
+      "id": "m15-g01",
+      "kind": "hierarchy",
+      "title": "Grants of representation",
+      "caption": "All three documents are grants of representation. Which one is issued depends on whether there is a valid will and whether an executor can act.",
+      "nodes": [
+        { "id": "n1", "label": "Grant of representation", "detail": "The umbrella term for the court document that confirms who has legal authority to deal with a deceased person's estate. Issued by the Probate Service (part of HMCTS)." },
+        { "id": "n2", "label": "Grant of probate", "parent": "n1", "detail": "Issued where there is a valid will and an executor named in it applies. The person applying is called the executor." },
+        { "id": "n3", "label": "Letters of administration (will annexed)", "parent": "n1", "detail": "Issued where there is a valid will but it does not name an executor, or no named executor is able or willing to act. The applicant is an administrator." },
+        { "id": "n4", "label": "Letters of administration", "parent": "n1", "detail": "Issued where the deceased left no valid will. The applicant is an administrator, chosen according to an order of priority among the relatives entitled under the intestacy rules." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Probate, the grant and the registry\n\n**Probate** is used loosely in two ways. Strictly, it is the process by which a will is proved and the court confirms the executors' authority. In everyday speech, and on many firms' file labels, 'probate' means the whole job of dealing with a deceased person's estate. Be ready for both meanings.\n\nThe document the court issues is a **grant of representation**. Executors receive a **grant of probate**; administrators receive **letters of administration**, with or without the will annexed. The people named on the grant are the **personal representatives** (often shortened to PRs).\n\nGrants are issued by the **Probate Service**, part of HM Courts & Tribunals Service, which you will hear referred to as the **probate registry**. Once a grant is issued, the will and any codicils are kept by the probate registry and become a **public record**: anyone can obtain a copy. Clients are sometimes surprised by this, so it is worth knowing.\n\nInstitutions holding the deceased's assets will want to see evidence of the grant before releasing larger sums or transferring property. Firms therefore usually order several **official copies** of the grant when applying, so that letters can go to several institutions at once rather than waiting for the original to come back each time.\n\nNot every estate needs a grant. Where the assets are small, or held jointly and pass automatically to the survivor, institutions may release funds without one. Each institution sets its own policy, so the fee earner decides whether a grant is required."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: labelling a new estate file",
+      "scenario": "Your supervisor, Helen Marsh, asks you to open a new matter. Mrs Edith Okafor has died. Her will, made in 2019, leaves her wedding ring to her granddaughter Amara, two thousand pounds to her church, and 'the rest of my estate' equally to her two sons. It appoints her son Chinedu and the firm's partner Robert Lyle as executors. A codicil from 2023 replaces Robert Lyle with Helen Marsh. Chinedu has asked the firm to act.",
+      "steps": [
+        { "label": "Step 1", "md": "**Identify the testator and the instruments.** The testator is Edith Okafor. The testamentary documents are the 2019 will and the 2023 codicil, which must be read together. Record both on the matter as separate original documents." },
+        { "label": "Step 2", "md": "**Identify the executors.** Reading the will and codicil together, the executors are Chinedu Okafor and Helen Marsh. Robert Lyle has been replaced and is no longer an executor." },
+        { "label": "Step 3", "md": "**Classify the gifts.** The ring to Amara is a specific legacy. The two thousand pounds to the church is a pecuniary legacy. The gift of 'the rest of my estate' to the two sons is the residuary gift, so the sons are the residuary beneficiaries." },
+        { "label": "Step 4", "md": "**Identify the client and the likely grant.** The clients are the executors. Because there is a valid will with executors willing to act, the expected grant is a grant of probate, subject to the solicitor's confirmation." }
+      ],
+      "takeaway": "Reading the will and codicil together, and labelling each person and gift with the right term, gives everyone on the team an accurate picture of who has authority and who benefits."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m15-l01-c1",
+        "competency": "terminology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "Mr Gareth Pryce died leaving a valid will that leaves everything to his wife but does not appoint any executor. His wife wants to deal with the estate. Which grant would normally be expected?",
+        "options": [
+          { "id": "a", "text": "A grant of probate" },
+          { "id": "b", "text": "Letters of administration with will annexed" },
+          { "id": "c", "text": "Letters of administration (no will)" },
+          { "id": "d", "text": "A codicil appointing her as executor" }
+        ],
+        "answer": ["b"],
+        "explanation": "There is a valid will, so this is not an intestacy, but no executor is named. In that situation the grant is letters of administration with will annexed, and the applicant is an administrator. A grant of probate is only issued to executors, and a codicil cannot be made after the testator's death."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms label matters differently",
+      "md": "Some firms call every estate matter 'probate'; others distinguish 'grant only' work (where the firm obtains the grant and the family does the rest) from 'full estate administration'. Some use 'PRs' throughout, others say 'executors' even in intestacy files. Follow your firm's matter-type list and precedent library, but keep the legal terms correct in letters and forms."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m15-a01",
+        "kind": "match",
+        "title": "Match the private client terms",
+        "instructions": "Match each term to its correct meaning.",
+        "competency": "terminology",
+        "pairs": [
+          { "left": "Testator", "right": "The person who made the will" },
+          { "left": "Executor", "right": "A person appointed by the will to administer the estate" },
+          { "left": "Administrator", "right": "A person who administers the estate where no executor can act or there is no will" },
+          { "left": "Pecuniary legacy", "right": "A gift of a fixed sum of money" },
+          { "left": "Residue", "right": "What is left after debts, expenses, tax and legacies" },
+          { "left": "Codicil", "right": "A document that adds to or amends an existing will" },
+          { "left": "Bona vacantia", "right": "Ownerless property that passes to the Crown when no relative qualifies" }
+        ],
+        "feedback": "These seven terms appear on almost every estate file. If you mixed up executor and administrator, remember the test: is the person appointed by a will (executor) or by operation of the rules because there is no executor (administrator)?"
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m15-f001", "m15-f002", "m15-f003", "m15-f004", "m15-f005", "m15-f006", "m15-f007", "m15-f008", "m15-f009"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The testator makes the will; executors are appointed by it; administrators act where there is no will or no executor who can act. Both are personal representatives.",
+        "Legacies are gifts of specific items or fixed sums; the residue is what remains after debts, expenses, tax and legacies.",
+        "A codicil amends a will and is read together with it; it needs the same signing formalities.",
+        "On intestacy, the estate passes under section 46 of the Administration of Estates Act 1925. Unmarried partners and stepchildren have no automatic entitlement. Never quote the statutory legacy from memory.",
+        "Grants of representation are issued by the Probate Service; once issued, the will becomes a public record.",
+        "Questions about who inherits are legal questions: note them and escalate to the supervising solicitor."
+      ]
+    }
+  ]
+}

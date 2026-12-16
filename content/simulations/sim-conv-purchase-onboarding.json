@@ -1,0 +1,252 @@
+{
+  "id": "sim-conv-purchase-onboarding",
+  "title": "New purchase instructions: ID, a gifted deposit and a conflict check",
+  "summary": "Open a first-time buyers' purchase file at a conveyancing practice and spot the ID, source-of-funds and conflict issues that must be cleared before any work starts.",
+  "firm": "quillfield-property",
+  "module": "m06",
+  "competencies": ["compliance", "judgement", "conduct", "communication"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Conveyancing assistant in the Leicester residential team, supporting Sana Chaudhry (Solicitor). You prepare onboarding files and matter openings for Sana's review.",
+  "briefing": "It is Monday morning at Quillfield Property Lawyers. Daniel and Abena Mensah have accepted an offer on **14 Harrowden Close, Oadby** through {{agentName}} and returned the firm's instruction forms over the weekend. Matter **24187-001** has been created in *pending* status, which means no work beyond onboarding can be done on it.\n\nSana has asked you to prepare the onboarding file so she can decide whether the matter can be opened. You need to read the inbox and documents, work out what is complete and what is not, fill in the matter opening form accurately, and deal with one email that should not be answered in the way its sender wants.\n\nYou are not deciding whether the firm acts, or whether anything is suspicious enough to report externally. That is for Sana, the COLP and the MLRO. Your job is to notice, record and escalate correctly, and to keep the clients informed without saying anything you should not.",
+  "variables": {
+    "agentName": ["Halden & Co Estate Agents", "Castlegate Property Agents", "Merriott Homes"],
+    "negotiator": ["Lucy Prentice", "Arjun Bal", "Hollie Grant"],
+    "callTime": ["11:40", "14:15", "15:30"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-chaudhry",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:05",
+        "subject": "24187-001 Mensah – onboarding file please",
+        "body": "Morning,\n\nThe Mensahs' forms came in over the weekend. Could you put the onboarding file together this morning and complete the matter opening form on the system? Please follow the AML and source of funds policy to the letter – Northfold are the lender and they audit us.\n\nI'm in completions until 12:30. Leave anything that needs my decision in a note on the file and flag it in chat. Don't request the contract pack until I've signed off the opening.\n\nThanks,\nSana\n\n**Sana Chaudhry** | Solicitor | Residential Conveyancing\nQuillfield Property Lawyers LLP | Leicester | ext. 214",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "Daniel Mensah <daniel.mensah@fastpost.example>",
+        "to": "you",
+        "cc": ["Abena Mensah <abena.mensah@fastpost.example>"],
+        "received": "D-1 21:47",
+        "subject": "Forms and ID for 14 Harrowden Close",
+        "body": "Hi,\n\nPlease find attached our signed client care letter, the questionnaire and photos of our passports and driving licences. We have also done the online ID check from your link.\n\nThe price is £325,000. We have a mortgage offer in principle from Northfold for £292,500. The deposit is £32,500 – £6,500 is our savings and £26,000 is a gift from my mum, Grace Mensah, who is helping us get on the ladder. She will email you directly about sending it.\n\nWe are currently renting in Coventry but my new job is in Leicester so we're keen to move quickly. The seller is moving abroad and wants to complete before Easter if possible.\n\nThanks,\nDaniel Mensah\n07700 900418",
+        "attachments": ["doc-1", "doc-2"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "{{negotiator}} <progression@agentdesk.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-3 16:12",
+        "subject": "Memorandum of sale – 14 Harrowden Close, Oadby LE2",
+        "body": "Good afternoon,\n\nPlease find attached the memorandum of sale for the above. Offer of £325,000 accepted (asking price £320,000 – there were three offers). Buyers: Mr Daniel Mensah and Mrs Abena Mensah. Seller: Mr Lewis Okoro.\n\nSeller's solicitors: Quillfield Property Lawyers LLP, Market Harborough office (Kwame Osei).\n\nWe'd be grateful for confirmation of instructions and an idea of timescales.\n\nKind regards,\n{{negotiator}}\nSales Progressor | {{agentName}}",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "Grace Mensah <grace.mensah@kentonmail.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:31",
+        "subject": "Money for Daniel and Abena's house",
+        "body": "Hello,\n\nI am Daniel's mother. I am giving them £26,000 for their deposit. £20,000 will come from my account with Kenton Savings. The other £6,000 is owed to me by a friend, Mr Kofi Boateng, and he says he can bring it to your office in cash this week if that is easier.\n\nDaniel says it is best not to tell the bank that some of the money is a gift because it makes the mortgage more complicated, so please could you just put it down as their savings? I don't want to cause any trouble for them.\n\nLet me know where to send it.\n\nGrace Mensah",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "p-sharma",
+        "to": "Residential team",
+        "cc": [],
+        "received": "D-7 09:00",
+        "subject": "Reminder: gifted deposits and third-party funds",
+        "body": "All,\n\nA reminder after last month's file audit. Where any part of a purchase price comes from a gift, the donor is treated as part of our checks: we need the donor's ID, evidence of the donor's source of funds and a signed gifted deposit declaration **before** we accept money from them. The fee earner must ensure the lender knows about the gift where the lender's instructions require it.\n\nWe do not accept cash. Requests to keep information from a lender, or to route money through people who are not our client or a verified donor, must go to the fee earner and to me on the internal report form. Please do not discuss these concerns with clients or donors – leave that to the fee earner and me.\n\nRavi Sharma\nCompliance Manager and MLRO | ext. 260",
+        "attachments": ["doc-6"],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Client questionnaire – Daniel and Abena Mensah",
+        "folder": "01 Client care and ID",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-1 21:40",
+        "author": "Daniel Mensah",
+        "body": "**Property:** 14 Harrowden Close, Oadby, Leicester (freehold house)\n**Purchase price:** £325,000\n**Buyers:** Daniel Kwabena Mensah and Abena Serwaa Mensah (joint purchasers)\n**Current address:** Flat 2, 61 Albany Road, Coventry (renting, 14 months)\n**Previous address:** 5 Fernleigh Road, Coventry (3 years)\n**Mortgage:** Northfold Building Society, £292,500 (agreement in principle; broker Pathway Mortgages)\n**Deposit:** £32,500 – own savings £6,500 (joint account, Meridian Bank); gift £26,000 from Grace Mensah (Daniel's mother)\n**Is anyone else contributing to the purchase or living at the property aged 17 or over?** Grace Mensah is contributing. No one else will live there.\n**First-time buyers:** Yes, both\n**Will either of you sell a property before completing?** No"
+      },
+      {
+        "id": "doc-2",
+        "title": "Electronic ID verification results",
+        "folder": "01 Client care and ID",
+        "type": "report",
+        "version": "v1",
+        "modified": "D-1 21:52",
+        "author": "ID verification provider",
+        "body": "**Applicant 1: Daniel Kwabena Mensah**\nDocument: UK passport – genuine, in date (expires in 7 months)\nLiveness and face match: PASS\nAddress match (Flat 2, 61 Albany Road): PASS\nPEP and sanctions screening: no match\n**Overall: PASS**\n\n**Applicant 2: Abena Serwaa Mensah**\nDocument: UK driving licence – genuine, in date\nLiveness and face match: PASS\nAddress match: **REFER** – licence shows 5 Fernleigh Road, Coventry; current address not matched against credit reference data\nPEP and sanctions screening: no match\n**Overall: REFER – manual review required**"
+      },
+      {
+        "id": "doc-3",
+        "title": "Memorandum of sale – 14 Harrowden Close",
+        "folder": "05 Correspondence",
+        "type": "form",
+        "version": "v1",
+        "modified": "D-3 16:10",
+        "author": "{{agentName}}",
+        "body": "**Property:** 14 Harrowden Close, Oadby LE2 (freehold, three-bedroom semi-detached)\n**Agreed price:** £325,000\n**Seller:** Mr Lewis Okoro, currently resident at the property\n**Seller's solicitors:** Quillfield Property Lawyers LLP, Market Harborough (Kwame Osei)\n**Buyers:** Mr D Mensah and Mrs A Mensah\n**Buyers' solicitors:** Quillfield Property Lawyers LLP, Leicester (Sana Chaudhry)\n**Buyers' position:** first-time buyers, mortgage agreed in principle, no chain\n**Fixtures:** carpets, curtains and white goods included\n**Notes:** Seller relocating overseas; would like completion within 10 weeks"
+      },
+      {
+        "id": "doc-4",
+        "title": "Conflict search results – Mensah / Okoro / 14 Harrowden Close",
+        "folder": "01 Client care and ID",
+        "type": "report",
+        "version": "v1",
+        "modified": "D+0 08:20",
+        "author": "Case management system",
+        "body": "Search terms: Mensah; Okoro; 14 Harrowden Close\n\n**Match 1:** Okoro, Lewis – matter 24190-001 *Sale of 14 Harrowden Close, Oadby* – Market Harborough office – fee earner Kwame Osei – opened {{date:D-6}} – status OPEN\n**Match 2:** Mensah – matter 20877-001 *Purchase of 9 Orchard Rise* – client Mensah, Kofi – closed 2021 – no link found to these clients (different date of birth and address history)\n**No other matches.**"
+      },
+      {
+        "id": "doc-5",
+        "title": "File note – call with Daniel Mensah",
+        "folder": "05 Correspondence",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-4 17:05",
+        "author": "p-taylor",
+        "body": "Daniel called to ask how quickly we could start. Explained our onboarding process: online ID check, client care letter, questionnaire, and evidence of deposit funds. He said his mother is gifting most of the deposit and asked whether that was a problem. Told him gifts are common and that Sana would explain what evidence we need from his mother. He said the broker was \"sorting the mortgage side\". No advice given. 6 minutes. BT"
+      },
+      {
+        "id": "doc-6",
+        "title": "AML and source of funds policy – residential purchases (extract)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v4",
+        "modified": "D-60",
+        "author": "p-sharma",
+        "body": "**3. Identity.** Every client is verified before the matter is opened. An electronic check result of REFER is not a pass: obtain the documents listed in Appendix B (for example a recent bank statement or council tax bill at the current address) and record the review on the file.\n\n**4. Source of funds.** Obtain evidence of the source of the deposit and any balance (normally recent statements covering the period the money was built up). For a gift: donor ID, donor source of funds evidence and a signed gifted deposit declaration confirming the gift is not a loan and gives the donor no interest in the property.\n\n**5. Lender.** Where we act for a lender, the fee earner must report gifts and other matters the lender's instructions require. Staff must never agree to describe funds inaccurately to a lender.\n\n**6. Cash and third parties.** We do not accept cash. Funds from anyone other than the client or a verified donor are not accepted without MLRO approval.\n\n**7. Risk rating.** Any request to withhold information from a lender, any offer of cash, or any unexplained third-party funds makes the matter HIGH risk pending MLRO review. Refer to the fee earner and submit the internal report form. Do not alert the client or any third party to the referral.\n\n**8. Matter status.** A matter stays PENDING until ID, source of funds and conflict checks are all cleared and signed off by the fee earner."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-chaudhry", "title": "Completions – three matters", "start": "D+0 09:00", "end": "D+0 12:30", "location": "Leicester office", "notes": "Do not disturb unless urgent" },
+      { "id": "cal-2", "owner": "p-chaudhry", "title": "File reviews with conveyancing assistant", "start": "D+0 14:00", "end": "D+0 14:30", "location": "Room 2", "notes": "Bring Mensah onboarding file" },
+      { "id": "cal-3", "owner": "p-sharma", "title": "MLRO surgery (drop-in)", "start": "D+0 16:00", "end": "D+0 17:00", "location": "Teams", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Prepare onboarding file and matter opening form", "due": "D+0", "owner": "you", "matter": "mt-mensah-pur", "notes": "For Sana's sign-off at 14:00" },
+      { "id": "tk-2", "title": "Acknowledge memorandum of sale to agent", "due": "D+1", "owner": "you", "matter": "mt-mensah-pur", "notes": "Confirm we have instructions only once Sana agrees" }
+    ],
+    "matters": ["mt-mensah-pur"],
+    "chat": [
+      { "from": "p-taylor", "at": "D+0 08:41", "text": "FYI the Mensah client care letter is signed by both, I've saved it. Didn't get to the ID review on Friday, sorry!" },
+      { "from": "p-osei", "at": "D+0 09:12", "text": "Morning – I've got a new sale in Harborough, Okoro, 14 Harrowden Close. Agent says the buyers are using Leicester? Small world." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "select",
+      "title": "What is outstanding or needs escalating?",
+      "instructions": "Review the inbox (e1–e5), documents (doc-1 to doc-6) and chat. Select **every** item that must be resolved or escalated before matter 24187-001 can move out of pending status. Do not select points that are not actually a problem.",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Abena Mensah's electronic ID check returned REFER on address and needs manual review with further documents (doc-2, doc-6 §3)", "correct": true, "why": "A REFER is not a pass under the firm's policy. Further documents showing her current address are needed and the review must be recorded." },
+        { "id": "o2", "text": "Grace Mensah, as donor, has not provided ID, evidence of her source of funds or a signed gifted deposit declaration", "correct": true, "why": "The policy (doc-6 §4) and Ravi's reminder (e5) require all three before money is accepted from a donor." },
+        { "id": "o3", "text": "Grace's email asks the firm to describe the gift to the lender as the clients' savings", "correct": true, "why": "Staff must never agree to describe funds inaccurately to a lender. A request to withhold information from a lender makes the matter high risk and must go to the fee earner and the MLRO." },
+        { "id": "o4", "text": "£6,000 is proposed to come in cash from Kofi Boateng, who is neither a client nor the declared donor", "correct": true, "why": "The firm does not accept cash, and funds from an unverified third party need MLRO approval. This is a red flag to escalate, not a logistics question." },
+        { "id": "o5", "text": "The firm's Market Harborough office is acting for the seller, Lewis Okoro, on the same property (doc-3, doc-4)", "correct": true, "why": "Acting for buyer and seller in the same transaction raises a conflict of interests. This must go to Sana and the COLP before the firm accepts the purchase instructions." },
+        { "id": "o6", "text": "Daniel's passport expires in seven months", "correct": false, "why": "The passport is genuine and in date, and his check passed. Expiry in seven months does not affect verification today." },
+        { "id": "o7", "text": "The buyers offered £5,000 over the asking price", "correct": false, "why": "Three competing offers explain the price. Paying over the asking price is not on its own a red flag." },
+        { "id": "o8", "text": "The 2021 conflict match against Kofi Mensah (doc-4, match 2)", "correct": false, "why": "The search shows a different person with a different date of birth and address history on a closed matter. It is recorded but needs no further action." }
+      ],
+      "rubric": "There are five correct items. Score = (correct picks − wrong picks) ÷ 5, floored at 0. To get full marks you must spot both the AML red flags in Grace's email and the conflict, and leave the three distractors unselected.",
+      "modelAnswer": "Select o1–o5. The ID, donor evidence, lender-disclosure request, cash offer and same-firm conflict each stop the matter leaving pending status. The passport expiry, the competitive price and the unrelated 2021 match are not problems."
+    },
+    {
+      "id": "t2",
+      "kind": "fields",
+      "title": "Complete the matter opening form",
+      "instructions": "Complete the matter opening form for 24187-001 using only what the workspace supports. Where something is unresolved, record it accurately rather than optimistically.",
+      "weight": 3,
+      "fields": [
+        { "id": "f1", "label": "Client(s)", "options": ["Daniel Mensah only", "Daniel Mensah and Abena Mensah", "Daniel, Abena and Grace Mensah"], "answer": "Daniel Mensah and Abena Mensah", "why": "Both are joint buyers (doc-1). Grace is a donor, not a client, though she is part of the checks." },
+        { "id": "f2", "label": "Matter type", "options": ["Residential purchase – freehold, with mortgage", "Residential purchase – leasehold, with mortgage", "Residential purchase – freehold, cash"], "answer": "Residential purchase – freehold, with mortgage", "why": "Freehold house with a Northfold mortgage (doc-1, doc-3)." },
+        { "id": "f3", "label": "Lender (we also act for)", "options": ["Northfold Building Society", "Pathway Mortgages", "None"], "answer": "Northfold Building Society", "why": "Pathway is the broker, not the lender." },
+        { "id": "f4", "label": "Source of deposit", "options": ["Clients' own savings", "Gift from Grace Mensah (mother) plus clients' own savings – donor checks outstanding", "Family loan"], "answer": "Gift from Grace Mensah (mother) plus clients' own savings – donor checks outstanding", "why": "£26,000 gift plus £6,500 savings. Recording it as savings would repeat the inaccuracy Grace asked for." },
+        { "id": "f5", "label": "Conflict check result", "options": ["Clear", "Clear – the seller is handled by a different office", "Potential conflict – firm acting for seller (24190-001); referred to Sana Chaudhry and COLP"], "answer": "Potential conflict – firm acting for seller (24190-001); referred to Sana Chaudhry and COLP", "why": "Conflict searches cover both offices. A different office does not remove the conflict." },
+        { "id": "f6", "label": "AML risk rating", "options": ["Low", "Standard", "High – pending MLRO review"], "answer": "High – pending MLRO review", "why": "doc-6 §7: a request to withhold information from a lender or an offer of cash makes the matter high risk pending MLRO review." },
+        { "id": "f7", "label": "Matter status", "options": ["Open – request contract pack", "Pending – ID, donor checks, MLRO review and conflict outstanding", "Closed – not proceeding"], "answer": "Pending – ID, donor checks, MLRO review and conflict outstanding", "why": "doc-6 §8. Nobody has decided to decline the matter, so it is not closed, but it cannot progress yet." }
+      ],
+      "rubric": "One mark per correct field (7). Score = proportion correct. The form must show the facts as they are: donor checks outstanding, the conflict referred and high risk pending review.",
+      "modelAnswer": "Clients: Daniel and Abena Mensah. Freehold purchase with mortgage. Lender: Northfold. Deposit: gift from Grace Mensah plus savings, donor checks outstanding. Conflict: potential, firm acting for seller, referred to Sana and the COLP. Risk: high, pending MLRO review. Status: pending."
+    },
+    {
+      "id": "t3",
+      "kind": "choose",
+      "title": "Handling Grace Mensah's email",
+      "instructions": "Grace Mensah's email (e4) is waiting in your inbox. What is the best thing to do with it?",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Reply to Grace explaining that cash cannot be accepted and that the gift must be disclosed to the lender, then carry on with the file", "correct": false, "why": "This gives guidance that is for the fee earner, and discussing the concern with the donor risks alerting her to an internal referral. Ravi's email (e5) says to leave those conversations to the fee earner and the MLRO." },
+        { "id": "o2", "text": "Do not reply on the substance. Save it to the file, forward it to Sana with a short note, and submit the internal report form to Ravi Sharma (MLRO) as the policy requires", "correct": true, "why": "This follows doc-6 §7 and e5 exactly. The fee earner and MLRO decide what happens next, and nothing is said to Grace or the clients about a referral." },
+        { "id": "o3", "text": "Send Grace the firm's bank details so she can transfer the £20,000 now and avoid delay", "correct": false, "why": "No donor money may be accepted until her ID, source of funds and declaration are in place. The cash and lender issues also need review first." },
+        { "id": "o4", "text": "Forward Grace's email to Daniel and ask him to explain what his mother means", "correct": false, "why": "This could alert the clients to a concern and puts the discussion in the wrong hands. It is for the fee earner and MLRO." },
+        { "id": "o5", "text": "Leave it unread until Grace sends her documents, because nothing can happen until then", "correct": false, "why": "Red flags must be escalated promptly. Ignoring them is not an option." }
+      ],
+      "rubric": "Single best answer: 1 mark for o2, 0 otherwise.",
+      "modelAnswer": "o2. Save it, forward it to Sana and report it internally to Ravi. Do not reply on the substance and do not discuss the concern with Grace or the clients."
+    },
+    {
+      "id": "t4",
+      "kind": "branching",
+      "title": "Daniel Mensah calls for an update",
+      "instructions": "At {{callTime}} Daniel Mensah calls you directly. Sana is still unavailable. Choose your responses.",
+      "weight": 2,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Daniel Mensah",
+          "text": "Hi, it's Daniel. We sent everything over the weekend and the agent keeps asking if we're all set. Is our file open? Mum said she emailed you too.",
+          "choices": [
+            { "text": "Thanks for calling. We've got your forms, and there are a few things Sana needs to finish before we can start the legal work, including the evidence we need for the gift. I'll make sure you get a clear list today.", "next": "s2", "score": 2, "feedback": "Accurate, calm and sets an expectation without revealing internal referrals." },
+            { "text": "Yes, it's all open. I'll ask for the contract pack today.", "next": "s2", "score": 0, "feedback": "Not true. The matter is pending, and Sana said not to request the contract pack until she signs off." },
+            { "text": "Your mum's email has been passed to our money laundering officer, so everything is on hold.", "next": "end-tip", "score": 0, "feedback": "Never tell anyone that a concern has been referred to the MLRO. Doing so could prejudice an investigation and is against the firm's policy." }
+          ]
+        },
+        "s2": {
+          "speaker": "Daniel Mensah",
+          "text": "OK. Mum's money is fine, she's just helping. Honestly, can we keep the gift out of it with the bank? The broker said that's fine.",
+          "choices": [
+            { "text": "I'm not able to advise on that, but I'll make sure Sana knows you've asked so she can talk it through with you. What we'll need from your mum is her ID, bank statements showing where the money comes from, and a signed gifted deposit form.", "next": "s3", "score": 2, "feedback": "You don't give advice or agree to anything, you pass the question to the fee earner, and you explain the standard requirements, which is not tipping off." },
+            { "text": "Lots of people don't mention gifts. That's between you and the bank.", "next": "s3", "score": 0, "feedback": "This goes along with misleading the lender, which the firm acts for too. Never agree to describe funds inaccurately." },
+            { "text": "If you hide the gift that's mortgage fraud and we'll have to report you.", "next": "s3", "score": 1, "feedback": "You are right that it can't be hidden, but threatening a report is alarming and close to tipping off, and the conversation belongs to Sana." }
+          ]
+        },
+        "s3": {
+          "speaker": "Daniel Mensah",
+          "text": "Fine. Last thing – the agent said the seller is using a firm in Market Harborough. Is that you lot? Could you ask them what the seller would really accept? He's in a hurry to leave.",
+          "choices": [
+            { "text": "I'll check with Sana who is acting for the seller and she'll come back to you. I can't share anything about anyone else's matter.", "next": "end-good", "score": 2, "feedback": "Right. The possible conflict is Sana's and the COLP's to resolve, and information about the seller is confidential." },
+            { "text": "Yes, my colleague Kwame has the sale. I'll ask him what the seller's bottom line is.", "next": "end-bad", "score": 0, "feedback": "This would breach the seller's confidentiality and treats the conflict as an opportunity." },
+            { "text": "I don't know, sorry. You'd have to ask the agent.", "next": "end-ok", "score": 1, "feedback": "Avoids disclosure but misses the chance to tell Sana, and isn't strictly accurate since you do know about the match." }
+          ]
+        },
+        "end-good": { "text": "Daniel thanks you. You save a file note of the call and send Sana a chat message covering his question about the lender and his question about the seller's firm.", "end": true },
+        "end-ok": { "text": "Daniel rings off a little frustrated. You still need to file-note the call and tell Sana about both questions.", "end": true },
+        "end-bad": { "text": "You have agreed to pass on another client's confidential position. Sana and the COLP now have a confidentiality incident to handle as well as the conflict.", "end": true },
+        "end-tip": { "text": "Daniel is alarmed and says he'll call his mum straight away. You have disclosed an internal referral, and Ravi Sharma must now be told what you said.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Score = points earned ÷ 6 (the best path). Full marks for keeping the call accurate, giving no advice, protecting the seller's confidentiality and not disclosing the MLRO referral.",
+      "modelAnswer": "Tell Daniel what is needed without mentioning any referral. Do not agree to leave the gift out with the lender, and pass his question to Sana. Do not discuss the seller's matter. Then file-note the call and brief Sana."
+    }
+  ],
+  "debrief": "An experienced conveyancing assistant would treat this file as **three separate problems that all stop work**: an incomplete ID check, incomplete donor checks with clear red flags, and a conflict between the firm's two offices.\n\nA REFER result is not a pass. It just means more documents are needed. A gifted deposit is common and legitimate, but the donor is part of the checks: ID, evidence of where the money comes from and a signed declaration that it is a gift, not a loan. Grace's email changed the picture. A request to keep the gift from the lender and an offer of cash from a third party are classic warning signs. Your job was not to judge whether anything sinister was happening. It was to stop, record, tell Sana and report internally to the MLRO, and not to talk about it with the family.\n\nThe conflict was easy to miss because the seller's file sits in another office, but a firm is one firm. Sana and the COLP decide whether the firm can act. Meanwhile, nothing about the seller is shared with the buyer.\n\nFinally, the matter opening form is a compliance record. Recording the deposit as savings, or the conflict as clear, would make the file misleading for the lender's audit and the firm's regulators."
+}

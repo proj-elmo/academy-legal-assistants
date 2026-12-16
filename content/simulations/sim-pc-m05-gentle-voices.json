@@ -1,0 +1,310 @@
+{
+  "id": "sim-pc-m05-gentle-voices",
+  "title": "Gentle voices: a bereaved widow and an older client",
+  "summary": "Support Joan Farrow three weeks after her husband's death and Grace Okoro before her LPA appointment, communicating with care, clarity and the right boundaries.",
+  "firm": "quayle-ashworth",
+  "module": "m05",
+  "competencies": ["communication", "personal", "conduct", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant to Eleanor Quayle (Senior Partner) and Rosalind Hartley (Solicitor) in the private client team at Quayle Ashworth Solicitors.",
+  "briefing": "Two of the firm's most important conversations this week will happen on the telephone and in writing, and you are the first point of contact for both.\n\n**Joan Farrow** lost her husband Harold three and a half weeks ago. She is the executor of his will and Eleanor is acting for her. She is anxious about money and paperwork and has rung twice already this morning.\n\n**Grace Okoro**, 84, is making lasting powers of attorney with Rosalind. She is hard of hearing and has asked for large-print letters by post. Her niece helps her day to day and is proposed as an attorney.\n\nYour role is to communicate warmly and clearly, record what is said, and pass anything that needs advice or a judgement to the fee earner. You must not give legal advice yourself. Read the file notes on reasonable adjustments and Eleanor's instructions before you start.",
+  "variables": {
+    "nieceName": ["Bisi Adebayo", "Tolu Adebayo"],
+    "energySupplier": ["Wenham Energy", "Abbeyfield Power", "Corn Valley Gas & Electric"],
+    "joanCallTime": ["09:20", "09:40"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-quayle",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:05",
+        "subject": "FAR1088/001 – Mrs Farrow",
+        "body": "Morning,\n\nJoan Farrow rang twice on Friday after I'd left. She's struggling. Harold handled all the finances and she's worried about the household bills and about \"his pension\".\n\nI'm in meetings until 12:30 today. If she rings, please:\n\n- be kind and unhurried – she's not a nuisance, she's grieving;\n- don't try to answer questions about the pension, the bank or tax – take them down and I'll deal with them;\n- offer her a meeting with me on {{day:D+3}} at 11:00 (I've held the slot), or a home visit if she'd prefer;\n- send her a letter afterwards confirming the meeting and what to bring.\n\nShe prefers a phone call in the morning, followed by a letter. Not email – her son set it up and she doesn't check it.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors, The Old Corn Exchange, Market Square, Wenham St Clere\next. 201 | e.quayle@quayleashworth.example",
+        "attachments": ["doc-1"],
+        "important": true
+      },
+      {
+        "id": "e2",
+        "from": "p-hartley",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:30",
+        "subject": "OKO1102/001 – Grace Okoro – reasonable adjustments",
+        "body": "Hi,\n\nGrace may ring to check the arrangements for my visit. Please see the adjustments sheet (doc-3). The key points:\n\n- She is hard of hearing. Speak slowly and clearly, don't shout, and check she has understood.\n- Letters in large print (16pt minimum), by post.\n- She is the client. Her niece, {{nieceName}}, sometimes answers her phone. Be polite to {{nieceName}}, but the instructions and the decisions are Grace's, and I need to see Grace on her own for part of the visit.\n\nIf anything worries you about a call, tell me the same day.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\nQuayle Ashworth Solicitors\next. 204 | r.hartley@quayleashworth.example",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e3",
+        "from": "p-fairbairn",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:50",
+        "subject": "FAR1088/001 – funeral account",
+        "body": "Hi,\n\nThe funeral director's invoice for Mr Farrow has come in to us. Some banks will pay a funeral account direct from the deceased's account before probate, but that's for Eleanor to deal with – please don't mention specifics to Mrs Farrow until Eleanor has looked at it. I've put the invoice on the file.\n\nGraham Fairbairn\nEstates Accounts Manager\nQuayle Ashworth Solicitors | ext. 220",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "Wenham Pensions Administration <bereavements@wenhampensions.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D-3 14:12",
+        "subject": "Our ref WP/77314 – Mr H Farrow (deceased)",
+        "body": "Dear Sirs,\n\nThank you for notifying us of the death of Mr Harold Farrow. We are reviewing any benefits that may be payable and will write to you within 15 working days. Please do not send original documents to this address.\n\nBereavement Services Team",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "File note – Joan Farrow – first meeting",
+        "folder": "FAR1088/001 / Attendance notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-24 16:00",
+        "author": "p-quayle",
+        "body": "**Attendance:** Mrs Joan Farrow, with her son Michael Farrow. 60 minutes.\n\nMr Harold Farrow died at Wenham Community Hospital. His will (held in our strongroom) appoints Joan as sole executor and leaves everything to her.\n\nMrs Farrow is clearly very distressed. She said several times that Harold \"did all of that\" (finances). She has a current account in her own name with her pension paid in. Some accounts were in Harold's sole name and some were joint – to be confirmed.\n\n**Contact preferences:** telephone in the morning, then a letter. Not email. Happy for Michael to attend meetings with her, but instructions come from Joan as executor.\n\n**Next steps:** collect asset information; Joan to bring the documents listed at the next meeting.\n\nEQ"
+      },
+      {
+        "id": "doc-2",
+        "title": "Checklist – documents for executor's meeting",
+        "folder": "Precedents / Probate",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-300 10:00",
+        "author": "p-oconnell",
+        "body": "Ask the executor to bring, if they have them:\n\n1. The death certificate(s) (official copies from the register office)\n2. Recent statements for bank, building society and savings accounts\n3. Premium Bonds, share certificates or investment statements\n4. Pension and life insurance paperwork\n5. Council tax, utility and other household bills in the deceased's name\n6. Any letters received since the death about the deceased's affairs\n7. Their own photo ID and proof of address if not already provided\n\nThe original will is normally already held by the firm. Executors should **not** bring other original deeds without speaking to the fee earner first."
+      },
+      {
+        "id": "doc-3",
+        "title": "Reasonable adjustments – Grace Okoro",
+        "folder": "OKO1102/001 / Client information",
+        "type": "form",
+        "version": "v2",
+        "modified": "D-30 12:30",
+        "author": "p-hartley",
+        "body": "**Client:** Grace Okoro, Abbey Row, Wenham St Clere\n\n**Hearing:** hard of hearing (hearing aid in left ear). Prefers face-to-face or slow, clear telephone calls. Repeat key details. Check understanding by asking her to tell you the arrangement back.\n\n**Written communication:** large print, 16pt minimum, sent by post. **No email.**\n\n**Appointments:** mornings preferred; allow at least 90 minutes; home visits available.\n\n**Others:** niece {{nieceName}} helps day to day and is a proposed attorney. Grace is happy for her to be told the **time** of appointments but wants to give instructions privately. Fee earner to see Grace alone for instructions.\n\n**Capacity:** no concerns noted at first meeting. Any change observed by staff to be reported to RH."
+      },
+      {
+        "id": "doc-4",
+        "title": "Draft letter – Mrs Farrow – confirmation of meeting (blank precedent)",
+        "folder": "Precedents / Probate",
+        "type": "letter",
+        "version": "v1",
+        "modified": "D-200 09:00",
+        "author": "p-oconnell",
+        "body": "Precedent letter confirming an executor's meeting: date, time and place; who they will see; a short list of what to bring; how to contact the firm. Keep to one page in plain English. Tailor to the client's preferences."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-quayle", "title": "HELD – Joan Farrow meeting", "start": "D+3 11:00", "end": "D+3 12:00", "location": "Meeting Room 2 (ground floor)", "notes": "Or home visit if preferred." },
+      { "id": "cal-2", "owner": "p-hartley", "title": "Home visit – Grace Okoro (LPAs)", "start": "D+2 10:00", "end": "D+2 12:00", "location": "Abbey Row", "notes": "See Grace alone for instructions." },
+      { "id": "cal-3", "owner": "p-quayle", "title": "Client meetings", "start": "D+0 09:00", "end": "D+0 12:30", "location": "Meeting Room 1", "notes": "" }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Send Mrs Farrow a letter confirming the meeting and what to bring", "due": "D+0", "owner": "you", "matter": "mt-far-1", "notes": "By post. Not email." },
+      { "id": "tk-2", "title": "Confirm the Okoro visit arrangements in large print by post", "due": "D+1", "owner": "you", "matter": "mt-oko-1", "notes": "16pt minimum." }
+    ],
+    "matters": ["mt-far-1", "mt-oko-1"],
+    "chat": [
+      { "from": "p-novak", "at": "D+0 09:05", "text": "Joan Farrow just rang reception asking for you – they've said you'll call her back in five minutes. She sounded tearful." },
+      { "from": "p-adeyemi", "at": "D+0 09:10", "text": "Tip from experience: give Joan time. She'll often come round to her real question at the end of the call." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "branching",
+      "title": "Calling Joan Farrow back",
+      "weight": 4,
+      "instructions": "It is {{joanCallTime}}. You ring Mrs Farrow back as promised (see the chat panel). Use Eleanor's instructions (e1) and the first meeting file note (doc-1).",
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Joan Farrow",
+          "text": "Oh, hello dear. I'm sorry to keep ringing. It's just that a letter came from {{energySupplier}} and it's in Harold's name and I don't know what to do. And there's his pension – will I still get it? I can't afford everything on my own.",
+          "choices": [
+            { "text": "\"Please don't apologise, Mrs Farrow – that's what we're here for. Let me make a careful note of each of your questions so Mrs Quayle can go through them with you properly. Shall we start with the electricity letter?\"", "next": "s2", "score": 2, "feedback": "Reassuring and unhurried. It acknowledges her worry and sets up a clear, practical structure without straying into advice." },
+            { "text": "\"Don't worry, you'll definitely get his pension – widows always do.\"", "next": "s3", "score": 0, "feedback": "This is a promise you cannot make. Pension entitlements depend on the scheme rules and are for Eleanor to look into. False reassurance can cause real harm." },
+            { "text": "\"I'm afraid I can't give advice. You'll need to speak to Mrs Quayle.\"", "next": "s2b", "score": 1, "feedback": "Technically correct, but cold and abrupt for a grieving client. Offer to take her questions down and arrange the conversation." }
+          ]
+        },
+        "s2": {
+          "speaker": "Joan Farrow",
+          "text": "The letter says the account is overdue. Should I just pay it? And the pension people – I don't even know who they are.",
+          "choices": [
+            { "text": "\"Could you read me the company name and the reference on the letter? I'll pass it to Mrs Quayle today. We have heard from Harold's pension administrators and they are looking into it – Mrs Quayle will explain what that means when you meet.\"", "next": "s4", "score": 2, "feedback": "Good. You gather facts and give her accurate, non-advisory reassurance (the firm has received e4) without predicting the outcome." },
+            { "text": "\"Yes, just pay it from your own account to be safe.\"", "next": "s3", "score": 0, "feedback": "This is advice about the estate's liabilities and her money. It's not yours to give, and it may not be the right answer." }
+          ]
+        },
+        "s2b": {
+          "speaker": "Joan Farrow",
+          "text": "Oh. Yes, of course. Sorry. I'll leave you to it then.",
+          "choices": [
+            { "text": "\"No, please – I didn't mean to rush you. Let me write down everything that's worrying you so Mrs Quayle has it all, and we can find you a time to see her.\"", "next": "s4", "score": 2, "feedback": "Good recovery. You have re-opened the conversation and moved it on to something practical." },
+            { "text": "\"OK, bye then.\"", "next": "end-poor", "score": 0, "feedback": "Mrs Farrow ends the call with nothing resolved and feeling that she has been a nuisance." }
+          ]
+        },
+        "s3": {
+          "speaker": "Narrator",
+          "text": "Mrs Farrow sounds relieved and says she'll tell Michael. You realise you may have given her something that sounded like advice.",
+          "choices": [
+            { "text": "Record exactly what you said in the file note and tell Eleanor at 12:30 so she can correct it if needed.", "next": "end-recover", "score": 1, "feedback": "Being open about it lets Eleanor put things right before Mrs Farrow acts on it." },
+            { "text": "Leave it – it's probably right anyway.", "next": "end-poor", "score": 0, "feedback": "If it turns out to be wrong, the client may suffer and the firm is exposed. Always flag it." }
+          ]
+        },
+        "s4": {
+          "speaker": "Joan Farrow",
+          "text": "Thank you. I'd like to see Mrs Quayle, but I don't drive any more since Harold… Michael could bring me, I suppose.",
+          "choices": [
+            { "text": "\"Mrs Quayle has kept {{day:D+3}} at 11 o'clock free for you. She could also come to see you at home if that's easier. Which would you prefer? I'll then put it in a letter for you with a short list of what to bring.\"", "next": "end-good", "score": 2, "feedback": "Offers both options from e1, lets her choose, and confirms that a letter will follow, in line with her stated preference." },
+            { "text": "\"I'll email Michael the details.\"", "next": "end-ok", "score": 1, "feedback": "Michael isn't the client, and Joan prefers letters (doc-1). Arrange the meeting with Joan and confirm it to her by post." }
+          ]
+        },
+        "end-good": { "text": "Mrs Farrow chooses a home visit. Your file note lists her questions word for word and Eleanor rings her at lunchtime. The letter goes out in the afternoon post.", "end": true },
+        "end-ok": { "text": "The meeting happens, but Joan feels the arrangements were made around her rather than with her.", "end": true },
+        "end-recover": { "text": "Eleanor rings Mrs Farrow to explain that the pension position is still being checked. It was a near miss.", "end": true },
+        "end-poor": { "text": "Mrs Farrow does not ring again for a fortnight. The bills mount up and she later tells Eleanor she \"didn't want to be a bother\".", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Full marks require empathy at every step, **no advice or promises** about the pension, bills or estate, accurate fact-gathering, and offering the meeting choices Eleanor authorised, in the way the client prefers.",
+      "modelAnswer": "Reassure her she is not a nuisance. Take each question down (the electricity letter's supplier and reference; the pension). Say that the firm has heard from the pension administrators and Eleanor will explain. Offer the held meeting on {{day:D+3}} at 11:00 or a home visit. Confirm by letter. Then write a file note and send Eleanor a summary before 12:30."
+    },
+    {
+      "id": "t2",
+      "kind": "compose",
+      "title": "Letter confirming Mrs Farrow's meeting",
+      "weight": 3,
+      "to": "Mrs Joan Farrow (by post)",
+      "brief": "Confirm the meeting with Eleanor, list what to bring, and keep it warm, clear and short.",
+      "instructions": "Mrs Farrow chose to come into the office on {{day:D+3}} at 11:00 with her son. Build the letter Eleanor asked for in e1, using the checklist (doc-2) and the file note (doc-1). Choose the best option for each part.",
+      "parts": [
+        {
+          "label": "Heading",
+          "multi": false,
+          "options": [
+            { "text": "Your meeting with Eleanor Quayle on {{date:D+3}} – Estate of Harold Farrow (our ref FAR1088/001)", "correct": true, "why": "Clear, with the matter reference, and tells her straight away what the letter is about." },
+            { "text": "RE: ADMINISTRATION OF ESTATE – DOCUMENTARY REQUIREMENTS PRIOR TO GRANT", "correct": false, "why": "Jargon-heavy and impersonal for a grieving client." },
+            { "text": "Harold", "correct": false, "why": "Too informal and unclear, with no reference." }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            { "text": "Dear Mrs Farrow, Thank you for speaking with me this morning. As we discussed, Eleanor Quayle will see you at our office on {{date:D+3}} at 11:00. Your son Michael is very welcome to come with you.", "correct": true, "why": "Warm, personal and confirms the arrangement exactly as agreed." },
+            { "text": "Dear Mrs Farrow, Further to your recent bereavement, we are writing to set out our requirements.", "correct": false, "why": "Cold and formal. It opens with her loss in a transactional way." },
+            { "text": "Dear Joan, Hope you're feeling better!", "correct": false, "why": "Over-familiar and insensitive. Grief is not an illness she will \"feel better\" from by Wednesday." }
+          ]
+        },
+        {
+          "label": "What to bring (choose all that belong in this letter)",
+          "multi": true,
+          "options": [
+            { "text": "The death certificate(s) you received from the register office", "correct": true, "why": "Item 1 on the checklist (doc-2)." },
+            { "text": "Recent statements for any bank or building society accounts in Harold's name or in your joint names", "correct": true, "why": "Checklist item 2, phrased to cover the joint accounts mentioned in doc-1." },
+            { "text": "Any letters you have received since Harold died, including the electricity letter you mentioned", "correct": true, "why": "Checklist item 6, and it links to what she told you." },
+            { "text": "Harold's original will", "correct": false, "why": "The firm already holds the original will in the strongroom (doc-1). Asking for it would confuse her." },
+            { "text": "Pension and life insurance paperwork, if you can find it", "correct": true, "why": "Checklist item 4. \"If you can find it\" avoids adding pressure." },
+            { "text": "The original deeds to your house", "correct": false, "why": "The checklist says executors should not bring other original deeds without speaking to the fee earner first." }
+          ]
+        },
+        {
+          "label": "Reassurance and next steps",
+          "multi": false,
+          "options": [
+            { "text": "Please don't worry if you can't find everything – bring what you have and Mrs Quayle will help with the rest. If anything else arrives in the post that worries you, just ring me on 01632 960 214.", "correct": true, "why": "Reduces pressure and gives a clear route back to the firm without promising outcomes." },
+            { "text": "Mrs Quayle will confirm at the meeting that you are entitled to Harold's pension.", "correct": false, "why": "It promises an outcome that hasn't been checked. This is not yours to say." },
+            { "text": "Failure to provide the above may delay the administration of the estate.", "correct": false, "why": "A threatening tone. It adds anxiety without helping." }
+          ]
+        },
+        {
+          "label": "Sign-off",
+          "multi": false,
+          "options": [
+            { "text": "Yours sincerely, [your name], Legal Assistant to Eleanor Quayle, Quayle Ashworth Solicitors", "correct": true, "why": "Correct for a named addressee, and it makes your role clear." },
+            { "text": "Yours faithfully, Quayle Ashworth", "correct": false, "why": "\"Faithfully\" is for letters to an unnamed addressee, and an impersonal firm sign-off is wrong here." },
+            { "text": "Lots of love", "correct": false, "why": "Unprofessional." }
+          ]
+        }
+      ],
+      "rubric": "Single-choice parts score 1 if correct. The multi part scores (correct picks − wrong picks) ÷ 4. The best letter is personal, jargon-free, accurate about what the firm already holds, and makes no promises about outcomes.",
+      "modelAnswer": "A one-page letter by post, headed with the meeting date and FAR1088/001. Thank her for the call and confirm the time, place and that Michael is welcome. List the death certificates, bank statements, letters received (including the electricity letter) and pension or insurance papers. Reassure her that she should bring what she has. Give your direct number. Sign off \"Yours sincerely\" with your name and role."
+    },
+    {
+      "id": "t3",
+      "kind": "branching",
+      "title": "Grace Okoro's call – and her niece",
+      "weight": 4,
+      "instructions": "At 14:30 the phone rings. The display shows Grace Okoro's home number. Use Rosalind's email (e2) and the reasonable adjustments sheet (doc-3).",
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "{{nieceName}}",
+          "text": "Hi, it's {{nieceName}}, Grace's niece. Auntie wants to check when Rosalind's coming on Wednesday. Also, I'm going to be one of the attorneys anyway, so can you just tell me what she's leaving in her will? It'll save time.",
+          "choices": [
+            { "text": "\"Hello {{nieceName}}, thank you for calling. Grace has said we can confirm the time of appointments with you: Rosalind is visiting on {{day:D+2}} at 10:00. I'm not able to discuss anything else about Grace's affairs. Is Grace there? I'd like to have a quick word with her myself.\"", "next": "s2", "score": 2, "feedback": "This follows doc-3 exactly: the appointment time can be shared, nothing else. Asking to speak to Grace keeps the client at the centre." },
+            { "text": "\"Sure – I'll read you the draft will so you know what to expect.\"", "next": "s3", "score": 0, "feedback": "A serious breach of confidentiality. Grace has asked to give instructions privately, and {{nieceName}} is not the client." },
+            { "text": "\"I can't tell you anything at all, sorry.\"", "next": "s2", "score": 1, "feedback": "Safe, but unnecessarily unhelpful. Grace has agreed that her niece can be told appointment times." }
+          ]
+        },
+        "s2": {
+          "speaker": "Grace Okoro",
+          "text": "Hello? Sorry dear, could you say that again? This line's not very good.",
+          "choices": [
+            { "text": "Speak slowly and clearly without shouting: \"It's [your name] from Quayle Ashworth. Rosalind Hartley will visit you at home on Wednesday at ten o'clock in the morning.\" Then ask: \"Could you tell me back when Rosalind is coming, just so I know I've been clear?\"", "next": "s4", "score": 2, "feedback": "Exactly what doc-3 asks: slow, clear speech, key details repeated, and understanding checked by asking her to say it back." },
+            { "text": "Raise your voice and repeat everything quickly so you don't keep her on the phone.", "next": "s4", "score": 0, "feedback": "Shouting distorts speech for hearing-aid users, and rushing makes it harder for her. It is not a reasonable adjustment." },
+            { "text": "Ask her to pass you back to {{nieceName}}, who can explain it to her later.", "next": "s3", "score": 0, "feedback": "This sidelines the client. Grace is entitled to receive information about her own affairs directly." }
+          ]
+        },
+        "s3": {
+          "speaker": "Narrator",
+          "text": "Later, Rosalind reads your file note and is concerned: information has gone through, or to, the niece rather than Grace herself.",
+          "choices": [
+            { "text": "Explain fully to Rosalind and agree how to put it right.", "next": "end-recover", "score": 1, "feedback": "Honest escalation is the right move after a mistake." },
+            { "text": "Say the niece was going to find out anyway.", "next": "end-poor", "score": 0, "feedback": "This minimises a breach that could affect Grace's freedom to make her own choices." }
+          ]
+        },
+        "s4": {
+          "speaker": "Grace Okoro",
+          "text": "Wednesday at ten. Lovely. Rosalind did say she'd want a little chat with just me. {{nieceName}} doesn't need to be here for that bit, does she?",
+          "choices": [
+            { "text": "\"That's right, Mrs Okoro – Rosalind will want to see you on your own for part of the visit. I'll also send you a letter in large print confirming Wednesday at ten.\"", "next": "end-good", "score": 2, "feedback": "Accurate (e2), supports the client's own wishes, and confirms the arrangement in her preferred format." },
+            { "text": "\"It's up to {{nieceName}} really – whatever she prefers.\"", "next": "end-ok", "score": 0, "feedback": "This hands the client's decision to someone else and contradicts the fee earner's instructions." }
+          ]
+        },
+        "end-good": { "text": "Grace is reassured. Your file note records who you spoke to, what was shared and Grace's comment about seeing Rosalind alone. You send it to Rosalind before the visit.", "end": true },
+        "end-ok": { "text": "Rosalind has to rearrange part of the visit to make sure she can see Grace alone.", "end": true },
+        "end-recover": { "text": "Rosalind speaks to Grace directly and records the incident. Nadia is informed.", "end": true },
+        "end-poor": { "text": "The firm has to report and investigate a confidentiality breach involving a vulnerable client.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. Full marks: share only what Grace has authorised (appointment time), refuse other disclosures politely, speak to Grace directly using the recorded adjustments, check her understanding, and support her wish to give instructions privately.",
+      "modelAnswer": "Confirm the time to the niece (authorised in doc-3) and nothing more. Ask to speak to Grace. Speak slowly and clearly, without shouting, and ask her to repeat the arrangement back. Confirm that Rosalind will see her alone for part of the visit. Send a large-print letter by post. File a note and copy it to Rosalind, mentioning the niece's request for information about the will."
+    },
+    {
+      "id": "t4",
+      "kind": "select",
+      "title": "Getting the written follow-ups right",
+      "weight": 2,
+      "instructions": "You now prepare the written follow-ups for both clients (tasks tk-1 and tk-2). Using doc-1 and doc-3, **select every statement that is correct.**",
+      "options": [
+        { "id": "o1", "text": "Mrs Farrow's confirmation goes by post, not email.", "correct": true, "why": "Her stated preference (doc-1, e1)." },
+        { "id": "o2", "text": "Mrs Okoro's letter should be in at least 16pt print and sent by post.", "correct": true, "why": "Recorded reasonable adjustment (doc-3)." },
+        { "id": "o3", "text": "Copy Mrs Okoro's letter to {{nieceName}} by email so she can read it to Grace.", "correct": false, "why": "Grace has agreed only that her niece may be told appointment times, and the letter is for Grace. There is no authority to copy correspondence." },
+        { "id": "o4", "text": "Address Mrs Farrow's letter to Michael, as he is driving her to the meeting.", "correct": false, "why": "Joan is the executor and the client. Michael may attend, but the letter goes to her." },
+        { "id": "o5", "text": "Use plain English and keep each letter to one page where possible.", "correct": true, "why": "Good practice for any client, and especially for someone grieving or with communication needs." },
+        { "id": "o6", "text": "Record each call and letter on the correct matter (FAR1088/001 and OKO1102/001).", "correct": true, "why": "Same-day file notes on the right matter are a firm convention." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) ÷ 4, floored at zero.",
+      "modelAnswer": "Select **o1, o2, o5 and o6**. Each client's preferences are recorded on file for a reason. Following them is part of the service, and for Grace it is a reasonable adjustment that everyone at the firm must apply."
+    }
+  ],
+  "debrief": "Bereaved and older clients often judge a firm by how its support staff make them feel. With **Joan Farrow**, the skill lies in slowing down. Let her talk, write her questions down in her own words, and make sure Eleanor gets them the same day. The trap is kindness that turns into advice: \"you'll definitely get the pension\" or \"just pay the bill\". Those answers depend on scheme rules, the estate's position and the executor's choices, and they belong to the fee earner. You *can* tell her honestly what the firm has already done, such as the pension administrators' acknowledgement.\n\nWith **Grace Okoro**, the reasonable adjustments sheet is your script: slow, clear speech, key details repeated, understanding checked, large print by post. Most importantly, **Grace is the client**. Her niece may be loving and helpful, but she is also a proposed attorney and potentially a beneficiary. Grace authorised sharing appointment times with her, and nothing else. Seeing an older client alone when she gives instructions protects her independence and the validity of what she signs.\n\nIn both cases, a same-day file note recording who you spoke to and what was said is what lets the fee earner act well. If anything in a call worries you, such as confusion, distress or pressure from someone else, tell the fee earner that day."
+}

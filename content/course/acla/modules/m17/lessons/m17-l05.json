@@ -1,0 +1,136 @@
+{
+  "id": "m17-l05",
+  "module": "m17",
+  "number": 5,
+  "title": "Microsoft Excel for schedules and trackers",
+  "summary": "Building and checking legal schedules and completion trackers with sorting, filtering, SUM, IF, lookups, date arithmetic, conditional formatting, data validation and sheet protection.",
+  "estimatedMinutes": 28,
+  "competency": "technology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Formula", "definition": "A calculation in a cell that starts with an equals sign, such as =SUM(C2:C20)." },
+    { "term": "Range", "definition": "A block of cells referred to by its corners, such as C2:C20." },
+    { "term": "Date serial number", "definition": "Excel stores dates as whole numbers counting days, which is why you can add and subtract days from a date." },
+    { "term": "Conditional formatting", "definition": "Formatting that changes automatically when a cell meets a rule, such as turning red when a date has passed." },
+    { "term": "Data validation", "definition": "Rules limiting what can be typed in a cell, such as a drop-down list of allowed values." }
+  ],
+  "sources": ["ms-excel-xlookup", "ms-excel-workday", "gov-bank-holidays", "cpr"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Excel is everywhere in legal support work. Assistants keep **completion trackers** for multi-unit property sales, **schedules of documents** and of costs, **lists of leases** in a portfolio, **disclosure lists**, **undertakings registers** and **key date trackers**. A spreadsheet's strength, that it calculates for you, is also its danger: a formula that misses one row or a date typed in the wrong format will produce a confident, wrong answer. This lesson teaches the core features and, just as importantly, how to check a spreadsheet before anyone relies on it."
+    },
+    {
+      "type": "text",
+      "md": "### Structure first\n\nA good tracker is a simple table: **one header row**, **one row per item** (one flat, one document, one lease) and **one column per piece of information** (address, buyer, price, exchange date, completion date, status). Avoid merged cells and blank rows inside the table; they break sorting and filtering. Formatting the range as an Excel Table (Insert, Table) gives you filter buttons on every column and makes formulas extend automatically to new rows.\n\n**Sorting** reorders rows by one or more columns, such as completion date then flat number. Always sort the whole table, not a single column: if you select only the date column and sort it, the dates move but the buyers' names do not, and every row is scrambled. **Filtering** hides rows that do not match criteria, for example showing only Status = Outstanding. Remember that hidden rows still exist: a plain SUM adds them too, so use SUBTOTAL (or the Table's total row) if you need the total of visible rows only."
+    },
+    {
+      "type": "text",
+      "md": "### Four formulas that cover most tasks\n\n- **SUM** adds a range: =SUM(D2:D41) totals the purchase prices in rows 2 to 41. Check the range covers every row, especially after inserting rows at the bottom.\n- **IF** returns one result if a test is true and another if it is false: =IF(G2=\"Complete\",\"Done\",\"Chase\") shows Chase for anything not yet complete. Text tests must match exactly, which is one reason to use drop-down lists (see data validation below).\n- **VLOOKUP** looks up a value in the first column of a table and returns a value from a column to its right: =VLOOKUP(B2,Buyers!A:D,4,FALSE) finds the buyer's reference in B2 on the Buyers sheet and returns the fourth column. The final **FALSE** is essential: without it, VLOOKUP assumes the list is sorted and may return an approximate (wrong) match instead of an error.\n- **XLOOKUP**, available in Microsoft 365 and recent versions of Excel, does the same job more flexibly: =XLOOKUP(B2,Buyers!A:A,Buyers!D:D,\"Not found\"). It matches exactly by default, can return a column to the left of the lookup column, and lets you specify what to show if nothing is found. It is not available in Excel 2016 or 2019."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a05",
+        "kind": "fill-blank",
+        "title": "Complete the formulas",
+        "instructions": "Choose the right element for each gap in these tracker formulas.",
+        "competency": "technology",
+        "text": "To total the deposits in rows 2 to 30, use =[[1]](E2:E30). To show 'Overdue' when the completion date in F2 is earlier than today, use =IF(F2<[[2]],\"Overdue\",\"\"). To find a buyer's solicitor exactly with VLOOKUP, the last argument must be [[3]]. To calculate the date 10 working days after the date in B2, skipping the bank holidays listed in a range named Holidays, use =[[4]](B2,10,Holidays).",
+        "blanks": [
+          { "id": "1", "options": ["SUM", "COUNT", "IF"], "answer": "SUM" },
+          { "id": "2", "options": ["TODAY()", "NOW", "DATE"], "answer": "TODAY()" },
+          { "id": "3", "options": ["FALSE", "TRUE", "1"], "answer": "FALSE" },
+          { "id": "4", "options": ["WORKDAY", "NETWORKDAYS", "EDATE"], "answer": "WORKDAY" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Dates and date arithmetic\n\nExcel stores each date as a number of days, which means you can calculate with them. =B2+14 gives the date 14 calendar days after B2; =C2-B2 gives the number of days between two dates (format the result as a number, not a date, or you will see a strange date in 1900). **TODAY()** returns the current date and updates every time the workbook recalculates, which is ideal for 'days remaining' columns.\n\n**WORKDAY**(start_date, days, [holidays]) returns the date a given number of working days before or after a start date, skipping Saturdays and Sundays and any dates in the optional holidays list. **NETWORKDAYS** counts working days between two dates. For England and Wales, keep a list of bank holidays on a separate sheet, taken from the GOV.UK bank holidays page, and update it each year.\n\nType dates unambiguously. UK settings read 03/04/2026 as 3 April; a workbook created on a computer with US settings may read it as 4 March. If a date sits left-aligned in its cell, Excel may be treating it as text, and calculations on it will fail."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "A formula is not a legal deadline",
+      "md": "Rules for calculating legal time limits vary. For example, the Civil Procedure Rules contain their own rules on how periods are counted, and other rules and contracts define days differently. A spreadsheet can help track dates, but the fee earner decides how a deadline is calculated and confirms it. Never treat a spreadsheet's output as the authoritative deadline without that confirmation, and make sure key dates are also entered in the firm's diary system."
+    },
+    {
+      "type": "text",
+      "md": "### Making trackers safer\n\n**Conditional formatting** changes a cell's appearance when a rule is met: completion dates within the next seven days in amber, past dates with no 'Complete' status in red, duplicate values highlighted. It draws the eye to exceptions in a long list.\n\n**Data validation** restricts entries. A drop-down list for Status (Not started, In progress, Awaiting other side, Complete) stops variations like 'complete', 'Done' and 'Completed ' (with a trailing space) that break IF formulas and filters. Validation can also force dates within a range or whole numbers only.\n\n**Protect Sheet** stops people changing locked cells. Every cell is locked by default, but locking only takes effect once the sheet is protected, so first unlock the input cells people need to fill in, then protect the sheet so formulas cannot be overwritten. Sheet protection prevents accidents; it is not strong security, and confidential spreadsheets still need to be stored in the right place with the right permissions. Before sending a spreadsheet outside the firm, check for hidden rows, columns and sheets, which may contain information the recipient should not see."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a06",
+        "kind": "spot-error",
+        "title": "Audit the completion tracker",
+        "instructions": "Isla Fraser has asked you to check this tracker before she relies on it for a client report. Click each segment that contains an error.",
+        "competency": "technology",
+        "document": { "heading": "Completion tracker: Riverside Court, 8 flats", "meta": "Matter 7731-0002 | Data in rows 2 to 9 | Today's date: 16 March 2026" },
+        "segments": [
+          { "text": "Row 2: Flat 1 | Buyer: Adeyemi | Price £245,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
+          { "text": "Row 3: Flat 2 | Buyer: Kowalczyk | Price £238,500 | Exchanged 06/03/2026 | Completion 31/02/2026 | Status: In progress", "error": { "fix": "Check the correct completion date with the fee earner and enter a valid date", "why": "February never has 31 days. Excel will treat this as text, so any formula using it will fail or mislead." } },
+          { "text": "Row 4: Flat 3 | Buyer: Byrne | Price £251,000 | Exchanged 17/04/2026 | Completion 10/04/2026 | Status: Not started", "error": { "fix": "Query the dates: completion cannot precede exchange", "why": "Completion follows exchange of contracts, so one of these dates has been entered wrongly." } },
+          { "text": "Row 5: Flat 4 | Buyer: Siddiqui | Price £244,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
+          { "text": "Row 6: Flat 5 | Buyer: Mensah | Price £262,500 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress" },
+          { "text": "Row 7: Flat 6 | Buyer: Laurent | Price £239,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: complete ", "error": { "fix": "Use a drop-down list so status reads exactly 'Complete'", "why": "The lower-case entry with a trailing space will not match an IF or filter looking for 'Complete'; it is also inconsistent with a completion date still in the future." } },
+          { "text": "Row 8: Flat 7 | Buyer: Petrov | Price £248,000 | Exchanged 06/03/2026 | Completion 20/03/2026 | Status: In progress" },
+          { "text": "Row 9: Flat 8 | Buyer: Osei | Price £270,000 | Exchanged 13/03/2026 | Completion 27/03/2026 | Status: In progress" },
+          { "text": "Total of prices: =SUM(D2:D8)", "error": { "fix": "=SUM(D2:D9)", "why": "The data runs to row 9, so the total omits Flat 8's price of £270,000." } },
+          { "text": "Days to completion for Flat 1: =F2-TODAY(), formatted as a number, showing 4" },
+          { "text": "Buyer's solicitor for Flat 4: =VLOOKUP(B5,Solicitors!A:C,3)", "error": { "fix": "=VLOOKUP(B5,Solicitors!A:C,3,FALSE) or an XLOOKUP", "why": "Without FALSE, VLOOKUP performs an approximate match and can silently return the wrong solicitor." } },
+          { "text": "Conditional formatting: completion dates within 7 days of today shown in amber" },
+          { "text": "Data validation: price column accepts whole numbers only" }
+        ]
+      }
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a schedule of documents for a client report",
+      "scenario": "Trainee legal assistant Oluwaseun Bello is asked by solicitor Marcus Lindqvist to prepare a schedule listing 60 leases in a property portfolio, with lease dates, term lengths and expiry dates, so Marcus can report to the buyer client.",
+      "steps": [
+        { "label": "Step 1", "md": "Oluwaseun sets up one row per lease and columns for property, tenant, lease date, term in years and expiry date, formatted as a Table." },
+        { "label": "Step 2", "md": "He uses a formula to calculate the expiry date from the lease date and term, then notices some leases define the term as starting on a different date from the lease date. He flags these rows for Marcus rather than adjusting them himself." },
+        { "label": "Step 3", "md": "He adds conditional formatting to highlight leases expiring within two years and data validation on a 'Reviewed by MJL' column." },
+        { "label": "Step 4", "md": "He spot-checks five rows against the original leases, sorts by expiry date (selecting the whole table) and checks the totals." },
+        { "label": "Step 5", "md": "He protects the formula cells, saves the schedule to the matter in the DMS and emails Marcus a note of what he checked and which rows need his review." }
+      ],
+      "takeaway": "Build simply, check against the source documents, highlight exceptions, and tell the fee earner exactly what you have and have not verified."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l05-c1",
+        "competency": "technology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You need to sort a tracker by completion date. What is the safest approach?",
+        "options": [
+          { "id": "a", "text": "Select only the completion date column and sort it, so the other columns are not disturbed." },
+          { "id": "b", "text": "Select any cell in the table (or the whole table) and use Sort, confirming the header row and choosing the completion date column." },
+          { "id": "c", "text": "Cut and paste rows manually into date order." },
+          { "id": "d", "text": "Filter the completion date column so later dates are hidden." }
+        ],
+        "answer": ["b"],
+        "explanation": "Sorting the whole table keeps each row's data together. Sorting a single column scrambles the rows, manual cutting and pasting is slow and error-prone, and filtering hides rows rather than reordering them."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f016", "m17-f017", "m17-f018"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Keep trackers as simple tables: one header row, one row per item, no merged cells or blank rows.",
+        "Sort the whole table, and remember filtered rows are still counted by a plain SUM.",
+        "SUM, IF and lookups cover most tasks; VLOOKUP needs FALSE for an exact match, while XLOOKUP matches exactly by default.",
+        "Dates are numbers: add days, subtract dates, use TODAY() and WORKDAY with a bank holiday list from GOV.UK.",
+        "A spreadsheet helps track deadlines, but the fee earner confirms how any legal deadline is calculated.",
+        "Conditional formatting highlights exceptions, data validation keeps entries consistent and sheet protection prevents accidental overwriting.",
+        "Check ranges, dates and lookups against the source before anyone relies on the spreadsheet."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "m07-l04",
+  "module": "m07",
+  "number": 4,
+  "title": "Track changes, document comparison and metadata",
+  "summary": "How drafts move between parties, how to produce reliable comparisons against the correct base version, when tracked changes may be accepted, and how hidden metadata can leak confidential information.",
+  "estimatedMinutes": 28,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Track changes", "definition": "A word-processing feature that records insertions, deletions and formatting changes as they are made, showing who made them, so that they can later be accepted or rejected." },
+    { "term": "Comparison (redline or blackline)", "definition": "A document produced by comparison software showing the differences between two versions. Firms use the terms redline and blackline in different ways, so learn your firm's usage." },
+    { "term": "Base version", "definition": "The earlier version a new draft is compared against. For a returned draft, it is normally the exact version your firm last sent to that party." },
+    { "term": "Clean copy", "definition": "A version of a document with no visible mark-up, showing the text as it would read if all changes were accepted." },
+    { "term": "Metadata", "definition": "Information stored inside a document file beyond the visible text, such as author names, comments, tracked changes, hidden text, editing history and document properties." }
+  ],
+  "sources": ["sra-code-solicitors", "ico-uk-gdpr-guide"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "In a negotiated transaction or a dispute, documents pass back and forth between the parties many times. A share purchase agreement might go through ten or more drafts. At each turn someone must see exactly what changed, and the fee earner must decide how to respond. Two tools make this possible: **track changes**, where edits are recorded in the document as they are made, and **document comparison**, where software compares two versions and shows every difference.\n\nThe legal assistant's role is often central here. You may be asked to run comparisons, prepare clean and marked-up copies, or tidy a document before it is sent. The skills in this lesson protect the client in two ways: they make sure no change slips through unnoticed, and they make sure nothing confidential leaves the firm hidden inside a file."
+    },
+    {
+      "type": "text",
+      "md": "### Track changes: record, do not decide\n\nWhen track changes is on, every insertion and deletion is recorded with the editor's name and the date. The fee earner and the other side can see each proposed change and deal with it.\n\nThe key professional rule is simple: **accept or reject changes only on instruction.** When the other side returns a draft with tracked changes, each change is a proposal in a negotiation. Accepting it means agreeing to it on the client's behalf. That is a decision for the fee earner, often after taking the client's instructions. Even a change that looks like a correction of a typing error should be left for the fee earner unless you have been told to deal with that kind of change.\n\nOther habits to adopt:\n\n- **Never switch track changes off** to make changes to a draft that will be sent to the other side, unless the fee earner instructs you to. Unmarked changes in a negotiated document can mislead the other party and cause serious professional problems.\n- Make sure your edits appear under a sensible user name. Many firms set this centrally.\n- Do not rely on the display setting. A document viewed as “No markup” or “Simple markup” still contains every tracked change. The view hides them; it does not remove them."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "The hidden-markup trap",
+      "md": "A document can look perfectly clean on screen and still contain tracked changes and comments, because the view is set to hide mark-up. If you send that file, the recipient can switch the view back and read every internal edit and comment. Before sending, check that all changes have been dealt with **as instructed** and that no comments remain, or use your firm's metadata-cleaning process."
+    },
+    {
+      "type": "text",
+      "md": "### Document comparison\n\nTrack changes depends on the editor having it switched on and not, deliberately or by accident, making changes outside it. A **comparison** is independent: software reads two versions and marks up every difference. Comparison software is widely used in law firms, and specialist products integrate with the DMS. Most comparison outputs show insertions and deletions in colour or with underlining and strikethrough, and many list moved text separately.\n\nFirms compare documents to:\n\n- check a returned draft for **all** changes, including any the other side did not track;\n- show the client or the other side what **your** side has changed since the last draft;\n- confirm that an **execution version** matches the last agreed draft exactly;\n- check that a revised precedent or court document says what it should.\n\nThe terms **redline** and **blackline** are used for comparison documents, and sometimes for tracked-change documents, and different firms use them differently. Some treat them as interchangeable. Learn your firm's usage and, if an instruction is unclear, ask exactly which two versions should be compared."
+    },
+    {
+      "type": "text",
+      "md": "### Comparing against the correct base version\n\nA comparison is only as good as its **base version**. If you compare against the wrong one, the output will show changes that are not new, or hide changes that are. The usual rule is:\n\n> When a draft comes back from the other side, compare it against **the exact version your firm last sent to them**, not your latest internal working draft and not the version before that.\n\nInternal drafts often change after the last version was sent, for example when the fee earner starts preparing a response. If you compare the returned draft against your latest internal version, your own unsent edits appear as if the other side had made them, and the picture becomes confusing.\n\nThe DMS helps. If each version sent outside the firm is saved as its own version and recorded in the covering email, you can always identify the correct base. When a client or the other side sends a document by email, save it to the DMS as a new document or version. Do not save it over your own version."
+    },
+    {
+      "type": "diagram",
+      "id": "m07-g03",
+      "kind": "timeline",
+      "title": "A negotiation exchange and the correct comparisons",
+      "caption": "Each comparison uses the version last sent to the other side as its base.",
+      "nodes": [
+        { "id": "n1", "label": "v1 sent to buyer", "detail": "Fennick & Ward sends draft v1 of the supply agreement to the buyer's solicitors, Ashdown Lyle LLP. v1 is saved and recorded as “sent”.", "meta": "3 March" },
+        { "id": "n2", "label": "Buyer returns v2", "detail": "Ashdown Lyle returns the draft with tracked changes. It is saved as v2. A comparison of v2 against v1 catches any untracked edits.", "meta": "10 March" },
+        { "id": "n3", "label": "Internal v3 working", "detail": "The fee earner deals with the buyer's changes on instruction from the client, and the team produces internal working drafts. These are not sent.", "meta": "11–13 March" },
+        { "id": "n4", "label": "v4 sent to buyer", "detail": "v4 is sent with a comparison against v2, the buyer's last version, so the buyer sees exactly what Fennick & Ward has changed.", "meta": "16 March" },
+        { "id": "n5", "label": "Buyer returns v5 clean", "detail": "Ashdown Lyle returns a clean draft with no mark-up. It must be compared against v4, the version last sent, not against internal v3.", "meta": "20 March" }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m07-c04",
+        "competency": "documents",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "The other side returns a draft lease with no mark-up and a covering email saying “only minor changes”. Your firm last sent them v6. Internally, the fee earner has since started v7. What should you compare the returned draft against?",
+        "options": [
+          { "id": "a", "text": "v7, because it is the latest version on the DMS" },
+          { "id": "b", "text": "v6, the version last sent to the other side" },
+          { "id": "c", "text": "v1, so that all changes since the start are visible" },
+          { "id": "d", "text": "Nothing; the covering email confirms the changes are minor" }
+        ],
+        "answer": ["b"],
+        "explanation": "The returned draft should be compared against the exact version the other side received, v6. Comparing against internal v7 would show the fee earner's unsent edits as if the other side had made them. Comparing against v1 hides which changes are new. A covering email is never a substitute for a comparison."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a06",
+        "kind": "compare",
+        "title": "What did the other side change?",
+        "instructions": "Ashdown Lyle LLP has returned the supply agreement as a clean draft, v5. Compare it against v4, the version you sent, and click every row that has changed.",
+        "competency": "documents",
+        "leftTitle": "v4 (sent to buyer, 16 March)",
+        "rightTitle": "v5 (returned clean, 20 March)",
+        "rows": [
+          { "left": "1.1 “Products” means the chilled ready meals listed in Schedule 1.", "right": "1.1 “Products” means the chilled ready meals listed in Schedule 1.", "changed": false },
+          { "left": "3.2 The Supplier shall deliver the Products within 5 Business Days of an Order.", "right": "3.2 The Supplier shall deliver the Products within 3 Business Days of an Order.", "changed": true, "why": "The delivery period has been shortened from 5 to 3 Business Days. This is a commercial point for the fee earner and client." },
+          { "left": "4.1 The Buyer shall pay each invoice within 30 days of receipt.", "right": "4.1 The Buyer shall pay each invoice within 30 days of receipt.", "changed": false },
+          { "left": "4.3 Late payments shall bear interest at 4% above the Bank of England base rate.", "right": "4.3 Late payments shall bear interest at 2% above the Bank of England base rate.", "changed": true, "why": "The late payment interest rate has been reduced, a small but significant financial change that is easy to miss in a clean draft." },
+          { "left": "9.1 The Supplier's total liability shall not exceed the Charges paid in the preceding 12 months.", "right": "9.1 The Supplier's total liability shall not exceed 150% of the Charges paid in the preceding 12 months.", "changed": true, "why": "The liability cap has been increased. Changes to liability clauses always need the fee earner's attention." },
+          { "left": "12.1 Either party may terminate on 3 months' written notice.", "right": "12.1 Either party may terminate on 3 months' written notice.", "changed": false },
+          { "left": "14.2 This Agreement is governed by the law of England and Wales.", "right": "14.2 This Agreement is governed by the law of England and Wales.", "changed": false },
+          { "left": "15.1 Notices shall be sent to the addresses set out in clause 15.3.", "right": "15.1 Notices may be sent by email to the addresses set out in clause 15.3.", "changed": true, "why": "Email has been added as a method of service for notices. This affects how important notices can be validly given." }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Clean and marked-up copies\n\nWhen a new draft goes out, fee earners commonly send two documents:\n\n- a **clean copy**, showing the text as it now reads, which becomes the new working draft; and\n- a **marked-up copy** (a comparison or tracked-change version) showing the changes against the version the recipient last saw.\n\nCheck that the marked-up copy compares against the right base and that both copies are the same version, so the clean copy matches the right-hand side of the comparison. Label them clearly in the file name and the covering email, for example “Supply Agreement v4 (clean)” and “Supply Agreement v4 compared with v2”. A comparison is often sent as a PDF so that it cannot be edited and is not mistaken for the working draft."
+    },
+    {
+      "type": "text",
+      "md": "### Metadata: what the file says that the page does not\n\nA word-processing file contains much more than the visible text. **Metadata** can include:\n\n- the names of every person who made tracked changes or comments;\n- **comments**, which often contain frank internal remarks such as “client will accept 2% if pushed”;\n- **hidden text** and deleted text kept by tracked changes;\n- **document properties** such as the author, company, title and template location;\n- in some files, fragments of earlier content.\n\nSending metadata outside the firm can disclose confidential client information or the firm's negotiating position, in breach of the duty to keep clients' affairs confidential under the SRA Code of Conduct. It can also involve personal data. For this reason many firms run a **metadata-cleaning** tool, sometimes automatically when an email with attachments is sent outside the firm, and many send final or non-editable documents as PDFs. Cleaning tools are a safety net, not a substitute for checking the document yourself."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "If metadata has already gone out",
+      "md": "If you realise that a document containing internal comments, tracked changes or another client's information has been sent outside the firm, tell your supervising fee earner **immediately**. Do not try to recall or explain it yourself. The firm may need to act quickly and may have reporting obligations under its own procedures, the SRA's requirements or data protection law."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m07-a07",
+        "kind": "decision-tree",
+        "title": "Can I accept this tracked change?",
+        "instructions": "Walk through the tree to decide what to do with tracked changes in a document you are preparing. Then test it against the scenarios.",
+        "competency": "judgement",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Has the fee earner instructed you on how to deal with these specific changes?", "options": [ { "label": "Yes", "next": "q2" }, { "label": "No", "next": "o1" } ] },
+          "q2": { "text": "Does the instruction clearly cover this change (for example “accept all of the other side's typo corrections”)?", "options": [ { "label": "Yes", "next": "q3" }, { "label": "No or unsure", "next": "o2" } ] },
+          "q3": { "text": "When you look at the change, does it alter meaning, figures, dates, parties or obligations?", "options": [ { "label": "No", "next": "o3" }, { "label": "Yes or possibly", "next": "o2" } ] },
+          "o1": { "outcome": "Leave the change untouched and ask the fee earner how it should be dealt with.", "tone": "escalate" },
+          "o2": { "outcome": "Do not accept or reject it. Flag the change to the fee earner with the clause number and a short description.", "tone": "caution" },
+          "o3": { "outcome": "Accept or reject the change as instructed, and keep a note of what you did for the fee earner's review.", "tone": "ok" }
+        },
+        "scenarios": [
+          { "text": "The other side's draft contains tracked changes. Nobody has told you anything about them, and the fee earner is in a meeting.", "expected": "o1" },
+          { "text": "The fee earner said “accept their typo fixes”. One tracked change corrects “recieve” to “receive”.", "expected": "o3" },
+          { "text": "The fee earner said “accept their typo fixes”. One tracked change alters “£15,000” to “£1,500”.", "expected": "o2" }
+        ]
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m07-f015", "m07-f016", "m07-f017", "m07-f018", "m07-f019"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Tracked changes are proposals in a negotiation. Accept or reject them only on the fee earner's instruction.",
+        "Never make untracked changes to a negotiated draft, and never rely on a hidden-markup view as if the document were clean.",
+        "Always run a comparison on a returned draft. Do not rely on the other side's mark-up or covering email.",
+        "Compare a returned draft against the exact version your firm last sent to that party.",
+        "Send clean and marked-up copies that match each other and are clearly labelled.",
+        "Metadata such as comments, author names and hidden changes can disclose confidential information. Clean documents before sending and escalate any leak immediately."
+      ]
+    }
+  ]
+}

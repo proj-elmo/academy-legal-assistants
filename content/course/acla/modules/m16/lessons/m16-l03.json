@@ -1,0 +1,75 @@
+{
+  "id": "m16-l03",
+  "module": "m16",
+  "number": 3,
+  "title": "Banking and finance: facilities, security and conditions precedent",
+  "summary": "The documents in a loan transaction, how conditions precedent are tracked to completion, and the 21-day Companies House window for registering charges.",
+  "estimatedMinutes": 26,
+  "competency": "transactions",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Facility agreement", "definition": "The loan contract between lender(s) and borrower(s) setting out the amount, purpose, interest, repayment, covenants and events of default." },
+    { "term": "Security", "definition": "Rights over assets granted to a lender so it can recover the debt from those assets if the borrower defaults." },
+    { "term": "Debenture", "definition": "In UK finance practice, a security document granting fixed and floating charges over most or all of a company's assets." },
+    { "term": "Conditions precedent (CPs)", "definition": "Documents and evidence the lender requires before the borrower can draw down funds." },
+    { "term": "Utilisation", "definition": "Drawing down (using) the facility, triggered by a utilisation request." },
+    { "term": "MR01", "definition": "The Companies House form (filed online or on paper) delivering particulars of a charge created by a company for registration." }
+  ],
+  "sources": ["legislation-ca-2006-s859a", "gov-register-charge", "gov-companies-house", "hmlr-guidance"],
+  "blocks": [
+    { "type": "text", "md": "Banking and finance lawyers document loans and other financing. A firm may act for **lenders** (banks, credit funds) or **borrowers** (companies, groups, private equity-backed businesses). Deals range from a single bilateral loan to a syndicated facility involving many lenders, an **agent** who administers the loan and a **security agent** (or security trustee) who holds security for all of them. Many facility agreements are based on market-standard templates published by industry bodies such as the Loan Market Association, then heavily negotiated.\n\nThe pace is fast and deadline-driven. Completion dates are fixed around a client's acquisition or refinancing, and the support role keeps a large number of documents, signatures and conditions moving in parallel." },
+    { "type": "text", "md": "### The core documents\n\n- **Term sheet**: the agreed commercial terms, before full drafting.\n- **Facility agreement**: the loan contract. It includes representations, undertakings (covenants), financial covenants, events of default and, usually, a schedule listing the conditions precedent and the form of utilisation request.\n- **Security documents**: for example a **debenture** (fixed and floating charges over a company's assets), a **legal mortgage** or legal charge over land, and a **share charge** over shares in a subsidiary.\n- **Guarantees**: promises by other group companies to pay if the borrower does not, often included in the facility agreement.\n- **Intercreditor agreement**: sets the ranking between different classes of lender.\n- **Board minutes and resolutions**: approving the transaction for each obligor.\n- **Legal opinions**: formal letters from lawyers addressed to the lenders, typically covering a party's **capacity** to enter the documents and their **enforceability**. Opinions are drafted, negotiated and signed by lawyers. Support staff help gather the documents the lawyers review, but never comment on what an opinion says." },
+    { "type": "text", "md": "### Conditions precedent: the heart of the support role\n\nThe lender will not release money until every CP is satisfied. The **CP checklist** is a live document listing each item, who is responsible, its status and any comments. Typical CPs include:\n\n1. certified copies of each obligor's constitutional documents;\n2. board minutes and, where needed, shareholder resolutions;\n3. a director's or officer's certificate confirming specimen signatures and that borrowing limits are not exceeded;\n4. the signed finance documents;\n5. evidence of insurance, financial statements, the agreed funds flow and fees letters;\n6. legal opinions;\n7. 'know your customer' (KYC) information the lender requires.\n\nWhen everything is in place, lender's counsel confirms the CPs are satisfied (often by a **CP satisfaction** email or letter), the borrower serves the **utilisation request**, and the funds are released on the utilisation date. After completion, the team prepares a **bible** or closing set: an indexed, final record of every executed document." },
+    { "type": "activity", "activity": { "id": "m16-a03", "kind": "sequence", "title": "From signing to the bible", "instructions": "Put these stages of a typical secured loan completion into the order in which they usually happen.", "competency": "transactions",
+        "items": [
+          "Agree the CP checklist and circulate it to all parties",
+          "Collect constitutional documents, board minutes and certificates",
+          "Gather signatures and hold executed documents to order",
+          "Lender's counsel confirms CPs are satisfied",
+          "Borrower serves the utilisation request and funds are released",
+          "Deliver the charge to Companies House within 21 days of creation",
+          "Compile and circulate the bible of executed documents"
+        ],
+        "feedback": "CPs are agreed and collected before funds move, and charges created at completion must be delivered to Companies House within the 21-day period. The bible is the last step, once registration certificates are in." } },
+    { "type": "text", "md": "### Registering charges at Companies House\n\nWhen a company creates a charge (for example by signing a debenture or legal charge), section 859A of the Companies Act 2006 allows the company or any person interested in the charge to deliver a **statement of particulars** to Companies House, together with a **certified copy of the charge instrument**, within the 'period allowed for delivery'. That period is **21 days beginning with the day after the date of creation of the charge** ([legislation.gov.uk](https://www.legislation.gov.uk/ukpga/2006/46/section/859A)). In practice the particulars are filed on form MR01, usually online.\n\nThe consequences of missing it are serious. Companies House rejects a late filing unless the court has made an order extending time, and an unregistered charge is void against a liquidator, administrator and creditors of the company if it becomes insolvent ([GOV.UK](https://www.gov.uk/guidance/register-a-charge-mortgage-for-a-limited-company)). In other words, the lender could lose the security it bargained for. Lender's solicitors usually take responsibility for registration, but the borrower's side must know the date too.\n\nCharges over registered land also need registering at **HM Land Registry**, which has its own procedures and priority rules; the fee earner will plan both registrations together." },
+    { "type": "diagram", "id": "m16-g03", "kind": "timeline", "title": "The 21-day charge registration window", "caption": "Example: a debenture dated 3 March 2026. Click each point for what happens.",
+      "nodes": [
+        { "id": "n1", "label": "Charge created", "detail": "The debenture is dated and becomes effective. Record the exact date of creation from the dated document, not from the email that circulated it.", "meta": "3 March 2026" },
+        { "id": "n2", "label": "Day 1 of period", "detail": "The 21-day period begins with the day after the date of creation.", "meta": "4 March 2026" },
+        { "id": "n3", "label": "Internal target", "detail": "Many firms aim to file within days of completion, leaving time to correct a rejected filing.", "meta": "By 10 March 2026" },
+        { "id": "n4", "label": "Last day to deliver", "detail": "Day 21 of the period. Delivery after today needs a court order extending time.", "meta": "24 March 2026" },
+        { "id": "n5", "label": "Certificate received", "detail": "Companies House issues a certificate of registration. Save it to the file and the bible, and check the details are correct.", "meta": "After acceptance" }
+      ] },
+    { "type": "example", "title": "Worked example: calculating and protecting the deadline", "scenario": "You support Daniel Achterberg, an associate acting for Northfield Bank plc on a £4 million facility to Hollin Engineering Ltd. The debenture and a legal charge over Hollin's factory are dated **3 March 2026**. Daniel asks you to diarise the Companies House deadline.",
+      "steps": [
+        { "label": "Step 1", "md": "Confirm the date of creation from the executed, dated document. If documents were signed on different days and dated later, the dating is what counts; ask Daniel if it is unclear." },
+        { "label": "Step 2", "md": "Count: the period begins on 4 March 2026 (the day after creation). Day 21 is **24 March 2026**. A quick cross-check is creation date plus 21 days." },
+        { "label": "Step 3", "md": "Diarise the statutory deadline and an earlier internal target with reminders for Daniel, his supervisor and you. Note separately that the legal charge also needs a Land Registry application." },
+        { "label": "Step 4", "md": "Prepare for filing: obtain a certified copy of each charge instrument, check company numbers and chargee details, and ask Daniel to review the draft particulars before submission." },
+        { "label": "Step 5", "md": "After filing, save the submission confirmation and, when issued, the registration certificate. Check that the certificate matches the charge; if anything is wrong, tell Daniel at once." }
+      ],
+      "takeaway": "The 21-day window is short and cannot be extended without going to court. Calculate it from the date of creation, diarise an earlier internal target, and record proof of filing." },
+    { "type": "check", "question": { "id": "m16-l03-c1", "format": "mcq", "competency": "deadlines", "difficulty": 2,
+        "stem": "A share charge is dated 10 June 2026. What is the last day for delivering it to Companies House under section 859A?",
+        "options": [
+          { "id": "a", "text": "30 June 2026" },
+          { "id": "b", "text": "1 July 2026" },
+          { "id": "c", "text": "10 July 2026" },
+          { "id": "d", "text": "31 July 2026" }
+        ],
+        "answer": ["b"],
+        "explanation": "The period is 21 days beginning with the day after creation: day 1 is 11 June, so day 21 is 1 July 2026 (10 June plus 21 days). 30 June counts the creation date as day 1; 10 July and 31 July reflect a mistaken one-month or 31-day assumption." } },
+    { "type": "callout", "variant": "caution", "title": "Common mistakes", "md": "- Counting the date of creation as day 1.\n- Using the date of an email or signing meeting rather than the date on the dated document.\n- Forgetting that each charge (debenture, share charge, legal charge) has its own registration.\n- Filing an uncertified or incomplete copy, so the filing is rejected late in the period.\n- Assuming 'the other side is registering it' without written confirmation." },
+    { "type": "callout", "variant": "practice", "title": "In practice: running the CP checklist", "md": "Keep one master version of the CP checklist, with a version number and date in the header. Update it the moment a document arrives, record who provided it, and save the document to the matter with a name that matches the checklist reference. When circulating, highlight changes since the last version so the other side can see progress at a glance. Never mark an item 'satisfied': that is the lawyer's call. Use neutral statuses such as 'received – with fee earner for review'." },
+    { "type": "callout", "variant": "escalate", "title": "Escalate when", "md": "Escalate immediately if you cannot find the dated charge, if the 21-day deadline is within a few days and the filing has not gone in, if Companies House rejects a filing, or if a party asks you whether a document 'needs' registering. That last question is legal advice." },
+    { "type": "callout", "variant": "variation", "title": "Firms differ", "md": "Some finance teams use virtual data rooms and e-signing platforms for every deal; others still hold signing meetings. Some delegate Companies House filings to a central corporate support team. Find out who files, who checks and who keeps the deadline diary on each deal." },
+    { "type": "flashcards", "cards": ["m16-f009", "m16-f010", "m16-f011", "m16-f012"] },
+    { "type": "summary", "points": [
+        "Finance deals centre on the facility agreement, security documents, guarantees and supporting corporate documents.",
+        "The CP checklist tracks everything the lender needs before utilisation; keep it live and accurate.",
+        "Legal opinions are drafted and signed by lawyers; support staff only gather the underlying documents.",
+        "A charge must be delivered to Companies House within 21 days beginning with the day after its creation; late delivery needs a court order and an unregistered charge can be void on insolvency.",
+        "Calculate deadlines from the dated document, diarise an internal target and keep proof of filing."
+      ] }
+  ]
+}

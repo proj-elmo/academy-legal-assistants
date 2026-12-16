@@ -1,0 +1,143 @@
+{
+  "id": "m17-l01",
+  "module": "m17",
+  "number": 1,
+  "title": "Your legal technology toolkit and practice management systems",
+  "summary": "How the main systems in a law firm fit together, and how a practice management system holds the matter record, captures time, runs workflows and links to the accounts.",
+  "estimatedMinutes": 25,
+  "competency": "technology",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Practice management system (PMS)", "definition": "The firm's central matter database: clients, matters, contacts, key dates, tasks, time, templates and often accounts." },
+    { "term": "Matter number", "definition": "The unique reference the firm gives each piece of client work; almost every record in every system hangs off it." },
+    { "term": "Workflow", "definition": "An automated series of tasks, reminders and documents triggered by an event on a matter." },
+    { "term": "Client portal", "definition": "A secure online area where clients can see and exchange documents and messages about their matter." },
+    { "term": "Single source of truth", "definition": "The principle that each piece of information is kept up to date in one authoritative place, rather than in scattered copies." }
+  ],
+  "sources": ["ncsc-small-business-guide", "sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Ask a legal assistant what their day looks like and the answer will be full of software: filing emails, updating a matter record, preparing a draft in Word, chasing a deadline in a tracker, booking a meeting, sending a document for e-signature. The law may be the fee earner's domain, but the **systems that keep the matter organised are very often yours**. A firm that cannot find the latest version of a contract, or that misses a date because it lived only in someone's head, has a technology and process problem as much as a legal one.\n\nThis module teaches the concepts and workflows behind the tools you will meet. Firms use different products, so we describe features generically and mention product names only as examples, such as Clio, LEAP or Actionstep for practice management, and iManage or NetDocuments for document management. No product is endorsed and the course has no affiliation with any vendor. Screens and menu names change with every update, so focus on **what a feature does and why**, not on exactly where the button sits."
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "You do not need paid software for this module",
+      "md": "Every activity in this module simulates the task on screen. If you want extra hands-on practice, free options are enough: Microsoft 365 for the web (Word, Excel and Outlook.com) with a free personal Microsoft account, or the free LibreOffice suite, covers most of the Word and Excel skills. Many practice and document management vendors publish free help centres and videos you can read without a subscription. Never sign up for a trial using a firm's email or client data."
+    },
+    {
+      "type": "text",
+      "md": "### How the systems fit together\n\nMost firms run a recognisable stack of tools. At the top are the **communication tools** where work arrives: email in Outlook, chat and meetings in Teams, phone and dictation. Beneath them are the **productivity tools** that create work product: Word for documents, Excel for schedules, PDF software for bundles. Underneath sit the **systems of record**: the practice management system (PMS) for the matter and its money, and the document management system (DMS) or SharePoint for the documents themselves. At the base is the **security layer**: user accounts, multi-factor authentication, permissions and backups that protect everything above.\n\nThe golden thread running through every layer is the **matter number**. An email is filed to a matter; a document is profiled to a matter; time is recorded against a matter; a bill is raised on a matter. If you learn one habit from this module, make it this: **always attach work to the correct matter, in the system of record, at the time you do it.**"
+    },
+    {
+      "type": "diagram",
+      "id": "m17-g01",
+      "kind": "layers",
+      "title": "The legal technology stack",
+      "caption": "Work arrives at the top, is produced in the middle and is stored, billed and protected below. Select each layer for detail.",
+      "nodes": [
+        { "id": "n1", "label": "Communication tools", "detail": "Outlook, Teams, telephony, client portals and dictation. Where instructions arrive and where you reply. Messages must not stay only here: they are filed to the matter." },
+        { "id": "n2", "label": "Productivity tools", "detail": "Word, Excel, PDF and e-signature software. Where documents, schedules and bundles are produced. Files are saved into the system of record, not to the desktop." },
+        { "id": "n3", "label": "Practice management system", "detail": "The matter record: client details, key dates, tasks, time, templates and the link to the accounts ledger. Examples include Clio, LEAP and Actionstep." },
+        { "id": "n4", "label": "Document management", "detail": "A DMS such as iManage or NetDocuments, or SharePoint libraries, holding versioned documents and filed emails in matter workspaces with access controls." },
+        { "id": "n5", "label": "Security and identity", "detail": "Accounts, multi-factor authentication, permissions, ethical walls, backups and audit logs. Invisible on a good day; essential on a bad one." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### What a practice management system does\n\nA PMS is the firm's central matter database. The details differ between products, but the core concepts are consistent:\n\n- **Client and matter records.** Each client has a record (name, contact details, identity and conflict checks) and one or more matters beneath it, each with a number, description, fee earner, supervising partner, practice area, status and funding or fee arrangement.\n- **Contacts.** Other parties, the other side's solicitors, experts, courts and agents are stored once and linked to the matters they relate to, so details are corrected in one place.\n- **Key dates and tasks.** Limitation dates, completion dates, hearing dates and internal reminders, assigned to named people with alerts.\n- **Time capture.** Timers and manual entries record work in units (six minutes is common) with a narrative describing what was done.\n- **Templates and document assembly.** Letters and forms that merge data from the matter record, so the client's name and the matter reference are pulled in rather than retyped.\n- **Workflows and automation.** A sequence of steps triggered by an event, such as opening a probate matter, that creates tasks, reminders and draft documents automatically.\n- **Client portals.** A secure area for sharing documents and updates with clients.\n- **Accounts integration.** Links to the legal accounting ledgers so that bills, disbursements and client money transactions are recorded against the matter. Client money is regulated, so only authorised accounts staff post those entries."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms run an all-in-one cloud PMS that also stores documents and handles accounts. Others use a PMS for matters and time, a separate DMS for documents and a separate accounts package, joined by integrations. Larger firms may call their PMS a 'case management system' or 'matter management system'. Learn your firm's map early: which system is the authoritative record for each kind of information?"
+    },
+    {
+      "type": "example",
+      "title": "Worked example: opening a new matter",
+      "scenario": "Sophie Achterberg, a legal assistant at the fictional firm Hartwell & Oduya LLP, is asked by Rahul Menon, a residential conveyancing solicitor, to open a new purchase matter for clients Grace and Tomasz Nowicki. The firm's PMS has a conveyancing purchase workflow.",
+      "steps": [
+        { "label": "Step 1", "md": "Sophie searches the PMS for existing records for both clients before creating anything, to avoid duplicates and so the conflict search covers any past matters." },
+        { "label": "Step 2", "md": "She creates the matter with the correct practice area, fee earner (Rahul), supervising partner and fee arrangement, and links the estate agent and the seller's solicitors as contacts." },
+        { "label": "Step 3", "md": "Starting the purchase workflow generates a task list: identity and source of funds checks, the client care letter from a template, and searches to order. Sophie checks each automatically assigned task has the right owner." },
+        { "label": "Step 4", "md": "She invites the clients to the client portal so the signed client care letter and identity documents come back securely rather than by ordinary email." },
+        { "label": "Step 5", "md": "She records her own time against the new matter number with a clear narrative: 'Opening matter and setting up workflow'." }
+      ],
+      "takeaway": "The PMS did much of the routine work, but Sophie still checked for duplicates, confirmed task owners and chose the secure channel. Automation prompts people; it does not take responsibility for them."
+    },
+    {
+      "type": "text",
+      "md": "### Time capture done well\n\nTime recording is where many assistants first touch the PMS every day. Good entries are **contemporaneous** (recorded as you go, using the timer or straight after the task), **on the correct matter**, and **descriptive**. 'Work on file' tells the fee earner and the client nothing; 'Reviewing seller's replies to enquiries and updating report on title schedule' explains the value of the work. Whether your time is chargeable to the client is a decision for the firm and the fee earner, but you must record accurately so they can make it. Never adjust a time entry to make a bill look better; changes to recorded time go through the fee earner or billing team."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: the 'nearly right' matter",
+      "md": "Clients often have several matters open, such as a house purchase and a will. Filing a document or posting time to the wrong one means a confidential document may be seen by people who should not see it, and the client may be billed incorrectly. Read the full matter description, not just the client name, before you click."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l01-c1",
+        "competency": "technology",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A PMS workflow automatically creates a task 'Send client care letter' and assigns it to a fee earner who left the firm last month. What is the best response?",
+        "options": [
+          { "id": "a", "text": "Leave it, because the workflow is configured centrally and must not be changed." },
+          { "id": "b", "text": "Reassign the task to the current fee earner (or ask them who should own it) and report the outdated template assignment so it can be fixed." },
+          { "id": "c", "text": "Delete the task, since the system generated it in error." },
+          { "id": "d", "text": "Complete the task yourself and send the letter without review." }
+        ],
+        "answer": ["b"],
+        "explanation": "Workflows prompt people; you still check that each task has a real, current owner. Leaving it means nobody does the task, deleting it loses the step, and sending a client care letter without fee-earner review skips a required check. Reporting the fault stops it recurring on other matters."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Security underpins every tool\n\nEvery system in this module holds confidential client information. The National Cyber Security Centre's guidance for small organisations stresses a small number of habits that matter enormously: use strong, unique passwords with multi-factor authentication, install updates promptly, back up data, and be alert to phishing. For a legal assistant that means locking your screen when you step away, never sharing log-ins, using only firm-approved tools (not personal cloud storage or free online converters for client documents) and reporting anything suspicious immediately. Solicitors must keep clients' affairs confidential under the SRA Code of Conduct, and the tools you use are part of how the firm meets that duty."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a01",
+        "kind": "match",
+        "title": "Which system is the right home?",
+        "instructions": "Match each piece of information or task to the system that is normally its authoritative home in a firm running a PMS, a DMS and Microsoft 365.",
+        "competency": "technology",
+        "pairs": [
+          { "left": "The client's limitation date and assigned reminder", "right": "Practice management system key dates" },
+          { "left": "Version 4 of the draft lease", "right": "Document management system matter workspace" },
+          { "left": "Forty minutes spent preparing a completion statement", "right": "Time entry against the matter in the PMS" },
+          { "left": "An email from the other side's solicitors", "right": "Filed from Outlook to the matter in the DMS" },
+          { "left": "A quick question to a colleague about printer access", "right": "Teams chat" },
+          { "left": "Signed identity documents uploaded by a client", "right": "Client portal, then saved to the matter" }
+        ],
+        "feedback": "Each kind of information has one authoritative home. Keeping it there, and attached to the correct matter, is what lets anyone in the team find it, secure it and bill for it."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate",
+      "md": "Tell your supervising fee earner straight away if you find a key date that appears to be wrong or missing, a matter opened against the wrong client, or a document visible on a matter where it should not be. These are risk issues, not just data-tidying, and the fee earner decides how they are corrected and whether the client must be told."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f001", "m17-f002", "m17-f003", "m17-f004"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "A firm's software forms a stack: communication tools, productivity tools, systems of record and a security layer.",
+        "The matter number is the golden thread: attach every email, document, time entry and task to the correct matter at the time you do the work.",
+        "A practice management system holds client and matter records, contacts, key dates, tasks, time, templates, workflows, client portals and links to accounts.",
+        "Automation prompts people but does not replace their checks; confirm task owners and report faulty templates.",
+        "Record time contemporaneously with clear narratives, and never alter entries to change a bill.",
+        "Use only firm-approved tools, protect your log-in and escalate wrong or missing key dates immediately."
+      ]
+    }
+  ]
+}

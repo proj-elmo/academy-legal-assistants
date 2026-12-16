@@ -1,0 +1,169 @@
+{
+  "id": "m05-l06",
+  "module": "m05",
+  "number": 6,
+  "title": "Difficult conversations and complaints",
+  "summary": "How to handle angry or distressed callers calmly, recognise a complaint when you hear one, and route it through the firm's complaints procedure, with awareness of the Legal Ombudsman.",
+  "estimatedMinutes": 27,
+  "competency": "communication",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Complaint", "definition": "An expression of dissatisfaction with the firm's service or charges. It does not need to use the word 'complaint' or be made in writing to count." },
+    { "term": "Complaints procedure", "definition": "The firm's written process for receiving, investigating and responding to complaints, which the SRA Code requires firms to have and to tell clients about." },
+    { "term": "Legal Ombudsman", "definition": "The independent body set up under the Legal Services Act 2007 to resolve complaints about legal service providers in England and Wales that have not been resolved by the provider." },
+    { "term": "Final response", "definition": "The firm's written conclusion on a complaint. If it contains the required information about the Legal Ombudsman, the client ordinarily has six months from it to refer the complaint to the Ombudsman." },
+    { "term": "De-escalation", "definition": "Techniques that reduce the emotional temperature of a conversation, such as listening, acknowledging feelings and offering a clear next step." }
+  ],
+  "sources": ["sra-code-solicitors", "legal-ombudsman", "leo-scheme-rules", "leo-signposting", "legislation-legal-services-act-2007"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Legal matters are often among the most stressful events in a person's life: divorce, bereavement, losing a job, being sued, buying a home with everything riding on it. People under that kind of pressure sometimes shout, cry, blame, or say things they would not normally say. As the person who answers the phone or replies to the email, you will regularly be on the receiving end.\n\nThis lesson gives you practical tools for those conversations, and explains what to do when dissatisfaction becomes a **complaint**. Handling complaints well is not just good customer service: solicitors and firms have specific regulatory obligations about it."
+    },
+    {
+      "type": "text",
+      "md": "### Handling an angry or distressed caller\n\nA reliable approach can be remembered as **listen, acknowledge, clarify, act**:\n\n1. **Listen without interrupting.** Let the caller say what they need to say. Interrupting an angry person usually makes things worse. Take notes.\n2. **Acknowledge the feeling**, without admitting fault or blaming anyone: *\"I can hear how frustrating this has been,\"* or *\"I'm so sorry, this is clearly a very difficult time.\"* Acknowledging is not agreeing; it shows you have heard.\n3. **Clarify the facts and what they want.** *\"Can I check I've understood? You haven't had a reply to your email of 1 December, and you want to know whether the hearing is still going ahead?\"*\n4. **Act, and say what will happen.** Give a specific next step you can deliver: *\"I'll take this to Mr Chen now. If he can't call you before 4pm, I'll ring you myself to let you know when he can.\"*\n\nKeep your own voice low and slow. Do not argue, defend colleagues, or explain internal problems (*\"We're really short-staffed\"*). Do not blame the client, the other side or a colleague. Use the caller's name. If you make a mistake, apologise simply and sincerely; an apology for the experience is appropriate even before anyone knows whether the firm was at fault, but avoid admitting legal liability, which is a matter for the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Abuse is different from anger",
+      "md": "Clients are entitled to be upset. You are not required to accept abuse, threats or discriminatory language. If a caller becomes abusive, warn them calmly: *\"I want to help you, but I can't continue the call if you speak to me like that.\"* If it continues, you may end the call politely and tell your supervisor immediately. Record exactly what was said. Many firms have a policy on unacceptable behaviour; find out what yours says. Any threat of violence or self-harm must be escalated straight away."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m05-a06",
+        "kind": "branching",
+        "title": "The furious client",
+        "instructions": "You answer the phone in the family team. Choose the best response at each stage.",
+        "competency": "communication",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Caller",
+            "text": "This is Joanne Whitfield. I have been trying to get hold of Mr Darby for a WEEK. Nobody calls me back. I'm paying you a fortune and my ex has the children this weekend and I don't even know if the order's been sorted. This is a disgrace!",
+            "choices": [
+              { "text": "Mrs Whitfield, I'm really sorry you've had to keep chasing. That must be very worrying with the weekend coming up. Can I check a couple of details so I can help straight away?", "next": "s2", "score": 2, "feedback": "You acknowledged the feeling and the specific worry, apologised for her experience, and moved to action." },
+              { "text": "Mr Darby is very busy with a lot of clients, I'm afraid.", "next": "s3", "score": 0, "feedback": "This sounds like an excuse and implies her matter is less important. It will make her angrier." },
+              { "text": "Please calm down. There's no need to shout.", "next": "s3", "score": 0, "feedback": "Telling an upset person to calm down rarely works and can feel dismissive. Acknowledge first." }
+            ]
+          },
+          "s2": {
+            "speaker": "Caller",
+            "text": "Fine. Joanne Whitfield, the matter's Whitfield, child arrangements. I just need to know if it's sorted. And frankly I want to make a complaint about how I've been treated.",
+            "choices": [
+              { "text": "Thank you. Once I've checked your details I'll look at the file. And I've noted that you want to complain; I'll make sure that goes to the right person under our complaints procedure. Would you like me to explain how that works?", "next": "s4", "score": 2, "feedback": "You did not argue or try to talk her out of complaining. You recognised it and routed it properly." },
+              { "text": "Oh, there's no need for a complaint, I'm sure we can sort it out.", "next": "s5", "score": 0, "feedback": "Discouraging a complaint is inappropriate. Clients have a right to complain, and the firm must deal with complaints promptly and fairly." }
+            ]
+          },
+          "s3": {
+            "speaker": "Caller",
+            "text": "Don't you dare tell me that! I want to speak to someone in charge, right now.",
+            "choices": [
+              { "text": "I'm sorry, I didn't mean that to sound dismissive. You're right to want an answer. Let me take your details and see who can help you straight away.", "next": "s2", "score": 1, "feedback": "A good recovery: you apologised for your own words and redirected to action." },
+              { "text": "There's nobody available. You'll have to email.", "next": "end-bad", "score": 0, "feedback": "This closes the door on a client who is already unhappy and has asked for a senior person." }
+            ]
+          },
+          "s4": {
+            "speaker": "Narrator",
+            "text": "After verifying her identity, you see on the file that the fee earner sent the draft order to the other side two days ago but has not yet had a reply. Nothing on the file tells you whether the order will be in place this weekend.",
+            "choices": [
+              { "text": "Tell her the draft was sent to the other side two days ago and you're waiting for their response, then explain you'll ask Mr Darby or his supervisor to call her today about the weekend arrangements.", "next": "end-good", "score": 2, "feedback": "Factual information from the file, no advice on what the weekend arrangements mean, and a clear commitment to escalate." },
+              { "text": "Tell her not to worry, it will definitely be sorted by the weekend.", "next": "end-promise", "score": 0, "feedback": "You have no basis for this, and it touches on the arrangements for her children. It is a promise and arguably advice." },
+              { "text": "Tell her that the other side are obviously stalling and she should refuse to hand the children over.", "next": "end-bad", "score": 0, "feedback": "This is legal advice, possibly harmful, and an unfounded comment about the other party." }
+            ]
+          },
+          "s5": {
+            "speaker": "Caller",
+            "text": "Don't tell me what I need. I want to complain.",
+            "choices": [
+              { "text": "Of course, I'm sorry. I'll make sure your complaint is passed to the right person under our complaints procedure today.", "next": "s4", "score": 1, "feedback": "Better: you accepted the complaint and committed to routing it." },
+              { "text": "Well, you'll have to put it in writing.", "next": "end-bad", "score": 0, "feedback": "Insisting on a written complaint creates a barrier. Record what she has said and pass it on under the firm's procedure." }
+            ]
+          },
+          "end-good": { "text": "Mrs Whitfield is still unhappy, but calmer. You log the complaint and pass it to the person named in the firm's procedure, brief Mr Darby's supervisor about the weekend, and record the call. That afternoon the supervisor calls her. Good handling does not make a problem disappear, but it stops it growing.", "end": true },
+          "end-promise": { "text": "The other side do not respond in time and the order is not in place. Mrs Whitfield now has a second complaint: that the firm promised her something it could not deliver.", "end": true },
+          "end-bad": { "text": "Mrs Whitfield rings off angrier than before and writes to the senior partner. Her complaint now includes how this call was handled. Every contact with an unhappy client can make things better or worse.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Recognising a complaint\n\nA complaint is any expression of dissatisfaction with the firm's service or charges. It does not have to include the word *complaint*. It does not have to be in writing. *\"I'm really not happy with how long this is taking,\"* or *\"Your bill is outrageous, I was never told it would be this much,\"* may each be a complaint, depending on the firm's procedure and how the client wants it treated. If in doubt, treat it as a possible complaint and pass it on; the person responsible for complaints can decide.\n\n### What the SRA Code requires\n\nThe SRA Code of Conduct for Solicitors (paragraphs 8.2 to 8.5) requires, in summary, that:\n\n- the firm has a **procedure for handling complaints** about its legal services;\n- clients are told **in writing at the start** of the matter about their right to complain about the service and charges, how and to whom to complain, and any right to complain to the **Legal Ombudsman** and when;\n- if a complaint is not resolved to the client's satisfaction **within 8 weeks**, the client is told in writing about any right to complain to the Legal Ombudsman, the time frame and full contact details (and, once the firm's procedure is exhausted, certain information about alternative dispute resolution);\n- complaints are dealt with **promptly, fairly and free of charge**.\n\nThe firm's complaints procedure will name who handles complaints, often a partner or a dedicated complaints or risk team, and how quickly they are acknowledged and answered."
+    },
+    {
+      "type": "diagram",
+      "id": "m05-g04",
+      "kind": "timeline",
+      "title": "The journey of a complaint",
+      "caption": "A simplified timeline. Firms set their own internal timescales within the regulatory framework. Click each point for detail.",
+      "nodes": [
+        { "id": "n1", "label": "Information at engagement", "meta": "Start of matter", "detail": "The client is told in writing about the right to complain, how and to whom, and about the Legal Ombudsman. This is usually in the client care letter or terms of business." },
+        { "id": "n2", "label": "Complaint received", "meta": "Day 0", "detail": "By phone, email, letter or in person. You record it accurately and pass it to the person named in the firm's procedure the same day." },
+        { "id": "n3", "label": "Acknowledged and investigated", "meta": "Firm's own timescales", "detail": "The firm acknowledges and investigates under its procedure. The investigation is done by someone with authority, not by the assistant who took the call." },
+        { "id": "n4", "label": "Response or 8 weeks", "meta": "Within 8 weeks", "detail": "The firm aims to resolve it. If unresolved after 8 weeks, the client must be told in writing about the Legal Ombudsman, the time limit and contact details." },
+        { "id": "n5", "label": "Referral to the Ombudsman", "meta": "Within 6 months of final response", "detail": "Under the Ombudsman's scheme rules a complainant ordinarily has six months from the firm's final response, where that response included the required information about the Ombudsman. There is also, ordinarily, an outer limit of one year from the problem or from when the complainant should reasonably have known of it. The Ombudsman can extend limits in some circumstances." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "note",
+      "title": "About the Legal Ombudsman",
+      "md": "The Legal Ombudsman was established under the Legal Services Act 2007 to deal with complaints about service from legal providers in England and Wales. It is free for complainants and generally expects the firm to have had the chance to resolve the complaint first. Not everyone can use it: it is mainly for individual consumers and some small businesses, charities and similar organisations. Its rules and time limits are set out in its Scheme Rules, which have changed in the past and may change again, so always check the current position on the Ombudsman's website. Complaints about **professional misconduct**, such as dishonesty, are a matter for the SRA rather than the Ombudsman."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Your role with complaints",
+      "md": "You record and pass on. You do not investigate, decide, defend the fee earner, offer compensation, agree to reduce a bill, or try to persuade the client not to complain. Pass the complaint the same day to the person named in your firm's procedure, and tell the fee earner unless the complaint is about them and your procedure says otherwise. If the client asks how to complain, tell them the procedure exists and offer to send them a copy, or point them to the information in their client care letter."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the complaint hidden in an email",
+      "scenario": "Callum, a legal assistant, is filing emails for an employment matter when he reads this from the client, Mr Desmond Achterberg: 'Thanks for the update. Honestly, I'm pretty disappointed. I was told this would cost about £3,000 and your interim bill alone is £4,200. Nobody warned me. Please can Ms Lindqvist call me.'",
+      "steps": [
+        { "label": "Step 1", "md": "Callum recognises that, although the email does not say *complaint*, it expresses dissatisfaction about charges and about not being warned. That may be a complaint." },
+        { "label": "Step 2", "md": "He does not reply with an explanation of the bill or an offer to look at it again: that is not his decision." },
+        { "label": "Step 3", "md": "He forwards the email to Ms Lindqvist, flagging it as a possible complaint about costs, and, following his firm's procedure, copies the complaints partner." },
+        { "label": "Step 4", "md": "He saves the email to the matter file and adds a note recording when it was received and who it was passed to." }
+      ],
+      "takeaway": "Complaints often arrive quietly. Spotting them early, and routing them correctly, gives the firm the best chance of resolving them."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m05-l06-c1",
+        "competency": "conduct",
+        "difficulty": 1,
+        "format": "msq",
+        "stem": "Under the SRA Code of Conduct for Solicitors, which of the following apply to complaints? Select all that apply.",
+        "options": [
+          { "id": "a", "text": "Complaints must be dealt with promptly, fairly and free of charge." },
+          { "id": "b", "text": "Clients must be told in writing at the time of engagement about their right to complain." },
+          { "id": "c", "text": "Firms may charge a fixed administration fee for investigating a complaint." },
+          { "id": "d", "text": "If a complaint is unresolved after 8 weeks, the client must be told in writing about any right to complain to the Legal Ombudsman." },
+          { "id": "e", "text": "Clients must complain to the Legal Ombudsman before they complain to the firm." }
+        ],
+        "answer": ["a", "b", "d"],
+        "explanation": "Paragraphs 8.3 to 8.5 of the Code cover information at engagement, the 8-week point and prompt, fair, free complaints handling. Firms cannot charge for complaints handling. The Ombudsman generally expects the firm to have had the chance to resolve the complaint first, not the other way round."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m05-f017", "m05-f018", "m05-f019", "m05-f020"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Listen, acknowledge, clarify, act: and keep your own voice calm and slow.",
+        "Apologise for the client's experience without admitting liability or blaming anyone.",
+        "You need not accept abuse; warn, end politely if necessary and report it.",
+        "A complaint is any expression of dissatisfaction with service or charges, oral or written.",
+        "The SRA Code requires a complaints procedure, written information at the start, information about the Legal Ombudsman if unresolved after 8 weeks, and handling that is prompt, fair and free.",
+        "The Legal Ombudsman's time limits are set by its Scheme Rules: check the current rules rather than relying on memory.",
+        "Your role is to record and route complaints the same day, never to investigate or discourage them."
+      ]
+    }
+  ]
+}

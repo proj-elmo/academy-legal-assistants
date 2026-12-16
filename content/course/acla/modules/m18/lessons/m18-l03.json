@@ -1,0 +1,158 @@
+{
+  "id": "m18-l03",
+  "module": "m18",
+  "number": 3,
+  "title": "Secure document handling",
+  "summary": "Protect paper and electronic documents throughout their life: on the desk, at the printer, in transit, when redacted and when destroyed.",
+  "estimatedMinutes": 25,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Encryption", "definition": "Scrambling data so that it can be read only with the correct key or password. Firm laptops, phones and approved USB drives are normally encrypted." },
+    { "term": "Secure file-sharing platform", "definition": "A firm-approved portal, client extranet or data room that transfers documents over an encrypted connection with access controls, expiry dates and an audit trail." },
+    { "term": "Metadata", "definition": "Hidden information inside a file, such as author, tracked changes, comments and earlier versions, that may travel with the document when it is sent." },
+    { "term": "Cross-cut shredding", "definition": "Shredding that cuts paper both lengthways and across into small particles, which are much harder to reconstruct than strips." }
+  ],
+  "sources": ["ico-data-security", "ico-principles", "ico-data-breaches", "sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The security principle in Article 5 requires personal data to be processed with **appropriate security**, including protection against unauthorised access and accidental loss. The ICO's guidance makes clear that this covers people and processes as well as technology: an encrypted server does little good if the same document sits face up on a train table. Confidentiality, covered in Module 04, gives you a professional reason to take the same care with every client document, whether or not it contains personal data.\n\nThis lesson follows a document through its life and identifies the moments where things most often go wrong."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g03",
+      "kind": "layers",
+      "title": "Layers of protection around a client document",
+      "caption": "Each layer catches failures in the one above. Click to see what each layer asks of you.",
+      "nodes": [
+        { "id": "n1", "label": "You and your habits", "detail": "The outermost and most important layer: locking your screen, checking recipients, collecting printing and noticing when something looks wrong." },
+        { "id": "n2", "label": "Firm policies and procedures", "detail": "Clear desk rules, information classification, approved tools, retention schedules and the breach reporting procedure." },
+        { "id": "n3", "label": "Physical security", "detail": "Building access passes, visitor sign-in, locked cabinets and file rooms, confidential waste consoles." },
+        { "id": "n4", "label": "Technical controls", "detail": "Encryption, access permissions on the document management system, MFA, email filtering, data loss prevention warnings." },
+        { "id": "n5", "label": "The document itself", "detail": "Its classification, any password protection, and whether hidden metadata has been removed before release." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### On the desk and on screen\n\nA **clear desk policy** means confidential papers, bundles, notebooks and removable media are put away whenever you leave your workstation, and locked away at the end of the day. Cleaners, contractors, visitors and colleagues from other teams pass through offices constantly, and a matter on an open desk can be read in seconds.\n\nThe electronic equivalent is a **clear screen**. Lock your computer every time you step away (on Windows, the Windows key and L together). Position monitors so that they cannot be read from reception, a corridor or a window. Close documents you have finished with rather than leaving a dozen client files minimised on your taskbar.\n\nBe careful with sticky notes and notebooks. A note reading \"Mrs Kaur, 07700 900123, divorce, do not call at home\" is personal data and highly sensitive."
+    },
+    {
+      "type": "text",
+      "md": "### At the printer\n\nUnattended printing is one of the most common causes of minor breaches in offices. Good practice:\n\n- **Print only when you need to.** Reviewing on screen is safer and cheaper.\n- Use **secure print** (sometimes called follow-me printing) if your firm has it: the job is held until you badge or enter a PIN at the device.\n- If you must use an ordinary printer, **go straight to collect** and check you have every page and nobody else's.\n- If you find someone else's printing, do not read it; follow your firm's practice, which is usually to hand it to the owner or place it in a confidential tray.\n- Never leave originals on the scanner glass. Scanning a passport and walking away is a classic error."
+    },
+    {
+      "type": "text",
+      "md": "### In transit: email, platforms and post\n\nStandard email is convenient but has well-known weaknesses. The most common problem is not interception but **human error**: the wrong recipient chosen by autocomplete, a reply-all that should have been a reply, or the wrong attachment. Many firms therefore require that sensitive or bulky documents are shared through a **secure file-sharing platform** or client portal, which typically offers encryption, access by named users only, expiry dates and an audit trail showing who opened what.\n\nWhere a password-protected or encrypted file is used, **never send the password in the same email** as the attachment. Give it by a different channel, such as a phone call or text message, so that a misdirected email does not deliver both the lock and the key.\n\nFor paper, follow the firm's rules for **tracked or special delivery, DX or courier**, double-envelope highly sensitive material, and check that the address and enclosures match before sealing. Removable media such as USB sticks should be **firm-issued and encrypted**, and many firms ban them entirely."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: the ten-second send check",
+      "md": "Before you press send on anything containing client information: (1) read the full address of every recipient, not just the display name; (2) open the attachment and confirm it is the right document and version; (3) ask whether email is the right channel or whether the firm's platform should be used. Many firms add a short send delay so you can recall a message in the first moments; use it, but do not rely on it."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the redaction that wasn't",
+      "scenario": "Marcus Bell, a legal assistant at Penrose Hale LLP, is asked by associate Leah Chowdhury to prepare a redacted version of a witness statement for disclosure. The statement names a vulnerable child whose details must be removed. Marcus draws black boxes over the child's name in the PDF using the shape tool, saves the file and is about to send it.",
+      "steps": [
+        { "label": "Step 1: test it", "md": "Before sending, Marcus remembers to test the output. He searches the PDF for the child's surname and the search finds it four times. He then selects the black box and copies the text underneath: the name pastes into Notepad." },
+        { "label": "Step 2: understand why", "md": "A shape drawn over text hides it on screen but leaves the underlying text in the file. Anyone could remove the box or copy the text." },
+        { "label": "Step 3: redact properly", "md": "He uses the firm's approved redaction tool, marks each instance, applies the redactions so that the text is permanently removed, and runs the tool's option to remove hidden information such as metadata and comments." },
+        { "label": "Step 4: check and hand back", "md": "He searches and copy-tests the new file, saves it with a clear name such as WS Ms Ortiz REDACTED v1, and returns it to Leah to approve, because deciding what is redacted is a fee earner judgement." }
+      ],
+      "takeaway": "Redaction must remove information from the file, not just hide it. Always test the result, and leave the decision about what to redact to the fee earner."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l03-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You need to send an encrypted ZIP file of medical records to a client's expert. How should you give the expert the password?",
+        "options": [
+          { "id": "a", "text": "Put the password in the body of the same email so the expert has everything together" },
+          { "id": "b", "text": "Send the password in a second email immediately after the first" },
+          { "id": "c", "text": "Give the password by a separate channel, such as a phone call to a number you already hold for the expert" },
+          { "id": "d", "text": "Use the client's date of birth as the password so the expert can work it out" }
+        ],
+        "answer": ["c"],
+        "explanation": "If the email is misdirected or intercepted, a password in the same email (or a follow-up to the same address) gives the recipient both the file and the key. A separate channel to a verified contact keeps them apart. Guessable passwords like a date of birth defeat the purpose."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Hidden information in Word documents\n\nRedaction is not the only way documents leak. A Word document sent to the other side may contain **tracked changes** revealing earlier negotiating positions, **comments** such as \"client will accept 40k if pushed\", or **document properties** showing the author and the name of a different client whose precedent was reused. Before a document leaves the firm, accept or reject tracked changes as instructed by the fee earner, delete comments, and use the firm's metadata cleaning tool or the inspect document function. Many firms run metadata cleaning automatically on outgoing email; check whether yours does, and do not assume it covers every route, such as uploads to portals."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a03",
+        "kind": "sequence",
+        "title": "Redacting a document for release",
+        "instructions": "Put the steps for producing a redacted copy in the correct order.",
+        "competency": "documents",
+        "items": [
+          "Confirm with the fee earner exactly what must be redacted and why",
+          "Work on a copy, keeping the original unredacted version safely on the file",
+          "Mark every instance using the approved redaction tool, including headers, footers and attachments",
+          "Apply the redactions so the text is permanently removed",
+          "Remove hidden information such as metadata, comments and earlier versions",
+          "Test the output by searching for and copying the redacted terms",
+          "Save with a clear name showing it is the redacted version and pass to the fee earner for approval"
+        ],
+        "feedback": "The fee earner decides what is redacted; you make sure the redaction is technically effective and properly checked. Never overwrite the original, and never skip the test."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Disposal and destruction\n\nPaper containing personal or confidential information must go into the firm's **confidential waste** consoles or be shredded with a **cross-cut** shredder, never into ordinary recycling or a home bin. Confidential waste contractors are processors, which is why firms use vetted companies that provide certificates of destruction.\n\nDisposal must also follow the **retention schedule** (see Module 08). Destroying a file too early can be as serious as keeping it too long, for example if a negligence claim is later brought and the file is needed. Electronic devices, old phones and hard drives must go back to IT for secure wiping or destruction; deleting files or performing a quick reset is not enough."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake",
+      "md": "Putting a bag of old drafts in the ordinary recycling because \"they are only drafts\". Drafts usually contain exactly the same personal data as the final version, and sometimes more."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a04",
+        "kind": "fill-blank",
+        "title": "Document security essentials",
+        "instructions": "Choose the correct word or phrase for each gap.",
+        "competency": "infosec",
+        "text": "When you leave your desk, you should [[1]] your computer. Sensitive printing should be sent using [[2]] so it is held until you are at the device. A password for an encrypted attachment should be sent by [[3]]. Drawing a black box over text in a PDF does not [[4]] it. Paper containing client information belongs in [[5]].",
+        "blanks": [
+          { "id": "1", "options": ["lock", "dim", "minimise"], "answer": "lock" },
+          { "id": "2", "options": ["secure print", "draft mode", "duplex printing"], "answer": "secure print" },
+          { "id": "3", "options": ["a separate channel", "the same email", "a reply-all"], "answer": "a separate channel" },
+          { "id": "4", "options": ["permanently remove", "highlight", "underline"], "answer": "permanently remove" },
+          { "id": "5", "options": ["confidential waste", "general recycling", "the desk drawer"], "answer": "confidential waste" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Tell someone at once if",
+      "md": "You find client papers left in a public area, a document has gone to the wrong recipient, a redacted document turns out to be readable, a USB stick or laptop is lost, or confidential waste has been put in the wrong bin. Each may be a personal data breach (Lesson 7), and the firm's ability to respond depends on hearing about it immediately."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f012", "m18-f013", "m18-f014"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Security is mostly about habits: clear desks, locked screens, careful printing and checking recipients.",
+        "Use the firm's secure platform for sensitive or bulky documents, and send passwords by a separate channel.",
+        "Redaction must permanently remove text; always test by searching and copying, and leave the decision on what to redact to the fee earner.",
+        "Clean metadata, tracked changes and comments before documents leave the firm.",
+        "Dispose of paper through confidential waste or cross-cut shredding, follow the retention schedule, and return devices to IT for secure wiping.",
+        "Report any loss, misdirection or failed redaction immediately."
+      ]
+    }
+  ]
+}

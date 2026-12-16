@@ -1,0 +1,168 @@
+{
+  "id": "m18-l06",
+  "module": "m18",
+  "number": 6,
+  "title": "Secure remote working and information sharing",
+  "summary": "Keep client information secure at home and on the move, and share it only with the right people, in the right amount, through the right channel.",
+  "estimatedMinutes": 24,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "VPN", "definition": "Virtual private network: an encrypted tunnel between your device and the firm's systems." },
+    { "term": "Privacy screen", "definition": "A filter fitted to a laptop screen so that it can only be read from directly in front." },
+    { "term": "Sharing link", "definition": "A link that grants access to a document stored in the cloud. Its settings decide who can open it, whether they can edit or download, and when it expires." },
+    { "term": "Ethical wall", "definition": "Access controls and rules that stop information on one matter reaching people working on a conflicting matter within the same firm." }
+  ],
+  "sources": ["ncsc-home-working", "ico-data-security", "ico-principles", "sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Hybrid working is now normal in legal practice, and Module 19 covers how to organise yourself and communicate effectively when working remotely. This lesson focuses on one question: **how do you keep client information as secure at your kitchen table, on a train or in a hotel as it is in the office?** The data protection principles and your duty of confidentiality do not change with your location, but the risks do. At home there is no reception desk, no confidential waste console and no locked file room, and there may be family members, housemates and visitors within earshot."
+    },
+    {
+      "type": "text",
+      "md": "### Your device and connection\n\n- **Use firm-issued or firm-approved devices.** Many firms forbid client work on personal computers; where bring-your-own-device is allowed, it is usually only through managed apps or a remote desktop that keeps data off the device. The NCSC notes that personal devices need careful set-up and cannot safely do everything a managed device can.\n- **Connect through the VPN** or other secure access method your firm provides, whenever you are instructed to. It encrypts traffic between your device and the firm.\n- **Install updates promptly** when IT prompts you, and do not postpone restarts indefinitely; updates fix security weaknesses that attackers actively exploit.\n- **Secure your home Wi-Fi.** NCSC guidance is to change the router's default password to a strong one and make sure the network uses modern encryption (WPA2 or better). If you do not know how, ask IT or your broadband provider.\n- **Avoid public Wi-Fi** for client work. Attackers can set up fake hotspots with names like those of a café or station. If you must work away from home, use the VPN or the connection method your firm recommends, such as a mobile hotspot from a work phone."
+    },
+    {
+      "type": "text",
+      "md": "### Your surroundings\n\n- **Screen privacy**: sit with your back to a wall on trains and in cafés, use a privacy screen if one is provided, and lock your device whenever you step away, even at home.\n- **Conversations**: do not discuss client matters by phone or video in public places. At home, close the door and be aware of smart speakers and anyone else in the room. A neighbour, partner or teenager overhearing a client's name and a divorce detail is a breach of confidentiality.\n- **Family members and visitors**: never let anyone else use your work device, even briefly to check the news or do homework. Do not leave papers or an unlocked laptop on the dining table.\n- **Travelling**: never leave laptops or files visible in a car, keep bags with you, and do not read client papers where others can see them."
+    },
+    {
+      "type": "text",
+      "md": "### Printing and paper at home\n\nThe safest home office is a **paperless** one. Many firms prohibit printing at home or allow it only on approved devices. If you are permitted to print or take paper home, keep it in a locked drawer or case, never put it in the household recycling, and bring it back to the office for confidential disposal unless the firm has provided an approved shredder. Remember that home printers may store copies of jobs in their memory and that a printer shared with family members can leave pages in the tray for anyone to read."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a08",
+        "kind": "classify",
+        "title": "Safe or unsafe at home?",
+        "instructions": "Sort each remote working habit into Safe practice or Unsafe practice.",
+        "competency": "organisation",
+        "categories": ["Safe practice", "Unsafe practice"],
+        "items": [
+          { "text": "Locking your laptop when you go to make a coffee, even though you live alone", "category": "Safe practice", "why": "Locking is a habit; doing it every time means you never forget when it matters." },
+          { "text": "Letting your son use your work laptop to finish an essay because his has broken", "category": "Unsafe practice", "why": "Nobody else should use a device that gives access to client information." },
+          { "text": "Taking a client call on speakerphone in a busy café", "category": "Unsafe practice", "why": "Others can hear confidential details. Move somewhere private or call back." },
+          { "text": "Connecting through the firm's VPN before opening the case management system", "category": "Safe practice", "why": "The VPN protects data in transit, especially on networks you do not control." },
+          { "text": "Putting printed drafts in the household recycling", "category": "Unsafe practice", "why": "Household waste is not secure. Bring paper back for confidential disposal." },
+          { "text": "Changing your home router's default password to a strong passphrase", "category": "Safe practice", "why": "NCSC guidance recommends replacing default router passwords." },
+          { "text": "Emailing documents to your personal Gmail so you can print them at home", "category": "Unsafe practice", "why": "Personal accounts are outside the firm's control and this creates an uncontrolled copy of client data." },
+          { "text": "Positioning your desk so your screen is not visible through the front window", "category": "Safe practice", "why": "Screen privacy applies at home as well as in public." }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Never use personal accounts",
+      "md": "Forwarding work emails to a personal address, saving client files to a personal cloud account or discussing matters on a personal messaging app takes data outside the firm's security, audit trail and retention controls. Even if your intention is innocent, it may itself be a personal data breach and is likely to breach firm policy."
+    },
+    {
+      "type": "text",
+      "md": "### Sharing information: need to know\n\nThe **need-to-know principle** means sharing personal or confidential information only with people who need it to do their job on that matter, and only **as much as they need**. It applies inside the firm as well as outside: a colleague in another department has no more right to read a celebrity client's file than a stranger does, and ethical walls exist to prevent information passing between teams acting on conflicting matters.\n\nBefore sharing anything outside the firm, ask:\n\n1. **Is there authority?** Has the fee earner instructed it, and is it consistent with the client's instructions? Sharing with a barrister, expert or the court will normally be expected; sharing with a relative, an employer or a journalist will not.\n2. **Is it the minimum?** Send the pages the expert needs, not the whole file.\n3. **Is the recipient verified?** Check the address against the file, not autocomplete, and be wary of changed contact details.\n4. **Is the channel right?** Use the firm's secure platform for sensitive or bulky material."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g05",
+      "kind": "matrix",
+      "title": "Choosing how carefully to share",
+      "caption": "Click each quadrant. The more sensitive the material and the further it travels, the more controls you need.",
+      "axes": { "x": ["Lower sensitivity", "Higher sensitivity"], "y": ["Internal recipient", "External recipient"] },
+      "nodes": [
+        { "id": "n1", "group": "q1", "label": "External, lower sensitivity", "detail": "For example, a routine letter to the other side's solicitors. Standard email is usually acceptable, but verify the recipient address and attachment." },
+        { "id": "n2", "group": "q2", "label": "External, higher sensitivity", "detail": "For example, medical records to an expert or financial disclosure in a divorce. Fee earner authority, minimum necessary content, secure platform or encryption, password by separate channel." },
+        { "id": "n3", "group": "q3", "label": "Internal, lower sensitivity", "detail": "For example, a precedent or an office notice. Share through the document management system rather than attachments, and respect access permissions." },
+        { "id": "n4", "group": "q4", "label": "Internal, higher sensitivity", "detail": "For example, a criminal or high-profile matter. Need-to-know only, link to the restricted document rather than copying it, and respect ethical walls." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Cloud sharing links\n\nSharing a link to a document stored in the firm's cloud system is often safer than attaching a copy, because access can be controlled and withdrawn. But links are only as safe as their settings:\n\n- choose **specific people** rather than \"anyone with the link\", which works for whoever receives a forwarded copy;\n- give **view only** unless editing is genuinely required, and block downloads where appropriate;\n- set an **expiry date** and remove access when the purpose is complete;\n- check whether a link to a **folder** exposes more than you intended; new documents added later will be visible too;\n- never share client documents from a personal cloud account."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the folder link",
+      "scenario": "Ella Novak, a legal assistant in the dispute resolution team at Carrow Bridge LLP, is asked by associate Samuel Adeyemi to send the agreed trial bundle to the client's accountant, Mr Hughes, who is giving evidence. The bundle sits in a cloud folder for the matter.",
+      "steps": [
+        { "label": "Step 1: check authority and scope", "md": "Ella confirms with Samuel that Mr Hughes should receive the bundle only, not the whole matter folder, which also contains privileged advice and the client's personal tax returns." },
+        { "label": "Step 2: share the right object", "md": "She shares the bundle PDF itself, not the folder, so later documents in the folder are not exposed." },
+        { "label": "Step 3: set controls", "md": "She shares with Mr Hughes's verified email address only, view-only, with an expiry date shortly after the trial." },
+        { "label": "Step 4: record", "md": "She records on the file what was shared, with whom, and when access ends, and diarises a check to confirm the link has expired." }
+      ],
+      "takeaway": "Share the smallest thing that does the job, with the named person who needs it, for only as long as they need it."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a09",
+        "kind": "email-compose",
+        "title": "Sending medical records to an expert",
+        "instructions": "Build an email to an orthopaedic expert enclosing the client's medical records. Choose the best option for each part.",
+        "competency": "infosec",
+        "brief": "Your supervising solicitor, **Nadia Rahman**, has asked you to send the client's GP and hospital records to the instructed orthopaedic expert, **Mr Callum Reid**, ahead of his examination of the client, **Mr Tariq Hussain**. The firm's policy is that medical records are sent through the secure file-sharing platform.",
+        "parts": [
+          { "label": "Subject", "options": [
+            { "text": "Hussain v Delta Logistics Ltd: medical records for your report (our ref NR/4471)", "correct": true, "why": "Identifies the matter and purpose using the firm's reference without unnecessary detail." },
+            { "text": "Tariq Hussain: back injury, depression and GP notes", "correct": false, "why": "Puts special category health details in a subject line that may be visible in previews and notifications." },
+            { "text": "Documents", "correct": false, "why": "Too vague; the expert cannot tell which matter it relates to." }
+          ] },
+          { "label": "Opening", "options": [
+            { "text": "Dear Mr Reid, further to your instruction in this matter, I write on behalf of Nadia Rahman.", "correct": true, "why": "Professional, and makes clear who you are acting for." },
+            { "text": "Hi Callum, here's the stuff you need.", "correct": false, "why": "Too informal for an instructed expert and unclear." }
+          ] },
+          { "label": "Key content", "multi": true, "options": [
+            { "text": "The records are available through our secure file-sharing platform; you will receive a separate invitation to the address we hold for you.", "correct": true, "why": "Follows the firm's policy for sensitive records." },
+            { "text": "Access will expire on the date of your report deadline; please let me know if you need it extended.", "correct": true, "why": "Limits access to the period needed." },
+            { "text": "Please download the records to your own system only as necessary for your report and keep them secure.", "correct": true, "why": "Reminds a separate controller of the expectation of security." },
+            { "text": "I have attached the full matter file in case anything else is useful.", "correct": false, "why": "Breaches data minimisation and need-to-know; the expert needs the medical records only." },
+            { "text": "The password to open the records is HussainBack2026.", "correct": false, "why": "A password in the email defeats the protection and is easily guessed." }
+          ] },
+          { "label": "Close", "options": [
+            { "text": "If you have any difficulty accessing the records, please call me on the direct line in our letter of instruction. Kind regards, followed by your name, role and the firm's details.", "correct": true, "why": "Points to a verified contact route and gives a professional sign-off." },
+            { "text": "Thanks!", "correct": false, "why": "Too informal and gives no route for queries." }
+          ] }
+        ]
+      }
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l06-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A fee earner asks you to share a document with a client's surveyor via the firm's cloud system. Which link setting is most appropriate?",
+        "options": [
+          { "id": "a", "text": "Anyone with the link can edit, no expiry" },
+          { "id": "b", "text": "Anyone with the link can view, no expiry" },
+          { "id": "c", "text": "Named recipient only, view-only, with an expiry date" },
+          { "id": "d", "text": "A link to the whole matter folder so the surveyor can find what he needs" }
+        ],
+        "answer": ["c"],
+        "explanation": "Restricting access to the named recipient, limiting it to viewing and setting an expiry date apply need-to-know and minimisation. Open links can be forwarded, and folder links expose far more than required."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate before sharing if",
+      "md": "Someone you do not recognise asks for information about a client; a recipient asks you to use a new email address; you are asked to share with a person who is not obviously part of the matter; or the request would breach an ethical wall. Ask the supervising fee earner first, and if you realise information has already gone too far, report it immediately."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f021", "m18-f022"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Data protection and confidentiality apply wherever you work; remote working changes the risks, not the rules.",
+        "Use firm-approved devices, the VPN and updates; secure your home Wi-Fi and avoid public Wi-Fi for client work.",
+        "Guard screens and conversations, never let family use work devices, and avoid printing at home.",
+        "Share on a need-to-know basis: with authority, the minimum necessary, to a verified recipient, through the right channel.",
+        "Cloud links should name specific people, be view-only where possible and expire.",
+        "Never use personal email, cloud storage or messaging apps for client information."
+      ]
+    }
+  ]
+}

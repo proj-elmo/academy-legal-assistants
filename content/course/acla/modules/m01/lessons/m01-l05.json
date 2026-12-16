@@ -1,0 +1,168 @@
+{
+  "id": "m01-l05",
+  "module": "m01",
+  "number": 5,
+  "title": "Courts and tribunals",
+  "summary": "The civil, family and criminal courts, the tribunals system and HMCTS: what each does and how cases move between them.",
+  "estimatedMinutes": 28,
+  "competency": "disputes",
+  "preview": false,
+  "keyTerms": [
+    { "term": "HMCTS", "definition": "HM Courts & Tribunals Service, the executive agency of the Ministry of Justice that runs the administration of the courts and tribunals." },
+    { "term": "County Court", "definition": "A single national civil court, sitting at hearing centres around England and Wales, that deals with most civil claims." },
+    { "term": "Family Court", "definition": "A single national court, created in 2014, that hears most family proceedings in England and Wales." },
+    { "term": "Indictable / summary / either-way", "definition": "The three classes of criminal offence: summary offences are tried in the magistrates' court, indictable-only offences in the Crown Court, and either-way offences in either." },
+    { "term": "Tribunal", "definition": "A specialist judicial body that decides disputes in a particular area, such as employment, immigration, tax or social security." },
+    { "term": "Precedent", "definition": "The principle that courts follow the legal rulings of higher courts, so decisions of the Supreme Court and Court of Appeal bind the courts below them." }
+  ],
+  "sources": ["judiciary-court-structure", "gov-hmcts", "uksc-home", "judiciary-tribunals", "gov-employment-tribunal"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Courts are where legal rights are enforced, disputes are decided and criminal cases are tried. Even if you never work in a litigation team, you will come across court names, case references and orders in many kinds of matter: probate, family, property, company and more. You need to know which court is which, what each one does and how to refer to it correctly.\n\nTwo organisations share the work. The **judiciary** (the judges, magistrates and tribunal members) is independent and decides cases. The head of the judiciary of England and Wales is the Lady or Lord Chief Justice. **HM Courts & Tribunals Service (HMCTS)**, an executive agency of the Ministry of Justice, runs the administration: buildings, staff, listing, case management systems and the online services used to issue and manage many claims. When you phone a court office about a hearing date or a missing order, you are speaking to HMCTS staff, not to the judge."
+    },
+    {
+      "type": "text",
+      "md": "### Civil courts\n\n**The County Court** deals with most civil claims: debts, contract disputes, personal injury, housing and possession claims, and many more. Since 2014 it has been a single national court that sits at hearing centres around the country. That is why documents are headed, for example, *\"In the County Court at Leeds\"*. Claims are allocated to a *track* according to their value and complexity: the small claims, fast, intermediate or multi-track. You will study the tracks in the litigation modules.\n\n**The High Court** deals with higher-value and more complex civil cases and some appeals. It has three divisions:\n\n- **King's Bench Division (KBD)**: contract and tort claims, including larger personal injury and defamation cases. It includes the Administrative Court, which hears judicial review of public bodies' decisions.\n- **Chancery Division**: business, property, trusts, probate disputes, insolvency, companies and intellectual property.\n- **Family Division**: complex family matters, including some international and inherent jurisdiction cases.\n\nMany specialist lists in the KBD and Chancery Division, such as the Commercial Court and the Technology and Construction Court, sit together as the **Business and Property Courts**.\n\n**The Court of Appeal (Civil Division)**, headed by the Master of the Rolls, hears appeals from the High Court, from the County Court in some cases, and from the Upper Tribunal and Employment Appeal Tribunal."
+    },
+    {
+      "type": "text",
+      "md": "### Family and criminal courts\n\n**The Family Court**, also created in 2014, hears most family proceedings: divorce and financial remedies, arrangements for children, domestic abuse injunctions and public law care cases. Cases are heard by magistrates or by judges of different levels depending on their complexity.\n\nCriminal cases start in the **magistrates' courts**. Magistrates (volunteer justices of the peace, usually sitting in benches of two or three with a legal adviser) or a district judge (magistrates' courts) try **summary** offences and many **either-way** offences. **Indictable-only** offences, the most serious, are sent to the **Crown Court**, where trials take place before a judge and jury. The Crown Court also sentences cases committed from the magistrates' courts and hears appeals from them. Youth courts, part of the magistrates' court system, deal with most cases involving children and young people.\n\nAppeals from the Crown Court go to the **Court of Appeal (Criminal Division)**, which is headed by the Lady or Lord Chief Justice."
+    },
+    {
+      "type": "diagram",
+      "id": "m01-g04",
+      "kind": "hierarchy",
+      "title": "The courts and tribunals of England and Wales (simplified)",
+      "caption": "A simplified picture of the main courts and appeal routes. Real appeal routes depend on the type of case and the decision appealed, and some appeals go directly from a lower court to a higher one. Click a court to see what it does.",
+      "nodes": [
+        { "id": "uksc", "label": "Supreme Court", "detail": "The final court of appeal in the UK for civil cases, and for criminal cases from England and Wales and Northern Ireland. It hears cases of the greatest public or constitutional importance, usually with permission." },
+        { "id": "cacd", "label": "Court of Appeal (Civil)", "parent": "uksc", "detail": "Hears civil appeals from the High Court, the County Court in some cases, the Upper Tribunal and the Employment Appeal Tribunal. Headed by the Master of the Rolls." },
+        { "id": "cacr", "label": "Court of Appeal (Criminal)", "parent": "uksc", "detail": "Hears appeals against conviction and sentence from the Crown Court. Headed by the Lady or Lord Chief Justice." },
+        { "id": "hc", "label": "High Court", "parent": "cacd", "detail": "Three divisions: King's Bench, Chancery and Family. It hears complex and high-value civil cases and some appeals, including some criminal appeals on points of law from the magistrates' courts." },
+        { "id": "cc", "label": "County Court", "parent": "hc", "detail": "Hears most civil claims at hearing centres across England and Wales. Some appeals from County Court decisions go to a more senior County Court or High Court judge." },
+        { "id": "fc", "label": "Family Court", "parent": "hc", "detail": "Hears most family proceedings, from divorce and finances to children and care cases. Appeals are heard by more senior judges; the route depends on which level of judge made the original decision." },
+        { "id": "ut", "label": "Upper Tribunal", "parent": "cacd", "detail": "Mainly hears appeals from the First-tier Tribunal on points of law, in four chambers. It also has some first-instance jurisdiction, including some judicial review." },
+        { "id": "ftt", "label": "First-tier Tribunal", "parent": "ut", "detail": "Hears cases in subject chambers such as Social Entitlement, Immigration and Asylum, Tax, Property, and Health, Education and Social Care." },
+        { "id": "eat", "label": "Employment Appeal Tribunal", "parent": "cacd", "detail": "Hears appeals on points of law from employment tribunals." },
+        { "id": "et", "label": "Employment tribunals", "parent": "eat", "detail": "Hear claims such as unfair dismissal, discrimination and unpaid wages. They sit outside the First-tier Tribunal structure." },
+        { "id": "crown", "label": "Crown Court", "parent": "cacr", "detail": "Tries indictable offences before a judge and jury, sentences cases sent or committed from the magistrates' courts, and hears appeals from them." },
+        { "id": "mags", "label": "Magistrates' courts", "parent": "crown", "detail": "Deal with the first stage of almost every criminal case and try summary and many either-way offences. Youth courts form part of this level." }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l05-c1",
+        "competency": "disputes",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "Which of the following is NOT one of the three divisions of the High Court?",
+        "options": [
+          { "id": "a", "text": "King's Bench Division" },
+          { "id": "b", "text": "Chancery Division" },
+          { "id": "c", "text": "Family Division" },
+          { "id": "d", "text": "Commercial Division" }
+        ],
+        "answer": ["d"],
+        "explanation": "The High Court has three divisions: King's Bench, Chancery and Family. The Commercial Court exists, but it is a specialist court within the King's Bench Division and part of the Business and Property Courts, not a separate division."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Tribunals\n\nTribunals decide disputes in specialist areas, often between an individual and the state (benefits, immigration, tax) or between individuals and organisations (employment, property). They are part of the justice system, and their judges are independent judicial office holders. Hearings are usually less formal than in court.\n\nThe Tribunals, Courts and Enforcement Act 2007 created a two-tier structure:\n\n- the **First-tier Tribunal**, organised into subject *chambers*;\n- the **Upper Tribunal**, which mainly hears appeals from the First-tier Tribunal on points of law, in four chambers (Administrative Appeals; Tax and Chancery; Immigration and Asylum; Lands).\n\n**Employment tribunals** and the **Employment Appeal Tribunal** sit outside that two-tier structure but are also administered by HMCTS. Representation in many tribunals is not a reserved activity, so you may find the other side represented by a non-lawyer adviser, or by nobody at all."
+    },
+    {
+      "type": "diagram",
+      "id": "m01-g05",
+      "kind": "flow",
+      "title": "The journey of a criminal case (adult defendant)",
+      "caption": "A simplified flow. Every adult criminal case starts in the magistrates' court; where it ends depends on the offence and the plea. Click each stage.",
+      "nodes": [
+        { "id": "f1", "label": "Charge or summons", "detail": "The defendant is charged by the police or a summons or requisition is issued, requiring them to attend the magistrates' court." },
+        { "id": "f2", "label": "First hearing: magistrates", "detail": "Every adult case begins in the magistrates' court. Indictable-only cases are sent straight to the Crown Court." },
+        { "id": "f3", "label": "Plea and allocation", "detail": "For either-way offences, the defendant indicates a plea. If it is not guilty, the court decides (and the defendant may choose) whether the trial takes place in the magistrates' court or the Crown Court." },
+        { "id": "f4", "label": "Trial", "detail": "Magistrates or a district judge decide verdicts in the magistrates' court; a jury decides verdicts in the Crown Court." },
+        { "id": "f5", "label": "Sentence", "detail": "If the defendant is convicted or pleads guilty, the court sentences. Magistrates can commit a case to the Crown Court for sentence where their powers are insufficient." },
+        { "id": "f6", "label": "Appeal", "detail": "Appeals from the magistrates' court usually go to the Crown Court; appeals from the Crown Court go to the Court of Appeal (Criminal Division), with permission." }
+      ]
+    },
+    {
+      "type": "example",
+      "title": "Worked example: getting the court details right",
+      "scenario": "Leon Fairbairn, a legal assistant at Copeland Shah LLP, is preparing a covering letter to send a document to the court in a client's claim. The fee earner's note says \"send to Birmingham County Court, case ref on file\".",
+      "steps": [
+        { "label": "Check the court's correct name", "md": "Leon checks the most recent order on the file. It is headed \"In the County Court at Birmingham\", so he uses that form, which reflects the single County Court sitting at a hearing centre, rather than \"Birmingham County Court\"." },
+        { "label": "Use the claim number exactly", "md": "He copies the claim number from the sealed claim form and checks it character by character. A wrong digit can send a document to the wrong file." },
+        { "label": "Confirm the method", "md": "He checks whether the claim is being managed on an HMCTS online system or by email or post, because the method of filing varies by type of claim. He confirms the method with the fee earner rather than guessing." },
+        { "label": "Diarise and record", "md": "He saves a copy of the letter and proof of filing to the matter, and diarises a check that the court has received it." }
+      ],
+      "takeaway": "Courts and HMCTS rely on exact names and references. Copy them from the most recent court document, not from memory or an informal note."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "Using HMCTS resources",
+      "md": "GOV.UK has a 'find a court or tribunal' service with addresses, contact details and opening hours for every court and tribunal building. Use it to check contact details before you post or email anything. HMCTS processes and online services change regularly, so always check the current guidance rather than relying on what worked last year."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m01-a06",
+        "kind": "fill-blank",
+        "title": "Which court?",
+        "instructions": "Choose the correct court or body to complete each sentence.",
+        "competency": "disputes",
+        "text": "A small debt claim between two businesses will normally be dealt with in the [[1]]. A complex dispute about a family trust is most likely to be heard in the [[2]] of the High Court. A defendant charged with murder will have their trial in the [[3]]. An employee claiming unfair dismissal brings the claim in the [[4]]. An appeal on a point of law from the First-tier Tribunal normally goes to the [[5]]. The organisation that runs court buildings, staff and listing is [[6]].",
+        "blanks": [
+          { "id": "1", "options": ["County Court", "Crown Court", "Supreme Court"], "answer": "County Court" },
+          { "id": "2", "options": ["King's Bench Division", "Chancery Division", "Family Division"], "answer": "Chancery Division" },
+          { "id": "3", "options": ["magistrates' court", "Crown Court", "Court of Appeal"], "answer": "Crown Court" },
+          { "id": "4", "options": ["County Court", "employment tribunal", "First-tier Tribunal"], "answer": "employment tribunal" },
+          { "id": "5", "options": ["Upper Tribunal", "High Court", "Supreme Court"], "answer": "Upper Tribunal" },
+          { "id": "6", "options": ["the Ministry of Justice's judiciary office", "HMCTS", "the Legal Services Board"], "answer": "HMCTS" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Talking to court staff",
+      "md": "Court staff can tell you about procedure, listing and whether a document has been received. They cannot give legal advice, and you must not ask them to. If you are asked a question by the court that goes beyond administration (for example, whether your client agrees to an adjournment), do not answer on the client's behalf. Take the details and pass them to the fee earner immediately."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Court contact is always time-sensitive",
+      "md": "Tell your fee earner at once if you receive an order, a notice of hearing, a call from a court office or anything that looks like a deadline. Court orders often require action by a fixed date, and missing one can have serious consequences for the client. Diary and deadline management is covered in detail later in the course."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m01-l05-c2",
+        "competency": "disputes",
+        "difficulty": 2,
+        "format": "tf",
+        "stem": "True or false: HMCTS staff at a court office can tell you whether your client should accept the other side's settlement offer.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "False. HMCTS staff handle administration such as listing, filing and correspondence. They cannot give legal advice. Advice about settlement comes from the client's own lawyer, and in your firm that is the fee earner."
+      }
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m01-f016", "m01-f017", "m01-f018"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The judiciary decides cases independently; HMCTS, an agency of the Ministry of Justice, runs court and tribunal administration.",
+        "Civil claims mostly start in the County Court; complex and high-value cases go to the High Court's King's Bench, Chancery or Family Division.",
+        "The Family Court hears most family proceedings; criminal cases start in the magistrates' courts, and the most serious are tried in the Crown Court.",
+        "The Court of Appeal (Civil and Criminal Divisions) and the Supreme Court sit at the top of the system and bind lower courts through precedent.",
+        "Tribunals sit in a First-tier and Upper Tribunal structure, with employment tribunals and the EAT alongside.",
+        "Always copy court names and case numbers exactly from the latest court document, and escalate court contact promptly."
+      ]
+    }
+  ]
+}

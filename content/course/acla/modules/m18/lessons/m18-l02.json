@@ -1,0 +1,157 @@
+{
+  "id": "m18-l02",
+  "module": "m18",
+  "number": 2,
+  "title": "Individual rights and subject access requests",
+  "summary": "The rights individuals have over their data, how to recognise a subject access request in any form, and the precise part a legal assistant plays in logging and routing it.",
+  "estimatedMinutes": 25,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Subject access request (SAR)", "definition": "A request by an individual, or someone authorised to act for them, for their own personal data and supporting information about its use." },
+    { "term": "SAR register", "definition": "The firm's log of requests, recording the date received, channel, requester, deadline and status." },
+    { "term": "Stop the clock", "definition": "Pausing the SAR time limit while the controller waits for clarification that is reasonably required." },
+    { "term": "Third-party disclosure request", "definition": "A request by someone other than the data subject, such as the police or another organisation, for an individual's personal data. Not a SAR, and never released without authority." }
+  ],
+  "sources": ["ico-individual-rights", "ico-subject-access", "ico-duaa-organisations", "legislation-uk-gdpr", "legislation-duaa-2025"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Data protection law does not only impose duties on organisations. It also gives individuals rights they can enforce. The ICO lists them as:\n\n- the **right to be informed** about how their data is used (delivered through privacy notices);\n- the **right of access** to a copy of their data (the subject access request);\n- the **right to rectification** of inaccurate data;\n- the **right to erasure** in certain circumstances;\n- the **right to restrict processing**;\n- the **right to data portability**;\n- the **right to object**, including an absolute right to object to direct marketing;\n- rights relating to **automated decision-making**, including profiling.\n\nThese rights are not all absolute. A firm may, for example, be entitled to keep a closed file despite an erasure request because it must retain records for regulatory or insurance reasons, and some information is exempt from disclosure because it is legally privileged. Deciding whether a right applies, and whether an exemption is available, is a judgement for the DPO or privacy team, often with a solicitor. **Your role is to recognise a rights request and get it to the right person quickly.**"
+    },
+    {
+      "type": "text",
+      "md": "### Recognising a subject access request\n\nThe right of access is the one you are most likely to meet. ICO guidance is clear that a SAR:\n\n- can be made **verbally or in writing**, including by email, letter, web form or **social media**;\n- does **not** have to mention \"subject access\", the UK GDPR, the Data Protection Act or any particular words;\n- does **not** have to be sent to any particular person or department; it is valid from the moment anyone in the firm receives it;\n- can be made by a **third party** acting for the individual, such as a solicitor or an attorney, provided they can show authority.\n\nSo a SAR might arrive as a sentence buried in the fourth paragraph of an angry email to reception, as a phone call to a secretary, or as a direct message on the firm's social media page. The test is simple: **is this person asking for their own personal information?** If so, treat it as a potential SAR."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the SAR hidden in a complaint",
+      "scenario": "On a Tuesday morning, legal assistant Tom Gallagher at Fernside Solicitors opens an email from a former employment client, Mrs Adaeze Nwosu. Most of the email complains about the size of her final bill. The last line reads: \"I also want to see everything you have written about me, including the internal emails between your staff.\"",
+      "steps": [
+        { "label": "Step 1: recognise", "md": "Tom notices that the last line is a request for Mrs Nwosu's own personal data. It is a SAR, even though she does not use the term." },
+        { "label": "Step 2: record", "md": "He notes the date and time the email was received (not the date he read it), the channel, and the exact wording of the request." },
+        { "label": "Step 3: log and pass on", "md": "He logs it on the firm's SAR register and forwards the email the same morning to the privacy team mailbox, copying the supervising partner because the email also contains a complaint about costs." },
+        { "label": "Step 4: hold back", "md": "Tom does not reply with documents, does not start searching the file, and does not tell Mrs Nwosu what she will or will not receive. He follows the privacy team's instruction to send only a short acknowledgement, if that is what the firm's procedure says." }
+      ],
+      "takeaway": "One email can contain two processes: a complaint and a SAR. Each must go to the right owner, and the SAR clock starts on the day it arrived in the firm."
+    },
+    {
+      "type": "text",
+      "md": "### The time limit\n\nThe controller must respond **without undue delay and at the latest within one month** of receipt. The ICO explains that the month runs from the day the request is received to the corresponding calendar date in the next month: a request received on 3 September is due by 3 October. If there is no corresponding date (a request received on 31 January), the deadline is the last day of the following month, and if the deadline falls on a weekend or bank holiday the controller has until the next working day.\n\nThere are three important refinements, all decided by the DPO or privacy team:\n\n1. If the firm **reasonably needs proof of identity**, or proof that a third party has authority, the clock starts only when that is received. It must be requested promptly.\n2. The firm can **extend** the deadline by up to **two further months** if the request is complex or the person has made a number of requests, but it must tell the requester, with reasons, within the first month.\n3. Following the **Data (Use and Access) Act 2025**, the controller may **stop the clock** while it asks for clarification that is reasonably required, and the clock restarts when the clarification arrives. The Act also confirms that a controller need only carry out **reasonable and proportionate searches**.\n\nThe ICO confirms that the Act's data protection provisions were phased in between June 2025 and June 2026 and are now in force. Your firm's SAR procedure should already reflect them.\n\nEvery day the request sits unnoticed in your inbox is a day lost from the month. That is why speed of routing is the single most important thing you contribute."
+    },
+    {
+      "type": "diagram",
+      "id": "m18-g02",
+      "kind": "timeline",
+      "title": "The life of a subject access request",
+      "caption": "Click each stage. Your part is concentrated on day one.",
+      "nodes": [
+        { "id": "n1", "label": "Request arrives", "meta": "Day 0", "detail": "The clock generally starts on the day anyone in the firm receives the request, whatever the channel and whether or not it is a working day." },
+        { "id": "n2", "label": "Logged and passed on", "meta": "Same day", "detail": "You record the date, channel, requester and wording, log it on the register and pass it to the DPO or privacy team immediately." },
+        { "id": "n3", "label": "ID or clarification", "meta": "Promptly", "detail": "The privacy team decides whether ID or authority is reasonably needed (the clock starts when received) or whether clarification is reasonably required (the clock is paused)." },
+        { "id": "n4", "label": "Search and review", "meta": "Within the month", "detail": "Reasonable and proportionate searches across systems, email and paper; review for third-party data and exemptions such as legal professional privilege." },
+        { "id": "n5", "label": "Response due", "meta": "One month", "detail": "Copy of the data plus supporting information, unless an extension has been properly notified." },
+        { "id": "n6", "label": "Extended deadline", "meta": "Up to two further months", "detail": "Only for complex or numerous requests, and only if the requester is told within the first month with reasons." }
+      ]
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistakes",
+      "md": "- Waiting until you are sure it is a SAR before passing it on. Pass it on and let the privacy team decide.\n- Logging the date you read the email rather than the date it arrived.\n- Replying \"please use our SAR form\". Requesters are not obliged to use a form, although a firm may invite them to.\n- Searching the file and sending documents yourself, which risks disclosing privileged material or other people's data.\n- Treating a request from an opponent or a disgruntled ex-employee as less urgent. The motive for a SAR does not change the deadline."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l02-c1",
+        "competency": "infosec",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A former client rings reception and says: \"I'd like copies of all the notes your firm made about me.\" The receptionist tells you the caller did not mention data protection. What is the correct approach?",
+        "options": [
+          { "id": "a", "text": "Ask the caller to put the request in writing, because a verbal request is not valid" },
+          { "id": "b", "text": "Treat it as a potential SAR: record the date, caller's details and wording, log it and pass it to the privacy team immediately" },
+          { "id": "c", "text": "Send the caller a copy of the attendance notes from the matter file the same day" },
+          { "id": "d", "text": "Take no action until the caller uses the words subject access request" }
+        ],
+        "answer": ["b"],
+        "explanation": "A SAR can be made verbally and needs no special wording. The assistant's job is to record and route it immediately. Sending notes yourself risks disclosing privileged or third-party information, and insisting on writing is not required by law."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### What is not a SAR\n\nSome requests look similar but follow a different route:\n\n- **A third-party disclosure request**, such as a police officer asking for a client's contact details, an insurer asking about a claimant, or a relative asking about a family member. These are requests for **someone else's** data. Never release anything; pass them to the DPO and supervising fee earner, because disclosure may breach confidentiality as well as data protection law.\n- **A routine request in a live matter**, such as a client asking for a copy of the draft lease you sent last week. This is normal client service, though if the client frames it as wanting \"everything you hold about me\" it should also be flagged.\n- **A request for the whole file at the end of a retainer.** Clients often ask for their file when changing solicitors. Ownership of file documents is a separate question from data protection, and firms handle these requests differently.\n\nIf you are not sure which category a request falls into, treat it as a potential SAR and route it. Passing on something that turns out not to be a SAR costs nothing; missing one can lead to a complaint to the ICO."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms have a dedicated privacy mailbox and an online SAR form; others route every request through the COLP or a risk partner. Some ask the assistant to send a standard acknowledgement; others want the privacy team to make all contact. Follow your firm's written procedure, and if there is none, ask your supervisor who owns SARs before you need to know."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m18-a02",
+        "kind": "decision-tree",
+        "title": "Is this a subject access request?",
+        "instructions": "Walk through the tree, then test it against the scenarios.",
+        "competency": "judgement",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Is someone asking for personal information about themselves, or acting for that person with apparent authority?", "options": [{ "label": "Yes", "next": "q2" }, { "label": "No", "next": "q3" }] },
+          "q2": { "text": "Is it only a request for a specific document that would normally be sent as part of a live matter, with no wider request for information held about them?", "options": [{ "label": "Yes", "next": "o1" }, { "label": "No", "next": "o2" }] },
+          "q3": { "text": "Is someone asking for personal information about another individual?", "options": [{ "label": "Yes", "next": "o3" }, { "label": "No", "next": "o4" }] },
+          "o1": { "outcome": "Routine matter request. Deal with it through the fee earner in the usual way. If the person broadens it to everything held about them, treat it as a SAR.", "tone": "ok" },
+          "o2": { "outcome": "Potential SAR. Record the date received, channel and wording, log it and pass it to the DPO or privacy team immediately. Do not search or disclose yourself.", "tone": "escalate" },
+          "o3": { "outcome": "Third-party disclosure request. Release nothing. Pass it to the DPO and supervising fee earner, who will consider confidentiality, authority and any legal basis.", "tone": "caution" },
+          "o4": { "outcome": "Not a data request. Handle it as normal correspondence.", "tone": "ok" }
+        },
+        "scenarios": [
+          { "text": "A former employee of the firm emails HR asking for all emails that mention her name.", "expected": "o2" },
+          { "text": "A detective constable phones asking for the new address of a client who has moved.", "expected": "o3" },
+          { "text": "A buyer client emails asking you to resend the contract you sent yesterday because it went to his junk folder.", "expected": "o1" },
+          { "text": "A man posts on the firm's social media page: \"You act for my ex-wife. I want to see everything you hold about me.\"", "expected": "o2" },
+          { "text": "A supplier asks for a copy of the firm's invoice payment terms.", "expected": "o4" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Complaints about data use\n\nThe Data (Use and Access) Act 2025 also gave individuals a right to complain directly to the controller if they think their data has been used in a way that breaches data protection law. The ICO explains that organisations must make it easy to complain (for example, by offering an electronic form), **acknowledge complaints within 30 days**, keep the complainant informed and tell them the outcome without undue delay. If a client or anyone else complains to you about how their information was handled, record it and pass it to the privacy team the same day, in the same way as a SAR."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m18-l02-c2",
+        "competency": "infosec",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "If a SAR is complex, the firm can extend the one-month deadline by up to two further months, provided it tells the requester within the first month and explains why.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["t"],
+        "explanation": "ICO guidance allows an extension of up to two further months for complex or numerous requests, but the requester must be informed, with reasons, within the original month."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Escalate the same day",
+      "md": "Pass any of the following to the DPO or privacy team on the day they arrive: a request for someone's own data; a request for someone else's data; a request to correct, delete or stop using data; an objection to marketing; and any complaint about how personal information has been handled."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m18-f008", "m18-f009", "m18-f010", "m18-f011"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Individuals have rights to be informed, access, rectification, erasure, restriction, portability, objection and protection from certain automated decisions.",
+        "A SAR can be verbal, written or on social media, needs no special wording, and is valid when anyone in the firm receives it.",
+        "The response is due within one month of receipt, extendable by up to two further months for complex or numerous requests; ID requests and clarification can affect when the clock runs.",
+        "Your role is to recognise, record, log and pass on immediately, never to search, disclose or refuse yourself.",
+        "Requests for someone else's data are third-party disclosure requests: release nothing and escalate.",
+        "Data protection complaints must be acknowledged within 30 days under the Data (Use and Access) Act 2025, so route them the same day."
+      ]
+    }
+  ]
+}

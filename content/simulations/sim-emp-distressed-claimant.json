@@ -1,0 +1,252 @@
+{
+  "id": "sim-emp-distressed-claimant",
+  "title": "A difficult Monday call from a claimant",
+  "summary": "Support a distressed claimant client who wants to drop her tribunal claim after reading the other side's witness evidence, then follow up in writing and escalate correctly.",
+  "firm": "tallis-okonjo",
+  "module": "m05",
+  "competencies": ["communication", "judgement", "conduct"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant supporting Chidi Okonjo (Partner) and Imran Rahman (Paralegal) on employee tribunal claims, working remotely.",
+  "briefing": "Chidi Okonjo acts for **Leanne Farrow** in her disability discrimination claim against Castlebrook Hotels Ltd (30115-0001). On Friday Chidi sent her the respondent's witness statements. Late last night she emailed the firm, clearly upset.\n\nToday Chidi is in a tribunal hearing for another client all day. At {{callTime}} Leanne rings your direct line.\n\nLeanne has told the firm she lives with anxiety. Her file records agreed adjustments: calm, unhurried calls, and an email summary after every call.\n\nYour tasks:\n\n1. Handle the call with care, within your role.\n2. Decide what belongs in the attendance note.\n3. Build the follow-up email Leanne has asked for.\n4. Get the right information to Chidi while he is in a hearing.\n\nYou cannot advise on the claim or act on instructions that change its course. You can listen, reassure her about what happens next, keep accurate records and escalate quickly.",
+  "variables": {
+    "callTime": ["09:14", "09:22", "09:31"],
+    "witnessName": ["Graham Pyke", "Helen Dorsey", "Owen Marsh"],
+    "chidiBreak": ["12:45", "13:00"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "p-okonjo",
+        "to": "Leanne Farrow <leanne.farrow@mailbox.example>",
+        "cc": ["you", "p-rahman"],
+        "received": "D-3 15:40",
+        "subject": "Farrow v Castlebrook Hotels Ltd – respondent's witness statements [30115-0001]",
+        "body": "Dear Leanne,\n\nAs expected under the tribunal's order, witness statements were exchanged today. I attach the respondent's three statements, including the statement of {{witnessName}}.\n\nSome of what is said will be hard to read. That is normal at this stage: each side sets out its version of events, and the tribunal decides what it accepts after hearing the evidence. Please don't reply in detail by email. Instead, let's go through them together at our meeting on {{date:D+3}} at 10:00.\n\nWith best wishes,\n\nChidi\n\n**Chidi Okonjo**\nPartner, Tallis Okonjo Employment LLP\n0161 555 0102",
+        "attachments": ["doc-3"]
+      },
+      {
+        "id": "e2",
+        "from": "Leanne Farrow <leanne.farrow@mailbox.example>",
+        "to": "p-okonjo",
+        "cc": ["you"],
+        "received": "D-1 23:41",
+        "subject": "Re: Farrow v Castlebrook Hotels Ltd – respondent's witness statements [30115-0001]",
+        "body": "Chidi\n\nI've read what {{witnessName}} said about me. It's all lies. Saying I was unreliable and that I never asked for adjustments. I can't do this anymore. I don't think I can face sitting in a room with them. Maybe I should just drop it.\n\nLeanne",
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "p-okonjo",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:48",
+        "subject": "In tribunal all day",
+        "body": "Morning,\n\nI'm in a hearing at Manchester ET for another client all day. I'll check messages at the lunch adjournment (around {{chidiBreak}}) and again after 16:00. Imran is around if anything needs a second pair of hands.\n\nChidi"
+      },
+      {
+        "id": "e4",
+        "from": "Ellen Byrne <e.byrne@dunmorepask.example>",
+        "to": "p-okonjo",
+        "cc": [],
+        "received": "D-3 15:02",
+        "subject": "Farrow v Castlebrook Hotels Ltd – exchange of witness statements",
+        "body": "Dear Mr Okonjo,\n\nFurther to the tribunal's case management order, please find attached the respondent's witness statements by way of simultaneous exchange. Please confirm receipt and send us the claimant's statement.\n\nYours sincerely,\n\nEllen Byrne\nAssociate, Dunmore Pask LLP\nSolicitors for the respondent"
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "Supporting clients in vulnerable circumstances – staff guidance",
+        "folder": "Firm procedures / Client care",
+        "type": "checklist",
+        "version": "v3",
+        "modified": "D-90 11:00",
+        "author": "p-carver",
+        "body": "### Principles\n- Give the client time. Do not rush or talk over them.\n- Acknowledge feelings without agreeing or disagreeing with the evidence or the merits.\n- Stay within your role. Support staff must not advise on the merits, settlement or withdrawal of a claim.\n- **Instructions that would change the course of a matter** (for example withdrawing, settling or not attending a hearing) must be taken by the fee earner. Record the client's words exactly and tell the fee earner the same day. Do not act on them.\n\n### If a client says something that suggests they may be at risk\n- Take it seriously. Ask calmly and directly whether they are safe right now.\n- If there is immediate danger, the client (or you) should call 999.\n- Otherwise give them the Samaritans number (116 123, free, 24 hours) and suggest they contact their GP or NHS 111.\n- Tell the supervising fee earner **immediately**, and the COLP if the fee earner is not reachable.\n\n### Afterwards\n- Write an attendance note the same day: facts, the client's words where they matter, what you said and what happens next. No opinions about the client.\n- Follow any agreed adjustments, such as written summaries."
+      },
+      {
+        "id": "doc-2",
+        "title": "File note – reasonable adjustments agreed with client",
+        "folder": "30115-0001 / Attendance notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-160 14:20",
+        "author": "p-okonjo",
+        "body": "Leanne told me she has generalised anxiety disorder and finds telephone calls tiring, especially if surprised by bad news. Agreed: (1) we explain the purpose of any call at the start; (2) we send a short email summary after every call; (3) she can ask for a break at any time; (4) she would rather not receive calls after 18:00. Leanne's partner, Sam, may sit in on calls but Leanne remains the client and gives instructions."
+      },
+      {
+        "id": "doc-3",
+        "title": "Witness statement of {{witnessName}} (respondent) – extract",
+        "folder": "30115-0001 / Evidence / Respondent's statements",
+        "type": "report",
+        "version": "Exchanged",
+        "modified": "D-3 15:02",
+        "author": "p-okonjo",
+        "body": "**IN THE EMPLOYMENT TRIBUNAL – Farrow v Castlebrook Hotels Ltd**\n\n12. I managed the claimant from March 2024. In my view she was an unreliable member of the front-of-house team and her absences placed pressure on colleagues.\n\n13. At no point before her grievance did the claimant ask me for any adjustment to her rota or duties.\n\n14. I deny that I made the comment attributed to me in paragraph 9 of the claimant's particulars of claim."
+      },
+      {
+        "id": "doc-4",
+        "title": "Matter summary – Farrow v Castlebrook Hotels Ltd",
+        "folder": "30115-0001 / Matter overview",
+        "type": "memo",
+        "version": "v6",
+        "modified": "D-3 16:10",
+        "author": "p-rahman",
+        "body": "**Claim:** disability discrimination (failure to make reasonable adjustments; harassment).\n**Respondent's representatives:** Dunmore Pask LLP (Ellen Byrne).\n**Stage:** witness statements exchanged {{date:D-3}}. Final hearing listed for 4 days from {{date:D+28}} (in person, Manchester).\n**Next client contact:** meeting with Chidi {{date:D+3}} 10:00 to review respondent's evidence.\n**Client preferences:** see adjustments file note (doc-2)."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-okonjo", "title": "Tribunal hearing (another client) – Manchester ET", "start": "D+0 09:30", "end": "D+0 16:00", "location": "Manchester Employment Tribunal", "notes": "Lunch adjournment expected around {{chidiBreak}}." },
+      { "id": "cal-2", "owner": "p-okonjo", "title": "Leanne Farrow – review respondent's statements (30115-0001)", "start": "D+3 10:00", "end": "D+3 11:00", "location": "Teams", "notes": "Agreed adjustments apply." },
+      { "id": "cal-3", "owner": "p-okonjo", "title": "Final hearing – Farrow v Castlebrook Hotels Ltd (day 1 of 4)", "start": "D+28 10:00", "end": "D+28 16:00", "location": "Manchester Employment Tribunal", "notes": "In person." }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Prepare meeting pack for Leanne Farrow meeting", "due": "D+2", "owner": "p-rahman", "matter": "mt-7", "notes": "Respondent's three statements with claimant's comments column." },
+      { "id": "tk-2", "title": "Acknowledge Dunmore Pask exchange email", "due": "D-3", "owner": "p-rahman", "matter": "mt-7", "notes": "Done." }
+    ],
+    "matters": ["mt-7"],
+    "chat": [
+      { "from": "p-rahman", "at": "D+0 08:40", "text": "Morning! FYI I saw Leanne's late email. Chidi's in tribunal so I'll keep an eye on the Farrow inbox too." },
+      { "from": "p-rahman", "at": "D+0 08:41", "text": "Meeting pack for Thursday is nearly done." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "branching",
+      "title": "The {{callTime}} call",
+      "instructions": "Leanne rings your direct line. Read her email (e2), the adjustments note (doc-2) and the guidance (doc-1) before you start.",
+      "weight": 4,
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Leanne Farrow",
+          "text": "(Quietly, clearly upset) Is Chidi there? I need to speak to him. I've read what {{witnessName}} wrote and I just can't. I can't do the hearing.",
+          "choices": [
+            { "text": "\"Leanne, thank you for calling, and I'm sorry you've had such a hard weekend. Chidi is in a tribunal hearing today, but I'm here and I've got time. I'm going to listen and make sure Chidi knows what you tell me. Is that okay?\"", "next": "s2", "score": 2, "feedback": "You acknowledge her feelings, explain where Chidi is and the purpose of the call (an agreed adjustment), and set honest expectations about your role." },
+            { "text": "\"Chidi's in tribunal all day, can you call back tomorrow?\"", "next": "s2", "score": 0, "feedback": "Accurate, but it shuts her down at a moment of distress and ignores the agreed adjustments. She has a firm contact available: you." },
+            { "text": "\"Don't worry, those statements are always full of rubbish. The tribunal will see through it.\"", "next": "s2", "score": 0, "feedback": "Well meant, but this is a view on the evidence and the merits. It is not yours to give, and it may raise false expectations." }
+          ]
+        },
+        "s2": {
+          "speaker": "Leanne Farrow",
+          "text": "I've been thinking about it all night. I want to drop the claim. Can you just tell the tribunal I'm withdrawing? I don't want to see any of them again.",
+          "choices": [
+            { "text": "\"I can hear how much this has affected you. A decision about withdrawing is really important and Chidi needs to talk it through with you, so I won't send anything to the tribunal. I'll write down exactly what you've said and make sure he has it today. Would it help if he called you this afternoon?\"", "next": "s3", "score": 2, "feedback": "Correct. Withdrawal changes the course of the matter. You do not act on it or advise on it, you record her words, and you offer a prompt conversation with the fee earner." },
+            { "text": "\"Of course, I'll email the tribunal now and let them know.\"", "next": "end-acted", "score": 0, "feedback": "Never act on an instruction to withdraw. The fee earner must take it, after advising her on the consequences. Withdrawal brings the claim to an end and usually leads to it being dismissed, so she needs advice on the consequences first." },
+            { "text": "\"You really shouldn't withdraw, you've got a strong case.\"", "next": "s3", "score": 0, "feedback": "This is advice on the merits and on whether to withdraw. It is not your role, however supportive you mean it to be." }
+          ]
+        },
+        "s3": {
+          "speaker": "Leanne Farrow",
+          "text": "This afternoon... maybe. I'm just so tired. Some days lately I don't see the point of anything.",
+          "choices": [
+            { "text": "\"Thank you for telling me that, Leanne. I want to ask you directly: are you safe right now?\" (She says she is, and that Sam is at home with her.) \"I'm glad Sam is with you. If things feel worse, Samaritans are free on 116 123 day and night, and your GP or NHS 111 can help too. If you are ever in immediate danger, please call 999. I'll include those numbers in my email.\"", "next": "s4", "score": 2, "feedback": "You follow the firm's guidance: take it seriously, ask directly, signpost appropriately and plan to tell the fee earner immediately." },
+            { "text": "Move on quickly: \"Let's focus on the practical side. I'll get Chidi to call you.\"", "next": "s4", "score": 0, "feedback": "A remark like this must never be passed over. The guidance requires you to ask whether she is safe and give appropriate support details." },
+            { "text": "\"Lots of people feel like that before a hearing. You'll feel better once it's over.\"", "next": "s4", "score": 0, "feedback": "This minimises what she has said and does not check her safety." }
+          ]
+        },
+        "s4": {
+          "speaker": "Leanne Farrow",
+          "text": "Okay. Sorry for crying. Will Chidi be angry that I said I want to stop?",
+          "choices": [
+            { "text": "\"Not at all. It's his job to talk this through with you, and it's completely understandable after reading those statements. I'll let him know you'd like a call this afternoon, and I'll email you a short summary of what we've discussed within the hour. Is there anything else you need from me today?\"", "next": "end-good", "score": 2, "feedback": "Warm, accurate and specific. You commit to what you can deliver (the summary and passing on the request) without promising the outcome." },
+            { "text": "\"I'm sure he'll persuade you to carry on.\"", "next": "end-good", "score": 1, "feedback": "Kind, but it predicts the fee earner's advice and could feel like pressure. Keep to what you can promise." }
+          ]
+        },
+        "end-good": { "text": "Leanne says she feels a bit calmer and thanks you. You now need to record the call, follow up in writing and get the key points to Chidi.", "end": true },
+        "end-acted": { "text": "You have committed to act on an instruction that only the fee earner should take, without Leanne having had advice on the consequences. Stop and tell Chidi and Imran straight away. Do not send anything to the tribunal.", "end": true }
+      },
+      "rubric": "Scored on each choice (0–2). Full marks require: acknowledging her distress and explaining your role; refusing to act on or advise about withdrawal while recording her words; responding directly and appropriately to the remark about not seeing the point, following the firm's guidance; closing with specific, deliverable next steps.",
+      "modelAnswer": "Acknowledge, explain Chidi's availability and your role, and listen. Do not act on the withdrawal request or comment on the merits: record her exact words and offer a same-day call with Chidi. Take the remark about 'not seeing the point' seriously. Ask whether she is safe, signpost Samaritans (116 123), her GP or NHS 111, and 999 in an emergency, and tell the fee earner immediately. Close by confirming the email summary and the call request."
+    },
+    {
+      "id": "t2",
+      "kind": "select",
+      "title": "What goes in the attendance note",
+      "instructions": "Select **all** the items that should appear in your attendance note of the call on matter 30115-0001.",
+      "weight": 2,
+      "options": [
+        { "id": "o1", "text": "Date, time ({{callTime}}), duration, and who called whom.", "correct": true, "why": "Basic facts every attendance note needs." },
+        { "id": "o2", "text": "Leanne's words about withdrawing, recorded as closely as possible: \"I want to drop the claim. Can you just tell the tribunal I'm withdrawing?\"", "correct": true, "why": "An instruction that would change the matter must be recorded accurately so the fee earner can address it." },
+        { "id": "o3", "text": "That you told her you would not contact the tribunal and that Chidi would discuss it with her.", "correct": true, "why": "Records what you said and shows you did not act on the instruction." },
+        { "id": "o4", "text": "Her remark that some days she does not see the point of anything, that you asked if she was safe, her answer, and the support details you gave.", "correct": true, "why": "This is significant welfare information and the firm's guidance requires it to be recorded and escalated." },
+        { "id": "o5", "text": "Your view that {{witnessName}}'s statement is probably untrue.", "correct": false, "why": "Opinions on the evidence do not belong in a support colleague's attendance note." },
+        { "id": "o6", "text": "\"Client very emotional and difficult to deal with.\"", "correct": false, "why": "A judgement about the client, not a fact. Notes can be disclosed to the client and must be professional." },
+        { "id": "o7", "text": "Agreed next steps: summary email within the hour; Chidi asked to call her this afternoon.", "correct": true, "why": "Next steps show what was promised and allow follow-up." },
+        { "id": "o8", "text": "A note that Leanne's partner Sam was at home with her.", "correct": true, "why": "Relevant to the welfare check and the safety answer she gave." }
+      ],
+      "rubric": "Select = (correct picks − wrong picks) ÷ 6 correct options, floored at 0. Good notes record facts, key words, what you said and next steps. They exclude opinions about the evidence or the client.",
+      "modelAnswer": "Include o1, o2, o3, o4, o7 and o8. Exclude your view of the witness (o5) and any subjective description of the client (o6)."
+    },
+    {
+      "id": "t3",
+      "kind": "compose",
+      "title": "The follow-up email to Leanne",
+      "instructions": "Build the short email summary that Leanne's adjustments require (doc-2). It goes from you, copied to Chidi.",
+      "weight": 3,
+      "to": "Leanne Farrow <leanne.farrow@mailbox.example>; cc Chidi Okonjo",
+      "parts": [
+        {
+          "label": "Subject",
+          "multi": false,
+          "options": [
+            { "text": "Our call this morning – Farrow v Castlebrook Hotels Ltd [30115-0001]", "correct": true, "why": "Clear, calm and includes the matter reference." },
+            { "text": "URGENT: your instruction to withdraw", "correct": false, "why": "Alarming, and wrongly treats her words as an instruction the firm has accepted." },
+            { "text": "Witness statements", "correct": false, "why": "Vague, and leads with the subject that upset her." }
+          ]
+        },
+        {
+          "label": "Opening",
+          "multi": false,
+          "options": [
+            { "text": "Dear Leanne, thank you for calling me this morning. As agreed, here is a short summary of our conversation.", "correct": true, "why": "Warm, and makes the purpose clear straight away, as her adjustments ask." },
+            { "text": "Dear Ms Farrow, I refer to your telephone call of today's date.", "correct": false, "why": "Too formal for a client the firm writes to by first name, and cold in the circumstances." },
+            { "text": "Hi Leanne, sorry you're having such a terrible time with this awful case!", "correct": false, "why": "Over-familiar, and it characterises the case." }
+          ]
+        },
+        {
+          "label": "Key content",
+          "multi": true,
+          "options": [
+            { "text": "You told me that reading the respondent's statements has been very upsetting and that you are thinking about withdrawing your claim. I have not contacted the tribunal, and nothing will happen to your claim without you first speaking to Chidi.", "correct": true, "why": "Accurately reflects what she said and reassures her that nothing has been done." },
+            { "text": "I have passed your message to Chidi today and asked him to call you this afternoon. If this afternoon no longer suits you, just reply and let me know a better time.", "correct": true, "why": "Specific next step, with control left to her." },
+            { "text": "Chidi's meeting with you on {{date:D+3}} at 10:00 is still in the diary, where he planned to go through the statements with you.", "correct": true, "why": "Reminds her of the plan already in place." },
+            { "text": "If you are finding things hard, Samaritans are available free on 116 123 at any time, and your GP or NHS 111 can also help. In an emergency, please call 999.", "correct": true, "why": "Puts in writing the support details you gave, as you promised." },
+            { "text": "Please don't worry: tribunals often disbelieve respondents' managers.", "correct": false, "why": "A view on the evidence and the likely outcome. Not for support staff." },
+            { "text": "Please confirm in writing by return whether you wish to withdraw so that we can notify the tribunal.", "correct": false, "why": "Pressures her to decide before she has had advice, and invites an instruction the fee earner should take." }
+          ]
+        },
+        {
+          "label": "Close",
+          "multi": false,
+          "options": [
+            { "text": "With best wishes,\n[Your name]\nLegal Assistant, Tallis Okonjo Employment LLP\n(cc Chidi Okonjo)", "correct": true, "why": "Warm, professional, and shows Chidi is copied." },
+            { "text": "Regards", "correct": false, "why": "Too curt, and gives no name, role or contact details." }
+          ]
+        }
+      ],
+      "rubric": "Single-choice parts score 1 if correct. Key content (multi) scores (correct picks − wrong picks) ÷ 4. A strong email is calm, accurate and specific; confirms nothing has been sent to the tribunal; repeats support details; avoids any view on the merits; and does not press her for a decision.",
+      "modelAnswer": "Subject with matter reference; warm opening stating purpose; the four correct content points (what she said and that nothing has been done; Chidi to call this afternoon; Thursday meeting; support numbers); professional sign-off showing Chidi copied."
+    },
+    {
+      "id": "t4",
+      "kind": "choose",
+      "title": "Getting it to Chidi",
+      "instructions": "Chidi is in a hearing until about {{chidiBreak}} (e3). How do you make sure he has what he needs?",
+      "weight": 3,
+      "options": [
+        { "id": "o1", "text": "Straight after the call, send Chidi a short message marked urgent for his break, covering three points: the welfare remark and your safety check, the withdrawal request (nothing sent to the tribunal), and her request for a call this afternoon. Tell Imran too. If you get no response from Chidi by about {{chidiBreak}}, speak to Julian Carver (COLP) about the welfare point.", "correct": true, "why": "The welfare remark requires immediate escalation under the guidance. A concise message reaches Chidi at the first chance, and you have a fallback if he cannot respond." },
+        { "id": "o2", "text": "Save the attendance note to the file. Chidi will read it when he next reviews the matter.", "correct": false, "why": "Too slow. The guidance requires the welfare point to be escalated immediately, and a withdrawal instruction must reach the fee earner the same day." },
+        { "id": "o3", "text": "Ask the tribunal clerk to pass a note to Chidi in the hearing room.", "correct": false, "why": "Disproportionate and it risks disclosing client information to a third party. A message for his break, with an internal fallback, is enough." },
+        { "id": "o4", "text": "Forward Leanne's late-night email and your attendance note to Dunmore Pask so they know the claimant may withdraw.", "correct": false, "why": "A serious breach of confidentiality, and against her interests. Nothing goes to the other side without the fee earner's instructions." }
+      ],
+      "rubric": "Full marks for prompt, concise escalation to the fee earner with the welfare point first, informing the paralegal, and a COLP fallback. No marks for delay, disproportionate interruption or any disclosure outside the firm.",
+      "modelAnswer": "Send Chidi an urgent, concise message for his break that leads with the welfare remark. Then give the withdrawal request (nothing sent to the tribunal) and the call request. Copy Imran in. Escalate to the COLP if Chidi cannot be reached."
+    }
+  ],
+  "debrief": "A distressed client needs three things from a legal assistant: to be heard, to be kept safe, and to have their words reach the right person quickly and accurately.\n\nLeanne said two things that needed careful handling. First, **\"I want to drop the claim\"** is an instruction that would change the course of her case. Only the fee earner can take it, after explaining the consequences. You should neither act on it nor argue her out of it. Record her words, reassure her that nothing has been sent, and offer a prompt call with Chidi.\n\nSecond, **\"Some days I don't see the point of anything\"** must never be passed over. The firm's guidance tells you to ask directly whether she is safe, give support details (Samaritans 116 123, GP or NHS 111, 999 in an emergency) and tell the fee earner immediately. You are not a counsellor, but you can make sure she is not left alone with it.\n\nThroughout, stay out of the merits. Comforting phrases such as \"the tribunal will see through it\" feel kind but are a view on the evidence. Follow the agreed adjustments: explain the purpose of the call, give her time and send the written summary you promised.\n\nFinally, escalate in proportion. A concise, urgent message for Chidi's break, with Imran informed and the COLP as a fallback, is professional. Interrupting a hearing, or saying anything to the other side, is not."
+}

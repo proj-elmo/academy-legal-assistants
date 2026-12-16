@@ -1,0 +1,167 @@
+{
+  "id": "m17-l06",
+  "module": "m17",
+  "number": 6,
+  "title": "Microsoft Teams and SharePoint: collaborating and sharing safely",
+  "summary": "Choosing between chats and channel posts, running and recording meetings responsibly, and managing SharePoint libraries, permissions, versions and external sharing.",
+  "estimatedMinutes": 26,
+  "competency": "infosec",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Team and channel", "definition": "A team is a group of people with a shared workspace; channels are topic areas within it, such as one per matter or workstream." },
+    { "term": "Guest", "definition": "Someone outside the organisation who has been added to a team, giving them access to its channels and files." },
+    { "term": "Document library", "definition": "A SharePoint area for storing files with columns, versions and permissions." },
+    { "term": "Permission inheritance", "definition": "The default whereby folders and files take the permissions of the site or library above them, unless that inheritance is broken." },
+    { "term": "Sharing link", "definition": "A link that gives access to a file or folder, scoped to anyone, people in the organisation, or specific people, depending on what the firm allows." }
+  ],
+  "sources": ["ms-teams-recording", "ms-teams-recording-storage", "ms-sharepoint-versioning", "ncsc-small-business-guide", "sra-code-solicitors"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Teams and SharePoint are closely connected. Every team in Teams has a SharePoint site behind it, and the Files area of each standard channel is a folder in that site's document library. Understanding this connection explains where your files really live, who can see them and how to recover an earlier version. Some firms use Teams mainly for chat and meetings and keep all matter documents in a DMS; others run matters in Teams channels backed by SharePoint. Either way, the risks are the same: information shared with the wrong audience, and records scattered where nobody can find them."
+    },
+    {
+      "type": "text",
+      "md": "### Chats versus channel posts\n\nA **chat** is a conversation between named people: one-to-one or a group. A **channel post** is a message in a team's channel, visible to everyone with access to that channel, and threaded so replies stay together. Use chat for quick, personal coordination ('Are you free to proof this at 3?'). Use the matter or team channel for anything the wider team needs to see or find later ('Client has confirmed the completion date is 27 March'), and remember that important matter information also belongs on the matter record.\n\nThe file storage differs too. A file you share in a **channel** is stored in the team's SharePoint site, where channel members can access it. A file you share in a **chat** is stored in your own OneDrive and shared with the people in that chat. If you leave the firm, files in your OneDrive may eventually be removed, so a chat is a poor home for matter documents.\n\nChannels come in types. **Standard** channels are open to every member of the team. **Private** channels are limited to a subset of members and have their own separate storage. **Shared** channels can include people from other teams or, where allowed, other organisations. Firms often create a private channel for sensitive workstreams within a wider team."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Check who is in the team",
+      "md": "Teams can include **guests**: clients, counsel or experts from outside the firm. Before posting in a channel, glance at the membership. A comment such as 'the client is being difficult about fees' posted in a channel that includes the client's in-house lawyer is a serious, avoidable mistake."
+    },
+    {
+      "type": "text",
+      "md": "### Meetings and recordings\n\nTeams meetings combine video, chat, screen sharing and, where enabled, recording and transcription. Practical habits: use the lobby so external attendees are admitted deliberately, check what is on your screen before sharing it (close other clients' emails), and remember that the meeting chat persists afterwards and may be visible to all invitees.\n\n**Recording** needs particular care. When someone starts recording, Teams notifies participants, but notification is not the same as agreement. Microsoft itself notes that you may need everyone's permission before you record them, and a recording of a client meeting contains personal data that the firm must handle lawfully, store securely and keep only as long as necessary. Whether to record a meeting with a client or another party is a decision for the fee earner in line with firm policy, and the reason and agreement should be clear before anyone presses record.\n\nKnow where recordings go. Microsoft documents that recordings of **channel** meetings are saved to the channel's SharePoint site, while recordings of other meetings are saved to the OneDrive of the person who started the recording. Organisations can set recordings to expire automatically, so a recording that matters to the file must be dealt with according to firm policy, not left to chance."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m17-a07",
+        "kind": "branching",
+        "title": "The meeting that someone wants to record",
+        "instructions": "You are supporting solicitor Farah Qureshi at a Teams meeting with a client, Mr Gareth Lloyd, about his employment dispute. Choose how to respond at each point.",
+        "competency": "infosec",
+        "start": "s1",
+        "nodes": {
+          "s1": {
+            "speaker": "Farah (chat message to you before the meeting)",
+            "text": "Mr Lloyd has joined the lobby. Can you let him in? I'll be two minutes late. Also, his brother is in the lobby too.",
+            "choices": [
+              { "text": "Admit Mr Lloyd, message Farah that his brother is also waiting, and leave the brother in the lobby until Farah confirms.", "next": "s2", "score": 2, "feedback": "Good. Whether a third party may attend a confidential client meeting is for the fee earner to decide with the client." },
+              { "text": "Admit both, as they arrived together.", "next": "s2b", "score": 0, "feedback": "A third party in a privileged, confidential meeting may affect confidentiality and privilege. The fee earner must decide." }
+            ]
+          },
+          "s2b": {
+            "speaker": "Farah (joining)",
+            "text": "Oh, I see there are two people here. Let's pause; I need to speak to Mr Lloyd alone first.",
+            "choices": [
+              { "text": "Apologise to Farah afterwards and note to check with the fee earner before admitting unexpected attendees in future.", "next": "s2", "score": 1, "feedback": "Owning the error is right. The habit to build is checking before admitting anyone unexpected." },
+              { "text": "Say nothing; it worked out.", "next": "s2", "score": 0, "feedback": "Near-misses are learning opportunities. Acknowledge them." }
+            ]
+          },
+          "s2": {
+            "speaker": "Mr Lloyd",
+            "text": "Before we start, I'd like to record this on Teams so I can listen back later. Can you hit record?",
+            "choices": [
+              { "text": "Say: 'Let me check with Farah, as the firm has a policy on recording meetings.' Then wait for Farah.", "next": "s3", "score": 2, "feedback": "Recording is a decision for the fee earner under firm policy. Deferring politely is the right move." },
+              { "text": "Start the recording; Teams will notify everyone anyway.", "next": "s3b", "score": 0, "feedback": "A notification is not consent or authority. Recording creates a stored file of personal data that the firm must manage." }
+            ]
+          },
+          "s3b": {
+            "speaker": "Farah",
+            "text": "I see we're recording. Who started that? We need to agree this first.",
+            "choices": [
+              { "text": "Stop the recording, explain, and tell Farah where the file will have been saved so she can decide what to do with it.", "next": "end-mixed", "score": 1, "feedback": "Correcting it quickly and helping Farah deal with the file limits the damage." },
+              { "text": "Leave it running to avoid awkwardness.", "next": "end-poor", "score": 0, "feedback": "The recording continues without proper agreement; the fee earner has asked to stop." }
+            ]
+          },
+          "s3": {
+            "speaker": "Farah",
+            "text": "Thanks. Mr Lloyd, we'd prefer not to record, but we'll send you a written summary of today's advice. Is that OK?",
+            "choices": [
+              { "text": "Take a careful note of actions agreed so Farah can prepare the summary, and file it to the matter.", "next": "end-good", "score": 2, "feedback": "Supporting the fee earner's decision with an accurate attendance note is exactly your role." },
+              { "text": "Start a private recording on your phone in case the summary is needed.", "next": "end-poor", "score": 0, "feedback": "A secret recording on a personal device breaches the agreed approach and firm security." }
+            ]
+          },
+          "end-good": { "text": "The meeting proceeds confidentially, the client receives a written summary and the matter file holds an accurate note.", "end": true },
+          "end-mixed": { "text": "The recording is stopped and the fee earner manages the file, but the client relationship and the firm's process were strained.", "end": true },
+          "end-poor": { "text": "A recording now exists without proper agreement or control. This must be reported to the fee earner and the firm's data protection lead.", "end": true }
+        }
+      }
+    },
+    {
+      "type": "text",
+      "md": "### SharePoint libraries, permissions and versions\n\nA SharePoint **site** holds one or more **document libraries**. Libraries can have columns (metadata such as matter number or document status), views that filter and sort, and folders. **Permissions** are usually set at site level through groups: owners (full control and manage access), members (edit) and visitors (read). Folders and files inherit these permissions unless someone breaks inheritance to give a folder its own unique permissions. Unique permissions are useful for a restricted folder, but many of them quickly become impossible to audit; firms usually prefer a separate site or private channel for restricted material.\n\n**Versioning** is switched on by default for new libraries in Microsoft 365, and Microsoft documents that new libraries keep up to 500 major versions of each file by default (your organisation may set a different limit). Version history lets an authorised user see who saved each version, open an earlier one and restore it. Restoring does not delete later versions; it makes the restored content the newest version. This is a lifesaver when a document is overwritten, but it is not a substitute for saving deliberately and naming documents properly."
+    },
+    {
+      "type": "diagram",
+      "id": "m17-g04",
+      "kind": "matrix",
+      "title": "Choosing how to share",
+      "caption": "Match the sharing method to the audience and the sensitivity of the material, within your firm's policy. Select a quadrant for detail.",
+      "axes": { "x": ["Internal people only", "Includes external people"], "y": ["Lower sensitivity", "Higher sensitivity"] },
+      "nodes": [
+        { "id": "n1", "group": "q1", "label": "Restricted internal space", "detail": "Sensitive matter material for a limited internal group: a restricted DMS workspace, private channel or separate site. Avoid scattering unique permissions on folders." },
+        { "id": "n2", "group": "q2", "label": "Secure portal, approved", "detail": "Confidential material for clients or other parties: the client portal or a specific-people link, with encryption or expiry where available, and only with the fee earner's approval." },
+        { "id": "n3", "group": "q3", "label": "Team channel or library", "detail": "Routine internal information, such as team procedures or know-how, shared in the relevant channel or library with normal team permissions." },
+        { "id": "n4", "group": "q4", "label": "Specific-people link", "detail": "Non-confidential material for named external people, shared with a link limited to those people. Never an 'anyone with the link' link for client material." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### External sharing risks\n\nSharePoint and OneDrive can create links with different scopes, depending on what the organisation allows: **anyone with the link** (no sign-in needed, so the link works for whoever has it, including if it is forwarded), **people in your organisation**, **people with existing access**, and **specific people** (only named recipients, who must verify their identity). Many firms disable 'anyone' links entirely. The safest choice for external sharing is almost always a specific-people link, with view-only access unless editing is needed, and an expiry date if available.\n\nOther risks to watch: sharing a whole folder when one file was needed; leaving external access in place after a matter closes; and guests in a team seeing channels and files beyond what they need. Periodically reviewing who has access ('Manage access') is good hygiene, and on matter closure access for external parties should be removed in line with firm procedure."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: sharing a draft with counsel",
+      "scenario": "Legal assistant Yusuf Rahman is asked by associate Chloe Brennan to share a 300-page draft witness bundle, held in a SharePoint library, with counsel's clerk so counsel can review it before a conference.",
+      "steps": [
+        { "label": "Step 1", "md": "Yusuf checks the firm's external sharing procedure: for litigation material it requires a specific-people link, view-only, with an expiry date, approved by the fee earner." },
+        { "label": "Step 2", "md": "He confirms the exact recipient address with Chloe, as counsel's clerk has a chambers address that differs from the one stored on an old matter." },
+        { "label": "Step 3", "md": "He shares the single bundle file, not the whole litigation folder, using a specific-people link with view-only access and a 30-day expiry." },
+        { "label": "Step 4", "md": "He records on the matter what was shared, with whom and when, and diarises removing access after the conference." }
+      ],
+      "takeaway": "Share the minimum, with the narrowest link, for the shortest time, with fee-earner approval and a record on the file."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m17-l06-c1",
+        "competency": "infosec",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A colleague shares a draft settlement agreement in a one-to-one Teams chat with you. Where is the file stored?",
+        "options": [
+          { "id": "a", "text": "In the team's SharePoint site, available to the whole team." },
+          { "id": "b", "text": "In the sender's OneDrive, shared with the people in the chat." },
+          { "id": "c", "text": "In the firm's DMS matter workspace automatically." },
+          { "id": "d", "text": "Only inside the chat message; it is not stored anywhere else." }
+        ],
+        "answer": ["b"],
+        "explanation": "Files shared in chats are stored in the sender's OneDrive and shared with chat participants. Channel files go to the team's SharePoint site. Neither is automatically filed to the DMS, so the document should be saved to the matter properly."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to escalate",
+      "md": "Report immediately to your supervisor (and IT or the data protection lead, per firm policy) if you discover an 'anyone' link to client material, a guest who should not be in a team, or a file shared with the wrong person. Do not simply delete the evidence: the firm may need to know what was accessed."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m17-f019", "m17-f020"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Every team has a SharePoint site; channel files live there, while chat files live in the sender's OneDrive.",
+        "Use chat for quick coordination and channels for information the team needs; the matter record remains the authority.",
+        "Check team membership for guests before posting.",
+        "Recording a meeting is a fee-earner decision under firm policy; notification is not consent, and recordings are personal data stored in SharePoint or OneDrive.",
+        "SharePoint permissions are inherited by default; versioning lets you restore earlier versions.",
+        "For external sharing, prefer specific-people, view-only, time-limited links with fee-earner approval, and remove access when it is no longer needed."
+      ]
+    }
+  ]
+}

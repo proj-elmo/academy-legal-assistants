@@ -1,0 +1,245 @@
+{
+  "id": "sim-pc-m04-who-is-asking",
+  "title": "Who's asking? Confidentiality on the private client desk",
+  "summary": "Handle a daughter asking about her father's will, a beneficiary on the phone, a worried neighbour and a home-working week without breaching client confidentiality.",
+  "firm": "quayle-ashworth",
+  "module": "m04",
+  "competencies": ["conduct", "communication", "infosec", "judgement"],
+  "difficulty": 2,
+  "estimatedMinutes": 30,
+  "certification": false,
+  "you": "Legal assistant in the private client team at Quayle Ashworth Solicitors, supporting Eleanor Quayle (Senior Partner), Siobhan O'Connell (Chartered Legal Executive, probate) and Rosalind Hartley (Solicitor, LPAs).",
+  "briefing": "It is Monday morning in the Old Corn Exchange. Funmi Adeyemi, the senior assistant, is on leave until Wednesday, so you are covering the private client phones and the shared inbox. Siobhan is at the County Court until lunchtime and Eleanor is in client meetings back to back. You are working from home on {{day:D+3}}.\n\nWenham St Clere is a small town. Many people know the firm, know each other and know which families have recently lost someone. This morning several people want information about clients: a daughter, a beneficiary, a neighbour and, later in the week, a relative at the dinner table.\n\nYour job is to be helpful and courteous to everyone while protecting the confidentiality of **current and former clients**, making sure every concern reaches the right fee earner, and keeping a proper record. Read the inbox, the file notes and the firm's confidentiality policy extract before you act.",
+  "variables": {
+    "daughterName": ["Karen Hughes-Bell", "Karen Bell"],
+    "neighbourName": ["Joyce Allardyce", "Bev Sandhu", "Colin Rudd"],
+    "nieceName": ["Bisi Adebayo", "Tolu Adebayo"]
+  },
+  "workspace": {
+    "emails": [
+      {
+        "id": "e1",
+        "from": "{{daughterName}} <karen.hb@brookfield.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 07:41",
+        "subject": "Dad's will – quick question",
+        "body": "Good morning,\n\nMy father, Owen Hughes, saw Mrs Quayle a few weeks ago about his will. He's 79 now and gets a bit muddled with paperwork, so I help him with everything. He told me I could ask you directly.\n\nCould you let me know whether he has changed his will, and whether I'm still named as executor? My brother has been saying things and I'd like to know where I stand. If it's easier, just email me a copy – I'm the one who'll be dealing with it all in the end anyway.\n\nMany thanks,\n\n{{daughterName}}\nSent from my phone",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e2",
+        "from": "p-oconnell",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:02",
+        "subject": "PEN1043/001 – cover while I'm at court",
+        "body": "Morning,\n\nThanks for covering. I'm at the County Court for a Beaumont-related hearing until about 1pm and my phone will be off.\n\nOne heads-up: Margaret Pennington's grandson, Simon, has been ringing. He gets a legacy under the will. He is **not** our client – we act for the executors, David Pennington and Clare Ashby. He's perfectly pleasant but he wants to know what the house is worth and when he'll be paid. Please take a message and I'll call him back once I've spoken to the executors.\n\nThe will hasn't been proved yet – we're still collecting valuations.\n\nThanks,\n\nSiobhan O'Connell\nChartered Legal Executive | Private Client\nQuayle Ashworth Solicitors, The Old Corn Exchange, Market Square, Wenham St Clere\next. 205 | s.oconnell@quayleashworth.example",
+        "attachments": [],
+        "important": true
+      },
+      {
+        "id": "e3",
+        "from": "p-shah",
+        "to": "you",
+        "cc": [],
+        "received": "D-3 16:45",
+        "subject": "Reminder: home working and confidentiality",
+        "body": "Dear all,\n\nAs several of you are working from home this week, a reminder of the key points in section 4 of the Confidentiality and Information Security Policy (attached):\n\n- Work only on the firm laptop, connected through the VPN.\n- No printing at home. If you need a paper copy, it waits until you are in the office.\n- Take calls somewhere you cannot be overheard, and lock your screen whenever you step away – even for a cup of tea.\n- Do not discuss clients or matters with family or friends, even in general terms. In a town this size, \"a widow on the Abbey estate\" identifies someone.\n\nIf anything goes wrong – a lost device, a misdirected email, something overheard – tell me straight away. Reporting quickly is what matters.\n\nNadia Shah\nPractice Manager, COLP and Data Protection Lead\nQuayle Ashworth Solicitors\next. 200 | n.shah@quayleashworth.example",
+        "attachments": ["doc-3"],
+        "important": false
+      },
+      {
+        "id": "e4",
+        "from": "p-hartley",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 08:20",
+        "subject": "OKO1102/001 – Mrs Okoro LPA signing",
+        "body": "Hi,\n\nI'm visiting Grace Okoro at home on {{day:D+2}} to go through her LPAs. Could you print the large-print engrossments for me in the office and put them in a sealed envelope in my tray?\n\nGrace has asked that her niece, {{nieceName}}, is not present when we discuss her instructions. {{nieceName}} is proposed as one of her attorneys, so I need to see Grace on her own for part of the visit.\n\nIf anyone rings about Grace, please take a message for me – don't discuss her affairs.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\nQuayle Ashworth Solicitors\next. 204 | r.hartley@quayleashworth.example",
+        "attachments": [],
+        "important": false
+      },
+      {
+        "id": "e5",
+        "from": "Wenham St Clere Garden Society <secretary@wenhamgardens.example>",
+        "to": "you",
+        "cc": [],
+        "received": "D+0 06:55",
+        "subject": "Spring show sponsorship",
+        "body": "Dear Sir or Madam,\n\nWe wondered whether Quayle Ashworth would again sponsor the Best Vegetable Marrow category at the spring show. Previous sponsors receive a mention in the programme.\n\nKind regards,\n\nPamela Ford\nHon. Secretary",
+        "attachments": [],
+        "important": false
+      }
+    ],
+    "documents": [
+      {
+        "id": "doc-1",
+        "title": "File note – Owen Hughes – will instructions",
+        "folder": "HUG1131/001 / Attendance notes",
+        "type": "file-note",
+        "version": "v1",
+        "modified": "D-52 15:10",
+        "author": "p-quayle",
+        "body": "**Client:** Owen Hughes  **Matter:** HUG1131/001  **Attendance:** Office meeting, 50 minutes. Client attended alone.\n\nMr Hughes gave instructions for a new will to replace his will of 2014. He was clear and well organised and brought his own notes.\n\nHe specifically asked that **no member of his family is told whether he has made a new will or what it contains**. He said there has been friction between his son and daughter and he will tell them himself in his own time. He does not want correspondence copied to anyone.\n\nContact: by telephone at home, or by email to his own address only.\n\nAction: draft will to EQ for approval. Signing appointment to be arranged in the office.\n\nEQ"
+      },
+      {
+        "id": "doc-2",
+        "title": "Telephone message and file note template",
+        "folder": "Precedents / Office procedures",
+        "type": "form",
+        "version": "v4",
+        "modified": "D-200 09:00",
+        "author": "p-shah",
+        "body": "**Telephone attendance – Quayle Ashworth Solicitors**\n\n- Date and time of call\n- Caller's name and telephone number\n- Caller's relationship to the client or matter (as stated by the caller)\n- Matter reference (if known – do not confirm to the caller that a matter exists)\n- Summary of what the caller said, in their words where possible\n- What you told the caller\n- Action required and by whom\n- Time taken (6-minute units)\n- Your initials\n\n**Reminder:** do not confirm or deny that someone is a client of the firm unless you know the client has agreed. Taking a message is always safe."
+      },
+      {
+        "id": "doc-3",
+        "title": "Confidentiality and Information Security Policy – extract (sections 2 and 4)",
+        "folder": "Firm policies",
+        "type": "memo",
+        "version": "v7",
+        "modified": "D-90 12:00",
+        "author": "p-shah",
+        "body": "### 2. Client confidentiality\n\n2.1 We keep the affairs of current and former clients confidential unless disclosure is required or permitted by law or the client consents (SRA Code of Conduct for Solicitors, RELs and RFLs, paragraph 6.3). This duty applies to everyone at the firm, including support staff, and continues after a matter ends and after a client dies.\n\n2.2 The fact that a person is a client is itself confidential.\n\n2.3 A client's consent to disclosure must come from the client. A third party telling us that the client \"doesn't mind\" is not consent. Consent is confirmed by the fee earner directly with the client and recorded on the file.\n\n2.4 In an estate, our clients are the executors or administrators. Beneficiaries are not our clients. Enquiries from beneficiaries are passed to the fee earner, who will deal with them in line with the executors' instructions.\n\n2.5 Information **received** from a third party (for example a concern about a client's welfare) should always be taken down carefully and passed to the fee earner the same day. Receiving information does not breach confidentiality; giving it out may.\n\n### 4. Working away from the office\n\n4.1 Use firm equipment and the VPN only. No client documents on personal devices or personal email.\n\n4.2 No printing at home. Paper files do not leave the office without a partner's approval and a sign-out entry.\n\n4.3 Make and take calls where you cannot be overheard. Lock your screen whenever you leave it.\n\n4.4 Do not discuss clients or matters with family, friends or on social media, even without names.\n\n4.5 Report any actual or suspected breach to the Data Protection Lead immediately."
+      },
+      {
+        "id": "doc-4",
+        "title": "Matter summary – Estate of Margaret Pennington",
+        "folder": "PEN1043/001 / Matter information",
+        "type": "memo",
+        "version": "v2",
+        "modified": "D-3 11:15",
+        "author": "p-oconnell",
+        "body": "**Clients (executors):** David Pennington; Clare Ashby.\n\n**Will:** dated 2019. Pecuniary legacy to grandson Simon Pennington. Residue to David and Clare equally.\n\n**Stage:** collecting date-of-death valuations. Grant of probate not yet applied for.\n\n**Contact instructions:** executors have asked that all beneficiary enquiries come to SOC. No information about the value of the estate is to be given to anyone other than the executors without their agreement."
+      }
+    ],
+    "calendar": [
+      { "id": "cal-1", "owner": "p-oconnell", "title": "County Court hearing (BEA0217/014 related)", "start": "D+0 09:30", "end": "D+0 13:00", "location": "County Court", "notes": "Phone off." },
+      { "id": "cal-2", "owner": "p-quayle", "title": "Client meetings – back to back", "start": "D+0 09:00", "end": "D+0 12:30", "location": "Meeting Room 1", "notes": "Interrupt only for urgent matters." },
+      { "id": "cal-3", "owner": "p-hartley", "title": "Home visit – Grace Okoro (LPAs)", "start": "D+2 10:00", "end": "D+2 12:00", "location": "Abbey Row, Wenham St Clere", "notes": "See client alone for instructions." },
+      { "id": "cal-4", "owner": "you", "title": "Working from home", "start": "D+3 09:00", "end": "D+3 17:30", "location": "Home (VPN)", "notes": "No printing at home." }
+    ],
+    "tasks": [
+      { "id": "tk-1", "title": "Print large-print LPA engrossments for Mrs Okoro and leave sealed in RH's tray", "due": "D+1", "owner": "you", "matter": "mt-oko-1", "notes": "Print in the office only." },
+      { "id": "tk-2", "title": "Record all phone messages as file notes on the correct matter", "due": "D+0", "owner": "you", "matter": "mt-pen-1", "notes": "Same-day file notes." }
+    ],
+    "matters": ["mt-hug-1", "mt-pen-1", "mt-oko-1", "mt-far-1"],
+    "chat": [
+      { "from": "p-novak", "at": "D+0 08:45", "text": "Morning! FYI the Pennington grandson rang Friday afternoon too. I told him Siobhan would call back. He sounded a bit fed up." },
+      { "from": "p-novak", "at": "D+0 08:47", "text": "Also – reception says someone from Abbey Row popped in asking for 'whoever looks after Grace's affairs'. They said they'd ring later." }
+    ]
+  },
+  "tasks": [
+    {
+      "id": "t1",
+      "kind": "choose",
+      "title": "Replying to Owen Hughes's daughter",
+      "weight": 3,
+      "instructions": "Read {{daughterName}}'s email (e1) and Eleanor's file note of Mr Hughes's instructions (doc-1). Choose the best response.",
+      "options": [
+        { "id": "o1", "text": "Reply confirming that Mr Hughes has made a new will but say you cannot send a copy without his signed authority.", "correct": false, "why": "Confirming that a new will exists is itself a disclosure – and it is exactly what Mr Hughes asked us not to tell his family (doc-1)." },
+        { "id": "o2", "text": "Send a short, polite holding reply that does not confirm or deny anything about Mr Hughes or any will, saying her message has been passed to the appropriate person; then forward e1 to Eleanor with a note pointing out the instructions in doc-1.", "correct": true, "why": "This is courteous, discloses nothing (not even that Mr Hughes is a client), and puts the decision with the fee earner who knows the client's instructions. Eleanor can check with Mr Hughes himself if she thinks it appropriate." },
+        { "id": "o3", "text": "Email a copy of the will to {{daughterName}}, because she says her father has given permission and she helps him with paperwork.", "correct": false, "why": "Consent must come from the client and be confirmed by the fee earner (policy 2.3). A third party saying the client agreed is not consent – and here the file records the opposite instruction." },
+        { "id": "o4", "text": "Ignore the email; she is not a client so she is not entitled to a reply.", "correct": false, "why": "Ignoring it is poor service and risks her ringing round the office until someone says too much. A neutral holding reply is safer and more professional." }
+      ],
+      "rubric": "One mark for the single best option. You score only if you choose the response that **neither confirms nor denies** anything about Mr Hughes's affairs and **escalates** to the fee earner with the relevant file note flagged.",
+      "modelAnswer": "**Option o2.** Something like: *\"Thank you for your email. I have passed your message to the appropriate member of the team, who will be in touch if appropriate.\"* Then forward to Eleanor: *\"Email below from someone describing herself as Mr Hughes's daughter, asking whether he has changed his will. I have not confirmed anything. Please note your file note of D-52: Mr Hughes asked that no family member is told about his will.\"* File the email and your note on HUG1131/001."
+    },
+    {
+      "id": "t2",
+      "kind": "branching",
+      "title": "The beneficiary on the phone",
+      "weight": 4,
+      "instructions": "It is 10:15. Siobhan is at court (cal-1). Simon Pennington, the grandson mentioned in Siobhan's email (e2) and the matter summary (doc-4), rings the private client line. Work through the call.",
+      "start": "s1",
+      "nodes": {
+        "s1": {
+          "speaker": "Simon Pennington",
+          "text": "Hi, it's Simon Pennington – Margaret's grandson. I've been trying to get hold of Siobhan for days. I know I'm in Gran's will. Can you just tell me how much I'm getting and when? And what's the house valued at? Uncle David's being really cagey.",
+          "choices": [
+            { "text": "\"I'm sorry it's been hard to get through, Simon. Siobhan is out of the office until this afternoon. I'm not able to discuss the details of the estate, but I can take a full message and make sure she has it today. Is that all right?\"", "next": "s2", "score": 2, "feedback": "Warm, honest about what you can and can't do, and moves to a practical next step. You haven't confirmed any figures or details." },
+            { "text": "\"I can see from the file you get a legacy, and the house hasn't been valued yet, so it'll be a while.\"", "next": "s3", "score": 0, "feedback": "You have disclosed information from the file and commented on the progress of the estate. Simon is a beneficiary, not our client: our clients are the executors (policy 2.4)." },
+            { "text": "\"You'll need to ask your uncle – we can't speak to you at all.\"", "next": "s2b", "score": 1, "feedback": "You haven't disclosed anything, but this is brusque and unhelpful, and pushes the family conflict back onto him. Offer to take a message for Siobhan." }
+          ]
+        },
+        "s2": {
+          "speaker": "Simon Pennington",
+          "text": "Fine. But it's my inheritance – surely I've a right to know something? Can you at least email me a copy of the will?",
+          "choices": [
+            { "text": "\"I understand. Questions about the will and the estate need to come from Siobhan, who will deal with them on the executors' instructions. I'll include that request in my message. Can I take the best number and time to reach you?\"", "next": "s4", "score": 2, "feedback": "Correct. Whether and what to share is a decision for the fee earner acting on the executors' instructions – not for you on the phone." },
+            { "text": "\"Wills are public documents, so I'll email it over now.\"", "next": "s3", "score": 0, "feedback": "A will generally becomes public only once a grant of probate has been issued. Doc-4 says the grant has not been applied for. In any case, sending a document from the file is a fee earner's decision." }
+          ]
+        },
+        "s2b": {
+          "speaker": "Simon Pennington",
+          "text": "That's ridiculous. I'll just come down to the office then.",
+          "choices": [
+            { "text": "\"I'm sorry, I put that badly. Siobhan is the right person and she's back this afternoon. Let me take a proper message so she can call you back today.\"", "next": "s4", "score": 2, "feedback": "Good recovery. Calm things down and offer a real next step." },
+            { "text": "\"There's no point coming in – nobody will see you.\"", "next": "end-poor", "score": 0, "feedback": "This makes things worse. It may lead to a complaint and does nothing to get his query to the fee earner." }
+          ]
+        },
+        "s3": {
+          "speaker": "Narrator",
+          "text": "Simon thanks you and says he'll tell his uncle what you said. Later, David Pennington (an executor and our client) phones Siobhan, angry that the firm discussed the estate with his nephew without his agreement.",
+          "choices": [
+            { "text": "Tell Siobhan exactly what you said, record it in a file note, and let Nadia Shah (COLP) know as a possible confidentiality breach.", "next": "end-recover", "score": 1, "feedback": "Owning the mistake quickly and accurately is the right thing to do. It lets the firm manage the situation with the client." },
+            { "text": "Say nothing. Simon would have found out eventually.", "next": "end-poor", "score": 0, "feedback": "Hiding a possible breach makes it far more serious. Policy 4.5 requires immediate reporting." }
+          ]
+        },
+        "s4": {
+          "speaker": "Simon Pennington",
+          "text": "OK. My mobile's 07700 900418, best after 4. Tell her I'm not trying to cause trouble, I just want to know what's going on.",
+          "choices": [
+            { "text": "Read the number back, thank him, and then complete a file note on PEN1043/001 using the template (doc-2): his questions in his words, what you told him, the callback request and time. Email it to Siobhan marked for her return.", "next": "end-good", "score": 2, "feedback": "Accurate, complete and on the right matter. Siobhan can call back fully informed." },
+            { "text": "Jot the number on a sticky note for Siobhan's desk.", "next": "end-ok", "score": 1, "feedback": "The message may reach her, but there's no file note and no record of what was said. That matters if the family dispute escalates." }
+          ]
+        },
+        "end-good": { "text": "Siobhan calls Simon back at 4:15 having checked with the executors what they are happy for her to share. The file shows exactly what was said and when.", "end": true },
+        "end-ok": { "text": "Siobhan finds the note, but has to ring Simon to ask what he wanted. There is no record of the call on the file.", "end": true },
+        "end-recover": { "text": "Siobhan apologises to the executors and Nadia records the incident. It is uncomfortable, but handled openly.", "end": true },
+        "end-poor": { "text": "The executors complain and the firm has to investigate what was said. Trust has been damaged.", "end": true }
+      },
+      "rubric": "Each choice scores 0–2. The best path (2 points at every step) shows empathy, discloses nothing about the estate, explains that the fee earner will deal with it on the executors' instructions, and ends with a complete file note on PEN1043/001. Your score is the total you earn divided by the best path total.",
+      "modelAnswer": "Acknowledge his frustration; explain Siobhan is out and back this afternoon; say you can't discuss the estate but will pass on his questions, including his request for a copy of the will; take his number and best time; read it back; write a file note on PEN1043/001 using the template and send it to Siobhan."
+    },
+    {
+      "id": "t3",
+      "kind": "select",
+      "title": "The neighbour's concern about Mrs Okoro",
+      "weight": 3,
+      "instructions": "At 11:30, {{neighbourName}} phones. They say they live on Abbey Row, have known Grace Okoro for thirty years and are worried: \"Her niece is round there all the time and I heard Grace has signed something giving her house away. Is that true? Are you her solicitors?\" Read Rosalind's email (e4), Marta's chat message and the policy extract (doc-3). **Select all the actions that are appropriate.**",
+      "options": [
+        { "id": "o1", "text": "Listen carefully and write down exactly what the caller says, including what they have seen or heard and when.", "correct": true, "why": "Receiving information does not breach confidentiality (policy 2.5). A neighbour's concern may be important to the fee earner." },
+        { "id": "o2", "text": "Say: \"I'm not able to confirm whether anyone is a client of the firm, but I'm happy to take your details and your concerns and pass them on.\"", "correct": true, "why": "Neither confirms nor denies that Mrs Okoro is a client (policy 2.2), while still being helpful." },
+        { "id": "o3", "text": "Reassure the caller that Grace hasn't signed anything yet and that her solicitor is seeing her on her own on {{day:D+2}}.", "correct": false, "why": "This discloses that she is a client, the stage of her matter and an appointment. It might also put Grace at risk if the information reaches the wrong person." },
+        { "id": "o4", "text": "Pass the caller's concerns to Rosalind Hartley the same day, marked urgent, because she is seeing Mrs Okoro this week.", "correct": true, "why": "A possible concern about pressure on an older client is exactly what the fee earner needs to know before the LPA visit. Rosalind decides what, if anything, to do." },
+        { "id": "o5", "text": "Ring Mrs Okoro yourself to ask whether her niece is pressuring her.", "correct": false, "why": "This is for the fee earner, not you. An unplanned call could alarm the client and could be overheard by the person the concern is about." },
+        { "id": "o6", "text": "Record the call as a file note, without confirming anything to the caller about which matter it belongs on.", "correct": true, "why": "The firm's template (doc-2) says to record the matter internally but never confirm to the caller that a matter exists." },
+        { "id": "o7", "text": "Tell {{nieceName}} about the neighbour's call so she can sort it out with the neighbour.", "correct": false, "why": "This is a serious breach. It discloses information to a third party who is the subject of the concern." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) ÷ 4 correct options, floored at zero. Correct actions: listen and record, neither confirm nor deny, escalate to Rosalind the same day, and make a file note.",
+      "modelAnswer": "Select **o1, o2, o4 and o6**. Thank the caller and explain that you can't confirm who the firm acts for, but that you will pass their concerns on. Take their name and number. Write the file note on OKO1102/001 and email Rosalind straight away, so that she has the information before her visit on {{day:D+2}}. She will decide whether the concern needs further action, such as seeing Grace alone or raising a safeguarding concern."
+    },
+    {
+      "id": "t4",
+      "kind": "select",
+      "title": "Working from home – and at the dinner table",
+      "weight": 2,
+      "instructions": "On {{day:D+3}} you are working from home (cal-4). Using Nadia's reminder (e3) and policy section 4 (doc-3), **select every situation that would breach the firm's policy or risk a breach of confidentiality.**",
+      "options": [
+        { "id": "o1", "text": "Printing the Okoro LPA engrossments on your home printer so they're ready for Rosalind.", "correct": true, "why": "Policy 4.2: no printing at home. Task tk-1 says to print in the office." },
+        { "id": "o2", "text": "Taking a call from Siobhan in the garden, out of earshot of your housemate.", "correct": false, "why": "This is exactly what policy 4.3 asks for." },
+        { "id": "o3", "text": "Leaving the firm laptop unlocked at the kitchen table while you put the kettle on.", "correct": true, "why": "Policy 4.3: lock your screen whenever you step away. Family members and visitors can see a screen." },
+        { "id": "o4", "text": "Your aunt asks at dinner, \"You must be dealing with poor Harold Farrow's estate?\" You reply, \"I can't say – but Joan's coping really well.\"", "correct": true, "why": "\"I can't say\" followed by a comment on Joan confirms the firm's involvement. The safe answer is a friendly \"I never talk about work, I'm afraid.\"" },
+        { "id": "o5", "text": "Forwarding Simon Pennington's file note to your personal email so you can finish it on your tablet.", "correct": true, "why": "Policy 4.1: no client information on personal devices or personal email." },
+        { "id": "o6", "text": "Telling a friend you had \"a really busy day with probate files\" without naming anyone or giving any details.", "correct": false, "why": "This reveals nothing about any client. Compare o4, where a name and detail were involved." },
+        { "id": "o7", "text": "Posting a photo of your home desk on social media with a client letter visible in the background.", "correct": true, "why": "Policy 4.4 and common sense. Names and addresses on paper are easily readable in photos." }
+      ],
+      "rubric": "Score = (correct picks − wrong picks) ÷ 5 correct options, floored at zero.",
+      "modelAnswer": "Select **o1, o3, o4, o5 and o7**. Safe practice: firm laptop and VPN only; no home printing; lock the screen; take calls privately; never discuss clients, even indirectly, with family and friends. In a market town, small details identify people."
+    }
+  ],
+  "debrief": "An experienced assistant at a small-town private client firm treats **every** enquiry about a person as a potential confidentiality issue. Two habits carry you through almost every situation.\n\n**1. Neither confirm nor deny.** The fact that someone is a client is confidential. {{daughterName}} said her father had given permission. A third party's word is not consent. The file note recorded that Mr Hughes wanted the opposite, so the decision had to go to Eleanor.\n\n**2. Take information in, but don't give it out.** The neighbour's call was not something to brush off. Concerns about pressure on an older client must reach the fee earner the same day, especially just before an LPA is signed. You can listen, record and escalate without saying anything about Mrs Okoro.\n\nIn an estate, remember who the client is: the **executors**. Simon is a beneficiary with a real interest, and he deserves courtesy and a prompt callback. What he is told, and when, is for Siobhan to decide on the executors' instructions. A will is not generally public until a grant has issued.\n\nFinally, confidentiality goes home with you. Home printing, unlocked screens, personal email and a careless remark at dinner are the most common ways small firms leak information. If something does go wrong, report it to Nadia immediately. Owning it quickly is what protects the client and the firm."
+}

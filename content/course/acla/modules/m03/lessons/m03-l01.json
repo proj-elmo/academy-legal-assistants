@@ -1,0 +1,144 @@
+{
+  "id": "m03-l01",
+  "module": "m03",
+  "number": 1,
+  "title": "Core legal concepts: where the law comes from",
+  "summary": "The foundational vocabulary of the legal system of England and Wales: statute, common law, case law, precedent, jurisdiction, liability, contract, tort, equity and remedy.",
+  "estimatedMinutes": 26,
+  "competency": "terminology",
+  "preview": true,
+  "keyTerms": [
+    { "term": "Statute", "definition": "An Act of Parliament; primary legislation." },
+    { "term": "Common law", "definition": "Law made by judges through decided cases; also, the rules of the old common law courts as distinct from equity." },
+    { "term": "Precedent", "definition": "The system by which courts follow the reasoning of earlier decisions of higher courts." },
+    { "term": "Jurisdiction", "definition": "The territory whose law applies, or a court's power to hear a type of case." },
+    { "term": "Liability", "definition": "Legal responsibility for an act, omission or debt." },
+    { "term": "Tort", "definition": "A civil wrong, other than breach of contract, that the law will remedy." },
+    { "term": "Equity", "definition": "Rules developed by the Court of Chancery to supplement the common law, including trusts and discretionary remedies." },
+    { "term": "Remedy", "definition": "What a court can award or order to put right a legal wrong." }
+  ],
+  "sources": ["judiciary-structure", "find-case-law", "sra-jargon-buster", "legislation-limitation-act-1980"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Every instruction you receive from a fee earner assumes you share their vocabulary. When a partner asks you to \"pull the statute and the leading case\", or a client letter refers to \"the defendant's liability in tort\", you need to know exactly what is meant, because the wrong document, the wrong party or the wrong word in a letter can cost time, money and credibility.\n\nThis lesson covers ten words that sit underneath almost everything else in the course. You will not be advising anyone on the law, which is the solicitor's role, but you will be reading, filing, drafting and proofreading documents full of these terms. Precision starts here."
+    },
+    {
+      "type": "text",
+      "md": "### Statute: law made by Parliament\n\nA **statute** is an Act of Parliament, also called **primary legislation**. Examples you will meet often include the Limitation Act 1980, the Companies Act 2006 and the Legal Services Act 2007. Statutes are divided into **sections** (s.), subsections (s.1(2)) and **schedules** (Sch.). When a fee earner writes \"s.5 LA 1980\" they mean section 5 of the Limitation Act 1980.\n\nMany Acts allow a minister or another body to fill in the detail through **secondary** (or **delegated**) **legislation**, most often a **statutory instrument** (SI), cited by year and number, for example SI 2017/692, the Money Laundering Regulations 2017. The Civil Procedure Rules themselves are a statutory instrument.\n\nThe official, up-to-date text of legislation is published on legislation.gov.uk. Always check whether a provision has been amended or repealed: the site flags outstanding changes."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "England and Wales is not the whole UK",
+      "md": "England and Wales form a single legal **jurisdiction**. Scotland and Northern Ireland have their own legal systems, courts and much of their own legislation. In addition, Senedd Cymru (the Welsh Parliament) can make laws for Wales in devolved areas, so a few rules differ between England and Wales; for example, Land Transaction Tax replaced Stamp Duty Land Tax in Wales in 2018. If a matter involves property or parties outside England, flag it to the fee earner."
+    },
+    {
+      "type": "text",
+      "md": "### Common law and case law\n\n**Case law** is the body of law found in judges' decisions. **Common law** has two meanings, and you must read it in context:\n\n1. **Judge-made law as opposed to statute.** Much of the law of contract and negligence was developed by judges deciding individual cases rather than by Parliament.\n2. **The rules of the old common law courts as opposed to equity.** Historically there were separate courts of common law and a Court of Chancery that applied equity. This meaning matters when you meet the phrase \"legal and equitable remedies\".\n\nYou may also hear England and Wales described as a *common law jurisdiction*, which contrasts it with the *civil law* systems of much of continental Europe, where codes rather than precedent are the main source of law."
+    },
+    {
+      "type": "text",
+      "md": "### Precedent\n\nThe doctrine of **precedent** (Latin: *stare decisis*, \"to stand by things decided\") means that courts follow the legal reasoning of earlier decisions so that like cases are treated alike. Two expressions are essential:\n\n- **Ratio decidendi** (often just \"the ratio\"): the legal principle necessary for the decision. This is the part that binds lower courts.\n- **Obiter dicta** (\"things said by the way\"): other remarks of the judge. They can be persuasive but are not binding.\n\nWhether a decision binds depends on where the court sits in the hierarchy. A decision of the Supreme Court binds every court below it. The Court of Appeal binds the High Court and the courts below, and is generally bound by its own previous decisions. A **leading case** is the decision most often cited on a point; a **landmark** case is one that changed the law."
+    },
+    {
+      "type": "diagram",
+      "id": "m03-g01",
+      "kind": "hierarchy",
+      "title": "The civil court hierarchy and precedent",
+      "caption": "Higher courts bind lower ones. Click each court to see how its decisions are treated. (Simplified: tribunals and the criminal courts are not shown.)",
+      "nodes": [
+        { "id": "n1", "label": "UK Supreme Court", "detail": "The final court of appeal for civil cases in the UK. Its decisions bind all courts below. It can depart from its own earlier decisions in limited circumstances." },
+        { "id": "n2", "label": "Court of Appeal (Civil)", "detail": "Hears appeals mainly from the High Court and county court. Binds the High Court and courts below, and is generally bound by its own previous decisions.", "parent": "n1" },
+        { "id": "n3", "label": "High Court", "detail": "Divided into the King's Bench Division, Chancery Division and Family Division, with specialist courts and lists. Its decisions bind the county court.", "parent": "n2" },
+        { "id": "n4", "label": "County Court", "detail": "Hears most civil claims of lower value and complexity. Its decisions do not create binding precedent.", "parent": "n3" },
+        { "id": "n5", "label": "Family Court", "detail": "Hears most family proceedings. Bound by decisions of the higher courts.", "parent": "n3" }
+      ]
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m03-l01-c1",
+        "competency": "terminology",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "A trainee says a passage in a judgment is \"only obiter\". What do they mean?",
+        "options": [
+          { "id": "a", "text": "The passage is the binding legal reason for the decision." },
+          { "id": "b", "text": "The passage is a remark made in passing, which may persuade but does not bind other courts." },
+          { "id": "c", "text": "The passage was overruled by a later statute." },
+          { "id": "d", "text": "The passage only applies in Scotland." }
+        ],
+        "answer": ["b"],
+        "explanation": "Obiter dicta are things said 'by the way'. They are persuasive at most. The binding part of a decision is the ratio decidendi. Being overruled by statute or applying only in another jurisdiction are different ideas."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Liability, contract and tort\n\n**Liability** means legal responsibility. A person may be *liable* to pay a debt, to compensate for loss or to perform an obligation. You will see:\n\n- **Civil liability**, enforced by the person who has suffered (the claimant), usually for money, and **criminal liability**, enforced by the state through prosecution.\n- **Joint and several liability**, where two or more people are each responsible for the whole amount, so the claimant can pursue any one of them for all of it.\n- **Limited liability**, where an owner's exposure for a business's debts is limited, as with shareholders in a limited company or members of an LLP.\n\nA **contract** is a legally enforceable agreement. The essentials are an **offer**, an **acceptance** of that offer, **consideration** (something of value given in exchange), an **intention to create legal relations**, and sufficient certainty of terms. Breach of contract is a civil wrong.\n\nA **tort** is a civil wrong *other than* a breach of contract, where the duty is imposed by law rather than agreed. The most important tort is **negligence**: a failure to take reasonable care that causes foreseeable loss to someone to whom a duty of care is owed. Others include **nuisance**, **trespass**, **defamation** and **occupiers' liability**. The person who commits a tort is a **tortfeasor**."
+    },
+    {
+      "type": "text",
+      "md": "### Equity and remedies\n\n**Equity** grew up in the Court of Chancery to correct the harshness of the rigid common law. Its most important creation is the **trust**, where one person (the trustee) holds property for the benefit of another (the beneficiary). The administration of common law and equity was merged in the late nineteenth century, but the distinction survives in the kinds of remedy available.\n\nA **remedy** is what the court can award or order to put right a wrong:\n\n- **Damages**: money compensation, the main common law remedy. If liability and loss are proved, damages follow as of right.\n- **Equitable remedies**, which are **discretionary**: the court may refuse them, for example if the claimant has delayed unreasonably or behaved unfairly. They include an **injunction** (an order to do or stop doing something), **specific performance** (an order to carry out a contract), **rescission** (setting a contract aside) and **rectification** (correcting a written document so it reflects what was actually agreed).\n- Other remedies include a **declaration** (the court states the parties' rights) and **debt** claims for a fixed sum due."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: decoding an instruction from a partner",
+      "scenario": "Priya Raman, a partner at the fictional firm Hollins & Achebe LLP, sends you a note on a new matter for a client, Kestrel Garden Supplies Ltd:\n\n*\"Kestrel's neighbour has built a wall on their land. Open a file. Client wants an injunction and damages for trespass. Please pull the limitation provisions and the leading Supreme Court authority on when the court will award damages instead of an injunction. It's a tort claim, not contract, so check the right limitation section.\"*",
+      "steps": [
+        { "label": "Step 1", "md": "**Identify the type of claim.** Trespass to land is a **tort**, a civil wrong imposed by law. There is no contract between the neighbours." },
+        { "label": "Step 2", "md": "**Identify the remedies.** An **injunction** is an equitable, discretionary remedy (here, likely an order to remove the wall). **Damages** are the common law remedy of money compensation." },
+        { "label": "Step 3", "md": "**Find the statute.** The Limitation Act 1980 is the statute. Section 2 deals with actions founded on tort. You locate the current version on legislation.gov.uk and save it to the file." },
+        { "label": "Step 4", "md": "**Find the case law.** A Supreme Court decision binds all lower courts. You search The National Archives' Find Case Law service and the firm's subscription databases, then send the fee earner what you found without expressing a view on how it applies. Applying it to Kestrel's facts is the partner's job." }
+      ],
+      "takeaway": "Knowing whether a claim lies in contract or tort, and whether a remedy is legal or equitable, tells you which statute section, which documents and which authorities the fee earner is likely to need."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Common mistake: using legal words loosely",
+      "md": "Everyday English uses \"liable\" to mean \"likely\" (\"the system is liable to crash\") and \"equity\" to mean shares in a company or fairness. In legal correspondence those words have technical meanings. Avoid casual uses that could be misread, such as telling a client that the other side is \"liable to\" respond next week."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m03-a01",
+        "kind": "match",
+        "title": "Match the core concepts",
+        "instructions": "Pair each term with its correct definition.",
+        "competency": "terminology",
+        "pairs": [
+          { "left": "Statute", "right": "An Act of Parliament" },
+          { "left": "Ratio decidendi", "right": "The legal reason necessary for a decision, which binds lower courts" },
+          { "left": "Tort", "right": "A civil wrong, other than breach of contract, imposed by law" },
+          { "left": "Equity", "right": "Rules developed in the Court of Chancery, including trusts" },
+          { "left": "Injunction", "right": "A discretionary order to do or refrain from doing something" },
+          { "left": "Damages", "right": "Money compensation awarded for a legal wrong" },
+          { "left": "Jurisdiction", "right": "The territory whose law applies, or a court's power to hear a case" }
+        ],
+        "feedback": "These seven terms are the foundation of the rest of the module. If any pairing surprised you, revisit the flashcards before moving on."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When to check with the fee earner",
+      "md": "If a client asks you whether they have a claim, whether someone is liable, or which remedy they should seek, that is a request for legal advice. Take a clear note of the question and pass it to the supervising fee earner. You can explain what a word means in general terms; you must not apply the law to the client's situation."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m03-f001", "m03-f002", "m03-f003", "m03-f004", "m03-f005", "m03-f006", "m03-f007", "m03-f008"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "A statute is an Act of Parliament; secondary legislation such as a statutory instrument is made under powers given by a statute.",
+        "Common law means judge-made law (as against statute) or the old common law rules (as against equity): read it in context.",
+        "Under the doctrine of precedent, the ratio of a higher court's decision binds lower courts; obiter remarks are only persuasive.",
+        "England and Wales is one jurisdiction; Scotland and Northern Ireland are separate, and some Welsh rules differ.",
+        "Contract liability arises from agreement; tort liability from duties imposed by law, such as the duty of care in negligence.",
+        "Damages follow as of right once liability and loss are proved; equitable remedies such as injunctions are discretionary."
+      ]
+    }
+  ]
+}

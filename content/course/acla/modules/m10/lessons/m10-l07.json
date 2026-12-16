@@ -1,0 +1,151 @@
+{
+  "id": "m10-l07",
+  "module": "m10",
+  "number": 7,
+  "title": "WIP, lock-up and financial reporting",
+  "summary": "Reading WIP and aged debt reports, understanding lock-up and write-offs, and supporting fee earners with matter financial information.",
+  "estimatedMinutes": 26,
+  "competency": "finance",
+  "preview": false,
+  "keyTerms": [
+    { "term": "WIP", "definition": "Work in progress: recorded chargeable time and costs not yet billed." },
+    { "term": "Lock-up", "definition": "Unbilled WIP plus unpaid bills: earned but not yet received." },
+    { "term": "Write-down", "definition": "Billing less than the recorded value of time." },
+    { "term": "Write-off", "definition": "Deciding not to bill recorded time at all, or not to pursue an unpaid bill." },
+    { "term": "Aged debt", "definition": "Unpaid bills grouped by how long they have been outstanding." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-accounts-rules"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Following the money through the firm\n\nA law firm earns money in stages. Time is recorded and becomes **work in progress (WIP)**. WIP is billed and becomes a **debt** owed by the client. The debt is paid and becomes **cash**. At each stage money can get stuck. Partners and finance teams watch these stages closely because a firm can be busy and profitable on paper but short of cash if WIP sits unbilled or bills go unpaid.\n\nAssistants are often the people who run reports, prepare matter summaries for fee earners and chase the actions that come out of them. You do not need to be an accountant, but you do need to understand what the numbers mean and what to flag."
+    },
+    {
+      "type": "text",
+      "md": "### WIP and lock-up\n\n**WIP** is the value of chargeable time (and sometimes unbilled disbursements) recorded on matters but not yet billed. A **WIP report** typically lists matters by fee earner with the unbilled value, the date of the oldest unbilled entry and the date of the last bill.\n\n**Lock-up** is the combination of unbilled WIP and unpaid bills (debtors). It is money the firm has earned on paper but not received. Firms often measure lock-up in **days**: roughly, how many days of work are tied up before cash arrives. Lower lock-up means healthier cash flow.\n\nWhat drives lock-up up:\n\n- matters not billed for months because nobody prompted the fee earner;\n- time recorded late, so it misses billing runs;\n- bills sent to the wrong person or without a required purchase order number;\n- slow handling of client queries about bills;\n- disbursements paid by the firm but not recovered."
+    },
+    {
+      "type": "text",
+      "md": "### Write-downs and write-offs\n\nNot every recorded hour becomes a billed hour. When reviewing a draft bill, a fee earner may **write down** time (bill less than its recorded value) or **write off** it entirely, for example because work was inefficient, exceeded an estimate the client was not updated on, or would be unfair to charge. Bills that remain unpaid for a long time may also be written off as bad debt.\n\nThese are **decisions for authorised people**, usually the fee earner with partner approval above a set level. Assistants contribute by giving accurate information: for example, noting on a draft bill that certain entries relate to a duplicate task or that WIP exceeds the estimate. You never write off time or debts yourself, and you never delete time entries to make figures look better."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Do not 'tidy' the figures",
+      "md": "Deleting or moving time entries to reduce WIP on a matter, or to hide time over an estimate, makes the firm's records inaccurate and can mislead the client and the firm's management. If WIP looks wrong, report what you see and let the fee earner decide what to do."
+    },
+    {
+      "type": "diagram",
+      "id": "m10-g07",
+      "kind": "matrix",
+      "title": "Reading a matter's financial position",
+      "caption": "A simple way to think about what action a matter's figures suggest. The decision always rests with the fee earner.",
+      "axes": { "x": ["Low unbilled WIP", "High unbilled WIP"], "y": ["Low unpaid debt", "High unpaid debt"] },
+      "nodes": [
+        { "id": "q1", "group": "q1", "label": "Chase payment", "detail": "Little unbilled work but significant unpaid bills. Focus on credit control: confirm receipt, check for queries, remind." },
+        { "id": "q2", "group": "q2", "label": "Escalate exposure", "detail": "Large unbilled WIP and unpaid bills. The firm is heavily exposed; the fee earner may need to discuss payment and further work with the client." },
+        { "id": "q3", "group": "q3", "label": "Healthy", "detail": "Work is being billed and paid regularly. Keep monitoring against the estimate." },
+        { "id": "q4", "group": "q4", "label": "Prompt to bill", "detail": "Plenty of unbilled work but bills are being paid. Prompt the fee earner to consider an interim bill, and check the estimate." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Aged debt\n\nAn **aged debt report** groups unpaid bills by age, commonly 0 to 30, 31 to 60, 61 to 90 and over 90 days. The older a debt, the harder it is to collect, so reports are used to prioritise chasing. A useful habit when reviewing one for your fee earner is to add a short note against each older item saying what has been done and what is next: 'Reminder sent 9 Oct; client says PO number needed; requested from Mrs Whitby 14 Oct.'\n\nWhen preparing aged debt information, check whether a payment has arrived but not yet been allocated, whether money is held on client account that the fee earner may be entitled to apply against a delivered bill under the Accounts Rules, and whether a query or complaint is outstanding. These are facts the fee earner needs before deciding what to do."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: Preparing a monthly financial summary",
+      "scenario": "Ruth Adebayo supports partner Martin Kowalczyk in the commercial property team at fictional firm Linton Shaw. On the first working day of each month she prepares a one-page summary of his matters from the firm's practice management reports. This month she notices three things.",
+      "steps": [
+        { "label": "WIP", "md": "Matter BEL/0042 (Belmont Estates, lease renewals) has £14,200 of unbilled WIP, the oldest entry four months old, and no interim bill since July. She marks it 'Consider interim bill' and notes the estimate is £18,000 plus VAT." },
+        { "label": "Debt", "md": "Bill 2026-03114 for Pryce Dental Ltd is 74 days old. Her notes show two reminders and a voicemail. She marks it 'Fee earner contact needed'." },
+        { "label": "Client account", "md": "A closed matter for Mr Joseph Tran shows £212.40 still held on client account. She flags it for Martin to decide how it should be returned, as the Accounts Rules require prompt return once there is no reason to hold it." },
+        { "label": "Send", "md": "She sends Martin the summary with the three items at the top, so he sees the actions first." }
+      ],
+      "takeaway": "A good financial summary does not just list numbers; it highlights what needs a decision and who needs to make it."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m10-l07-c1",
+        "competency": "finance",
+        "difficulty": 1,
+        "format": "mcq",
+        "stem": "Which of the following best describes lock-up?",
+        "options": [
+          { "id": "a", "text": "Money held on client account for clients" },
+          { "id": "b", "text": "Unbilled WIP plus unpaid bills" },
+          { "id": "c", "text": "Time written off at the end of a matter" },
+          { "id": "d", "text": "The firm's total annual fee income" }
+        ],
+        "answer": ["b"],
+        "explanation": "Lock-up is the value tied up in unbilled work and unpaid bills: earned but not yet received in cash. Client account money belongs to clients and is not part of the firm's lock-up."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Targets and reporting\n\nMany firms set **billing targets** for fee earners or teams, and some set **chargeable hours targets** for individuals. Reports compare actual figures with targets each month. You may be asked to produce or circulate these. Treat them as confidential management information and share them only with the people entitled to see them.\n\nAccurate reporting depends on accurate inputs, which is why the habits in earlier lessons matter: time recorded daily on the right matter, disbursements posted correctly with clear descriptions, and bills issued through the proper process. A disbursement posted to the wrong matter, for example, makes one matter look unprofitable and leaves another client undercharged, and it may need the accounts team to correct the ledgers."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a08",
+        "kind": "prioritise",
+        "competency": "organisation",
+        "title": "Month-end priorities",
+        "instructions": "It is the last working day of the month. Your fee earner, Ms Okoro, is in a meeting until 2pm. Rank these tasks from most to least urgent.",
+        "context": "Your firm's billing run closes at 3pm today. Anything not approved by then waits until next month.",
+        "items": [
+          { "text": "Tell Ms Okoro (by message for when she comes out) that a client phoned saying they received an email with 'new bank details' for the firm", "why": "Possible payment diversion fraud. It needs to be escalated immediately under firm procedure, before any money is lost." },
+          { "text": "Prepare the draft interim bill on the Belmont matter so she can review it before the 3pm billing deadline", "why": "Time-critical: missing the run delays the bill by a month and increases lock-up." },
+          { "text": "Flag that WIP on the Harcourt matter has reached 90% of the estimate", "why": "The client needs a costs update before more work is done; important but can go in the same message after the fraud warning." },
+          { "text": "Update notes on the aged debt report for the monthly finance meeting next week", "why": "Useful, but the meeting is next week." },
+          { "text": "Tidy the narratives on your own time entries from earlier this week", "why": "Worth doing before the next billing run, but least urgent today." }
+        ]
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m10-a09",
+        "kind": "fill-blank",
+        "competency": "finance",
+        "title": "Financial terms in context",
+        "instructions": "Choose the correct term for each gap.",
+        "text": "Recorded chargeable time that has not yet been billed is called [[1]]. When added to unpaid bills, it makes up the firm's [[2]]. A report grouping unpaid bills by how long they have been outstanding is an [[3]] report. Deciding not to bill some recorded time is a [[4]], which only an authorised fee earner or partner can approve.",
+        "blanks": [
+          { "id": "1", "options": ["WIP", "client money", "a disbursement"], "answer": "WIP" },
+          { "id": "2", "options": ["lock-up", "turnover", "reconciliation"], "answer": "lock-up" },
+          { "id": "3", "options": ["aged debt", "time recording", "client ledger"], "answer": "aged debt" },
+          { "id": "4", "options": ["write-off", "pro forma", "mixed payment"], "answer": "write-off" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice",
+      "md": "When you send a fee earner a report, put the actions first: 'Three items need your decision', then the detail. Fee earners read dozens of emails a day; a short list of decisions gets acted on, while a spreadsheet attachment with no commentary often does not."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "How lock-up is calculated, what counts as a target, how often WIP reports run and who sees them differ widely. Some firms produce dashboards automatically; others rely on assistants to compile reports. Learn the terms your firm uses and the dates of its billing and reporting cycles."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m10-f021", "m10-f022", "m10-f023", "m10-f024", "m10-f025"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Money moves from recorded time (WIP) to bills (debt) to cash; delays at any stage increase lock-up.",
+        "Write-downs and write-offs are decisions for authorised fee earners and partners, not assistants.",
+        "Aged debt reports help prioritise chasing; add notes on what has been done and what is next.",
+        "Financial summaries should highlight the actions needed, including residual client account balances.",
+        "Accurate reports depend on accurate time and disbursement recording; treat management information as confidential."
+      ]
+    }
+  ]
+}

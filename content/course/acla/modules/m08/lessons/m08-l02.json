@@ -1,0 +1,143 @@
+{
+  "id": "m08-l02",
+  "module": "m08",
+  "number": 2,
+  "title": "Organising the file and naming documents",
+  "summary": "Structure electronic and paper files consistently and apply a document naming convention that makes every document easy to find and identify.",
+  "estimatedMinutes": 25,
+  "competency": "documents",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Sub-folder (folder structure)", "definition": "A standard division of the matter file, such as correspondence, documents or billing, used consistently across matters of the same type." },
+    { "term": "Naming convention", "definition": "A firm-wide pattern for document names, typically date, document type, party or description and version." },
+    { "term": "Hybrid file", "definition": "A matter where some material is held on paper and some electronically, requiring clear rules about which is the master record." },
+    { "term": "Executed document", "definition": "A document that has been signed (and, where required, dated or witnessed) so that it takes legal effect." }
+  ],
+  "sources": ["sra-code-firms", "ico-storage-limitation"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### A file anyone can pick up\n\nA well-organised file is one that a colleague who has never seen the matter can open and understand in minutes: where things stand, what has been sent and received, which draft is current, what has been billed. That matters when a fee earner is ill, when a client complains, when the firm's insurers ask for the file, and when the SRA inspects. It also saves money, because time spent hunting for documents is time that usually cannot be billed.\n\nMost firms define a **standard folder structure** for each matter type, often built into a DMS workspace template, so every employment matter or every residential purchase looks the same. Your role is to use that structure consistently and to file promptly, not to invent your own."
+    },
+    {
+      "type": "diagram",
+      "id": "m08-g02",
+      "kind": "hierarchy",
+      "title": "A typical matter file structure",
+      "caption": "Folder names and depth vary between firms and matter types, but most follow this shape.",
+      "nodes": [
+        { "id": "root", "label": "Matter 10482-0004", "detail": "The matter workspace or file, labelled with the client-matter number and description." },
+        { "id": "corr", "label": "Correspondence", "parent": "root", "detail": "Letters and emails, often split by client, other side, court or tribunal, and third parties such as experts or lenders." },
+        { "id": "docs", "label": "Documents", "parent": "root", "detail": "Working documents for the matter, usually separated into drafts and final or executed versions." },
+        { "id": "drafts", "label": "Drafts", "parent": "docs", "detail": "Work in progress. Each draft is versioned so that earlier drafts can be compared and recovered." },
+        { "id": "final", "label": "Final and executed", "parent": "docs", "detail": "Approved, signed or completed documents. Scans of signed originals are saved here; the originals go to safe custody if the firm holds them." },
+        { "id": "court", "label": "Court or transaction", "parent": "root", "detail": "Formal documents: pleadings, orders and bundles in litigation; contracts, searches and completion documents in transactions." },
+        { "id": "notes", "label": "Attendance notes", "parent": "root", "detail": "File notes and attendance notes of calls, meetings and internal discussions." },
+        { "id": "billing", "label": "Billing", "parent": "root", "detail": "Estimates, interim and final bills, payment requests and costs updates to the client." },
+        { "id": "comp", "label": "Compliance", "parent": "root", "detail": "Client care letter, identity and due diligence records, conflict check results and risk assessments. Access is often restricted." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### What goes where\n\n- **Correspondence** holds everything sent and received. File both sides of an exchange: the client's email *and* your reply. An email that exists only in someone's inbox is not on the file.\n- **Documents – drafts** holds work in progress. Keep earlier drafts rather than overwriting them, because the fee earner may need to show what changed and when.\n- **Documents – final and executed** holds the version actually signed, sent or relied on. Mark it clearly so nobody mistakes a draft for the agreed text.\n- **Court or transaction documents** holds the formal record: claim forms, orders, tribunal correspondence and bundles in disputes; contracts, searches, replies to enquiries and completion statements in transactions.\n- **Attendance notes** holds the record of conversations and meetings, which is often the only evidence of advice given orally.\n- **Billing** holds estimates, bills and costs updates, linked to the time and accounts records in the practice management system.\n- **Compliance** holds onboarding and risk material. Many firms restrict this folder because identity documents contain sensitive personal data."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Paper, electronic or hybrid",
+      "md": "Most firms now treat the electronic file as the master record and keep paper only for original documents, items that must be produced in hard copy, or clients who send paper. Some practice areas, such as some private client and litigation teams, still run full paper files alongside the system. Find out which is the master for each matter. On a hybrid file, scan incoming post to the electronic file the same day and note where any original is physically held."
+    },
+    {
+      "type": "text",
+      "md": "### Paper files that still work\n\nIf you do keep paper, the same principles apply. Label the file cover with the client-matter number, description, fee earner and any restriction such as *Confidential – ethical wall*. Use dividers that mirror the electronic structure. File correspondence in date order, usually with the most recent on top. Never hole-punch, staple, unstaple or write on an original executed document or deed; place it in a clear wallet and record where it is kept. Do not leave paper files on desks overnight in an open-plan office, and return them to the file store when you finish."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: scanning incoming post",
+      "md": "When post arrives, date-stamp it, scan it to the correct matter the same day and name the scan using the date on the letter. Check that every page has scanned legibly before the paper is filed or returned. If an envelope contains an original document, such as a signed deed or a share certificate, do not leave it in the post tray: record it, tell the fee earner and place it in safe custody according to firm procedure."
+    },
+    {
+      "type": "text",
+      "md": "### Naming documents\n\nA naming convention means that a file name alone tells you **what the document is, when it is from, who it concerns and which version it is**. A widely used pattern is:\n\n**YYYYMMDD – Document type – Party or description – Version**\n\nFor example: *20260114 – Letter – to Osei solicitors – re disclosure.docx* or *20260209 – Lease – 3 Mill Yard – v4.docx*.\n\n- **YYYYMMDD first.** Year, month, day sorts chronologically in every folder view, and avoids confusing 03/02 (3 February in the UK, 2 March in the US).\n- **Document type** uses an agreed vocabulary: Letter, Email, Attendance note, Contract, Lease, Witness statement, Bill.\n- **Party or description** says who it is to, from or about.\n- **Version** uses a consistent marker such as v1, v2, v3. A DMS also keeps its own version numbers; your firm will say whether to add one to the name as well.\n\nAvoid words that go out of date, such as *new*, *latest*, *final* or *revised*. Today's *final* is next week's *final v2 amended*."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: tidying a download folder",
+      "scenario": "Tomasz Wójcik, a commercial property paralegal, asks you to file the documents the landlord's solicitors sent for the lease of 3 Mill Yard. They arrived as *Doc1.pdf*, *lease FINAL clean.docx*, *Plan.pdf* and *Lease (2).docx*, and the covering email is dated 9 February 2026.",
+      "steps": [
+        { "label": "Step 1", "md": "Open each document to see what it actually is. *Lease (2).docx* turns out to be a tracked-changes comparison, not a second lease. *Doc1.pdf* is a signed licence for alterations from 2019." },
+        { "label": "Step 2", "md": "Check the drafts folder: the firm's last draft of the lease is v3, so the landlord's returned clean draft becomes v4." },
+        { "label": "Step 3", "md": "Rename and save: *20260209 – Lease – 3 Mill Yard – v4 (landlord clean).docx*, *20260209 – Lease – 3 Mill Yard – v4 compare against v3.docx*, *20260209 – Plan – 3 Mill Yard – lease plan.pdf*, and *20190611 – Licence for alterations – 3 Mill Yard – executed copy.pdf*, using the date on the licence itself." },
+        { "label": "Step 4", "md": "File the covering email to *Correspondence – other side* and note in the email's description that the attachments are filed under Documents." }
+      ],
+      "takeaway": "Always open a document before naming it, and date it by the date of the document itself (or receipt, if your firm's rule says so) rather than the date you happened to file it."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m08-l02-c1",
+        "competency": "documents",
+        "difficulty": 1,
+        "format": "tf",
+        "stem": "True or false: naming a document with the date in the format DD-MM-YYYY is the best way to make documents sort in date order in a folder view.",
+        "options": [{ "id": "t", "text": "True" }, { "id": "f", "text": "False" }],
+        "answer": ["f"],
+        "explanation": "Folder views sort file names alphabetically, character by character. DD-MM-YYYY sorts by day first, so 01-03-2026 would appear before 28-02-2026. YYYYMMDD puts the year first and sorts chronologically."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a02",
+        "kind": "spot-error",
+        "title": "Proofread the folder listing",
+        "instructions": "This is the Documents folder for matter 10482-0004. The firm's convention is YYYYMMDD – Document type – Party or description – Version. Click every file name that breaks the convention.",
+        "competency": "documents",
+        "document": { "heading": "10482-0004 – Documents", "meta": "Kestrel Joinery Ltd – Defence of ET claim – Daniel Osei" },
+        "segments": [
+          { "text": "20260114 – Letter – to Osei solicitors – re disclosure.docx" },
+          { "text": "20260116 – Attendance note – call with Ewan Kestrel.docx" },
+          { "text": "ET3 response FINAL.docx", "error": { "fix": "20260129 – ET3 response – Kestrel Joinery – v3.docx", "why": "No date, no party and the word FINAL instead of a version number." } },
+          { "text": "20260120 – Witness statement – Ewan Kestrel – v1.docx" },
+          { "text": "20260122 – Witness statement – Ewan Kestrel – v2.docx" },
+          { "text": "22-01-2026 – Witness statement – Liam Hart – v1.docx", "error": { "fix": "20260122 – Witness statement – Liam Hart – v1.docx", "why": "Date written DD-MM-YYYY, so it will not sort with the other documents." } },
+          { "text": "20260123 – Disclosure list – Kestrel Joinery – v1.docx" },
+          { "text": "20260124 – Letter – to client – costs update.docx" },
+          { "text": "Doc3.docx", "error": { "fix": "20260126 – Chronology – Daniel Osei employment – v1.docx", "why": "A default name tells nobody what the document is. Open it and rename it." } },
+          { "text": "20260127 – Contract of employment – Daniel Osei – executed copy.pdf" },
+          { "text": "20260128 – Schedule of loss – claimant – received.pdf" },
+          { "text": "20260130 – Letter – new latest version to tribunal.docx", "error": { "fix": "20260130 – Letter – to tribunal – re listing.docx", "why": "Words like new and latest go out of date and say nothing about content." } },
+          { "text": "20260202 – Bundle index – preliminary hearing – v1.docx" },
+          { "text": "20260203 – Email – from Ewan Kestrel – instructions on settlement.msg" }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: file as you go",
+      "md": "Save and name documents at the moment you create or receive them. Batch filing at the end of the week means emails sit in inboxes, drafts live on desktops and the file is incomplete exactly when someone else needs it. If your DMS can file an email directly from the inbox with a click, use it every time."
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Never file outside the system",
+      "md": "Saving client documents to your desktop, a personal drive, a USB stick or a personal cloud account breaks the firm's security controls and leaves the matter file incomplete. It can also be a data protection breach. If the system is down, tell IT and your supervisor and follow the firm's contingency procedure."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m08-f007", "m08-f008"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "Use the firm's standard folder structure for each matter type so any colleague can navigate the file.",
+        "File both sides of every exchange and keep drafts separate from final or executed versions.",
+        "Know whether the paper or electronic file is the master, and record where originals are physically held.",
+        "Name documents YYYYMMDD – Document type – Party or description – Version, and avoid words such as final, new or latest.",
+        "Open a document before naming it, and file as you go rather than in batches."
+      ]
+    }
+  ]
+}

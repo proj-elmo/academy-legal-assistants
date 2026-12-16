@@ -1,0 +1,158 @@
+{
+  "id": "m08-l05",
+  "module": "m08",
+  "number": 5,
+  "title": "Document management systems",
+  "summary": "Understand the core concepts of a document management system: workspaces, profiling and metadata, versioning, check-in and check-out, security and ethical walls.",
+  "estimatedMinutes": 26,
+  "competency": "technology",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Document management system (DMS)", "definition": "Software that stores, profiles, versions, secures and indexes documents and emails by client and matter." },
+    { "term": "Workspace", "definition": "The container in a DMS for one matter's documents and emails, usually created from a template folder structure." },
+    { "term": "Profile", "definition": "The set of metadata fields completed when a document is saved, such as client-matter number, document type, author and description." },
+    { "term": "Version", "definition": "A saved iteration of a document. The DMS keeps earlier versions so that they can be viewed, compared and restored." },
+    { "term": "Ethical wall", "definition": "An information barrier that blocks named people from a matter's documents to protect confidential information." }
+  ],
+  "sources": ["sra-code-solicitors", "sra-code-firms"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "### Beyond the shared drive\n\nSmall firms sometimes store documents in folders on a shared network drive or a cloud storage service. Most medium and larger firms use a dedicated **document management system (DMS)**. Well-known products include iManage and NetDocuments, and many practice management systems have document management built in. Each product looks different, so this lesson teaches the **concepts** that they share. Detailed software walkthroughs come later in the course.\n\nA DMS does more than store files. It records information about every document, keeps every version, controls who can see what, lets several people work on a matter without overwriting each other, and lets you search across the whole firm's documents and filed emails in seconds."
+    },
+    {
+      "type": "diagram",
+      "id": "m08-g05",
+      "kind": "layers",
+      "title": "How a DMS is organised",
+      "caption": "Think of the DMS as layers. Security sits over everything; the document itself sits at the bottom.",
+      "nodes": [
+        { "id": "l1", "label": "Security and ethical walls", "detail": "Access rules decide who can see each client, matter or document. Ethical walls exclude named people entirely." },
+        { "id": "l2", "label": "Client and matter workspaces", "detail": "Each matter has a workspace linked to its client-matter number, usually built from a standard folder template." },
+        { "id": "l3", "label": "Profile and metadata", "detail": "Every document carries fields such as matter number, document type, author, description and dates, which power search and reporting." },
+        { "id": "l4", "label": "Versions and history", "detail": "Each save can create a new version. The history shows who changed what and when." },
+        { "id": "l5", "label": "Documents and emails", "detail": "The content itself: Word documents, PDFs, spreadsheets, images and filed emails with their attachments." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Profiling and metadata\n\nWhen you save a new document to a DMS you are usually asked to complete a **profile**. Typical fields are:\n\n- **Client and matter number** – this decides which workspace the document belongs to and who can access it.\n- **Document type** – chosen from a list, for example Letter, Contract, Attendance note.\n- **Description or title** – following the firm's naming convention.\n- **Author and typist** – who wrote it and who created it.\n- **Dates** – created, modified and sometimes the document's own date.\n\nThe DMS also assigns a **document number** that never changes, even if the description is edited. Some firms put the document number and version in the footer of every document, so a printed page can be traced back to the exact electronic version.\n\nProfiling feels like admin, but it is what makes search work. A document profiled to the wrong matter is effectively lost, and may be visible to people who should not see it."
+    },
+    {
+      "type": "text",
+      "md": "### Check-out, check-in and versioning\n\nWhen you open a document to edit it, the DMS **checks it out** to you. Others can still view it but cannot edit it, which prevents two people overwriting each other's changes. When you close it, the DMS **checks it in**, releasing the lock.\n\nWhen you save changes you are usually offered a choice: **replace the current version** or **save as a new version**. As a rule, create a new version whenever a document is sent outside the firm or reaches a stage that matters, such as *sent to client for comment* or *returned by other side*. That way the version history shows exactly what was sent and when.\n\nSome systems let you take a document **offline**, for example to work on a train. The document stays checked out until you check it back in. Forgetting to do so is a common cause of the question *why can't I edit this?*."
+    },
+    {
+      "type": "callout",
+      "variant": "practice",
+      "title": "In practice: version comments",
+      "md": "Most DMS products let you add a short comment when you save a new version. Use it. *Sent to client for comment 2 Feb* or *Other side's amendments accepted per TW* takes seconds to type and makes the version history readable months later, when nobody remembers why version 4 differs from version 3. Some firms also require the fee earner's initials when a version is approved for sending."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: the locked lease",
+      "scenario": "At 4.15pm Tomasz Wójcik asks you to insert the landlord's latest comments into the lease for 3 Mill Yard. When you open it, the DMS says the document is checked out to Melissa Grant, a trainee, since 9.30am yesterday.",
+      "steps": [
+        { "label": "Step 1", "md": "Do not save a copy to your desktop and edit that. Two divergent versions is exactly what the DMS is designed to prevent." },
+        { "label": "Step 2", "md": "Message Melissa to ask whether she is still editing the document and, if not, to check it in." },
+        { "label": "Step 3", "md": "Melissa replies that she is out of the office and took it offline yesterday to make Tomasz's earlier amendments. She checks it in from her laptop, which creates version 5 containing her changes." },
+        { "label": "Step 4", "md": "You open version 5, not version 4, and add the landlord's comments, saving as version 6 with a comment *landlord comments of 9 Feb inserted*." }
+      ],
+      "takeaway": "If a document is locked, find out why before doing anything else. Working on a copy outside the DMS risks losing someone else's changes and sending the wrong draft."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a06",
+        "kind": "compare",
+        "title": "What changed between versions?",
+        "instructions": "Version 4 of the lease was sent to the landlord's solicitors. Version 5 has come back as a clean document with no tracked changes. Click every clause that has been changed.",
+        "competency": "documents",
+        "leftTitle": "Version 4 (sent 2 February)",
+        "rightTitle": "Version 5 (returned 9 February)",
+        "rows": [
+          { "left": "1. Term: 10 years from and including 1 March 2026.", "right": "1. Term: 10 years from and including 1 March 2026.", "changed": false },
+          { "left": "2. Rent: £42,000 per annum exclusive of VAT.", "right": "2. Rent: £44,500 per annum exclusive of VAT.", "changed": true, "why": "The annual rent has increased by £2,500. A commercial term like this must go to the fee earner and client." },
+          { "left": "3. Rent-free period: 6 months from the term commencement date.", "right": "3. Rent-free period: 3 months from the term commencement date.", "changed": true, "why": "The rent-free period has been halved." },
+          { "left": "4. Permitted use: offices within Class E.", "right": "4. Permitted use: offices within Class E.", "changed": false },
+          { "left": "5. Break clause: tenant may break on the fifth anniversary on 6 months' notice.", "right": "5. Break clause: tenant may break on the fifth anniversary on 12 months' notice.", "changed": true, "why": "The notice period for the break has doubled, a change that is easy to miss in a clean document." },
+          { "left": "6. Repair: tenant to keep the premises in good repair, subject to the schedule of condition.", "right": "6. Repair: tenant to keep the premises in good repair, subject to the schedule of condition.", "changed": false },
+          { "left": "7. Alienation: no assignment of part.", "right": "7. Alienation: no assignment of part.", "changed": false }
+        ]
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "caution",
+      "title": "Always compare, never assume",
+      "md": "When a document comes back as a clean version, never assume the only changes are the ones the covering email mentions. Run a comparison against the version you sent using the firm's comparison tool, save the comparison to the file, and send it to the fee earner. Spotting changes is a support task; deciding whether they are acceptable is for the fee earner and client."
+    },
+    {
+      "type": "text",
+      "md": "### Security and ethical walls\n\nThe SRA Code of Conduct for Solicitors requires that the affairs of current and former clients are kept confidential unless disclosure is required or permitted by law or the client consents. A DMS supports this with **access controls**. By default many firms allow everyone to see most matters; sensitive matters are restricted to named users or teams.\n\nAn **ethical wall** (also called an information barrier) goes further. It is used when the firm holds confidential information for one client that is material to a matter for another client whose interests are adverse. The SRA Code allows the firm to act only in limited circumstances, including where **effective measures** have been taken that result in no real risk of disclosure. The decision to act behind a wall is made by the fee earner and the firm's risk or compliance function, not by support staff. A wall typically combines:\n\n- **Technical blocks** in the DMS, email and practice management system, so that excluded people cannot open the matter.\n- **Physical separation** of teams and paper files where possible.\n- **Written undertakings** from the people on each side not to discuss the matter.\n- **Monitoring**, such as audit logs showing attempted access."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "If you can see something you should not",
+      "md": "If you are told you are excluded from a matter, do not try to view it, discuss it or search for it. If you find you can open a matter you believe you are walled off from, or you receive a document or email about it by mistake, close it immediately and tell your supervisor or the risk team straight away. Do not forward it or try to fix the access yourself."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m08-l05-c1",
+        "competency": "technology",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "You have finished amending a contract that the fee earner will email to the other side this afternoon. How should you save it in the DMS?",
+        "options": [
+          { "id": "a", "text": "Replace the current version, so that only one copy exists." },
+          { "id": "b", "text": "Save it as a new version and add a comment describing the change." },
+          { "id": "c", "text": "Save a new document with *FINAL* added to the name." },
+          { "id": "d", "text": "Save it to your desktop so that the fee earner can attach it easily." }
+        ],
+        "answer": ["b"],
+        "explanation": "A document about to leave the firm should be saved as a new version so the history shows exactly what was sent. Replacing loses the previous draft, a separate FINAL document breaks the version chain and invites confusion, and saving outside the DMS breaks security and the file record."
+      }
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m08-a07",
+        "kind": "match",
+        "title": "DMS vocabulary",
+        "instructions": "Match each DMS term to what it does.",
+        "competency": "technology",
+        "pairs": [
+          { "left": "Profile", "right": "Metadata such as matter number, document type and author recorded when saving" },
+          { "left": "Check-out", "right": "Locks the document so only one person can edit it" },
+          { "left": "Version history", "right": "Shows each saved iteration, who created it and when" },
+          { "left": "Workspace", "right": "Holds all documents and emails for one matter in a standard folder structure" },
+          { "left": "Ethical wall", "right": "Blocks named people from accessing a matter" },
+          { "left": "Document number", "right": "A unique reference that stays the same even if the description changes" }
+        ],
+        "feedback": "These concepts appear in every major DMS, even though the screens and labels differ."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ",
+      "md": "Some firms make profiling compulsory for every field; others auto-fill most fields from the workspace. Some require a new version for every save; others leave it to the user. Some restrict all matters by default. Learn your firm's DMS rules in your induction and keep the user guide handy."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m08-f013", "m08-f014", "m08-f015", "m08-f016"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "A DMS stores, profiles, versions, secures and indexes documents and emails by client and matter.",
+        "Accurate profiling, especially the client-matter number, is what makes documents findable and correctly secured.",
+        "Check-out prevents overwriting; save a new version whenever a document leaves the firm or reaches a key stage.",
+        "Compare returned documents against the version sent rather than relying on the covering email.",
+        "Ethical walls protect confidential information; respect any exclusion and report any access you should not have."
+      ]
+    }
+  ]
+}

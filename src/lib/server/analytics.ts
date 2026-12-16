@@ -1,0 +1,23 @@
+import { run } from "./db";
+import { londonDay } from "./time";
+
+/**
+ * First-party analytics stored in D1 (no third-party trackers).
+ * Without analytics consent, visitors are counted with a salted hash of IP + user agent
+ * that rotates daily and is never stored in raw form; no cookie is set. With consent, a
+ * random first-party visitor id cookie improves multi-day funnel attribution.
+ */
+export async function track(name: string, opts: { path?: string; userId?: string | null; visitor?: string; referrer?: string | null; props?: unknown } = {}) {
+  try {
+    const t = Date.now();
+    await run(
+      "INSERT INTO analytics_events (ts, day, name, path, visitor, user_id, referrer, props_json) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+      t, londonDay(t), name, opts.path ?? null, opts.visitor ?? null, opts.userId ?? null,
+      opts.referrer ? opts.referrer.slice(0, 200) : null, opts.props === undefined ? null : JSON.stringify(opts.props),
+    );
+  } catch {
+    /* analytics must never break a request */
+  }
+}
+
+export const BOT_UA = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|httpclient/i;

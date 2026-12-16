@@ -1,0 +1,136 @@
+{
+  "id": "m14-l04",
+  "module": "m14",
+  "number": 4,
+  "title": "The employment tribunal process from ET1 to appeal",
+  "summary": "Follow a claim through the employment tribunal, from the ET1 and ET3 through case management and preliminary hearings to the final hearing, judgment and appeal.",
+  "estimatedMinutes": 27,
+  "competency": "disputes",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Claimant", "definition": "The person who brings the tribunal claim, usually an employee, worker or job applicant." },
+    { "term": "Respondent", "definition": "The party the claim is brought against, usually the employer, and sometimes individual employees as well." },
+    { "term": "ET1", "definition": "The prescribed claim form." },
+    { "term": "ET3", "definition": "The prescribed response form." },
+    { "term": "List of issues", "definition": "A document setting out the legal and factual questions the tribunal must decide." },
+    { "term": "Schedule of loss", "definition": "The claimant's breakdown of the compensation claimed and how it is calculated." },
+    { "term": "Written reasons", "definition": "The tribunal's full written explanation of its decision, needed for any appeal." }
+  ],
+  "sources": ["gov-employment-tribunal", "legislation-et-rules-2024", "legislation-et-rules-2024-r17", "judiciary-et-practice-directions", "judiciary-et-presidents-letter-sep-2026", "gov-eat-appeal", "acas-early-conciliation"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "Employment tribunals are independent judicial bodies that decide disputes between employers and individuals. They are less formal than the civil courts: there are no wigs or gowns, many claimants represent themselves, and the procedure is designed to be accessible. But the procedure is still governed by rules, and deadlines in tribunal orders are enforced. For general civil litigation, see Module 11; this lesson focuses on what is distinctive about the tribunal.\n\nThe procedure is set out in the **Employment Tribunal Procedure Rules 2024** (SI 2024/1155), which came into force on 6 January 2025 and replaced the 2013 rules. The Presidents of the Employment Tribunals also issue Practice Directions and Presidential Guidance, published on the judiciary website. Older guidance written for the 2013 rules is read as referring to the 2024 rules using a conversion table, so you may see old rule numbers in older documents."
+    },
+    {
+      "type": "diagram",
+      "id": "m14-g03",
+      "kind": "flow",
+      "title": "Main stages of an employment tribunal claim",
+      "caption": "A simplified flow. Not every claim passes through every stage, and many settle along the way through Acas or a settlement agreement.",
+      "nodes": [
+        { "id": "n1", "label": "Acas early conciliation", "detail": "Required before most claims. Produces a certificate number if there is no settlement." },
+        { "id": "n2", "label": "ET1 presented", "detail": "The claimant presents the prescribed claim form, normally online, including the certificate number." },
+        { "id": "n3", "label": "ET3 response", "detail": "The tribunal sends the claim to the respondent, which must present its response within 28 days of the date the claim was sent, subject to any direction." },
+        { "id": "n4", "label": "Case management", "detail": "The tribunal identifies the issues and makes orders, often at a case management preliminary hearing, for disclosure, schedule of loss, bundle and witness statements." },
+        { "id": "n5", "label": "Preparation", "detail": "The parties comply with the orders: documents are exchanged, the bundle is agreed, witness statements are exchanged." },
+        { "id": "n6", "label": "Final hearing", "detail": "Evidence is heard and the tribunal decides liability and, where relevant, remedy." },
+        { "id": "n7", "label": "Judgment and appeal", "detail": "Judgment is given orally or in writing. An appeal on a point of law may go to the Employment Appeal Tribunal." }
+      ]
+    },
+    {
+      "type": "text",
+      "md": "### Starting the claim: the ET1\n\nA claim starts when the claimant presents an **ET1** claim form. Since 6 January 2025, rule 9 of the 2024 rules gives the Presidents power to prescribe the forms, and new versions of the ET1 and ET3 took effect on 1 October 2026. According to the Presidents' letter of 30 September 2026, the new ET1 includes a question about the parties' preference for the composition of the tribunal panel and a question asking for the date of the most recent event complained about, to help measure the effect of the longer time limits. The ET3 has a matching panel question.\n\nThe Practice Directions on presentation of claims set out permissible methods of presenting a claim. Parties are strongly encouraged to use the online service. The PDF versions of the forms may be used for the other permitted methods, but the Presidents have warned that the email address for one method must not be used for general correspondence with a regional office; such correspondence is ignored.\n\nThe ET1 includes the claimant's and respondent's details, the Acas early conciliation certificate number (or the exemption relied on), the type of claim, the details of the claim and the remedy sought. Many represented claimants attach separate **particulars** or **grounds of complaint** drafted by the solicitor or counsel. The tribunal checks the claim and may reject it if, for example, it lacks a valid certificate number where one is required."
+    },
+    {
+      "type": "text",
+      "md": "### The response: the ET3\n\nThe tribunal sends a copy of the claim to each respondent. Under **rule 17** of the 2024 rules, the tribunal must receive the response within **28 days of the date the copy of the claim form was sent by the tribunal**, subject to any direction. Note that the period runs from the date the tribunal *sent* the claim, not the date the employer opened the envelope. A respondent who needs more time must apply for an extension, and if no response is presented in time the respondent risks a judgment being issued without its participation (rule 22).\n\nWhen your firm acts for an employer, the moment a claim arrives is critical. Check the date on the tribunal's covering letter, calculate the response date for the fee earner to confirm, and diarise it immediately with reminders. Clients sometimes forward the claim days after it arrived, which shortens the time available. The ET3 usually attaches **grounds of resistance**, setting out the respondent's case."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m14-l04-c1",
+        "competency": "deadlines",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "An employer client emails you a tribunal letter dated 4 March enclosing an ET1. The client says it arrived on 9 March. Under rule 17, from when does the 28-day response period run?",
+        "options": [
+          { "id": "a", "text": "From 9 March, when the client received it" },
+          { "id": "b", "text": "From the date the tribunal sent the copy of the claim form, shown on the tribunal's letter" },
+          { "id": "c", "text": "From the date the claimant presented the ET1" },
+          { "id": "d", "text": "From the date the client forwarded it to the firm" }
+        ],
+        "answer": ["b"],
+        "explanation": "Rule 17 requires the tribunal to receive the response within 28 days of the date the copy of the claim form was sent by the tribunal. The fee earner confirms the exact date, and any delay in the client forwarding the claim eats into the time available."
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Case management and preliminary hearings\n\nAfter the response, an Employment Judge reviews the file. In many cases, particularly discrimination and whistleblowing claims, the tribunal lists a **preliminary hearing for case management**, often by telephone or video. The parties are usually asked to complete an **agenda for case management** in advance and to try to agree a **list of issues**. The judge then makes **case management orders** with dates for:\n\n- the claimant's **schedule of loss**;\n- **disclosure** of relevant documents by both sides;\n- preparation of an agreed **bundle** of documents;\n- exchange of **witness statements**; and\n- the **final hearing**, with its length and whether it will be in person or by video.\n\nA preliminary hearing can also decide a **preliminary issue**, such as whether the claim was presented in time, whether the claimant was an employee or worker, or whether the claimant was disabled under the Equality Act 2010. The tribunal can also consider striking out a claim or response, or ordering a deposit where an argument has little reasonable prospect of success. Judicial mediation may be offered in suitable cases.\n\nEvery order has a date, and each date must be diarised with internal reminders. Orders are often made in a written record of the preliminary hearing sent days later, so make sure the file is updated when it arrives."
+    },
+    {
+      "type": "text",
+      "md": "### Final hearing, judgment and appeal\n\nAt the **final hearing**, the tribunal (an Employment Judge sitting alone or with non-legal members, depending on the claim and any direction) hears evidence from witnesses, who give evidence on oath or affirmation and are cross-examined, and then hears submissions. Witness statements usually stand as evidence in chief. The tribunal decides **liability** and, if the claim succeeds, **remedy**, which may be dealt with at the same hearing or a separate one.\n\nThe **judgment** may be given orally at the end of the hearing or reserved and sent in writing later. Written reasons matter for any appeal: GOV.UK explains that if reasons were not given at the hearing, they must be requested within 14 days of the decision being sent. Employment tribunal judgments are generally published online, which clients sometimes find surprising and which the fee earner may need to discuss with them.\n\nAn **appeal** lies to the **Employment Appeal Tribunal (EAT)** on a point of law, for example that the tribunal misapplied the law or followed an unfair procedure that affected the outcome. GOV.UK states that the appeal must be made within **42 days** of the date the decision or the written reasons were sent, and must arrive **by 4pm on the final day**, using **Form T444**. Extensions are rarely granted. Separately, a party can apply to the employment tribunal itself to reconsider a judgment, within a short deadline set by the rules."
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "Judgments trigger deadlines",
+      "md": "When a judgment or written reasons arrive, record the date sent, put both on the file and alert the fee earner the same day. Appeal and reconsideration deadlines run from that date, and the fee earner will need to advise the client quickly. Diarise only dates the fee earner has confirmed."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: a case management order arrives",
+      "scenario": "Harcourt Vale acts for claimant Grace Mensah in a discrimination claim against Pembury Housing Trust. After a case management preliminary hearing by video, the tribunal sends a written record of the hearing with orders. Associate Kwame Asante asks you to deal with the diary.",
+      "steps": [
+        { "label": "Step 1", "md": "You read the whole record, not just the orders section, and list every action with its deadline and the party responsible: schedule of loss (claimant), disclosure lists (both), bundle index (respondent to prepare, claimant to comment), witness statements (both), and the final hearing dates." },
+        { "label": "Step 2", "md": "You enter each deadline in the case management system with reminders, for example 14 and 7 days before, and block the hearing dates in Kwame's and the counsel clerk's diaries." },
+        { "label": "Step 3", "md": "You note that the final hearing is to be by video and that the tribunal asks parties to tell it of any adjustment needs by a set date. You add that date too." },
+        { "label": "Step 4", "md": "You send Kwame a summary table of the dates, asking him to confirm them, and a draft letter to Grace explaining the timetable for his approval." }
+      ],
+      "takeaway": "A case management order is the project plan for the claim. Capturing every date, including the less obvious ones, and getting fee earner confirmation prevents missed orders."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m14-a04",
+        "kind": "sequence",
+        "title": "Put the tribunal stages in order",
+        "instructions": "Arrange these stages of a typical employment tribunal claim in the order they usually happen.",
+        "competency": "disputes",
+        "items": [
+          "Prospective claimant notifies Acas for early conciliation",
+          "Acas issues early conciliation certificate",
+          "Claimant presents ET1 including the certificate number",
+          "Tribunal sends the claim to the respondent",
+          "Respondent presents ET3 with grounds of resistance",
+          "Case management preliminary hearing and orders",
+          "Disclosure, bundle preparation and exchange of witness statements",
+          "Final hearing",
+          "Judgment and, if requested, written reasons"
+        ],
+        "feedback": "Early conciliation comes before the ET1. After the response, case management orders drive the preparation steps that lead to the final hearing and judgment."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Regions and listing practice differ",
+      "md": "Employment tribunal regions differ in how quickly they list hearings, whether case management hearings are by telephone or video, and how they prefer documents to be sent. Read each tribunal letter carefully and follow the instructions it gives rather than assuming the last case's approach applies."
+    },
+    {
+      "type": "flashcards",
+      "cards": ["m14-f017", "m14-f018", "m14-f019", "m14-f020"]
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The Employment Tribunal Procedure Rules 2024 have governed tribunal procedure since 6 January 2025; older guidance is read with a conversion table.",
+        "Claims start with a prescribed ET1, normally presented online, including the Acas certificate number; new forms took effect on 1 October 2026.",
+        "Under rule 17, the ET3 must be received within 28 days of the date the tribunal sent the claim, subject to any direction.",
+        "Case management orders set dates for the schedule of loss, disclosure, bundle, witness statements and final hearing; each must be diarised.",
+        "Appeals on points of law go to the EAT, within 42 days of the decision or reasons being sent, arriving by 4pm, using Form T444."
+      ]
+    }
+  ]
+}

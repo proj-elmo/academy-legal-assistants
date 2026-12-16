@@ -1,0 +1,118 @@
+{
+  "id": "m13-l04",
+  "module": "m13",
+  "number": 4,
+  "title": "Searches, enquiries, the mortgage offer and the report on title",
+  "summary": "Learn what the main conveyancing searches reveal and when each is used, how enquiries are managed, what to check in a mortgage offer, and how the report on title comes together.",
+  "estimatedMinutes": 28,
+  "competency": "transactions",
+  "preview": false,
+  "keyTerms": [
+    { "term": "Local authority search", "definition": "A search of the local land charges register (LLC1) combined with enquiries of the local authority (CON29) about planning, building control, roads and other matters affecting the property." },
+    { "term": "Drainage and water search", "definition": "A search (commonly CON29DW) answered by the water and sewerage company about connections to the public water supply and sewers and the location of public sewers." },
+    { "term": "Environmental search", "definition": "A desktop report assessing risks such as contaminated land, flooding and ground stability from historical and environmental data." },
+    { "term": "Chancel repair liability", "definition": "An ancient liability of some landowners to contribute to the repair of the chancel of a parish church." },
+    { "term": "Coal mining search", "definition": "A report (CON29M) on past, present and future coal mining near a property, used where the property is in a coal mining reporting area." },
+    { "term": "Report on title", "definition": "The fee earner's written report to the buyer explaining the title, searches, enquiries and contract before the buyer commits to exchange." }
+  ],
+  "sources": ["law-society-conveyancing-protocol", "legislation-lra-2002-s117", "gov-coal-mining-area", "ukfinance-lenders-handbook", "hmlr-guidance"],
+  "blocks": [
+    {
+      "type": "text",
+      "md": "The seller's replies and the official copies tell the buyer a lot, but not everything. A seller may not know that the council plans a new road, that a public sewer runs under the garden, or that the house sits above old coal workings. **Searches** fill those gaps by asking public bodies and specialist providers for information. **Enquiries** then follow up on anything unclear. Together with the **mortgage offer**, these feed into the fee earner's **report on title** to the buyer.\n\nAs an assistant you will usually order searches through a search provider or direct from the relevant body, track them, chase overdue results, and present them to the fee earner. You do not interpret the results for the client."
+    },
+    {
+      "type": "text",
+      "md": "### The core searches\n\n**Local authority search.** This has two parts. The **LLC1** is a search of the local land charges register, revealing entries such as planning conditions, tree preservation orders, listed building status and some financial charges. Local land charges registers are being migrated from individual councils to a central register held by HM Land Registry, so for many areas this part is now obtained from HM Land Registry. The **CON29** contains standard enquiries of the local authority covering matters such as planning and building regulation history, whether roads are adopted (maintained at public expense), and nearby road or rail schemes. Optional enquiries can be added where relevant.\n\n**Drainage and water search.** Usually the **CON29DW**, answered by the water and sewerage company. It confirms whether the property is connected to mains water and the public sewer and shows public sewers near or within the boundaries, which can affect building works.\n\n**Environmental search.** A desktop report from a specialist provider that draws on historical maps and environmental data to flag risks such as contaminated land, flooding and ground instability. It may recommend further investigation."
+    },
+    {
+      "type": "text",
+      "md": "### Searches used depending on location and circumstances\n\n**Chancel repair.** Some properties in parishes with historic church links may carry a liability to contribute to repairing the chancel of the parish church. Since 13 October 2013 this liability is no longer an overriding interest under the Land Registration Act 2002, which reduced the risk for registered land bought for value, but the position can still need checking, for example with unregistered land. The fee earner decides whether a chancel search or indemnity insurance is appropriate.\n\n**Coal mining.** Where a property lies within a **coal mining reporting area**, a **CON29M** coal mining report is obtained. The data comes from the body formerly called the Coal Authority, now the **Mining Remediation Authority**. Other mining searches exist for specific areas, such as tin mining in parts of Cornwall and Devon, and brine extraction in parts of Cheshire.\n\n**Other searches** may be appropriate: flood reports, searches relating to major infrastructure projects, or an **index map search** (SIM) to check whether unregistered land has any registered interests. Which searches are needed depends on the location, the type of property and the lender's requirements, and the decision belongs to the fee earner."
+    },
+    {
+      "type": "callout",
+      "variant": "variation",
+      "title": "Firms differ: search packs and lender requirements",
+      "md": "Many firms have a **standard search pack** ordered on every purchase, with additional searches triggered by postcode or by the fee earner. Lenders set their own requirements, and the UK Finance Mortgage Lenders' Handbook and each lender's own part of it state what the conveyancer must do. Some transactions use **search indemnity insurance** instead of a particular search, but only where the fee earner considers it appropriate and the lender accepts it. Follow the fee earner's instructions on each file."
+    },
+    {
+      "type": "activity",
+      "activity": {
+        "id": "m13-a04",
+        "kind": "decision-tree",
+        "title": "Does this purchase need an extra search?",
+        "instructions": "Work through the tree to decide what you should do about additional searches on a new residential purchase file. Then test yourself against the scenarios.",
+        "competency": "transactions",
+        "start": "q1",
+        "nodes": {
+          "q1": { "text": "Has the fee earner specified the searches for this file, or does the firm's standard pack apply?", "options": [ { "label": "Yes, searches have been specified", "next": "q2" }, { "label": "No instructions yet", "next": "o1" } ] },
+          "q2": { "text": "Does the postcode check or search provider flag the property as within a coal mining reporting area or another mining area?", "options": [ { "label": "Yes", "next": "o2" }, { "label": "No", "next": "q3" } ] },
+          "q3": { "text": "Is the land unregistered, or does anything else unusual appear, such as a lender requirement not covered by the standard pack?", "options": [ { "label": "Yes", "next": "o3" }, { "label": "No", "next": "o4" } ] },
+          "o1": { "outcome": "Do not guess. Ask the fee earner which searches to order before spending the client's money on disbursements.", "tone": "escalate" },
+          "o2": { "outcome": "Flag the mining area to the fee earner and, if the firm's procedure says so or the fee earner confirms, add the relevant mining report to the order.", "tone": "caution" },
+          "o3": { "outcome": "Raise the point with the fee earner, who will decide on additional searches such as an index map search or anything the lender requires.", "tone": "escalate" },
+          "o4": { "outcome": "Order the specified searches, record the order date and diarise a chaser in line with the provider's expected turnaround.", "tone": "ok" }
+        },
+        "scenarios": [
+          { "text": "A new purchase arrives with no note from the fee earner about searches. The client is keen for you to 'just order everything'.", "expected": "o1" },
+          { "text": "The fee earner has asked for the standard pack. The search provider's report says the property is in a coal mining reporting area.", "expected": "o2" },
+          { "text": "The standard pack is specified, the property is registered and nothing unusual has been flagged.", "expected": "o4" }
+        ]
+      }
+    },
+    {
+      "type": "text",
+      "md": "### Enquiries\n\nOnce the pack and search results are in, the buyer's fee earner raises **additional enquiries** with the seller's conveyancer about anything unclear: a missing building regulation certificate, a TA6 reply mentioning a boundary dispute, a planning entry in the local search. You may draft routine enquiries from the fee earner's notes and will certainly track them. A simple enquiries log showing each question, the date raised, the reply and whether it is satisfied keeps everyone clear about what is outstanding.\n\nThe Conveyancing Protocol discourages raising standard enquiries that are already answered by the forms, so enquiries should be specific to the property and the transaction."
+    },
+    {
+      "type": "text",
+      "md": "### The mortgage offer\n\nWhere the buyer is borrowing, the lender issues a **mortgage offer** and instructs the firm, usually the same firm acting for the buyer, to act for it. Check the offer carefully and flag any mismatch to the fee earner:\n\n- the **borrowers' names** match the buyers and the identity evidence;\n- the **property address** and **purchase price** match the contract;\n- the **loan amount** and any **retention** (money held back until works are done) are understood;\n- **special conditions**, for example a requirement that a named person moves out or that certain works are completed;\n- the **expiry date**, because completion must happen before the offer expires.\n\nIf the price changes, or the conveyancer learns something the lender would regard as material, the lender may need to be told. That is a decision for the fee earner, guided by the lender's instructions."
+    },
+    {
+      "type": "example",
+      "title": "Worked example: building the report on title",
+      "scenario": "Fee earner Ruth Castellano asks you to prepare a draft report on title for her clients, Jamal and Sofia Haddad, who are buying a leasehold flat. The searches, replies to enquiries and mortgage offer are on the file.",
+      "steps": [
+        { "label": "Step 1", "md": "You open the firm's report on title template and fill in the **factual sections**: property address, title number, tenure, lease length remaining, ground rent and service charge figures from the management pack, and the price and deposit." },
+        { "label": "Step 2", "md": "You attach copies of the **plan**, the **search results** and the **replies to enquiries**, listing each in an index." },
+        { "label": "Step 3", "md": "You summarise the **mortgage offer** conditions and note the offer expiry date in bold." },
+        { "label": "Step 4", "md": "You leave the sections on the **legal effect** of the lease terms, the search results and any risks blank for Ruth, with a note of the points you noticed, such as a planned increase in the service charge mentioned in the management pack." }
+      ],
+      "takeaway": "Assistants can do a great deal of the factual groundwork for a report on title. The analysis, advice and the decision about what the client needs to know belong to the fee earner, who signs the report."
+    },
+    {
+      "type": "check",
+      "question": {
+        "id": "m13-l04-c1",
+        "competency": "transactions",
+        "difficulty": 2,
+        "format": "mcq",
+        "stem": "A buyer wants to know whether their new house is connected to the public sewer. Which search is most likely to answer this?",
+        "options": [
+          { "id": "a", "text": "The local land charges search (LLC1)" },
+          { "id": "b", "text": "The drainage and water search (CON29DW)" },
+          { "id": "c", "text": "The coal mining search (CON29M)" },
+          { "id": "d", "text": "The chancel repair search" }
+        ],
+        "answer": ["b"],
+        "explanation": "The drainage and water search is answered by the water and sewerage company and covers connections to mains water and the public sewer. The LLC1 reveals local land charges such as planning conditions, the CON29M covers coal mining, and a chancel search concerns liability for church repairs."
+      }
+    },
+    {
+      "type": "callout",
+      "variant": "escalate",
+      "title": "When a search result worries the client",
+      "md": "Clients sometimes ring as soon as they see a search result that looks alarming, such as a flood warning or a planning application next door. Acknowledge their concern, confirm the fee earner has the result and will cover it in the report, and pass on the query the same day. Do not reassure them that it is 'nothing to worry about' and do not suggest they renegotiate the price."
+    },
+    {
+      "type": "summary",
+      "points": [
+        "The core searches are the local authority search (LLC1 and CON29), the drainage and water search (CON29DW) and usually an environmental search.",
+        "Chancel, coal mining and other location-specific searches are used depending on the property's location, the tenure and the lender's requirements.",
+        "Additional enquiries should be specific to the property, and a clear enquiries log keeps track of what is outstanding.",
+        "Check mortgage offers for names, address, price, loan, retentions, special conditions and expiry date, and flag mismatches.",
+        "Assistants prepare the factual parts of the report on title; the fee earner provides the advice and signs it."
+      ]
+    }
+  ]
+}
