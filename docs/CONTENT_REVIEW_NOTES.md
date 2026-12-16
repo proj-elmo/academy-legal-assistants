@@ -252,3 +252,17 @@ All CPD units were drafted and checked automatically. None has been reviewed by 
 - cpd-038: Art. 33 72-hour rule; descriptions of cloud sharing settings may date.
 - cpd-039: refers to courts criticising fictitious authorities without naming cases. No rules specific to AI are stated.
 - cpd-040: SRA Code 6.3 is paraphrased.
+
+### cpd-041 to cpd-050
+- cpd-050:
+  - Legal Ombudsman limits (8 weeks; 6 months from the final response; 1-year outer limit from 1 April 2023) come from search summaries, not the scheme rules text.
+  - SRA Code 8.2–8.4 is paraphrased.
+  - The Transparency Rules requirement to publish the complaints procedure is stated from memory.
+- cpd-042: the claim that the ICO highlights misdirected email as a common incident is general knowledge. Arts 33–34 duties; Code 7.11 is paraphrased.
+- cpd-041: CPR 31.20 is cited from memory. Privilege categories and the crime/fraud exception are described generally.
+- cpd-044: the DPA 2018 crime/taxation exemption is described without a schedule reference. The SAR one-month period; LPA and deputyship points are general.
+- cpd-046: MLR 2017 content is stated from memory without regulation numbers: CDD triggers, the >25% beneficial owner test, EDD and PEPs, and five-year records.
+- cpd-047: POCA offences are described without section numbers. The client-account banking-facility ban; the DAML process is described without time periods.
+- cpd-048: the fraud reporting service is not named (Action Fraud / Report Fraud transition). Confirmation of Payee is described generally.
+- cpd-049: SRA Code 6.1–6.5 is summarised from memory.
+- cpd-045: the SRA offensive-communications warning notice; privacy of children proceedings; protection of the title "solicitor".
