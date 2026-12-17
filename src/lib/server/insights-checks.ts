@@ -69,7 +69,7 @@ export async function briefFor(a: ArticleRow) {
     "SELECT id, brief_json, status FROM ins_briefs WHERE article_id = ? OR proposed_slug = ? ORDER BY (article_id = ?) DESC, updated_at DESC LIMIT 1", a.id, a.slug, a.id);
 }
 
-export async function runChecks(articleId: string): Promise<{ results: CheckResult[]; blocking: boolean; article: ArticleRow }> {
+export async function runChecks(articleId: string, opts: { batchSlugs?: Set<string> } = {}): Promise<{ results: CheckResult[]; blocking: boolean; article: ArticleRow }> {
   const a = await getArticle(articleId);
   if (!a) throw new InsightError("Article not found", 404);
   const ex = parse<Record<string, string>>(a.check_exceptions_json, {});
@@ -146,7 +146,9 @@ export async function runChecks(articleId: string): Promise<{ results: CheckResu
   const badLinks = r.links.filter((l) => !l.external && /^\/insights\//.test(l.href));
   const missing: string[] = [];
   for (const l of badLinks) {
-    const slug = l.href.replace(/^\/insights\//, "");
+    const slug = l.href.replace(/^\/insights\//, "").split(/[?#]/)[0];
+    // Articles published together in one batch may link to each other.
+    if (opts.batchSlugs?.has(slug)) continue;
     const d = await first<{ status: string }>("SELECT status FROM ins_articles WHERE slug = ?", slug);
     if (!d || !LIVE_STATUSES.includes(d.status as never)) missing.push(l.href);
   }
@@ -165,13 +167,13 @@ export async function runChecks(articleId: string): Promise<{ results: CheckResu
  * Publish now, or schedule. Agents need the "publish" scope and settings.insights.agentPublish
  * set to "allowed"; otherwise they can only submit for review (status "approved" by an editor).
  */
-export async function publishArticle(articleId: string, actor: Actor, opts: { at?: number | null } = {}) {
+export async function publishArticle(articleId: string, actor: Actor, opts: { at?: number | null; batchSlugs?: Set<string> } = {}) {
   const s = await getSettings();
   if (!actor.isAdmin) {
     if (!actor.scopes.has("publish")) throw new InsightError("This agent cannot publish. Submit the article for review instead.", 403);
     if (s.insights.agentPublish !== "allowed") throw new InsightError("Agent publishing is disabled in Settings → Insights. Submit for review instead.", 403);
   }
-  const { results, blocking, article } = await runChecks(articleId);
+  const { results, blocking, article } = await runChecks(articleId, { batchSlugs: opts.batchSlugs });
   if (blocking) throw new InsightError(`Publication blocked: ${results.filter((r) => r.status === "fail").map((r) => r.label).join("; ")}`, 409);
   if (!actor.isAdmin && article.status !== "approved") throw new InsightError("Agents can publish only articles an editor has approved.", 403);
   const t = Date.now();
@@ -193,6 +195,34 @@ export async function publishArticle(articleId: string, actor: Actor, opts: { at
   await audit(actor.userId, at ? "insights.scheduled" : "insights.published", article.id, { slug: article.slug, by: actor.ref, at });
   if (!at) try { await (await import("./seo-links")).onArticlePublished(article.id, actor.ref); } catch (e) { console.error("bidirectional linking failed", e); }
   return { status: at ? "scheduled" : "published", at };
+}
+
+/**
+ * Publish a set of articles together (a launch or a linked series), administrators only. Every check
+ * still runs; the only difference is that links between members of the batch count as live. `batch`
+ * is the whole set (ids or slugs); `ids` is the part to handle in this call, so a large batch can be
+ * spread over several requests (Workers CPU limits). With `dryRun`, nothing is published.
+ */
+export async function publishBatch(batch: string[], ids: string[], actor: Actor, opts: { dryRun?: boolean } = {}) {
+  if (!actor.isAdmin) throw new InsightError("Only administrators can publish a batch.", 403);
+  if (!batch.length || batch.length > 200) throw new InsightError("A batch holds 1–200 articles.");
+  const rows = await all<{ id: string; slug: string; status: string }>(
+    `SELECT id, slug, status FROM ins_articles WHERE id IN (${batch.map(() => "?").join(",")}) OR slug IN (${batch.map(() => "?").join(",")})`, ...batch, ...batch);
+  const batchSlugs = new Set(rows.map((r) => r.slug));
+  const act = rows.filter((r) => ids.includes(r.id) || ids.includes(r.slug));
+  const out: { slug: string; ok: boolean; status: string; failing?: string[] }[] = [];
+  for (const r of act) {
+    if (LIVE_STATUSES.includes(r.status as never)) { out.push({ slug: r.slug, ok: true, status: r.status }); continue; }
+    if (opts.dryRun) {
+      const c = await runChecks(r.id, { batchSlugs });
+      out.push({ slug: r.slug, ok: !c.blocking, status: r.status, failing: c.results.filter((x) => x.status === "fail").map((x) => `${x.id}: ${x.detail}`) });
+      continue;
+    }
+    try { const p = await publishArticle(r.id, actor, { batchSlugs }); out.push({ slug: r.slug, ok: true, status: p.status }); }
+    catch (e) { out.push({ slug: r.slug, ok: false, status: r.status, failing: [e instanceof Error ? e.message : String(e)] }); }
+  }
+  await audit(actor.userId, opts.dryRun ? "insights.batch_checked" : "insights.batch_published", null, { by: actor.ref, batch: batch.length, handled: out.map((o) => `${o.slug}:${o.ok ? o.status : "blocked"}`) });
+  return out;
 }
 
 /** Cron: publish scheduled articles that are due (checks run again at that moment). */

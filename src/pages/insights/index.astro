@@ -93,34 +93,6 @@ const mag = layout === "magazine";
 
   <Masthead compact={libraryMode} categories={facets.categories} current={state.category} h1={!libraryMode} />
 
-  {!libraryMode && empty && (
-    <section class="ins-firstissue" aria-labelledby="fi-h">
-      <div class="wrap">
-        <div class="ins-fi-grid">
-          <div>
-            <p class="ins-sec-kicker">First issues in preparation</p>
-            <h2 id="fi-h">A publication for the people who keep legal work moving.</h2>
-            <p class="ins-fi-lede">ALA Insights will publish career guides, practical skills explainers, legal technology guides, interactive exercises and analysis for legal assistants, legal secretaries and paralegals in England and Wales — written and maintained by the Academy's editorial team.</p>
-            <div class="btn-row mt-2">
-              <a class="btn btn-gold btn-lg" href="/first-day"><span class="arrow">Try the free lesson — no sign-up</span></a>
-              <a class="btn btn-outline btn-lg" href="#briefing">Get ALA Briefing</a>
-            </div>
-            <p class="ins-fi-note"><a href="/first-day">Your First Day at a Law Firm</a>: an interactive, 12-minute lesson set in a fictional firm, with a personal competency report at the end.</p>
-          </div>
-          <div class="ins-fi-cover" aria-hidden="true" set:html={artHtml({ slug: "first-issues-in-preparation", category: "careers", image: null }, "square")} />
-        </div>
-        <div class="ins-coverage">
-          <h3 class="ins-coverage-h">What we will cover</h3>
-          <ol class="ins-coverage-list">
-            {facets.categories.map((c, i) => (
-              <li><span class="ins-cov-n">{String(i + 1).padStart(2, "0")}</span><div><p class="ins-cov-t">{c.name}</p>{c.description && <p class="ins-cov-d">{c.description}</p>}</div></li>
-            ))}
-          </ol>
-        </div>
-      </div>
-    </section>
-  )}
-
   {!libraryMode && lead && (
     <section class={`ins-front ins-front-${layout}`} aria-labelledby="front-h">
       <h2 id="front-h" class="sr-only">Featured</h2>

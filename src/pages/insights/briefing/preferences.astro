@@ -32,7 +32,7 @@ const masked = row ? row.email.replace(/^(.{1,2})[^@]*(@.*)$/, "$1•••$2") 
         {!row ? (
           <>
             <h1>This link is not valid</h1>
-            <p>The link may be incomplete. Use the link at the foot of any ALA Briefing email, or <a href="/insights/briefing#subscribe">subscribe again</a>.</p>
+            <p>The link may be incomplete. Use the link at the foot of any ALA Briefing email, or <a href="/insights#briefing">subscribe again</a>.</p>
           </>
         ) : (
           <>
@@ -67,7 +67,7 @@ const masked = row ? row.email.replace(/^(.{1,2})[^@]*(@.*)$/, "$1•••$2") 
                 <button class="btn" type="submit">Resubscribe</button>
               </form>
             ) : (
-              <p><a href="/insights/briefing#subscribe">Subscribe again</a></p>
+              <p><a href="/insights#briefing">Subscribe again</a></p>
             )}
           </>
         )}

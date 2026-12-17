@@ -14,7 +14,6 @@ export const GET: APIRoute = async ({ site }) => {
   const latest = rows.reduce((m, r) => Math.max(m, r.substantive_update_at ?? 0, r.published_at), 0);
   const urls = [
     `  <url><loc>${base}/insights</loc>${latest ? `<lastmod>${day(latest)}</lastmod>` : ""}</url>`,
-    `  <url><loc>${base}/insights/briefing</loc></url>`,
     ...rows.map((r) => `  <url><loc>${base}/insights/${r.slug}</loc><lastmod>${day(Math.max(r.substantive_update_at ?? 0, r.published_at))}</lastmod></url>`),
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>\n`;

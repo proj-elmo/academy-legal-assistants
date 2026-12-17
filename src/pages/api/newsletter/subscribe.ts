@@ -15,10 +15,10 @@ import { first } from "~/lib/server/db";
 export const POST: APIRoute = async ({ request, locals, redirect, cookies }) => {
   if (!sameOrigin(request)) return bad("Cross-origin request refused", 403);
   const isJson = (request.headers.get("content-type") ?? "").includes("application/json");
-  const fail = (msg: string, status = 400) => (isJson ? bad(msg, status) : redirect(`/insights/briefing?error=${encodeURIComponent(msg)}#subscribe`, 303));
+  const fail = (msg: string, status = 400) => (isJson ? bad(msg, status) : redirect(`/insights?briefing_error=${encodeURIComponent(msg)}#briefing`, 303));
   if (!(await limitByIp(request, "nl-subscribe", 8, 3600))) return fail("Too many sign-ups from this connection. Please try again later.", 429);
   const b = await readBody(request).catch(() => ({} as Record<string, any>));
-  if (b.website) return isJson ? json({ ok: true }) : redirect("/insights/briefing?status=check#subscribe", 303); // honeypot
+  if (b.website) return isJson ? json({ ok: true }) : redirect("/insights?briefing=check#briefing", 303); // honeypot
   if (!(await verifyTurnstile(b["cf-turnstile-response"] ?? b.turnstile, request))) return fail("Please complete the security check.");
   const consent = b.consent === true || b.consent === "1" || b.consent === "on" || b.consent === "yes";
   // Partner or affiliate credit for the sign-up comes from this browser's live referral, never from the form.
@@ -31,5 +31,5 @@ export const POST: APIRoute = async ({ request, locals, redirect, cookies }) => 
     const articleId = typeof b.articleId === "string" && /^[\w-]{3,64}$/.test(b.articleId) ? b.articleId : null;
     await track("ins_newsletter_signup", { path: source.startsWith("article:") ? `/insights/${source.slice(8)}` : "/insights", userId: locals.user?.id ?? null, visitor: locals.visitor, props: { source, articleId } });
   }
-  return isJson ? json({ ok: true, message: "Check your inbox: we have sent a link to confirm your subscription." }) : redirect("/insights/briefing?status=check#subscribe", 303);
+  return isJson ? json({ ok: true, message: "Check your inbox: we have sent a link to confirm your subscription." }) : redirect("/insights?briefing=check#briefing", 303);
 };

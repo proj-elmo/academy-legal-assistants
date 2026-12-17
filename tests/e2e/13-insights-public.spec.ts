@@ -202,8 +202,8 @@ test("RSS feed and sitemap are valid XML listing live articles only", async ({ p
 test("ALA Briefing: subscribe, confirm by email link, unsubscribe", async ({ page }) => {
   await distinctIp(page);
   const email = uniqueEmail("briefing");
-  await page.goto("/insights/briefing");
-  const form = page.locator("#briefing-form");
+  await page.goto("/insights");
+  const form = page.locator("#briefing form");
   await form.locator('input[type="email"]').fill(email);
   // Consent is required.
   await form.getByRole("button", { name: "Subscribe" }).click();

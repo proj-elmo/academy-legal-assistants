@@ -8,7 +8,7 @@ import {
   AGENT_SCOPES, PRODUCT_KEYS, SEARCH_INTENTS, INSIGHT_STATUSES, InsightError, LIVE_STATUSES, articlePageId, changeSlug, ensurePreviewToken,
   getArticle, saveArticle, updateSeoPage, validSlug, type ArticleInput, type InsightStatus, type Source, type Sponsor,
 } from "~/lib/server/insights";
-import { publishArticle } from "~/lib/server/insights-checks";
+import { publishArticle, publishBatch } from "~/lib/server/insights-checks";
 import type { Actor } from "~/lib/server/agent-auth";
 import {
   archiveArticle, duplicateArticle, fromLondonInput, markSubstantiveUpdate, recordException, removeException, restoreRevision, transition, unarchive,
@@ -102,6 +102,16 @@ export const POST: APIRoute = async (ctx) => {
   // Site administrators hold every editorial right (see insights-admin.ts for the role matrix).
   const role = "admin" as const;
   try {
+    if (b.action === "publish-batch") {
+      // Publish selected articles together (links between them count as live). JSON for scripted use, otherwise back to the list.
+      const batch = asList(b.batch).length ? asList(b.batch) : asList(b.ids);
+      const ids = asList(b.ids).length ? asList(b.ids) : batch;
+      const out = await publishBatch(batch, ids, adminActor(me), { dryRun: b.dryRun === "1" || b.dryRun === true });
+      if (b.format === "json") return new Response(JSON.stringify({ ok: true, data: out }), { headers: { "content-type": "application/json" } });
+      const blocked = out.filter((o) => !o.ok);
+      b._back = "/admin/insights/articles";
+      return backTo(ctx, b, blocked.length ? `${out.length - blocked.length} published; ${blocked.length} blocked: ${blocked.map((o) => `${o.slug} (${(o.failing ?? []).join("; ").slice(0, 160)})`).join(" · ").slice(0, 900)}` : `${out.length} article(s) published together.`, blocked.length ? "bad" : undefined);
+    }
     switch (b.action) {
       case "create": {
         const title = str(b.title, "Working title", 200, true);
