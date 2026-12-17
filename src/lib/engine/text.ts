@@ -83,9 +83,33 @@ export function jaccard<T>(a: Iterable<T>, b: Iterable<T>): number {
 }
 
 /** Similarity of two short strings (titles, queries): token Jaccard blended with bigram Jaccard. */
+// Short phrases (queries, titles) are compared thousands of times in an overlap scan: memoise their
+// token and bigram lists. Bounded, so long-running isolates cannot grow it without limit.
+const phraseMemo = new Map<string, { t: string[]; g: string[] }>();
+function phrase(s: string) {
+  let m = phraseMemo.get(s);
+  if (!m) {
+    const t = tokens(s);
+    m = { t, g: ngrams(t) };
+    if (phraseMemo.size > 5000) phraseMemo.clear();
+    phraseMemo.set(s, m);
+  }
+  return m;
+}
+
 export function phraseSimilarity(a: string, b: string): number {
-  const ta = tokens(a), tb = tokens(b);
-  return 0.6 * jaccard(ta, tb) + 0.4 * jaccard(ngrams(ta), ngrams(tb));
+  const A = phrase(a), B = phrase(b);
+  return 0.6 * jaccard(A.t, B.t) + 0.4 * jaccard(A.g, B.g);
+}
+
+/** Token count of a short phrase (memoised). */
+export const phraseTokenCount = (s: string) => phrase(s).t.length;
+
+/** Shared salient terms between two term-frequency vectors, most informative first. */
+export function sharedTermsVec(A: Vec, B: Vec, weights?: Map<string, number>, limit = 12): string[] {
+  const shared: [string, number][] = [];
+  for (const [t, x] of A) { const y = B.get(t); if (y) shared.push([t, Math.min(x, y) * (weights?.get(t) ?? 1)]); }
+  return shared.sort((p, q) => q[1] - p[1]).slice(0, limit).map(([t]) => t);
 }
 
 /** Shared salient terms between two texts, most informative first. */

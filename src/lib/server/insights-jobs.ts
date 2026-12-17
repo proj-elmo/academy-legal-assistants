@@ -9,6 +9,7 @@
  * and simply run again the next day.
  */
 import { all } from "./db";
+import { getSettings } from "./settings";
 import { publishDue } from "./insights-checks";
 import { onArticlePublished, computeRecommendations } from "./seo-links";
 import { runAudit, runConflictScan } from "./seo-audit";
@@ -39,6 +40,11 @@ export async function insightsDaily() {
   const days = [addDaysToDay(today, -1), addDaysToDay(today, -2), addDaysToDay(today, -3), today];
   out.rollup = [];
   for (const d of days) (out.rollup as unknown[]).push(await rollupDay(d));
+  if ((await getSettings()).insights.analysis !== "worker") {
+    out.analysis = "offline: run `node scripts/insights-cli.mjs analyse` (the free Workers plan's CPU limit is too small for a full-site audit)";
+    out.ms = elapsed();
+    return out;
+  }
   try { out.recommendations = await computeRecommendations({ budgetMs: 12_000 }); } catch (e) { out.recommendations = { error: String(e).slice(0, 200) }; }
   try { out.audit = await runAudit(); } catch (e) { out.audit = { error: String(e).slice(0, 200) }; }
   if (elapsed() < 20_000) {

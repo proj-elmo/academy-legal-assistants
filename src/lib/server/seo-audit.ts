@@ -9,7 +9,7 @@ import { audit } from "./security";
 import { getSettings } from "./settings";
 import { LIVE_STATUSES, parse, type SeoPageRow } from "./insights";
 import { overlapReport } from "./seo-overlap";
-import { resolveDest } from "./seo-links";
+import { destResolver, type resolveDest } from "./seo-links";
 import { auditActor, bfsDepth, findingId } from "../engine/seo-graph";
 
 export const AUDIT_THRESHOLDS = {
@@ -60,11 +60,12 @@ export async function computeFindings(now = Date.now()): Promise<{ findings: Fin
 
   // Destination problems (resolved once per distinct url).
   const destCache = new Map<string, Awaited<ReturnType<typeof resolveDest>>>();
+  const resolver = await destResolver();
   for (const l of links) {
     const src = byId.get(l.source_page_id);
     if (!live(src)) continue;
     let d = destCache.get(l.dest_url);
-    if (!d) { d = await resolveDest(l.dest_url); destCache.set(l.dest_url, d); }
+    if (!d) { d = resolver.resolve(l.dest_url); destCache.set(l.dest_url, d); }
     // A destination the crawler fetched successfully is a real route even if the registry does not know it.
     const status = l.dest_status === "missing" || l.dest_status === "redirect" || l.dest_status === "noncanonical" ? l.dest_status
       : d.status === "missing" && l.dest_status === "ok" && l.validated_at ? "ok" : d.status;

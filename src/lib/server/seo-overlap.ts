@@ -14,7 +14,7 @@
  * ranking cannibalisation, which needs search performance data the platform does not hold.
  */
 import { all } from "./db";
-import { cosine, idf, phraseSimilarity, plainFromMarkdown, sharedTerms, tfidf, tokens } from "../engine/text";
+import { cosine, idf, phraseSimilarity, phraseTokenCount, sharedTermsVec, termFreq, plainFromMarkdown, tfidf, tokens } from "../engine/text";
 import { parse, type SeoPageRow } from "./insights";
 
 export interface Candidate {
@@ -49,22 +49,40 @@ export interface OverlapHit {
 
 export const OVERLAP_THRESHOLDS = { high: 0.55, medium: 0.32 };
 
-let corpusCache: { at: number; idf: Map<string, number>; docs: Map<string, string[]> } | null = null;
+// Per-isolate caches: token lists are reused until an article changes (updated_at), and tf-idf vectors
+// until any article changes. Keeps repeated checks within the Workers CPU budget.
+const tokenCache = new Map<string, { u: number; toks: string[] }>();
+let corpusCache: { sig: string; idf: Map<string, number>; docs: Map<string, string[]>; vecs: Map<string, Map<string, number>> } | null = null;
 
 async function corpus() {
-  if (corpusCache && Date.now() - corpusCache.at < 60_000) return corpusCache;
-  const rows = await all<{ id: string; title: string; dek: string | null; body_md: string }>("SELECT id, title, dek, body_md FROM ins_articles WHERE status != 'archived'");
+  const heads = await all<{ id: string; updated_at: number }>("SELECT id, updated_at FROM ins_articles WHERE status != 'archived' ORDER BY id");
+  const sig = heads.map((h) => `${h.id}.${h.updated_at}`).join(",");
+  if (corpusCache && corpusCache.sig === sig) return corpusCache;
+  const stale = heads.filter((h) => tokenCache.get(h.id)?.u !== h.updated_at).map((h) => h.id);
+  for (let i = 0; i < stale.length; i += 50) {
+    const ids = stale.slice(i, i + 50);
+    const rows = await all<{ id: string; title: string; dek: string | null; body_md: string; updated_at: number }>(
+      `SELECT id, title, dek, body_md, updated_at FROM ins_articles WHERE id IN (${ids.map(() => "?").join(",")})`, ...ids);
+    for (const r of rows) tokenCache.set(r.id, { u: r.updated_at, toks: tokens(`${r.title} ${r.dek ?? ""} ${plainFromMarkdown(r.body_md)}`) });
+  }
   const docs = new Map<string, string[]>();
-  for (const r of rows) docs.set(`article:${r.id}`, tokens(`${r.title} ${r.dek ?? ""} ${plainFromMarkdown(r.body_md)}`));
-  corpusCache = { at: Date.now(), idf: idf([...docs.values()]), docs };
+  for (const h of heads) docs.set(`article:${h.id}`, tokenCache.get(h.id)?.toks ?? []);
+  const w = idf([...docs.values()]);
+  corpusCache = { sig, idf: w, docs, vecs: new Map() };
   return corpusCache;
 }
 
 export async function overlapReport(c: Candidate, limit = 8): Promise<OverlapHit[]> {
   const pages = await all<SeoPageRow>("SELECT * FROM seo_pages WHERE status != 'archived' AND status != 'redirected'");
-  const { idf: w, docs } = await corpus();
-  const cText = c.body ? tokens(`${c.title} ${plainFromMarkdown(c.body)}`) : null;
-  const cVec = cText ? tfidf(cText, w) : null;
+  const cc = await corpus();
+  const { idf: w, docs } = cc;
+  const cPlain = c.body ? plainFromMarkdown(c.body).slice(0, 4000) : "";
+  const cTf = termFreq(tokens(`${c.title} ${c.primaryQuery ?? ""} ${cPlain}`));
+  const tfCache = new Map<string, Map<string, number>>();
+  // A stored article's own tokens are already in the corpus cache (same title/body as saved).
+  const cached = c.pageId ? docs.get(c.pageId) : undefined;
+  const cText = c.body ? (cached ?? tokens(`${c.title} ${plainFromMarkdown(c.body)}`)) : null;
+  const cVec = cText ? (c.pageId && cached ? (cc.vecs.get(c.pageId) ?? tfidf(cText, w)) : tfidf(cText, w)) : null;
   const cQueries = [c.primaryQuery, ...(c.relatedQueries ?? [])].filter(Boolean) as string[];
   const hits: OverlapHit[] = [];
   for (const p of pages) {
@@ -74,16 +92,20 @@ export async function overlapReport(c: Candidate, limit = 8): Promise<OverlapHit
     cQueries.forEach((a, i) => {
       pQueries.forEach((b, j) => {
         // A phrase that reduces to a single meaningful term ("skills") is too generic to prove a clash on its own.
-        if (tokens(a).length < 2 || tokens(b).length < 2) return;
+        if (phraseTokenCount(a) < 2 || phraseTokenCount(b) < 2) return;
         // Related queries are secondary signals: primary-vs-primary counts in full, anything involving a related query less.
         query = Math.max(query, phraseSimilarity(a, b) * (i === 0 && j === 0 ? 1 : 0.8));
       });
-      if (tokens(a).length >= 2) query = Math.max(query, phraseSimilarity(a, p.title) * (i === 0 ? 0.85 : 0.7));
+      if (phraseTokenCount(a) >= 2) query = Math.max(query, phraseSimilarity(a, p.title) * (i === 0 ? 0.85 : 0.7));
     });
     const title = phraseSimilarity(c.title, p.title);
     let body = 0;
     const doc = docs.get(p.id);
-    if (cVec && doc) body = cosine(cVec, tfidf(doc, w));
+    if (cVec && doc) {
+      let v = cc.vecs.get(p.id);
+      if (!v) { v = tfidf(doc, w); cc.vecs.set(p.id, v); }
+      body = cosine(cVec, v);
+    }
     const sameCluster = !!c.clusterId && c.clusterId === p.cluster_id;
     const intentClash = !!c.intent && c.intent === p.primary_intent && query >= 0.45;
     const commercial = p.page_type === "commercial" && query >= 0.4;
@@ -94,7 +116,7 @@ export async function overlapReport(c: Candidate, limit = 8): Promise<OverlapHit
     hits.push({
       pageId: p.id, url: p.url, title: p.title, pageType: p.page_type, status: p.status, intent: p.primary_intent, primaryQuery: p.primary_query,
       scores: { query: round(query), title: round(title), body: round(body) }, sameCluster, intentClash, commercial,
-      shared: sharedTerms(`${c.title} ${c.primaryQuery ?? ""} ${c.body ? plainFromMarkdown(c.body).slice(0, 4000) : ""}`, `${p.title} ${p.primary_query ?? ""} ${doc ? doc.join(" ").slice(0, 4000) : ""}`, w, 8),
+      shared: sharedTermsVec(cTf, tfCache.get(p.id) ?? (tfCache.set(p.id, termFreq([...tokens(`${p.title} ${p.primary_query ?? ""}`), ...(doc ? doc.slice(0, 600) : [])])), tfCache.get(p.id)!), w, 8),
       overlap: round(overlap), level, recommendation, reason,
     });
   }

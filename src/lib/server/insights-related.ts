@@ -29,7 +29,7 @@ export interface RelatedItem {
 interface Cand {
   id: string; slug: string; title: string; dek: string | null; format: string; category_id: string | null; series_id: string | null;
   featured_image_id: string | null; reading_minutes: number | null; published_at: number | null; substantive_update_at: number | null;
-  body: string; cluster_id: string | null; is_cornerstone: number; page_id: string; interactive: number;
+  updated_at: number; cluster_id: string | null; is_cornerstone: number; page_id: string; interactive: number;
 }
 
 const GUIDES = new Set(["career-guide", "practical-guide", "explainer", "technology-guide"]);
@@ -43,17 +43,46 @@ function kindFor(c: Cand, sameCluster: boolean): RelatedKind {
 async function candidates(): Promise<Cand[]> {
   return all<Cand>(
     `SELECT a.id, a.slug, a.title, a.dek, a.format, a.category_id, a.series_id, a.featured_image_id, a.reading_minutes, a.published_at, a.substantive_update_at,
-            substr(a.body_md, 1, 6000) AS body, p.cluster_id, COALESCE(p.is_cornerstone, 0) AS is_cornerstone, ('article:' || a.id) AS page_id,
+            a.updated_at, p.cluster_id, COALESCE(p.is_cornerstone, 0) AS is_cornerstone, ('article:' || a.id) AS page_id,
             (a.body_md LIKE '%{{exercise:%') AS interactive
        FROM ins_articles a LEFT JOIN seo_pages p ON p.id = ('article:' || a.id)
       WHERE a.status IN ('published','update-required') AND a.noindex = 0`,
   );
 }
 
+// Per-isolate caches. On the Workers free plan a request may use ~10 ms of CPU; tokenising every live
+// article on each view would exceed that, so token lists and finished rankings are memoised and only
+// recomputed when an article changes (keys include updated_at).
+const DOC_CHARS = 3000;
+const docCache = new Map<string, { u: number; toks: string[] }>();
+const relatedCache = new Map<string, RelatedItem[]>();
+
+async function docTokens(cands: { id: string; updated_at: number }[]): Promise<Map<string, string[]>> {
+  const stale = cands.filter((c) => docCache.get(c.id)?.u !== c.updated_at).map((c) => c.id);
+  for (let i = 0; i < stale.length; i += 50) {
+    const ids = stale.slice(i, i + 50);
+    const rows = await all<{ id: string; title: string; dek: string | null; body: string; updated_at: number }>(
+      `SELECT id, title, dek, substr(body_md, 1, ${DOC_CHARS}) AS body, updated_at FROM ins_articles WHERE id IN (${ids.map(() => "?").join(",")})`, ...ids);
+    for (const r of rows) docCache.set(r.id, { u: r.updated_at, toks: tokens(`${r.title} ${r.title} ${r.dek ?? ""} ${plainFromMarkdown(r.body)}`) });
+  }
+  return new Map(cands.map((c) => [c.id, docCache.get(c.id)?.toks ?? []]));
+}
+
 /** Ranked related articles for an article page (the article itself is never included). */
 export async function relatedFor(a: ArticleRow, limit = 4): Promise<RelatedItem[]> {
+  const cands = await candidates();
   const me = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE id = ?", articlePageId(a.id));
-  const all_ = (await candidates()).filter((c) => c.id !== a.id);
+  const key = `${a.id}:${a.updated_at}:${limit}:${me?.updated_at ?? 0}:${me?.cluster_id ?? ""}:${cands.map((c) => `${c.id}.${c.updated_at}.${c.cluster_id ?? ""}`).join(",")}`;
+  const hit = relatedCache.get(key);
+  if (hit) return hit;
+  const result = await rankRelated(a, limit, me, cands);
+  if (relatedCache.size > 300) relatedCache.clear();
+  relatedCache.set(key, result);
+  return result;
+}
+
+async function rankRelated(a: ArticleRow, limit: number, me: SeoPageRow | null, cands: Cand[]): Promise<RelatedItem[]> {
+  const all_ = cands.filter((c) => c.id !== a.id);
   if (!all_.length) return [];
   const tagRows = await all<{ article_id: string; tag_id: string }>("SELECT at.article_id, at.tag_id FROM ins_article_tags at JOIN ins_articles x ON x.id = at.article_id WHERE x.status IN ('published','update-required') OR at.article_id = ?", a.id);
   const tagsOf = (id: string) => new Set(tagRows.filter((r) => r.article_id === id).map((r) => r.tag_id));
@@ -88,9 +117,9 @@ export async function relatedFor(a: ArticleRow, limit = 4): Promise<RelatedItem[
     if (next) push(next, "next-step", 1);
   }
   // 4. Similarity.
-  const doc = (x: { title: string; dek: string | null; body: string }) => tokens(`${x.title} ${x.title} ${x.dek ?? ""} ${plainFromMarkdown(x.body)}`);
-  const myDoc = doc({ title: a.title, dek: a.dek, body: a.body_md.slice(0, 6000) });
-  const docs = all_.map(doc);
+  const myDoc = tokens(`${a.title} ${a.title} ${a.dek ?? ""} ${plainFromMarkdown(a.body_md.slice(0, DOC_CHARS))}`);
+  const toks = await docTokens(all_);
+  const docs = all_.map((c) => toks.get(c.id) ?? []);
   const w = idf([myDoc, ...docs]);
   const mine = tfidf(myDoc, w);
   const scored = all_.map((c, i) => {

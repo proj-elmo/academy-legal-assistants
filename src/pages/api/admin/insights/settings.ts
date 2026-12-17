@@ -29,6 +29,7 @@ export const POST: APIRoute = async (ctx) => {
       newsletterBatch: intIn(b.newsletterBatch, "Newsletter batch", 1, 5000),
       newsletterDailyCap: intIn(b.newsletterDailyCap, "Newsletter daily cap", 1, 100_000),
       maxClickDepth: intIn(b.maxClickDepth, "Maximum click depth", 1, 10),
+      analysis: b.analysis === "worker" ? "worker" : "offline",
     };
     if (value.newsletterBatch > value.newsletterDailyCap) throw new Error("The batch size cannot exceed the daily cap.");
     await saveSetting("insights", value, me.id);

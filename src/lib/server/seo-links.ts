@@ -37,22 +37,49 @@ export const KNOWN_ROUTES: RegExp[] = [
 
 export type DestStatus = "ok" | "missing" | "redirect" | "unpublished" | "archived" | "noncanonical";
 
-/** Resolve a destination path against the registry, articles, redirects and known routes. */
-export async function resolveDest(path: string): Promise<{ page: SeoPageRow | null; status: DestStatus; redirectTo?: string }> {
+type Resolved = { page: SeoPageRow | null; status: DestStatus; redirectTo?: string };
+
+/** Pure resolution against preloaded registry pages and redirects (no queries: cheap in a Worker). */
+function resolveWith(path: string, pages: Map<string, SeoPageRow>, redirects: Map<string, string>): Resolved {
   const p = path.split("?")[0];
-  const page = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE url = ?", p);
+  const page = pages.get(p);
   if (page) {
     const status: DestStatus = page.status === "live" ? "ok" : page.status === "archived" ? "archived" : page.status === "redirected" ? "redirect" : "unpublished";
     return { page, status };
   }
   const m = /^\/insights\/([a-z0-9-]+)$/.exec(p);
   if (m) {
-    const r = await first<{ to_slug: string }>("SELECT to_slug FROM ins_redirects WHERE from_slug = ?", m[1]);
-    if (r) return { page: await first<SeoPageRow>("SELECT * FROM seo_pages WHERE url = ?", articleUrl(r.to_slug)), status: "redirect", redirectTo: articleUrl(r.to_slug) };
+    const to = redirects.get(m[1]);
+    if (to) return { page: pages.get(articleUrl(to)) ?? null, status: "redirect", redirectTo: articleUrl(to) };
     if (["rss", "feed", "briefing", "search"].includes(m[1])) return { page: null, status: "ok" };
     return { page: null, status: "missing" };
   }
   return { page: null, status: KNOWN_ROUTES.some((re) => re.test(p)) ? "ok" : "missing" };
+}
+
+/** Load the registry and redirects once (2 queries) and resolve any number of paths in memory. */
+export async function destResolver() {
+  const pages = new Map((await all<SeoPageRow>("SELECT * FROM seo_pages")).map((r) => [r.url, r]));
+  const redirects = new Map((await all<{ from_slug: string; to_slug: string }>("SELECT from_slug, to_slug FROM ins_redirects")).map((r) => [r.from_slug, r.to_slug]));
+  return { pages, resolve: (path: string) => resolveWith(path, pages, redirects) };
+}
+
+/** Resolve a destination path against the registry, articles, redirects and known routes. */
+export async function resolveDest(path: string): Promise<Resolved> {
+  const p = path.split("?")[0];
+  const page = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE url = ?", p);
+  const pages = new Map(page ? [[p, page]] : []);
+  const m = /^\/insights\/([a-z0-9-]+)$/.exec(p);
+  const redirects = new Map<string, string>();
+  if (!page && m) {
+    const r = await first<{ to_slug: string }>("SELECT to_slug FROM ins_redirects WHERE from_slug = ?", m[1]);
+    if (r) {
+      redirects.set(m[1], r.to_slug);
+      const target = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE url = ?", articleUrl(r.to_slug));
+      if (target) pages.set(target.url, target);
+    }
+  }
+  return resolveWith(p, pages, redirects);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -65,8 +92,9 @@ export interface CapturedLink { href: string; text?: string; location?: string; 
  * Replace the recorded links of a static (code) page. Only pages in the registry are recorded.
  * `observed` carries HTTP statuses the crawler saw for destinations (404 → missing, 3xx → redirect).
  */
-export async function recordStaticLinks(url: string, links: CapturedLink[], observed: Record<string, number> = {}) {
-  const page = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE url = ?", url);
+export async function recordStaticLinks(url: string, links: CapturedLink[], observed: Record<string, number> = {}, resolver?: Awaited<ReturnType<typeof destResolver>>) {
+  const r = resolver ?? (await destResolver());
+  const page = r.pages.get(url) ?? null;
   if (!page) return { recorded: 0, skipped: "not in registry" };
   if (page.source === "article") return { recorded: 0, skipped: "article pages are captured from their body" };
   const t = Date.now();
@@ -76,7 +104,7 @@ export async function recordStaticLinks(url: string, links: CapturedLink[], obse
     if (!href.startsWith("/")) continue;
     const location = ["body", "nav", "footer", "header", "related", "cta", "sidebar"].includes(String(l.location)) ? String(l.location) : "body";
     const loc = location === "header" ? "nav" : location;
-    const dest = await resolveDest(href);
+    const dest = r.resolve(href);
     let status: string = dest.status;
     const http = observed[href] ?? l.httpStatus;
     if (http === 404 || http === 410) status = "missing";
@@ -129,6 +157,9 @@ export async function crawlStatic(origin: string, opts: { limit?: number; timeou
 interface Built { profiles: Map<string, PageProfile>; articles: Map<string, ArticleRow>; texts: Map<string, string> }
 
 /** Term profiles for every live page (and optionally extra non-live article pages). */
+// Per-isolate token memo for page profiles (keyed by page and article updated_at).
+const profileTokens = new Map<string, { k: string; toks: string[] }>();
+
 async function buildProfiles(extraIds: string[] = []): Promise<Built> {
   const pages = await all<SeoPageRow>(
     `SELECT * FROM seo_pages WHERE (status = 'live' AND indexable = 1) ${extraIds.length ? `OR id IN (${extraIds.map(() => "?").join(",")})` : ""} LIMIT 500`, ...extraIds);
@@ -139,13 +170,19 @@ async function buildProfiles(extraIds: string[] = []): Promise<Built> {
   const texts = new Map<string, string>();
   for (const p of pages) {
     const a = p.article_id ? articles.get(p.article_id) : null;
+    if (a) texts.set(p.id, a.body_md);
+    const k = `${p.updated_at}:${a?.updated_at ?? 0}`;
+    const memo = profileTokens.get(p.id);
+    if (memo && memo.k === k) { docs.set(p.id, memo.toks); continue; }
     const queries = [p.primary_query, ...parse<string[]>(p.related_queries_json, [])].filter(Boolean) as string[];
     const entities = parse<string[]>(p.entities_json, []);
     const body = a ? plainFromMarkdown(a.body_md).slice(0, 12000) : "";
-    if (a) texts.set(p.id, a.body_md);
     // Titles, queries and entities are weighted by repetition; article text adds depth.
     const text = [p.title, p.title, ...queries, ...queries, ...entities, p.primary_topic ?? "", p.scope ?? "", a?.dek ?? "", body].join(" ");
-    docs.set(p.id, tokens(text));
+    const toks = tokens(text);
+    if (profileTokens.size > 2000) profileTokens.clear();
+    profileTokens.set(p.id, { k, toks });
+    docs.set(p.id, toks);
   }
   const w = idf([...docs.values()]);
   const profiles = new Map<string, PageProfile>();

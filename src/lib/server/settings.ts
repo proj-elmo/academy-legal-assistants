@@ -79,6 +79,8 @@ export interface Settings {
     /** Most newsletter emails sent per cron run, and per day (stays inside limits.emailsPerDay). */
     newsletterBatch: number;
     newsletterDailyCap: number;
+    /** "worker": the daily cron runs the link audit, recommendations and conflict scan (needs Workers Paid CPU limits). "offline": run them with `insights-cli analyse` (free plan). */
+    analysis: "worker" | "offline";
     /** Click depth from /insights beyond which a page is reported as deep. */
     maxClickDepth: number;
   };
@@ -159,6 +161,7 @@ export const DEFAULT_SETTINGS: Settings = {
     linkAmendments: "approval",
     newsletterBatch: 40, // sized for the Resend free tier (about 100/day); raise only with a paid plan approved by the founder
     newsletterDailyCap: 80,
+    analysis: "offline",
     maxClickDepth: 3,
   },
   assessment: {

@@ -17,7 +17,9 @@
  *   submit <articleId|slug>           submit for editorial review
  *   publish <articleId|slug> [--at iso]  publish/schedule (needs the publish scope and agentPublish=allowed)
  *   analytics [--days 30] [--attribution]
- *   audit                             run the link audit, recommendations and conflict scan
+ *   audit                             run the link audit, recommendations and conflict scan inside the Worker
+ *                                     (small sites / paid Workers plan; exceeds the free plan's CPU limit)
+ *   analyse                           the same analysis run locally: snapshot → Node → upload results (free plan)
  *   sources                           HEAD-check external source URLs and record broken ones
  *   whoami
  * Add --json for raw JSON output.
@@ -182,7 +184,7 @@ const cmds = {
       } catch { observed[d] = 0; }
     }
     const bad = Object.entries(observed).filter(([, s]) => s === 404 || (s >= 300 && s < 400));
-    for (let i = 0; i < captured.length; i += 25) await api("POST", "/links/crawl", { pages: captured.slice(i, i + 25), observed });
+    for (let i = 0; i < captured.length; i += 8) await api("POST", "/links/crawl", { pages: captured.slice(i, i + 8), observed });
     console.log(`recorded ${captured.length} page(s); ${destSeen.size} destinations checked; ${bad.length} redirect/missing${bad.length ? ": " + bad.map(([p, s]) => `${p} (${s})`).join(", ") : ""}`);
   },
 
@@ -264,6 +266,55 @@ const cmds = {
       if (d.recommendations) console.log(`recommendations: ${d.recommendations.created} new, ${d.recommendations.updated} refreshed, ${d.recommendations.stale} stale`);
       if (d.conflicts) console.log(`conflicts: ${d.conflicts.created} new, ${d.conflicts.reopened} reopened (${d.conflicts.scanned} pages)`);
     });
+  },
+
+  /** Offline analysis: download a snapshot, run the server's own analysis under Node, upload the result tables. */
+  async analyse() {
+    const { mkdtempSync, writeFileSync: wf } = await import("node:fs");
+    const { tmpdir } = await import("node:os");
+    const { spawnSync } = await import("node:child_process");
+    const dir = mkdtempSync(join(tmpdir(), "ala-analyse-"));
+    const tables = (await api("GET", "/seo/snapshot")).data;
+    const snap = { base: BASE, tables: {} };
+    for (const t of tables) {
+      const rows = [];
+      for (let offset = 0; ; ) {
+        const j = await api("GET", `/seo/snapshot?table=${t}&offset=${offset}&limit=500`);
+        rows.push(...j.data); offset += j.data.length;
+        if (!j.meta.more || !j.data.length) break;
+      }
+      snap.tables[t] = rows;
+    }
+    console.log(`snapshot: ${Object.entries(snap.tables).map(([t, r]) => `${t} ${r.length}`).join(", ")}`);
+    wf(join(dir, "snapshot.json"), JSON.stringify(snap));
+    let esbuild;
+    try { esbuild = await import("esbuild"); } catch { die("esbuild is needed for analyse (run npm install in the repository)."); }
+    const shim = join(ROOT, "scripts/offline/cf-workers-shim.mjs");
+    await esbuild.build({
+      entryPoints: [join(ROOT, "scripts/offline/analyse.ts")], bundle: true, platform: "node", format: "esm", target: "node22",
+      outfile: join(dir, "analyse.mjs"), logLevel: "error", alias: { "~": join(ROOT, "src"), "@content": join(ROOT, "content") },
+      loader: { ".sql": "text" }, external: ["node:*"],
+      plugins: [{ name: "ala-offline", setup(b) {
+        b.onResolve({ filter: /^cloudflare:workers$/ }, () => ({ path: shim }));
+        b.onResolve({ filter: /\.sql\?raw$/ }, (a) => ({ path: resolve(a.resolveDir, a.path.replace(/\?raw$/, "")) }));
+      } }],
+      banner: { js: "globalThis.__ALA_ENV = globalThis.__ALA_ENV || {};" },
+    });
+    const res = spawnSync(process.execPath, ["--no-warnings", join(dir, "analyse.mjs"), join(dir, "snapshot.json"), join(dir, "results.json")], { stdio: ["ignore", "inherit", "inherit"] });
+    if (res.status !== 0) die("offline analysis failed");
+    const { results, summary } = JSON.parse(readFileSync(join(dir, "results.json"), "utf8"));
+    const names = Object.keys(results);
+    for (const t of names) {
+      const rows = results[t];
+      for (let i = 0; i < rows.length; i += 100) await api("POST", "/seo/results", { table: t, rows: rows.slice(i, i + 100) });
+      console.log(`uploaded ${t}: ${rows.length} rows`);
+    }
+    if (summary.conflicts.scanned === summary.conflicts.of) {
+      const pr = await api("POST", "/seo/results", { prune: "seo_conflicts", keepIds: results.seo_conflicts.map((r) => r.id) });
+      console.log(`removed ${pr.data.removed} conflict(s) no longer detected`);
+    }
+    await api("POST", "/seo/results", { table: names[0], rows: [], final: true, summary: { audit: { opened: summary.audit.opened, resolved: summary.audit.resolved, current: summary.audit.current }, recommendations: summary.recommendations, conflicts: summary.conflicts, ms: summary.ms } });
+    console.log(`done in ${summary.ms}ms of local analysis`);
   },
 
   async sources() {
