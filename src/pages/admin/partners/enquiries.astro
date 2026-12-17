@@ -1,0 +1,66 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { ORG_TYPES } from "~/lib/server/partners";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const STATUSES = ["new", "contacted", "qualified", "converted", "declined"];
+const status = Astro.url.searchParams.get("status") ?? "";
+const rows = await all<{ id: string; org_name: string; website: string | null; contact_name: string; job_title: string | null; email: string; org_type: string | null; audience_size: string | null; coverage: string | null; models: string | null; message: string | null; status: string; partner_id: string | null; notes: string | null; created_at: number; updated_at: number }>(
+  `SELECT * FROM partner_enquiries ${STATUSES.includes(status) ? "WHERE status = ?" : ""} ORDER BY CASE status WHEN 'new' THEN 0 WHEN 'contacted' THEN 1 WHEN 'qualified' THEN 2 ELSE 3 END, created_at DESC LIMIT 300`,
+  ...(STATUSES.includes(status) ? [status] : []),
+);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM partner_enquiries GROUP BY status");
+const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+const typeLabel = (id: string | null) => ORG_TYPES.find((o) => o.id === id)?.label ?? id ?? "—";
+---
+<Admin title="Partnership enquiries" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Partnership enquiries</h1><p>From the public partnerships page. Work each through new → contacted → qualified, then convert it to an organisation account or decline it.</p></div>
+  </div>
+  <nav class="ad-tabs" aria-label="Status"><a href="?status=" aria-current={!status ? "page" : undefined}>All ({counts.reduce((a, b) => a + b.n, 0)})</a>{STATUSES.map((s) => <a href={`?status=${s}`} aria-current={status === s ? "page" : undefined}>{s} ({cnt(s)})</a>)}</nav>
+  <div class="ad-table-wrap tall">
+    <table class="ad-table" data-testid="enquiries-table">
+      <thead><tr><th scope="col">Organisation</th><th scope="col">Contact</th><th scope="col">Type and reach</th><th scope="col">Interested in</th><th scope="col">Received</th><th scope="col">Status and notes</th></tr></thead>
+      <tbody>
+        {rows.map((e) => (
+          <tr class={e.status === "new" ? "hl" : ["declined", "converted"].includes(e.status) ? "dim" : ""}>
+            <td>
+              <strong>{e.org_name}</strong>
+              {e.website && <div class="small"><a href={/^https?:\/\//.test(e.website) ? e.website : `https://${e.website}`} target="_blank" rel="noopener noreferrer nofollow">{e.website}</a></div>}
+              {e.message && <details class="small mt-0"><summary>Message</summary><p class="wrap-text" style="white-space:pre-wrap">{e.message}</p></details>}
+            </td>
+            <td>{e.contact_name}{e.job_title && <div class="small muted">{e.job_title}</div>}<div class="small"><a href={`mailto:${e.email}`}>{e.email}</a></div></td>
+            <td class="small">{typeLabel(e.org_type)}{e.audience_size && <div class="muted">audience: {e.audience_size}</div>}{e.coverage && <div class="muted">{e.coverage}</div>}</td>
+            <td class="small">{e.models ? e.models.split(",").map((m) => <span class="tag tag-outline" style="margin:0 .2rem .2rem 0">{m.trim()}</span>) : "—"}</td>
+            <td class="nowrap small">{fmtShort(e.created_at)}{e.updated_at !== e.created_at && <div class="muted">updated {fmtDateTime(e.updated_at)}</div>}</td>
+            <td style="min-width:18rem">
+              <form method="post" action="/api/admin/partners/enquiries" class="pa-mini-form">
+                <input type="hidden" name="action" value="update" /><input type="hidden" name="id" value={e.id} /><input type="hidden" name="_back" value={`/admin/partners/enquiries?status=${status}`} />
+                <div class="ad-inline">
+                  <span class={`tag ${STATUS_TAG[e.status] ?? "tag-muted"}`}>{e.status}</span>
+                  <select name="status" aria-label={`Status for ${e.org_name}`}>{STATUSES.filter((s) => s !== "converted" || e.partner_id).map((s) => <option value={s} selected={e.status === s}>{s}</option>)}</select>
+                </div>
+                <textarea name="notes" rows="2" maxlength="4000" aria-label={`Notes for ${e.org_name}`} placeholder="Internal notes">{e.notes ?? ""}</textarea>
+                <div class="ad-actions"><button class="btn btn-outline btn-xs" type="submit">Save</button></div>
+              </form>
+              {e.partner_id ? (
+                <p class="small mb-0 mt-0"><a href={`/admin/partners/organisations/${e.partner_id}`}>Open organisation account</a></p>
+              ) : e.status !== "declined" && (
+                <form method="post" action="/api/admin/partners/enquiries" class="ad-inline mt-0" style="margin-top:.35rem" data-confirm={`Create an organisation account for ${e.org_name} and invite ${e.email} as its owner?`}>
+                  <input type="hidden" name="action" value="convert" /><input type="hidden" name="id" value={e.id} />
+                  <button class="btn btn-xs" type="submit">Convert to organisation</button>
+                </form>
+              )}
+            </td>
+          </tr>
+        ))}
+        {!rows.length && <tr><td colspan="6" class="ad-empty">No enquiries{status ? ` with status ${status}` : ""}.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+</Admin>

@@ -3,7 +3,7 @@ import Admin from "~/layouts/Admin.astro";
 import { pageAdmin } from "~/lib/web/http";
 import { all } from "~/lib/server/db";
 import { getSettings, PROFILE_FEATURES, clearSettingsCache } from "~/lib/server/settings";
-import { FIELDS, SECTION_TITLES, fieldValue, type EditableSection } from "~/lib/server/admin-settings";
+import { FIELDS, AFFILIATE_FIELDS, SECTION_TITLES, fieldValue, type EditableSection } from "~/lib/server/admin-settings";
 import { paymentsMode } from "~/lib/server/payments";
 import { fmtDateTime } from "~/lib/server/time";
 
@@ -23,7 +23,9 @@ const featureLabel: Record<string, string> = {
   revalidationDate: "Revalidation date", priorityListing: "Priority listing",
 };
 const stamp = (k: string) => { const m = meta.get(k); return m ? `Customised ${fmtDateTime(m.updated_at)}${m.email ? ` by ${m.email}` : ""}` : "Using defaults"; };
-const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits"];
+const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits", "affiliates"];
+const aff = s.affiliates;
+const tierRows = [...aff.tiers, { id: "", name: "", percent: "" as unknown as number, minMonthlyEnrolments: "" as unknown as number }, { id: "", name: "", percent: "" as unknown as number, minMonthlyEnrolments: "" as unknown as number }];
 ---
 <Admin title="Settings">
   <div class="ad-head">
@@ -149,6 +151,49 @@ const sections: EditableSection[] = ["pricing", "assessment", "revalidation", "c
       </fieldset>
     </form>
   ))}
+  <form id="affiliates" method="post" action="/api/admin/settings">
+    <fieldset class="ad-fieldset">
+      <legend>Affiliates and partnerships</legend>
+      <p class="small muted">Programme defaults. Organisations can override any of these in their own commercial terms (Partners → Organisations). Changes apply to new orders; commission already recorded is never recalculated.</p>
+      <input type="hidden" name="section" value="affiliates" />
+      <div class="ad-form-grid" style="margin-bottom:.8rem">
+        <div class="field" style="grid-column: 1 / -1"><label class="check"><input type="checkbox" name="enabled" checked={aff.enabled} /> Programme enabled (when off, no new commission accrues; tracking continues)</label></div>
+      </div>
+      <div class="ad-form-grid">
+        {AFFILIATE_FIELDS.map((f) => f.kind === "money" ? (
+          <div class="field"><label for={`aff-${f.key}`}>{f.label}</label><div class="money"><input id={`aff-${f.key}`} name={f.key} type="text" inputmode="decimal" required pattern="\d+(\.\d{1,2})?" value={fieldValue(s, "affiliates", f) as string} /></div>{f.hint && <p class="hint">{f.hint}</p>}</div>
+        ) : f.kind === "intlist" ? (
+          <div class="field"><label for={`aff-${f.key}`}>{f.label}</label><input id={`aff-${f.key}`} name={f.key} type="text" inputmode="numeric" required pattern="[0-9 ,%]+" value={fieldValue(s, "affiliates", f) as string} /><p class="hint">{f.hint}</p></div>
+        ) : f.kind === "int" ? (
+          <div class="field"><label for={`aff-${f.key}`}>{f.label}{f.suffix ? <span class="muted"> ({f.suffix})</span> : null}</label><input id={`aff-${f.key}`} name={f.key} type="number" required min={f.min} max={f.max} step="1" value={fieldValue(s, "affiliates", f) as string} /><p class="hint">{f.hint ? `${f.hint} · ` : ""}{f.min}–{f.max}</p></div>
+        ) : null)}
+        <div class="field"><label for="aff-model">Attribution model</label><select id="aff-model" name="attributionModel"><option value="last" selected={aff.attributionModel === "last"}>Last eligible referral wins</option><option value="first" selected={aff.attributionModel === "first"}>First eligible referral wins</option></select></div>
+        <div class="field"><label for="aff-terms">Affiliate terms version</label><input id="aff-terms" name="termsVersion" type="text" required maxlength="40" pattern="[A-Za-z0-9._\-]+" value={aff.termsVersion} /><p class="hint">Recorded against each application. Change it when the published terms change.</p></div>
+      </div>
+      <div class="ad-form-grid mt-1">
+        <div class="field"><label class="check"><input type="checkbox" name="codeTakesPrecedence" checked={aff.codeTakesPrecedence} /> A partner's promotional code used at checkout takes precedence over a link referral</label></div>
+        <div class="field"><label class="check"><input type="checkbox" name="autoApproveLowRisk" checked={aff.autoApproveLowRisk} /> Approve low-risk applications automatically once the email is verified</label></div>
+      </div>
+      <h3 class="mt-1">Commission tiers</h3>
+      <p class="hint">A tier applies when an affiliate's eligible enrolments in the last 30 days reach its threshold, or when assigned by an administrator. The first tier must start at 0. No tier may exceed the maximum rate. Leave a row blank to remove it.</p>
+      <div class="ad-table-wrap tall" style="max-width:44rem">
+        <table class="ad-table pa-tiers">
+          <thead><tr><th scope="col">Id</th><th scope="col">Name</th><th scope="col">Percent</th><th scope="col">Min. enrolments / 30 days</th></tr></thead>
+          <tbody>
+            {tierRows.map((t, i) => (
+              <tr>
+                <td><input name="tier_id" type="text" maxlength="24" value={t.id} aria-label={`Tier ${i + 1} id`} /></td>
+                <td><input name="tier_name" type="text" maxlength="40" value={t.name} aria-label={`Tier ${i + 1} name`} /></td>
+                <td><input name="tier_percent" type="number" min="0" max="50" step="1" value={String(t.percent)} aria-label={`Tier ${i + 1} percent`} /></td>
+                <td><input name="tier_min" type="number" min="0" step="1" value={String(t.minMonthlyEnrolments)} aria-label={`Tier ${i + 1} minimum enrolments`} /></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <div class="ad-save"><span class="small muted">{stamp("affiliates")}</span><button class="btn btn-ghost btn-sm" type="submit" name="action" value="reset" formnovalidate data-reset>Reset to defaults</button><button class="btn btn-sm" type="submit" name="action" value="save">Save affiliate settings</button></div>
+    </fieldset>
+  </form>
   <p class="small muted">Email subject and intro overrides are edited on the <a href="/admin/emails">Emails</a> page.</p>
   <script is:inline>
     document.querySelectorAll("[data-reset]").forEach(function (b) {

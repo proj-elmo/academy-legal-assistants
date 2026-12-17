@@ -1,0 +1,110 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getEnv } from "~/lib/server/env";
+import { fmtShort } from "~/lib/server/time";
+import { ensureDefaultResources, RESOURCE_CATEGORIES as CAT_META, CHANNEL_LABELS } from "~/lib/server/resources";
+import { RESOURCE_CATEGORIES, RESOURCE_CHANNELS, RESOURCE_KINDS, STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+await ensureDefaultResources();
+const sp = Astro.url.searchParams;
+const cat = RESOURCE_CATEGORIES.includes(sp.get("category") ?? "") ? sp.get("category")! : "";
+const status = ["draft", "published", "archived"].includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const where: string[] = ["1=1"];
+const params: unknown[] = [];
+if (cat) { where.push("r.category = ?"); params.push(cat); }
+if (status) { where.push("r.status = ?"); params.push(status); }
+const rows = await all<{ id: string; partner_id: string | null; audience: string; category: string; title: string; kind: string; width: number | null; height: number | null; channel: string | null; body: string | null; path: string | null; media_key: string | null; status: string; sort: number; updated_at: number; pname: string | null }>(
+  `SELECT r.*, p.name AS pname FROM marketing_resources r LEFT JOIN partners p ON p.id = r.partner_id WHERE ${where.join(" AND ")} ORDER BY r.status = 'archived', r.category, r.sort, r.title`,
+  ...params,
+);
+const editId = sp.get("edit");
+const edit = editId ? await first<(typeof rows)[number]>("SELECT r.*, NULL AS pname FROM marketing_resources r WHERE r.id = ?", editId) : null;
+const guidelines = await first<(typeof rows)[number]>("SELECT r.*, NULL AS pname FROM marketing_resources r WHERE r.category = 'guidelines' AND r.kind = 'text' AND r.partner_id IS NULL ORDER BY r.status = 'published' DESC, r.sort LIMIT 1");
+const partners = await all<{ id: string; name: string; kind: string }>("SELECT id, name, kind FROM partners WHERE status IN ('active','pending') ORDER BY kind, name");
+const counts = await all<{ category: string; n: number }>("SELECT category, COUNT(*) AS n FROM marketing_resources WHERE status != 'archived' GROUP BY category");
+const label = (c: string) => CAT_META.find((x) => x.id === c)?.label ?? c;
+const hasR2 = !!getEnv().FILES;
+const f = edit ?? { id: "", partner_id: null, audience: "all", category: "caption", title: "", kind: "text", width: null, height: null, channel: null, body: "", path: null, media_key: null, status: "draft", sort: 0 };
+---
+<Admin title="Marketing resources" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Marketing resources</h1><p>The library approved affiliates and organisations see in their dashboards. Text can use the tokens partners' copies fill in (e.g. their referral link and current prices). Publish to make a resource visible; archive to withdraw it.</p></div>
+  </div>
+  {!hasR2 && <div class="notice notice-warn"><p>File storage (R2) is not enabled on this deployment: uploads are unavailable. Text resources and same-site asset paths still work.</p></div>}
+
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 2.2fr) minmax(300px, 1fr)">
+    <section>
+      <form class="ad-filters" method="get">
+        <div class="f"><label for="category">Category</label><select id="category" name="category" data-autosubmit><option value="">All</option>{RESOURCE_CATEGORIES.map((c) => <option value={c} selected={cat === c}>{label(c)} ({counts.find((x) => x.category === c)?.n ?? 0})</option>)}</select></div>
+        <div class="f"><label for="rstatus">Status</label><select id="rstatus" name="status" data-autosubmit><option value="">Any</option>{["published", "draft", "archived"].map((x) => <option value={x} selected={status === x}>{x}</option>)}</select></div>
+        <noscript><button class="btn btn-sm" type="submit">Filter</button></noscript>
+      </form>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="resources-table">
+          <thead><tr><th scope="col">Resource</th><th scope="col">Category</th><th scope="col">Type</th><th scope="col">Audience</th><th scope="col" class="num">Sort</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class={r.status === "archived" ? "dim" : r.id === editId ? "hl" : ""}>
+                <td><strong>{r.title}</strong>{r.channel && <div class="small muted">{CHANNEL_LABELS[r.channel] ?? r.channel}</div>}{r.kind === "text" && r.body && <div class="small muted clip" title={r.body.slice(0, 300)}>{r.body.slice(0, 90)}</div>}</td>
+                <td>{label(r.category)}</td>
+                <td class="small">{r.kind}{r.width && r.height ? ` · ${r.width}×${r.height}` : ""}{r.media_key ? <div><a href={`/api/admin/partners/resources?id=${r.id}`} target="_blank" rel="noopener">uploaded file</a></div> : r.path ? <div><a class="mono" href={r.path} target="_blank" rel="noopener">{r.path.slice(0, 32)}</a></div> : null}</td>
+                <td class="small">{r.pname ? <>only <strong>{r.pname}</strong></> : r.audience === "all" ? "everyone" : `${r.audience}s`}</td>
+                <td class="num">{r.sort}</td>
+                <td><span class={`tag ${STATUS_TAG[r.status] ?? "tag-muted"}`}>{r.status}</span><div class="small muted">{fmtShort(r.updated_at)}</div></td>
+                <td>
+                  <div class="ad-actions">
+                    <a class="btn btn-outline btn-xs" href={`?edit=${r.id}${cat ? `&category=${cat}` : ""}#editor`}>Edit</a>
+                    {r.status !== "published" && <form method="post" action="/api/admin/partners/resources" class="ad-inline"><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="published" /><button class="btn btn-outline btn-xs" type="submit">Publish</button></form>}
+                    {r.status !== "archived" && <form method="post" action="/api/admin/partners/resources" class="ad-inline" data-confirm={`Archive “${r.title}”? Partners stop seeing it.`}><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="status" value="archived" /><button class="btn btn-ghost btn-xs" type="submit">Archive</button></form>}
+                  </div>
+                </td>
+              </tr>
+            ))}
+            {!rows.length && <tr><td colspan="7" class="ad-empty">No resources match.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <div class="pa-stackcol">
+      <form id="editor" class="ad-card pa-mini-form" method="post" action="/api/admin/partners/resources" enctype="multipart/form-data" data-testid="resource-form">
+        <h2>{edit ? "Edit resource" : "New resource"}</h2>
+        <input type="hidden" name="action" value="save" />{edit && <input type="hidden" name="id" value={edit.id} />}
+        <div class="field"><label for="r-title">Title</label><input id="r-title" name="title" type="text" required maxlength="160" value={f.title} /></div>
+        <div class="ad-form-grid" style="grid-template-columns: repeat(2, minmax(0,1fr))">
+          <div class="field"><label for="r-cat">Category</label><select id="r-cat" name="category">{RESOURCE_CATEGORIES.map((c) => <option value={c} selected={f.category === c}>{label(c)}</option>)}</select></div>
+          <div class="field"><label for="r-kind">Type</label><select id="r-kind" name="kind">{RESOURCE_KINDS.map((k) => <option value={k} selected={f.kind === k}>{k}</option>)}</select></div>
+          <div class="field"><label for="r-channel">Channel</label><select id="r-channel" name="channel">{RESOURCE_CHANNELS.map((c) => <option value={c} selected={(f.channel ?? "") === c}>{c ? CHANNEL_LABELS[c] ?? c : "Any"}</option>)}</select></div>
+          <div class="field"><label for="r-aud">Audience</label><select id="r-aud" name="audience">{[["all", "Everyone"], ["affiliate", "Affiliates"], ["organisation", "Organisations"]].map(([v, l]) => <option value={v} selected={f.audience === v}>{l}</option>)}</select></div>
+          <div class="field" style="grid-column: 1 / -1"><label for="r-partner">Only for one partner (optional)</label><select id="r-partner" name="partner"><option value="">All partners in the audience</option>{partners.map((p) => <option value={p.id} selected={f.partner_id === p.id}>{p.name} ({p.kind})</option>)}</select></div>
+        </div>
+        <div class="field"><label for="r-body">Text</label><textarea id="r-body" name="body" rows="6" maxlength="20000">{f.body ?? ""}</textarea><p class="hint">For text resources. No guarantees of jobs or income; no claims of accreditation or regulation.</p></div>
+        <div class="field"><label for="r-file">Upload image or file</label><input id="r-file" name="file" type="file" accept="image/jpeg,image/png,image/webp,application/pdf,application/zip" disabled={!hasR2} /><p class="hint">{hasR2 ? `JPEG, PNG, WebP, PDF or ZIP, up to 10 MB.${f.media_key ? " A file is already uploaded; a new upload replaces it." : ""}` : "Unavailable: R2 storage is not enabled."}</p></div>
+        <div class="field"><label for="r-path">Or a path on this site</label><input id="r-path" name="path" type="text" maxlength="200" value={f.path ?? ""} placeholder="/partner-assets/…" /></div>
+        <div class="ad-form-grid" style="grid-template-columns: repeat(3, minmax(0,1fr))">
+          <div class="field"><label for="r-w">Width</label><input id="r-w" name="width" type="number" min="1" max="10000" value={f.width ?? ""} /></div>
+          <div class="field"><label for="r-h">Height</label><input id="r-h" name="height" type="number" min="1" max="10000" value={f.height ?? ""} /></div>
+          <div class="field"><label for="r-sort">Sort</label><input id="r-sort" name="sort" type="number" min="-10000" max="10000" value={String(f.sort)} /></div>
+        </div>
+        <div class="field"><label for="r-status">Status</label><select id="r-status" name="status">{["draft", "published", "archived"].map((x) => <option value={x} selected={f.status === x}>{x}</option>)}</select></div>
+        <div class="ad-actions"><button class="btn btn-sm" type="submit">{edit ? "Save resource" : "Create resource"}</button>{edit && <a class="btn btn-ghost btn-sm" href="/admin/partners/resources">Cancel</a>}</div>
+      </form>
+
+      <form class="ad-card pa-mini-form" method="post" action="/api/admin/partners/resources" id="guidelines">
+        <h2>Advertising guidelines</h2>
+        <p class="small muted">The rules every affiliate and partner sees: permitted claims, disclosure wording, prohibited methods (brand bidding, spam, incentivised clicks). Keep them consistent with the affiliate terms.</p>
+        <input type="hidden" name="action" value="save" />{guidelines && <input type="hidden" name="id" value={guidelines.id} />}
+        <input type="hidden" name="title" value={guidelines?.title ?? "Advertising guidelines"} />
+        <input type="hidden" name="category" value="guidelines" /><input type="hidden" name="kind" value="text" /><input type="hidden" name="audience" value="all" />
+        <input type="hidden" name="sort" value={String(guidelines?.sort ?? 0)} /><input type="hidden" name="status" value={guidelines?.status === "archived" ? "published" : guidelines?.status ?? "published"} />
+        <input type="hidden" name="_back" value="/admin/partners/resources#guidelines" />
+        <div class="field"><label for="g-body">Guidelines text</label><textarea id="g-body" name="body" rows="14" required maxlength="20000">{guidelines?.body ?? ""}</textarea></div>
+        <div><button class="btn btn-outline btn-sm" type="submit">Save guidelines</button></div>
+      </form>
+    </div>
+  </div>
+</Admin>

@@ -1,0 +1,55 @@
+/* Affiliates and partnerships administration (extends admin.css). */
+
+/* Stacked share bar: revenue by acquisition source. */
+.pa-stack { display: flex; height: 0.9rem; border-radius: 2px; overflow: hidden; background: #efeadc; margin: 0.35rem 0 0.6rem; }
+.pa-stack > span { display: block; height: 100%; min-width: 0; }
+.pa-src-direct { background: var(--green-900); }
+.pa-src-affiliate { background: var(--gold-600); }
+.pa-src-organisation { background: var(--green-700); opacity: 0.55; }
+.pa-key { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 1px; vertical-align: -0.05rem; margin-right: 0.35rem; }
+
+/* Inline meter in table cells. */
+.pa-meter { display: inline-block; width: 5.5rem; height: 0.5rem; background: #efeadc; border-radius: 1px; vertical-align: middle; margin-right: 0.4rem; overflow: hidden; }
+.pa-meter > span { display: block; height: 100%; background: var(--green-700); }
+.pa-meter.gold > span { background: var(--gold-600); }
+
+/* Row action forms: an action select, a reason and a button on one line. */
+.pa-act { display: flex; gap: 0.3rem; align-items: center; flex-wrap: wrap; margin: 0; }
+.pa-act select, .pa-act input[type="text"] { min-height: 1.75rem !important; padding: 0.15rem 0.4rem !important; font-size: 0.8rem !important; }
+.pa-act input[type="text"] { width: 13rem; max-width: 100%; }
+
+/* Section heading row with an export link. */
+.pa-sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; margin: 1.6rem 0 0.5rem; }
+.pa-sec-head h2 { margin: 0; }
+.pa-sec-head p { margin: 0.15rem 0 0; color: var(--muted); font-size: 0.85rem; }
+
+/* Detail pages: a two-column layout with a narrow side column. */
+.pa-detail { display: grid; grid-template-columns: minmax(0, 1fr) minmax(280px, 360px); gap: 0.9rem; align-items: start; }
+.pa-detail > * { min-width: 0; }
+.pa-stackcol { display: grid; gap: 0.9rem; align-content: start; }
+.pa-stackcol > .ad-card { margin: 0; }
+
+/* Risk score badge. */
+.pa-risk { display: inline-flex; align-items: center; justify-content: center; min-width: 2.2rem; padding: 0.05rem 0.4rem; border-radius: 2px; font-variant-numeric: tabular-nums; font-weight: 600; font-size: 0.82rem; }
+.pa-risk.low { background: var(--ok-bg, #e6f0ea); color: var(--ok); }
+.pa-risk.mid { background: var(--warn-bg); color: var(--warn); }
+.pa-risk.high { background: var(--bad-bg, #f6e3e0); color: var(--bad); }
+
+.pa-flaglist { margin: 0.3rem 0 0; padding-left: 1.1rem; font-size: 0.85rem; }
+.pa-kv { margin: 0; font-size: 0.8rem; color: var(--ink-2); }
+.pa-kv span { color: var(--muted); }
+.pa-mini-form { display: grid; gap: 0.5rem; }
+.pa-mini-form .field { margin: 0; }
+.pa-swatch { display: inline-block; width: 1rem; height: 1rem; border: 1px solid var(--rule-strong); border-radius: 2px; vertical-align: -0.2rem; margin-right: 0.3rem; }
+.pa-tiers td input { width: 100%; }
+.pa-note { border-left: 3px solid var(--gold-600); background: #fbf6e8; padding: 0.6rem 0.8rem; border-radius: 0 var(--r) var(--r) 0; font-size: 0.88rem; margin: 0 0 1rem; }
+.pa-note p { margin: 0; }
+.pa-note p + p { margin-top: 0.35rem; }
+
+@media (max-width: 1100px) { .pa-detail { grid-template-columns: 1fr; } }
+.pa-split { align-items: start; }
+.pa-split > .ad-table-wrap { align-self: start; }
+.ad-card .ad-kpis { grid-template-columns: repeat(auto-fill, minmax(128px, 1fr)); }
+.ad-content .ad-fieldset h3, .ad-content h3.mt-1, .ad-content .ad-card-head.mt-1 { margin-top: 1.1rem; }
+.ad-content .ad-fieldset h3:first-of-type { margin-top: 0.4rem; }
+.ad-fieldset fieldset legend { font-family: inherit; font-size: 0.82rem; font-weight: 600; color: inherit; padding: 0; margin-bottom: 0.25rem; }

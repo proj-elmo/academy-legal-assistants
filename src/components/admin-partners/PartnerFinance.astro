@@ -1,0 +1,130 @@
+---
+/**
+ * Money panels shared by the affiliate and organisation detail pages: balances, promotional codes
+ * (issue / deactivate), the commission ledger, manual adjustments and payout history.
+ */
+import { all } from "~/lib/server/db";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { partnerBalances, statement } from "~/lib/server/commissions";
+import { effectiveTerms, partnerTerms, type PartnerRow } from "~/lib/server/partners";
+import { STATUS_TAG, payoutDetails } from "~/lib/server/admin-partners";
+
+interface Props { partner: PartnerRow; back: string }
+const { partner: p, back } = Astro.props;
+const s = await getSettings();
+const [bal, ledger, codes, payouts, eff] = await Promise.all([
+  partnerBalances(p.id),
+  statement(p.id, 0, Date.now() + 1),
+  all<{ code: string; percent_off: number | null; amount_off_pence: number | null; product: string; redemptions: number; max_redemptions: number | null; expires_at: number | null; active: number; created_at: number }>(
+    "SELECT code, percent_off, amount_off_pence, product, redemptions, max_redemptions, expires_at, active, created_at FROM discount_codes WHERE partner_id = ? ORDER BY active DESC, created_at DESC", p.id,
+  ),
+  all<{ id: string; period: string; amount_pence: number; status: string; reference: string | null; paid_at: number | null; created_at: number }>("SELECT id, period, amount_pence, status, reference, paid_at, created_at FROM payouts WHERE partner_id = ? ORDER BY created_at DESC LIMIT 50", p.id),
+  effectiveTerms(p),
+]);
+const details = payoutDetails(p.payout_details_json);
+const now = Date.now();
+const money = (x: number) => fmtMoney(x, s.pricing.currency);
+const ledgerRows = ledger.slice(0, 150);
+const memberPct = p.kind === "organisation" ? partnerTerms(p).memberDiscountPercent : undefined;
+const defaultPct = memberPct ? Math.round(memberPct) : s.affiliates.allowedCodePercents[0] ?? 10;
+---
+<section class="ad-card ad-section" aria-labelledby={`bal-${p.id}`}>
+  <div class="ad-card-head"><h2 id={`bal-${p.id}`}>Commission and payouts</h2><a class="small" href={`/api/admin/partners/report?report=commissions&partner=${p.id}&from=2020-01-01&format=csv`}>Ledger CSV</a></div>
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Pending</div><div class="v">{money(bal.pending)}</div><div class="s">in the {eff.holdDays}-day hold</div></div>
+    <div class="ad-kpi gold"><div class="l">Approved</div><div class="v" data-testid="balance-approved">{money(bal.approved)}</div><div class="s">threshold {money(eff.payoutThresholdPence)}</div></div>
+    <div class="ad-kpi"><div class="l">In a payout</div><div class="v">{money(bal.payable)}</div></div>
+    <div class="ad-kpi"><div class="l">Paid</div><div class="v">{money(bal.paid)}</div></div>
+    <div class={`ad-kpi ${bal.disputed ? "bad" : ""}`}><div class="l">Disputed</div><div class="v">{money(bal.disputed)}</div></div>
+  </div>
+  <p class="small muted mt-1 mb-0">Payout method: {p.payout_method ?? "not set"}{Object.keys(details).length ? ` · ${Object.entries(details).map(([k, v]) => `${k}: ${v}`).join(" · ")}` : " · no payout details on file (the partner adds them in their dashboard)"}. Only non-secret references are stored.</p>
+</section>
+
+<section class="ad-section" aria-labelledby={`codes-${p.id}`}>
+  <div class="pa-sec-head"><div><h2 id={`codes-${p.id}`}>Promotional codes</h2><p>Purchases using these codes are attributed to {p.name}{s.affiliates.codeTakesPrecedence ? ", ahead of any link referral" : ""}.</p></div></div>
+  <div class="ad-grid pa-split" style="grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr)">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="partner-codes">
+        <thead><tr><th scope="col">Code</th><th scope="col">Discount</th><th scope="col">Product</th><th scope="col" class="num">Used</th><th scope="col">Expires</th><th scope="col">State</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {codes.map((c) => (
+            <tr class={!c.active ? "dim" : ""}>
+              <td class="mono"><strong>{c.code}</strong></td>
+              <td>{c.percent_off ? `${c.percent_off}% off` : ""}{c.amount_off_pence ? ` ${money(c.amount_off_pence)} off` : ""}</td>
+              <td>{c.product}</td>
+              <td class="num">{c.redemptions}{c.max_redemptions !== null ? ` / ${c.max_redemptions}` : ""}</td>
+              <td class="nowrap">{c.expires_at ? fmtShort(c.expires_at - 1) : "never"}</td>
+              <td>{!c.active ? <span class="tag tag-muted">inactive</span> : c.expires_at && c.expires_at < now ? <span class="tag tag-muted">expired</span> : <span class="tag tag-ok">live</span>}</td>
+              <td>
+                <form method="post" action="/api/admin/partners/partner" class="ad-inline" data-confirm={c.active ? `Deactivate ${c.code}? Checkouts will no longer accept it.` : undefined}>
+                  <input type="hidden" name="action" value="code-toggle" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="code" value={c.code} /><input type="hidden" name="_back" value={back} />
+                  <button class="btn btn-outline btn-xs" type="submit">{c.active ? "Deactivate" : "Reactivate"}</button>
+                </form>
+              </td>
+            </tr>
+          ))}
+          {!codes.length && <tr><td colspan="7" class="ad-empty">No codes issued.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <form class="ad-card pa-mini-form" method="post" action="/api/admin/partners/partner" data-testid="issue-code-form">
+      <h3>Issue a code</h3>
+      <input type="hidden" name="action" value="issue-code" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={back} />
+      <div class="ad-form-grid" style="grid-template-columns: repeat(2, minmax(0,1fr))">
+        <div class="field"><label for={`ic-code-${p.id}`}>Code</label><input id={`ic-code-${p.id}`} name="code" type="text" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}" placeholder={`${p.code}${s.affiliates.allowedCodePercents[0] ?? 10}`} style="text-transform:uppercase" /><p class="hint">Blank: code + percent</p></div>
+        <div class="field"><label for={`ic-pct-${p.id}`}>Percent off</label><input id={`ic-pct-${p.id}`} name="percent" type="number" min="1" max="50" step="1" required list={`ic-allowed-${p.id}`} value={String(defaultPct)} /><datalist id={`ic-allowed-${p.id}`}>{s.affiliates.allowedCodePercents.map((x) => <option value={x} />)}</datalist><p class="hint">Allowed: {s.affiliates.allowedCodePercents.join("%, ")}%</p></div>
+        <div class="field"><label for={`ic-prod-${p.id}`}>Product</label><select id={`ic-prod-${p.id}`} name="product"><option value="certification">ALA Certification</option><option value="complete">ALA Complete</option><option value="all">All products</option></select></div>
+        <div class="field"><label for={`ic-max-${p.id}`}>Max uses</label><input id={`ic-max-${p.id}`} name="max_redemptions" type="number" min="1" step="1" /><p class="hint">Blank: unlimited</p></div>
+        <div class="field"><label for={`ic-exp-${p.id}`}>Expires after</label><input id={`ic-exp-${p.id}`} name="expires" type="date" /></div>
+      </div>
+      <label class="check small"><input type="checkbox" name="override" /> Override the allowed percentages</label>
+      <div class="field"><label for={`ic-why-${p.id}`}>Override reason</label><input id={`ic-why-${p.id}`} name="override_reason" type="text" maxlength="300" placeholder="Required when overriding, e.g. agreement ref" /></div>
+      <div><button class="btn btn-sm" type="submit" disabled={p.status !== "active"}>Issue code</button>{p.status !== "active" && <span class="small muted"> Account must be active.</span>}</div>
+    </form>
+  </div>
+</section>
+
+<section class="ad-section" aria-labelledby={`led-${p.id}`}>
+  <div class="pa-sec-head"><div><h2 id={`led-${p.id}`}>Ledger</h2><p>Append-only. Corrections are new rows. Learner identity is never shown to partners.</p></div><span class="small muted">{ledger.length} entr{ledger.length === 1 ? "y" : "ies"}{ledger.length > ledgerRows.length ? `, latest ${ledgerRows.length} shown` : ""}</span></div>
+  <div class="ad-grid pa-split" style="grid-template-columns: minmax(0, 3fr) minmax(260px, 2fr)">
+    <div class="ad-table-wrap">
+      <table class="ad-table">
+        <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Product</th><th scope="col">Campaign</th><th scope="col" class="num">Net</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Commission</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {ledgerRows.map((r) => (
+            <tr class={r.status === "reversed" ? "dim" : ""}>
+              <td class="nowrap">{fmtShort(r.occurred_at)}</td>
+              <td>{r.entry_type}{r.note ? <div class="small muted clip" title={r.note}>{r.note}</div> : null}</td>
+              <td>{r.product ?? "—"}</td>
+              <td class="mono">{r.campaign ?? ""}</td>
+              <td class="num">{money(r.net_pence)}</td>
+              <td class="num">{r.rate_bps ? `${r.rate_bps / 100}%` : ""}</td>
+              <td class="num"><strong>{money(r.amount_pence)}</strong></td>
+              <td><span class={`tag ${STATUS_TAG[r.status] ?? "tag-muted"}`}>{r.status}</span>{r.status === "pending" && <div class="small muted">from {fmtShort(r.eligible_at)}</div>}</td>
+            </tr>
+          ))}
+          {!ledgerRows.length && <tr><td colspan="8" class="ad-empty">No commission yet.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <div class="pa-stackcol">
+      <form class="ad-card pa-mini-form" method="post" action="/api/admin/partners/partner" data-confirm="Record this manual adjustment? It is added to the ledger as approved and cannot be deleted (correct it with another adjustment).">
+        <h3>Manual adjustment</h3>
+        <input type="hidden" name="action" value="adjust" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={back} />
+        <div class="field"><label for={`adj-a-${p.id}`}>Amount (£, negative to deduct)</label><input id={`adj-a-${p.id}`} name="amount" type="text" inputmode="decimal" required pattern="[-+]?\d+(\.\d{1,2})?" placeholder="e.g. 25.00 or -10.00" /></div>
+        <div class="field"><label for={`adj-n-${p.id}`}>Reason</label><input id={`adj-n-${p.id}`} name="note" type="text" required minlength="5" maxlength="300" placeholder="Shown on the partner's statement" /></div>
+        <div><button class="btn btn-outline btn-sm" type="submit">Record adjustment</button></div>
+      </form>
+      <div class="ad-card">
+        <h3>Payout history</h3>
+        {payouts.length ? (
+          <table class="ad-table">
+            <thead><tr><th scope="col">Period</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Reference</th></tr></thead>
+            <tbody>{payouts.map((x) => <tr><td>{x.period}</td><td class="num">{money(x.amount_pence)}</td><td><span class={`tag ${STATUS_TAG[x.status] ?? "tag-muted"}`}>{x.status}</span></td><td class="mono clip">{x.reference ?? ""}</td></tr>)}</tbody>
+          </table>
+        ) : <p class="small muted mb-0">No payouts yet. Payouts are prepared from <a href="/admin/partners/payouts">Payouts</a>.</p>}
+      </div>
+    </div>
+  </div>
+</section>

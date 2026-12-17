@@ -1,0 +1,61 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { lastDays } from "~/lib/server/partner-reports";
+import { STATUS_TAG, landingPages } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const status = Astro.url.searchParams.get("status") ?? "";
+const pages = await all<{ id: string; slug: string; status: string; updated_at: number; published_at: number | null; preview_token: string | null; partner_id: string; name: string; pstatus: string; branding_approved_at: number | null }>(
+  `SELECT g.id, g.slug, g.status, g.updated_at, g.published_at, g.preview_token, g.partner_id, p.name, p.status AS pstatus, p.branding_approved_at
+   FROM partner_pages g JOIN partners p ON p.id = g.partner_id ${["draft", "preview", "published", "archived"].includes(status) ? "WHERE g.status = ?" : ""} ORDER BY g.status = 'archived', g.updated_at DESC`,
+  ...(["draft", "preview", "published", "archived"].includes(status) ? [status] : []),
+);
+const perf = new Map((await landingPages(lastDays(30))).map((x) => [x.id, x]));
+const orgs = await all<{ id: string; name: string; status: string }>("SELECT id, name, status FROM partners WHERE kind = 'organisation' AND status IN ('pending','active') ORDER BY name");
+---
+<Admin title="Co-branded pages" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Co-branded landing pages</h1><p>Pages at <span class="mono">/partners/&lt;slug&gt;</span> for organisations. Content is data: create and publish without a deploy. Draft and preview pages are visible only with the preview link.</p></div>
+    <a class="btn btn-outline btn-sm" href="/api/admin/partners/report?report=landing-pages&format=csv">Export CSV (30 days)</a>
+  </div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr)">
+    <section>
+      <nav class="ad-tabs" aria-label="Status">{[["", "All"], ["published", "Published"], ["preview", "Preview"], ["draft", "Draft"], ["archived", "Archived"]].map(([v, l]) => <a href={`?status=${v}`} aria-current={status === v ? "page" : undefined}>{l}</a>)}</nav>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="pages-table">
+          <thead><tr><th scope="col">Page</th><th scope="col">Organisation</th><th scope="col">Status</th><th scope="col">Branding</th><th scope="col" class="num">Clicks 30d</th><th scope="col" class="num">Purchases 30d</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Links</span></th></tr></thead>
+          <tbody>
+            {pages.map((g) => { const x = perf.get(g.id); return (
+              <tr class={g.status === "archived" ? "dim" : ""}>
+                <td><a class="mono" href={`/admin/partners/pages/${g.id}`}>/partners/{g.slug}</a></td>
+                <td><a href={`/admin/partners/organisations/${g.partner_id}`}>{g.name}</a>{g.pstatus !== "active" && <div class="small muted">account {g.pstatus}</div>}</td>
+                <td><span class={`tag ${STATUS_TAG[g.status] ?? "tag-muted"}`}>{g.status}</span></td>
+                <td>{g.branding_approved_at ? <span class="tag tag-ok">approved</span> : <span class="tag tag-muted">Academy only</span>}</td>
+                <td class="num">{x?.clicks ?? 0}</td><td class="num">{x?.purchases ?? 0}</td>
+                <td class="nowrap">{fmtShort(g.updated_at)}</td>
+                <td class="nowrap"><a href={`/admin/partners/pages/${g.id}`}>Edit</a> · <a href={g.status === "published" ? `/partners/${g.slug}` : `/partners/${g.slug}?preview=${g.preview_token}`} target="_blank" rel="noopener">{g.status === "published" ? "View" : "Preview"}</a></td>
+              </tr>
+            ); })}
+            {!pages.length && <tr><td colspan="8" class="ad-empty">No pages yet.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ad-card">
+      <h2>New page</h2>
+      {orgs.length ? (
+        <form method="post" action="/api/admin/partners/pages" class="pa-mini-form" data-testid="new-page-form">
+          <input type="hidden" name="action" value="create" />
+          <div class="field"><label for="np-org">Organisation</label><select id="np-org" name="partner" required>{orgs.map((o) => <option value={o.id}>{o.name}{o.status !== "active" ? " (pending)" : ""}</option>)}</select></div>
+          <div class="field"><label for="np-slug">Slug (optional)</label><input id="np-slug" name="slug" type="text" maxlength="60" pattern="[a-z0-9\-]{2,60}" placeholder="derived from the name" /></div>
+          <div><button class="btn btn-sm" type="submit">Create draft</button></div>
+        </form>
+      ) : <p class="small muted">Create an <a href="/admin/partners/organisations">organisation</a> first.</p>}
+      <p class="small muted mt-1 mb-0">Pages can be published only for active organisations. Logos and accent colours show only once the organisation's branding is approved.</p>
+    </section>
+  </div>
+</Admin>

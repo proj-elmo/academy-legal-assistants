@@ -15,7 +15,7 @@ export type FieldSpec =
   /** Comma-separated whole numbers (stored as number[]). */
   | { key: string; label: string; kind: "intlist"; min: number; max: number; maxItems: number; order: "asc" | "desc"; hint?: string; suffix?: string };
 
-export const EDITABLE_SECTIONS = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits"] as const;
+export const EDITABLE_SECTIONS = ["pricing", "assessment", "revalidation", "cpd", "funnel", "entitlements", "site", "limits", "affiliates"] as const;
 export type EditableSection = (typeof EDITABLE_SECTIONS)[number];
 
 export const SECTION_TITLES: Record<EditableSection, string> = {
@@ -27,6 +27,7 @@ export const SECTION_TITLES: Record<EditableSection, string> = {
   entitlements: "Directory entitlements",
   site: "Site copy",
   limits: "Limits & safeguards",
+  affiliates: "Affiliates and partnerships",
 };
 
 export const FIELDS: Partial<Record<EditableSection, FieldSpec[]>> = {
@@ -75,8 +76,63 @@ export const FIELDS: Partial<Record<EditableSection, FieldSpec[]>> = {
   ],
 };
 
+/** Numeric fields of the affiliates section (tiers, model, flags and terms version are handled separately). */
+export const AFFILIATE_FIELDS: FieldSpec[] = [
+  { key: "standardPercent", label: "Standard commission", kind: "int", min: 0, max: 50, suffix: "%", hint: "Of eligible net revenue (after discounts, ex VAT)." },
+  { key: "maxPercent", label: "Maximum affiliate rate", kind: "int", min: 0, max: 50, suffix: "%", hint: "Ceiling for tiers and individual overrides." },
+  { key: "attributionDays", label: "Attribution window", kind: "int", min: 1, max: 365, suffix: "days" },
+  { key: "holdDays", label: "Holding period before approval", kind: "int", min: 0, max: 180, suffix: "days", hint: "Covers the refund window and settlement." },
+  { key: "payoutThresholdPence", label: "Payout threshold", kind: "money", min: 0, max: 10_000 },
+  { key: "payoutDay", label: "Payout preparation day of month", kind: "int", min: 1, max: 28 },
+  { key: "renewalPercent", label: "Commission on membership renewals", kind: "int", min: 0, max: 50, suffix: "%", hint: "0 = none." },
+  { key: "membershipPercent", label: "Commission on first paid membership", kind: "int", min: 0, max: 50, suffix: "%", hint: "0 = none." },
+  { key: "vatRatePercent", label: "VAT rate included in prices", kind: "int", min: 0, max: 30, suffix: "%", hint: "Commission is calculated net of VAT. 0 if not VAT registered." },
+  { key: "reviewRiskScore", label: "Risk score that requires manual review", kind: "int", min: 0, max: 100 },
+  { key: "allowedCodePercents", label: "Allowed affiliate code discounts", kind: "intlist", min: 1, max: 50, maxItems: 6, order: "asc", suffix: "%", hint: "Comma-separated, e.g. 5, 10. Admins may override with a recorded reason." },
+];
+
+function parseAffiliates(b: Record<string, any>, current: Settings): Settings["affiliates"] {
+  const out = { ...current.affiliates } as Record<string, unknown>;
+  for (const f of AFFILIATE_FIELDS) {
+    if (f.kind === "money") out[f.key] = poundsToPence(b[f.key], f.label, f.min, f.max);
+    else if (f.kind === "intlist") {
+      const parts = String(b[f.key] ?? "").split(/[\s,%]+/).filter(Boolean);
+      if (!parts.length) throw new Invalid(`${f.label} needs at least one value.`);
+      if (parts.length > f.maxItems) throw new Invalid(`${f.label}: at most ${f.maxItems} values.`);
+      out[f.key] = [...new Set(parts.map((x) => intIn(x, f.label, f.min, f.max)))].sort((a, c) => a - c);
+    } else if (f.kind === "int") out[f.key] = intIn(b[f.key], f.label, f.min, f.max);
+  }
+  const bool = (k: string) => b[k] === "on" || b[k] === "1" || b[k] === "true";
+  out.enabled = bool("enabled");
+  out.codeTakesPrecedence = bool("codeTakesPrecedence");
+  out.autoApproveLowRisk = bool("autoApproveLowRisk");
+  out.attributionModel = b.attributionModel === "first" ? "first" : "last";
+  out.termsVersion = str(b.termsVersion, "Terms version", 40, true);
+  if (!/^[A-Za-z0-9._-]+$/.test(out.termsVersion as string)) throw new Invalid("Terms version may contain letters, digits, dots, dashes and underscores only.");
+  const max = out.maxPercent as number;
+  if ((out.standardPercent as number) > max) throw new Invalid("The standard commission cannot exceed the maximum affiliate rate.");
+  const ids = asList(b.tier_id), names = asList(b.tier_name), pcts = asList(b.tier_percent), mins = asList(b.tier_min);
+  const tiers: Settings["affiliates"]["tiers"] = [];
+  for (let i = 0; i < Math.max(ids.length, names.length, pcts.length, mins.length); i++) {
+    const id = String(ids[i] ?? "").trim().toLowerCase(), name = str(names[i], `Tier ${i + 1} name`, 40);
+    if (!id && !name && !String(pcts[i] ?? "").trim()) continue;
+    if (!/^[a-z0-9-]{2,24}$/.test(id)) throw new Invalid(`Tier ${i + 1} id must be 2–24 lowercase letters, digits or dashes.`);
+    if (!name) throw new Invalid(`Tier ${i + 1} needs a name.`);
+    const percent = intIn(pcts[i], `Tier “${name}” percent`, 0, 50);
+    if (percent > max) throw new Invalid(`Tier “${name}” (${percent}%) exceeds the maximum affiliate rate (${max}%).`);
+    tiers.push({ id, name, percent, minMonthlyEnrolments: intIn(mins[i], `Tier “${name}” enrolments`, 0, 100_000) });
+  }
+  if (!tiers.length) throw new Invalid("Define at least one tier.");
+  if (new Set(tiers.map((t) => t.id)).size !== tiers.length) throw new Invalid("Tier ids must be unique.");
+  if (new Set(tiers.map((t) => t.minMonthlyEnrolments)).size !== tiers.length) throw new Invalid("Each tier needs a different enrolment threshold.");
+  tiers.sort((a, c) => a.minMonthlyEnrolments - c.minMonthlyEnrolments);
+  if (tiers[0].minMonthlyEnrolments !== 0) throw new Invalid("The first tier must start at 0 enrolments (it is the default tier).");
+  out.tiers = tiers;
+  return out as Settings["affiliates"];
+}
+
 export function fieldValue(s: Settings, section: EditableSection, f: FieldSpec): string | boolean {
-  const v = (s[section] as Record<string, unknown>)[f.key];
+  const v = (s[section] as unknown as Record<string, unknown>)[f.key];
   if (f.kind === "bool") return !!v;
   if (f.kind === "money") return (Number(v) / 100).toFixed(2);
   if (f.kind === "intlist") return (Array.isArray(v) ? v : []).join(", ");
@@ -85,6 +141,7 @@ export function fieldValue(s: Settings, section: EditableSection, f: FieldSpec):
 
 /** Validate a POSTed section; returns the new value or throws Invalid. */
 export function parseSection(section: EditableSection, b: Record<string, any>, current: Settings): Settings[EditableSection] {
+  if (section === "affiliates") return parseAffiliates(b, current);
   if (section === "entitlements") {
     const out = { free: [] as string[], certified: [] as string[], active: [] as string[] };
     for (const tier of ["free", "certified", "active"] as const) {
@@ -115,7 +172,7 @@ export function parseSection(section: EditableSection, b: Record<string, any>, c
     };
   }
   const specs = FIELDS[section] ?? [];
-  const out: Record<string, unknown> = { ...(current[section] as Record<string, unknown>) };
+  const out: Record<string, unknown> = { ...(current[section] as unknown as Record<string, unknown>) };
   for (const f of specs) {
     if (f.kind === "bool") out[f.key] = b[f.key] === "on" || b[f.key] === "1" || b[f.key] === "true";
     else if (f.kind === "money") out[f.key] = poundsToPence(b[f.key], f.label, f.min, f.max);

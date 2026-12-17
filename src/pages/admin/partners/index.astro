@@ -1,0 +1,130 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parseRange, num } from "~/lib/server/admin";
+import { barChart } from "~/lib/server/admin-charts";
+import { fmtMoney, fmtShort, londonDay, addDaysToDay } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { series } from "~/lib/server/partner-reports";
+import { overview, KIND_LABEL, STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const r = parseRange(Astro.url, 30);
+const range = { from: r.fromTs, to: r.toTs };
+const s = await getSettings();
+const o = await overview(range);
+const daily = await series(null, range, "day");
+const money = (p: number) => fmtMoney(Math.round(p), s.pricing.currency);
+const days = daily.map((d) => d.key);
+const recentFlags = await all<{ id: string; kind: string; severity: string; created_at: number; name: string | null; partner_id: string | null }>(
+  "SELECT f.id, f.kind, f.severity, f.created_at, p.name, f.partner_id FROM partner_flags f LEFT JOIN partners p ON p.id = f.partner_id WHERE f.status = 'open' ORDER BY CASE f.severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END, f.created_at DESC LIMIT 6",
+);
+const pendingApps = await all<{ id: string; name: string; risk_score: number; created_at: number; audience_type: string | null }>(
+  "SELECT id, name, risk_score, created_at, audience_type FROM partners WHERE kind = 'affiliate' AND status = 'pending' ORDER BY created_at LIMIT 6",
+);
+const today = londonDay();
+const presets: [string, number][] = [["7 days", 7], ["30 days", 30], ["90 days", 90], ["12 months", 365]];
+const qs = `from=${r.from}&to=${r.to}`;
+const srcTotal = Math.max(1, o.bySource.reduce((a, b) => a + Math.max(0, b.collectedPence), 0));
+const awaiting = o.batches.filter((b) => b.status === "draft");
+---
+<Admin title="Programme overview" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Affiliates and partnerships</h1><p>Referred traffic, revenue, commission and the work waiting for you. {r.from} to {r.to}, Europe/London.</p></div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={`/admin/partners/intelligence?${qs}`}>Commercial intelligence</a>
+      <a class="btn btn-outline btn-sm" href={`/api/admin/partners/report?report=overview&${qs}&format=csv`}>Export CSV</a>
+    </div>
+  </div>
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={today} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={today} /></div>
+    <button class="btn btn-sm" type="submit">Apply</button>
+    <span class="ad-actions">{presets.map(([l, d]) => <a class="btn btn-ghost btn-xs" href={`?from=${addDaysToDay(today, -(d - 1))}&to=${today}`}>{l}</a>)}</span>
+  </form>
+
+  {(o.affiliates.pending > 0 || awaiting.length > 0 || o.openFlags > 0 || o.newEnquiries > 0) && (
+    <div class="ad-kpis" aria-label="Waiting for review" data-testid="partner-queue">
+      <div class={`ad-kpi ${o.affiliates.pending ? "warn" : ""}`}><a href="/admin/partners/affiliates?status=pending"><div class="l">Pending applications</div><div class="v">{o.affiliates.pending}</div><div class="s">affiliates awaiting review</div></a></div>
+      <div class={`ad-kpi ${awaiting.length ? "gold" : ""}`}><a href="/admin/partners/payouts"><div class="l">Payout batches to approve</div><div class="v">{awaiting.length}</div><div class="s">{awaiting.length ? money(awaiting.reduce((a, b) => a + b.total_pence, 0)) : "none in draft"}</div></a></div>
+      <div class={`ad-kpi ${o.openFlags ? "bad" : ""}`}><a href="/admin/partners/flags"><div class="l">Open risk flags</div><div class="v">{o.openFlags}</div><div class="s">risk and compliance queue</div></a></div>
+      <div class="ad-kpi"><a href="/admin/partners/enquiries?status=new"><div class="l">New partnership enquiries</div><div class="v">{o.newEnquiries}</div><div class="s">not yet contacted</div></a></div>
+    </div>
+  )}
+
+  <div class="pa-sec-head"><h2 id="kpi-h">Programme</h2></div>
+  <div class="ad-kpis" data-testid="partner-kpis" aria-labelledby="kpi-h">
+    <div class="ad-kpi"><a href="/admin/partners/affiliates"><div class="l">Affiliates</div><div class="v">{num(o.affiliates.active)}</div><div class="s">active of {num(o.affiliates.total)} total</div></a></div>
+    <div class="ad-kpi"><a href="/admin/partners/organisations"><div class="l">Organisations</div><div class="v">{num(o.organisations.active)}</div><div class="s">active of {num(o.organisations.total)} total</div></a></div>
+    <div class="ad-kpi"><div class="l">Referral clicks</div><div class="v">{num(o.traffic.clicks)}</div><div class="s">{num(o.traffic.uniqueVisitors)} distinct visitors</div></div>
+    <div class="ad-kpi"><div class="l">Referred registrations</div><div class="v">{num(o.traffic.registrations)}</div><div class="s">{o.rates.clickToRegistration}% of visitors</div></div>
+    <div class="ad-kpi"><div class="l">Referred enrolments</div><div class="v">{num(o.traffic.enrolments)}</div><div class="s">{o.rates.clickToEnrolment}% of visitors · {o.rates.registrationToEnrolment}% of registrations</div></div>
+  </div>
+
+  <div class="pa-sec-head"><h2 id="money-h">Revenue and commission</h2></div>
+  <div class="ad-kpis" aria-labelledby="money-h">
+    <div class="ad-kpi gold"><div class="l">Gross referred revenue</div><div class="v" data-testid="gross-referred">{money(o.revenue.grossReferredPence)}</div><div class="s">collected inc. VAT, net of refunds</div></div>
+    <div class="ad-kpi"><div class="l">Net referred revenue</div><div class="v">{money(o.revenue.netReferredPence)}</div><div class="s">ex VAT at {s.affiliates.vatRatePercent}%</div></div>
+    <div class="ad-kpi"><div class="l">Commission accrued</div><div class="v">{money(o.revenue.commissionInRangePence)}</div><div class="s">in range, excluding reversals</div></div>
+    <div class="ad-kpi gold"><div class="l">Revenue retained</div><div class="v">{money(o.revenue.retainedPence)}</div><div class="s">net referred revenue − commission</div></div>
+    <div class={`ad-kpi ${o.liabilities.totalPence ? "warn" : ""}`}><a href="/admin/partners/commissions"><div class="l">Commission liabilities</div><div class="v">{money(o.liabilities.totalPence)}</div><div class="s">pending {money(o.liabilities.pendingPence)} · approved {money(o.liabilities.approvedPence)} · payable {money(o.liabilities.payablePence)}</div></a></div>
+    <div class="ad-kpi"><a href="/admin/partners/payouts"><div class="l">Commission paid</div><div class="v">{money(o.paid.inRangePence)}</div><div class="s">in range · {money(o.paid.allTimePence)} all time</div></a></div>
+  </div>
+  {o.liabilities.disputedPence !== 0 && <p class="small muted mt-1">A further {money(o.liabilities.disputedPence)} is held because the underlying payments are disputed.</p>}
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card" aria-labelledby="src-h">
+      <div class="ad-card-head"><h2 id="src-h">Revenue by acquisition source</h2><a class="small" href={`/api/admin/partners/report?report=sources&${qs}&format=csv`}>CSV</a></div>
+      <div class="pa-stack" aria-hidden="true">{o.bySource.map((x) => <span class={`pa-src-${x.source}`} style={`width:${(Math.max(0, x.collectedPence) / srcTotal) * 100}%`}></span>)}</div>
+      <div class="ad-table-wrap tall">
+        <table class="ad-table">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Payments</th><th scope="col" class="num">Collected</th><th scope="col" class="num">Net ex VAT</th><th scope="col" class="num">Share</th></tr></thead>
+          <tbody>{o.bySource.map((x) => (
+            <tr><th scope="row"><span class={`pa-key pa-src-${x.source}`} aria-hidden="true"></span>{KIND_LABEL[x.source]}</th><td class="num">{num(x.payments)}</td><td class="num">{money(x.collectedPence)}</td><td class="num">{money(x.netPence)}</td><td class="num">{x.sharePercent}%</td></tr>
+          ))}</tbody>
+        </table>
+      </div>
+      <p class="small muted mt-1 mb-0">A learner's payments count towards the partner whose referral was locked to their first eligible order; everything else is direct.</p>
+    </section>
+    <section class="ad-card" aria-labelledby="ser-h">
+      <div class="ad-card-head"><h2 id="ser-h">Referred revenue per day</h2><span class="small muted">{money(daily.reduce((a, b) => a + b.grossPence, 0))} gross, from the commission ledger</span></div>
+      <Fragment set:html={barChart(days, daily.map((d) => d.grossPence), { title: "Gross referred revenue per day", format: (n) => money(n).replace(/\.00$/, ""), color: "#9a7a2e" })} />
+      <div class="ad-card-head mt-1"><h3>Referral clicks per day</h3><span class="small muted">{num(o.traffic.clicks)} clicks</span></div>
+      <Fragment set:html={barChart(days, daily.map((d) => d.clicks), { title: "Referral clicks per day" })} />
+      <details class="ad-details mt-1"><summary>Data table</summary>
+        <div class="ad-table-wrap"><table class="ad-table"><thead><tr><th scope="col">Day</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Commission</th></tr></thead>
+          <tbody>{daily.map((d) => <tr><td>{d.key}</td><td class="num">{d.clicks}</td><td class="num">{d.purchases}</td><td class="num">{money(d.grossPence)}</td><td class="num">{money(d.commissionPence)}</td></tr>)}</tbody></table></div>
+      </details>
+    </section>
+  </div>
+
+  <div class="ad-grid ad-section">
+    <section class="ad-card" aria-labelledby="apps-h">
+      <div class="ad-card-head"><h2 id="apps-h">Applications awaiting review</h2><a class="small" href="/admin/partners/affiliates?status=pending">All pending</a></div>
+      {pendingApps.length ? (
+        <div class="ad-table-wrap tall"><table class="ad-table">
+          <thead><tr><th scope="col">Applicant</th><th scope="col">Audience</th><th scope="col" class="num">Risk</th><th scope="col">Applied</th></tr></thead>
+          <tbody>{pendingApps.map((a) => <tr><td><a href={`/admin/partners/affiliates/${a.id}`}>{a.name}</a></td><td>{a.audience_type ?? "—"}</td><td class="num"><span class={`pa-risk ${a.risk_score >= 70 ? "high" : a.risk_score >= s.affiliates.reviewRiskScore ? "mid" : "low"}`}>{a.risk_score}</span></td><td class="nowrap">{fmtShort(a.created_at)}</td></tr>)}</tbody>
+        </table></div>
+      ) : <p class="muted small">No applications are waiting.</p>}
+    </section>
+    <section class="ad-card" aria-labelledby="flags-h">
+      <div class="ad-card-head"><h2 id="flags-h">Open risk flags</h2><a class="small" href="/admin/partners/flags">Review queue</a></div>
+      {recentFlags.length ? (
+        <div class="ad-table-wrap tall"><table class="ad-table">
+          <thead><tr><th scope="col">Flag</th><th scope="col">Partner</th><th scope="col">Severity</th><th scope="col">Raised</th></tr></thead>
+          <tbody>{recentFlags.map((f) => <tr><td>{f.kind}</td><td>{f.name ?? "—"}</td><td><span class={`tag ${STATUS_TAG[f.severity] ?? "tag-muted"}`}>{f.severity}</span></td><td class="nowrap">{fmtShort(f.created_at)}</td></tr>)}</tbody>
+        </table></div>
+      ) : <p class="muted small">Nothing to review.</p>}
+      {o.batches.length > 0 && (
+        <>
+          <h3 class="mt-1">Payout batches in progress</h3>
+          <ul class="pa-flaglist">{o.batches.map((b) => <li><a href="/admin/partners/payouts">{b.period}</a>: {b.count} payout{b.count === 1 ? "" : "s"}, {money(b.total_pence)} · <span class={`tag ${STATUS_TAG[b.status]}`}>{b.status}</span></li>)}</ul>
+        </>
+      )}
+    </section>
+  </div>
+  <p class="small muted mt-1">Payouts are manual bank transfers approved here; nothing is paid automatically. Partners never see learner names or contact details.</p>
+</Admin>

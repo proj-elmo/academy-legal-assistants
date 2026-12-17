@@ -1,0 +1,136 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first, parseJson } from "~/lib/server/db";
+import { fmtDateTime } from "~/lib/server/time";
+import { appUrl } from "~/lib/server/env";
+import { getPartner } from "~/lib/server/partners";
+import { normaliseConfig, pageConfig, type PartnerPageRow } from "~/lib/server/partner-pages";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const row = await first<PartnerPageRow>("SELECT * FROM partner_pages WHERE id = ?", Astro.params.id ?? "");
+if (!row) return new Response("Not found", { status: 404 });
+const p = (await getPartner(row.partner_id))!;
+const c = pageConfig(row);
+const check = normaliseConfig(c as never);
+const codes = await all<{ code: string; percent_off: number | null; product: string }>("SELECT code, percent_off, product FROM discount_codes WHERE partner_id = ? AND active = 1 ORDER BY created_at DESC", p.id);
+const branding = parseJson<{ logo?: string | null; accent?: string | null }>(p.branding_json, {});
+const branded = !!p.branding_approved_at;
+const previewUrl = `/partners/${row.slug}?preview=${row.preview_token ?? ""}`;
+const HREFS = ["/first-day", "/pricing", "/qualification", "/register", "/curriculum", "/learning-experience", "/membership", "/redeem"];
+const created = await first<{ email: string }>("SELECT u.email FROM users u JOIN partner_pages g ON g.created_by = u.id WHERE g.id = ?", row.id);
+---
+<Admin title={`/partners/${row.slug}`} crumbs={[["/admin/partners", "Partners"], ["/admin/partners/pages", "Co-branded pages"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>/partners/{row.slug}</h1>
+      <p><span class={`tag ${STATUS_TAG[row.status] ?? "tag-muted"}`} data-testid="page-status">{row.status}</span> · for <a href={`/admin/partners/organisations/${p.id}`}>{p.name}</a> ({p.status}) · updated {fmtDateTime(row.updated_at)}{created ? ` · created by ${created.email}` : ""}</p>
+    </div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={row.status === "published" ? `/partners/${row.slug}` : previewUrl} target="_blank" rel="noopener" data-testid="preview-link">{row.status === "published" ? "View live page" : "Open preview"}</a>
+      {row.status !== "published" && row.status !== "archived" && (
+        <form method="post" action="/api/admin/partners/pages" class="ad-inline" data-confirm={`Publish /partners/${row.slug}? It becomes public and indexable${c.seo.noindex ? " (no-index is set)" : ""}.`}>
+          <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="published" />
+          <button class="btn btn-sm" type="submit" disabled={p.status !== "active" || !check.ok} data-testid="publish-page">Publish</button>
+        </form>
+      )}
+      {row.status === "published" && (
+        <form method="post" action="/api/admin/partners/pages" class="ad-inline" data-confirm="Unpublish this page? It returns to preview and the public address stops working.">
+          <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="preview" />
+          <button class="btn btn-outline btn-sm" type="submit">Unpublish</button>
+        </form>
+      )}
+    </div>
+  </div>
+
+  {!branded && <div class="pa-note" data-testid="branding-note"><p><strong>Branding not approved.</strong> The logo and accent colour below are saved but not shown: the page uses the Academy identity with “{p.name}” in text until the organisation's branding is approved on its <a href={`/admin/partners/organisations/${p.id}#brand-h`}>account page</a>. This prevents unapproved third-party branding.</p></div>}
+  {p.status !== "active" && <div class="notice notice-warn"><p>The organisation's account is {p.status}. The page can be previewed but not published until the account is active.</p></div>}
+  {!check.ok && <div class="notice notice-bad"><p>Fix before publishing: {check.errors.join(" ")}</p></div>}
+
+  <div class="pa-detail">
+    <form method="post" action="/api/admin/partners/pages" data-testid="page-editor">
+      <input type="hidden" name="action" value="save" /><input type="hidden" name="id" value={row.id} />
+      <fieldset class="ad-fieldset">
+        <legend>Address and status</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="pg-slug">Slug</label><input id="pg-slug" name="slug" type="text" required maxlength="60" pattern="[a-z0-9\-]{2,60}" value={row.slug} /><p class="hint">Lowercase letters, digits and dashes. Changing it breaks links already shared.</p></div>
+          <div class="field"><label for="pg-status">Status</label><select id="pg-status" name="status">{["draft", "preview", "published", "archived"].map((x) => <option value={x} selected={row.status === x} disabled={x === "published" && p.status !== "active"}>{x}</option>)}</select></div>
+          <div class="field"><label for="pg-campaign">Campaign identifier</label><input id="pg-campaign" name="campaign" type="text" maxlength="40" pattern="[a-z0-9\-]*" value={c.campaign ?? ""} /><p class="hint">Recorded with referrals from this page.</p></div>
+        </div>
+      </fieldset>
+      <fieldset class="ad-fieldset">
+        <legend>Content</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="pg-org">Organisation name on the page</label><input id="pg-org" name="orgName" type="text" required maxlength="120" value={c.orgName} /></div>
+          <div class="field"><label for="pg-eyebrow">Eyebrow</label><input id="pg-eyebrow" name="eyebrow" type="text" maxlength="60" value={c.eyebrow ?? ""} /></div>
+        </div>
+        <div class="field"><label for="pg-headline">Headline</label><input id="pg-headline" name="headline" type="text" required minlength="6" maxlength="120" value={c.headline} /></div>
+        <div class="field"><label for="pg-intro">Introduction</label><textarea id="pg-intro" name="intro" required minlength="20" maxlength="600" rows="4">{c.intro}</textarea><p class="hint">No guarantees of employment or income, and no claims of external accreditation or regulation.</p></div>
+        <div class="field"><label for="pg-offer">Offer</label><input id="pg-offer" name="offer" type="text" maxlength="300" value={c.offer ?? ""} placeholder="Members receive 10% off ALA Complete with code ABC10" /></div>
+        <div class="ad-form-grid">
+          <div class="field"><label for="pg-code">Promotional code</label><select id="pg-code" name="promoCode"><option value="">None</option>{codes.map((x) => <option value={x.code} selected={c.promoCode === x.code}>{x.code} ({x.percent_off}% · {x.product})</option>)}</select><p class="hint">Only active codes issued to this organisation.</p></div>
+          <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600">Products featured</legend>
+            <label class="check small"><input type="checkbox" name="products" value="certification" checked={c.products.includes("certification")} /> ALA Certification</label>
+            <label class="check small"><input type="checkbox" name="products" value="complete" checked={c.products.includes("complete")} /> ALA Complete</label>
+          </fieldset>
+          <div class="field"><label class="check" style="margin-top:1.4rem"><input type="checkbox" name="showDemo" checked={c.showDemo} /> Show the free-lesson preview</label></div>
+        </div>
+      </fieldset>
+      <fieldset class="ad-fieldset">
+        <legend>Calls to action</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="cta1-l">Primary label</label><input id="cta1-l" name="cta1_label" type="text" required maxlength="40" value={c.primaryCta.label} /></div>
+          <div class="field"><label for="cta1-h">Primary link</label><input id="cta1-h" name="cta1_href" type="text" required maxlength="200" list="pg-hrefs" value={c.primaryCta.href} /></div>
+          <div class="field"><label for="cta2-l">Secondary label</label><input id="cta2-l" name="cta2_label" type="text" maxlength="40" value={c.secondaryCta?.label ?? ""} /></div>
+          <div class="field"><label for="cta2-h">Secondary link</label><input id="cta2-h" name="cta2_href" type="text" maxlength="200" list="pg-hrefs" value={c.secondaryCta?.href ?? ""} /><p class="hint">Blank both to hide.</p></div>
+        </div>
+        <datalist id="pg-hrefs">{HREFS.map((h) => <option value={h} />)}</datalist>
+        <p class="hint">Links must be pages on this site: {HREFS.join(", ")}.</p>
+      </fieldset>
+      <fieldset class="ad-fieldset">
+        <legend>Branding (shown only when approved)</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="pg-logo">Logo</label><input id="pg-logo" name="logo" type="text" maxlength="200" value={c.logo ?? branding.logo ?? ""} placeholder="/partner-assets/…" /></div>
+          <div class="field"><label for="pg-accent">Accent colour</label><input id="pg-accent" name="accent" type="text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" value={c.accent ?? branding.accent ?? ""} placeholder="#2A4A3D" /></div>
+        </div>
+        <p class="hint">{branded ? "Branding is approved for this organisation." : "Not approved: these values are ignored on the public page."} The Academy palette and typeface always remain.</p>
+      </fieldset>
+      <fieldset class="ad-fieldset">
+        <legend>Search</legend>
+        <div class="field"><label for="seo-t">Title</label><input id="seo-t" name="seo_title" type="text" maxlength="70" value={c.seo.title} /></div>
+        <div class="field"><label for="seo-d">Description</label><input id="seo-d" name="seo_description" type="text" maxlength="160" value={c.seo.description} /></div>
+        <label class="check small"><input type="checkbox" name="seo_noindex" checked={!!c.seo.noindex} /> Ask search engines not to index this page</label>
+        <div class="ad-save"><span class="small muted">Validated on save.</span><button class="btn btn-sm" type="submit" data-testid="save-page">Save page</button></div>
+      </fieldset>
+    </form>
+
+    <div class="pa-stackcol">
+      <section class="ad-card">
+        <h2>Preview link</h2>
+        <p class="small">Share with the organisation to review before publishing. Works while the page is draft or preview.</p>
+        <input type="text" readonly value={appUrl(previewUrl)} aria-label="Preview link" class="mono" style="width:100%" />
+        <form method="post" action="/api/admin/partners/pages" class="mt-1" data-confirm="Replace the preview link? Anyone holding the old link loses access.">
+          <input type="hidden" name="action" value="rotate-preview" /><input type="hidden" name="id" value={row.id} />
+          <button class="btn btn-ghost btn-xs" type="submit">Replace link</button>
+        </form>
+      </section>
+      <section class="ad-card">
+        <h2>Status</h2>
+        <dl class="ad-dl">
+          <dt>Status</dt><dd>{row.status}</dd>
+          <dt>Published</dt><dd>{row.published_at ? fmtDateTime(row.published_at) : "never"}</dd>
+          <dt>Organisation</dt><dd>{p.status}</dd>
+          <dt>Branding</dt><dd>{branded ? "approved" : "not approved"}</dd>
+        </dl>
+        {row.status !== "archived" && (
+          <form method="post" action="/api/admin/partners/pages" class="mt-1" data-confirm="Archive this page? The public address stops working.">
+            <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="archived" />
+            <button class="btn btn-ghost btn-xs" type="submit">Archive page</button>
+          </form>
+        )}
+      </section>
+    </div>
+  </div>
+</Admin>

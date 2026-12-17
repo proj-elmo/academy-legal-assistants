@@ -1,0 +1,175 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import PartnerFinance from "~/components/admin-partners/PartnerFinance.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first, parseJson } from "~/lib/server/db";
+import { num } from "~/lib/server/admin";
+import { barChart } from "~/lib/server/admin-charts";
+import { fmtDateTime, fmtMoney, fmtShort, DAY_MS } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { getPartner, programmeDefaults } from "~/lib/server/partners";
+import { funnel, series, lastDays } from "~/lib/server/partner-reports";
+import { tierFor } from "~/lib/engine/commission";
+import { STATUS_TAG, describeDetail } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const p = await getPartner(Astro.params.id ?? "");
+if (!p || p.kind !== "affiliate") return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const back = `/admin/partners/affiliates/${p.id}`;
+const r90 = lastDays(90);
+const [f, wk, flags, bursts, selfRef, members, enr30, links, refHosts] = await Promise.all([
+  funnel(p.id, r90),
+  series(p.id, r90, "day"),
+  all<{ id: string; kind: string; severity: string; status: string; detail_json: string | null; created_at: number; resolved_at: number | null }>("SELECT * FROM partner_flags WHERE partner_id = ? AND kind != 'monthly-summary' ORDER BY status = 'open' DESC, created_at DESC LIMIT 30", p.id),
+  all<{ day: string; ip_hash: string | null; n: number }>(
+    "SELECT strftime('%Y-%m-%d', created_at / 1000, 'unixepoch') AS day, ip_hash, COUNT(*) AS n FROM referral_clicks WHERE partner_id = ? AND created_at >= ? GROUP BY day, ip_hash HAVING COUNT(*) >= 10 ORDER BY n DESC LIMIT 10",
+    p.id, Date.now() - 30 * DAY_MS,
+  ),
+  all<{ order_key: string; product: string | null; created_at: number; block_reason: string | null }>("SELECT order_key, product, created_at, block_reason FROM order_attributions WHERE partner_id = ? AND status = 'blocked' ORDER BY created_at DESC LIMIT 10", p.id),
+  all<{ user_id: string; role: string; name: string; email: string; created_at: number }>("SELECT m.user_id, m.role, u.name, u.email, m.created_at FROM partner_members m JOIN users u ON u.id = m.user_id WHERE m.partner_id = ?", p.id),
+  first<{ n: number }>("SELECT COUNT(DISTINCT order_attribution_id) AS n FROM commissions WHERE partner_id = ? AND entry_type = 'accrual' AND occurred_at > ? AND status != 'reversed'", p.id, Date.now() - 30 * DAY_MS),
+  all<{ id: string; destination: string; campaign: string | null; label: string | null; archived: number; clicks: number }>("SELECT l.*, (SELECT COUNT(*) FROM referral_clicks k WHERE k.link_id = l.id AND k.suspicious = 0) AS clicks FROM referral_links l WHERE l.partner_id = ? ORDER BY clicks DESC LIMIT 20", p.id),
+  all<{ host: string | null; n: number }>("SELECT referrer_host AS host, COUNT(*) AS n FROM referral_clicks WHERE partner_id = ? AND created_at >= ? GROUP BY referrer_host ORDER BY n DESC LIMIT 8", p.id, Date.now() - 90 * DAY_MS),
+]);
+const suspicious = await first<{ n: number; total: number }>("SELECT SUM(suspicious) AS n, COUNT(*) AS total FROM referral_clicks WHERE partner_id = ? AND created_at >= ?", p.id, Date.now() - 30 * DAY_MS);
+const riskFlags = parseJson<string[]>(p.risk_flags_json, []);
+const riskClass = p.risk_score >= 70 ? "high" : p.risk_score >= s.affiliates.reviewRiskScore ? "mid" : "low";
+const earned = tierFor(programmeDefaults(s), enr30?.n ?? 0, p.tier);
+const effRate = p.commission_bps !== null ? Math.min(p.commission_bps, s.affiliates.maxPercent * 100) / 100 : Math.min(earned.percent, s.affiliates.maxPercent);
+const money = (x: number) => fmtMoney(x, s.pricing.currency);
+const openFlags = flags.filter((x) => x.status === "open");
+const statusActions: [string, string, boolean][] =
+  p.status === "pending" ? [["active", "Approve", false], ["rejected", "Reject", true]]
+  : p.status === "active" ? [["suspended", "Suspend", true], ["closed", "Close account", true]]
+  : p.status === "suspended" ? [["active", "Reinstate", false], ["closed", "Close account", true]]
+  : p.status === "unverified" ? [["active", "Approve without email verification", false], ["rejected", "Reject", true]]
+  : [["active", "Reinstate", false]];
+---
+<Admin title={p.name} crumbs={[["/admin/partners", "Partners"], ["/admin/partners/affiliates", "Affiliates"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>{p.name}</h1>
+      <p><span class={`tag ${STATUS_TAG[p.status] ?? "tag-muted"}`} data-testid="partner-status">{p.status}</span> · code <span class="mono">{p.code}</span> · applied {fmtShort(p.created_at)}{p.approved_at ? ` · approved ${fmtShort(p.approved_at)}` : ""}</p>
+    </div>
+    <div class="ad-actions"><a class="btn btn-outline btn-sm" href={`/admin/partners/intelligence?partner=${p.id}`}>Intelligence</a></div>
+  </div>
+  {p.status_reason && <div class="notice"><p><strong>Last status note:</strong> {p.status_reason}</p></div>}
+
+  <div class="pa-detail">
+    <div>
+      <section class="ad-card" aria-labelledby="perf-h">
+        <div class="ad-card-head"><h2 id="perf-h">Performance, last 90 days</h2><a class="small" href={`/api/admin/partners/report?report=series&partner=${p.id}&format=csv&from=${new Date(r90.from).toISOString().slice(0, 10)}`}>CSV</a></div>
+        <div class="ad-kpis">
+          <div class="ad-kpi"><div class="l">Clicks</div><div class="v">{num(f.clicks)}</div><div class="s">{num(f.uniqueVisitors)} visitors</div></div>
+          <div class="ad-kpi"><div class="l">Lesson starts</div><div class="v">{num(f.lessonStarts)}</div><div class="s">{f.rates.clickToLesson}% of visitors</div></div>
+          <div class="ad-kpi"><div class="l">Registrations</div><div class="v">{num(f.registrations)}</div><div class="s">{f.rates.lessonToRegister}% of lesson starts</div></div>
+          <div class="ad-kpi"><div class="l">Purchases</div><div class="v">{num(f.purchases)}</div><div class="s">{f.rates.registerToPurchase}% of registrations</div></div>
+          <div class="ad-kpi gold"><div class="l">Gross revenue</div><div class="v">{money(f.grossPence)}</div><div class="s">commission {money(f.commissionPence)}</div></div>
+        </div>
+        <div class="ad-grid mt-1">
+          <div><h3>Clicks per day</h3><Fragment set:html={barChart(wk.map((x) => x.key), wk.map((x) => x.clicks), { title: "Referral clicks per day, last 90 days", height: 130 })} /></div>
+          <div><h3>Commission per day</h3><Fragment set:html={barChart(wk.map((x) => x.key), wk.map((x) => x.commissionPence), { title: "Commission per day, last 90 days", height: 130, color: "#9a7a2e", format: (n) => money(Math.round(n)).replace(/\.00$/, "") })} /></div>
+        </div>
+        <details class="ad-details mt-1"><summary>Daily data</summary>
+          <table class="ad-table"><thead><tr><th scope="col">Day</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Commission</th></tr></thead>
+          <tbody>{wk.filter((x) => x.clicks || x.purchases || x.commissionPence).map((x) => <tr><td>{x.key}</td><td class="num">{x.clicks}</td><td class="num">{x.purchases}</td><td class="num">{money(x.grossPence)}</td><td class="num">{money(x.commissionPence)}</td></tr>)}</tbody></table>
+        </details>
+        {links.length > 0 && (
+          <details class="ad-details mt-1"><summary>Referral links ({links.length})</summary>
+            <table class="ad-table"><thead><tr><th scope="col">Label</th><th scope="col">Destination</th><th scope="col">Campaign</th><th scope="col" class="num">Clicks</th></tr></thead>
+            <tbody>{links.map((l) => <tr class={l.archived ? "dim" : ""}><td>{l.label ?? "—"}</td><td class="mono">{l.destination}</td><td class="mono">{l.campaign ?? ""}</td><td class="num">{l.clicks}</td></tr>)}</tbody></table>
+          </details>
+        )}
+      </section>
+
+      <section class="ad-card ad-section" aria-labelledby="app-h">
+        <h2 id="app-h">Application</h2>
+        <dl class="ad-dl">
+          <dt>Contact email</dt><dd>{p.contact_email}{p.email_verified_at ? <span class="tag tag-ok" style="margin-left:.4rem">verified {fmtShort(p.email_verified_at)}</span> : <span class="tag tag-muted" style="margin-left:.4rem">not verified</span>}</dd>
+          <dt>Country</dt><dd>{p.country ?? "—"}</dd>
+          <dt>Website</dt><dd>{p.website ? <a href={p.website} rel="noopener noreferrer nofollow" target="_blank">{p.website}</a> : "—"}</dd>
+          <dt>Main channel</dt><dd>{p.channel ?? "—"}</dd>
+          <dt>Audience</dt><dd>{p.audience_type ?? "—"}</dd>
+          <dt>Promotional methods</dt><dd style="white-space:pre-wrap">{p.methods ?? "—"}</dd>
+          <dt>Terms accepted</dt><dd>{p.terms_version ? <>version <span class="mono">{p.terms_version}</span> on {fmtDateTime(p.terms_accepted_at)}{p.terms_version !== s.affiliates.termsVersion && <span class="tag tag-warn" style="margin-left:.4rem">current is {s.affiliates.termsVersion}</span>}</> : "—"}</dd>
+          <dt>Marketing consent</dt><dd>{p.marketing_consent_at ? `given ${fmtShort(p.marketing_consent_at)}` : "not given"}</dd>
+          <dt>Account users</dt><dd>{members.length ? members.map((m) => <div>{m.name} · {m.email} <span class="tag tag-muted">{m.role}</span> <a class="small" href={`/admin/users/${m.user_id}`}>user</a></div>) : "No signed-in user is linked to this account."}</dd>
+        </dl>
+      </section>
+
+      <section class="ad-card ad-section" aria-labelledby="risk-h">
+        <div class="ad-card-head"><h2 id="risk-h">Risk and suspicious activity</h2><span>Risk score <span class={`pa-risk ${riskClass}`} data-testid="risk-score">{p.risk_score}</span></span></div>
+        {riskFlags.length ? <ul class="pa-flaglist">{riskFlags.map((x) => <li>{x}</li>)}</ul> : <p class="small muted">No risk indicators on the application.</p>}
+        <div class="ad-grid mt-1">
+          <div>
+            <h3>Clicks, last 30 days</h3>
+            <p class="small mb-0">{num(suspicious?.total ?? 0)} clicks, of which <strong>{num(suspicious?.n ?? 0)}</strong> were marked suspicious and excluded from reports.</p>
+            {bursts.length > 0 ? (
+              <table class="ad-table mt-1"><caption class="small muted" style="text-align:left">Bursts: 10 or more clicks from one network in a day</caption><thead><tr><th scope="col">Day</th><th scope="col">Network (hashed)</th><th scope="col" class="num">Clicks</th></tr></thead>
+              <tbody>{bursts.map((x) => <tr class={x.n >= 30 ? "hl" : ""}><td>{x.day}</td><td class="mono">{(x.ip_hash ?? "unknown").slice(0, 10)}</td><td class="num">{x.n}</td></tr>)}</tbody></table>
+            ) : <p class="small muted">No click bursts.</p>}
+            {refHosts.length > 0 && <p class="small muted mt-1 mb-0">Referring sites (90 days): {refHosts.map((h) => `${h.host ?? "direct / none"} (${h.n})`).join(", ")}</p>}
+          </div>
+          <div>
+            <h3>Blocked orders</h3>
+            {selfRef.length ? (
+              <table class="ad-table"><thead><tr><th scope="col">When</th><th scope="col">Product</th><th scope="col">Reason</th></tr></thead>
+              <tbody>{selfRef.map((x) => <tr><td class="nowrap">{fmtShort(x.created_at)}</td><td>{x.product ?? "—"}</td><td>{x.block_reason ?? ""}</td></tr>)}</tbody></table>
+            ) : <p class="small muted">No self-referrals or blocked orders.</p>}
+          </div>
+        </div>
+        <h3 class="mt-1">Flags</h3>
+        {flags.length ? (
+          <table class="ad-table">
+            <thead><tr><th scope="col">Flag</th><th scope="col">Severity</th><th scope="col">Detail</th><th scope="col">Status</th><th scope="col">Raised</th></tr></thead>
+            <tbody>{flags.map((x) => (
+              <tr class={x.status === "open" ? "hl" : "dim"}>
+                <td>{x.kind}</td><td><span class={`tag ${STATUS_TAG[x.severity] ?? "tag-muted"}`}>{x.severity}</span></td>
+                <td>{describeDetail(x.detail_json).slice(0, 4).map(([k, v]) => <p class="pa-kv"><span>{k}:</span> {v}</p>)}</td>
+                <td><span class={`tag ${STATUS_TAG[x.status] ?? "tag-muted"}`}>{x.status}</span></td><td class="nowrap">{fmtShort(x.created_at)}</td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p class="small muted">No flags raised.</p>}
+        {openFlags.length > 0 && <p class="small mt-1 mb-0"><a href={`/admin/partners/flags?partner=${p.id}`}>Resolve {openFlags.length} open flag{openFlags.length === 1 ? "" : "s"} in the queue</a></p>}
+      </section>
+    </div>
+
+    <div class="pa-stackcol">
+      <section class="ad-card" aria-labelledby="st-h">
+        <h2 id="st-h">Account status</h2>
+        {statusActions.map(([st, label, needsReason]) => (
+          <form method="post" action="/api/admin/partners/partner" class="pa-mini-form" style="margin-bottom:.7rem" data-confirm={`${label}: ${p.name}?${st === "suspended" ? " The affiliate is emailed with your reason, and pending commission stops being approved." : st === "active" ? " The affiliate is emailed that their account is active." : ""}`}>
+            <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value={st} /><input type="hidden" name="_back" value={back} />
+            {needsReason ? (
+              <div class="field"><label for={`reason-${st}`}>Reason for “{label.toLowerCase()}”</label><input id={`reason-${st}`} name="reason" type="text" required minlength="5" maxlength="500" placeholder={st === "suspended" ? "Sent to the affiliate" : "Recorded in the audit log"} /></div>
+            ) : (
+              <input type="hidden" name="reason" value="" />
+            )}
+            <div><button class={`btn btn-sm ${needsReason ? "btn-outline" : ""}`} type="submit" data-testid={`status-${st}`}>{label}</button></div>
+          </form>
+        ))}
+      </section>
+
+      <section class="ad-card" aria-labelledby="rate-h">
+        <h2 id="rate-h">Commission rate</h2>
+        <p class="small">Effective rate on new orders: <strong>{effRate}%</strong>. {p.commission_bps !== null ? "Individual override." : `Tier ${earned.name} (${num(enr30?.n ?? 0)} eligible enrolments in the last 30 days${p.tier ? `; assigned ${s.affiliates.tiers.find((t) => t.id === p.tier)?.name ?? p.tier}` : ""}).`} Programme maximum {s.affiliates.maxPercent}%.</p>
+        <form method="post" action="/api/admin/partners/partner" class="pa-mini-form" data-confirm="Change this affiliate's commission rate? It applies to orders locked from now on.">
+          <input type="hidden" name="action" value="rate" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={back} />
+          <div class="field"><label for="rate-pc">Individual rate (%)</label><input id="rate-pc" name="percent" type="number" min="0" max={s.affiliates.maxPercent} step="0.01" value={p.commission_bps !== null ? String(p.commission_bps / 100) : ""} /><p class="hint">Blank removes the override. Clamped to {s.affiliates.maxPercent}%.</p></div>
+          <div class="field"><label for="rate-why">Reason</label><input id="rate-why" name="reason" type="text" required minlength="5" maxlength="300" /></div>
+          <div><button class="btn btn-outline btn-sm" type="submit">Save rate</button></div>
+        </form>
+        <form method="post" action="/api/admin/partners/partner" class="pa-mini-form mt-1">
+          <input type="hidden" name="action" value="tier" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={back} />
+          <div class="field"><label for="tier">Assigned tier</label><select id="tier" name="tier"><option value="">None (earned tier applies)</option>{s.affiliates.tiers.map((t) => <option value={t.id} selected={p.tier === t.id}>{t.name}: {t.percent}% (earned from {t.minMonthlyEnrolments}/month)</option>)}</select><p class="hint">The higher of the assigned and earned tier applies.</p></div>
+          <div><button class="btn btn-outline btn-sm" type="submit">Save tier</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <PartnerFinance partner={p} back={back} />
+</Admin>

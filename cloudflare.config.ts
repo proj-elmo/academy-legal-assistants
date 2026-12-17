@@ -38,6 +38,7 @@ export default defineConfig((ctx) => {
       TURNSTILE_SECRET_KEY: bindings.secret(),
       ANALYTICS_SALT: bindings.secret(),
       CRON_SECRET: bindings.secret(),
+      REPORTS_API_TOKEN: bindings.secret(),
       ...(preview ? { PREVIEW_PASSWORD: bindings.secret() } : {}),
     },
   },

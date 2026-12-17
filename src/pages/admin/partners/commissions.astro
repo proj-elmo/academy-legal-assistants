@@ -1,0 +1,154 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { num } from "~/lib/server/admin";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const STATUSES = ["pending", "approved", "disputed", "payable", "paid", "reversed"];
+const status = STATUSES.includes(sp.get("status") ?? "") ? sp.get("status")! : sp.get("status") === "all" ? "all" : "review";
+const kind = ["affiliate", "organisation"].includes(sp.get("kind") ?? "") ? sp.get("kind")! : "";
+const partner = (sp.get("partner") ?? "").slice(0, 60);
+const due = sp.get("due") === "1";
+const where: string[] = ["c.entry_type = 'accrual'"];
+const params: unknown[] = [];
+if (status === "review") where.push("c.status IN ('pending','approved','disputed')");
+else if (status !== "all") { where.push("c.status = ?"); params.push(status); }
+if (kind) { where.push("p.kind = ?"); params.push(kind); }
+if (partner) { where.push("c.partner_id = ?"); params.push(partner); }
+if (due) { where.push("c.status = 'pending' AND c.eligible_at <= ?"); params.push(Date.now()); }
+const rows = await all<{ id: string; partner_id: string; name: string; pkind: string; pstatus: string; product: string | null; gross_pence: number; net_pence: number; rate_bps: number; amount_pence: number; status: string; occurred_at: number; eligible_at: number; payment_status: string | null; refunded_pence: number | null; campaign: string | null; source: string | null; critical: number }>(
+  `SELECT c.id, c.partner_id, p.name, p.kind AS pkind, p.status AS pstatus, c.product, c.gross_pence, c.net_pence, c.rate_bps, c.amount_pence, c.status, c.occurred_at, c.eligible_at,
+     pay.status AS payment_status, pay.refunded_pence, o.campaign, o.source,
+     (SELECT COUNT(*) FROM partner_flags f WHERE f.partner_id = c.partner_id AND f.status = 'open' AND f.severity = 'critical') AS critical
+   FROM commissions c JOIN partners p ON p.id = c.partner_id LEFT JOIN payments pay ON pay.id = c.payment_id LEFT JOIN order_attributions o ON o.id = c.order_attribution_id
+   WHERE ${where.join(" AND ")} ORDER BY c.occurred_at DESC LIMIT 400`,
+  ...params,
+);
+const totals = await all<{ status: string; n: number; s: number }>("SELECT status, COUNT(*) AS n, COALESCE(SUM(amount_pence), 0) AS s FROM commissions GROUP BY status");
+const tot = (st: string) => totals.find((t) => t.status === st) ?? { n: 0, s: 0 };
+const dueNow = await first<{ n: number; s: number }>("SELECT COUNT(*) AS n, COALESCE(SUM(amount_pence), 0) AS s FROM commissions WHERE status = 'pending' AND eligible_at <= ?", Date.now());
+const adjustments = await all<{ id: string; partner_id: string; name: string; pkind: string; entry_type: string; amount_pence: number; status: string; note: string | null; occurred_at: number }>(
+  "SELECT c.id, c.partner_id, p.name, p.kind AS pkind, c.entry_type, c.amount_pence, c.status, c.note, c.occurred_at FROM commissions c JOIN partners p ON p.id = c.partner_id WHERE c.entry_type != 'accrual' ORDER BY c.occurred_at DESC LIMIT 100",
+);
+// Reconciliation: accruals whose payment was refunded or disputed, with what has been reversed so far.
+const recon = await all<{ id: string; partner_id: string; name: string; pkind: string; payment_id: string; payment_status: string; amount: number; refunded: number; com_status: string; com_amount: number; reversed: number; occurred_at: number }>(
+  `SELECT c.id, c.partner_id, p.name, p.kind AS pkind, c.payment_id, pay.status AS payment_status, pay.amount_pence AS amount, pay.refunded_pence AS refunded, c.status AS com_status, c.amount_pence AS com_amount,
+     COALESCE((SELECT SUM(x.amount_pence) FROM commissions x WHERE x.payment_id = c.payment_id AND x.entry_type IN ('refund','chargeback')), 0) AS reversed, c.occurred_at
+   FROM commissions c JOIN payments pay ON pay.id = c.payment_id JOIN partners p ON p.id = c.partner_id
+   WHERE c.entry_type = 'accrual' AND (pay.status IN ('refunded','partially_refunded','disputed') OR pay.refunded_pence > 0)
+   ORDER BY c.occurred_at DESC LIMIT 200`,
+);
+const reconIssue = (r: (typeof recon)[number]) => {
+  if (r.payment_status === "disputed") return !["disputed", "reversed"].includes(r.com_status) ? "Payment disputed but commission not held" : "";
+  const expected = r.amount ? Math.round(r.com_amount * Math.min(1, r.refunded / r.amount)) : 0;
+  if (r.com_status === "reversed") return "";
+  if (Math.abs(r.reversed) + 1 < expected) return `Refund of ${fmtMoney(r.refunded)} not fully reversed (expected −${fmtMoney(expected)})`;
+  return "";
+};
+const reconIssues = recon.filter((r) => reconIssue(r)).length;
+const qs = (o: Record<string, string>) => "?" + new URLSearchParams({ status, ...(kind ? { kind } : {}), ...(partner ? { partner } : {}), ...o }).toString();
+const tabs: [string, string][] = [["review", "To review"], ["pending", "Pending"], ["approved", "Approved"], ["disputed", "Held / disputed"], ["payable", "In a payout"], ["paid", "Paid"], ["reversed", "Reversed"], ["all", "All"]];
+const partnerName = partner ? (await first<{ name: string }>("SELECT name FROM partners WHERE id = ?", partner))?.name : null;
+---
+<Admin title="Commissions" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Commissions</h1><p>Commission accrues only from payments recorded from verified Stripe webhooks. It is held for the holding period, then approved automatically each day unless the payment was refunded or disputed, the partner is inactive, or has a critical flag.</p></div>
+    <div class="ad-actions">
+      <form method="post" action="/api/admin/partners/commissions" class="ad-inline" data-confirm={`Run the holding-period check now? ${dueNow?.n ?? 0} pending commission(s) totalling ${fmtMoney(dueNow?.s ?? 0)} have passed their holding date.`}>
+        <input type="hidden" name="action" value="approve-due" />
+        <button class="btn btn-sm" type="submit" data-testid="approve-due">Approve due now ({dueNow?.n ?? 0})</button>
+      </form>
+      <a class="btn btn-outline btn-sm" href={`/api/admin/partners/report?report=commissions&from=2020-01-01&format=csv${partner ? `&partner=${partner}` : ""}${kind ? `&kind=${kind}` : ""}`}>Export CSV</a>
+    </div>
+  </div>
+  <div class="ad-kpis">
+    <div class="ad-kpi warn"><div class="l">Pending</div><div class="v">{fmtMoney(tot("pending").s)}</div><div class="s">{num(tot("pending").n)} entries · {num(dueNow?.n ?? 0)} due</div></div>
+    <div class="ad-kpi gold"><div class="l">Approved</div><div class="v">{fmtMoney(tot("approved").s)}</div><div class="s">{num(tot("approved").n)} entries, awaiting a payout</div></div>
+    <div class="ad-kpi"><div class="l">In payouts</div><div class="v">{fmtMoney(tot("payable").s)}</div></div>
+    <div class={`ad-kpi ${tot("disputed").n ? "bad" : ""}`}><div class="l">Held / disputed</div><div class="v">{fmtMoney(tot("disputed").s)}</div></div>
+    <div class="ad-kpi"><div class="l">Paid</div><div class="v">{fmtMoney(tot("paid").s)}</div></div>
+    <div class={`ad-kpi ${reconIssues ? "bad" : ""}`}><a href="#recon"><div class="l">Reconciliation issues</div><div class="v">{reconIssues}</div><div class="s">refunds or disputes not reflected</div></a></div>
+  </div>
+
+  <nav class="ad-tabs ad-section" aria-label="Status">{tabs.map(([v, l]) => <a href={qs({ status: v })} aria-current={status === v ? "page" : undefined}>{l}</a>)}</nav>
+  <form class="ad-filters" method="get">
+    <input type="hidden" name="status" value={status} />
+    <div class="f"><label for="kind">Partner type</label><select id="kind" name="kind" data-autosubmit><option value="">Any</option><option value="affiliate" selected={kind === "affiliate"}>Affiliates</option><option value="organisation" selected={kind === "organisation"}>Organisations</option></select></div>
+    <div class="f"><label class="check" style="text-transform:none;letter-spacing:0;font-size:.85rem;margin-top:1.2rem"><input type="checkbox" name="due" value="1" checked={due} data-autosubmit /> Only pending past their holding date</label></div>
+    {partner && <input type="hidden" name="partner" value={partner} />}
+    {partnerName && <span class="small">Partner: <strong>{partnerName}</strong> · <a href={qs({ partner: "" }).replace(/&?partner=/, "")}>clear</a></span>}
+    <noscript><button class="btn btn-sm" type="submit">Filter</button></noscript>
+  </form>
+
+  <form id="bulk" method="post" action="/api/admin/partners/commissions" data-confirm="Apply this action to the selected commissions? Each change is recorded with your reason.">
+    <input type="hidden" name="_back" value={`/admin/partners/commissions${qs({})}`} />
+    <div class="ad-filters" style="background:#fbf8ef">
+      <div class="f"><label for="bulk-action">Selected commissions</label><select id="bulk-action" name="action" required><option value="">Choose an action</option><option value="approve">Approve</option><option value="hold">Hold (mark disputed)</option><option value="pending">Return to pending</option><option value="reverse">Reverse</option></select></div>
+      <div class="f f-grow"><label for="bulk-note">Reason</label><input id="bulk-note" name="note" type="text" required minlength="3" maxlength="300" placeholder="Recorded in each commission's history" /></div>
+      <button class="btn btn-sm" type="submit">Apply</button>
+    </div>
+    <div class="ad-table-wrap">
+      <table class="ad-table" data-testid="commissions-table">
+        <thead><tr><th scope="col"><span class="sr-only">Select</span></th><th scope="col">Occurred</th><th scope="col">Partner</th><th scope="col">Product</th><th scope="col">Source</th><th scope="col">Payment</th><th scope="col" class="num">Net</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Commission</th><th scope="col">Status</th><th scope="col">Eligible</th></tr></thead>
+        <tbody>
+          {rows.map((c) => {
+            const payBad = c.payment_status && ["refunded", "disputed", "partially_refunded"].includes(c.payment_status);
+            return (
+              <tr class={payBad && !["reversed", "disputed"].includes(c.status) ? "hl" : c.status === "reversed" ? "dim" : ""}>
+                <td>{["pending", "approved", "disputed"].includes(c.status) && <input type="checkbox" name="id" value={c.id} aria-label={`Select commission ${c.id}`} />}</td>
+                <td class="nowrap">{fmtShort(c.occurred_at)}</td>
+                <td><a href={`/admin/partners/${c.pkind === "organisation" ? "organisations" : "affiliates"}/${c.partner_id}`}>{c.name}</a>{c.pstatus !== "active" && <div class="small muted">account {c.pstatus}</div>}{c.critical > 0 && <div><span class="tag tag-bad">critical flag</span></div>}</td>
+                <td>{c.product ?? "—"}</td>
+                <td class="small">{c.source ?? ""}{c.campaign ? <div class="mono">{c.campaign}</div> : null}</td>
+                <td>{c.payment_status ? <span class={`tag ${payBad ? "tag-bad" : "tag-muted"}`}>{c.payment_status}</span> : "—"}{c.refunded_pence ? <div class="small muted">refunded {fmtMoney(c.refunded_pence)}</div> : null}</td>
+                <td class="num">{fmtMoney(c.net_pence)}</td>
+                <td class="num">{c.rate_bps / 100}%</td>
+                <td class="num"><strong>{fmtMoney(c.amount_pence)}</strong></td>
+                <td><span class={`tag ${STATUS_TAG[c.status] ?? "tag-muted"}`}>{c.status}</span></td>
+                <td class="nowrap small">{c.status === "pending" ? (c.eligible_at <= Date.now() ? <span class="tag tag-gold">due</span> : fmtShort(c.eligible_at)) : ""}</td>
+              </tr>
+            );
+          })}
+          {!rows.length && <tr><td colspan="11" class="ad-empty">No commissions match.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  </form>
+  {rows.length === 400 && <p class="hint">Showing the latest 400. Filter or export for more.</p>}
+
+  <div class="pa-sec-head" id="recon"><div><h2>Reconciliation</h2><p>Commission on payments that were refunded or disputed. Highlighted rows have not been reversed or held to match the payment; reverse or hold them above, or record a manual adjustment if already paid.</p></div></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="recon-table">
+      <thead><tr><th scope="col">Occurred</th><th scope="col">Partner</th><th scope="col">Payment</th><th scope="col" class="num">Paid</th><th scope="col" class="num">Refunded</th><th scope="col" class="num">Commission</th><th scope="col" class="num">Reversed</th><th scope="col">Commission status</th><th scope="col">Check</th></tr></thead>
+      <tbody>
+        {recon.map((r) => { const issue = reconIssue(r); return (
+          <tr class={issue ? "hl" : "dim"}>
+            <td class="nowrap">{fmtShort(r.occurred_at)}</td>
+            <td><a href={`/admin/partners/${r.pkind === "organisation" ? "organisations" : "affiliates"}/${r.partner_id}`}>{r.name}</a></td>
+            <td><span class="tag tag-bad">{r.payment_status}</span> <span class="mono small">{r.payment_id.slice(-10)}</span></td>
+            <td class="num">{fmtMoney(r.amount)}</td><td class="num">{fmtMoney(r.refunded)}</td><td class="num">{fmtMoney(r.com_amount)}</td><td class="num">{fmtMoney(r.reversed)}</td>
+            <td><span class={`tag ${STATUS_TAG[r.com_status] ?? "tag-muted"}`}>{r.com_status}</span></td>
+            <td class="small">{issue ? <strong>{issue}</strong> : "Matches"}</td>
+          </tr>
+        ); })}
+        {!recon.length && <tr><td colspan="9" class="ad-empty">No refunded or disputed payments carry commission.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pa-sec-head"><div><h2>Adjustments</h2><p>Refund, chargeback and manual entries. Manual adjustments are made from a partner's page.</p></div></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead><tr><th scope="col">Date</th><th scope="col">Partner</th><th scope="col">Type</th><th scope="col">Note</th><th scope="col" class="num">Amount</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {adjustments.map((a) => <tr><td class="nowrap">{fmtShort(a.occurred_at)}</td><td><a href={`/admin/partners/${a.pkind === "organisation" ? "organisations" : "affiliates"}/${a.partner_id}`}>{a.name}</a></td><td>{a.entry_type}</td><td class="clip" title={a.note ?? ""}>{a.note ?? ""}</td><td class="num">{fmtMoney(a.amount_pence)}</td><td><span class={`tag ${STATUS_TAG[a.status] ?? "tag-muted"}`}>{a.status}</span></td></tr>)}
+        {!adjustments.length && <tr><td colspan="6" class="ad-empty">No adjustments.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+</Admin>

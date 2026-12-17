@@ -1,6 +1,7 @@
 ---
 import "~/styles/global.css";
 import "~/styles/admin.css";
+import "~/styles/admin-partners.css";
 import Emblem from "~/components/Emblem.astro";
 import { takeFlash } from "~/lib/web/http";
 import { getEnv, isProduction } from "~/lib/server/env";
@@ -15,11 +16,18 @@ const groups: [string, [string, string][]][] = [
   ["Overview", [["/admin", "Overview"], ["/admin/analytics", "Analytics"]]],
   ["People", [["/admin/users", "Users"], ["/admin/certificates", "Certificates"], ["/admin/cpd", "CPD"], ["/admin/enquiries", "Enquiries"], ["/admin/support", "Support"]]],
   ["Commerce", [["/admin/payments", "Payments"], ["/admin/discounts", "Discount codes"]]],
+  ["Partners", [
+    ["/admin/partners", "Programme overview"], ["/admin/partners/affiliates", "Affiliates"], ["/admin/partners/organisations", "Organisations"],
+    ["/admin/partners/enquiries", "Partnership enquiries"], ["/admin/partners/commissions", "Commissions"], ["/admin/partners/payouts", "Payouts"],
+    ["/admin/partners/flags", "Risk & compliance"], ["/admin/partners/pages", "Co-branded pages"], ["/admin/partners/resources", "Marketing resources"],
+    ["/admin/partners/intelligence", "Commercial intelligence"],
+  ]],
   ["Platform", [["/admin/content", "Content"], ["/admin/emails", "Emails"], ["/admin/settings", "Settings"]]],
   ["Governance", [["/admin/system", "System"], ["/admin/audit", "Audit log"]]],
   ...(isProduction() ? [] : [["Preview", [["/admin/preview", "Preview tools"], ["/dev/outbox", "Email outbox"]]] as [string, [string, string][]]]),
 ];
-const isCurrent = (href: string) => (href === "/admin" ? path === "/admin" || path === "/admin/" : path === href || path.startsWith(href + "/"));
+const EXACT = new Set(["/admin", "/admin/partners"]);
+const isCurrent = (href: string) => (EXACT.has(href) ? path === href || path === href + "/" : path === href || path.startsWith(href + "/"));
 const env = getEnv();
 const envName = env.ENVIRONMENT || "development";
 const mode = paymentsMode();

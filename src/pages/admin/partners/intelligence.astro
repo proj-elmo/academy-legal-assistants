@@ -1,0 +1,182 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parseRange, num } from "~/lib/server/admin";
+import { barChart } from "~/lib/server/admin-charts";
+import { fmtMoney, londonDay, addDaysToDay } from "~/lib/server/time";
+import { funnel, series, retentionBySource } from "~/lib/server/partner-reports";
+import { KIND_LABEL, audiences, campaigns, instalmentsBySource, landingPages, league, pctOf, productByChannel, trafficQuality, type KindFilter } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const r = parseRange(Astro.url, 90);
+const range = { from: r.fromTs, to: r.toTs };
+const sp = Astro.url.searchParams;
+const kindRaw = sp.get("kind") ?? "";
+const kind: KindFilter = kindRaw === "affiliate" || kindRaw === "organisation" ? kindRaw : "";
+const campaign = (sp.get("campaign") ?? "").toLowerCase().replace(/[^a-z0-9-]+/g, "-").slice(0, 40) || null;
+const partner = (sp.get("partner") ?? "").slice(0, 60) || null;
+
+const [f, lg, quality, camps, landing, aud, retention, channels, inst, daily, campaignList] = await Promise.all([
+  funnel(partner, range, campaign),
+  league(range, kind),
+  trafficQuality(range, kind, campaign),
+  campaigns(range, kind, campaign),
+  landingPages(range),
+  audiences(range, kind),
+  retentionBySource(),
+  productByChannel(range),
+  instalmentsBySource(),
+  series(partner, range, "day"),
+  all<{ campaign: string }>("SELECT DISTINCT campaign FROM referral_clicks WHERE campaign IS NOT NULL AND created_at >= ? ORDER BY campaign LIMIT 200", range.from),
+]);
+const partnerRow = partner ? lg.find((x) => x.id === partner) : null;
+const qualityRows = partner ? quality.filter((x) => x.id === partner) : quality;
+const campRows = partner ? camps.filter((x) => x.partnerId === partner) : camps;
+const today = londonDay();
+const base = new URLSearchParams({ from: r.from, to: r.to, ...(kind ? { kind } : {}), ...(campaign ? { campaign } : {}), ...(partner ? { partner } : {}) }).toString();
+const csv = (report: string) => `/api/admin/partners/report?report=${report}&${base}&format=csv`;
+const money = (x: number) => fmtMoney(Math.round(x));
+const maxGross = Math.max(1, ...lg.map((x) => x.grossPence));
+const maxContribution = Math.max(1, ...lg.map((x) => Math.abs(x.contributionPence)));
+const presets: [string, number][] = [["30 days", 30], ["90 days", 90], ["12 months", 365]];
+const channelSources = ["direct", "affiliate", "organisation"];
+const channelProducts = [...new Set(channels.map((c) => c.product))];
+const cell = (src: string, prod: string) => channels.filter((c) => c.source === src && c.product === prod).reduce((a, b) => a + b.enrolments, 0);
+---
+<Admin title="Commercial intelligence" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Commercial intelligence</h1><p>Which partners, campaigns, pages and audiences bring revenue, and what the programme keeps after commission. {r.from} to {r.to}. Every table exports to CSV; the same data is available from the reports API.</p></div>
+  </div>
+  <form class="ad-filters" method="get" data-testid="intel-filters">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={today} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={today} /></div>
+    <div class="f"><label for="kind">Partner type</label><select id="kind" name="kind"><option value="">All partners</option><option value="affiliate" selected={kind === "affiliate"}>Affiliates</option><option value="organisation" selected={kind === "organisation"}>Organisations</option></select></div>
+    <div class="f"><label for="campaign">Campaign</label><input id="campaign" name="campaign" type="text" list="campaigns" value={campaign ?? ""} placeholder="any" maxlength="40" /><datalist id="campaigns">{campaignList.map((c) => <option value={c.campaign} />)}</datalist></div>
+    {partner && <input type="hidden" name="partner" value={partner} />}
+    <button class="btn btn-sm" type="submit">Apply</button>
+    <span class="ad-actions">{presets.map(([l, d]) => <a class="btn btn-ghost btn-xs" href={`?from=${addDaysToDay(today, -(d - 1))}&to=${today}${kind ? `&kind=${kind}` : ""}`}>{l}</a>)}</span>
+  </form>
+  {partner && <p class="small">Focused on one partner{partnerRow ? `: ${partnerRow.name}` : ""}. <a href={`?from=${r.from}&to=${r.to}`}>Show all partners</a></p>}
+
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Referral clicks</div><div class="v">{num(f.clicks)}</div><div class="s">{num(f.uniqueVisitors)} visitors</div></div>
+    <div class="ad-kpi"><div class="l">Click → lesson</div><div class="v">{f.rates.clickToLesson}%</div><div class="s">{num(f.lessonStarts)} lesson starts</div></div>
+    <div class="ad-kpi"><div class="l">Lesson → register</div><div class="v">{f.rates.lessonToRegister}%</div><div class="s">{num(f.registrations)} registrations</div></div>
+    <div class="ad-kpi"><div class="l">Register → purchase</div><div class="v">{f.rates.registerToPurchase}%</div><div class="s">{num(f.purchases)} purchases</div></div>
+    <div class="ad-kpi gold"><div class="l">Gross / commission</div><div class="v">{money(f.grossPence)}</div><div class="s">commission {money(f.commissionPence)}</div></div>
+    <div class="ad-kpi gold"><div class="l">Net contribution</div><div class="v">{money(f.netPence - f.commissionPence)}</div><div class="s">net ex VAT − commission</div></div>
+  </div>
+  <section class="ad-card ad-section">
+    <div class="ad-card-head"><h3>Referred gross revenue per day</h3><a class="small" href={csv("series")}>CSV</a></div>
+    <Fragment set:html={barChart(daily.map((d) => d.key), daily.map((d) => d.grossPence), { title: "Referred gross revenue per day", color: "#9a7a2e", format: (n) => money(n).replace(/\.00$/, "") })} />
+  </section>
+
+  <div class="pa-sec-head"><div><h2 id="league">Partners by revenue and net contribution</h2><p>Net contribution is revenue net of VAT less commission (excluding reversed entries).</p></div><a class="small" href={csv("league")}>CSV</a></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="league-table">
+      <thead><tr><th scope="col">Partner</th><th scope="col">Type</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Orders</th><th scope="col">Gross revenue</th><th scope="col" class="num">Net ex VAT</th><th scope="col" class="num">Commission</th><th scope="col">Net contribution</th><th scope="col" class="num">Commission share</th></tr></thead>
+      <tbody>
+        {lg.slice(0, 50).map((x) => (
+          <tr class={x.id === partner ? "hl" : ""}>
+            <td><a href={`/admin/partners/${x.kind === "organisation" ? "organisations" : "affiliates"}/${x.id}`}>{x.name}</a>{x.status !== "active" && <span class="small muted"> · {x.status}</span>}</td>
+            <td>{KIND_LABEL[x.kind]}</td>
+            <td class="num">{num(x.clicks)}</td><td class="num">{num(x.orders)}</td>
+            <td class="nowrap"><span class="pa-meter gold" aria-hidden="true"><span style={`width:${(x.grossPence / maxGross) * 100}%`}></span></span>{money(x.grossPence)}</td>
+            <td class="num">{money(x.netPence)}</td><td class="num">{money(x.commissionPence)}</td>
+            <td class="nowrap"><span class="pa-meter" aria-hidden="true"><span style={`width:${(Math.max(0, x.contributionPence) / maxContribution) * 100}%`}></span></span>{money(x.contributionPence)}</td>
+            <td class="num">{pctOf(x.commissionPence, x.netPence)}%</td>
+          </tr>
+        ))}
+        {!lg.length && <tr><td colspan="9" class="ad-empty">No partner activity in this period.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pa-sec-head"><div><h2 id="quality">Traffic quality</h2><p>Highest-quality traffic first: share of visitors who start the free lesson, register and buy. Suspicious clicks are excluded and counted separately.</p></div><a class="small" href={csv("quality")}>CSV</a></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="quality-table">
+      <thead><tr><th scope="col">Partner</th><th scope="col">Audience</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Click → lesson</th><th scope="col" class="num">Lesson → register</th><th scope="col" class="num">Register → purchase</th><th scope="col" class="num">Click → purchase</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Suspicious</th></tr></thead>
+      <tbody>
+        {qualityRows.slice(0, 50).map((x) => (
+          <tr><td><a href={`/admin/partners/${x.kind === "organisation" ? "organisations" : "affiliates"}/${x.id}`}>{x.name}</a> <span class="small muted">{x.kind}</span></td><td class="small clip">{x.audience || "—"}</td><td class="num">{num(x.visitors)}</td><td class="num">{x.clickToLesson}%</td><td class="num">{x.lessonToRegister}%</td><td class="num">{x.registerToPurchase}%</td><td class="num"><strong>{x.clickToPurchase}%</strong></td><td class="num">{num(x.purchases)}</td><td class="num">{x.suspiciousClicks ? <span class="tag tag-warn">{x.suspiciousClicks}</span> : 0}</td></tr>
+        ))}
+        {!qualityRows.length && <tr><td colspan="9" class="ad-empty">No referred traffic in this period.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pa-sec-head"><div><h2 id="campaigns">Campaigns</h2><p>Best-converting first (purchases ÷ clicks).</p></div><a class="small" href={csv("campaigns")}>CSV</a></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="campaigns-table">
+      <thead><tr><th scope="col">Campaign</th><th scope="col">Partner</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th><th scope="col" class="num">Gross</th><th scope="col" class="num">Commission</th></tr></thead>
+      <tbody>
+        {campRows.slice(0, 60).map((x) => <tr><td class="mono"><a href={`?${new URLSearchParams({ from: r.from, to: r.to, campaign: x.campaign === "(none)" ? "" : x.campaign })}`}>{x.campaign}</a></td><td>{x.partner} <span class="small muted">{x.kind}</span></td><td class="num">{num(x.clicks)}</td><td class="num">{num(x.lessonStarts)}</td><td class="num">{num(x.registrations)}</td><td class="num">{num(x.purchases)}</td><td class="num"><strong>{x.conversion}%</strong></td><td class="num">{money(x.grossPence)}</td><td class="num">{money(x.commissionPence)}</td></tr>)}
+        {!campRows.length && <tr><td colspan="9" class="ad-empty">No campaign activity.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  <div>
+    <section>
+      <div class="pa-sec-head"><div><h2 id="landing">Co-branded landing pages</h2><p>Visits to /partners/… pages and what followed.</p></div><a class="small" href={csv("landing-pages")}>CSV</a></div>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="landing-table">
+          <thead><tr><th scope="col">Page</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Referrals</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th></tr></thead>
+          <tbody>
+            {landing.map((x) => <tr class={x.status !== "published" ? "dim" : ""}><td><a class="mono" href={`/admin/partners/pages/${x.id}`}>/partners/{x.slug}</a><div class="small muted">{x.partner} · {x.status}</div></td><td class="num">{num(x.clicks)}</td><td class="num">{num(x.attributions)}</td><td class="num">{num(x.registrations)}</td><td class="num">{num(x.purchases)}</td><td class="num">{x.conversion}%</td></tr>)}
+            {!landing.length && <tr><td colspan="6" class="ad-empty">No co-branded pages.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <div class="pa-sec-head"><div><h2 id="audiences">Audiences</h2><p>Free lesson completion and progression to paid certification by the partner's audience or organisation type.</p></div><a class="small" href={csv("audiences")}>CSV</a></div>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="audiences-table">
+          <thead><tr><th scope="col">Audience</th><th scope="col" class="num">Partners</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Completed</th><th scope="col" class="num">Completion</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Lesson → paid</th></tr></thead>
+          <tbody>
+            {aud.map((x) => <tr><td>{x.audience}</td><td class="num">{x.partners}</td><td class="num">{num(x.lessonStarts)}</td><td class="num">{num(x.lessonCompletions)}</td><td class="num">{x.lessonCompletionRate}%</td><td class="num">{num(x.purchases)}</td><td class="num"><strong>{x.lessonToPaid}%</strong></td></tr>)}
+            {!aud.length && <tr><td colspan="7" class="ad-empty">No audience data.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <div class="ad-grid">
+    <section>
+      <div class="pa-sec-head"><div><h2 id="channels">Product by acquisition channel</h2><p>Enrolments in the period by product and source.</p></div><a class="small" href={csv("channels")}>CSV</a></div>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="channels-table">
+          <thead><tr><th scope="col">Source</th>{channelProducts.map((p) => <th scope="col" class="num">{p}</th>)}<th scope="col" class="num">Instalment plans</th></tr></thead>
+          <tbody>
+            {channelSources.map((src) => <tr><th scope="row">{KIND_LABEL[src]}</th>{channelProducts.map((p) => <td class="num">{num(cell(src, p))}</td>)}<td class="num">{num(channels.filter((c) => c.source === src && c.plan === "instalments").reduce((a, b) => a + b.enrolments, 0))}</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <div class="pa-sec-head"><div><h2 id="retention">Retention by acquisition channel</h2><p>Of enrolled learners, how many hold an active membership now (all time).</p></div><a class="small" href={csv("retention")}>CSV</a></div>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="retention-table">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Enrolled learners</th><th scope="col" class="num">Active members</th><th scope="col" class="num">Retention</th></tr></thead>
+          <tbody>
+            {channelSources.map((src) => { const x = retention.find((y) => y.source === src); return <tr><th scope="row">{KIND_LABEL[src]}</th><td class="num">{num(x?.members ?? 0)}</td><td class="num">{num(x?.active ?? 0)}</td><td class="num">{pctOf(x?.active ?? 0, x?.members ?? 0)}%</td></tr>; })}
+          </tbody>
+        </table>
+      </div>
+      <div class="pa-sec-head"><div><h2 id="instalments">Instalment completion</h2><p>ALA Complete instalment plans, all time.</p></div><a class="small" href={csv("instalments")}>CSV</a></div>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="instalments-table">
+          <thead><tr><th scope="col">Source</th><th scope="col" class="num">Plans</th><th scope="col" class="num">Completed</th><th scope="col" class="num">In progress</th><th scope="col" class="num">Refunded</th><th scope="col" class="num">Completion</th></tr></thead>
+          <tbody>
+            {[...inst.rows, inst.overall].map((x) => <tr><th scope="row">{KIND_LABEL[x.source] ?? x.source}</th><td class="num">{num(x.plans)}</td><td class="num">{num(x.completed)}</td><td class="num">{num(x.inProgress)}</td><td class="num">{num(x.refunded)}</td><td class="num">{x.completionRate}%</td></tr>)}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+  <p class="small muted mt-1">All figures are first-party and aggregated; no learner is identifiable. Revenue is attributed by the referral locked to each order at first payment.</p>
+</Admin>

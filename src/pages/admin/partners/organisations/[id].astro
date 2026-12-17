@@ -1,0 +1,298 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import PartnerFinance from "~/components/admin-partners/PartnerFinance.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, parseJson } from "~/lib/server/db";
+import { num } from "~/lib/server/admin";
+import { fmtMoney, fmtShort, fmtDate, londonDay } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { ORG_TYPES, ROLE_PERMISSIONS, getPartner, partnerTerms } from "~/lib/server/partners";
+import { funnel, lastDays } from "~/lib/server/partner-reports";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const p = await getPartner(Astro.params.id ?? "");
+if (!p || p.kind !== "organisation") return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const back = `/admin/partners/organisations/${p.id}`;
+const t = partnerTerms(p);
+const branding = parseJson<{ logo?: string | null; accent?: string | null }>(p.branding_json, {});
+const [f, agreements, pools, members, invites, pages] = await Promise.all([
+  funnel(p.id, lastDays(90)),
+  all<{ id: string; title: string; reference: string | null; starts_at: number | null; ends_at: number | null; terms_json: string | null; status: string; created_at: number }>("SELECT * FROM partner_agreements WHERE partner_id = ? ORDER BY created_at DESC", p.id),
+  all<{ id: string; product: string; seats: number; price_pence: number; complimentary: number; status: string; expires_at: number | null; agreement_ref: string | null; share_progress: number; created_at: number; claimed: number; invited: number }>(
+    "SELECT l.*, (SELECT COUNT(*) FROM licence_seats x WHERE x.pool_id = l.id AND x.status = 'claimed') AS claimed, (SELECT COUNT(*) FROM licence_seats x WHERE x.pool_id = l.id AND x.status = 'invited') AS invited FROM licence_pools l WHERE l.partner_id = ? ORDER BY l.created_at DESC", p.id,
+  ),
+  all<{ user_id: string; role: string; name: string; email: string; created_at: number }>("SELECT m.user_id, m.role, u.name, u.email, m.created_at FROM partner_members m JOIN users u ON u.id = m.user_id WHERE m.partner_id = ? ORDER BY m.created_at", p.id),
+  all<{ id: string; email: string; role: string; expires_at: number; created_at: number }>("SELECT id, email, role, expires_at, created_at FROM partner_invites WHERE partner_id = ? AND accepted_at IS NULL AND expires_at > ? ORDER BY created_at DESC", p.id, Date.now()),
+  all<{ id: string; slug: string; status: string; updated_at: number; preview_token: string | null }>("SELECT id, slug, status, updated_at, preview_token FROM partner_pages WHERE partner_id = ? ORDER BY updated_at DESC", p.id),
+]);
+const ROLES = Object.keys(ROLE_PERMISSIONS);
+const d = (ts: number | null | undefined) => (ts ? londonDay(ts) : "");
+const pounds = (x: number | undefined) => (x === undefined ? "" : (x / 100).toFixed(2));
+const tiers = [...(t.volumeTiers ?? []), { minMonthlyEnrolments: "", percent: "" }, { minMonthlyEnrolments: "", percent: "" }, { minMonthlyEnrolments: "", percent: "" }].slice(0, Math.max(3, (t.volumeTiers?.length ?? 0) + 1));
+const statusActions: [string, string, boolean][] =
+  p.status === "pending" ? [["active", "Activate now", false], ["closed", "Close", true]]
+  : p.status === "active" ? [["suspended", "Suspend", true], ["closed", "Close", true]]
+  : p.status === "suspended" ? [["active", "Reinstate", false], ["closed", "Close", true]]
+  : [["active", "Reinstate", false]];
+const def = (v: unknown, fallback: string) => (v === undefined || v === null ? fallback : String(v));
+const termsActiveNow = (!t.startsAt || t.startsAt <= Date.now()) && (!t.endsAt || t.endsAt >= Date.now());
+---
+<Admin title={p.name} crumbs={[["/admin/partners", "Partners"], ["/admin/partners/organisations", "Organisations"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>{p.name}</h1>
+      <p><span class={`tag ${STATUS_TAG[p.status] ?? "tag-muted"}`} data-testid="partner-status">{p.status}</span> · {ORG_TYPES.find((o) => o.id === p.org_type)?.label ?? "Organisation"} · code <span class="mono">{p.code}</span> · created {fmtShort(p.created_at)}</p>
+    </div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={`/partner/${p.id}`}>Partner dashboard</a>
+      <a class="btn btn-outline btn-sm" href={`/admin/partners/intelligence?partner=${p.id}&kind=organisation`}>Intelligence</a>
+    </div>
+  </div>
+  {p.status === "pending" && <div class="notice"><p>This account activates when the invited owner accepts their invitation{invites.length ? ` (sent to ${invites.filter((i) => i.role === "owner").map((i) => i.email).join(", ") || invites[0].email})` : ""}. You can also activate it now.</p></div>}
+  {p.status_reason && <div class="notice"><p><strong>Last status note:</strong> {p.status_reason}</p></div>}
+
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Clicks, 90 days</div><div class="v">{num(f.clicks)}</div></div>
+    <div class="ad-kpi"><div class="l">Registrations</div><div class="v">{num(f.registrations)}</div></div>
+    <div class="ad-kpi"><div class="l">Purchases</div><div class="v">{num(f.purchases)}</div><div class="s">{f.rates.clickToPurchase}% of visitors</div></div>
+    <div class="ad-kpi gold"><div class="l">Gross revenue</div><div class="v">{fmtMoney(f.grossPence)}</div></div>
+    <div class="ad-kpi"><div class="l">Commission</div><div class="v">{fmtMoney(f.commissionPence)}</div></div>
+  </div>
+
+  <div class="pa-detail ad-section">
+    <div>
+      <form id="terms" method="post" action="/api/admin/partners/partner" data-testid="terms-form" data-confirm="Save these commercial terms? They apply to orders locked from the effective date; the change is audited.">
+        <fieldset class="ad-fieldset">
+          <legend>Commercial terms</legend>
+          <p class="small muted">Blank fields use the programme default (shown as the placeholder). Terms apply to new orders; commission already recorded is never recalculated. {t.startsAt || t.endsAt ? <span class={`tag ${termsActiveNow ? "tag-ok" : "tag-warn"}`}>{termsActiveNow ? "in force" : "outside agreed dates"}</span> : null}</p>
+          <input type="hidden" name="action" value="terms" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={`${back}#terms`} />
+          <h3>Commission</h3>
+          <div class="ad-form-grid">
+            <div class="field"><label for="t-percent">Commission (%)</label><input id="t-percent" name="percent" type="number" min="0" max="50" step="0.01" value={def(t.percent, "")} placeholder={`${s.affiliates.standardPercent}`} /></div>
+            <div class="field"><label for="t-fixed">Fixed fee per new enrolment (£)</label><div class="money"><input id="t-fixed" name="fixedFee" type="text" inputmode="decimal" pattern="\d+(\.\d{1,2})?" value={pounds(t.fixedFeePence)} placeholder="0.00" /></div><p class="hint">Paid once, on the order's first payment.</p></div>
+            <div class="field"><label for="t-pp-cert">ALA Certification (%)</label><input id="t-pp-cert" name="pp_certification" type="number" min="0" max="50" step="0.01" value={def(t.productPercent?.certification, "")} /><p class="hint">Overrides the commission % for this product.</p></div>
+            <div class="field"><label for="t-pp-comp">ALA Complete (%)</label><input id="t-pp-comp" name="pp_complete" type="number" min="0" max="50" step="0.01" value={def(t.productPercent?.complete, "")} /></div>
+            <div class="field"><label for="t-pp-mem">First paid membership (%)</label><input id="t-pp-mem" name="pp_membership" type="number" min="0" max="50" step="0.01" value={def(t.productPercent?.membership, "")} placeholder={`${s.affiliates.membershipPercent}`} /></div>
+            <div class="field"><label for="t-renew">Membership renewals (%)</label><input id="t-renew" name="renewalPercent" type="number" min="0" max="50" step="0.01" value={def(t.renewalPercent, "")} placeholder={`${s.affiliates.renewalPercent}`} /></div>
+          </div>
+          <h3 class="mt-1">Volume tiers</h3>
+          <p class="hint">Eligible enrolments in the trailing 30 days; the highest tier reached applies (product-specific percentages take precedence). Leave a row blank to remove it.</p>
+          <table class="ad-table pa-tiers" style="max-width:30rem">
+            <thead><tr><th scope="col">From enrolments / 30 days</th><th scope="col">Commission (%)</th></tr></thead>
+            <tbody>{tiers.map((x, i) => <tr><td><input name="vt_min" type="number" min="1" step="1" value={String(x.minMonthlyEnrolments)} aria-label={`Tier ${i + 1} enrolments`} /></td><td><input name="vt_percent" type="number" min="0" max="50" step="0.01" value={String(x.percent)} aria-label={`Tier ${i + 1} percent`} /></td></tr>)}</tbody>
+          </table>
+          <h3 class="mt-1">Members, groups and payouts</h3>
+          <div class="ad-form-grid">
+            <div class="field"><label for="t-md">Member discount (%)</label><input id="t-md" name="memberDiscountPercent" type="number" min="0" max="50" step="0.01" value={def(t.memberDiscountPercent, "")} /><p class="hint">Record of the agreement; issue the code below.</p></div>
+            <div class="field"><label for="t-bc">Seat price, Certification (£)</label><div class="money"><input id="t-bc" name="bulk_certification" type="text" inputmode="decimal" pattern="\d+(\.\d{1,2})?" value={pounds(t.bulkSeatPricePence?.certification)} /></div></div>
+            <div class="field"><label for="t-bcomp">Seat price, Complete (£)</label><div class="money"><input id="t-bcomp" name="bulk_complete" type="text" inputmode="decimal" pattern="\d+(\.\d{1,2})?" value={pounds(t.bulkSeatPricePence?.complete)} /></div></div>
+            <div class="field"><label for="t-comp">Complimentary seats</label><input id="t-comp" name="complimentarySeats" type="number" min="0" step="1" value={def(t.complimentarySeats, "")} /></div>
+            <div class="field"><label for="t-attr">Attribution window (days)</label><input id="t-attr" name="attributionDays" type="number" min="1" max="365" step="1" value={def(t.attributionDays, "")} placeholder={`${s.affiliates.attributionDays}`} /></div>
+            <div class="field"><label for="t-hold">Holding period (days)</label><input id="t-hold" name="holdDays" type="number" min="0" max="180" step="1" value={def(t.holdDays, "")} placeholder={`${s.affiliates.holdDays}`} /></div>
+            <div class="field"><label for="t-thr">Payout threshold (£)</label><div class="money"><input id="t-thr" name="payoutThreshold" type="text" inputmode="decimal" pattern="\d+(\.\d{1,2})?" value={pounds(t.payoutThresholdPence)} placeholder={(s.affiliates.payoutThresholdPence / 100).toFixed(2)} /></div></div>
+            <div class="field"><label for="t-sched">Payout schedule</label><select id="t-sched" name="payoutSchedule"><option value="">Default (monthly)</option><option value="monthly" selected={t.payoutSchedule === "monthly"}>Monthly</option><option value="quarterly" selected={t.payoutSchedule === "quarterly"}>Quarterly</option></select></div>
+          </div>
+          <h3 class="mt-1">Scope and dates</h3>
+          <div class="ad-form-grid">
+            <div class="field"><label for="t-start">Starts</label><input id="t-start" name="startsAt" type="date" value={d(t.startsAt)} /></div>
+            <div class="field"><label for="t-end">Ends (inclusive)</label><input id="t-end" name="endsAt" type="date" value={d(t.endsAt)} /></div>
+            <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600">Eligible products</legend>
+              {[["certification", "ALA Certification"], ["complete", "ALA Complete"], ["membership", "Membership"]].map(([v, l]) => <label class="check small"><input type="checkbox" name="eligibleProducts" value={v} checked={t.eligibleProducts?.includes(v)} /> {l}</label>)}
+              <p class="hint">None ticked: all enrolment products.</p>
+            </fieldset>
+            <div class="field"><label for="t-ctry">Countries (ISO codes)</label><input id="t-ctry" name="countries" type="text" maxlength="200" value={(t.countries ?? []).join(", ")} placeholder="GB, IE" /><p class="hint">Informational: buyer country is not collected.</p></div>
+            <div class="field"><label for="t-ref">Agreement reference</label><input id="t-ref" name="agreementRef" type="text" maxlength="80" value={t.agreementRef ?? ""} /></div>
+          </div>
+          <div class="field mt-1"><label for="t-notes">Internal notes</label><textarea id="t-notes" name="notes" maxlength="2000" rows="2">{t.notes ?? ""}</textarea></div>
+          <div class="ad-form-grid mt-1">
+            <div class="field"><label for="t-eff">Effective from</label><input id="t-eff" name="effective" type="date" value={londonDay()} /><p class="hint">Stated in the email to the partner.</p></div>
+            <div class="field"><label class="check" style="margin-top:1.6rem"><input type="checkbox" name="notify" checked /> Email the partner a summary of the change</label></div>
+          </div>
+          <div class="ad-save"><span class="small muted">Changes are audited with before and after values.</span><button class="btn btn-sm" type="submit">Save terms</button></div>
+        </fieldset>
+      </form>
+
+      <section class="ad-card" aria-labelledby="agr-h">
+        <h2 id="agr-h">Agreements</h2>
+        {agreements.length ? (
+          <table class="ad-table">
+            <thead><tr><th scope="col">Agreement</th><th scope="col">Dates</th><th scope="col">Terms snapshot</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>{agreements.map((a) => (
+              <tr class={a.status === "ended" ? "dim" : ""}>
+                <td><strong>{a.title}</strong>{a.reference && <div class="small mono">{a.reference}</div>}</td>
+                <td class="nowrap small">{a.starts_at ? fmtShort(a.starts_at) : "—"} to {a.ends_at ? fmtShort(a.ends_at) : "open"}</td>
+                <td>{a.terms_json ? <details><summary class="small">View</summary><pre class="small mono" style="white-space:pre-wrap;max-width:36ch">{JSON.stringify(JSON.parse(a.terms_json), null, 1)}</pre></details> : <span class="small muted">none</span>}</td>
+                <td><span class={`tag ${STATUS_TAG[a.status] ?? "tag-muted"}`}>{a.status}</span></td>
+                <td>
+                  <form method="post" action="/api/admin/partners/partner" class="ad-inline">
+                    <input type="hidden" name="action" value="agreement-status" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="agreement" value={a.id} /><input type="hidden" name="_back" value={`${back}#agr-h`} />
+                    <select name="status" aria-label="Agreement status">{["draft", "active", "ended"].map((x) => <option value={x} selected={a.status === x}>{x}</option>)}</select>
+                    <button class="btn btn-outline btn-xs" type="submit">Set</button>
+                  </form>
+                </td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p class="small muted">No agreements recorded.</p>}
+        <details class="ad-details mt-1"><summary>Record an agreement</summary>
+          <form method="post" action="/api/admin/partners/partner" class="pa-mini-form">
+            <input type="hidden" name="action" value="agreement-create" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={`${back}#agr-h`} />
+            <div class="ad-form-grid">
+              <div class="field"><label for="a-title">Title</label><input id="a-title" name="title" type="text" required maxlength="160" placeholder="Member benefit partnership" /></div>
+              <div class="field"><label for="a-ref">Reference</label><input id="a-ref" name="reference" type="text" maxlength="80" /></div>
+              <div class="field"><label for="a-start">Starts</label><input id="a-start" name="starts" type="date" /></div>
+              <div class="field"><label for="a-end">Ends</label><input id="a-end" name="ends" type="date" /></div>
+              <div class="field"><label for="a-status">Status</label><select id="a-status" name="status"><option value="draft">Draft</option><option value="active">Active</option><option value="ended">Ended</option></select></div>
+            </div>
+            <label class="check small"><input type="checkbox" name="snapshot" checked /> Store a snapshot of the current commercial terms</label>
+            <div><button class="btn btn-outline btn-sm" type="submit">Record agreement</button></div>
+          </form>
+        </details>
+      </section>
+
+      <section class="ad-card ad-section" aria-labelledby="pools-h">
+        <h2 id="pools-h">Licence pools</h2>
+        <p class="small muted">Group enrolments the organisation distributes by invitation or access code. Seat prices are a record only; seats are invoiced outside checkout.</p>
+        {pools.length ? (
+          <table class="ad-table">
+            <thead><tr><th scope="col">Product</th><th scope="col" class="num">Seats</th><th scope="col" class="num">Claimed</th><th scope="col" class="num">Price / seat</th><th scope="col">Expires</th><th scope="col">Agreement</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>{pools.map((x) => (
+              <tr class={x.status !== "active" ? "dim" : ""}>
+                <td>{x.product}{x.share_progress ? <div class="small muted">progress sharing (with consent)</div> : null}</td>
+                <td class="num">{x.seats}</td><td class="num">{x.claimed}{x.invited ? <div class="small muted">{x.invited} invited</div> : null}</td>
+                <td class="num">{x.complimentary ? "complimentary" : fmtMoney(x.price_pence)}</td>
+                <td class="nowrap">{x.expires_at ? fmtShort(x.expires_at) : "never"}</td>
+                <td class="mono small">{x.agreement_ref ?? ""}</td>
+                <td><span class={`tag ${STATUS_TAG[x.status] ?? "tag-muted"}`}>{x.status}</span></td>
+                <td>
+                  <form method="post" action="/api/admin/partners/partner" class="pa-act" data-confirm={x.status === "active" ? "Suspend this licence pool? New seats cannot be claimed while it is suspended." : "Reactivate this licence pool?"}>
+                    <input type="hidden" name="action" value="pool-status" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="pool" value={x.id} /><input type="hidden" name="_back" value={`${back}#pools-h`} />
+                    <input type="hidden" name="status" value={x.status === "active" ? "suspended" : "active"} />
+                    {x.status === "active" && <input type="text" name="reason" required minlength="5" maxlength="300" placeholder="Reason" aria-label="Reason for suspending" />}
+                    <button class="btn btn-outline btn-xs" type="submit">{x.status === "active" ? "Suspend" : "Reactivate"}</button>
+                  </form>
+                </td>
+              </tr>
+            ))}</tbody>
+          </table>
+        ) : <p class="small muted">No licence pools.</p>}
+        <details class="ad-details mt-1"><summary>Create a licence pool</summary>
+          <form method="post" action="/api/admin/partners/partner" class="pa-mini-form" data-confirm="Create this licence pool? Seats become available to the organisation immediately.">
+            <input type="hidden" name="action" value="pool-create" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={`${back}#pools-h`} />
+            <div class="ad-form-grid">
+              <div class="field"><label for="lp-prod">Product</label><select id="lp-prod" name="product"><option value="certification">ALA Certification</option><option value="complete">ALA Complete</option></select></div>
+              <div class="field"><label for="lp-seats">Seats</label><input id="lp-seats" name="seats" type="number" min="1" step="1" required value={def(t.complimentarySeats, "10")} /></div>
+              <div class="field"><label for="lp-price">Price per seat (£)</label><div class="money"><input id="lp-price" name="price" type="text" inputmode="decimal" pattern="\d+(\.\d{1,2})?" value={pounds(t.bulkSeatPricePence?.certification)} /></div><p class="hint">Record of the agreed price.</p></div>
+              <div class="field"><label for="lp-exp">Expires</label><input id="lp-exp" name="expires" type="date" /></div>
+              <div class="field"><label for="lp-ref">Agreement reference</label><input id="lp-ref" name="agreement_ref" type="text" maxlength="80" value={t.agreementRef ?? ""} /></div>
+            </div>
+            <label class="check small"><input type="checkbox" name="complimentary" /> Complimentary seats (no charge)</label>
+            <label class="check small"><input type="checkbox" name="share_progress" /> Organisation may see individual progress of learners who consent</label>
+            <div><button class="btn btn-outline btn-sm" type="submit">Create pool</button></div>
+          </form>
+        </details>
+      </section>
+
+      <section class="ad-card ad-section" aria-labelledby="team-h">
+        <h2 id="team-h">Team and permissions</h2>
+        <table class="ad-table">
+          <thead><tr><th scope="col">Person</th><th scope="col">Role</th><th scope="col">Can</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {members.map((m) => (
+              <tr>
+                <td>{m.name}<div class="small muted">{m.email}</div></td>
+                <td>
+                  <form method="post" action="/api/admin/partners/partner" class="ad-inline">
+                    <input type="hidden" name="action" value="member-role" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="user" value={m.user_id} /><input type="hidden" name="_back" value={`${back}#team-h`} />
+                    <select name="role" aria-label={`Role for ${m.name}`}>{ROLES.map((r) => <option value={r} selected={m.role === r}>{r}</option>)}</select>
+                    <button class="btn btn-outline btn-xs" type="submit">Change</button>
+                  </form>
+                </td>
+                <td class="small muted">{ROLE_PERMISSIONS[m.role as keyof typeof ROLE_PERMISSIONS]?.join(", ")}</td>
+                <td>
+                  <form method="post" action="/api/admin/partners/partner" class="ad-inline" data-confirm={`Remove ${m.name} from ${p.name}? Their learner account is not affected.`}>
+                    <input type="hidden" name="action" value="member-remove" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="user" value={m.user_id} /><input type="hidden" name="_back" value={`${back}#team-h`} />
+                    <button class="btn btn-ghost btn-xs" type="submit">Remove</button>
+                  </form>
+                </td>
+              </tr>
+            ))}
+            {invites.map((i) => (
+              <tr class="dim">
+                <td>{i.email}<div class="small">invited {fmtShort(i.created_at)}, expires {fmtShort(i.expires_at)}</div></td><td>{i.role}</td><td class="small">invitation pending</td>
+                <td><form method="post" action="/api/admin/partners/partner" class="ad-inline" data-confirm="Withdraw this invitation?"><input type="hidden" name="action" value="invite-revoke" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="invite" value={i.id} /><input type="hidden" name="_back" value={`${back}#team-h`} /><button class="btn btn-ghost btn-xs" type="submit">Withdraw</button></form></td>
+              </tr>
+            ))}
+            {!members.length && !invites.length && <tr><td colspan="4" class="ad-empty">No team members.</td></tr>}
+          </tbody>
+        </table>
+        <form method="post" action="/api/admin/partners/partner" class="ad-form-grid mt-1" style="align-items:end">
+          <input type="hidden" name="action" value="invite" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={`${back}#team-h`} />
+          <div class="field"><label for="inv-email">Invite by email</label><input id="inv-email" name="email" type="email" required maxlength="160" /></div>
+          <div class="field"><label for="inv-name">Name (optional)</label><input id="inv-name" name="name" type="text" maxlength="80" /></div>
+          <div class="field"><label for="inv-role">Role</label><select id="inv-role" name="role">{ROLES.map((r) => <option value={r} selected={r === "marketer"}>{r}</option>)}</select></div>
+          <div class="field"><button class="btn btn-outline btn-sm" type="submit">Send invitation</button></div>
+        </form>
+      </section>
+
+      <section class="ad-card ad-section" aria-labelledby="pages-h">
+        <div class="ad-card-head"><h2 id="pages-h">Co-branded pages</h2>
+          <form method="post" action="/api/admin/partners/pages" class="ad-inline"><input type="hidden" name="action" value="create" /><input type="hidden" name="partner" value={p.id} /><button class="btn btn-outline btn-xs" type="submit">New page</button></form>
+        </div>
+        {pages.length ? (
+          <table class="ad-table">
+            <thead><tr><th scope="col">Address</th><th scope="col">Status</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Links</span></th></tr></thead>
+            <tbody>{pages.map((g) => <tr class={g.status === "archived" ? "dim" : ""}><td class="mono">/partners/{g.slug}</td><td><span class={`tag ${STATUS_TAG[g.status] ?? "tag-muted"}`}>{g.status}</span></td><td>{fmtShort(g.updated_at)}</td><td><a href={`/admin/partners/pages/${g.id}`}>Edit</a> · <a href={g.status === "published" ? `/partners/${g.slug}` : `/partners/${g.slug}?preview=${g.preview_token}`} target="_blank" rel="noopener">{g.status === "published" ? "View" : "Preview"}</a></td></tr>)}</tbody>
+          </table>
+        ) : <p class="small muted">No co-branded pages.</p>}
+      </section>
+    </div>
+
+    <div class="pa-stackcol">
+      <section class="ad-card" aria-labelledby="ost-h">
+        <h2 id="ost-h">Account status</h2>
+        {statusActions.map(([st, label, needsReason]) => (
+          <form method="post" action="/api/admin/partners/partner" class="pa-mini-form" style="margin-bottom:.7rem" data-confirm={`${label}: ${p.name}?`}>
+            <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="status" value={st} /><input type="hidden" name="_back" value={back} />
+            {needsReason ? <div class="field"><label for={`oreason-${st}`}>Reason</label><input id={`oreason-${st}`} name="reason" type="text" required minlength="5" maxlength="500" /></div> : <input type="hidden" name="reason" value="" />}
+            <div><button class={`btn btn-sm ${needsReason ? "btn-outline" : ""}`} type="submit">{label}</button></div>
+          </form>
+        ))}
+      </section>
+
+      <section class="ad-card" aria-labelledby="brand-h">
+        <h2 id="brand-h">Branding</h2>
+        <p class="small">{p.branding_approved_at ? <><span class="tag tag-ok">approved</span> {fmtDate(p.branding_approved_at)}</> : <span class="tag tag-warn">not approved</span>}</p>
+        <p class="small muted">Third-party logos and colours appear on co-branded pages only after approval. Until then the page uses the Academy identity with the organisation's name in text. Check you have permission to use the logo.</p>
+        <form method="post" action="/api/admin/partners/partner" class="pa-mini-form">
+          <input type="hidden" name="action" value="branding" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={`${back}#brand-h`} />
+          <div class="field"><label for="b-logo">Logo (same-site path or media key)</label><input id="b-logo" name="logo" type="text" maxlength="200" value={branding.logo ?? ""} placeholder="/partner-assets/example.svg" /></div>
+          <div class="field"><label for="b-accent">Accent colour</label><input id="b-accent" name="accent" type="text" maxlength="7" pattern="#[0-9A-Fa-f]{6}" value={branding.accent ?? ""} placeholder="#2A4A3D" />{branding.accent && <p class="hint"><span class="pa-swatch" style={`background:${branding.accent}`}></span>{branding.accent}</p>}</div>
+          {branding.logo && /^\//.test(branding.logo) && <img src={branding.logo} alt={`${p.name} logo (proposed)`} style="max-width:180px;max-height:60px;border:1px solid var(--rule);padding:.3rem;background:#fff" />}
+          <div class="ad-actions">
+            <button class="btn btn-outline btn-sm" type="submit" name="sub" value="save">Save</button>
+            <button class="btn btn-sm" type="submit" name="sub" value="approve" data-testid="approve-branding">Save and approve</button>
+            {p.branding_approved_at && <button class="btn btn-ghost btn-sm" type="submit" name="sub" value="revoke" formnovalidate>Withdraw approval</button>}
+          </div>
+        </form>
+      </section>
+
+      <section class="ad-card" aria-labelledby="det-h">
+        <h2 id="det-h">Details</h2>
+        <form method="post" action="/api/admin/partners/partner" class="pa-mini-form">
+          <input type="hidden" name="action" value="details" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="_back" value={back} />
+          <div class="field"><label for="d-name">Name</label><input id="d-name" name="name" type="text" required maxlength="120" value={p.name} /></div>
+          <div class="field"><label for="d-email">Contact email</label><input id="d-email" name="contact_email" type="email" required maxlength="160" value={p.contact_email} /><p class="hint">Receives programme emails (terms changes, payouts).</p></div>
+          <div class="field"><label for="d-web">Website</label><input id="d-web" name="website" type="text" maxlength="200" value={p.website ?? ""} /></div>
+          <div class="field"><label for="d-type">Type</label><select id="d-type" name="org_type">{ORG_TYPES.map((o) => <option value={o.id} selected={p.org_type === o.id}>{o.label}</option>)}</select></div>
+          <div><button class="btn btn-outline btn-sm" type="submit">Save details</button></div>
+        </form>
+      </section>
+    </div>
+  </div>
+
+  <PartnerFinance partner={p} back={back} />
+</Admin>

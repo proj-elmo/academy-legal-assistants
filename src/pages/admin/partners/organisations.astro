@@ -1,0 +1,84 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { num } from "~/lib/server/admin";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+import { ORG_TYPES } from "~/lib/server/partners";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const status = sp.get("status") ?? "";
+const type = sp.get("type") ?? "";
+const where = ["p.kind = 'organisation'"];
+const params: unknown[] = [];
+if (["pending", "active", "suspended", "closed"].includes(status)) { where.push("p.status = ?"); params.push(status); }
+if (ORG_TYPES.some((o) => o.id === type)) { where.push("p.org_type = ?"); params.push(type); }
+const rows = await all<{ id: string; name: string; slug: string | null; code: string; status: string; org_type: string | null; contact_email: string; created_at: number; branding_approved_at: number | null; terms_json: string | null; members: number; pages: number; pools: number; orders: number; gross: number; commission: number }>(
+  `SELECT p.id, p.name, p.slug, p.code, p.status, p.org_type, p.contact_email, p.created_at, p.branding_approved_at, p.terms_json,
+     (SELECT COUNT(*) FROM partner_members m WHERE m.partner_id = p.id) AS members,
+     (SELECT COUNT(*) FROM partner_pages g WHERE g.partner_id = p.id AND g.status != 'archived') AS pages,
+     (SELECT COUNT(*) FROM licence_pools l WHERE l.partner_id = p.id AND l.status = 'active') AS pools,
+     (SELECT COUNT(*) FROM order_attributions o WHERE o.partner_id = p.id AND o.status = 'eligible') AS orders,
+     COALESCE((SELECT SUM(gross_pence) FROM commissions c WHERE c.partner_id = p.id AND c.status != 'reversed'), 0) AS gross,
+     COALESCE((SELECT SUM(amount_pence) FROM commissions c WHERE c.partner_id = p.id AND c.status != 'reversed'), 0) AS commission
+   FROM partners p WHERE ${where.join(" AND ")} ORDER BY p.status = 'active' DESC, p.name LIMIT 500`,
+  ...params,
+);
+const enquiries = await all<{ id: string; org_name: string; email: string; status: string }>("SELECT id, org_name, email, status FROM partner_enquiries WHERE partner_id IS NULL AND status IN ('new','contacted','qualified') ORDER BY created_at DESC LIMIT 50");
+const typeLabel = (id: string | null) => ORG_TYPES.find((o) => o.id === id)?.label ?? "—";
+---
+<Admin title="Organisations" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Organisations</h1><p>Institutional partners: professional bodies, training providers, publications, universities and others. Each has its own commercial terms.</p></div>
+    <a class="btn btn-outline btn-sm" href="/api/admin/partners/report?report=league&kind=organisation&format=csv&from=2020-01-01">Export league CSV</a>
+  </div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 2.2fr) minmax(280px, 1fr)">
+    <section>
+      <form class="ad-filters" method="get">
+        <div class="f"><label for="status">Status</label><select id="status" name="status" data-autosubmit>{[["", "Any"], ["pending", "Pending (invited)"], ["active", "Active"], ["suspended", "Suspended"], ["closed", "Closed"]].map(([v, l]) => <option value={v} selected={status === v}>{l}</option>)}</select></div>
+        <div class="f"><label for="type">Type</label><select id="type" name="type" data-autosubmit><option value="">Any</option>{ORG_TYPES.map((o) => <option value={o.id} selected={type === o.id}>{o.label}</option>)}</select></div>
+        <noscript><button class="btn btn-sm" type="submit">Filter</button></noscript>
+      </form>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="organisations-table">
+          <thead><tr><th scope="col">Organisation</th><th scope="col">Type</th><th scope="col">Status</th><th scope="col">Terms</th><th scope="col" class="num">Team</th><th scope="col" class="num">Pages</th><th scope="col" class="num">Pools</th><th scope="col" class="num">Orders</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Commission</th></tr></thead>
+          <tbody>
+            {rows.map((o) => {
+              const t = o.terms_json ? JSON.parse(o.terms_json) : {};
+              return (
+                <tr class={o.status === "closed" ? "dim" : ""}>
+                  <td><a href={`/admin/partners/organisations/${o.id}`}><strong>{o.name}</strong></a><div class="small muted">{o.contact_email} · <span class="mono">{o.code}</span></div></td>
+                  <td>{typeLabel(o.org_type)}</td>
+                  <td><span class={`tag ${STATUS_TAG[o.status] ?? "tag-muted"}`}>{o.status}</span>{o.branding_approved_at && <span class="tag tag-gold" style="margin-left:.25rem" title="Branding approved">brand</span>}</td>
+                  <td class="small">{t.percent !== undefined ? `${t.percent}%` : "default"}{t.fixedFeePence ? ` + ${fmtMoney(t.fixedFeePence)}` : ""}{t.volumeTiers?.length ? ` · ${t.volumeTiers.length} tiers` : ""}{t.endsAt ? ` · ends ${fmtShort(t.endsAt)}` : ""}</td>
+                  <td class="num">{o.members}</td><td class="num">{o.pages}</td><td class="num">{o.pools}</td><td class="num">{num(o.orders)}</td>
+                  <td class="num">{fmtMoney(o.gross)}</td><td class="num">{fmtMoney(o.commission)}</td>
+                </tr>
+              );
+            })}
+            {!rows.length && <tr><td colspan="10" class="ad-empty">No organisations yet. Create one, or convert a partnership enquiry.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ad-card">
+      <h2>New organisation</h2>
+      <p class="small muted">Creates the account as pending and emails an invitation to its first administrator (owner). It becomes active when they accept. Set the commercial terms next.</p>
+      <form method="post" action="/api/admin/partners/partner" class="pa-mini-form" data-testid="create-org-form">
+        <input type="hidden" name="action" value="create-organisation" /><input type="hidden" name="_back" value="/admin/partners/organisations" />
+        {enquiries.length > 0 && (
+          <div class="field"><label for="enquiryId">From enquiry (optional)</label><select id="enquiryId" name="enquiryId"><option value="">— none —</option>{enquiries.map((e) => <option value={e.id}>{e.org_name} ({e.status})</option>)}</select><p class="hint">Marks the enquiry converted. To copy its details automatically, use “Convert” on the <a href="/admin/partners/enquiries">enquiries</a> page.</p></div>
+        )}
+        <div class="field"><label for="org-name">Organisation name</label><input id="org-name" name="name" type="text" required maxlength="120" /></div>
+        <div class="field"><label for="org-type">Type</label><select id="org-type" name="orgType">{ORG_TYPES.map((o) => <option value={o.id}>{o.label}</option>)}</select></div>
+        <div class="field"><label for="org-web">Website</label><input id="org-web" name="website" type="text" maxlength="200" placeholder="https://" /></div>
+        <div class="field"><label for="org-contact">Administrator's name</label><input id="org-contact" name="contactName" type="text" required maxlength="80" /></div>
+        <div class="field"><label for="org-email">Administrator's email</label><input id="org-email" name="email" type="email" required maxlength="160" /></div>
+        <div><button class="btn btn-sm" type="submit">Create and invite</button></div>
+      </form>
+    </section>
+  </div>
+</Admin>

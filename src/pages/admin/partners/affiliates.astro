@@ -1,0 +1,80 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { num } from "~/lib/server/admin";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const sp = Astro.url.searchParams;
+const status = sp.get("status") ?? "";
+const risk = sp.get("risk") ?? "";
+const q = (sp.get("q") ?? "").trim().slice(0, 80);
+const where: string[] = ["p.kind = 'affiliate'"];
+const params: unknown[] = [];
+if (["unverified", "pending", "active", "suspended", "rejected", "closed"].includes(status)) { where.push("p.status = ?"); params.push(status); }
+if (risk === "high") where.push("p.risk_score >= 70");
+else if (risk === "review") { where.push("p.risk_score >= ?"); params.push(s.affiliates.reviewRiskScore); }
+else if (risk === "low") { where.push("p.risk_score < ?"); params.push(s.affiliates.reviewRiskScore); }
+else if (risk === "flagged") where.push("EXISTS (SELECT 1 FROM partner_flags f WHERE f.partner_id = p.id AND f.status = 'open')");
+if (q) { where.push("(p.name LIKE ? OR p.contact_email LIKE ? OR p.code = ? OR p.website LIKE ?)"); params.push(`%${q}%`, `%${q}%`, q.toUpperCase(), `%${q}%`); }
+const rows = await all<{ id: string; name: string; contact_email: string; code: string; status: string; risk_score: number; tier: string | null; commission_bps: number | null; audience_type: string | null; channel: string | null; created_at: number; flags: number; clicks: number; orders: number; earned: number }>(
+  `SELECT p.id, p.name, p.contact_email, p.code, p.status, p.risk_score, p.tier, p.commission_bps, p.audience_type, p.channel, p.created_at,
+     (SELECT COUNT(*) FROM partner_flags f WHERE f.partner_id = p.id AND f.status = 'open') AS flags,
+     (SELECT COUNT(*) FROM referral_clicks k WHERE k.partner_id = p.id AND k.suspicious = 0) AS clicks,
+     (SELECT COUNT(*) FROM order_attributions o WHERE o.partner_id = p.id AND o.status = 'eligible') AS orders,
+     COALESCE((SELECT SUM(amount_pence) FROM commissions c WHERE c.partner_id = p.id AND c.status != 'reversed'), 0) AS earned
+   FROM partners p WHERE ${where.join(" AND ")} ORDER BY CASE p.status WHEN 'pending' THEN 0 WHEN 'active' THEN 1 ELSE 2 END, p.created_at DESC LIMIT 500`,
+  ...params,
+);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM partners WHERE kind = 'affiliate' GROUP BY status");
+const total = counts.reduce((a, b) => a + b.n, 0);
+const cnt = (st: string) => counts.find((c) => c.status === st)?.n ?? 0;
+const tierName = (id: string | null) => s.affiliates.tiers.find((t) => t.id === id)?.name ?? "";
+const riskClass = (n: number) => (n >= 70 ? "high" : n >= s.affiliates.reviewRiskScore ? "mid" : "low");
+const tabs: [string, string][] = [["", `All (${total})`], ["pending", `Pending (${cnt("pending")})`], ["active", `Active (${cnt("active")})`], ["suspended", `Suspended (${cnt("suspended")})`], ["unverified", `Unverified (${cnt("unverified")})`], ["rejected", `Rejected (${cnt("rejected")})`]];
+const pendingWithRisk = await first<{ n: number }>("SELECT COUNT(*) AS n FROM partners WHERE kind = 'affiliate' AND status = 'pending' AND risk_score >= 70");
+---
+<Admin title="Affiliates" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Affiliates</h1><p>Individual affiliates. Applications at or above risk score {s.affiliates.reviewRiskScore} wait for review{s.affiliates.autoApproveLowRisk ? "; lower-risk applications are approved automatically once the email is verified" : ""}.</p></div>
+    <a class="btn btn-outline btn-sm" href="/api/admin/partners/report?report=league&kind=affiliate&format=csv&from=2020-01-01">Export league CSV</a>
+  </div>
+  <nav class="ad-tabs" aria-label="Status">{tabs.map(([v, l]) => <a href={`?status=${v}${risk ? `&risk=${risk}` : ""}`} aria-current={status === v ? "page" : undefined}>{l}</a>)}</nav>
+  <form class="ad-filters" method="get">
+    <input type="hidden" name="status" value={status} />
+    <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Name, email, code or website" /></div>
+    <div class="f"><label for="risk">Risk</label><select id="risk" name="risk" data-autosubmit>
+      {[["", "Any"], ["low", `Low (< ${s.affiliates.reviewRiskScore})`], ["review", `Needs review (≥ ${s.affiliates.reviewRiskScore})`], ["high", "High (≥ 70)"], ["flagged", "Has open flags"]].map(([v, l]) => <option value={v} selected={risk === v}>{l}</option>)}
+    </select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+  </form>
+  {(pendingWithRisk?.n ?? 0) > 0 && <div class="notice notice-warn"><p>{pendingWithRisk!.n} pending application{pendingWithRisk!.n === 1 ? " has" : "s have"} a high risk score. Read the reasons before approving.</p></div>}
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="affiliates-table">
+      <thead><tr><th scope="col">Affiliate</th><th scope="col">Code</th><th scope="col">Status</th><th scope="col" class="num">Risk</th><th scope="col">Audience / channel</th><th scope="col">Rate</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Orders</th><th scope="col" class="num">Commission</th><th scope="col">Applied</th></tr></thead>
+      <tbody>
+        {rows.map((a) => (
+          <tr class={a.status === "pending" ? "hl" : ["rejected", "closed"].includes(a.status) ? "dim" : ""}>
+            <td><a href={`/admin/partners/affiliates/${a.id}`}><strong>{a.name}</strong></a><div class="small muted">{a.contact_email}</div></td>
+            <td class="mono">{a.code}</td>
+            <td><span class={`tag ${STATUS_TAG[a.status] ?? "tag-muted"}`}>{a.status}</span>{a.flags > 0 && <span class="tag tag-bad" title="Open flags" style="margin-left:.25rem">{a.flags} flag{a.flags === 1 ? "" : "s"}</span>}</td>
+            <td class="num"><span class={`pa-risk ${riskClass(a.risk_score)}`}>{a.risk_score}</span></td>
+            <td class="clip" title={a.channel ?? ""}>{a.audience_type ?? "—"}{a.channel ? <div class="small muted clip">{a.channel}</div> : null}</td>
+            <td class="nowrap">{a.commission_bps !== null ? <span title="Individual override">{a.commission_bps / 100}% <span class="small muted">override</span></span> : a.tier ? `${tierName(a.tier)} tier` : "Earned tier"}</td>
+            <td class="num">{num(a.clicks)}</td>
+            <td class="num">{num(a.orders)}</td>
+            <td class="num">{fmtMoney(a.earned)}</td>
+            <td class="nowrap">{fmtShort(a.created_at)}</td>
+          </tr>
+        ))}
+        {!rows.length && <tr><td colspan="10" class="ad-empty">No affiliates match these filters.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+  {rows.length === 500 && <p class="hint">Showing the first 500. Narrow the filters to see more.</p>}
+</Admin>

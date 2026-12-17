@@ -1,0 +1,88 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all, parseJson } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { STATUS_TAG, describeDetail } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const sp = Astro.url.searchParams;
+const status = ["open", "dismissed", "actioned"].includes(sp.get("status") ?? "") ? sp.get("status")! : "open";
+const kind = (sp.get("kind") ?? "").slice(0, 40);
+const partner = (sp.get("partner") ?? "").slice(0, 60);
+const where = ["f.status = ?", "f.kind != 'monthly-summary'"];
+const params: unknown[] = [status];
+if (kind) { where.push("f.kind = ?"); params.push(kind); }
+if (partner) { where.push("f.partner_id = ?"); params.push(partner); }
+const rows = await all<{ id: string; partner_id: string | null; kind: string; severity: string; status: string; detail_json: string | null; created_at: number; resolved_at: number | null; name: string | null; pkind: string | null; pstatus: string | null; code: string | null; resolver: string | null }>(
+  `SELECT f.*, p.name, p.kind AS pkind, p.status AS pstatus, p.code, u.email AS resolver FROM partner_flags f LEFT JOIN partners p ON p.id = f.partner_id LEFT JOIN users u ON u.id = f.resolved_by
+   WHERE ${where.join(" AND ")} ORDER BY CASE f.severity WHEN 'critical' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END, f.created_at DESC LIMIT 300`,
+  ...params,
+);
+const kinds = await all<{ kind: string; n: number }>("SELECT kind, COUNT(*) AS n FROM partner_flags WHERE status = ? AND kind != 'monthly-summary' GROUP BY kind ORDER BY n DESC", status);
+const partnerHref = (r: { partner_id: string | null; pkind: string | null }) => (r.partner_id ? `/admin/partners/${r.pkind === "organisation" ? "organisations" : "affiliates"}/${r.partner_id}` : null);
+const KIND_HELP: Record<string, string> = {
+  "application-review": "Application waiting for approval: review it on the affiliate's page.",
+  "self-referral": "The partner (or a team member) bought through their own referral. The order was blocked from commission.",
+  "click-burst": "Unusual click volume from one network.",
+  "code-request": "The affiliate asked for a promotional code.",
+  "rapid-overwrite": "A referral replaced another partner's within minutes (possible cookie stuffing).",
+  "dispute-after-payout": "A payment was disputed after its commission was paid; recover via a negative adjustment if lost.",
+};
+---
+<Admin title="Risk and compliance" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Risk and compliance</h1><p>Signals raised automatically (self-referrals, click bursts, rapid referral overwrites, risky applications, disputes after payout) and affiliate code requests. Partners with an open critical flag have no commission approved until it is resolved.</p></div>
+    <a class="btn btn-outline btn-sm" href={`/api/admin/partners/report?report=flags&from=2020-01-01&format=csv${partner ? `&partner=${partner}` : ""}`}>Export CSV</a>
+  </div>
+  <nav class="ad-tabs" aria-label="Status">{["open", "actioned", "dismissed"].map((x) => <a href={`?status=${x}${partner ? `&partner=${partner}` : ""}`} aria-current={status === x ? "page" : undefined}>{x}</a>)}</nav>
+  {kinds.length > 0 && <div class="ad-actions" style="margin-bottom:.8rem"><a class={`btn btn-xs ${!kind ? "" : "btn-ghost"}`} href={`?status=${status}`}>All kinds</a>{kinds.map((k) => <a class={`btn btn-xs ${kind === k.kind ? "" : "btn-ghost"}`} href={`?status=${status}&kind=${encodeURIComponent(k.kind)}`}>{k.kind} ({k.n})</a>)}</div>}
+  {partner && <p class="small">Showing flags for one partner. <a href={`?status=${status}`}>Show all</a></p>}
+  <div class="ad-table-wrap tall">
+    <table class="ad-table" data-testid="flags-table">
+      <thead><tr><th scope="col">Flag</th><th scope="col">Partner</th><th scope="col">Detail</th><th scope="col">Raised</th><th scope="col">{status === "open" ? "Decision" : "Resolution"}</th></tr></thead>
+      <tbody>
+        {rows.map((f) => {
+          const d = parseJson<Record<string, any>>(f.detail_json, {});
+          const href = partnerHref(f);
+          return (
+            <tr class={f.severity === "critical" && f.status === "open" ? "hl" : ""}>
+              <td><strong>{f.kind}</strong><div><span class={`tag ${STATUS_TAG[f.severity] ?? "tag-muted"}`}>{f.severity}</span></div>{KIND_HELP[f.kind] && <p class="small muted mb-0" style="max-width:26ch">{KIND_HELP[f.kind]}</p>}</td>
+              <td>{href ? <a href={href}>{f.name}</a> : "—"}{f.pstatus && <div class="small muted">{f.pkind} · {f.pstatus}</div>}</td>
+              <td style="max-width:34rem">{describeDetail(f.detail_json).filter(([k]) => k !== "resolution" && k !== "requestedBy").slice(0, 8).map(([k, v]) => <p class="pa-kv"><span>{k}:</span> {k.endsWith("At") && /^\d{12,}$/.test(v) ? fmtDateTime(Number(v)) : v}</p>)}</td>
+              <td class="nowrap">{fmtShort(f.created_at)}</td>
+              <td style="min-width:17rem">
+                {f.status === "open" ? (
+                  <>
+                    {f.kind === "code-request" && f.pstatus === "active" && (
+                      <form method="post" action="/api/admin/partners/flags" class="pa-act" style="margin-bottom:.4rem" data-confirm={`Issue a code to ${f.name}?`}>
+                        <input type="hidden" name="action" value="issue-code" /><input type="hidden" name="id" value={f.id} /><input type="hidden" name="_back" value={`/admin/partners/flags?status=open`} />
+                        <input type="text" name="code" maxlength="32" pattern="[A-Za-z0-9_\-]{3,32}" value={String(d.preferred ?? `${f.code ?? ""}${d.percent ?? s.affiliates.allowedCodePercents[0]}`).toUpperCase()} aria-label="Code" style="width:9rem" />
+                        <select name="percent" aria-label="Percent off">{s.affiliates.allowedCodePercents.map((x) => <option value={x} selected={Number(d.percent) === x}>{x}%</option>)}</select>
+                        <select name="product" aria-label="Product"><option value="certification">Certification</option><option value="complete">Complete</option><option value="all">All</option></select>
+                        <button class="btn btn-xs" type="submit" data-testid="issue-requested-code">Issue code</button>
+                      </form>
+                    )}
+                    <form method="post" action="/api/admin/partners/flags" class="pa-act">
+                      <input type="hidden" name="id" value={f.id} /><input type="hidden" name="_back" value={`/admin/partners/flags?status=open${kind ? `&kind=${kind}` : ""}`} />
+                      <input type="text" name="note" required minlength="3" maxlength="500" placeholder="Note (required)" aria-label="Decision note" />
+                      <button class="btn btn-outline btn-xs" type="submit" name="action" value="action">Actioned</button>
+                      <button class="btn btn-ghost btn-xs" type="submit" name="action" value="dismiss">Dismiss</button>
+                    </form>
+                  </>
+                ) : (
+                  <p class="small mb-0"><span class={`tag ${STATUS_TAG[f.status]}`}>{f.status}</span> {fmtShort(f.resolved_at)}{f.resolver ? ` by ${f.resolver}` : ""}{d.resolution?.note ? <><br />{d.resolution.note}</> : null}{d.resolution?.code ? <><br />Code <span class="mono">{d.resolution.code}</span></> : null}</p>
+                )}
+              </td>
+            </tr>
+          );
+        })}
+        {!rows.length && <tr><td colspan="5" class="ad-empty">No {status} flags{kind ? ` of kind ${kind}` : ""}.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+  <p class="small muted mt-1">To suspend a partner, open their account page: suspension needs a reason, which is emailed to them.</p>
+</Admin>

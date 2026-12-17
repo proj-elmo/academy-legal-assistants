@@ -17,6 +17,7 @@ export interface AppEnv {
   TURNSTILE_SECRET_KEY?: string;
   ANALYTICS_SALT?: string;
   CRON_SECRET?: string;
+  REPORTS_API_TOKEN?: string;
   /** Preview deployments only: password for the site-wide HTTP Basic gate. */
   PREVIEW_PASSWORD?: string;
 }

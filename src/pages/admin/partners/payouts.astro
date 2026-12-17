@@ -1,0 +1,136 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime, fmtMoney, fmtShort } from "~/lib/server/time";
+import { getSettings } from "~/lib/server/settings";
+import { nextPayoutDate } from "~/lib/engine/commission";
+import { STATUS_TAG, payeeName, payoutDetails } from "~/lib/server/admin-partners";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const batches = await all<{ id: string; period: string; status: string; total_pence: number; count: number; created_at: number; approved_at: number | null; exported_at: number | null; creator: string | null; approver: string | null }>(
+  `SELECT b.*, u1.email AS creator, u2.email AS approver FROM payout_batches b LEFT JOIN users u1 ON u1.id = b.created_by LEFT JOIN users u2 ON u2.id = b.approved_by ORDER BY b.created_at DESC LIMIT 60`,
+);
+const open = batches.filter((b) => ["draft", "approved", "exported"].includes(b.status));
+const payouts = await all<{ id: string; batch_id: string | null; partner_id: string; name: string; kind: string; amount_pence: number; status: string; period: string; reference: string | null; paid_at: number | null; payout_method: string | null; payout_details_json: string | null }>(
+  `SELECT po.id, po.batch_id, po.partner_id, p.name, p.kind, po.amount_pence, po.status, po.period, po.reference, po.paid_at, p.payout_method, p.payout_details_json
+   FROM payouts po JOIN partners p ON p.id = po.partner_id WHERE po.batch_id IN (${open.map(() => "?").join(",") || "''"}) ORDER BY p.name`,
+  ...open.map((b) => b.id),
+);
+const history = await all<{ id: string; name: string; partner_id: string; kind: string; amount_pence: number; status: string; period: string; reference: string | null; paid_at: number | null; created_at: number }>(
+  "SELECT po.id, p.name, po.partner_id, p.kind, po.amount_pence, po.status, po.period, po.reference, po.paid_at, po.created_at FROM payouts po JOIN partners p ON p.id = po.partner_id WHERE po.status IN ('paid','cancelled','failed') ORDER BY COALESCE(po.paid_at, po.created_at) DESC LIMIT 100",
+);
+// Partners with approved balances who will not be included, and why.
+const waiting = await all<{ id: string; name: string; kind: string; status: string; amount: number; has_details: number; terms_json: string | null }>(
+  `SELECT p.id, p.name, p.kind, p.status, SUM(c.amount_pence) AS amount, CASE WHEN p.payout_details_json IS NOT NULL AND COALESCE(p.payout_method, '') != 'none' THEN 1 ELSE 0 END AS has_details, p.terms_json
+   FROM commissions c JOIN partners p ON p.id = c.partner_id WHERE c.status = 'approved' AND c.payout_id IS NULL GROUP BY p.id ORDER BY amount DESC LIMIT 100`,
+);
+const threshold = (w: (typeof waiting)[number]) => { try { return (w.kind === "organisation" && w.terms_json ? JSON.parse(w.terms_json).payoutThresholdPence : undefined) ?? s.affiliates.payoutThresholdPence; } catch { return s.affiliates.payoutThresholdPence; } };
+const reason = (w: (typeof waiting)[number]) => w.status !== "active" ? `Account ${w.status}` : w.amount < threshold(w) ? `Below the ${fmtMoney(threshold(w))} threshold` : !w.has_details ? "No payout details on file" : "";
+const eligible = waiting.filter((w) => !reason(w));
+const next = nextPayoutDate(Date.now(), s.affiliates.payoutDay);
+---
+<Admin title="Payouts" crumbs={[["/admin/partners", "Partners"]]}>
+  <div class="ad-head">
+    <div><h1>Payouts</h1><p>Batches are prepared automatically on day {s.affiliates.payoutDay} of each month (next {fmtShort(next)}), or now with the button. A batch pays each active partner whose approved balance meets their threshold and who has payout details on file.</p></div>
+    <form method="post" action="/api/admin/partners/payouts" class="ad-inline" data-confirm={`Prepare a draft payout batch now? ${eligible.length} partner(s) currently qualify. Their approved commission moves into the batch.`}>
+      <input type="hidden" name="action" value="prepare" />
+      <button class="btn btn-sm" type="submit" data-testid="prepare-batch">Prepare batch now</button>
+    </form>
+  </div>
+  <div class="pa-note" role="note">
+    <p><strong>Payouts are manual bank transfers.</strong> Nothing is paid automatically: approve a batch, export it, make the transfers from the Academy's bank account, then mark each payout paid with the bank reference (the partner is emailed). Stripe Connect is not enabled; its evaluation is in docs/AFFILIATES.md.</p>
+    <p>Only non-secret payout references are stored (account holder, bank, last digits). Full account details are confirmed with the partner outside the platform.</p>
+  </div>
+
+  {open.map((b) => {
+    const items = payouts.filter((x) => x.batch_id === b.id);
+    return (
+      <section class="ad-card ad-section" aria-labelledby={`b-${b.id}`} data-testid="open-batch">
+        <div class="ad-card-head">
+          <h2 id={`b-${b.id}`}>Batch {b.period} <span class={`tag ${STATUS_TAG[b.status] ?? "tag-muted"}`} data-testid="batch-status">{b.status}</span></h2>
+          <span class="small muted">{b.count} payout{b.count === 1 ? "" : "s"} · {fmtMoney(b.total_pence)} · prepared {fmtDateTime(b.created_at)}{b.creator ? ` by ${b.creator}` : " automatically"}{b.approved_at ? ` · approved ${fmtDateTime(b.approved_at)}${b.approver ? ` by ${b.approver}` : ""}` : ""}{b.exported_at ? ` · exported ${fmtDateTime(b.exported_at)}` : ""}</span>
+        </div>
+        <div class="ad-actions" style="margin-bottom:.7rem">
+          {b.status === "draft" && (
+            <form method="post" action="/api/admin/partners/payouts" class="ad-inline" data-confirm={`Approve batch ${b.period}: ${b.count} payout(s) totalling ${fmtMoney(b.total_pence)}? Partners are not paid until you transfer the money and mark each payout paid.`}>
+              <input type="hidden" name="action" value="approve" /><input type="hidden" name="batch" value={b.id} />
+              <button class="btn btn-sm" type="submit" data-testid="approve-batch">Approve batch</button>
+            </form>
+          )}
+          {b.status !== "draft" && (
+            <form method="post" action="/api/admin/partners/payouts" class="ad-inline">
+              <input type="hidden" name="action" value="export" /><input type="hidden" name="batch" value={b.id} />
+              <button class="btn btn-outline btn-sm" type="submit" data-testid="export-batch">Export CSV for bank transfer</button>
+            </form>
+          )}
+          <form method="post" action="/api/admin/partners/payouts" class="pa-act" data-confirm="Cancel this batch? Unpaid payouts are cancelled and their commission returns to approved.">
+            <input type="hidden" name="action" value="cancel" /><input type="hidden" name="batch" value={b.id} />
+            <input type="text" name="reason" required minlength="5" maxlength="300" placeholder="Reason for cancelling" aria-label="Reason for cancelling the batch" />
+            <button class="btn btn-ghost btn-xs" type="submit">Cancel batch</button>
+          </form>
+        </div>
+        <div class="ad-table-wrap tall">
+          <table class="ad-table">
+            <thead><tr><th scope="col">Payee</th><th scope="col">Partner</th><th scope="col">Payout reference details</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Mark paid</th></tr></thead>
+            <tbody>
+              {items.map((x) => { const d = payoutDetails(x.payout_details_json); return (
+                <tr>
+                  <td>{payeeName(d, x.name)}</td>
+                  <td><a href={`/admin/partners/${x.kind === "organisation" ? "organisations" : "affiliates"}/${x.partner_id}`}>{x.name}</a><div class="small muted">{x.kind} · {x.payout_method ?? "manual-bank"}</div></td>
+                  <td class="small">{Object.entries(d).filter(([k]) => k !== "holder").map(([k, v]) => <span class="pa-kv" style="display:block"><span>{k}:</span> {v}</span>)}</td>
+                  <td class="num"><strong>{fmtMoney(x.amount_pence)}</strong></td>
+                  <td><span class={`tag ${STATUS_TAG[x.status] ?? "tag-muted"}`}>{x.status}</span>{x.reference && <div class="small mono">{x.reference}</div>}</td>
+                  <td>
+                    {["approved", "exported"].includes(x.status) ? (
+                      <form method="post" action="/api/admin/partners/payouts" class="pa-act" data-confirm={`Record ${fmtMoney(x.amount_pence)} to ${x.name} as paid? Only do this once the bank transfer has been made. The partner is emailed.`}>
+                        <input type="hidden" name="action" value="paid" /><input type="hidden" name="payout" value={x.id} />
+                        <input type="text" name="reference" required minlength="3" maxlength="80" placeholder="Bank reference" aria-label={`Bank reference for ${x.name}`} />
+                        <button class="btn btn-outline btn-xs" type="submit" data-testid="mark-paid">Mark paid</button>
+                      </form>
+                    ) : x.status === "paid" ? <span class="small">{fmtShort(x.paid_at)}</span> : <span class="small muted">approve the batch first</span>}
+                  </td>
+                </tr>
+              ); })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    );
+  })}
+  {!open.length && <p class="ad-section muted">No batch in progress.</p>}
+
+  <div class="pa-sec-head"><div><h2>Approved balances not yet in a batch</h2><p>{eligible.length} partner{eligible.length === 1 ? "" : "s"} would be included if you prepared a batch now.</p></div></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table" data-testid="waiting-table">
+      <thead><tr><th scope="col">Partner</th><th scope="col" class="num">Approved</th><th scope="col" class="num">Threshold</th><th scope="col">Payout details</th><th scope="col">Included?</th></tr></thead>
+      <tbody>
+        {waiting.map((w) => <tr class={reason(w) ? "dim" : ""}><td><a href={`/admin/partners/${w.kind === "organisation" ? "organisations" : "affiliates"}/${w.id}`}>{w.name}</a> <span class="small muted">{w.kind}</span></td><td class="num">{fmtMoney(w.amount)}</td><td class="num">{fmtMoney(threshold(w))}</td><td>{w.has_details ? "on file" : "missing"}</td><td>{reason(w) || <span class="tag tag-ok">yes</span>}</td></tr>)}
+        {!waiting.length && <tr><td colspan="5" class="ad-empty">No approved commission outside a batch.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="pa-sec-head"><div><h2>Batch history</h2></div><a class="small" href="/api/admin/partners/report?report=payouts&from=2020-01-01&format=csv">Payouts CSV</a></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead><tr><th scope="col">Period</th><th scope="col">Status</th><th scope="col" class="num">Payouts</th><th scope="col" class="num">Total</th><th scope="col">Prepared</th><th scope="col">Approved</th><th scope="col">Exported</th></tr></thead>
+      <tbody>
+        {batches.filter((b) => !open.includes(b)).map((b) => <tr class={b.status === "cancelled" ? "dim" : ""}><td>{b.period}</td><td><span class={`tag ${STATUS_TAG[b.status] ?? "tag-muted"}`}>{b.status}</span></td><td class="num">{b.count}</td><td class="num">{fmtMoney(b.total_pence)}</td><td class="nowrap">{fmtShort(b.created_at)}</td><td class="nowrap">{b.approved_at ? `${fmtShort(b.approved_at)}${b.approver ? ` · ${b.approver}` : ""}` : "—"}</td><td class="nowrap">{b.exported_at ? fmtShort(b.exported_at) : "—"}</td></tr>)}
+        {!batches.some((b) => !open.includes(b)) && <tr><td colspan="7" class="ad-empty">No completed batches yet.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+  <div class="pa-sec-head"><div><h2>Payments made</h2></div></div>
+  <div class="ad-table-wrap">
+    <table class="ad-table">
+      <thead><tr><th scope="col">Paid</th><th scope="col">Partner</th><th scope="col">Period</th><th scope="col" class="num">Amount</th><th scope="col">Reference</th><th scope="col">Status</th></tr></thead>
+      <tbody>
+        {history.map((h) => <tr class={h.status !== "paid" ? "dim" : ""}><td class="nowrap">{fmtShort(h.paid_at ?? h.created_at)}</td><td><a href={`/admin/partners/${h.kind === "organisation" ? "organisations" : "affiliates"}/${h.partner_id}`}>{h.name}</a></td><td>{h.period}</td><td class="num">{fmtMoney(h.amount_pence)}</td><td class="mono">{h.reference ?? ""}</td><td><span class={`tag ${STATUS_TAG[h.status] ?? "tag-muted"}`}>{h.status}</span></td></tr>)}
+        {!history.length && <tr><td colspan="6" class="ad-empty">No payouts made yet.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+</Admin>
