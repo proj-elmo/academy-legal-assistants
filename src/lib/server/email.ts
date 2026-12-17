@@ -23,7 +23,9 @@ export type TemplateId =
   // Affiliate programme and institutional partnerships (transactional account messages unless noted)
   | "affiliate-verify" | "affiliate-pending" | "affiliate-approved" | "partner-activated" | "partner-suspended" | "partner-invite"
   | "affiliate-first-referral" | "affiliate-first-enrolment" | "commission-approved" | "partner-monthly-summary" | "payout-statement"
-  | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin";
+  | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin"
+  // Group enrolments: a learner invited to a seat in an organisation's licence pool
+  | "group-invite";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
@@ -483,6 +485,19 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [`<strong>${e(d.org)}</strong> (${e(d.type)}, audience ${e(d.size)}, ${e(d.coverage)}).`, `Interested in: ${e(d.models)}.`, `Contact: ${e(d.contact)}, ${e(d.title)}.`],
         cta: { label: "Review in the admin", url: String(d.url) },
       });
+    case "group-invite":
+      return L(`${d.org} has arranged a place for you with the Academy of Legal Assistants`, {
+        preheader: `Claim your ${d.product} place, arranged by ${d.org}.`,
+        heading: "Your place on the programme",
+        paragraphs: [
+          "Hello,",
+          `<strong>${e(d.org)}</strong> has arranged a place for you on <strong>${e(d.product)}</strong> with the Academy of Legal Assistants. There is nothing to pay.`,
+          "The link below signs you in (creating a free account if you do not have one) and lets you claim your place. You choose whether to share your course progress and certification status with the organisation; nothing is shared unless you agree.",
+          `The link is personal to this email address and expires on ${e(d.expires)}.`,
+        ],
+        cta: { label: "Claim your place", url: String(d.url) },
+        footnote: "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor status. If you were not expecting this email you can ignore it.",
+      });
     case "checkout-recovery":
       return L("Your enrolment is waiting", {
         preheader: "You started enrolling but did not finish. No payment was taken.",
@@ -575,5 +590,5 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "instalment-receipt", "instalment-failed", "included-ending", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery",
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
-  "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin",
+  "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "group-invite",
 ];

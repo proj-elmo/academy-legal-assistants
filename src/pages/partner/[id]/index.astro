@@ -1,0 +1,140 @@
+---
+/** Organisation overview: referral funnel, revenue, commission balances, campaigns, groups and recent activity. Aggregates only. */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import { orgAccess } from "~/components/partner/access";
+import { can } from "~/lib/server/partners";
+import { byCampaign, funnel, lastDays } from "~/lib/server/partner-reports";
+import { partnerBalances } from "~/lib/server/commissions";
+import { orgProgress, poolsWithUsage } from "~/lib/server/groups";
+import { all } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { fmtDateTime, fmtMoney } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "view");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const s = await getSettings();
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const DAYS = [30, 90, 365];
+const days = DAYS.includes(Number(Astro.url.searchParams.get("days"))) ? Number(Astro.url.searchParams.get("days")) : 30;
+const range = lastDays(days);
+const reports = can(role, "reports");
+const commission = can(role, "commission");
+const groups = can(role, "groups");
+
+const [f, campaigns, bal, pools, prog] = await Promise.all([
+  reports ? funnel(org.id, range) : null,
+  reports ? byCampaign(org.id, range) : [],
+  commission ? partnerBalances(org.id) : null,
+  groups ? poolsWithUsage(org.id) : [],
+  groups ? orgProgress(org.id) : null,
+]);
+
+// Recent activity: anonymous events only (what happened, campaign, product, when).
+const activity = reports
+  ? await all<{ kind: string; campaign: string | null; product: string | null; at: number }>(
+      `SELECT * FROM (
+         SELECT 'click' AS kind, campaign, NULL AS product, created_at AS at FROM referral_clicks WHERE partner_id = ? AND suspicious = 0
+         UNION ALL SELECT event AS kind, campaign, product, created_at AS at FROM attribution_events WHERE partner_id = ?
+         UNION ALL SELECT 'order' AS kind, campaign, product, created_at AS at FROM order_attributions WHERE partner_id = ? AND status = 'eligible'
+       ) ORDER BY at DESC LIMIT 12`, org.id, org.id, org.id,
+    )
+  : [];
+const LABEL: Record<string, string> = {
+  click: "Referral visit", free_lesson_start: "Free lesson started", free_lesson_complete: "Free lesson completed", register: "Account registered", purchase: "Enrolment purchased", order: "Order credited",
+};
+const steps = f ? [
+  ["Referral visits", f.clicks], ["Free lesson started", f.lessonStarts], ["Free lesson completed", f.lessonCompletions], ["Registrations", f.registrations], ["Purchases", f.purchases],
+] as [string, number][] : [];
+const max = Math.max(1, ...steps.map((x) => x[1]));
+const seatTotals = pools.reduce((acc, p) => ({ seats: acc.seats + p.seats, used: acc.used + p.usage.claimed }), { seats: 0, used: 0 });
+---
+<OrgShell org={org} role={role} current="" title="Overview" isSiteAdmin={user.role === "admin"}>
+  {reports && f && (
+    <section class="og-sec" aria-labelledby="perf-h">
+      <div class="og-sec-h">
+        <h2 id="perf-h">Referral performance</h2>
+        <nav class="row small" aria-label="Period" style="gap:.25rem">
+          {DAYS.map((d) => <a class={`btn btn-sm ${d === days ? "btn-outline" : "btn-ghost"}`} href={`?days=${d}`} aria-current={d === days ? "true" : undefined}>{d === 365 ? "12 months" : `${d} days`}</a>)}
+        </nav>
+      </div>
+      <div class="og-figs" data-testid="org-figures">
+        <div><div class="v" data-testid="fig-clicks">{f.clicks}</div><div class="l">Referral visits</div><div class="s">{f.uniqueVisitors} unique</div></div>
+        <div><div class="v">{f.registrations}</div><div class="l">Registrations</div></div>
+        <div><div class="v">{f.purchases}</div><div class="l">Purchases</div><div class="s">{f.rates.clickToPurchase}% of visits</div></div>
+        <div><div class="v">{money(f.grossPence)}</div><div class="l">Referred revenue</div><div class="s">{money(f.netPence)} net of VAT</div></div>
+        {commission && <div><div class="v">{money(f.commissionPence)}</div><div class="l">Commission earned</div></div>}
+      </div>
+      <h3 class="sr-only">Funnel</h3>
+      <ol class="og-funnel" style="margin-top:1.25rem" aria-label="Referral funnel">
+        {steps.map(([label, n]) => (
+          <li><span>{label}</span><span class="og-bar" aria-hidden="true"><span style={`width:${(n / max) * 100}%`}></span></span><span class="n">{n}</span></li>
+        ))}
+      </ol>
+      <p class="og-note" style="margin-top:.75rem">Counts of referred visitors only: the Academy never shares who they are. Visits are counted without cookies; later steps are credited when the visitor accepted analytics cookies, registered from your link, used your code or was signed in.</p>
+    </section>
+  )}
+
+  <div class="og-grid2">
+    {commission && bal && (
+      <section class="og-sec og-card" aria-labelledby="bal-h">
+        <h2 id="bal-h" style="font-size:1.3rem">Commission balances</h2>
+        <dl class="gr-facts" style="margin:.5rem 0 1rem">
+          <dt>Pending (holding period)</dt><dd>{money(bal.pending)}</dd>
+          <dt>Approved</dt><dd>{money(bal.approved)}</dd>
+          <dt>In a payout</dt><dd>{money(bal.payable)}</dd>
+          <dt>Paid to date</dt><dd>{money(bal.paid)}</dd>
+        </dl>
+        <a class="btn btn-outline btn-sm" href={`/partner/${org.id}/commissions`}>Statement and payouts</a>
+      </section>
+    )}
+    {groups && prog && (
+      <section class="og-sec og-card" aria-labelledby="grp-h">
+        <h2 id="grp-h" style="font-size:1.3rem">Group enrolments</h2>
+        {pools.length === 0 ? <p class="small muted">No group licences yet. Group licences are arranged with the Academy under an agreement.</p> : (
+          <dl class="gr-facts" style="margin:.5rem 0 1rem">
+            <dt>Places claimed</dt><dd>{seatTotals.used} of {seatTotals.seats}</dd>
+            <dt>Invitations pending</dt><dd>{prog.invited}</dd>
+            <dt>Started learning</dt><dd>{prog.started}</dd>
+            <dt>Certified</dt><dd>{prog.certified}</dd>
+          </dl>
+        )}
+        <a class="btn btn-outline btn-sm" href={`/partner/${org.id}/groups`}>Manage group enrolments</a>
+      </section>
+    )}
+  </div>
+
+  {reports && (
+    <section class="og-sec" aria-labelledby="camp-h">
+      <div class="og-sec-h"><h2 id="camp-h">Campaigns</h2>{can(role, "links") && <a class="small" href={`/partner/${org.id}/links`}>Create a tracked link</a>}</div>
+      {campaigns.length === 0 ? <p class="og-empty">No referral visits in this period yet.</p> : (
+        <div class="og-table-wrap">
+          <table class="og-table">
+            <thead><tr><th scope="col">Campaign</th><th scope="col" class="num">Visits</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th><th scope="col" class="num">Revenue</th>{commission && <th scope="col" class="num">Commission</th>}</tr></thead>
+            <tbody>
+              {campaigns.map((c) => (
+                <tr><td>{c.campaign}</td><td class="num">{c.clicks}</td><td class="num">{c.lessonStarts}</td><td class="num">{c.registrations}</td><td class="num">{c.purchases}</td><td class="num">{c.conversion}%</td><td class="num">{money(c.grossPence)}</td>{commission && <td class="num">{money(c.commissionPence)}</td>}</tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )}
+
+  {reports && (
+    <section class="og-sec" aria-labelledby="act-h">
+      <h2 id="act-h">Recent activity</h2>
+      {activity.length === 0 ? <p class="og-empty">Nothing yet. Share your <a href={`/partner/${org.id}/page`}>co-branded page</a> or a tracked link to get started.</p> : (
+        <div class="og-table-wrap">
+          <table class="og-table">
+            <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Campaign</th><th scope="col">Product</th></tr></thead>
+            <tbody>{activity.map((x) => <tr><td class="nowrap">{fmtDateTime(x.at)}</td><td>{LABEL[x.kind] ?? x.kind}</td><td>{x.campaign ?? "—"}</td><td>{x.product ?? "—"}</td></tr>)}</tbody>
+          </table>
+        </div>
+      )}
+    </section>
+  )}
+
+  {!reports && !groups && <p class="og-empty">Your role does not include reports. Ask an owner or administrator if you need access.</p>}
+</OrgShell>

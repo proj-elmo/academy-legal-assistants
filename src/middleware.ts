@@ -8,7 +8,7 @@ import { londonDay } from "~/lib/server/time";
 import { REF_COOKIE, recordReferral } from "~/lib/server/referrals";
 
 const STATIC = /^\/(_astro|_image|fonts|brand|favicon|robots\.txt|sitemap|og\/)/;
-const PRIVATE_PREFIXES = ["/affiliate", "/partner/", "/r/", "/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/mine", "/first-day/results"];
+const PRIVATE_PREFIXES = ["/affiliate", "/partner/", "/r/", "/group/", "/redeem", "/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/mine", "/first-day/results"];
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",

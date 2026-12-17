@@ -1,0 +1,35 @@
+---
+/** Shared header and section navigation for an organisation's dashboard pages. */
+import App from "~/layouts/App.astro";
+import "~/styles/partner.css";
+import { can, type PartnerRole, type PartnerRow } from "~/lib/server/partners";
+import { ORG_TABS, ROLE_LABELS } from "./access";
+
+interface Props { org: PartnerRow; role: PartnerRole; current: string; title: string; isSiteAdmin?: boolean }
+const { org, role, current, title, isSiteAdmin = false } = Astro.props;
+const tabs = ORG_TABS.filter((t) => can(role, t.perm));
+const statusTag: Record<string, string> = { active: "tag-ok", pending: "tag-gold", suspended: "tag-bad", closed: "tag-muted", rejected: "tag-muted", unverified: "tag-muted" };
+---
+<App title={`${title} · ${org.name}`} wide>
+  <header class="og-head">
+    <div>
+      <p class="eyebrow">Organisation partner</p>
+      <h1>{org.name}</h1>
+      <div class="og-meta">
+        <span><span class={`tag ${statusTag[org.status] ?? "tag-muted"}`}>{org.status[0].toUpperCase() + org.status.slice(1)}</span></span>
+        <span>Your role: <strong>{isSiteAdmin ? "Site administrator" : ROLE_LABELS[role]}</strong></span>
+        <span>Referral code: <strong class="og-code" data-testid="org-code">{org.code}</strong></span>
+      </div>
+    </div>
+    <a class="btn btn-ghost btn-sm" href="/partner">All organisations</a>
+  </header>
+  {org.status === "suspended" && <div class="notice notice-bad" role="status">This account is suspended{org.status_reason ? `: ${org.status_reason}` : ""}. Referral links do not record new referrals and changes are paused. Contact the Academy if you have questions.</div>}
+  {org.status === "pending" && <div class="notice notice-warn" role="status">This account is awaiting activation. It becomes active when the invited owner accepts their invitation.</div>}
+  <nav class="og-tabs" aria-label="Organisation dashboard">
+    {tabs.map((t) => {
+      const href = `/partner/${org.id}${t.href ? "/" + t.href : ""}`;
+      return <a href={href} aria-current={t.href === current ? "page" : undefined}>{t.label}</a>;
+    })}
+  </nav>
+  <slot />
+</App>

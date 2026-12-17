@@ -1,0 +1,75 @@
+---
+/** The signed-in person's organisation partner accounts (and a link to their affiliate dashboard, if any). */
+import App from "~/layouts/App.astro";
+import "~/styles/partner.css";
+import { pageUser } from "~/lib/web/http";
+import { membershipsFor } from "~/lib/server/partners";
+import { ROLE_LABELS } from "~/components/partner/access";
+import { seatsForUser } from "~/lib/server/groups";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const all = await membershipsFor(u.id);
+const orgs = all.filter((m) => m.kind === "organisation");
+const affiliate = all.find((m) => m.kind === "affiliate");
+const seats = await seatsForUser(u.id);
+const statusTag: Record<string, string> = { active: "tag-ok", pending: "tag-gold", suspended: "tag-bad" };
+---
+<App title="Partner accounts" wide>
+  <header class="og-head">
+    <div>
+      <p class="eyebrow">Partnerships</p>
+      <h1>Your partner accounts</h1>
+    </div>
+  </header>
+
+  {orgs.length === 0 ? (
+    <div class="og-empty" data-testid="no-orgs">
+      <p style="margin:0 0 .5rem">You are not a member of any organisation partner account.</p>
+      <p class="small" style="margin:0">Organisation accounts are set up by the Academy. If a colleague has invited you, use the link in their invitation email. Organisations interested in working with the Academy can <a href="/partnerships">read about partnerships</a>.</p>
+    </div>
+  ) : (
+    <ul class="og-orgs" data-testid="org-list">
+      {orgs.map((o) => (
+        <li>
+          <div>
+            <h2><a href={`/partner/${o.id}`}>{o.name}</a></h2>
+            <p class="small muted">{ROLE_LABELS[o.role]} · <span class={`tag ${statusTag[o.status] ?? "tag-muted"}`}>{o.status}</span></p>
+          </div>
+          <a class="btn btn-outline btn-sm" href={`/partner/${o.id}`}>Open dashboard</a>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {affiliate && (
+    <section class="og-sec" style="margin-top:2.5rem">
+      <h2>Affiliate account</h2>
+      <p>You also have a personal affiliate account ({affiliate.code}). It is separate from any organisation.</p>
+      <a class="btn btn-outline btn-sm" href="/affiliate">Open the affiliate dashboard</a>
+    </section>
+  )}
+
+  {seats.length > 0 && (
+    <section class="og-sec" style="margin-top:2.5rem" aria-labelledby="my-seats-h">
+      <h2 id="my-seats-h">Your group places</h2>
+      <p class="og-note">Places on the programme arranged by an organisation. You control whether your individual progress is shared; the organisation always sees anonymous totals.</p>
+      <ul class="og-orgs">
+        {seats.map((s) => (
+          <li>
+            <div>
+              <h3 style="margin:0 0 .2rem;font-size:1.15rem">{s.org}</h3>
+              <p class="small muted">{s.share_consent_at ? "You share your course progress and certification status with this organisation." : s.share_progress ? "You do not share individual progress with this organisation." : "This organisation sees anonymous totals only."}</p>
+            </div>
+            {s.share_consent_at ? (
+              <form method="post" action="/api/partner/consent">
+                <input type="hidden" name="seat" value={s.id} />
+                <button class="btn btn-outline btn-sm" type="submit">Stop sharing my progress</button>
+              </form>
+            ) : null}
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+</App>

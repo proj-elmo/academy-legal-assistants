@@ -1,0 +1,207 @@
+---
+/**
+ * Group enrolments: the organisation's licence pools, seat invitations, access codes and progress.
+ * Progress is aggregate; individual rows appear only for learners who chose to share them.
+ */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import { orgAccess } from "~/components/partner/access";
+import { formatCode, poolCodes, poolProgress, poolSeats, poolsWithUsage, SEAT_INVITE_DAYS } from "~/lib/server/groups";
+import { PRODUCT_NAMES } from "~/lib/server/payments";
+import { fmtDate, fmtShort } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "groups");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const pools = await poolsWithUsage(org.id);
+const details = await Promise.all(pools.map(async (p) => ({ pool: p, seats: await poolSeats(p.id), codes: await poolCodes(p.id), progress: await poolProgress(p.id) })));
+const now = Date.now();
+const active = org.status === "active";
+const pct = (n: number, d: number) => (d ? Math.round((n / d) * 100) : 0);
+const seatTag: Record<string, string> = { invited: "tag-gold", claimed: "tag-ok", revoked: "tag-muted" };
+const SEAT_ROWS = 300;
+---
+<OrgShell org={org} role={role} current="groups" title="Group enrolments" isSiteAdmin={user.role === "admin"}>
+  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.75rem">Group places are arranged with the Academy under an agreement. Learners claim a place by invitation or with an access code; each person can hold one place per licence. Group enrolment is optional and separate from any recruitment or employment arrangement.</p>
+
+  {details.length === 0 && (
+    <div class="og-empty" data-testid="no-pools">No group licences yet. To arrange places for your members, staff or students, contact the Academy team.</div>
+  )}
+
+  {details.map(({ pool, seats, codes, progress }) => {
+    const u = pool.usage;
+    const expired = !!pool.expires_at && pool.expires_at < now;
+    const usable = pool.status === "active" && !expired && active;
+    const dmax = Math.max(1, ...progress.modulesDistribution);
+    return (
+      <section class="og-pool" aria-labelledby={`pool-${pool.id}`} data-testid="pool">
+        <div class="og-pool-h">
+          <h2 id={`pool-${pool.id}`} style="font-size:1.55rem;margin:0">{PRODUCT_NAMES[pool.product]} · {pool.seats} places</h2>
+          <p class="small muted" style="margin:0">
+            {pool.agreement_ref && <>Agreement {pool.agreement_ref} · </>}
+            {pool.expires_at ? `${expired ? "Expired" : "Available until"} ${fmtDate(pool.expires_at)}` : "No expiry date"}
+            {" · "}<span class={`tag ${pool.status === "active" && !expired ? "tag-ok" : "tag-muted"}`}>{expired ? "expired" : pool.status}</span>
+          </p>
+        </div>
+        <div class="og-cap" role="img" aria-label={`${u.claimed} claimed, ${u.invited} invited, ${u.reservedByCodes} reserved by codes, ${u.available} available of ${u.seats}`}>
+          <span class="c" style={`width:${pct(u.claimed + u.revokedAfterClaim, u.seats)}%`}></span>
+          <span class="i" style={`width:${pct(u.invited, u.seats)}%`}></span>
+          <span class="r" style={`width:${pct(u.reservedByCodes, u.seats)}%`}></span>
+        </div>
+        <div class="og-legend" data-testid="pool-usage">
+          <span><i style="background:var(--green-700)"></i>{u.claimed + u.revokedAfterClaim} claimed</span>
+          <span><i style="background:var(--gold-500)"></i>{u.invited} invited</span>
+          <span><i style="background:repeating-linear-gradient(135deg,var(--gold-500) 0 3px,var(--gold-100) 3px 6px)"></i>{u.reservedByCodes} reserved by codes</span>
+          <span><i style="background:var(--green-100)"></i><strong data-testid="available">{u.available}</strong> available</span>
+        </div>
+
+        <h3 style="margin-top:1.75rem">Progress</h3>
+        <div class="og-figs" data-testid="progress">
+          <div><div class="v" data-testid="prog-enrolled">{progress.enrolled}</div><div class="l">Enrolled</div></div>
+          <div><div class="v">{progress.started}</div><div class="l">Started learning</div><div class="s">{pct(progress.started, progress.enrolled)}%</div></div>
+          <div><div class="v">{progress.modulesDistribution.at(-1)}</div><div class="l">Completed every module</div></div>
+          <div><div class="v" data-testid="prog-certified">{progress.certified}</div><div class="l">Certified</div><div class="s">{pct(progress.certified, progress.enrolled)}%</div></div>
+          <div><div class="v">{progress.cpdParticipants}</div><div class="l">Taking part in CPD</div></div>
+        </div>
+        {progress.enrolled > 0 && (
+          <figure style="margin:1.25rem 0 0;max-width:40rem">
+            <figcaption class="small muted" style="margin-bottom:.25rem">Learners by modules completed (of {progress.totalModules})</figcaption>
+            <div class="og-dist" aria-hidden="true">
+              {progress.modulesDistribution.map((n) => <div><span>{n || ""}</span><b style={`height:${(n / dmax) * 100}%`}></b></div>)}
+            </div>
+            <div class="og-dist-x" aria-hidden="true">{progress.modulesDistribution.map((_, i) => <span>{i}</span>)}</div>
+            <table class="sr-only"><caption>Learners by modules completed</caption><tr><th scope="col">Modules completed</th><th scope="col">Learners</th></tr>{progress.modulesDistribution.map((n, i) => <tr><td>{i}</td><td>{n}</td></tr>)}</table>
+          </figure>
+        )}
+
+        <h3 style="margin-top:1.75rem">Individual progress</h3>
+        {!pool.share_progress ? (
+          <p class="og-note">This licence reports totals only. Individual reporting can be added to the agreement; learners would then be asked for their consent.</p>
+        ) : progress.learners.length === 0 ? (
+          <p class="og-empty" data-testid="no-learner-rows">No learner has chosen to share individual progress yet. Learners decide when they claim their place, and can stop sharing at any time. {progress.enrolled > 0 && `${progress.enrolled - progress.consented} enrolled learner${progress.enrolled - progress.consented === 1 ? " has" : "s have"} not shared.`}</p>
+        ) : (
+          <>
+            <p class="og-note">{progress.consented} of {progress.enrolled} enrolled learners share their course progress and certification status with {org.name}. Do not use this information for any purpose the learners have not been told about.</p>
+            <div class="og-table-wrap">
+              <table class="og-table" data-testid="learner-rows">
+                <thead><tr><th scope="col">Learner</th><th scope="col" class="num">Lessons</th><th scope="col" class="num">Modules</th><th scope="col">Last active</th><th scope="col">Certified</th><th scope="col" class="num">CPD units</th></tr></thead>
+                <tbody>
+                  {progress.learners.map((l) => (
+                    <tr>
+                      <td><div style="font-weight:600;color:var(--green-900)">{l.name}</div>{l.invitedEmail && <div class="small muted">{l.invitedEmail}</div>}</td>
+                      <td class="num">{l.lessonsCompleted} / {progress.totalLessons}</td>
+                      <td class="num">{l.modulesCompleted} / {progress.totalModules}</td>
+                      <td>{fmtShort(l.lastActive)}</td>
+                      <td>{l.certifiedAt ? <span class="tag tag-ok">{fmtShort(l.certifiedAt)}</span> : "Not yet"}</td>
+                      <td class="num">{l.cpdUnits}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+
+        {usable && (
+          <div class="og-grid2" style="margin-top:2rem">
+            <div class="og-card">
+              <h3>Invite people</h3>
+              <form class="og-form" method="post" action="/api/partner/seats" enctype="multipart/form-data" data-testid="seat-invite-form">
+                <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="pool" value={pool.id} /><input type="hidden" name="action" value="invite" />
+                <div class="field">
+                  <label for={`em-${pool.id}`}>Email addresses</label>
+                  <textarea id={`em-${pool.id}`} name="emails" rows="5" placeholder="One per line, or separated by commas" aria-describedby={`emh-${pool.id}`}></textarea>
+                  <p class="hint" id={`emh-${pool.id}`}>Each person receives a personal link to claim a place, valid for {SEAT_INVITE_DAYS} days. Inviting someone again sends a fresh link.</p>
+                </div>
+                <div class="field">
+                  <label for={`csv-${pool.id}`}>Or upload a CSV file</label>
+                  <input id={`csv-${pool.id}`} name="csv" type="file" accept=".csv,text/csv,text/plain" />
+                  <p class="hint">Any column containing email addresses is read; other columns are ignored and not stored.</p>
+                </div>
+                <button class="btn" type="submit">Send invitations</button>
+              </form>
+            </div>
+            <div class="og-card">
+              <h3>Create an access code</h3>
+              <form class="og-form" method="post" action="/api/partner/codes" data-testid="code-form">
+                <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="pool" value={pool.id} /><input type="hidden" name="action" value="create" />
+                <div class="field">
+                  <label for={`uses-${pool.id}`}>Number of people</label>
+                  <input id={`uses-${pool.id}`} name="uses" type="number" min="1" max={Math.max(1, u.available)} value={Math.min(10, Math.max(1, u.available))} required />
+                  <p class="hint">Reserves places from this licence until the code is used up, expires or is switched off.</p>
+                </div>
+                <div class="field">
+                  <label for={`exp-${pool.id}`}>Expires <span class="muted small">(optional)</span></label>
+                  <input id={`exp-${pool.id}`} name="expires" type="date" min={new Date(now + 86_400_000).toISOString().slice(0, 10)} max={pool.expires_at ? new Date(pool.expires_at).toISOString().slice(0, 10) : undefined} />
+                </div>
+                <button class="btn btn-outline" type="submit" disabled={u.available < 1}>Generate code</button>
+                <p class="hint" style="margin:0">Share the code with the redeem page: <strong>/redeem</strong>.</p>
+              </form>
+            </div>
+          </div>
+        )}
+
+        <h3 style="margin-top:2rem">Access codes</h3>
+        {codes.length === 0 ? <p class="og-empty">No access codes for this licence.</p> : (
+          <div class="og-table-wrap">
+            <table class="og-table" data-testid="codes-table">
+              <thead><tr><th scope="col">Code</th><th scope="col" class="num">Used</th><th scope="col">Expires</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {codes.map((c) => {
+                  const live = !!c.active && c.uses < c.max_uses && (!c.expires_at || c.expires_at > now);
+                  return (
+                    <tr>
+                      <td><div class="og-url"><label class="sr-only" for={`c-${c.code}`}>Access code</label><input id={`c-${c.code}`} type="text" readonly value={formatCode(c.code)} style="max-width:10rem;font-weight:600;letter-spacing:.08em" data-testid="code-value" /><button class="btn btn-ghost btn-sm" type="button" data-copy={`c-${c.code}`}>Copy</button></div></td>
+                      <td class="num">{c.uses} / {c.max_uses}</td>
+                      <td>{c.expires_at ? fmtShort(c.expires_at) : "—"}</td>
+                      <td><span class={`tag ${live ? "tag-ok" : "tag-muted"}`}>{live ? "Live" : !c.active ? "Switched off" : c.uses >= c.max_uses ? "Used up" : "Expired"}</span></td>
+                      <td class="actions">
+                        {live && active && (
+                          <form method="post" action="/api/partner/codes">
+                            <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="pool" value={pool.id} /><input type="hidden" name="action" value="deactivate" /><input type="hidden" name="code" value={c.code} />
+                            <button class="btn btn-ghost btn-sm" type="submit">Switch off</button>
+                          </form>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        )}
+
+        <h3 style="margin-top:2rem">Places</h3>
+        {seats.length === 0 ? <p class="og-empty">No places taken yet.</p> : (
+          <>
+            <div class="og-table-wrap">
+              <table class="og-table" data-testid="seats-table">
+                <thead><tr><th scope="col">Invited address</th><th scope="col">Status</th><th scope="col">Invited</th><th scope="col">Claimed</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+                <tbody>
+                  {seats.slice(0, SEAT_ROWS).map((s) => (
+                    <tr>
+                      <td>{s.via_code ? <span class="muted">Access code redemption</span> : s.email}</td>
+                      <td><span class={`tag ${seatTag[s.status]}`}>{s.status === "revoked" && s.claimed_at ? "removed from group" : s.status === "revoked" ? "withdrawn" : s.status}</span></td>
+                      <td>{s.via_code ? "—" : fmtShort(s.invited_at)}</td>
+                      <td>{fmtShort(s.claimed_at)}</td>
+                      <td class="actions">
+                        {s.status !== "revoked" && active && (
+                          <form method="post" action="/api/partner/seats" data-confirm={s.status === "invited" ? "Withdraw this invitation? The place returns to the licence." : "Remove this learner from the group? They keep the enrolment already granted, the place is not returned, and you will no longer see their progress."}>
+                            <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="pool" value={pool.id} /><input type="hidden" name="action" value="revoke" /><input type="hidden" name="seat" value={s.id} />
+                            <button class="btn btn-ghost btn-sm" type="submit">{s.status === "invited" ? "Withdraw" : "Remove"}</button>
+                          </form>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            {seats.length > SEAT_ROWS && <p class="og-note">Showing the latest {SEAT_ROWS} of {seats.length} places.</p>}
+          </>
+        )}
+        <p class="og-note" style="margin-top:.6rem">Withdrawing an unclaimed invitation returns the place. Removing a learner who has claimed a place ends group reporting for them; they keep the enrolment already granted.</p>
+      </section>
+    );
+  })}
+  <script>import "~/scripts/partner/copy";</script>
+</OrgShell>

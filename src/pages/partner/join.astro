@@ -1,0 +1,32 @@
+---
+/** Accept an organisation team invitation. The invitation email signs the person in and lands here. */
+import App from "~/layouts/App.astro";
+import "~/styles/partner.css";
+import { flash, pageUser } from "~/lib/web/http";
+import { acceptInvite, getPartner } from "~/lib/server/partners";
+
+const u = pageUser(Astro);
+if (u instanceof Response) return u;
+const i = String(Astro.url.searchParams.get("i") ?? "");
+const t = String(Astro.url.searchParams.get("t") ?? "");
+let error = "This invitation link is incomplete. Open the link from the invitation email again.";
+if (/^inv_[\w-]{6,40}$/.test(i) && t.length >= 16 && t.length <= 80) {
+  const r = await acceptInvite(i, t, u);
+  if (r.ok) {
+    const p = await getPartner(r.partnerId);
+    flash(Astro, `Welcome to ${p?.name ?? "the organisation"}'s partner account.`, "ok");
+    return Astro.redirect(`/partner/${r.partnerId}`);
+  }
+  error = r.error;
+}
+Astro.response.status = 400;
+---
+<App title="Partner invitation">
+  <div class="gr-card" style="margin-top:1rem">
+    <p class="eyebrow">Partner invitation</p>
+    <h1>We could not accept this invitation</h1>
+    <div class="notice notice-bad" role="alert" data-testid="join-error">{error}</div>
+    <p class="small muted">You are signed in as {u.email}. Invitations expire after 14 days and work once. Ask an owner or administrator of the organisation to send a new invitation if needed.</p>
+    <a class="btn btn-outline" href="/partner">Your partner accounts</a>
+  </div>
+</App>

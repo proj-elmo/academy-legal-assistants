@@ -1,0 +1,84 @@
+---
+/** Commission ledger, balances, payouts and the CSV statement. No learner identity is shown. */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import { orgAccess } from "~/components/partner/access";
+import { partnerBalances, statement } from "~/lib/server/commissions";
+import { effectiveTerms } from "~/lib/server/partners";
+import { all } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { nextPayoutDate } from "~/lib/engine/commission";
+import { PRODUCT_NAMES, type Product } from "~/lib/server/payments";
+import { fmtDate, fmtMoney, fmtShort } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "commission");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const s = await getSettings();
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const [bal, rows, payouts, terms] = await Promise.all([
+  partnerBalances(org.id),
+  statement(org.id),
+  all<{ id: string; period: string; amount_pence: number; status: string; reference: string | null; paid_at: number | null; created_at: number }>(
+    "SELECT id, period, amount_pence, status, reference, paid_at, created_at FROM payouts WHERE partner_id = ? AND status != 'cancelled' ORDER BY created_at DESC LIMIT 50", org.id,
+  ),
+  effectiveTerms(org),
+]);
+const shown = rows.slice(0, 200);
+const ENTRY: Record<string, string> = { accrual: "Commission", refund: "Refund adjustment", chargeback: "Chargeback adjustment", manual: "Manual adjustment" };
+const STATUS_TAG: Record<string, string> = { pending: "tag-gold", approved: "tag-ok", payable: "tag-ok", paid: "tag-outline", reversed: "tag-muted", disputed: "tag-bad" };
+const productName = (p: string | null) => (p && p in PRODUCT_NAMES ? PRODUCT_NAMES[p as Product] : p === "membership" ? "Membership" : p ?? "—");
+---
+<OrgShell org={org} role={role} current="commissions" title="Commission" isSiteAdmin={user.role === "admin"}>
+  <section class="og-sec" aria-labelledby="bal-h">
+    <div class="og-sec-h">
+      <h2 id="bal-h">Balances</h2>
+      <a class="btn btn-outline btn-sm" href={`/partner/${org.id}/statement.csv`} download data-testid="csv-link">Download statement (CSV)</a>
+    </div>
+    <div class="og-figs">
+      <div><div class="v">{money(bal.pending)}</div><div class="l">Pending</div><div class="s">{terms.holdDays}-day holding period</div></div>
+      <div><div class="v">{money(bal.approved)}</div><div class="l">Approved</div><div class="s">Payout from {money(terms.payoutThresholdPence)}</div></div>
+      <div><div class="v">{money(bal.payable)}</div><div class="l">In a payout</div></div>
+      <div><div class="v">{money(bal.paid)}</div><div class="l">Paid to date</div></div>
+      {bal.disputed !== 0 && <div><div class="v">{money(bal.disputed)}</div><div class="l">Held (disputed)</div></div>}
+    </div>
+    <p class="og-note" style="margin-top:.75rem">Commission is calculated on payments actually collected, net of VAT, and approved after the holding period. Refunds and chargebacks appear as negative adjustments. Payouts are prepared {terms.payoutSchedule}; the next preparation date is {fmtDate(nextPayoutDate(Date.now(), s.affiliates.payoutDay))}.{!org.payout_details_json && " Payout details have not been added yet: an owner can arrange this with the Academy."}</p>
+  </section>
+
+  <section class="og-sec" aria-labelledby="payouts-h">
+    <h2 id="payouts-h">Payouts</h2>
+    {payouts.length === 0 ? <p class="og-empty">No payouts yet.</p> : (
+      <div class="og-table-wrap">
+        <table class="og-table">
+          <thead><tr><th scope="col">Period</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Reference</th><th scope="col">Paid</th></tr></thead>
+          <tbody>{payouts.map((p) => <tr><td>{p.period}</td><td class="num">{money(p.amount_pence)}</td><td><span class={`tag ${p.status === "paid" ? "tag-ok" : "tag-gold"}`}>{p.status}</span></td><td>{p.reference ?? "—"}</td><td>{fmtShort(p.paid_at)}</td></tr>)}</tbody>
+        </table>
+      </div>
+    )}
+  </section>
+
+  <section class="og-sec" aria-labelledby="ledger-h">
+    <div class="og-sec-h"><h2 id="ledger-h">Ledger</h2><p class="small muted">{rows.length} {rows.length === 1 ? "entry" : "entries"}</p></div>
+    {rows.length === 0 ? <p class="og-empty" data-testid="empty-ledger">No commission yet. Entries appear here when a referred learner's payment is collected.</p> : (
+      <div class="og-table-wrap">
+        <table class="og-table" data-testid="ledger">
+          <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Product</th><th scope="col">Campaign</th><th scope="col" class="num">Net revenue</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Commission</th><th scope="col">Status</th></tr></thead>
+          <tbody>
+            {shown.map((r) => (
+              <tr>
+                <td>{fmtShort(r.occurred_at)}</td>
+                <td>{ENTRY[r.entry_type] ?? r.entry_type}{r.note && r.entry_type !== "accrual" ? <div class="small muted">{r.note}</div> : null}</td>
+                <td>{productName(r.product)}</td>
+                <td>{r.campaign ?? "—"}</td>
+                <td class="num">{money(r.net_pence)}</td>
+                <td class="num">{r.rate_bps ? `${(r.rate_bps / 100).toFixed(r.rate_bps % 100 ? 1 : 0)}%` : "—"}</td>
+                <td class="num">{money(r.amount_pence)}</td>
+                <td><span class={`tag ${STATUS_TAG[r.status] ?? "tag-muted"}`}>{r.status}</span>{r.status === "pending" && <div class="small muted">from {fmtShort(r.eligible_at)}</div>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+    {rows.length > shown.length && <p class="og-note">Showing the latest {shown.length} entries. The CSV statement contains all of them.</p>}
+  </section>
+</OrgShell>

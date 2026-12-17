@@ -1,0 +1,103 @@
+---
+/** Referral links and campaigns for an organisation. */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import { orgAccess } from "~/components/partner/access";
+import { all } from "~/lib/server/db";
+import { appUrl } from "~/lib/server/env";
+import { referralUrl } from "~/lib/server/referrals";
+import { REFERRAL_DESTINATIONS } from "~/lib/engine/commission";
+import { fmtShort } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "links");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const origin = new URL(appUrl("/")).origin;
+const showArchived = Astro.url.searchParams.get("archived") === "1";
+const links = await all<{ id: string; destination: string; campaign: string | null; label: string | null; archived: number; created_at: number; clicks: number }>(
+  `SELECT l.*, (SELECT COUNT(*) FROM referral_clicks k WHERE k.link_id = l.id AND k.suspicious = 0) AS clicks
+   FROM referral_links l WHERE l.partner_id = ? ${showArchived ? "" : "AND l.archived = 0"} ORDER BY l.archived, l.created_at DESC`, org.id,
+);
+const pages = await all<{ slug: string; status: string }>("SELECT slug, status FROM partner_pages WHERE partner_id = ? AND status = 'published' ORDER BY created_at", org.id);
+const destinations = [...pages.map((p) => ({ path: `/partners/${p.slug}`, label: `Your co-branded page (/partners/${p.slug})` })), ...REFERRAL_DESTINATIONS];
+const label = (path: string) => destinations.find((d) => d.path === path)?.label ?? path;
+const generic = referralUrl(origin, org.code, "/", null);
+const active = org.status === "active";
+---
+<OrgShell org={org} role={role} current="links" title="Links & campaigns" isSiteAdmin={user.role === "admin"}>
+  <section class="og-sec" aria-labelledby="quick-h">
+    <h2 id="quick-h">Your referral code</h2>
+    <p class="og-note">Add <strong>?ref={org.code}</strong> to any Academy page, or use a tracked link below to see which campaign performs best. Links never carry personal data.</p>
+    <div class="og-url" style="max-width:44rem">
+      <label class="sr-only" for="generic-link">General referral link</label>
+      <input id="generic-link" type="text" readonly value={generic} data-copy-src />
+      <button class="btn btn-outline btn-sm" type="button" data-copy="generic-link">Copy</button>
+    </div>
+  </section>
+
+  {active && (
+    <section class="og-sec og-card" aria-labelledby="new-h">
+      <h2 id="new-h" style="font-size:1.3rem">Create a tracked link</h2>
+      <form class="og-inline" method="post" action="/api/partner/links" data-testid="link-form">
+        <input type="hidden" name="partner" value={org.id} />
+        <input type="hidden" name="action" value="create" />
+        <div class="field">
+          <label for="l-dest">Destination</label>
+          <select id="l-dest" name="destination" required>
+            {destinations.map((d) => <option value={d.path}>{d.label}</option>)}
+          </select>
+        </div>
+        <div class="field">
+          <label for="l-camp">Campaign</label>
+          <input id="l-camp" name="campaign" type="text" maxlength="40" placeholder="e.g. spring-newsletter" pattern="[A-Za-z0-9 _-]{1,40}" />
+        </div>
+        <div class="field">
+          <label for="l-label">Label <span class="muted small">(optional)</span></label>
+          <input id="l-label" name="label" type="text" maxlength="60" placeholder="Where you will use it" />
+        </div>
+        <button class="btn" type="submit">Create link</button>
+      </form>
+      <p class="hint">Campaign names use lowercase letters, numbers and dashes. They appear in your reports.</p>
+    </section>
+  )}
+
+  <section class="og-sec" aria-labelledby="links-h">
+    <div class="og-sec-h">
+      <h2 id="links-h">Tracked links</h2>
+      <a class="small" href={showArchived ? "?" : "?archived=1"}>{showArchived ? "Hide archived" : "Show archived"}</a>
+    </div>
+    {links.length === 0 ? <p class="og-empty">No tracked links yet.</p> : (
+      <div class="og-table-wrap">
+        <table class="og-table" data-testid="links-table">
+          <thead><tr><th scope="col">Link</th><th scope="col">Destination</th><th scope="col">Campaign</th><th scope="col" class="num">Visits</th><th scope="col">Created</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {links.map((l) => {
+              const url = referralUrl(origin, org.code, l.destination, l.campaign, l.id);
+              return (
+                <tr>
+                  <td style="min-width:16rem">
+                    {l.label && <div style="font-weight:600;color:var(--green-900)">{l.label}</div>}
+                    <div class="og-url"><label class="sr-only" for={`u-${l.id}`}>Link URL</label><input id={`u-${l.id}`} type="text" readonly value={url} /><button class="btn btn-ghost btn-sm" type="button" data-copy={`u-${l.id}`}>Copy</button></div>
+                  </td>
+                  <td>{label(l.destination)}</td>
+                  <td>{l.campaign ?? "—"}</td>
+                  <td class="num">{l.clicks}</td>
+                  <td>{fmtShort(l.created_at)}{l.archived ? <> <span class="tag tag-muted">Archived</span></> : null}</td>
+                  <td class="actions">
+                    {active && (
+                      <form method="post" action="/api/partner/links">
+                        <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="id" value={l.id} />
+                        <input type="hidden" name="action" value={l.archived ? "restore" : "archive"} />
+                        <button class="btn btn-ghost btn-sm" type="submit">{l.archived ? "Restore" : "Archive"}</button>
+                      </form>
+                    )}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+  <script>import "~/scripts/partner/copy";</script>
+</OrgShell>

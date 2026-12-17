@@ -22,8 +22,8 @@ if (Astro.request.method === "POST") {
   // Attach a referral held in this browser (with consent) to the account, and note the registration.
   await claimReferral(Astro.cookies, r.userId, r.created);
   const dest = safeRedirect(r.redirect, "/dashboard");
-  // Affiliate verification and partner invitations always continue to their own page.
-  const keep = /^\/(affiliate|partner)\//.test(dest) || (claimed && dest.startsWith("/first-day"));
+  // Affiliate verification, partner invitations, group places and access codes always continue to their own page.
+  const keep = /^\/(affiliate|partner|group)\//.test(dest) || dest.startsWith("/redeem") || (claimed && dest.startsWith("/first-day"));
   return Astro.redirect(r.created && !keep ? "/dashboard?welcome=1" : dest);
 }
 ---

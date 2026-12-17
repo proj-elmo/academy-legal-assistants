@@ -1,0 +1,76 @@
+---
+/**
+ * Claim a group place from an invitation. The invitation email signs the person in and lands here;
+ * the learner confirms, choosing whether to share progress with the organisation (unticked by default).
+ */
+import Base from "~/layouts/Base.astro";
+import "~/styles/partner.css";
+import { claimSeat, seatForClaim, SEAT_INVITE_DAYS } from "~/lib/server/groups";
+import { PRODUCT_NAMES } from "~/lib/server/payments";
+import { rateLimit } from "~/lib/server/security";
+import { flash, readBody } from "~/lib/web/http";
+import { fmtDate } from "~/lib/server/time";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const user = Astro.locals.user;
+const seatId = String(Astro.url.searchParams.get("s") ?? "");
+const token = String(Astro.url.searchParams.get("t") ?? "");
+if (!user) return Astro.redirect(`/login?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`);
+const wellFormed = /^seat_[\w-]{6,40}$/.test(seatId) && token.length >= 16 && token.length <= 80;
+let error = "";
+let consent = false;
+
+if (Astro.request.method === "POST" && wellFormed) {
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  consent = b.share === "on";
+  if (!(await rateLimit(`claim:${user.id}`, 10, 3600))) error = "Too many attempts. Please wait a while and try again.";
+  else {
+    const r = await claimSeat(seatId, token, user, consent);
+    if (r.ok) {
+      flash(Astro, "Your place is confirmed. Welcome to the programme.", "ok");
+      return Astro.redirect("/dashboard?welcome=1", 303);
+    }
+    error = r.error;
+  }
+}
+const found = wellFormed ? await seatForClaim(seatId, token) : null;
+const expiresAt = found ? found.seat.invited_at + SEAT_INVITE_DAYS * 86_400_000 : 0;
+if (!error) {
+  if (!found || found.seat.status !== "invited") error = "This invitation is not valid. It may have been claimed, withdrawn or replaced by a newer email.";
+  else if (expiresAt < Date.now()) error = "This invitation has expired. Ask your organisation to send a new one.";
+  else if (found.seat.email !== user.email.toLowerCase()) error = `This invitation was sent to a different email address. You are signed in as ${user.email}.`;
+}
+if (error) Astro.response.status = 400;
+const canClaim = !!found && found.seat.status === "invited" && expiresAt >= Date.now();
+---
+<Base title="Claim your place" noindex>
+  <div class="wrap">
+    <div class="gr-card" data-testid="claim">
+      <p class="eyebrow">Group place</p>
+      <h1>{found ? `A place arranged by ${found.org.name}` : "Claim your place"}</h1>
+      {error && <div class="notice notice-bad" role="alert" data-testid="claim-error">{error}</div>}
+      {found && canClaim && (
+        <>
+          <dl class="gr-facts">
+            <dt>Programme</dt><dd>{PRODUCT_NAMES[found.pool.product]}</dd>
+            <dt>Cost to you</dt><dd>Nothing</dd>
+            <dt>Claim by</dt><dd>{fmtDate(expiresAt)}</dd>
+          </dl>
+          <form method="post" class="og-form">
+            {found.pool.share_progress ? (
+              <div class="field">
+                <label class="check"><input type="checkbox" name="share" checked={consent} data-testid="share-consent" /> <span>Share my course progress and certification status with {found.org.name}</span></label>
+                <p class="hint">Optional. If you leave this unticked, {found.org.name} sees only anonymous totals for everyone in the group. You can stop sharing at any time from your partner accounts page.</p>
+              </div>
+            ) : (
+              <p class="small muted">{found.org.name} receives anonymous totals for the group only, never your individual progress.</p>
+            )}
+            <button class="btn btn-lg" type="submit">Claim my place</button>
+          </form>
+        </>
+      )}
+      {!canClaim && <div class="btn-row"><a class="btn btn-outline" href="/dashboard">Go to your dashboard</a><a class="btn btn-ghost" href="/redeem">I have an access code</a></div>}
+      <p class="small muted" style="margin-top:1.5rem">A group place is optional and is not connected with any job, recruitment or employment decision. ALA certification is a private professional credential, not a regulated qualification.</p>
+    </div>
+  </div>
+</Base>

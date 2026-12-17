@@ -1,0 +1,69 @@
+---
+/** The organisation's co-branded page(s): status, public and preview links. Editing is done by the Academy. */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import CoBrand from "~/components/partner/CoBrand.astro";
+import { orgAccess } from "~/components/partner/access";
+import { all, parseJson } from "~/lib/server/db";
+import { appUrl } from "~/lib/server/env";
+import { pageConfig, type PartnerPageRow } from "~/lib/server/partner-pages";
+import { fmtDate, fmtShort } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "view");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const rows = await all<PartnerPageRow>("SELECT * FROM partner_pages WHERE partner_id = ? ORDER BY CASE status WHEN 'published' THEN 0 WHEN 'preview' THEN 1 WHEN 'draft' THEN 2 ELSE 3 END, updated_at DESC", org.id);
+const branded = !!org.branding_approved_at;
+const brandLogo = branded ? (parseJson<{ logo?: string }>(org.branding_json, {}).logo ?? null) : null;
+const STATUS: Record<string, [string, string]> = {
+  published: ["tag-ok", "Published"], preview: ["tag-gold", "Preview"], draft: ["tag-muted", "Draft"], archived: ["tag-muted", "Archived"],
+};
+---
+<OrgShell org={org} role={role} current="page" title="Co-branded page" isSiteAdmin={user.role === "admin"}>
+  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.5rem">Your co-branded page is prepared and published by the Academy team, who check wording, prices and branding before it goes live. To request a change, contact your Academy contact. Visits to the page are credited to your account automatically.</p>
+  <section class="og-sec og-card" aria-labelledby="brand-h">
+    <h2 id="brand-h" style="font-size:1.3rem">Branding</h2>
+    <CoBrand orgName={org.name} logo={brandLogo} size="sm" />
+    <p class="small muted" style="margin:.75rem 0 0">{branded ? `Your logo and accent colour were approved on ${fmtDate(org.branding_approved_at)}.` : "Your branding has not been approved yet, so your pages show your organisation's name in text beside the Academy's identity."}</p>
+  </section>
+
+  {rows.length === 0 ? (
+    <p class="og-empty">No co-branded page has been set up yet. Ask the Academy team if you would like one.</p>
+  ) : rows.map((r) => {
+    const c = pageConfig(r);
+    const publicUrl = appUrl(`/partners/${r.slug}`);
+    const previewUrl = r.preview_token ? appUrl(`/partners/${r.slug}?preview=${encodeURIComponent(r.preview_token)}`) : null;
+    const [tag, label] = STATUS[r.status] ?? ["tag-muted", r.status];
+    return (
+      <section class="og-sec" aria-labelledby={`pg-${r.id}`} data-testid="org-page">
+        <div class="og-sec-h">
+          <h2 id={`pg-${r.id}`}>{c.headline}</h2>
+          <span class={`tag ${tag}`}>{label}</span>
+        </div>
+        <dl class="gr-facts" style="grid-template-columns:minmax(8rem,auto) 1fr">
+          <dt>Address</dt><dd>/partners/{r.slug}</dd>
+          <dt>Campaign</dt><dd>{c.campaign ?? "—"}</dd>
+          <dt>Products shown</dt><dd>{c.products.length ? c.products.join(", ") : "—"}</dd>
+          <dt>Search engines</dt><dd>{r.status !== "published" || c.seo.noindex ? "Hidden" : "Indexed"}</dd>
+          <dt>Last updated</dt><dd>{fmtShort(r.updated_at)}{r.published_at ? ` · first published ${fmtShort(r.published_at)}` : ""}</dd>
+        </dl>
+        {r.status === "published" && (
+          <div class="og-url" style="max-width:44rem;margin-bottom:.75rem">
+            <label class="sr-only" for={`pu-${r.id}`}>Public address</label>
+            <input id={`pu-${r.id}`} type="text" readonly value={publicUrl} />
+            <button class="btn btn-ghost btn-sm" type="button" data-copy={`pu-${r.id}`}>Copy</button>
+            <a class="btn btn-outline btn-sm" href={`/partners/${r.slug}`} target="_blank" rel="noopener">Open</a>
+          </div>
+        )}
+        {r.status !== "published" && r.status !== "archived" && previewUrl && (
+          <div class="og-url" style="max-width:44rem">
+            <label class="sr-only" for={`pv-${r.id}`}>Preview link</label>
+            <input id={`pv-${r.id}`} type="text" readonly value={previewUrl} />
+            <button class="btn btn-ghost btn-sm" type="button" data-copy={`pv-${r.id}`}>Copy</button>
+            <a class="btn btn-outline btn-sm" href={`/partners/${r.slug}?preview=${encodeURIComponent(r.preview_token!)}`} target="_blank" rel="noopener">Preview</a>
+          </div>
+        )}
+      </section>
+    );
+  })}
+  <script>import "~/scripts/partner/copy";</script>
+</OrgShell>

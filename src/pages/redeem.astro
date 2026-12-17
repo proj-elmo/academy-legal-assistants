@@ -1,0 +1,97 @@
+---
+/**
+ * Redeem an organisation's access code for a group place. Signing in (or registering) is required;
+ * the code travels through sign-in via ?next. Learners choose whether to share individual progress
+ * with the organisation (unticked by default).
+ */
+import Base from "~/layouts/Base.astro";
+import "~/styles/partner.css";
+import { describeCode, formatCode, normaliseCode, redeemCode } from "~/lib/server/groups";
+import { PRODUCT_NAMES } from "~/lib/server/payments";
+import { limitByIp, rateLimit } from "~/lib/server/security";
+import { flash, readBody } from "~/lib/web/http";
+import { getMemberStatus } from "~/lib/server/status";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const user = Astro.locals.user;
+let code = normaliseCode(Astro.url.searchParams.get("code"));
+let error = "";
+let consent = false;
+
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  code = normaliseCode(b.code);
+  consent = b.share === "on";
+  if (!user) {
+    return Astro.redirect(`/login?next=${encodeURIComponent(`/redeem?code=${code}`)}`, 303);
+  }
+  if (!(await rateLimit(`redeem:${user.id}`, 10, 3600)) || !(await limitByIp(Astro.request, "redeem", 30, 3600))) {
+    error = "Too many attempts. Please wait a while and try again.";
+  } else {
+    const r = await redeemCode(code, user, consent);
+    if (r.ok) {
+      flash(Astro, `Your place arranged by ${r.org} is confirmed. Welcome to the programme.`, "ok");
+      return Astro.redirect("/dashboard?welcome=1", 303);
+    }
+    error = r.error;
+  }
+}
+
+// Looking a code up is rate-limited so codes cannot be guessed by trying many.
+let found: Awaited<ReturnType<typeof describeCode>> = null;
+if (code && !error) {
+  if (await limitByIp(Astro.request, "redeem-lookup", 60, 3600)) found = await describeCode(code);
+}
+const now = Date.now();
+const live = !!found && !!found.code.active && found.code.uses < found.code.max_uses && (!found.code.expires_at || found.code.expires_at > now)
+  && found.pool.status === "active" && (!found.pool.expires_at || found.pool.expires_at > now) && found.org.status === "active";
+if (code && !error && !live) error = "That code is not valid, has expired or has been used up. Check it and try again.";
+const enrolled = user ? (await getMemberStatus(user.id)).enrolled : false;
+const next = encodeURIComponent(`/redeem${code ? `?code=${code}` : ""}`);
+---
+<Base title="Redeem an access code" description="Redeem an access code from your organisation for a place on the Academy of Legal Assistants programme." noindex>
+  <div class="wrap">
+    <div class="gr-card" data-testid="redeem">
+      <p class="eyebrow">Group place</p>
+      <h1>Redeem an access code</h1>
+      <p>If your employer, professional body, college or community has arranged places on the programme, enter the code they gave you.</p>
+      {error && <div class="notice notice-bad" role="alert" data-testid="redeem-error">{error}</div>}
+      {live && found && (
+        <dl class="gr-facts" data-testid="redeem-details">
+          <dt>Arranged by</dt><dd>{found.org.name}</dd>
+          <dt>Programme</dt><dd>{PRODUCT_NAMES[found.pool.product]}</dd>
+          <dt>Cost to you</dt><dd>Nothing</dd>
+        </dl>
+      )}
+      {enrolled && <div class="notice notice-warn" role="status">You are already enrolled on the programme, so you do not need a group place. Please leave the code for someone else.</div>}
+      <form method={user ? "post" : "get"} class="og-form">
+        <div class="field">
+          <label for="code">Access code</label>
+          <input id="code" class="gr-code" name="code" type="text" required autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" value={code ? formatCode(code) : ""} aria-describedby="code-hint" />
+          <p class="hint" id="code-hint">Letters and numbers; dashes and spaces are ignored.</p>
+        </div>
+        {user && live && found && (found.pool.share_progress ? (
+          <div class="field">
+            <label class="check"><input type="checkbox" name="share" checked={consent} data-testid="share-consent" /> <span>Share my course progress and certification status with {found.org.name}</span></label>
+            <p class="hint">Optional. If you leave this unticked, {found.org.name} sees only anonymous totals for everyone in the group. You can stop sharing at any time from your partner accounts page.</p>
+          </div>
+        ) : (
+          <p class="small muted">{found.org.name} receives anonymous totals for the group only, never your individual progress.</p>
+        ))}
+        {user ? (
+          <button class="btn btn-lg" type="submit" disabled={enrolled}>{live ? "Claim my place" : "Check code"}</button>
+        ) : (
+          <div>
+            {!live && <button class="btn btn-outline" type="submit" style="margin-bottom:1rem">Check code</button>}
+            <p class="small">To claim a place you need a free Academy account. Your code is kept while you sign in.</p>
+            <div class="btn-row">
+              <a class="btn" href={`/register?next=${next}`} data-testid="redeem-register">Create a free account</a>
+              <a class="btn btn-outline" href={`/login?next=${next}`} data-testid="redeem-login">Sign in</a>
+            </div>
+          </div>
+        )}
+      </form>
+      <p class="small muted" style="margin-top:1.5rem">A group place is optional and is not connected with any job, recruitment or employment decision. ALA certification is a private professional credential, not a regulated qualification.</p>
+    </div>
+  </div>
+</Base>

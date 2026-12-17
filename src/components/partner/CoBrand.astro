@@ -1,0 +1,26 @@
+---
+/**
+ * Co-brand lock-up: the Academy's identity alongside the partner's. The partner's logo appears only
+ * when an administrator has approved its branding; otherwise the partner's name is set in text.
+ */
+import Emblem from "~/components/Emblem.astro";
+
+interface Props { orgName: string; logo?: string | null; size?: "sm" | "md" }
+const { orgName, logo, size = "md" } = Astro.props;
+
+/** Same-site paths are used as given; R2 keys are served from the partner media route. */
+function logoSrc(v: string | null | undefined): string | null {
+  if (!v) return null;
+  if (v.startsWith("/") && !v.startsWith("//") && !/[\s"'<>]/.test(v)) return v;
+  if (/^[\w./-]{3,160}$/.test(v) && !v.includes("..")) return `/media/partner/${v.split("/").map(encodeURIComponent).join("/")}`;
+  return null;
+}
+const src = logoSrc(logo);
+---
+<div class={`pt-lockup pt-lockup-${size}`}>
+  <span class="pt-lockup-ala"><Emblem size={size === "sm" ? 30 : 40} /><span>Academy of<br />Legal Assistants</span></span>
+  <span class="pt-lockup-x" aria-hidden="true"></span>
+  <span class="pt-lockup-org">
+    {src ? <img src={src} alt={orgName} loading="eager" decoding="async" /> : <span class="pt-lockup-name">{orgName}</span>}
+  </span>
+</div>

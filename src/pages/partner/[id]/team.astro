@@ -1,0 +1,123 @@
+---
+/** Organisation team: members, roles, invitations (owners and administrators). */
+import OrgShell from "~/components/partner/OrgShell.astro";
+import { orgAccess, ROLE_HELP, ROLE_LABELS } from "~/components/partner/access";
+import { all } from "~/lib/server/db";
+import { ROLE_PERMISSIONS, type PartnerRole } from "~/lib/server/partners";
+import { fmtShort } from "~/lib/server/time";
+
+const a = await orgAccess(Astro, "team");
+if (a instanceof Response) return a;
+const { org, role, user } = a;
+const members = await all<{ user_id: string; role: PartnerRole; created_at: number; name: string; email: string }>(
+  "SELECT m.user_id, m.role, m.created_at, u.name, u.email FROM partner_members m JOIN users u ON u.id = m.user_id WHERE m.partner_id = ? ORDER BY CASE m.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END, u.name",
+  org.id,
+);
+const invites = await all<{ id: string; email: string; role: PartnerRole; created_at: number; expires_at: number }>(
+  "SELECT id, email, role, created_at, expires_at FROM partner_invites WHERE partner_id = ? AND accepted_at IS NULL AND expires_at > ? ORDER BY created_at DESC", org.id, Date.now(),
+);
+const roles = Object.keys(ROLE_PERMISSIONS) as PartnerRole[];
+const isOwner = role === "owner";
+const assignable = roles.filter((r) => r !== "owner" || isOwner);
+const owners = members.filter((m) => m.role === "owner").length;
+const active = org.status === "active";
+---
+<OrgShell org={org} role={role} current="team" title="Team" isSiteAdmin={user.role === "admin"}>
+  <section class="og-sec" aria-labelledby="members-h">
+    <div class="og-sec-h"><h2 id="members-h">Team members</h2><p class="small muted">{members.length} {members.length === 1 ? "person" : "people"}</p></div>
+    <div class="og-table-wrap">
+      <table class="og-table" data-testid="team-table">
+        <thead><tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Since</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {members.map((m) => {
+            const self = m.user_id === user.id;
+            const locked = !active || self || (m.role === "owner" && !isOwner);
+            const lastOwner = m.role === "owner" && owners <= 1;
+            return (
+              <tr>
+                <td>{m.name}{self && <span class="tag tag-outline" style="margin-left:.4rem">You</span>}</td>
+                <td>{m.email}</td>
+                <td>
+                  {locked ? ROLE_LABELS[m.role] : (
+                    <form method="post" action="/api/partner/team" class="og-inline" style="gap:.4rem;flex-wrap:nowrap">
+                      <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="action" value="role" /><input type="hidden" name="user" value={m.user_id} />
+                      <label class="sr-only" for={`r-${m.user_id}`}>Role for {m.name}</label>
+                      <select id={`r-${m.user_id}`} name="role" style="min-width:10rem;padding:.4rem .5rem;font-size:.9rem">
+                        {assignable.map((r) => <option value={r} selected={r === m.role}>{ROLE_LABELS[r]}</option>)}
+                      </select>
+                      <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+                    </form>
+                  )}
+                </td>
+                <td>{fmtShort(m.created_at)}</td>
+                <td class="actions">
+                  {active && !lastOwner && (m.role !== "owner" || isOwner) && (
+                    <form method="post" action="/api/partner/team" data-confirm={self ? "Leave this organisation? You will lose access to its dashboard." : `Remove ${m.name} from the team?`}>
+                      <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="action" value="remove" /><input type="hidden" name="user" value={m.user_id} />
+                      <button class="btn btn-ghost btn-sm" type="submit">{self ? "Leave" : "Remove"}</button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+    <p class="og-note" style="margin-top:.6rem">Every organisation keeps at least one owner. Only owners can add, change or remove owners.</p>
+  </section>
+
+  <div class="og-grid2">
+    {active && (
+      <section class="og-sec og-card" aria-labelledby="invite-h">
+        <h2 id="invite-h" style="font-size:1.3rem">Invite a colleague</h2>
+        <form class="og-form" method="post" action="/api/partner/team" data-testid="invite-form">
+          <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="action" value="invite" />
+          <div class="field"><label for="i-email">Email address</label><input id="i-email" name="email" type="email" required autocomplete="off" /></div>
+          <div class="field"><label for="i-name">Name <span class="muted small">(optional)</span></label><input id="i-name" name="name" type="text" maxlength="80" /></div>
+          <div class="field">
+            <label for="i-role">Role</label>
+            <select id="i-role" name="role" required>
+              {assignable.map((r) => <option value={r} selected={r === "marketer"}>{ROLE_LABELS[r]}</option>)}
+            </select>
+          </div>
+          <button class="btn" type="submit">Send invitation</button>
+          <p class="hint" style="margin:0">The invitation email signs them in (creating an account if needed). It expires after 14 days.</p>
+        </form>
+      </section>
+    )}
+    <section class="og-sec" aria-labelledby="roles-h">
+      <h2 id="roles-h" style="font-size:1.3rem">What each role can do</h2>
+      <dl class="gr-facts" style="grid-template-columns:minmax(7rem,auto) 1fr">
+        {roles.map((r) => <><dt>{ROLE_LABELS[r]}</dt><dd style="font-weight:400;color:var(--ink-2)">{ROLE_HELP[r]}</dd></>)}
+      </dl>
+    </section>
+  </div>
+
+  <section class="og-sec" aria-labelledby="pending-h">
+    <h2 id="pending-h">Pending invitations</h2>
+    {invites.length === 0 ? <p class="og-empty">No pending invitations.</p> : (
+      <div class="og-table-wrap">
+        <table class="og-table" data-testid="pending-invites">
+          <thead><tr><th scope="col">Email</th><th scope="col">Role</th><th scope="col">Sent</th><th scope="col">Expires</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+            {invites.map((i) => (
+              <tr>
+                <td>{i.email}</td><td>{ROLE_LABELS[i.role]}</td><td>{fmtShort(i.created_at)}</td><td>{fmtShort(i.expires_at)}</td>
+                <td class="actions">
+                  {active && (i.role !== "owner" || isOwner) && (
+                    <form method="post" action="/api/partner/team">
+                      <input type="hidden" name="partner" value={org.id} /><input type="hidden" name="action" value="withdraw" /><input type="hidden" name="invite" value={i.id} />
+                      <button class="btn btn-ghost btn-sm" type="submit">Withdraw</button>
+                    </form>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    )}
+  </section>
+  <script>import "~/scripts/partner/copy";</script>
+</OrgShell>

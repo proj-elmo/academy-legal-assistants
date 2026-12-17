@@ -356,7 +356,8 @@ export async function fulfilEnrolment(o: {
   await (await import("./commissions")).onPaymentRecorded(o.provider, o.providerRef, { kind: "enrolment", product, plan, discountCode: o.discountCode ?? null, orderKey: `enrolment:${COURSE_ID}` });
   const u = await first<{ email: string; name: string }>("SELECT email, name FROM users WHERE id = ?", o.userId);
   await audit(o.userId, "enrolment.created", o.userId, { amount: o.amount, total, provider: o.provider, product, plan });
-  if (!isSyntheticRef(o.providerRef)) await track("purchase", { userId: o.userId, props: { product, plan, amount: total, firstPayment: o.amount } });
+  if (o.provider === "licence") await track("group_enrolment", { userId: o.userId, props: { product } });
+  else if (!isSyntheticRef(o.providerRef)) await track("purchase", { userId: o.userId, props: { product, plan, amount: total, firstPayment: o.amount } });
   const money = (p: number) => fmtMoney(p, s.pricing.currency);
   let scheduleText = "";
   if (plan === "instalments") {

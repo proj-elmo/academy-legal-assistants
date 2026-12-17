@@ -1,0 +1,197 @@
+---
+/**
+ * Co-branded partner landing page (/partners/<slug>). Pages are data (partner_pages.config_json),
+ * edited by administrators. Draft and preview pages are visible only with ?preview=<token>, always
+ * noindex and marked with a preview bar.
+ *
+ * Attribution without cookies: every call to action carries ?ref=<partner code>&c=<campaign>, so a
+ * registration in this visit is credited even when the visitor declines analytics cookies. The visit
+ * itself is counted here (or by the middleware when the URL already carries ?ref).
+ */
+import Base from "~/layouts/Base.astro";
+import CoBrand from "~/components/partner/CoBrand.astro";
+import "~/styles/marketing.css";
+import "~/styles/partner.css";
+import { loadPublicPage } from "~/lib/server/partner-pages";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney, fmtDate } from "~/lib/server/time";
+import { first } from "~/lib/server/db";
+import { PRODUCT_NAMES, instalmentsOffered, quoteEnrolment } from "~/lib/server/payments";
+import { contentStats } from "~/lib/content";
+import { LESSON } from "~/lib/server/free-lesson";
+import { recordReferral } from "~/lib/server/referrals";
+import { BOT_UA } from "~/lib/server/analytics";
+import { cleanCampaign } from "~/lib/engine/commission";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+
+const slug = String(Astro.params.slug ?? "").toLowerCase();
+const previewToken = Astro.url.searchParams.get("preview");
+const page = /^[a-z0-9-]{2,60}$/.test(slug) ? await loadPublicPage(slug, previewToken) : null;
+if (!page) Astro.response.status = 404;
+
+const s = await getSettings();
+const money = (p: number) => fmtMoney(p, s.pricing.currency);
+const stats = await contentStats();
+const c = page?.config;
+const code = page?.partner.code ?? "";
+const campaign = cleanCampaign(c?.campaign) ?? null;
+
+// Count a visit that arrived without ?ref (a plain link to the page). Visits with ?ref are counted by the middleware.
+if (page && !page.preview && Astro.request.method === "GET" && !Astro.url.searchParams.has("ref") && !BOT_UA.test(Astro.request.headers.get("user-agent") ?? "")) {
+  try {
+    await recordReferral({
+      request: Astro.request, cookies: Astro.cookies, code, destination: Astro.url.pathname, campaign, consent: Astro.locals.consent,
+      visitor: Astro.locals.visitor, userId: Astro.locals.user?.id ?? null, source: "partner-page",
+    });
+  } catch (e) { console.error("partner page referral failed", e); }
+}
+
+/** Every outgoing call to action carries the partner code and campaign (rr=1: this visit is already counted). */
+function withRef(href: string, extra: Record<string, string> = {}): string {
+  const u = new URL(href, "https://x.invalid");
+  for (const [k, v] of Object.entries(extra)) if (v) u.searchParams.set(k, v);
+  if (code) u.searchParams.set("ref", code);
+  if (campaign) u.searchParams.set("c", campaign);
+  u.searchParams.set("rr", "1");
+  return u.pathname + u.search;
+}
+
+// Promotional code: shown only while valid (active, in date, not used up) and issued for this partner.
+let promo: { code: string; text: string; expires: number | null; product: string } | null = null;
+if (page && c?.promoCode) {
+  const d = await first<{ code: string; percent_off: number | null; amount_off_pence: number | null; product: string; max_redemptions: number | null; redemptions: number; expires_at: number | null; active: number; partner_id: string | null }>(
+    "SELECT code, percent_off, amount_off_pence, product, max_redemptions, redemptions, expires_at, active, partner_id FROM discount_codes WHERE code = ? COLLATE NOCASE", c.promoCode,
+  );
+  const valid = d && d.active && (!d.expires_at || d.expires_at > Date.now()) && (d.max_redemptions === null || d.redemptions < d.max_redemptions) && (!d.partner_id || d.partner_id === page.partner.id);
+  if (d && valid) {
+    const off = d.percent_off ? `${d.percent_off}% off` : d.amount_off_pence ? `${money(d.amount_off_pence)} off` : "";
+    const on = d.product === "all" ? "ALA Certification or ALA Complete" : PRODUCT_NAMES[d.product as "certification" | "complete"] ?? "your enrolment";
+    if (off) promo = { code: d.code, text: `${off} ${on}`, expires: d.expires_at, product: d.product };
+  }
+}
+const promoFor = (product: string) => (promo && (promo.product === "all" || promo.product === product) ? promo.code : "");
+
+const p = s.pricing;
+const certQ = quoteEnrolment(p, "certification", "upfront");
+const completeQ = quoteEnrolment(p, "complete", "upfront");
+const instQ = quoteEnrolment(p, "complete", "instalments");
+const canInstal = instalmentsOffered(p, "complete") && instQ.plan === "instalments";
+const months = p.completeIncludedMonths;
+const products = (c?.products ?? []).map((id) => id === "certification"
+  ? {
+      id, name: PRODUCT_NAMES.certification, price: money(certQ.total), note: "One payment. The certification you earn is permanent.",
+      points: [`The full programme: ${stats.lessons} lessons, about ${stats.hours} hours`, `${stats.simulations} law-firm simulations and graded assessments`, "Final examination, certificate and public verification"],
+    }
+  : {
+      id, name: PRODUCT_NAMES.complete, price: money(completeQ.total),
+      note: canInstal ? `One payment, or ${instQ.schedule.length} interest-free monthly instalments.` : "One payment.",
+      points: ["Everything in ALA Certification", `${months === 12 ? "The first year" : `The first ${months} months`} of membership from certification`, "Academy CPD library to keep your certification active"],
+    });
+
+const scenes = LESSON.scenes.filter((x) => x.id !== "intro" && x.id !== "results");
+const title = c ? (c.seo.title || `${c.orgName} and the Academy of Legal Assistants`) : "Page not found";
+const description = c ? (c.seo.description || c.intro.slice(0, 158)) : "This partner page does not exist.";
+const noindex = !page || page.preview || !!c?.seo.noindex;
+const accentStyle = c?.accent ? `--pa:${c.accent}` : undefined;
+---
+<Base title={title} description={description} noindex={noindex} bodyClass={page?.preview ? "pt-has-preview" : ""}>
+  {!page || !c ? (
+    <section class="section">
+      <div class="wrap-narrow">
+        <p class="eyebrow">404</p>
+        <h1>This partner page is not available</h1>
+        <p class="lede">The link may be out of date, or the page may have been withdrawn.</p>
+        <div class="btn-row"><a class="btn" href="/first-day">Try the free lesson</a><a class="btn btn-outline" href="/">Academy home</a></div>
+      </div>
+    </section>
+  ) : (
+    <>
+      {page.preview && (
+        <div class="pt-preview" role="status" data-testid="preview-bar">
+          <div class="wrap"><strong>Preview — not published.</strong> <span>Status: {page.row.status}. This page is hidden from search engines and only visible with the preview link.{!page.branded && " Partner branding is not yet approved, so the Academy's identity is shown."}</span></div>
+        </div>
+      )}
+      <div class="pt-land" style={accentStyle} data-branded={page.branded ? "1" : "0"}>
+        <header class="pt-hero">
+          <div class="wrap">
+            <CoBrand orgName={c.orgName} logo={c.logo} />
+            <div class={`pt-hero-grid${c.offer || promo ? "" : " pt-solo"}`}>
+              <div>
+                {c.eyebrow && <p class="eyebrow">{c.eyebrow}</p>}
+                <h1>{c.headline}</h1>
+                <p class="lede">{c.intro}</p>
+                <div class="btn-row pt-ctas">
+                  <a class="btn btn-lg" href={withRef(c.primaryCta.href)} data-testid="cta-primary"><span class="arrow">{c.primaryCta.label}</span></a>
+                  {c.secondaryCta && <a class="btn btn-outline btn-lg" href={withRef(c.secondaryCta.href)} data-testid="cta-secondary">{c.secondaryCta.label}</a>}
+                </div>
+              </div>
+              {(c.offer || promo) && (
+                <aside class="pt-offer" aria-labelledby="pt-offer-h">
+                  <p class="pt-offer-k" id="pt-offer-h">For {c.orgName}</p>
+                  {c.offer && <p class="pt-offer-t">{c.offer}</p>}
+                  {promo && (
+                    <div class="pt-code" data-testid="promo">
+                      <span class="small muted">Use code</span>
+                      <span class="pt-code-v">{promo.code}</span>
+                      <span class="small">{promo.text}{promo.expires ? ` · until ${fmtDate(promo.expires)}` : ""}</span>
+                    </div>
+                  )}
+                </aside>
+              )}
+            </div>
+          </div>
+        </header>
+
+        {products.length > 0 && (
+          <section class="section-tight" aria-labelledby="pt-prod-h">
+            <div class="wrap">
+              <div class="mk-sh">
+                <h2 id="pt-prod-h">Work towards ALA certification</h2>
+                <p>Start with the free lesson. When you are ready, enrol in the programme that suits you. Prices are the Academy's standard prices{promo ? ", before your code is applied at checkout" : ""}.</p>
+              </div>
+              <div class="pt-products">
+                {products.map((x) => (
+                  <article class="pt-product" data-testid={`product-${x.id}`}>
+                    <h3>{x.name}</h3>
+                    <p class="pt-price">{x.price}</p>
+                    <p class="small muted">{x.note}</p>
+                    <ul>{x.points.map((pt) => <li>{pt}</li>)}</ul>
+                    <a class="btn btn-outline" href={withRef("/checkout/enrol", { product: x.id, plan: "upfront", code: promoFor(x.id) })}>Choose {x.name}</a>
+                  </article>
+                ))}
+              </div>
+              <p class="small muted pt-compare">Compare everything on the <a href={withRef("/pricing")}>pricing page</a>.</p>
+            </div>
+          </section>
+        )}
+
+        {c.showDemo && (
+          <section class="section-tight bg-paper pt-demo-wrap" aria-labelledby="pt-demo-h">
+            <div class="wrap pt-demo">
+              <div>
+                <p class="eyebrow">Free interactive lesson</p>
+                <h2 id="pt-demo-h">{LESSON.title}</h2>
+                <p>{LESSON.summary}</p>
+                <p class="small muted">About {LESSON.estimatedMinutes} minutes · no registration or card needed to start.</p>
+                <a class="btn btn-gold" href={withRef("/first-day")} data-testid="cta-demo"><span class="arrow">Start the free lesson</span></a>
+              </div>
+              <ol class="pt-day" aria-label="What happens in the lesson">
+                {scenes.map((sc) => (<li><span class="pt-day-t">{sc.clock}</span><span>{sc.title}</span></li>))}
+              </ol>
+            </div>
+          </section>
+        )}
+
+        <section class="section-tight" aria-labelledby="pt-about-h">
+          <div class="wrap pt-about"><div>
+            <h2 id="pt-about-h" class="sr-only">About this partnership</h2>
+            <p>This page is provided by the Academy of Legal Assistants for {c.orgName}. The Academy is responsible for the programme, assessment and certification. {c.orgName} may receive a commission or fee when someone enrols through this page; it does not change the price you pay.</p>
+            <p class="small muted">ALA certification is a private professional credential. It is not a regulated qualification, does not confer solicitor status and does not authorise anyone to carry out reserved legal activities or give legal advice.</p>
+            <div class="btn-row"><a class="btn btn-ghost btn-sm" href={withRef("/register")}>Create a free account</a><a class="btn btn-ghost btn-sm" href={withRef("/qualification")}>About the qualification</a></div>
+          </div></div>
+        </section>
+      </div>
+    </>
+  )}
+</Base>
