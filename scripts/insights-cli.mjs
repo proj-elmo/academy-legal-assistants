@@ -59,7 +59,13 @@ const withBasic = (h) => (basicHeader ? { ...h, authorization: basicHeader } : h
 async function api(method, path, body) {
   if (!TOKEN) die("Set ALA_AGENT_TOKEN (create one in Admin → Insights → Agents).");
   const h = headers(body ? { "content-type": "application/json" } : {});
-  const r = await fetch(`${BASE}/api/insights/v1${path}`, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+  let r;
+  // Retry transient 5xx (e.g. a cold isolate on a free-plan preview) a couple of times with backoff.
+  for (let attempt = 0; ; attempt++) {
+    r = await fetch(`${BASE}/api/insights/v1${path}`, { method, headers: h, body: body ? JSON.stringify(body) : undefined });
+    if (r.status < 500 || attempt >= 2) break;
+    await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
+  }
   let j;
   try { j = await r.json(); } catch { die(`${method} ${path}: HTTP ${r.status} (not JSON — is the base URL right, or is a basic-auth gate in the way?)`); }
   if (!j.ok) die(`${method} ${path}: ${j.error ?? r.status}`);
@@ -274,7 +280,7 @@ const cmds = {
     const { tmpdir } = await import("node:os");
     const { spawnSync } = await import("node:child_process");
     const dir = mkdtempSync(join(tmpdir(), "ala-analyse-"));
-    const tables = (await api("GET", "/seo/snapshot")).data;
+    const tables = (await api("GET", "/seo/snapshot?table=")).data;
     const snap = { base: BASE, tables: {} };
     for (const t of tables) {
       const rows = [];
@@ -306,7 +312,7 @@ const cmds = {
     const names = Object.keys(results);
     for (const t of names) {
       const rows = results[t];
-      for (let i = 0; i < rows.length; i += 100) await api("POST", "/seo/results", { table: t, rows: rows.slice(i, i + 100) });
+      for (let i = 0; i < rows.length; i += 50) await api("POST", "/seo/results", { table: t, rows: rows.slice(i, i + 50) });
       console.log(`uploaded ${t}: ${rows.length} rows`);
     }
     if (summary.conflicts.scanned === summary.conflicts.of) {
