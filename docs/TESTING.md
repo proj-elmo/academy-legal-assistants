@@ -21,7 +21,7 @@ npm run test:e2e             # Playwright journeys against the dev server
 
 `tsconfig.json` covers the Worker and server code with Cloudflare types. `tsconfig.client.json` covers browser scripts (`src/scripts`) and the shared scoring engine with DOM types. Both report 0 errors.
 
-## 3. Unit tests (vitest) — `tests/unit`, 487 tests
+## 3. Unit tests (vitest) — `tests/unit`, 533 tests
 
 | File | Covers |
 |---|---|
@@ -37,7 +37,10 @@ npm run test:e2e             # Playwright journeys against the dev server
 
 `cloudflare:workers` is stubbed (`tests/stubs/cloudflare-workers.ts`) so server modules import in Node.
 
-## 4. End-to-end (Playwright) — `tests/e2e`, 82 tests
+## 4. End-to-end (Playwright) — `tests/e2e`, 103 tests
+
+Insights specs: `13-insights-public` (homepage, library, article templates, preview, redirects, exercises, feeds, newsletter), `14-insights-admin` (editor, checks and exceptions, slug redirects, taxonomy, images, agent tokens, newsletter digest, research), `15-insights-seo` (agent API, import, overlap, amendments, partner reading list, dashboards, CSV). Dev-only seed endpoints: `/api/dev/insights-seed`, `/api/dev/agent-token`.
+
 
 The suite runs against `astro dev` with local D1/R2 (miniflare), `PAYMENTS_MODE=mock` and log-only email. Magic links are read from the dev outbox through `/api/dev/last-link`.
 

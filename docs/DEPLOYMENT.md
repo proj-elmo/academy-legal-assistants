@@ -45,6 +45,16 @@ Some networks swap the authorization header for Cloudflare's static-asset upload
 
 Splitting keeps each Worker under the free plan's 3 MB limit now that the CPD library is in the app. Production should use the normal asset upload, where it works, on Workers Paid. To remove the preview, delete both Workers (`academy-legal-assistants-preview` and `academy-legal-assistants-preview-static`), the `ala-db-preview` database and the `ala-files-preview` bucket in the dashboard.
 
+### Insights content on the preview
+
+The 40 draft articles and the architecture are imported over the agent API, not bundled into the Worker:
+
+```bash
+ALA_BASIC_AUTH=review:<preview password> ALA_AGENT_TOKEN=<token from Admin → Insights → Agents> node scripts/insights-cli.mjs --base https://academy-legal-assistants-preview.mo-fd5.workers.dev import
+```
+
+Then run `crawl` and `analyse` the same way (see docs/INSIGHTS.md). The Worker bundle is about 2.87 MB gzipped with Insights, close to the free plan's 3 MB limit.
+
 ## 1. Prerequisites
 
 - A Cloudflare account. The Workers free plan covers launch-scale traffic, and D1 and R2 also have free allowances. Review current limits before launch.

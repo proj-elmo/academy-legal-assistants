@@ -225,6 +225,17 @@ Recommended routine:
 3. **Monthly:** run `insights-cli sources` to check cited sources, and re-import the architecture after
    each architectural review. Edits made in the admin are preserved.
 
+### Running the analysis on the Workers free plan
+
+A free-plan Worker gets about 10 ms of CPU per request. A full-site link audit, recommendation pass or conflict scan needs far more, so by default (`settings.insights.analysis = "offline"`) the daily cron only rolls up analytics. Run the analysis from any machine with the repository checked out:
+
+```bash
+ALA_AGENT_TOKEN=ala_agt_... node scripts/insights-cli.mjs --base https://<site> crawl
+ALA_AGENT_TOKEN=ala_agt_... node scripts/insights-cli.mjs --base https://<site> analyse
+```
+
+`analyse` downloads a snapshot of the tables the analysis reads (`GET /api/insights/v1/seo/snapshot`), runs the same server modules under Node against an in-memory SQLite copy (`scripts/offline/`), and uploads only `seo_findings`, `seo_conflicts` and `seo_link_recs` (`POST /seo/results`). It needs the `seo` scope. On Workers Paid, set the analysis setting to "worker" and the daily cron runs it instead. Per-request paths (article rendering, related articles, checks, publish-time linking) use per-isolate caches; `scripts/offline/bench.ts` measures them. Cold isolates can still exceed 10 ms on publish, so production editorial use should run on Workers Paid (founder approval).
+
 ## 7. Analytics model and limits
 
 Data comes only from the first-party `analytics_events` table. Reader events come from

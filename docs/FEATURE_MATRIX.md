@@ -57,3 +57,27 @@ This note compares the learning mechanics of well-known platforms, as they publi
 | 14+ email templates and unsubscribe | ✅ 20 templates |
 | Affiliate programme (apply, attribution, ledger, dashboard, resources, payouts) | ✅ see AFFILIATES.md |
 | Institutional partnerships (org accounts, co-branded pages, group licences, reporting) | ✅ |
+
+## ALA Insights (brief → implementation)
+
+| Brief area | Implementation | Status |
+|---|---|---|
+| Flat URLs, homepage, layouts, discovery, library | `src/pages/insights/*`, `src/components/insights/*` | Built, e2e 13 |
+| Taxonomy, formats, series, authors | migration 0005, admin taxonomy/authors | Built, e2e 14 |
+| Search, filters, sorting, pagination, canonical/noindex | `listPublished`, `/api/insights/search` | Built, e2e 13 |
+| Article templates, TOC, progress, takeaways, sources, related, CTAs, sharing | `[slug].astro`, `insights-related.ts` | Built, e2e 13 |
+| Interactive embeds (server-scored) | `engine/exercise.ts`, `/api/insights/exercise` | Built; drag-and-drop uses accessible move buttons |
+| Semantic SEO registry, clusters, cornerstones, intent ownership | `seo-registry.ts`, `architecture.json`, admin SEO | Built, e2e 15 |
+| Cannibalisation prevention | `seo-overlap.ts`, conflicts dashboard | Built; "potential" conflicts, decisions by editors |
+| Link graph, audit, recommendations, bidirectional workflow | `seo-links.ts`, `seo-audit.ts`, amendments queue | Built; amendments need approval by default |
+| Content library | 40 drafts, status fact-check | Written; not published |
+| Technical SEO (meta, JSON-LD, RSS, sitemap, redirects) | article page, feeds | Built; Search Console verification is manual |
+| ALA Briefing newsletter | `newsletter-public.ts`, `newsletter.ts` | Built; volume capped to the free email tier |
+| Research reports and surveys | `research.ts` | Built; unpublished until real data exists |
+| Partner integration | affiliate destinations, partner reading lists, sponsored disclosure | Built |
+| Editorial CMS, calendar, roles, audit | `src/pages/admin/insights/*` | Built; non-admin roles recorded, not enforced yet |
+| SEO dashboards, CSV, APIs | `admin/insights/seo/*`, `/api/insights/v1/*` | Built |
+| Agent API and CLI with scoped tokens | `agent-auth.ts`, `insights-cli.mjs` | Built; agent publishing disabled by default |
+| Pre-publication checks with exceptions | `insights-checks.ts` | Built (18 checks) |
+| Editorial analytics and attribution | `insights-analytics.ts` | Built; no real traffic data yet |
+| Lifecycle and maintenance | cron + `insights-cli analyse` | Built; full analysis runs offline on the free plan |

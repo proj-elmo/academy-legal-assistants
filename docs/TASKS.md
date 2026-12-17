@@ -60,6 +60,8 @@ Status of the build against the master brief. "Done" means built, tested, and co
 - **Testing**: validator, typecheck, 487 unit tests, 82 e2e tests, link crawl and responsive checks. See `TESTING.md`.
 - **Docs**: MASTER_PLAN, ARCHITECTURE, PRODUCT_REQUIREMENTS, DESIGN_SYSTEM, CURRICULUM, CONTENT_INVENTORY, FEATURE_MATRIX, TESTING, DEPLOYMENT, OPERATIONS, CONTENT_REVIEW_NOTES and CLAUDE.md.
 
+- **ALA Insights** (editorial platform): flat `/insights` and `/insights/[slug]` URLs; library search, filters and sorting with shareable query strings; 12 article formats; embeds (exercises scored on the server, charts, timelines, process diagrams, annotated documents, Q&A); RSS and an Insights sitemap; the ALA Briefing newsletter (double opt-in, consent records, preferences, campaigns sent in capped batches); research surveys (anonymous, aggregate only, publication gated on the minimum number of responses); editorial CMS (statuses, checks with recorded exceptions, revisions, scheduling, slug redirects that need approval, taxonomy, authors, image library with licence metadata, calendar, curation); SEO intelligence (registry, topical map, potential conflicts, link graph and audit, recommendations, bidirectional link amendments queued for approval, editorial analytics with documented attribution limits, CSV exports); agent API v1 and `scripts/insights-cli.mjs`; architecture in `content/insights/architecture.json` and `docs/SEMANTIC_ARCHITECTURE.md`; 40 draft articles in `content/insights/articles/` (status fact-check, not published). See `docs/INSIGHTS.md`.
+
 ## Needs founder input before launch
 
 0. **Affiliate programme**: legal review of `docs/legal/*` (all drafts), the commercial terms in settings (25/30/35%, £50, 30 days, 5th of the month, 5% and 10% codes), the self-billing VAT approach, and whether to adopt Stripe Connect later. Payouts are manual bank transfers and nothing is paid automatically.
@@ -88,9 +90,13 @@ Status of the build against the master brief. "Done" means built, tested, and co
    - Whether discount codes apply to both products.
 10. **CPD content review**: the 60 units were AI-drafted and automatically checked; see the "CPD library" section of `CONTENT_REVIEW_NOTES.md`. Because a unit counts only once, plan new units (`cpd-061` onwards) each year.
 
+- **Insights:** confirm each article's sources and `factCheck` items, then approve and publish; record decisions on open potential conflicts; decide on Workers Paid for production editorial use and Resend volume for ALA Briefing (defaults: 40 per batch, 80 per day).
+
 ## Known limitations and possible follow-ups
 
 - Leaderboard pseudonyms are not checked for uniqueness. Two learners can choose the same display name.
 - Exam "flag for review" marks are kept in the browser only, so they do not follow a learner to another device. Answers themselves are saved server-side.
 - The Stripe webhook path is covered by code review and mock mode only. Exercise it with `stripe listen` in test mode before launch.
 - Screen-reader testing on real assistive technology is still to do (see `TESTING.md` §7).
+- **Insights:** article sources were confirmed through search results, not by opening the pages, because the build environment could not reach the official sites. Editor and contributor roles are recorded, but only administrators can use the Insights admin so far. Image variants are produced offline. The cover SVG font subset lacks ' : ? ! characters. In-Worker "crawl now" is unverified (use the CLI).
+
