@@ -65,6 +65,23 @@ export interface Settings {
     /** Discounts an affiliate may be given for their own promotional code (admin still issues each code). */
     allowedCodePercents: number[];
   };
+  /** ALA Insights editorial platform and ALA Briefing newsletter. */
+  insights: {
+    enabled: boolean;
+    /** Articles per page in the public library. */
+    perPage: number;
+    /** Review interval in days by format (0 = no scheduled review). Overrides the built-in defaults. */
+    reviewDays: Record<string, number>;
+    /** Agent tokens with the publish scope may publish approved articles only when "allowed". */
+    agentPublish: "disabled" | "allowed";
+    /** Minor linking amendments to published articles proposed by agents: applied directly or queued for approval. */
+    linkAmendments: "approval" | "direct";
+    /** Most newsletter emails sent per cron run, and per day (stays inside limits.emailsPerDay). */
+    newsletterBatch: number;
+    newsletterDailyCap: number;
+    /** Click depth from /insights beyond which a page is reported as deep. */
+    maxClickDepth: number;
+  };
   assessment: {
     modulePassPercent: number;
     moduleQuestionCount: number;
@@ -133,6 +150,16 @@ export const DEFAULT_SETTINGS: Settings = {
     reviewRiskScore: 40,
     termsVersion: "2026-12-draft",
     allowedCodePercents: [5, 10],
+  },
+  insights: {
+    enabled: true,
+    perPage: 12,
+    reviewDays: {},
+    agentPublish: "disabled",
+    linkAmendments: "approval",
+    newsletterBatch: 200,
+    newsletterDailyCap: 1000,
+    maxClickDepth: 3,
   },
   assessment: {
     modulePassPercent: 70,

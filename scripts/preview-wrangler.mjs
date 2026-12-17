@@ -32,7 +32,7 @@ writeFileSync(root + "wrangler.preview-app.json", JSON.stringify({
   main: bundle + "/preview-entry.mjs",
   base_dir: bundle,
   rules: [{ type: "ESModule", globs: ["**/*.mjs"] }],
-  triggers: { crons: ["17 3 * * *"] },
+  triggers: { crons: ["17 3 * * *", "23 * * * *"] },
   services: [{ binding: "STATIC", service: `${name}-static` }],
   d1_databases: [{ binding: "DB", database_name: "ala-db-preview", database_id: d1 }],
   vars: {

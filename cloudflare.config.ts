@@ -19,7 +19,7 @@ export default defineConfig((ctx) => {
     compatibilityFlags: ["nodejs_compat"],
     entrypoint: "./src/worker.ts",
     // Daily housekeeping: reminders, badge expiry, backups, usage alerts (03:17 UTC).
-    triggers: [triggers.scheduled({ schedule: "17 3 * * *" })],
+    triggers: [triggers.scheduled({ schedule: "17 3 * * *" }), triggers.scheduled({ schedule: "23 * * * *" })],
     env: {
       DB: bindings.d1({ name: preview ? "ala-db-preview" : "ala-db" }),
       // R2 is optional on preview (PREVIEW_R2=1 to bind it) so a preview works before R2 is enabled on the account.

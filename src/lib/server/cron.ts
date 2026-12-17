@@ -1,5 +1,6 @@
 /**
- * Scheduled operations. Runs once a day from the Worker `scheduled` handler (and can be
+ * Scheduled operations. The full set runs once a day from the Worker `scheduled` handler; an hourly
+ * trigger runs only HOURLY_JOBS (scheduled publication, newsletter batches). Jobs can also be
  * triggered manually from POST /api/cron with the CRON_SECRET bearer token).
  * Each job is independent: one failure raises an alert but does not stop the others.
  */
@@ -15,6 +16,8 @@ import { recommendations } from "./learning";
 import { funnelJobs } from "./funnel";
 import { cpdJobs } from "./cpd";
 import { partnerJobs } from "./partner-jobs";
+import { insightsDaily, insightsHourly } from "./insights-jobs";
+import { newsletterJobs } from "./newsletter";
 
 type JobResult = { job: string; ok: boolean; detail?: unknown; ms: number };
 
@@ -142,6 +145,9 @@ export async function healthChecks() {
   return { critical: crit.length, notified };
 }
 
+/** Light jobs that also run on the hourly trigger. */
+export const HOURLY_JOBS = ["insights-hourly", "newsletter"];
+
 export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
   const all_: [string, () => Promise<unknown>][] = [
     ["cleanup", cleanup],
@@ -151,6 +157,9 @@ export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
     ["reminders", () => learningReminders()],
     ["funnel", funnelJobs],
     ["partners", () => partnerJobs()],
+    ["insights-hourly", insightsHourly],
+    ["newsletter", newsletterJobs],
+    ["insights", insightsDaily],
     ["backup", backup],
     ["health", healthChecks],
   ];
