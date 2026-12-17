@@ -1,0 +1,86 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parseRange, num } from "~/lib/server/admin";
+import { articleStats, attribution, ATTRIBUTION_CAP, ATTRIBUTION_WINDOW_DAYS, clusterStats } from "~/lib/server/insights-analytics";
+import { csvResponse } from "~/lib/server/insights-api";
+import { addDaysToDay, fmtMoney, londonDay } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const r = parseRange(Astro.url, 30);
+const sp = Astro.url.searchParams;
+const stats = await articleStats(r.from, r.to);
+const names = new Map((await all<{ id: string; name: string }>("SELECT id, name FROM seo_clusters")).map((c) => [c.id, c.name]));
+const clusters = clusterStats(stats, names);
+const attr = await attribution(r.fromTs, r.toTs);
+const titles = new Map(stats.map((s) => [s.slug, s.title]));
+if (sp.get("format") === "csv") {
+  if (sp.get("table") === "clusters") return csvResponse("insights-clusters", ["cluster", "articles", "views", "organic_landings", "engaged_seconds", "read_90", "link_clicks", "newsletter_signups"], clusters.map((c) => [c.name, c.articles, c.views, c.organic, c.engagedSeconds, c.read90, c.linkClicks, c.signups]));
+  if (sp.get("table") === "attribution") return csvResponse("insights-attribution", ["slug", "first_free_lesson", "first_register", "first_purchase", "first_revenue_pence", "last_free_lesson", "last_register", "last_purchase", "last_revenue_pence"],
+    attr.byArticle.map((a) => [a.slug, a.firstTouch.free_lesson_start ?? 0, a.firstTouch.register ?? 0, a.firstTouch.purchase ?? 0, a.firstRevenue, a.lastTouch.free_lesson_start ?? 0, a.lastTouch.register ?? 0, a.lastTouch.purchase ?? 0, a.lastRevenue]));
+  return csvResponse("insights-articles", ["slug", "title", "status", "cluster", "views", "daily_visitors_sum", "landings", "organic_landings", "engaged_seconds", "avg_engaged_seconds", "read_50", "read_90", "link_clicks", "exercise_starts", "exercise_completions", "newsletter_signups"],
+    stats.map((s) => [s.slug, s.title, s.status, s.clusterId, s.views, s.visitors, s.landings, s.organic, s.engagedSeconds, s.avgEngaged, s.read50, s.read90, s.linkClicks, s.exerciseStarts, s.exerciseCompletions, s.signups]));
+}
+const tot = stats.reduce((a, s) => ({ views: a.views + s.views, organic: a.organic + s.organic, engaged: a.engaged + s.engagedSeconds, r90: a.r90 + s.read90, clicks: a.clicks + s.linkClicks, xs: a.xs + s.exerciseStarts, xc: a.xc + s.exerciseCompletions, subs: a.subs + s.signups }), { views: 0, organic: 0, engaged: 0, r90: 0, clicks: 0, xs: 0, xc: 0, subs: 0 });
+const today = londonDay();
+const base = `from=${r.from}&to=${r.to}`;
+const mins = (s: number) => (s >= 60 ? `${Math.floor(s / 60)}m ${s % 60}s` : `${s}s`);
+const LABEL: Record<string, string> = { free_lesson_start: "Free lesson starts", register: "Registrations", purchase: "Purchases" };
+---
+<Admin title="Editorial analytics" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Editorial analytics</h1><p>Readership, engagement and conversions linked to Insights articles, {r.from} to {r.to}. First-party data only; reader figures come from the daily roll-up (today is partial until the next run).</p></div>
+    <a class="btn btn-outline btn-sm" href={`?${base}&format=csv`}>Export CSV</a>
+  </div>
+  <SeoNav />
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={today} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={today} /></div>
+    <button class="btn btn-sm" type="submit">Apply</button>
+    <span class="ad-actions">{[["30 days", 30], ["90 days", 90], ["12 months", 365]].map(([l, d]) => <a class="btn btn-ghost btn-xs" href={`?from=${addDaysToDay(today, -((d as number) - 1))}&to=${today}`}>{l}</a>)}</span>
+  </form>
+  <div class="ad-kpis" data-testid="ins-kpis">
+    <div class="ad-kpi"><div class="l">Article views</div><div class="v">{num(tot.views)}</div><div class="s">{num(tot.organic)} organic landings</div></div>
+    <div class="ad-kpi"><div class="l">Engaged time</div><div class="v">{mins(tot.views ? Math.round(tot.engaged / tot.views) : 0)}</div><div class="s">average per view</div></div>
+    <div class="ad-kpi"><div class="l">Read to 90%</div><div class="v">{num(tot.r90)}</div><div class="s">{tot.views ? Math.round((tot.r90 / tot.views) * 100) : 0}% of views</div></div>
+    <div class="ad-kpi"><div class="l">Internal link clicks</div><div class="v">{num(tot.clicks)}</div></div>
+    <div class="ad-kpi"><div class="l">Exercises</div><div class="v">{num(tot.xc)}</div><div class="s">completed of {num(tot.xs)} started</div></div>
+    <div class="ad-kpi gold"><div class="l">Newsletter sign-ups</div><div class="v">{num(tot.subs)}</div><div class="s">from articles</div></div>
+  </div>
+
+  <div class="seo-sec"><h2>Conversion attribution</h2><p><a href={`?${base}&format=csv&table=attribution`}>CSV</a></p></div>
+  <div class="seo-note" data-testid="attribution-limits">
+    <strong>How this is counted, and its limits.</strong> A conversion (free lesson start, registration or purchase) is credited to an article when the visitor's <strong>first</strong> landing in the {ATTRIBUTION_WINDOW_DAYS} days before it (first touch) or their <strong>latest</strong> landing before it (last touch) was that Insights article. A landing is a page view with an external referrer, or the first page view of the day. Identity is the first-party visitor id and, once signed in, the account; it is <strong>cookie and visitor based and depends on analytics consent</strong> (without consent the id rotates daily, so multi-day journeys are not linked). There is <strong>no cross-device linking</strong>, <strong>bots are filtered by user agent only</strong>, and revenue is the order value recorded at purchase (before refunds). At most {ATTRIBUTION_CAP} recent conversions are analysed per view. Treat these as directional, not exact.
+  </div>
+  <div class="ad-kpis">
+    {Object.entries(LABEL).map(([k, l]) => <div class="ad-kpi"><div class="l">{l}</div><div class="v">{num(attr.conversions[k] ?? 0)}</div><div class="s">first touch {attr.totals.first[k] ?? 0} · last touch {attr.totals.last[k] ?? 0}</div></div>)}
+    <div class="ad-kpi gold"><div class="l">Attributed revenue</div><div class="v" style="font-size:1.2rem">{fmtMoney(attr.totals.lastRevenue)}</div><div class="s">last touch · first touch {fmtMoney(attr.totals.firstRevenue)}</div></div>
+  </div>
+  {attr.truncated && <p class="seo-small">Only the latest {attr.analysed} conversions were analysed for this range.</p>}
+  {attr.byArticle.length > 0 ? (
+    <div class="ad-table-wrap" style="margin-top:.8rem"><table class="ad-table" data-testid="attribution-table">
+      <thead><tr><th scope="col">Article</th><th scope="col" class="seo-num">Free lesson (first / last)</th><th scope="col" class="seo-num">Registrations (first / last)</th><th scope="col" class="seo-num">Purchases (first / last)</th><th scope="col" class="seo-num">Revenue (first / last)</th></tr></thead>
+      <tbody>{attr.byArticle.slice(0, 100).map((a) => <tr><td>{titles.get(a.slug) ?? a.slug}<div class="seo-url">/insights/{a.slug}</div></td>
+        <td class="seo-num">{a.firstTouch.free_lesson_start ?? 0} / {a.lastTouch.free_lesson_start ?? 0}</td><td class="seo-num">{a.firstTouch.register ?? 0} / {a.lastTouch.register ?? 0}</td>
+        <td class="seo-num">{a.firstTouch.purchase ?? 0} / {a.lastTouch.purchase ?? 0}</td><td class="seo-num">{fmtMoney(a.firstRevenue)} / {fmtMoney(a.lastRevenue)}</td></tr>)}</tbody>
+    </table></div>
+  ) : <div class="ad-empty" style="margin-top:.8rem"><p>No conversions in this range had an Insights article as first or last landing.</p></div>}
+
+  <div class="seo-sec"><h2>By cluster</h2><p><a href={`?${base}&format=csv&table=clusters`}>CSV</a></p></div>
+  <div class="ad-table-wrap"><table class="ad-table" data-testid="cluster-stats">
+    <thead><tr><th scope="col">Cluster</th><th scope="col" class="seo-num">Articles</th><th scope="col" class="seo-num">Views</th><th scope="col" class="seo-num">Organic</th><th scope="col" class="seo-num">Avg engaged</th><th scope="col" class="seo-num">Read 90%</th><th scope="col" class="seo-num">Link clicks</th><th scope="col" class="seo-num">Sign-ups</th></tr></thead>
+    <tbody>{clusters.map((c) => <tr><td>{c.name}</td><td class="seo-num">{c.articles}</td><td class="seo-num">{num(c.views)}</td><td class="seo-num">{num(c.organic)}</td><td class="seo-num">{mins(c.views ? Math.round(c.engagedSeconds / c.views) : 0)}</td><td class="seo-num">{num(c.read90)}</td><td class="seo-num">{num(c.linkClicks)}</td><td class="seo-num">{c.signups}</td></tr>)}</tbody>
+  </table></div>
+
+  <div class="seo-sec"><h2>By article</h2><p>“Visitors” sums daily unique visitors, so a reader who returns on another day counts again.</p></div>
+  <div class="ad-table-wrap tall"><table class="ad-table" data-testid="article-stats">
+    <thead><tr><th scope="col">Article</th><th scope="col" class="seo-num">Views</th><th scope="col" class="seo-num">Visitors</th><th scope="col" class="seo-num">Organic</th><th scope="col" class="seo-num">Avg engaged</th><th scope="col" class="seo-num">Read 50% / 90%</th><th scope="col" class="seo-num">Link clicks</th><th scope="col" class="seo-num">Exercises</th><th scope="col" class="seo-num">Sign-ups</th></tr></thead>
+    <tbody>{stats.map((s) => <tr><td>{s.title}<div class="seo-url">/insights/{s.slug}{s.status !== "published" ? ` · ${s.status}` : ""}</div></td>
+      <td class="seo-num">{num(s.views)}</td><td class="seo-num">{num(s.visitors)}</td><td class="seo-num">{num(s.organic)}</td><td class="seo-num">{mins(s.avgEngaged)}</td>
+      <td class="seo-num">{s.read50} / {s.read90}</td><td class="seo-num">{s.linkClicks}</td><td class="seo-num">{s.exerciseCompletions}/{s.exerciseStarts}</td><td class="seo-num">{s.signups}</td></tr>)}</tbody>
+  </table></div>
+</Admin>

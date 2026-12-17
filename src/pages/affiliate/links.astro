@@ -5,6 +5,7 @@ import { all } from "~/lib/server/db";
 import { byCampaign, lastDays } from "~/lib/server/partner-reports";
 import { referralUrl } from "~/lib/server/referrals";
 import { REFERRAL_DESTINATIONS } from "~/lib/engine/commission";
+import { liveArticleDestinations } from "~/lib/server/insights-partner";
 import { fmtMoney, fmtShort } from "~/lib/server/time";
 
 const c = await affiliateContext(Astro);
@@ -27,7 +28,8 @@ const data = p ? await (async () => {
   const campaigns = await byCampaign(p.id, lastDays(90, now));
   return { links, campaigns };
 })() : null;
-const destLabel = (d: string) => REFERRAL_DESTINATIONS.find((x) => x.path === d)?.label ?? d;
+const articleDests = p ? await liveArticleDestinations() : [];
+const destLabel = (d: string) => REFERRAL_DESTINATIONS.find((x) => x.path === d)?.label ?? articleDests.find((x) => x.path === d)?.label ?? d;
 const visible = data?.links.filter((l) => showArchived || !l.archived) ?? [];
 const archivedCount = data?.links.filter((l) => l.archived).length ?? 0;
 const qrq = c.q ? `?p=${c.partner?.id}` : "";
@@ -39,7 +41,7 @@ const qrq = c.q ? `?p=${c.partner?.id}` : "";
         <h2 class="h3" id="new-link-h">Create a link</h2>
         <form class="af-form-grid" method="post" action="/api/affiliate/links" data-af-api>
           <div class="field"><label for="nl-dest">Destination</label>
-            <select id="nl-dest" name="destination" required>{REFERRAL_DESTINATIONS.map((d) => <option value={d.path}>{d.label}</option>)}</select>
+            <select id="nl-dest" name="destination" required>{REFERRAL_DESTINATIONS.map((d) => <option value={d.path}>{d.label}</option>)}{articleDests.length > 0 && <optgroup label="Insights articles">{articleDests.map((d) => <option value={d.path}>{d.label}</option>)}</optgroup>}</select>
           </div>
           <div class="field"><label for="nl-camp">Campaign identifier</label>
             <input id="nl-camp" name="campaign" type="text" maxlength="40" placeholder="e.g. newsletter-march" autocomplete="off" aria-describedby="nl-camp-h" />

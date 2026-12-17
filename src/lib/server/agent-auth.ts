@@ -45,7 +45,9 @@ export async function revokeAgentToken(id: string, adminId: string) {
 }
 
 async function agentFromRequest(request: Request): Promise<Actor | null> {
-  const h = request.headers.get("authorization") ?? "";
+  // X-ALA-Agent-Token lets agents pass preview deployments whose HTTP Basic gate occupies Authorization.
+  const xh = request.headers.get("x-ala-agent-token");
+  const h = xh ? `Bearer ${xh}` : request.headers.get("authorization") ?? "";
   const m = /^Bearer\s+(ala_agt_[A-Za-z0-9_-]{20,})$/.exec(h.trim());
   if (!m) return null;
   const row = await first<{ id: string; name: string; scopes_json: string; expires_at: number | null; revoked_at: number | null }>(
@@ -67,7 +69,7 @@ export async function requireActor(ctx: APIContext, scope: AgentScope): Promise<
     if (!agent.scopes.has(scope)) return bad(`This token lacks the "${scope}" scope`, 403);
     return agent;
   }
-  if (ctx.request.headers.get("authorization")) return bad("Invalid or expired token", 401);
+  if (/^Bearer\s/i.test(ctx.request.headers.get("authorization") ?? "") || ctx.request.headers.has("x-ala-agent-token")) return bad("Invalid or expired token", 401);
   const u = ctx.locals.user;
   if (!u) return bad("Sign in as an administrator or send an agent bearer token", 401);
   if (u.role !== "admin") return bad("Forbidden", 403);

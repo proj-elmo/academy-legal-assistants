@@ -1,0 +1,77 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parse } from "~/lib/server/insights";
+import { FINDING_LABELS } from "~/lib/server/seo-audit";
+import { csvResponse } from "~/lib/server/insights-api";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const status = ["open", "resolved", "dismissed"].includes(sp.get("status") ?? "") ? sp.get("status")! : "open";
+const kind = (sp.get("kind") ?? "").slice(0, 40);
+const severity = ["error", "warning", "info"].includes(sp.get("severity") ?? "") ? sp.get("severity")! : "";
+const where = ["f.status = ?"];
+const params: unknown[] = [status];
+if (kind) { where.push("f.kind = ?"); params.push(kind); }
+if (severity) { where.push("f.severity = ?"); params.push(severity); }
+const rows = await all<{ id: string; kind: string; page_id: string | null; severity: string; detail_json: string | null; status: string; first_seen_at: number; last_seen_at: number; url: string | null; title: string | null }>(
+  `SELECT f.*, p.url, p.title FROM seo_findings f LEFT JOIN seo_pages p ON p.id = f.page_id WHERE ${where.join(" AND ")}
+   ORDER BY CASE f.severity WHEN 'error' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END, f.kind, f.last_seen_at DESC LIMIT 500`, ...params);
+if (sp.get("format") === "csv") {
+  return csvResponse("seo-findings", ["id", "kind", "severity", "page", "url", "detail", "status", "first_seen", "last_seen"],
+    rows.map((r) => [r.id, r.kind, r.severity, r.page_id, r.url, r.detail_json, r.status, new Date(r.first_seen_at).toISOString(), new Date(r.last_seen_at).toISOString()]));
+}
+const kinds = await all<{ kind: string; n: number }>("SELECT kind, COUNT(*) AS n FROM seo_findings WHERE status = ? GROUP BY kind ORDER BY n DESC", status);
+const sev = await all<{ severity: string; n: number }>("SELECT severity, COUNT(*) AS n FROM seo_findings WHERE status = ? GROUP BY severity", status);
+const reviewDue = await all<{ id: string; slug: string; title: string; next_review_at: number; format: string }>(
+  "SELECT id, slug, title, next_review_at, format FROM ins_articles WHERE status IN ('published','update-required') AND next_review_at IS NOT NULL AND next_review_at < ? ORDER BY next_review_at LIMIT 100", Date.now() + 30 * 86_400_000);
+const q = (extra: Record<string, string>) => "?" + new URLSearchParams({ status, ...(kind ? { kind } : {}), ...(severity ? { severity } : {}), ...extra }).toString();
+const back = "/admin/insights/seo/maintenance" + q({});
+const describe = (d: Record<string, any>) => Object.entries(d).filter(([k, v]) => v !== null && v !== undefined && k !== "title").slice(0, 6)
+  .map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(", ") : k === "dueAt" ? fmtShort(Number(v)) : String(v)}`);
+---
+<Admin title="Content maintenance" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Content maintenance</h1><p>Findings from the scheduled link audit, review dates and the external source check. Findings resolve themselves when the problem is gone; dismissed findings stay dismissed. Nothing here changes a page or an article's status.</p></div>
+    <a class="btn btn-outline btn-sm" href={q({ format: "csv" })}>Export CSV</a>
+  </div>
+  <SeoNav />
+  <p class="seo-note">External sources are checked from outside the Worker with <code>node scripts/insights-cli.mjs sources</code> (HEAD, then GET when HEAD is refused); results appear here as “External source unreachable”.</p>
+  <nav class="ad-tabs" aria-label="Status">{["open", "resolved", "dismissed"].map((x) => <a href={`?status=${x}`} aria-current={status === x ? "page" : undefined}>{x}</a>)}</nav>
+  <div class="ad-actions" style="margin-bottom:.6rem">
+    <a class={`btn btn-xs ${!severity ? "" : "btn-ghost"}`} href={`?status=${status}${kind ? `&kind=${kind}` : ""}`}>All severities</a>
+    {sev.map((x) => <a class={`btn btn-xs ${severity === x.severity ? "" : "btn-ghost"}`} href={q({ severity: x.severity })}>{x.severity} ({x.n})</a>)}
+  </div>
+  {kinds.length > 0 && <div class="ad-actions" style="margin-bottom:.8rem"><a class={`btn btn-xs ${!kind ? "" : "btn-ghost"}`} href={`?status=${status}`}>All kinds</a>{kinds.map((k) => <a class={`btn btn-xs ${kind === k.kind ? "" : "btn-ghost"}`} href={`?status=${status}&kind=${k.kind}`}>{FINDING_LABELS[k.kind] ?? k.kind} ({k.n})</a>)}</div>}
+  {rows.length === 0 ? <div class="ad-empty"><p>No {status} findings{kind ? ` of this kind` : ""}.</p></div> : (
+    <div class="ad-table-wrap tall"><table class="ad-table" data-testid="findings-table">
+      <thead><tr><th scope="col">Finding</th><th scope="col">Page</th><th scope="col">Detail</th><th scope="col">Seen</th><th scope="col">Action</th></tr></thead>
+      <tbody>{rows.map((r) => (
+        <tr>
+          <td><strong>{FINDING_LABELS[r.kind] ?? r.kind}</strong><div class={`seo-sev-${r.severity}`}>{r.severity}</div></td>
+          <td style="max-width:18rem">{r.title ?? r.page_id}<div class="seo-url">{r.url ?? ""}</div></td>
+          <td class="seo-small" style="max-width:24rem">{describe(parse(r.detail_json, {})).map((x) => <div>{x}</div>)}</td>
+          <td class="seo-small nowrap">{fmtShort(r.first_seen_at)}<br />last {fmtShort(r.last_seen_at)}</td>
+          <td>{r.status === "open" ? (
+            <form method="post" action="/admin/insights/seo/action"><input type="hidden" name="action" value="finding-dismiss" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} /><button class="btn btn-ghost btn-xs" type="submit">Dismiss</button></form>
+          ) : r.status === "dismissed" ? (
+            <form method="post" action="/admin/insights/seo/action"><input type="hidden" name="action" value="finding-reopen" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} /><button class="btn btn-ghost btn-xs" type="submit">Reopen</button></form>
+          ) : <span class="tag tag-ok">resolved</span>}</td>
+        </tr>
+      ))}</tbody>
+    </table></div>
+  )}
+
+  <div class="seo-sec"><h2>Review schedule</h2><p>Live articles overdue or due within 30 days. Status is never changed automatically; an editor decides whether an update is required.</p></div>
+  {reviewDue.length === 0 ? <div class="ad-empty"><p>No reviews due in the next 30 days.</p></div> : (
+    <div class="ad-table-wrap"><table class="ad-table" data-testid="review-due">
+      <thead><tr><th scope="col">Article</th><th scope="col">Format</th><th scope="col">Review by</th></tr></thead>
+      <tbody>{reviewDue.map((a) => <tr><td>{a.title}<div class="seo-url">/insights/{a.slug}</div></td><td class="seo-small">{a.format}</td><td class={a.next_review_at < Date.now() ? "seo-sev-warning" : ""}>{fmtShort(a.next_review_at)}{a.next_review_at < Date.now() ? " (overdue)" : ""}</td></tr>)}</tbody>
+    </table></div>
+  )}
+</Admin>

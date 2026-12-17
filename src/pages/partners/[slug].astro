@@ -22,6 +22,7 @@ import { LESSON } from "~/lib/server/free-lesson";
 import { recordReferral } from "~/lib/server/referrals";
 import { BOT_UA } from "~/lib/server/analytics";
 import { cleanCampaign } from "~/lib/engine/commission";
+import { partnerReading } from "~/lib/server/insights-partner";
 
 Astro.response.headers.set("Cache-Control", "private, no-store");
 
@@ -94,6 +95,7 @@ const title = c ? (c.seo.title || `${c.orgName} and the Academy of Legal Assista
 const description = c ? (c.seo.description || c.intro.slice(0, 158)) : "This partner page does not exist.";
 const noindex = !page || page.preview || !!c?.seo.noindex;
 const accentStyle = c?.accent ? `--pa:${c.accent}` : undefined;
+const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
 ---
 <Base title={title} description={description} noindex={noindex} bodyClass={page?.preview ? "pt-has-preview" : ""}>
   {!page || !c ? (
@@ -183,6 +185,17 @@ const accentStyle = c?.accent ? `--pa:${c.accent}` : undefined;
           </section>
         )}
 
+        {reading.length > 0 && (
+          <section class="section-tight" aria-labelledby="pt-read-h" data-testid="partner-reading">
+            <div class="wrap">
+              <div class="mk-sh"><h2 id="pt-read-h">Recommended reading</h2><p>Free guides from ALA Insights, chosen for {c.orgName}.</p></div>
+              <ul class="pt-reading">
+                {reading.map((r) => (<li><a href={withRef(r.url)}>{r.title}</a>{r.dek && <p class="small muted">{r.dek}</p>}</li>))}
+              </ul>
+            </div>
+          </section>
+        )}
+
         <section class="section-tight" aria-labelledby="pt-about-h">
           <div class="wrap pt-about"><div>
             <h2 id="pt-about-h" class="sr-only">About this partnership</h2>
@@ -195,3 +208,10 @@ const accentStyle = c?.accent ? `--pa:${c.accent}` : undefined;
     </>
   )}
 </Base>
+
+<style>
+  .pt-reading { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.9rem 2rem; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); }
+  .pt-reading li { border-top: 1px solid var(--rule); padding-top: 0.75rem; }
+  .pt-reading a { font-weight: 600; }
+  .pt-reading p { margin: 0.3rem 0 0; }
+</style>

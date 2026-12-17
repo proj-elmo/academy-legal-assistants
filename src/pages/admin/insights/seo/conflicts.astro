@@ -1,0 +1,76 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parse } from "~/lib/server/insights";
+import { csvResponse } from "~/lib/server/insights-api";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const status = ["open", "accepted-difference", "actioned", "dismissed"].includes(sp.get("status") ?? "") ? sp.get("status")! : "open";
+const kind = (sp.get("kind") ?? "").slice(0, 40);
+const rows = await all<{ id: string; page_a: string; page_b: string; kind: string; score: number; evidence_json: string | null; recommendation: string | null; status: string; note: string | null; updated_at: number; url_a: string | null; title_a: string | null; status_a: string | null; url_b: string | null; title_b: string | null; status_b: string | null }>(
+  `SELECT c.*, a.url AS url_a, a.title AS title_a, a.status AS status_a, b.url AS url_b, b.title AS title_b, b.status AS status_b FROM seo_conflicts c
+   LEFT JOIN seo_pages a ON a.id = c.page_a LEFT JOIN seo_pages b ON b.id = c.page_b WHERE c.status = ? ${kind ? "AND c.kind = ?" : ""} ORDER BY c.score DESC LIMIT 300`, status, ...(kind ? [kind] : []));
+if (sp.get("format") === "csv") {
+  return csvResponse("seo-potential-conflicts", ["id", "page_a", "page_b", "kind", "score", "query_score", "title_score", "body_score", "shared_terms", "recommendation", "status", "note"],
+    rows.map((r) => { const e = parse<any>(r.evidence_json, {}); return [r.id, r.url_a, r.url_b, r.kind, r.score, e.scores?.query, e.scores?.title, e.scores?.body, (e.shared ?? []).join(" "), r.recommendation, r.status, r.note]; }));
+}
+const kinds = await all<{ kind: string; n: number }>("SELECT kind, COUNT(*) AS n FROM seo_conflicts WHERE status = ? GROUP BY kind ORDER BY n DESC", status);
+const back = `/admin/insights/seo/conflicts?status=${status}${kind ? `&kind=${kind}` : ""}`;
+---
+<Admin title="Potential conflicts" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Potential conflicts</h1><p>Pairs of pages whose queries, titles or text overlap enough that they may compete for the same search intent. Scores are deterministic Academy measures (phrase and TF-IDF similarity, cluster and intent); they are <strong>not</strong> confirmed cannibalisation, which would need search performance data.</p></div>
+    <a class="btn btn-outline btn-sm" href={`?status=${status}${kind ? `&kind=${kind}` : ""}&format=csv`}>Export CSV</a>
+  </div>
+  <SeoNav />
+  <p class="seo-note"><strong>Decisions are recorded, never automatic.</strong> Accepting a difference, marking actioned or dismissing only records your decision (with a note, in the audit log). Merging, consolidating, redirecting or changing a slug happens only through the editor's explicit approval flows (Insights → Redirects, and changeSlug), never from here. A decided pair reopens only if its score later rises notably.</p>
+  <nav class="ad-tabs" aria-label="Status">{["open", "accepted-difference", "actioned", "dismissed"].map((x) => <a href={`?status=${x}`} aria-current={status === x ? "page" : undefined}>{x}</a>)}</nav>
+  {kinds.length > 0 && <div class="ad-actions" style="margin-bottom:.8rem"><a class={`btn btn-xs ${!kind ? "" : "btn-ghost"}`} href={`?status=${status}`}>All kinds</a>{kinds.map((k) => <a class={`btn btn-xs ${kind === k.kind ? "" : "btn-ghost"}`} href={`?status=${status}&kind=${k.kind}`}>{k.kind} ({k.n})</a>)}</div>}
+  {rows.length === 0 ? <div class="ad-empty"><p>No {status} conflicts. Run “Scan for conflicts” on the overview to refresh.</p></div> : (
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="conflicts-table">
+        <thead><tr><th scope="col">Pages</th><th scope="col">Evidence</th><th scope="col">Recommendation</th><th scope="col">{status === "open" ? "Decision" : "Recorded"}</th></tr></thead>
+        <tbody>
+          {rows.map((r) => {
+            const e = parse<any>(r.evidence_json, {});
+            return (
+              <tr>
+                <td style="max-width:22rem">
+                  <div><strong>{r.title_a ?? r.page_a}</strong> <span class="seo-small">({r.status_a})</span><div class="seo-url">{r.url_a} {e.a?.query && <>· “{e.a.query}”</>}</div></div>
+                  <div style="margin-top:.35rem"><strong>{r.title_b ?? r.page_b}</strong> <span class="seo-small">({r.status_b})</span><div class="seo-url">{r.url_b} {e.b?.query && <>· “{e.b.query}”</>}</div></div>
+                </td>
+                <td style="max-width:20rem">
+                  <div><span class="tag tag-outline">{r.kind}</span> <strong class="seo-num">{r.score.toFixed(2)}</strong> <span class="seo-small">{e.level}</span></div>
+                  <div class="seo-small" style="margin-top:.25rem">Query {e.scores?.query ?? "—"} · title {e.scores?.title ?? "—"} · text {e.scores?.body ?? "—"}{e.sameCluster ? " · same cluster" : ""}{e.intentClash ? " · same intent" : ""}{e.commercial ? " · commercial page" : ""}</div>
+                  {e.shared?.length > 0 && <div class="seo-chips" style="margin-top:.3rem">{e.shared.map((t: string) => <span class="seo-chip">{t}</span>)}</div>}
+                </td>
+                <td class="seo-small seo-wrap" style="max-width:20rem">{r.recommendation}</td>
+                <td style="min-width:16rem">
+                  {r.status === "open" ? (
+                    <form method="post" action="/admin/insights/seo/action" class="pa-act">
+                      <input type="hidden" name="action" value="conflict" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} />
+                      <input type="text" name="note" required minlength="3" maxlength="1000" placeholder="Note (required)" aria-label={`Decision note for ${r.url_a} and ${r.url_b}`} />
+                      <button class="btn btn-outline btn-xs" type="submit" name="status" value="accepted-difference">Accept difference</button>
+                      <button class="btn btn-outline btn-xs" type="submit" name="status" value="actioned">Actioned</button>
+                      <button class="btn btn-ghost btn-xs" type="submit" name="status" value="dismissed">Dismiss</button>
+                    </form>
+                  ) : (
+                    <div class="seo-small"><span class="tag tag-muted">{r.status}</span> {fmtShort(r.updated_at)}{r.note && <div>{r.note}</div>}
+                      <form method="post" action="/admin/insights/seo/action" style="margin-top:.3rem"><input type="hidden" name="action" value="conflict" /><input type="hidden" name="status" value="open" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} /><button class="btn btn-ghost btn-xs" type="submit">Reopen</button></form>
+                    </div>
+                  )}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  )}
+</Admin>

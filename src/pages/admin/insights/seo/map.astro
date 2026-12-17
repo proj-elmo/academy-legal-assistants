@@ -1,0 +1,129 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { buildTopicalMap, GAP_THRESHOLD, type MapPage } from "~/lib/server/seo-registry";
+import { csvResponse } from "~/lib/server/insights-api";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const map = await buildTopicalMap();
+if (Astro.url.searchParams.get("format") === "csv") {
+  const rows = map.clusters.flatMap((c) => [...(c.cornerstone ? [c.cornerstone] : []), ...c.pages].map((p) => [c.id, c.name, p.url, p.title, p.pageType, p.status, p.isCornerstone, p.inbound, p.contextualInbound, p.outbound]));
+  return csvResponse("seo-topical-map", ["cluster", "cluster_name", "url", "title", "page_type", "status", "is_cornerstone", "inbound_pages", "contextual_inbound", "outbound_pages"], rows);
+}
+const edges = await all<{ s: string; d: string; n: number }>("SELECT source_page_id AS s, dest_page_id AS d, COUNT(*) AS n FROM seo_links WHERE dest_page_id IS NOT NULL AND location IN ('body','related','cta') AND dest_page_id != source_page_id GROUP BY s, d");
+const names = new Map(map.clusters.map((c) => [c.id, c.name]));
+const urlOf = new Map([...map.clusters.flatMap((c) => [...(c.cornerstone ? [c.cornerstone] : []), ...c.pages]), ...map.unclustered].map((p) => [p.id, p.url]));
+for (const r of await all<{ id: string; url: string }>("SELECT id, url FROM seo_pages")) if (!urlOf.has(r.id)) urlOf.set(r.id, r.url);
+const W = 400, H = 270, CX = W / 2, CY = H / 2 + 4;
+
+function layout(nodes: MapPage[], corner: MapPage | null) {
+  const pos = new Map<string, { x: number; y: number }>();
+  if (corner) pos.set(corner.id, { x: CX, y: CY });
+  const n = nodes.length;
+  const ring = (i: number, r: number, count: number) => ({ x: CX + r * Math.cos((2 * Math.PI * i) / count - Math.PI / 2), y: CY + r * 0.82 * Math.sin((2 * Math.PI * i) / count - Math.PI / 2) });
+  if (n <= 12) nodes.forEach((p, i) => pos.set(p.id, ring(i, corner ? 92 : 84, Math.max(n, 1))));
+  else {
+    const inner = Math.ceil(n * 0.4);
+    nodes.forEach((p, i) => pos.set(p.id, i < inner ? ring(i, 62, inner) : ring(i - inner, 118, n - inner)));
+  }
+  return pos;
+}
+const radius = (p: MapPage) => Math.min(13, 4 + Math.sqrt(p.contextualInbound) * 2.4);
+const fill = (p: MapPage) => (p.isCornerstone ? "#9A7A2E" : p.status !== "live" ? "#ffffff" : p.pageType === "article" ? "#2a4a3d" : "#14261F");
+const short = (t: string) => (t.length > 26 ? t.slice(0, 24) + "…" : t);
+---
+<Admin title="Topical authority map" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Topical authority map</h1><p>Each topic cluster with its cornerstone at the centre, supporting pages around it, and the contextual links between them. Node size reflects how many pages link to it in body copy. Coverage compares the cluster's user questions with the pages that answer them.</p></div>
+    <a class="btn btn-outline btn-sm" href="?format=csv">Export CSV</a>
+  </div>
+  <SeoNav />
+  <p class="seo-legend" aria-hidden="true">
+    <span><i style="background:#9A7A2E"></i>Cornerstone</span><span><i style="background:#2a4a3d"></i>Live article</span><span><i style="background:#14261F;border-radius:2px"></i>Live site page</span>
+    <span><i style="background:#fff;border:1.5px solid #2a4a3d"></i>Planned or draft</span><span>Lines: contextual links (darker = more)</span>
+  </p>
+  {map.clusters.length === 0 && <div class="ad-empty"><p>No clusters yet. Import <code>content/insights/architecture.json</code> with <code>node scripts/insights-cli.mjs import</code>.</p></div>}
+  <div class="seo-map" data-testid="topical-map">
+    {map.clusters.map((c) => {
+      const nodes = c.pages;
+      const pos = layout(nodes, c.cornerstone);
+      const all_ = [...(c.cornerstone ? [c.cornerstone] : []), ...nodes];
+      const ids = new Set(all_.map((p) => p.id));
+      const es = edges.filter((e) => ids.has(e.s) && ids.has(e.d));
+      const gaps = c.questions.filter((q) => !q.answeredBy);
+      const planned = c.questions.filter((q) => q.planned);
+      return (
+        <section class="seo-cluster" aria-labelledby={`cl-${c.id}`} data-cluster={c.id}>
+          <h2 id={`cl-${c.id}`}>{c.name}</h2>
+          <div class="seo-cl-meta">
+            {c.liveCount} live of {all_.length} pages · {c.internalLinks} internal links · {c.crossLinksOut} out / {c.crossLinksIn} in cross-cluster ·
+            coverage <strong>{c.coverage}%</strong> of {c.questions.length} questions
+            {!c.cornerstone && <span class="tag tag-bad" style="margin-left:.3rem">no cornerstone</span>}
+          </div>
+          <svg viewBox={`0 0 ${W} ${H}`} role="group" aria-label={`${c.name}: ${all_.length} pages, ${es.length} contextual link pairs`}>
+            {es.map((e) => { const a = pos.get(e.s)!, b = pos.get(e.d)!; return <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#2a4a3d" stroke-opacity={Math.min(0.75, 0.18 + e.n * 0.12)} stroke-width={1 + Math.min(2, e.n * 0.4)} />; })}
+            {nodes.filter((p) => p.cornerstoneId === c.cornerstone?.id && !es.some((e) => (e.s === p.id && e.d === c.cornerstone?.id))).map((p) => { const a = pos.get(p.id)!; return <line x1={a.x} y1={a.y} x2={CX} y2={CY} stroke="#9A7A2E" stroke-opacity="0.45" stroke-dasharray="3 3" />; })}
+            {all_.map((p) => {
+              const q = pos.get(p.id)!;
+              const r = p.isCornerstone ? 15 : radius(p);
+              const label = `${p.title} (${p.url}) — ${p.status}, ${p.contextualInbound} contextual inbound, ${p.outbound} outbound`;
+              return (
+                <a href={`/admin/insights/seo/registry?q=${encodeURIComponent(p.url)}`} aria-label={label}>
+                  <title>{label}</title>
+                  {p.pageType === "article" || p.isCornerstone
+                    ? <circle cx={q.x} cy={q.y} r={r} fill={fill(p)} stroke="#14261F" stroke-width={p.status === "live" ? 1 : 1.5} />
+                    : <rect x={q.x - r} y={q.y - r} width={r * 2} height={r * 2} rx="2" fill={fill(p)} stroke="#14261F" stroke-width="1" />}
+                  {(p.isCornerstone || all_.length <= 9) && (p.isCornerstone
+                    ? <text x={q.x} y={q.y + r + 12} text-anchor="middle" font-size="11" font-weight="600" fill="#14261F">{short(p.title)}</text>
+                    : <text x={q.x + (q.x > CX + 4 ? r + 4 : q.x < CX - 4 ? -(r + 4) : 0)} y={q.y + (Math.abs(q.x - CX) <= 4 ? (q.y < CY ? -(r + 4) : r + 11) : 3)} text-anchor={q.x > CX + 4 ? "start" : q.x < CX - 4 ? "end" : "middle"} font-size="10.5" fill="#3a4340">{short(p.title)}</text>)}
+                </a>
+              );
+            })}
+            {all_.length === 0 && <text x={CX} y={CY} text-anchor="middle" font-size="12" fill="#5a6360">No pages yet</text>}
+          </svg>
+          <details>
+            <summary>Pages ({all_.length})</summary>
+            <ul>{all_.map((p) => <li>{p.isCornerstone && <strong>Cornerstone: </strong>}<a href={`/admin/insights/seo/registry?q=${encodeURIComponent(p.url)}`}>{p.title}</a> <span class="seo-small">{p.url} · {p.status} · {p.contextualInbound} in / {p.outbound} out</span></li>)}</ul>
+          </details>
+          <details>
+            <summary>Questions: {c.questions.length - gaps.length - planned.length} answered, {planned.length} planned, {gaps.length} gaps</summary>
+            <ul data-testid={`gaps-${c.id}`}>
+              {c.questions.map((q) => (
+                <li class={!q.answeredBy ? "seo-gap" : q.planned ? "seo-planned" : ""}>
+                  {q.q} <span class="seo-small">— {q.answeredBy ? `${q.planned ? "planned: " : ""}${urlOf.get(q.answeredBy) ?? q.answeredBy} (${q.score})` : <a href={`/admin/insights/seo/opportunities?question=${encodeURIComponent(q.q)}&cluster=${c.id}#new-brief`}>gap: create a brief</a>}</span>
+                </li>
+              ))}
+            </ul>
+          </details>
+          <details>
+            <summary>Set cornerstone</summary>
+            <form method="post" action="/admin/insights/seo/action" class="seo-inline" style="margin-top:.5rem">
+              <input type="hidden" name="action" value="cluster-update" /><input type="hidden" name="id" value={c.id} /><input type="hidden" name="_back" value="/admin/insights/seo/map" />
+              <label class="sr-only" for={`corner-${c.id}`}>Cornerstone for {c.name}</label>
+              <select id={`corner-${c.id}`} name="cornerstone_page_id"><option value="">— none —</option>{all_.map((p) => <option value={p.id} selected={p.isCornerstone}>{p.title}</option>)}</select>
+              <button class="btn btn-xs btn-outline" type="submit">Save</button>
+            </form>
+          </details>
+        </section>
+      );
+    })}
+  </div>
+  {map.crossEdges.length > 0 && (
+    <section class="seo-card seo-cross" aria-labelledby="x-h">
+      <h2 id="x-h">Cross-cluster connections</h2>
+      <p>Contextual links between clusters (source cluster → destination cluster). Isolated clusters appear in Maintenance.</p>
+      <ul class="seo-list">{map.crossEdges.slice(0, 30).map((e) => <li><span>{names.get(e.from) ?? e.from} → {names.get(e.to) ?? e.to}</span><span class="n">{e.n}</span></li>)}</ul>
+    </section>
+  )}
+  {map.unclustered.length > 0 && (
+    <section class="seo-card seo-cross" aria-labelledby="u-h">
+      <h2 id="u-h">Pages without a cluster ({map.unclustered.length})</h2>
+      <ul class="seo-list">{map.unclustered.slice(0, 60).map((p) => <li><a href={`/admin/insights/seo/registry?q=${encodeURIComponent(p.url)}`}>{p.title}</a><span class="seo-small">{p.url} · {p.pageType}</span></li>)}</ul>
+    </section>
+  )}
+  <p class="seo-small">A question counts as answered when a page's primary or related query (or title) reaches a phrase similarity of {GAP_THRESHOLD} or more. This is an Academy heuristic to guide planning, not a search engine measure.</p>
+</Admin>

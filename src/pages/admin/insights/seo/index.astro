@@ -1,0 +1,78 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime } from "~/lib/server/time";
+import { FINDING_LABELS } from "~/lib/server/seo-audit";
+import { csvResponse } from "~/lib/server/insights-api";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const n = async (sql: string, ...p: unknown[]) => (await first<{ n: number }>(sql, ...p))?.n ?? 0;
+const [pages, live, articlesLive, clusters, cornerstones, findings, conflicts, recs, amendments, links, lastAudit, lastCrawl] = await Promise.all([
+  n("SELECT COUNT(*) AS n FROM seo_pages WHERE status != 'archived'"),
+  n("SELECT COUNT(*) AS n FROM seo_pages WHERE status = 'live'"),
+  n("SELECT COUNT(*) AS n FROM ins_articles WHERE status IN ('published','update-required')"),
+  n("SELECT COUNT(*) AS n FROM seo_clusters"),
+  n("SELECT COUNT(*) AS n FROM seo_clusters WHERE cornerstone_page_id IS NOT NULL"),
+  all<{ kind: string; severity: string; n: number }>("SELECT kind, severity, COUNT(*) AS n FROM seo_findings WHERE status = 'open' GROUP BY kind, severity ORDER BY CASE severity WHEN 'error' THEN 0 WHEN 'warning' THEN 1 ELSE 2 END, n DESC"),
+  n("SELECT COUNT(*) AS n FROM seo_conflicts WHERE status = 'open'"),
+  n("SELECT COUNT(*) AS n FROM seo_link_recs WHERE status = 'proposed'"),
+  n("SELECT COUNT(*) AS n FROM ins_amendments WHERE status IN ('proposed','approved')"),
+  n("SELECT COUNT(*) AS n FROM seo_links"),
+  first<{ created_at: number; detail_json: string | null }>("SELECT created_at, detail_json FROM audit_log WHERE action IN ('seo.audit_run','cron.run') ORDER BY id DESC LIMIT 1"),
+  first<{ t: number | null }>("SELECT MAX(captured_at) AS t FROM seo_links WHERE source_page_id LIKE 'page:%'"),
+]);
+const errors = findings.filter((f) => f.severity === "error").reduce((a, f) => a + f.n, 0);
+const warnings = findings.filter((f) => f.severity === "warning").reduce((a, f) => a + f.n, 0);
+if (Astro.url.searchParams.get("format") === "csv") return csvResponse("seo-findings-summary", ["kind", "severity", "open"], findings.map((f) => [f.kind, f.severity, f.n]));
+---
+<Admin title="SEO intelligence" crumbs={[["/admin/insights", "Insights"]]}>
+  <div class="ad-head">
+    <div><h1>SEO intelligence</h1><p>The semantic architecture, intent ownership, internal link graph and maintenance queues for the whole site. Every figure here is an Academy measure computed from our own pages and first-party analytics; there are no third-party scores.</p></div>
+    <a class="btn btn-outline btn-sm" href="?format=csv">Export CSV</a>
+  </div>
+  <SeoNav />
+  <div class="ad-kpis seo-kpis" data-testid="seo-kpis">
+    <div class="ad-kpi"><div class="l">Registry pages</div><div class="v">{pages}</div><div class="s">{live} live</div></div>
+    <div class="ad-kpi"><div class="l">Live articles</div><div class="v">{articlesLive}</div></div>
+    <div class="ad-kpi"><div class="l">Topic clusters</div><div class="v">{clusters}</div><div class="s">{cornerstones} with a cornerstone</div></div>
+    <div class="ad-kpi"><div class="l">Recorded links</div><div class="v">{links}</div><div class="s">static crawl {lastCrawl?.t ? fmtDateTime(lastCrawl.t) : "never"}</div></div>
+    <div class={`ad-kpi ${errors ? "bad" : warnings ? "warn" : ""}`}><div class="l">Open findings</div><div class="v">{findings.reduce((a, f) => a + f.n, 0)}</div><div class="s">{errors} errors · {warnings} warnings</div></div>
+    <div class={`ad-kpi ${conflicts ? "warn" : ""}`}><div class="l">Potential conflicts</div><div class="v">{conflicts}</div><div class="s">open, for review</div></div>
+    <div class="ad-kpi gold"><div class="l">Link recommendations</div><div class="v">{recs}</div><div class="s">proposed</div></div>
+    <div class="ad-kpi gold"><div class="l">Amendments queue</div><div class="v">{amendments}</div><div class="s">awaiting decision</div></div>
+  </div>
+
+  <div class="seo-grid">
+    <section class="seo-card" aria-labelledby="run-h">
+      <h2 id="run-h">Run now</h2>
+      <p>These also run on the daily schedule (audit, recommendations, conflict scan, analytics roll-up). They only record findings and suggestions; nothing on the site changes.</p>
+      <div class="seo-actions">
+        {[["audit", "Run link audit"], ["recs", "Recompute recommendations"], ["conflicts-scan", "Scan for conflicts"], ["crawl", "Crawl static pages"], ["rollup", "Roll up analytics"]].map(([a, l]) => (
+          <form method="post" action="/admin/insights/seo/action"><input type="hidden" name="action" value={a} /><input type="hidden" name="_back" value="/admin/insights/seo" /><button class={`btn btn-sm ${a === "audit" ? "" : "btn-outline"}`} type="submit" data-testid={`run-${a}`}>{l}</button></form>
+        ))}
+      </div>
+      <p class="seo-small" style="margin-top:.7rem">Last scheduled or manual run: {lastAudit ? fmtDateTime(lastAudit.created_at) : "never"}. Static pages are best crawled with <code>node scripts/insights-cli.mjs crawl</code>; the in-Worker crawl is capped at 40 pages and 20 seconds.</p>
+    </section>
+    <section class="seo-card" aria-labelledby="f-h">
+      <h2 id="f-h">Open findings by kind</h2>
+      {findings.length === 0 ? <p>No open findings. Run the audit after importing or publishing.</p> : (
+        <ul class="seo-list" data-testid="findings-summary">
+          {findings.map((f) => <li><a href={`/admin/insights/seo/maintenance?kind=${encodeURIComponent(f.kind)}`}>{FINDING_LABELS[f.kind] ?? f.kind}</a><span><span class={`seo-sev-${f.severity}`}>{f.severity}</span> <span class="n">{f.n}</span></span></li>)}
+        </ul>
+      )}
+    </section>
+    <section class="seo-card" aria-labelledby="w-h">
+      <h2 id="w-h">How this works</h2>
+      <ul class="seo-list">
+        <li><span><a href="/admin/insights/seo/registry">Intent registry</a>: one owner page per search intent; edits are versioned and protected from re-imports.</span></li>
+        <li><span><a href="/admin/insights/seo/conflicts">Potential conflicts</a>: deterministic overlap scores, never “confirmed cannibalisation”.</span></li>
+        <li><span><a href="/admin/insights/seo/links">Internal links</a>: recommendations and amendments to existing articles; approval mode is set in Insights settings.</span></li>
+        <li><span><a href="/admin/insights/seo/analytics">Editorial analytics</a>: first-party, consent-dependent; attribution limits are stated on the page.</span></li>
+      </ul>
+    </section>
+  </div>
+</Admin>

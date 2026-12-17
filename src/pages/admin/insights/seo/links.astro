@@ -1,0 +1,162 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { bfsDepth } from "~/lib/engine/seo-graph";
+import { csvResponse } from "~/lib/server/insights-api";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const sp = Astro.url.searchParams;
+const view = ["pages", "recs", "amendments"].includes(sp.get("view") ?? "") ? sp.get("view")! : "pages";
+const pages = await all<{ id: string; url: string; title: string; page_type: string; status: string; is_cornerstone: number; cornerstone_page_id: string | null; cluster_id: string | null; source: string }>(
+  "SELECT id, url, title, page_type, status, is_cornerstone, cornerstone_page_id, cluster_id, source FROM seo_pages WHERE status = 'live' ORDER BY url");
+const links = await all<{ source_page_id: string; source_url: string; dest_url: string; dest_page_id: string | null; location: string; anchor: string | null }>(
+  "SELECT source_page_id, source_url, dest_url, dest_page_id, location, anchor FROM seo_links");
+const depth = bfsDepth(links.map((l) => [l.source_url, l.dest_url.split("?")[0]]), ["/", "/insights"]);
+const haveRoot = links.some((l) => l.source_url === "/" || l.source_url === "/insights");
+const stat = new Map<string, { inb: Set<string>; ctx: Set<string>; out: Set<string> }>();
+const st = (id: string) => stat.get(id) ?? stat.set(id, { inb: new Set(), ctx: new Set(), out: new Set() }).get(id)!;
+for (const l of links) {
+  st(l.source_page_id).out.add(l.dest_url);
+  if (l.dest_page_id && l.dest_page_id !== l.source_page_id) { st(l.dest_page_id).inb.add(l.source_page_id); if (l.location === "body") st(l.dest_page_id).ctx.add(l.source_page_id); }
+}
+const rows = pages.map((p) => ({ ...p, inbound: stat.get(p.id)?.inb.size ?? 0, contextual: stat.get(p.id)?.ctx.size ?? 0, outbound: stat.get(p.id)?.out.size ?? 0, depth: depth.get(p.url) ?? null }));
+const supportersBack = (c: { id: string }) => rows.filter((r) => r.cornerstone_page_id === c.id);
+const cornerRows = rows.filter((r) => r.is_cornerstone).map((c) => {
+  const sup = supportersBack(c);
+  const linkingBack = sup.filter((x) => links.some((l) => l.source_page_id === x.id && l.dest_page_id === c.id && l.location === "body")).length;
+  const linkingOut = sup.filter((x) => links.some((l) => l.source_page_id === c.id && l.dest_page_id === x.id)).length;
+  return { ...c, supporting: sup.length, linkingBack, linkingOut };
+});
+const recs = view === "recs" ? await all<{ id: string; source_page_id: string; dest_page_id: string; location_hint: string | null; anchor: string | null; reason: string | null; score: number; kind: string; status: string; s_url: string | null; s_title: string | null; d_url: string | null; d_title: string | null }>(
+  `SELECT r.*, a.url AS s_url, a.title AS s_title, b.url AS d_url, b.title AS d_title FROM seo_link_recs r LEFT JOIN seo_pages a ON a.id = r.source_page_id LEFT JOIN seo_pages b ON b.id = r.dest_page_id
+   WHERE r.status = ? ORDER BY r.score DESC LIMIT 300`, ["proposed", "accepted", "rejected", "implemented", "stale"].includes(sp.get("status") ?? "") ? sp.get("status") : "proposed") : [];
+const amendStatus = ["proposed", "approved", "applied", "rejected", "stale"].includes(sp.get("status") ?? "") ? sp.get("status")! : "proposed";
+const amendments = view === "amendments" ? await all<{ id: string; article_id: string; kind: string; find_text: string; replace_text: string; reason: string | null; status: string; proposed_by: string | null; decided_by: string | null; created_at: number; slug: string | null; title: string | null; astatus: string | null }>(
+  `SELECT m.*, a.slug, a.title, a.status AS astatus FROM ins_amendments m LEFT JOIN ins_articles a ON a.id = m.article_id WHERE m.status = ? ORDER BY m.created_at DESC LIMIT 200`, amendStatus) : [];
+
+if (sp.get("format") === "csv") {
+  if (view === "recs") return csvResponse("seo-link-recommendations", ["source", "destination", "score", "kind", "anchor", "location_hint", "reason", "status"], recs.map((r) => [r.s_url, r.d_url, r.score, r.kind, r.anchor, r.location_hint, r.reason, r.status]));
+  if (view === "amendments") return csvResponse("seo-link-amendments", ["id", "article", "kind", "find", "replace", "reason", "status", "proposed_by"], amendments.map((m) => [m.id, m.slug, m.kind, m.find_text, m.replace_text, m.reason, m.status, m.proposed_by]));
+  return csvResponse("seo-link-graph", ["url", "title", "page_type", "cluster", "is_cornerstone", "inbound_pages", "contextual_inbound", "outbound_urls", "click_depth"], rows.map((r) => [r.url, r.title, r.page_type, r.cluster_id, r.is_cornerstone, r.inbound, r.contextual, r.outbound, r.depth]));
+}
+const orphans = rows.filter((r) => r.inbound === 0 && r.url !== "/").length;
+const deep = rows.filter((r) => r.depth !== null && r.depth > s.insights.maxClickDepth).length;
+const unreachable = haveRoot ? rows.filter((r) => r.depth === null).length : null;
+const contextualTotal = links.filter((l) => l.location === "body").length;
+const commercial = rows.filter((r) => r.page_type === "commercial").sort((a, b) => a.contextual - b.contextual);
+const sortKey = sp.get("sort") ?? "inbound";
+const sorted = [...rows].sort((a, b) => sortKey === "outbound" ? a.outbound - b.outbound : sortKey === "depth" ? (b.depth ?? 99) - (a.depth ?? 99) : a.contextual - b.contextual || a.inbound - b.inbound);
+const maxIn = Math.max(1, ...rows.map((r) => r.contextual));
+/** Split find/replace into common prefix, removed, added, common suffix for the diff preview. */
+function diff(a: string, b: string) {
+  let i = 0; while (i < a.length && i < b.length && a[i] === b[i]) i++;
+  let j = 0; while (j < a.length - i && j < b.length - i && a[a.length - 1 - j] === b[b.length - 1 - j]) j++;
+  return { pre: a.slice(0, i), del: a.slice(i, a.length - j), ins: b.slice(i, b.length - j), post: a.slice(a.length - j) };
+}
+const tabHref = (v: string) => `?view=${v}`;
+---
+<Admin title="Internal links" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Internal link graph</h1><p>Links recorded from article bodies and templates (on save) and from rendered site pages (crawl). Recommendations come from the deterministic engine; amendments are the proposed edits to existing articles that implement them.</p></div>
+    <a class="btn btn-outline btn-sm" href={`?view=${view}&format=csv`}>Export CSV</a>
+  </div>
+  <SeoNav />
+  <div class="ad-kpis seo-kpis" data-testid="link-kpis">
+    <div class="ad-kpi"><div class="l">Recorded links</div><div class="v">{links.length}</div><div class="s">{contextualTotal} contextual (body)</div></div>
+    <div class={`ad-kpi ${orphans ? "warn" : ""}`}><div class="l">Live pages with no inbound</div><div class="v">{orphans}</div><div class="s">of {rows.length} live pages</div></div>
+    <div class={`ad-kpi ${deep ? "warn" : ""}`}><div class="l">Deeper than {s.insights.maxClickDepth} clicks</div><div class="v">{haveRoot ? deep : "—"}</div><div class="s">{haveRoot ? `${unreachable} unreachable from / or /insights` : "crawl / and /insights first"}</div></div>
+    <div class="ad-kpi gold"><div class="l">Amendment mode</div><div class="v" style="font-size:1.1rem">{s.insights.linkAmendments === "direct" ? "Direct" : "Approval"}</div><div class="s">Insights settings</div></div>
+  </div>
+  <nav class="ad-tabs" aria-label="Internal link views" style="margin-top:1rem">
+    <a href={tabHref("pages")} aria-current={view === "pages" ? "page" : undefined}>Pages and connectivity</a>
+    <a href={tabHref("recs")} aria-current={view === "recs" ? "page" : undefined}>Recommendations</a>
+    <a href={tabHref("amendments")} aria-current={view === "amendments" ? "page" : undefined}>Amendments queue</a>
+  </nav>
+
+  {view === "pages" && (
+    <>
+      <div class="seo-grid">
+        <section class="seo-card" aria-labelledby="cs-h">
+          <h2 id="cs-h">Cornerstone connectivity</h2>
+          <p>Supporting pages should link to their cornerstone in the body, and the cornerstone should link out to them.</p>
+          {cornerRows.length === 0 ? <p>No cornerstones registered.</p> : (
+            <table class="ad-table"><thead><tr><th scope="col">Cornerstone</th><th scope="col" class="seo-num">Contextual in</th><th scope="col" class="seo-num">Supporting → it</th><th scope="col" class="seo-num">It → supporting</th></tr></thead>
+              <tbody>{cornerRows.map((c) => <tr><td>{c.title}<div class="seo-url">{c.url}</div></td><td class="seo-num">{c.contextual}</td><td class="seo-num">{c.linkingBack}/{c.supporting}</td><td class="seo-num">{c.linkingOut}/{c.supporting}</td></tr>)}</tbody></table>
+          )}
+        </section>
+        <section class="seo-card" aria-labelledby="cm-h">
+          <h2 id="cm-h">Commercial pages</h2>
+          <p>Distinct pages linking to each commercial page from body copy (relevant links only; no quotas).</p>
+          <ul class="seo-list">{commercial.map((c) => <li><span>{c.title}<div class="seo-url">{c.url}</div></span><span><span class="seo-meter gold"><span style={`width:${Math.round((c.contextual / maxIn) * 100)}%`}></span></span><span class="n">{c.contextual}</span></span></li>)}</ul>
+        </section>
+      </div>
+      <div class="seo-sec"><h2>Every live page</h2><p>Sort: <a href="?view=pages&sort=inbound">fewest inbound</a> · <a href="?view=pages&sort=outbound">fewest outbound</a> · <a href="?view=pages&sort=depth">deepest</a></p></div>
+      <div class="ad-table-wrap tall"><table class="ad-table" data-testid="link-pages">
+        <thead><tr><th scope="col">Page</th><th scope="col">Type</th><th scope="col" class="seo-num">Contextual inbound</th><th scope="col" class="seo-num">All inbound</th><th scope="col" class="seo-num">Outbound</th><th scope="col" class="seo-num">Click depth</th></tr></thead>
+        <tbody>{sorted.map((r) => <tr class={r.inbound === 0 && r.url !== "/" ? "hl" : ""}>
+          <td>{r.title}{r.is_cornerstone ? <span class="tag tag-gold" style="margin-left:.3rem">cornerstone</span> : null}<div class="seo-url">{r.url}</div></td>
+          <td class="seo-small">{r.page_type}</td>
+          <td class="seo-num"><span class="seo-meter"><span style={`width:${Math.round((r.contextual / maxIn) * 100)}%`}></span></span>{r.contextual}</td>
+          <td class="seo-num">{r.inbound}</td><td class="seo-num">{r.outbound}</td>
+          <td class="seo-num">{r.depth ?? (haveRoot ? "unreachable" : "—")}</td>
+        </tr>)}</tbody>
+      </table></div>
+    </>
+  )}
+
+  {view === "recs" && (
+    <>
+      <p class="seo-note">Each suggestion names the source, destination, a suggested anchor (varied across sources to avoid exact-match repetition), where it fits and why. Accepting records the decision; the link itself is added in the editor or through an amendment, never inserted blindly.</p>
+      <nav class="ad-tabs" aria-label="Recommendation status">{["proposed", "accepted", "implemented", "rejected", "stale"].map((x) => <a href={`?view=recs&status=${x}`} aria-current={(sp.get("status") ?? "proposed") === x ? "page" : undefined}>{x}</a>)}</nav>
+      {recs.length === 0 ? <div class="ad-empty"><p>No recommendations in this state. Use “Recompute recommendations” on the overview.</p></div> : (
+        <div class="ad-table-wrap tall"><table class="ad-table" data-testid="recs-table">
+          <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Anchor and location</th><th scope="col">Why</th><th scope="col" class="seo-num">Score</th><th scope="col">Decision</th></tr></thead>
+          <tbody>{recs.map((r) => <tr>
+            <td style="max-width:16rem">{r.s_title}<div class="seo-url">{r.s_url}</div></td>
+            <td style="max-width:16rem">{r.d_title}<div class="seo-url">{r.d_url}</div></td>
+            <td style="max-width:16rem">{r.anchor ? <strong>“{r.anchor}”</strong> : "—"}<div class="seo-small">{r.location_hint}</div></td>
+            <td class="seo-small" style="max-width:18rem"><span class="tag tag-outline">{r.kind}</span> {r.reason}</td>
+            <td class="seo-num">{r.score.toFixed(2)}</td>
+            <td>{r.status === "proposed" ? (
+              <form method="post" action="/admin/insights/seo/action" class="seo-inline">
+                <input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value="/admin/insights/seo/links?view=recs" />
+                <button class="btn btn-outline btn-xs" type="submit" name="action" value="rec-accept">Accept</button>
+                <button class="btn btn-ghost btn-xs" type="submit" name="action" value="rec-reject">Reject</button>
+              </form>) : <span class="tag tag-muted">{r.status}</span>}</td>
+          </tr>)}</tbody>
+        </table></div>
+      )}
+    </>
+  )}
+
+  {view === "amendments" && (
+    <>
+      <p class="seo-note">Proposed minimal edits to existing articles, mostly a link wrapped around words already in a sentence (the bidirectional workflow on publication, or an agent). {s.insights.linkAmendments === "direct" ? "Direct mode is on: minor link amendments are applied automatically, and still create a revision." : "Approval mode: nothing changes until you apply. Applying saves a new revision you can roll back."}</p>
+      <nav class="ad-tabs" aria-label="Amendment status">{["proposed", "approved", "applied", "rejected", "stale"].map((x) => <a href={`?view=amendments&status=${x}`} aria-current={amendStatus === x ? "page" : undefined}>{x}</a>)}</nav>
+      {amendments.length === 0 ? <div class="ad-empty"><p>No {amendStatus} amendments.</p></div> : (
+        <div class="ad-table-wrap tall"><table class="ad-table" data-testid="amendments-table">
+          <thead><tr><th scope="col">Article</th><th scope="col">Change</th><th scope="col">Decision</th></tr></thead>
+          <tbody>{amendments.map((m) => { const d = diff(m.find_text, m.replace_text); return (
+            <tr>
+              <td style="max-width:16rem"><strong>{m.title}</strong><div class="seo-url">/insights/{m.slug} · {m.astatus}</div><div class="seo-small">{m.kind} · {fmtShort(m.created_at)} · {m.proposed_by?.startsWith("agent:") ? "agent" : m.proposed_by?.startsWith("system:") ? "system" : "editor"}</div></td>
+              <td><div class="seo-diff" aria-label="Proposed change">{d.pre}{d.del && <del>{d.del}</del>}{d.ins && <ins>{d.ins}</ins>}{d.post}</div><div class="seo-small">{m.reason}</div></td>
+              <td style="min-width:14rem">{["proposed", "approved"].includes(m.status) ? (
+                <form method="post" action="/admin/insights/seo/action" class="seo-inline">
+                  <input type="hidden" name="id" value={m.id} /><input type="hidden" name="_back" value={`/admin/insights/seo/links?view=amendments&status=${amendStatus}`} />
+                  {m.status === "proposed" && <button class="btn btn-outline btn-xs" type="submit" name="action" value="amend-approve">Approve</button>}
+                  <button class="btn btn-xs" type="submit" name="action" value="amend-apply" data-testid={`apply-${m.id}`}>Apply</button>
+                  <button class="btn btn-ghost btn-xs" type="submit" name="action" value="amend-reject">Reject</button>
+                </form>) : <span class="tag tag-muted">{m.status}</span>}</td>
+            </tr>); })}</tbody>
+        </table></div>
+      )}
+    </>
+  )}
+</Admin>

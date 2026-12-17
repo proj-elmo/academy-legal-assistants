@@ -1,0 +1,131 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { parse, SEARCH_INTENTS, PRODUCT_KEYS, type SeoPageRow } from "~/lib/server/insights";
+import { PAGE_TYPES } from "~/lib/server/seo-registry";
+import { csvResponse } from "~/lib/server/insights-api";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const q = (sp.get("q") ?? "").slice(0, 120);
+const cluster = (sp.get("cluster") ?? "").slice(0, 80);
+const type = (sp.get("type") ?? "").slice(0, 40);
+const status = (sp.get("status") ?? "").slice(0, 20);
+const where: string[] = [];
+const params: unknown[] = [];
+if (q) { where.push("(lower(p.title) LIKE ? OR lower(p.url) LIKE ? OR lower(coalesce(p.primary_query,'')) LIKE ? OR lower(coalesce(p.related_queries_json,'')) LIKE ?)"); const l = `%${q.toLowerCase()}%`; params.push(l, l, l, l); }
+if (cluster) { where.push(cluster === "-" ? "p.cluster_id IS NULL" : "p.cluster_id = ?"); if (cluster !== "-") params.push(cluster); }
+if (type) { where.push("p.page_type = ?"); params.push(type); }
+if (status) { where.push("p.status = ?"); params.push(status); }
+const rows = await all<SeoPageRow & { cluster_name: string | null; corner_url: string | null; changes: number }>(
+  `SELECT p.*, c.name AS cluster_name, cp.url AS corner_url, (SELECT COUNT(*) FROM seo_changes h WHERE h.page_id = p.id) AS changes
+   FROM seo_pages p LEFT JOIN seo_clusters c ON c.id = p.cluster_id LEFT JOIN seo_pages cp ON cp.id = p.cornerstone_page_id
+   ${where.length ? "WHERE " + where.join(" AND ") : ""} ORDER BY p.cluster_id IS NULL, c.sort, p.cluster_id, p.is_cornerstone DESC, p.page_type, p.url LIMIT 600`, ...params);
+if (sp.get("format") === "csv") {
+  return csvResponse("seo-intent-registry", ["id", "url", "title", "page_type", "source", "status", "indexable", "cluster", "is_cornerstone", "cornerstone", "primary_topic", "primary_intent", "primary_query", "related_queries", "secondary_intents", "audience", "entities", "purpose", "products", "modules", "scope", "exclusions", "last_review_at", "updated_at"],
+    rows.map((r) => [r.id, r.url, r.title, r.page_type, r.source, r.status, r.indexable, r.cluster_id, r.is_cornerstone, r.corner_url, r.primary_topic, r.primary_intent, r.primary_query, parse<string[]>(r.related_queries_json, []).join("; "), parse<string[]>(r.secondary_intents_json, []).join("; "), r.audience, parse<string[]>(r.entities_json, []).join("; "), r.purpose, parse<string[]>(r.products_json, []).join("; "), parse<string[]>(r.modules_json, []).join("; "), r.scope, r.exclusions, r.last_review_at ? new Date(r.last_review_at).toISOString() : "", new Date(r.updated_at).toISOString()]));
+}
+const clusters = await all<{ id: string; name: string }>("SELECT id, name FROM seo_clusters ORDER BY sort, name");
+const cornerOptions = await all<{ id: string; title: string; url: string }>("SELECT id, title, url FROM seo_pages WHERE is_cornerstone = 1 ORDER BY title");
+const ids = rows.slice(0, 600).map((r) => r.id);
+const history = ids.length ? await all<{ page_id: string; field: string; before_value: string | null; after_value: string | null; actor: string | null; created_at: number }>(
+  `SELECT page_id, field, before_value, after_value, actor, created_at FROM seo_changes WHERE page_id IN (${ids.map(() => "?").join(",")}) ORDER BY id DESC LIMIT 3000`, ...ids) : [];
+const histFor = (id: string) => history.filter((h) => h.page_id === id).slice(0, 6);
+const join = (s: string | null) => parse<string[]>(s, []).join(", ");
+const qs = (extra: Record<string, string>) => "?" + new URLSearchParams({ ...(q ? { q } : {}), ...(cluster ? { cluster } : {}), ...(type ? { type } : {}), ...(status ? { status } : {}), ...extra }).toString();
+const back = "/admin/insights/seo/registry" + qs({}).replace(/^\?$/, "");
+const who = (a: string | null) => (!a ? "—" : a.startsWith("import:") ? "import" : a.startsWith("agent:") ? "agent" : a.startsWith("system:") ? "system" : "admin");
+---
+<Admin title="Intent ownership registry" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Search intent ownership registry</h1><p>One record per indexable or planned page: its primary topic, intent and query, cluster and cornerstone, audience, products, scope and exclusions. Every edit is kept in the change history, and later imports never overwrite a field edited here.</p></div>
+    <a class="btn btn-outline btn-sm" href={qs({ format: "csv" })}>Export CSV</a>
+  </div>
+  <SeoNav />
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="URL, title or query" /></div>
+    <div class="f"><label for="cluster">Cluster</label><select id="cluster" name="cluster"><option value="">All</option><option value="-" selected={cluster === "-"}>No cluster</option>{clusters.map((c) => <option value={c.id} selected={cluster === c.id}>{c.name}</option>)}</select></div>
+    <div class="f"><label for="type">Type</label><select id="type" name="type"><option value="">All</option>{PAGE_TYPES.map((t) => <option value={t} selected={type === t}>{t}</option>)}</select></div>
+    <div class="f"><label for="status">Status</label><select id="status" name="status"><option value="">All</option>{["live", "draft", "planned", "archived", "redirected"].map((t) => <option value={t} selected={status === t}>{t}</option>)}</select></div>
+    <button class="btn btn-sm" type="submit">Filter</button>
+    <span class="seo-small">{rows.length} page(s)</span>
+  </form>
+  <div class="ad-table-wrap tall">
+    <table class="ad-table" data-testid="registry-table">
+      <thead><tr><th scope="col">Page</th><th scope="col">Intent and query</th><th scope="col">Cluster and cornerstone</th><th scope="col">Audience, products, scope</th><th scope="col">Edit</th></tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr data-page={r.id}>
+            <td class="seo-wrap" style="max-width:20rem">
+              <strong>{r.title}</strong>
+              <div class="seo-url">{r.url}</div>
+              <div class="seo-chips" style="margin-top:.25rem"><span class="seo-chip">{r.page_type}</span><span class="seo-chip">{r.source}</span><span class={`tag ${r.status === "live" ? "tag-ok" : r.status === "archived" ? "tag-muted" : "tag-gold"}`}>{r.status}</span>{!r.indexable && <span class="tag tag-muted">noindex</span>}{r.is_cornerstone ? <span class="tag tag-gold">cornerstone</span> : null}</div>
+            </td>
+            <td style="max-width:18rem">
+              <div><span class="seo-small">{r.primary_intent ?? "no intent"}</span></div>
+              <div>{r.primary_query ? <strong>“{r.primary_query}”</strong> : <span class="seo-sev-warning">no primary query</span>}</div>
+              {r.related_queries_json && join(r.related_queries_json) && <div class="seo-small">Also: {join(r.related_queries_json)}</div>}
+              {r.primary_topic && <div class="seo-small">Topic: {r.primary_topic}</div>}
+            </td>
+            <td style="max-width:14rem">
+              <div>{r.cluster_name ?? <span class="seo-small">—</span>}</div>
+              {r.corner_url && <div class="seo-small">Supports {r.corner_url}</div>}
+            </td>
+            <td style="max-width:20rem" class="seo-small">
+              {r.audience && <div>Audience: {r.audience}</div>}
+              {join(r.products_json) && <div>Products: {join(r.products_json)}</div>}
+              {r.scope && <div>Scope: {r.scope}</div>}
+              {r.exclusions && <div>Excludes: {r.exclusions}</div>}
+              {r.last_review_at && <div>Reviewed {fmtShort(r.last_review_at)}</div>}
+            </td>
+            <td>
+              <details class="seo-edit">
+                <summary>Edit{r.changes ? ` (${r.changes} changes)` : ""}</summary>
+                <form method="post" action="/admin/insights/seo/action">
+                  <input type="hidden" name="action" value="registry-update" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value={back} />
+                  {r.source !== "article" && <div class="full"><label for={`t-${r.id}`}>Title</label><input id={`t-${r.id}`} type="text" name="title" value={r.title} maxlength="200" required /></div>}
+                  {r.source !== "article" && <div><label for={`pt-${r.id}`}>Page type</label><select id={`pt-${r.id}`} name="page_type">{PAGE_TYPES.map((t) => <option value={t} selected={r.page_type === t}>{t}</option>)}</select></div>}
+                  <div><label for={`in-${r.id}`}>Primary intent</label><select id={`in-${r.id}`} name="primary_intent"><option value="">—</option>{SEARCH_INTENTS.map((t) => <option value={t} selected={r.primary_intent === t}>{t}</option>)}</select></div>
+                  <div><label for={`pq-${r.id}`}>Primary query</label><input id={`pq-${r.id}`} type="text" name="primary_query" value={r.primary_query ?? ""} maxlength="200" /></div>
+                  <div><label for={`tp-${r.id}`}>Primary topic</label><input id={`tp-${r.id}`} type="text" name="primary_topic" value={r.primary_topic ?? ""} maxlength="200" /></div>
+                  <div class="full"><label for={`rq-${r.id}`}>Related queries (comma-separated)</label><input id={`rq-${r.id}`} type="text" name="related_queries" value={join(r.related_queries_json)} /></div>
+                  <div><label for={`cl-${r.id}`}>Cluster</label><select id={`cl-${r.id}`} name="cluster_id"><option value="">—</option>{clusters.map((c) => <option value={c.id} selected={r.cluster_id === c.id}>{c.name}</option>)}</select></div>
+                  <div><label for={`cp-${r.id}`}>Cornerstone it supports</label><select id={`cp-${r.id}`} name="cornerstone_page_id"><option value="">—</option>{cornerOptions.filter((c) => c.id !== r.id).map((c) => <option value={c.id} selected={r.cornerstone_page_id === c.id}>{c.title}</option>)}</select></div>
+                  <div><label><input type="checkbox" name="is_cornerstone" value="1" checked={!!r.is_cornerstone} /> This page is a cornerstone</label></div>
+                  <div><label for={`pu-${r.id}`}>Purpose</label><select id={`pu-${r.id}`} name="purpose"><option value="">—</option>{["informational", "commercial"].map((t) => <option value={t} selected={r.purpose === t}>{t}</option>)}</select></div>
+                  <div class="full"><label for={`au-${r.id}`}>Audience</label><input id={`au-${r.id}`} type="text" name="audience" value={r.audience ?? ""} maxlength="500" /></div>
+                  <div class="full"><label for={`en-${r.id}`}>Entities (comma-separated)</label><input id={`en-${r.id}`} type="text" name="entities" value={join(r.entities_json)} /></div>
+                  <div class="full"><label for={`pr-${r.id}`}>Products (comma-separated: {PRODUCT_KEYS.join(", ")})</label><input id={`pr-${r.id}`} type="text" name="products" value={join(r.products_json)} /></div>
+                  <div class="full"><label for={`sc-${r.id}`}>Scope</label><textarea id={`sc-${r.id}`} name="scope" maxlength="2000">{r.scope ?? ""}</textarea></div>
+                  <div class="full"><label for={`ex-${r.id}`}>Exclusions</label><textarea id={`ex-${r.id}`} name="exclusions" maxlength="2000">{r.exclusions ?? ""}</textarea></div>
+                  <div class="full seo-inline"><label><input type="checkbox" name="reviewed" value="1" /> Mark reviewed today</label><button class="btn btn-sm" type="submit" data-testid={`save-${r.id}`}>Save</button></div>
+                </form>
+                {histFor(r.id).length > 0 && <ul class="seo-hist">{histFor(r.id).map((h) => <li>{fmtShort(h.created_at)} · {who(h.actor)} · {h.field}: {(h.before_value ?? "∅").slice(0, 40)} → {(h.after_value ?? "∅").slice(0, 60)}</li>)}</ul>}
+              </details>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+
+  <section class="seo-card" style="margin-top:1.2rem" aria-labelledby="add-h">
+    <h2 id="add-h">Add a planned page</h2>
+    <p>Reserve intent ownership before a page exists. A planned <code>/insights/&lt;slug&gt;</code> URL creates an article in “idea” status; any other URL creates a planned registry record.</p>
+    <form method="post" action="/admin/insights/seo/action" class="ad-filters" data-testid="add-planned">
+      <input type="hidden" name="action" value="registry-add" /><input type="hidden" name="_back" value="/admin/insights/seo/registry" />
+      <div class="f"><label for="np-url">URL</label><input id="np-url" name="url" type="text" required placeholder="/insights/…" maxlength="300" /></div>
+      <div class="f"><label for="np-title">Title</label><input id="np-title" name="title" type="text" required maxlength="200" /></div>
+      <div class="f"><label for="np-q">Primary query</label><input id="np-q" name="primary_query" type="text" maxlength="200" /></div>
+      <div class="f"><label for="np-i">Intent</label><select id="np-i" name="primary_intent">{SEARCH_INTENTS.map((t) => <option value={t}>{t}</option>)}</select></div>
+      <div class="f"><label for="np-t">Type</label><select id="np-t" name="page_type">{PAGE_TYPES.filter((t) => t !== "article").map((t) => <option value={t}>{t}</option>)}</select></div>
+      <div class="f"><label for="np-c">Cluster</label><select id="np-c" name="cluster_id"><option value="">—</option>{clusters.map((c) => <option value={c.id}>{c.name}</option>)}</select></div>
+      <button class="btn btn-sm" type="submit">Add planned page</button>
+    </form>
+  </section>
+</Admin>

@@ -1,0 +1,108 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import SeoNav from "~/components/admin/SeoNav.astro";
+import "~/styles/admin-seo.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { buildTopicalMap } from "~/lib/server/seo-registry";
+import { csvResponse } from "~/lib/server/insights-api";
+import { slugify } from "~/lib/server/insights-render";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const map = await buildTopicalMap();
+const gaps = map.clusters.flatMap((c) => c.questions.filter((q) => !q.answeredBy).map((q) => ({ cluster: c.id, clusterName: c.name, question: q.q, best: q.score })));
+const proposals = await all<{ id: string; title: string; proposed_slug: string | null; primary_query: string | null; primary_intent: string | null; cluster_id: string | null; recommendation: string | null; target_page_id: string | null; status: string; rationale: string | null; created_at: number; exists_: number }>(
+  `SELECT p.*, EXISTS (SELECT 1 FROM ins_articles a WHERE a.slug = p.proposed_slug) AS exists_ FROM ins_proposals p WHERE p.status IN ('open','accepted') ORDER BY p.status = 'open' DESC, p.updated_at DESC LIMIT 300`);
+const planned = await all<{ id: string; url: string; title: string; page_type: string; primary_query: string | null; cluster_id: string | null; source: string; article_status: string | null }>(
+  `SELECT p.id, p.url, p.title, p.page_type, p.primary_query, p.cluster_id, p.source, a.status AS article_status FROM seo_pages p LEFT JOIN ins_articles a ON a.id = p.article_id WHERE p.status IN ('planned','draft') ORDER BY p.cluster_id, p.url LIMIT 300`);
+const updates = await all<{ id: string; kind: string; page_id: string; detail_json: string | null; url: string | null; title: string | null }>(
+  `SELECT f.id, f.kind, f.page_id, f.detail_json, p.url, p.title FROM seo_findings f LEFT JOIN seo_pages p ON p.id = f.page_id WHERE f.status = 'open' AND f.kind IN ('review-due','underlinked-cornerstone','no-contextual-inbound','missing-cornerstone') ORDER BY f.kind LIMIT 200`);
+const consolidate = await all<{ id: string; url_a: string; url_b: string; recommendation: string | null; score: number }>(
+  `SELECT c.id, a.url AS url_a, b.url AS url_b, c.recommendation, c.score FROM seo_conflicts c LEFT JOIN seo_pages a ON a.id = c.page_a LEFT JOIN seo_pages b ON b.id = c.page_b WHERE c.status = 'open' AND (c.recommendation LIKE 'update%' OR c.recommendation LIKE 'consolidate%' OR c.recommendation LIKE 'expand%' OR c.recommendation LIKE 'merge%') ORDER BY c.score DESC LIMIT 50`);
+if (sp.get("format") === "csv") {
+  return csvResponse("seo-opportunities", ["type", "cluster", "item", "query_or_detail", "recommendation", "status"], [
+    ...gaps.map((g) => ["coverage-gap", g.cluster, g.question, `best match ${g.best}`, "create or expand", "open"]),
+    ...proposals.map((p) => ["proposal", p.cluster_id, p.title, p.primary_query, p.recommendation, p.status]),
+    ...planned.map((p) => ["planned-page", p.cluster_id, p.url, p.primary_query, p.article_status ?? p.source, "planned"]),
+    ...updates.map((u) => ["update", "", u.url ?? u.page_id, u.kind, "update", "open"]),
+  ]);
+}
+const clusters = map.clusters.map((c) => ({ id: c.id, name: c.name, coverage: c.coverage, qs: c.questions.length }));
+const preQ = (sp.get("question") ?? "").slice(0, 300);
+const preCluster = (sp.get("cluster") ?? "").slice(0, 80);
+const queryFrom = (q: string) => q.toLowerCase().replace(/[?!.]+$/, "").replace(/^(what|how|why|when|where|who|which|do|does|can|is|are|should)\s+/, (m) => m).trim();
+const KIND: Record<string, string> = { "review-due": "Review overdue", "underlinked-cornerstone": "Strengthen cornerstone", "no-contextual-inbound": "Needs inbound links", "missing-cornerstone": "Cluster needs a cornerstone" };
+---
+<Admin title="Content opportunities" crumbs={[["/admin/insights", "Insights"], ["/admin/insights/seo", "SEO"]]}>
+  <div class="ad-head">
+    <div><h1>Content opportunities</h1><p>Unanswered user questions in each cluster, planned pages and proposals, and existing pages that should be expanded or updated rather than duplicated. Creating a brief first checks overlap with every registered page.</p></div>
+    <a class="btn btn-outline btn-sm" href="?format=csv">Export CSV</a>
+  </div>
+  <SeoNav />
+
+  <div class="seo-grid">
+    <section class="seo-card" aria-labelledby="cov-h">
+      <h2 id="cov-h">Cluster coverage</h2>
+      <ul class="seo-list">{clusters.map((c) => <li><a href={`/admin/insights/seo/map#cl-${c.id}`}>{c.name}</a><span><span class={`seo-meter ${c.coverage < 50 ? "gold" : ""}`}><span style={`width:${c.coverage}%`}></span></span><span class="n seo-fixed">{c.coverage}%</span><span class="seo-small seo-fixed">of {c.qs}</span></span></li>)}</ul>
+    </section>
+    <section class="seo-card" id="new-brief" aria-labelledby="nb-h">
+      <h2 id="nb-h">Create a brief from an opportunity</h2>
+      <p>Creates a draft semantic brief and an article in “idea” status. Refused when a live or planned page already owns a similar query, unless you confirm after review.</p>
+      <form method="post" action="/admin/insights/seo/action" class="seo-edit" data-testid="brief-form">
+        <input type="hidden" name="action" value="brief-from-opportunity" /><input type="hidden" name="_back" value="/admin/insights/seo/opportunities" />
+        <div style="display:grid;gap:.5rem">
+          <div><label for="b-title">Working title</label><input id="b-title" name="title" type="text" required maxlength="200" value={preQ} /></div>
+          <div><label for="b-q">Primary query</label><input id="b-q" name="primary_query" type="text" required maxlength="200" value={preQ ? queryFrom(preQ) : ""} /></div>
+          <div><label for="b-slug">Slug (optional)</label><input id="b-slug" name="slug" type="text" maxlength="90" value={preQ ? slugify(queryFrom(preQ)) : ""} /></div>
+          <div><label for="b-cl">Cluster</label><select id="b-cl" name="cluster_id"><option value="">—</option>{clusters.map((c) => <option value={c.id} selected={preCluster === c.id}>{c.name}</option>)}</select></div>
+          <input type="hidden" name="question" value={preQ} />
+          <div class="seo-inline"><label><input type="checkbox" name="confirm" value="1" /> Create anyway after reviewing overlap</label><button class="btn btn-sm" type="submit">Create brief</button></div>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div class="seo-sec"><h2>Coverage gaps</h2><p>{gaps.length} question(s) with no page answering them</p></div>
+  {gaps.length === 0 ? <div class="ad-empty"><p>No gaps: every cluster question has a matching page (or there are no clusters yet).</p></div> : (
+    <div class="ad-table-wrap"><table class="ad-table" data-testid="gaps-table">
+      <thead><tr><th scope="col">Question</th><th scope="col">Cluster</th><th scope="col" class="seo-num">Best match</th><th scope="col">Action</th></tr></thead>
+      <tbody>{gaps.map((g) => <tr><td>{g.question}</td><td>{g.clusterName}</td><td class="seo-num">{g.best}</td><td><a class="btn btn-xs btn-outline" href={`?question=${encodeURIComponent(g.question)}&cluster=${g.cluster}#new-brief`}>Create brief</a></td></tr>)}</tbody>
+    </table></div>
+  )}
+
+  <div class="seo-sec"><h2>Proposals</h2><p>From the architecture and agents; overlap decision recorded with each</p></div>
+  {proposals.length === 0 ? <div class="ad-empty"><p>No open or accepted proposals.</p></div> : (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th scope="col">Proposal</th><th scope="col">Query and intent</th><th scope="col">Decision</th><th scope="col">Rationale</th><th scope="col">State</th></tr></thead>
+      <tbody>{proposals.map((p) => <tr>
+        <td><strong>{p.title}</strong>{p.proposed_slug && <div class="seo-url">/insights/{p.proposed_slug}</div>}</td>
+        <td>{p.primary_query ?? "—"}<div class="seo-small">{p.primary_intent ?? ""} {p.cluster_id ? `· ${p.cluster_id}` : ""}</div></td>
+        <td><span class="tag tag-outline">{p.recommendation ?? "undecided"}</span>{p.target_page_id && <div class="seo-small">into {p.target_page_id.replace(/^page:|^article:/, "")}</div>}</td>
+        <td class="seo-small seo-wrap">{p.rationale ?? ""}</td>
+        <td>{p.status}{p.exists_ ? <div class="seo-small">article exists</div> : p.recommendation === "create" ? <div class="seo-small">not yet drafted</div> : null}<div class="seo-small">{fmtShort(p.created_at)}</div></td>
+      </tr>)}</tbody>
+    </table></div>
+  )}
+
+  <div class="seo-sec"><h2>Planned and draft pages</h2><p>{planned.length} reserved in the registry</p></div>
+  {planned.length > 0 && (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th scope="col">Page</th><th scope="col">Primary query</th><th scope="col">Cluster</th><th scope="col">State</th></tr></thead>
+      <tbody>{planned.map((p) => <tr><td>{p.title}<div class="seo-url">{p.url}</div></td><td>{p.primary_query ?? <span class="seo-sev-warning">none</span>}</td><td>{p.cluster_id ?? "—"}</td><td>{p.article_status ?? p.source}</td></tr>)}</tbody>
+    </table></div>
+  )}
+
+  <div class="seo-sec"><h2>Expand or update existing pages</h2><p>Better than a new URL when a page already owns the intent</p></div>
+  {updates.length === 0 && consolidate.length === 0 ? <div class="ad-empty"><p>Nothing flagged. Run the audit and the conflict scan to refresh.</p></div> : (
+    <div class="ad-table-wrap"><table class="ad-table">
+      <thead><tr><th scope="col">Page</th><th scope="col">Why</th><th scope="col">Where</th></tr></thead>
+      <tbody>
+        {consolidate.map((c) => <tr><td>{c.url_a}<div class="seo-small">and {c.url_b}</div></td><td>{c.recommendation}</td><td><a href="/admin/insights/seo/conflicts">Conflicts</a></td></tr>)}
+        {updates.map((u) => <tr><td>{u.title ?? u.page_id}<div class="seo-url">{u.url ?? ""}</div></td><td>{KIND[u.kind] ?? u.kind}</td><td><a href={u.kind === "review-due" ? "/admin/insights/seo/maintenance?kind=review-due" : "/admin/insights/seo/links"}>{u.kind === "review-due" ? "Maintenance" : "Internal links"}</a></td></tr>)}
+      </tbody>
+    </table></div>
+  )}
+</Admin>

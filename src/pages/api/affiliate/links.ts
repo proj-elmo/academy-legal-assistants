@@ -6,6 +6,7 @@ import { newId } from "~/lib/server/crypto";
 import { audit, clean, rateLimit } from "~/lib/server/security";
 import { referralUrl } from "~/lib/server/referrals";
 import { REFERRAL_DESTINATIONS, cleanCampaign } from "~/lib/engine/commission";
+import { liveArticleTitle } from "~/lib/server/insights-partner";
 
 const MAX_ACTIVE_LINKS = 200;
 
@@ -34,7 +35,7 @@ export const POST: APIRoute = async (ctx) => {
 
   if (!(await rateLimit(`aff-link:${partner.id}`, 30, 3600))) return reply(ctx, back, { ok: false, error: "You have created a lot of links in the last hour. Please try again later.", status: 429 });
   const destination = String(b.destination ?? "/");
-  if (!REFERRAL_DESTINATIONS.some((d) => d.path === destination)) return reply(ctx, back, { ok: false, error: "Choose a destination from the list" });
+  if (!REFERRAL_DESTINATIONS.some((d) => d.path === destination) && !(await liveArticleTitle(destination))) return reply(ctx, back, { ok: false, error: "Choose a destination from the list" });
   const campaign = cleanCampaign(b.campaign);
   const label = clean(b.label, 80) || null;
   const n = await first<{ n: number }>("SELECT COUNT(*) AS n FROM referral_links WHERE partner_id = ? AND archived = 0", partner.id);

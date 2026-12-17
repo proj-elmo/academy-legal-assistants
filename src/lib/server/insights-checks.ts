@@ -191,6 +191,7 @@ export async function publishArticle(articleId: string, actor: Actor, opts: { at
   }
   await recordSeoChange(articlePageId(article.id), "status", article.status, at ? "scheduled" : "published", actor.ref);
   await audit(actor.userId, at ? "insights.scheduled" : "insights.published", article.id, { slug: article.slug, by: actor.ref, at });
+  if (!at) try { await (await import("./seo-links")).onArticlePublished(article.id, actor.ref); } catch (e) { console.error("bidirectional linking failed", e); }
   return { status: at ? "scheduled" : "published", at };
 }
 
