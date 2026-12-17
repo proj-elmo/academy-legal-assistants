@@ -1,0 +1,118 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { previewEmail } from "~/lib/server/email";
+import { campaignEmailData, countRecipients, getCampaign, sendingBudget } from "~/lib/server/newsletter";
+import { parse } from "~/lib/server/insights";
+import { toLondonInput } from "~/lib/server/insights-admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const c = await getCampaign(Astro.params.id ?? "");
+if (!c) return new Response("Not found", { status: 404 });
+const ids = parse<string[]>(c.article_ids_json, []);
+const topics = parse<string[]>(c.topics_json, []);
+const chosen = ids.length ? await all<{ id: string; title: string; status: string; published_at: number | null }>(`SELECT id, title, status, published_at FROM ins_articles WHERE id IN (${ids.map(() => "?").join(",")})`, ...ids) : [];
+const ordered = ids.map((i) => chosen.find((x) => x.id === i)).filter(Boolean) as typeof chosen;
+const recent = await all<{ id: string; title: string; published_at: number | null }>("SELECT id, title, published_at FROM ins_articles WHERE status IN ('published','update-required') AND format != 'briefing' ORDER BY published_at DESC LIMIT 60");
+const knownTopics = await all<{ v: string }>("SELECT DISTINCT lower(j.value) AS v FROM newsletter_subscribers s, json_each(CASE WHEN json_valid(s.prefs_json) AND json_type(s.prefs_json) = 'array' THEN s.prefs_json ELSE '[]' END) j WHERE s.status = 'active' LIMIT 30").catch(() => []);
+const recipients = await countRecipients(topics);
+const budget = await sendingBudget();
+const data = await campaignEmailData(c, null);
+const email = previewEmail("newsletter-campaign", data);
+const stats = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM newsletter_sends WHERE campaign_id = ? GROUP BY status", c.id);
+const stat = (s: string) => stats.find((x) => x.status === s)?.n ?? 0;
+const webArticle = c.web_article_id ? await first<{ id: string; title: string; status: string }>("SELECT id, title, status FROM ins_articles WHERE id = ?", c.web_article_id) : null;
+const draft = c.status === "draft";
+const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-gold", sending: "tag-warn", sent: "tag-ok", cancelled: "tag-muted" };
+const notLive = ordered.filter((a) => a.status !== "published" && a.status !== "update-required");
+---
+<Admin title={c.subject} crumbs={[["/admin/insights", "Insights"], ["/admin/insights/newsletter", "ALA Briefing"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>{c.subject}</h1><p><span class={`tag ${CSTATUS[c.status]}`} data-testid="campaign-status">{c.status}</span> · created {fmtShort(c.created_at)}{c.scheduled_at && ` · scheduled ${fmtDateTime(c.scheduled_at)}`}{c.sent_at && ` · finished ${fmtDateTime(c.sent_at)}`}</p></div>
+  </div>
+  <div class="ins-layout">
+    <div>
+      <form class="ad-card" method="post" action="/api/admin/insights/campaigns" data-testid="campaign-form">
+        <h2>Edition</h2>
+        <input type="hidden" name="action" value="save" /><input type="hidden" name="id" value={c.id} />
+        <fieldset disabled={!draft} style="border:0;padding:0;margin:0">
+          <div class="ad-form-grid" style="grid-template-columns: 3fr 2fr">
+            <div class="field"><label for="c-subject">Subject</label><input id="c-subject" name="subject" type="text" required maxlength="150" value={c.subject} /></div>
+            <div class="field"><label for="c-pre">Preheader</label><input id="c-pre" name="preheader" type="text" maxlength="200" value={c.preheader ?? ""} /></div>
+          </div>
+          <div class="field"><label for="c-intro">Introduction (Markdown: links, bold, lists of short paragraphs)</label><textarea id="c-intro" name="intro_md" rows="6" maxlength="5000">{c.intro_md ?? ""}</textarea></div>
+          <div class="ad-grid">
+            <div class="field"><label for="c-arts">Articles, in order (ids, one per line)</label><textarea id="c-arts" name="article_ids" rows="6" class="mono" data-arts>{ids.join("\n")}</textarea>
+              <div class="ad-inline" style="margin-top:.35rem"><label class="sr-only" for="c-add">Add a published article</label><select id="c-add" data-add-art><option value="">Add a published article…</option>{recent.map((r) => <option value={r.id}>{r.title} ({fmtShort(r.published_at)})</option>)}</select></div>
+            </div>
+            <div class="field"><label for="c-topics">Topics (comma-separated; empty = all subscribers)</label><input id="c-topics" name="topics" type="text" value={topics.join(", ")} />
+              <p class="hint">{knownTopics.length ? `Topics subscribers chose: ${knownTopics.map((t) => t.v).join(", ")}.` : "No topic preferences recorded yet."} Subscribers without preferences receive every edition.</p>
+              <dl class="ins-kv" style="margin-top:.6rem"><dt>Current recipients</dt><dd data-testid="recipients">{recipients}</dd><dt>Articles</dt><dd>{ordered.length}</dd></dl>
+              {ordered.length > 0 && <ol class="small" style="margin:.3rem 0 0;padding-left:1.2rem">{ordered.map((a) => <li>{a.title}</li>)}</ol>}
+              {notLive.length > 0 && <p class="small ins-bad">Not published (left out of the email): {notLive.map((a) => a.title).join("; ")}</p>}
+            </div>
+          </div>
+          {draft && <div class="ad-actions"><button class="btn btn-sm" type="submit">Save draft</button></div>}
+        </fieldset>
+        {!draft && <p class="small muted">Only drafts can be edited. {c.status === "scheduled" && "Cancel the schedule to edit."}</p>}
+      </form>
+      <section class="ad-section">
+        <div class="ad-card-head"><h2>Email preview</h2><span class="small muted">Subject: {email.subject}</span></div>
+        <iframe class="ins-email" title="Email preview" srcdoc={email.html} sandbox="" data-testid="email-preview"></iframe>
+      </section>
+    </div>
+    <aside class="ins-side">
+      <div class="ad-card">
+        <h2>Test</h2>
+        <form method="post" action="/api/admin/insights/campaigns"><input type="hidden" name="action" value="test" /><input type="hidden" name="id" value={c.id} /><p class="small">Sends this edition to your own address ({me.email}) only.</p><button class="btn btn-outline btn-sm" type="submit" data-testid="test-send">Send test to me</button></form>
+      </div>
+      {draft && (
+        <div class="ad-card">
+          <h2>Send</h2>
+          <p class="small">To {recipients} subscriber{recipients === 1 ? "" : "s"} today. Batches of {budget.batch} per hour within the caps; {budget.budget} could go out right now.</p>
+          <form method="post" action="/api/admin/insights/campaigns" class="ins-stack">
+            <input type="hidden" name="id" value={c.id} />
+            <label for="c-at" class="small">Schedule (Europe/London)</label>
+            <input id="c-at" type="datetime-local" name="at" value={toLondonInput(c.scheduled_at)} />
+            <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="confirm" value="1" required /> Send this edition to subscribers</label>
+            <div class="ad-actions"><button class="btn btn-sm" type="submit" name="action" value="schedule">Schedule</button><button class="btn btn-outline btn-sm" type="submit" name="action" value="start">Start sending now</button></div>
+          </form>
+        </div>
+      )}
+      {(c.status === "scheduled" || c.status === "sending") && (
+        <div class="ad-card"><h2>{c.status === "sending" ? "Sending" : "Scheduled"}</h2>
+          <form method="post" action="/api/admin/insights/campaigns" data-confirm={c.status === "sending" ? "Stop sending? Emails already sent cannot be recalled." : "Cancel the schedule?"}><input type="hidden" name="action" value="cancel" /><input type="hidden" name="id" value={c.id} /><button class="btn btn-outline btn-sm" type="submit">{c.status === "sending" ? "Stop sending" : "Cancel schedule"}</button></form>
+        </div>
+      )}
+      <div class="ad-card" data-testid="send-stats">
+        <h2>Delivery</h2>
+        <div class="ins-meter ok"><span style={`width:${c.recipients ? Math.min(100, Math.round((stat("sent") / c.recipients) * 100)) : 0}%`}></span></div>
+        <dl class="ins-kv"><dt>Recipients at start</dt><dd>{c.recipients || "—"}</dd><dt>Sent</dt><dd>{stat("sent")}</dd><dt>Failed</dt><dd>{stat("failed")}</dd><dt>Started</dt><dd>{fmtDateTime(c.started_at)}</dd><dt>Finished</dt><dd>{fmtDateTime(c.sent_at)}</dd></dl>
+        <p class="small muted">Open and click tracking is not used.</p>
+      </div>
+      <div class="ad-card">
+        <h2>Web edition</h2>
+        {webArticle ? <p class="small"><a href={`/admin/insights/articles/${webArticle.id}`}>{webArticle.title}</a> ({webArticle.status})</p> : (
+          <form method="post" action="/api/admin/insights/campaigns"><input type="hidden" name="action" value="web-draft" /><input type="hidden" name="id" value={c.id} /><p class="small">Create a draft “ALA Briefing edition” article at /insights/&lt;slug&gt; when the edition has standalone value. It goes through the normal checks.</p><button class="btn btn-ghost btn-sm" type="submit">Create web draft</button></form>
+        )}
+      </div>
+    </aside>
+  </div>
+  <script is:inline>
+    (function () {
+      var sel = document.querySelector("[data-add-art]"), ta = document.querySelector("[data-arts]");
+      if (sel && ta) sel.addEventListener("change", function () {
+        if (!sel.value) return;
+        var ids = ta.value.split(/\s+/).filter(Boolean);
+        if (ids.indexOf(sel.value) < 0) ids.push(sel.value);
+        ta.value = ids.join("\n"); sel.value = "";
+      });
+    })();
+  </script>
+</Admin>

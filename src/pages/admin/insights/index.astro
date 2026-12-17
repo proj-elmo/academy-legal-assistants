@@ -1,0 +1,75 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { INSIGHT_STATUSES, STATUS_LABELS } from "~/lib/server/insights";
+import { runChecks } from "~/lib/server/insights-checks";
+import { sendingBudget } from "~/lib/server/newsletter";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const now = Date.now();
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM ins_articles GROUP BY status");
+const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+const reviewDue = await all<{ id: string; title: string; slug: string; next_review_at: number }>(
+  "SELECT id, title, slug, next_review_at FROM ins_articles WHERE status IN ('published','update-required') AND next_review_at IS NOT NULL AND next_review_at <= ? ORDER BY next_review_at LIMIT 12", now + 30 * 86_400_000);
+const scheduled = await all<{ id: string; title: string; scheduled_at: number }>("SELECT id, title, scheduled_at FROM ins_articles WHERE status = 'scheduled' ORDER BY scheduled_at LIMIT 12");
+const pipeline = await all<{ id: string; title: string; status: string; updated_at: number }>(
+  "SELECT id, title, status, updated_at FROM ins_articles WHERE status IN ('fact-check','review','approved','update-required') ORDER BY updated_at DESC LIMIT 10");
+// Failing checks for articles about to go out (approved or scheduled). Bounded to keep the page fast.
+const near = await all<{ id: string; title: string; status: string }>("SELECT id, title, status FROM ins_articles WHERE status IN ('approved','scheduled') ORDER BY COALESCE(scheduled_at, updated_at) LIMIT 8");
+const failing: { id: string; title: string; status: string; fails: string[] }[] = [];
+for (const a of near) {
+  try {
+    const r = await runChecks(a.id);
+    const fails = r.results.filter((x) => x.status === "fail").map((x) => x.label);
+    if (r.blocking) failing.push({ ...a, fails });
+  } catch { /* article vanished */ }
+}
+const subs = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_subscribers WHERE status = 'active'"))?.n ?? 0;
+const nextCampaign = await first<{ id: string; subject: string; status: string; scheduled_at: number | null }>("SELECT id, subject, status, scheduled_at FROM newsletter_campaigns WHERE status IN ('scheduled','sending') ORDER BY scheduled_at LIMIT 1");
+const research = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM research_projects WHERE status = 'collecting'"))?.n ?? 0;
+const budget = await sendingBudget();
+const findings = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM seo_findings WHERE status = 'open'"))?.n ?? 0;
+---
+<Admin title="Insights" crumbs={[]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>ALA Insights</h1><p>Editorial pipeline, scheduled publications, review queues and the newsletter at a glance.</p></div>
+    <div class="ad-actions"><a class="btn btn-sm" href="/admin/insights/articles#new-article">New article</a><a class="btn btn-outline btn-sm" href="/admin/insights/calendar">Calendar</a></div>
+  </div>
+
+  <div class="ad-kpis" data-testid="insights-kpis">
+    {INSIGHT_STATUSES.map((s) => (
+      <div class={`ad-kpi ${s === "update-required" && cnt(s) ? "bad" : s === "scheduled" || s === "approved" ? "gold" : ""}`}><a href={`/admin/insights/articles?status=${s}`}><div class="l">{STATUS_LABELS[s]}</div><div class="v">{cnt(s)}</div></a></div>
+    ))}
+  </div>
+
+  <div class="ad-grid ad-section">
+    <div class="ad-card">
+      <div class="ad-card-head"><h2>Blocked before publication</h2><span class="small muted">Approved or scheduled articles failing a blocking check</span></div>
+      {failing.length ? <ul class="ins-checks">{failing.map((f) => <li class="ins-check fail"><strong><a href={`/admin/insights/articles/${f.id}#checks`}>{f.title}</a></strong><span class="d">{STATUS_LABELS[f.status as keyof typeof STATUS_LABELS]} · {f.fails.join("; ")}</span></li>)}</ul> : <p class="small muted">Nothing blocked.</p>}
+    </div>
+    <div class="ad-card">
+      <div class="ad-card-head"><h2>Scheduled</h2><a class="small" href="/admin/insights/calendar">Calendar</a></div>
+      {scheduled.length ? <table class="ad-table"><tbody>{scheduled.map((r) => <tr><td><a href={`/admin/insights/articles/${r.id}`}>{r.title}</a></td><td class="nowrap small">{fmtDateTime(r.scheduled_at)}</td></tr>)}</tbody></table> : <p class="small muted">No scheduled publications.</p>}
+    </div>
+    <div class="ad-card">
+      <div class="ad-card-head"><h2>Due for review</h2><a class="small" href="/admin/insights/articles?view=review">All</a></div>
+      {reviewDue.length ? <table class="ad-table"><tbody>{reviewDue.map((r) => <tr><td><a href={`/admin/insights/articles/${r.id}`}>{r.title}</a></td><td class={`nowrap small ${r.next_review_at < now ? "ins-bad" : ""}`}>{fmtShort(r.next_review_at)}</td></tr>)}</tbody></table> : <p class="small muted">No published article is due for review in the next 30 days.</p>}
+    </div>
+    <div class="ad-card">
+      <div class="ad-card-head"><h2>In editorial review</h2><a class="small" href="/admin/insights/articles?status=fact-check">All</a></div>
+      {pipeline.length ? <table class="ad-table"><tbody>{pipeline.map((r) => <tr><td><a href={`/admin/insights/articles/${r.id}`}>{r.title}</a></td><td><span class={`tag st st-${r.status}`}>{STATUS_LABELS[r.status as keyof typeof STATUS_LABELS]}</span></td><td class="nowrap small">{fmtShort(r.updated_at)}</td></tr>)}</tbody></table> : <p class="small muted">Nothing awaiting fact-check, review or approval.</p>}
+    </div>
+  </div>
+
+  <div class="ad-grid ad-grid-3 ad-section">
+    <div class="ad-card"><h2>ALA Briefing</h2><dl class="ins-kv"><dt>Active subscribers</dt><dd>{subs}</dd><dt>Next edition</dt><dd>{nextCampaign ? <a href={`/admin/insights/newsletter/campaigns/${nextCampaign.id}`}>{nextCampaign.subject}</a> : "None scheduled"}</dd><dt>Can send now</dt><dd>{budget.budget} (batch {budget.batch}, daily cap {budget.dailyCap})</dd></dl><a class="small" href="/admin/insights/newsletter">Manage</a></div>
+    <div class="ad-card"><h2>Research</h2><p class="small">{research} project{research === 1 ? "" : "s"} collecting responses. Results are published only with enough genuine data.</p><a class="small" href="/admin/insights/research">Projects</a></div>
+    <div class="ad-card"><h2>Maintenance</h2><p class="small">{findings} open audit finding{findings === 1 ? "" : "s"} (broken links, orphans, missing metadata). The SEO dashboards hold the queues.</p><p class="small"><a href="/admin/insights/redirects">Redirects</a> · <a href="/admin/insights/taxonomy">Taxonomy</a> · <a href="/admin/insights/agents">Agent tokens</a></p></div>
+  </div>
+</Admin>

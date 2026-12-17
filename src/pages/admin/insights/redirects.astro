@@ -1,0 +1,54 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { redirectProblems } from "~/lib/server/insights-admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const rows = await all<{ from_slug: string; to_slug: string; reason: string | null; approved_by: string; created_at: number; email: string | null }>(
+  "SELECT r.*, u.email FROM ins_redirects r LEFT JOIN users u ON u.id = r.approved_by ORDER BY r.created_at DESC");
+const problems = await redirectProblems();
+---
+<Admin title="Redirects" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Redirects</h1><p>Permanent (301) redirects between <span class="mono">/insights/&lt;slug&gt;</span> URLs. Redirects are never created automatically: each one is approved by an administrator with a reason, and chains and loops are refused.</p></div></div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); align-items:start">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="redirects-table">
+        <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Reason and approval</th><th scope="col"><span class="sr-only">Remove</span></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class={problems.has(r.from_slug) ? "hl" : ""}>
+              <td class="mono small">/insights/{r.from_slug}</td>
+              <td class="mono small">/insights/{r.to_slug}{problems.has(r.from_slug) && <div class="ins-bad">{problems.get(r.from_slug)}</div>}</td>
+              <td class="small">{r.reason ?? "—"}<div class="muted">{r.email ?? r.approved_by} · {fmtShort(r.created_at)}</div></td>
+              <td>
+                <details><summary class="btn btn-ghost btn-xs">Remove…</summary>
+                  <form method="post" action="/api/admin/insights/redirects" class="ad-card" style="margin-top:.3rem;min-width:16rem"><input type="hidden" name="action" value="remove" /><input type="hidden" name="from" value={r.from_slug} />
+                    <label class="small" for={`rr-${r.from_slug}`}>Reason</label><input id={`rr-${r.from_slug}`} name="reason" type="text" required maxlength="300" />
+                    <label class="small" style="display:flex;gap:.4rem;margin-top:.3rem"><input type="checkbox" name="approve" value="1" required /> Approve removal</label>
+                    <button class="btn btn-outline btn-xs" type="submit" style="margin-top:.3rem">Remove redirect</button></form>
+                </details>
+              </td>
+            </tr>
+          ))}
+          {!rows.length && <tr><td colspan="4" class="ad-empty">No redirects.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <form class="ad-card" method="post" action="/api/admin/insights/redirects" data-testid="redirect-form">
+      <h2>Add a redirect</h2>
+      <p class="small muted">To retire a live article, archive it from its editor and choose the redirect there. Slug changes record their redirect automatically after approval.</p>
+      <input type="hidden" name="action" value="add" />
+      <div class="field"><label for="rd-from">From slug</label><input id="rd-from" name="from" type="text" required maxlength="120" placeholder="old-slug" /></div>
+      <div class="field"><label for="rd-to">To slug</label><input id="rd-to" name="to" type="text" required maxlength="120" placeholder="live-article-slug" /></div>
+      <div class="field"><label for="rd-reason">Reason</label><input id="rd-reason" name="reason" type="text" required maxlength="300" /></div>
+      <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="approve" value="1" required /> I approve this permanent redirect</label>
+      <button class="btn btn-sm" type="submit" style="margin-top:.5rem">Save redirect</button>
+    </form>
+  </div>
+</Admin>

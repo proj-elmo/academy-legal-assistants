@@ -1,0 +1,12 @@
+---
+/** Section navigation for Admin → Insights → SEO intelligence. */
+const path = Astro.url.pathname.replace(/\/$/, "");
+const items: [string, string][] = [
+  ["/admin/insights/seo", "Overview"], ["/admin/insights/seo/map", "Topical map"], ["/admin/insights/seo/registry", "Intent registry"],
+  ["/admin/insights/seo/opportunities", "Opportunities"], ["/admin/insights/seo/conflicts", "Potential conflicts"], ["/admin/insights/seo/links", "Internal links"],
+  ["/admin/insights/seo/maintenance", "Maintenance"], ["/admin/insights/seo/analytics", "Editorial analytics"],
+];
+---
+<nav class="ad-tabs seo-tabs" aria-label="SEO intelligence sections">
+  {items.map(([href, label]) => <a href={href} aria-current={path === href ? "page" : undefined}>{label}</a>)}
+</nav>

@@ -1,0 +1,48 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { ROLE_RIGHTS } from "~/lib/server/insights-admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const staff = await all<{ user_id: string; role: string; created_at: number; email: string; name: string; urole: string }>(
+  "SELECT s.user_id, s.role, s.created_at, u.email, u.name, u.role AS urole FROM ins_staff s JOIN users u ON u.id = s.user_id ORDER BY s.role, u.name");
+const admins = await all<{ email: string; name: string }>("SELECT email, name FROM users WHERE role = 'admin' ORDER BY name");
+---
+<Admin title="Editorial team" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Editorial team</h1><p>Who may edit, approve and publish. Site administrators hold every right.</p></div></div>
+  <div class="notice notice-info">
+    <p><strong>Current access:</strong> the editorial CMS sits inside the operations admin, which only site administrators can open. Editor and contributor roles are recorded here and the workflow permission matrix is already enforced by the API for each role, but non-administrators cannot sign in to <span class="mono">/admin/insights</span> yet. To open it to editorial staff, add a guard that admits users with an <span class="mono">ins_staff</span> record to <span class="mono">/admin/insights/*</span> and <span class="mono">/api/admin/insights/*</span> only (never other admin areas), passing their role to the permission checks. This was deliberately not done without founder approval.</p>
+  </div>
+  <div class="ad-grid ad-grid-3">
+    {Object.entries(ROLE_RIGHTS).map(([role, rights]) => (
+      <div class="ad-card"><h2 style="text-transform:capitalize">{role === "admin" ? "Administrator" : role}</h2><ul class="small" style="margin:0;padding-left:1.1rem">{rights.map((r) => <li>{r}</li>)}</ul></div>
+    ))}
+  </div>
+  <div class="ad-grid ad-section" style="grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr); align-items:start">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="staff-table">
+        <thead><tr><th scope="col">Person</th><th scope="col">Editorial role</th><th scope="col">Since</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {admins.map((u) => <tr><td><strong>{u.name}</strong><div class="small muted">{u.email}</div></td><td><span class="tag tag-gold">administrator</span></td><td class="small muted">site role</td><td></td></tr>)}
+          {staff.map((s) => (
+            <tr><td><strong>{s.name}</strong><div class="small muted">{s.email}</div></td><td><span class="tag">{s.role}</span></td><td class="small">{fmtShort(s.created_at)}</td>
+              <td><form method="post" action="/api/admin/insights/team" class="ad-inline" data-confirm={`Remove ${s.name}'s editorial role?`}><input type="hidden" name="action" value="remove" /><input type="hidden" name="user_id" value={s.user_id} /><button class="btn btn-ghost btn-xs" type="submit">Remove</button></form></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <form class="ad-card" method="post" action="/api/admin/insights/team">
+      <h2>Record a role</h2>
+      <input type="hidden" name="action" value="add" />
+      <div class="field"><label for="t-email">Account email</label><input id="t-email" name="email" type="email" required /><p class="hint">The person must already have an Academy account.</p></div>
+      <div class="field"><label for="t-role">Role</label><select id="t-role" name="role"><option value="contributor">Contributor</option><option value="editor">Editor</option></select></div>
+      <button class="btn btn-sm" type="submit">Save role</button>
+    </form>
+  </div>
+</Admin>

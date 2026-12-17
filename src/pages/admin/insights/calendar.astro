@@ -1,0 +1,104 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { londonDay, addDaysToDay, fmtDateTime } from "~/lib/server/time";
+import { londonMidnight } from "~/lib/server/admin";
+import { STATUS_LABELS } from "~/lib/server/insights";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const today = londonDay();
+const m = /^\d{4}-\d{2}$/.test(Astro.url.searchParams.get("m") ?? "") ? Astro.url.searchParams.get("m")! : today.slice(0, 7);
+const view = Astro.url.searchParams.get("view") === "list" ? "list" : "month";
+const first = `${m}-01`;
+const [y, mo] = m.split("-").map(Number);
+const nextM = mo === 12 ? `${y + 1}-01` : `${y}-${String(mo + 1).padStart(2, "0")}`;
+const prevM = mo === 1 ? `${y - 1}-12` : `${y}-${String(mo - 1).padStart(2, "0")}`;
+const lastDay = addDaysToDay(`${nextM}-01`, -1);
+const dow = (new Date(`${first}T12:00:00Z`).getUTCDay() + 6) % 7;
+const gridStart = addDaysToDay(first, -dow);
+const days: string[] = [];
+for (let d = gridStart; days.length < 42 && (d <= lastDay || days.length % 7 !== 0); d = addDaysToDay(d, 1)) days.push(d);
+const from = londonMidnight(gridStart);
+const to = londonMidnight(addDaysToDay(days[days.length - 1], 1));
+
+type Item = { day: string; ts: number; kind: "published" | "scheduled" | "review" | "planned" | "newsletter"; title: string; href: string; status: string };
+const items: Item[] = [];
+const arts = await all<{ id: string; title: string; status: string; published_at: number | null; scheduled_at: number | null; next_review_at: number | null }>(
+  `SELECT id, title, status, published_at, scheduled_at, next_review_at FROM ins_articles WHERE status != 'archived' AND (
+     (published_at >= ? AND published_at < ?) OR (scheduled_at >= ? AND scheduled_at < ?) OR (next_review_at >= ? AND next_review_at < ?))`, from, to, from, to, from, to);
+for (const a of arts) {
+  const href = `/admin/insights/articles/${a.id}`;
+  const live = a.status === "published" || a.status === "update-required";
+  if (live && a.published_at && a.published_at >= from && a.published_at < to) items.push({ day: londonDay(a.published_at), ts: a.published_at, kind: "published", title: a.title, href, status: a.status });
+  if (a.scheduled_at && a.scheduled_at >= from && a.scheduled_at < to && !live) items.push({ day: londonDay(a.scheduled_at), ts: a.scheduled_at, kind: a.status === "scheduled" ? "scheduled" : "planned", title: a.title, href, status: a.status });
+  if (live && a.next_review_at && a.next_review_at >= from && a.next_review_at < to) items.push({ day: londonDay(a.next_review_at), ts: a.next_review_at, kind: "review", title: `Review: ${a.title}`, href, status: a.status });
+}
+const camps = await all<{ id: string; subject: string; status: string; scheduled_at: number | null; sent_at: number | null }>(
+  "SELECT id, subject, status, scheduled_at, sent_at FROM newsletter_campaigns WHERE status != 'cancelled' AND ((scheduled_at >= ? AND scheduled_at < ?) OR (sent_at >= ? AND sent_at < ?))", from, to, from, to);
+for (const c of camps) { const ts = c.sent_at ?? c.scheduled_at!; items.push({ day: londonDay(ts), ts, kind: "newsletter", title: `Briefing: ${c.subject}`, href: `/admin/insights/newsletter/campaigns/${c.id}`, status: c.status }); }
+items.sort((a, b) => a.ts - b.ts);
+const byDay = new Map<string, Item[]>();
+for (const it of items) byDay.set(it.day, [...(byDay.get(it.day) ?? []), it]);
+const undated = await all<{ id: string; title: string; status: string }>("SELECT id, title, status FROM ins_articles WHERE status IN ('idea','planned','draft','fact-check','review','approved') AND scheduled_at IS NULL ORDER BY updated_at DESC LIMIT 30");
+const monthName = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${first}T12:00:00Z`));
+const KIND_LABEL: Record<Item["kind"], string> = { published: "Published", scheduled: "Scheduled", review: "Review due", planned: "Planned", newsletter: "ALA Briefing" };
+const longDay = (d: string) => new Intl.DateTimeFormat("en-GB", { weekday: "long", day: "numeric", month: "long", timeZone: "UTC" }).format(new Date(`${d}T12:00:00Z`));
+const monthItems = items.filter((i) => i.day >= first && i.day <= lastDay);
+---
+<Admin title="Editorial calendar" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>Editorial calendar</h1><p>Planned, scheduled and published articles, review dates and newsletter editions (Europe/London).</p></div>
+    <nav class="ad-actions" aria-label="Month">
+      <a class="btn btn-ghost btn-sm" href={`?m=${prevM}&view=${view}`} rel="prev">← <span class="sr-only">Previous month</span></a>
+      <strong style="min-width:9rem;text-align:center" aria-live="polite" data-testid="cal-month">{monthName}</strong>
+      <a class="btn btn-ghost btn-sm" href={`?m=${nextM}&view=${view}`} rel="next"><span class="sr-only">Next month</span> →</a>
+      <a class="btn btn-outline btn-sm" href={`?m=${today.slice(0, 7)}&view=${view}`}>Today</a>
+      <a class={`btn btn-sm ${view === "month" ? "" : "btn-ghost"}`} href={`?m=${m}`} aria-current={view === "month" ? "page" : undefined}>Month</a>
+      <a class={`btn btn-sm ${view === "list" ? "" : "btn-ghost"}`} href={`?m=${m}&view=list`} aria-current={view === "list" ? "page" : undefined}>List</a>
+    </nav>
+  </div>
+  <div class="ins-legend" aria-hidden="true">
+    <span style="--sw: var(--ok)">Published</span><span style="--sw: var(--gold-500)">Scheduled</span><span style="--sw: var(--green-600)">Planned date</span><span style="--sw: var(--bad)">Review due</span><span style="--sw: var(--green-900)">ALA Briefing</span>
+  </div>
+  {view === "month" ? (
+    <table class="ins-cal" data-testid="calendar">
+      <caption class="sr-only">{monthName}</caption>
+      <thead><tr>{["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].map((d) => <th scope="col">{d}</th>)}</tr></thead>
+      <tbody>
+        {Array.from({ length: days.length / 7 }, (_, w) => (
+          <tr>
+            {days.slice(w * 7, w * 7 + 7).map((d) => (
+              <td class={`${d.slice(0, 7) !== m ? "out" : ""} ${d === today ? "today" : ""}`} aria-label={longDay(d)}>
+                <div class="day"><span>{Number(d.slice(8))}</span>{(byDay.get(d)?.length ?? 0) > 3 && <span>{byDay.get(d)!.length}</span>}</div>
+                <ul>{(byDay.get(d) ?? []).map((it) => <li class={`k-${it.kind}`}><a href={it.href} title={`${KIND_LABEL[it.kind]}: ${it.title}`}><span class="sr-only">{KIND_LABEL[it.kind]}: </span>{it.title}</a></li>)}</ul>
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  ) : (
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="calendar-list">
+        <thead><tr><th scope="col">When</th><th scope="col">What</th><th scope="col">Item</th><th scope="col">Status</th></tr></thead>
+        <tbody>
+          {monthItems.map((it) => <tr><td class="nowrap small">{fmtDateTime(it.ts)}</td><td><span class={`tag ${it.kind === "review" ? "tag-bad" : it.kind === "published" ? "tag-ok" : it.kind === "scheduled" ? "tag-gold" : ""}`}>{KIND_LABEL[it.kind]}</span></td><td><a href={it.href}>{it.title}</a></td><td class="small">{STATUS_LABELS[it.status as keyof typeof STATUS_LABELS] ?? it.status}</td></tr>)}
+          {!monthItems.length && <tr><td colspan="4" class="ad-empty">Nothing dated in {monthName}.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  )}
+  <section class="ad-section">
+    <h2>In the pipeline without a date</h2>
+    <p class="small muted">Set a planned publication date in the article editor to place an item on the calendar.</p>
+    {undated.length ? (
+      <div class="ad-table-wrap tall"><table class="ad-table"><thead><tr><th scope="col">Article</th><th scope="col">Status</th></tr></thead>
+        <tbody>{undated.map((u) => <tr><td><a href={`/admin/insights/articles/${u.id}`}>{u.title}</a></td><td><span class={`tag st st-${u.status}`}>{STATUS_LABELS[u.status as keyof typeof STATUS_LABELS]}</span></td></tr>)}</tbody></table></div>
+    ) : <p class="small muted">None.</p>}
+  </section>
+</Admin>

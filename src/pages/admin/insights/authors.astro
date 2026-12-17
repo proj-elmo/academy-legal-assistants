@@ -1,0 +1,67 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { parse, type AuthorRow } from "~/lib/server/insights";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const rows = await all<AuthorRow & { n: number }>(
+  "SELECT au.*, (SELECT COUNT(*) FROM ins_articles a, json_each(COALESCE(a.author_ids_json, '[]')) j WHERE j.value = au.id) AS n FROM ins_authors au ORDER BY au.archived, au.kind = 'team' DESC, au.name");
+const editId = Astro.url.searchParams.get("edit");
+const edit = editId ? await first<AuthorRow>("SELECT * FROM ins_authors WHERE id = ?", editId) : null;
+const images = await all<{ id: string; title: string }>("SELECT id, title FROM ins_images ORDER BY created_at DESC LIMIT 200");
+const KINDS = [["author", "Individual author"], ["contributor", "Professional contributor"], ["reviewer", "Subject-matter reviewer"], ["guest", "Guest contributor"], ["institution", "Institutional contributor"]];
+---
+<Admin title="Authors" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Authors and reviewers</h1><p>Attribution must be accurate. Articles without an identifiable individual author are credited to the Academy of Legal Assistants Editorial Team.</p></div></div>
+  <div class="notice notice-warn"><p>Add only real people or organisations who have agreed to be named, with backgrounds, expertise and links they have confirmed. Never invent authors, qualifications, experience or reviewer credentials. A new profile counts as attribution only after an administrator verifies it.</p></div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); align-items:start">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="authors-table">
+        <thead><tr><th scope="col">Name</th><th scope="col">Kind</th><th scope="col">Verification</th><th scope="col" class="num">Articles</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr class={r.archived ? "dim" : r.id === editId ? "hl" : ""}>
+              <td><strong>{r.name}</strong>{r.role_title && <div class="small muted">{r.role_title}</div>}{parse<string[]>(r.expertise_json, []).length > 0 && <div class="small muted">{parse<string[]>(r.expertise_json, []).join(" · ")}</div>}</td>
+              <td class="small">{r.kind}</td>
+              <td>{r.kind === "team" ? <span class="tag tag-muted">not needed</span> : r.verified_at ? <span class="tag tag-ok">verified {fmtShort(r.verified_at)}</span> : <span class="tag tag-warn">unverified</span>}</td>
+              <td class="num">{r.n}</td>
+              <td>
+                <div class="ad-actions">
+                  <a class="btn btn-ghost btn-xs" href={`?edit=${r.id}#editor`}>Edit</a>
+                  {r.kind !== "team" && !r.verified_at && (
+                    <details><summary class="btn btn-outline btn-xs">Verify…</summary>
+                      <form method="post" action="/api/admin/insights/authors" class="ad-card" style="margin-top:.3rem;max-width:22rem"><input type="hidden" name="action" value="verify" /><input type="hidden" name="id" value={r.id} />
+                        <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="confirm" value="1" required /> I have confirmed this person or organisation is real, the details are accurate, and they consented to be named.</label>
+                        <button class="btn btn-sm" type="submit" style="margin-top:.4rem">Verify</button></form>
+                    </details>
+                  )}
+                  {r.kind !== "team" && r.verified_at && <form method="post" action="/api/admin/insights/authors" class="ad-inline"><input type="hidden" name="action" value="unverify" /><input type="hidden" name="id" value={r.id} /><button class="btn btn-ghost btn-xs" type="submit">Unverify</button></form>}
+                  {r.id !== "editorial-team" && <form method="post" action="/api/admin/insights/authors" class="ad-inline"><input type="hidden" name="action" value={r.archived ? "unarchive" : "archive"} /><input type="hidden" name="id" value={r.id} /><button class="btn btn-ghost btn-xs" type="submit">{r.archived ? "Restore" : "Archive"}</button></form>}
+                </div>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <form id="editor" class="ad-card" method="post" action="/api/admin/insights/authors" data-testid="author-form">
+      <h2>{edit ? `Edit ${edit.name}` : "New profile"}</h2>
+      <input type="hidden" name="action" value="save" />{edit && <input type="hidden" name="id" value={edit.id} />}
+      <div class="field"><label for="au-name">Name</label><input id="au-name" name="name" type="text" required maxlength="120" value={edit?.name ?? ""} /></div>
+      {!edit && <div class="field"><label for="au-slug">Id (optional)</label><input id="au-slug" name="slug" type="text" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" /></div>}
+      <div class="field"><label for="au-kind">Kind</label><select id="au-kind" name="kind">{(edit?.kind === "team" ? [["team", "Editorial team"]] : KINDS).map(([v, l]) => <option value={v} selected={edit?.kind === v}>{l}</option>)}</select></div>
+      <div class="field"><label for="au-role">Role or title</label><input id="au-role" name="role_title" type="text" maxlength="120" value={edit?.role_title ?? ""} /><p class="hint">As the person describes it. No invented credentials.</p></div>
+      <div class="field"><label for="au-bio">Biography</label><textarea id="au-bio" name="bio" rows="4" maxlength="2000">{edit?.bio ?? ""}</textarea></div>
+      <div class="field"><label for="au-exp">Areas of expertise</label><textarea id="au-exp" name="expertise" rows="3">{parse<string[]>(edit?.expertise_json, []).join("\n")}</textarea><p class="hint">One per line.</p></div>
+      <div class="field"><label for="au-links">Professional links</label><textarea id="au-links" name="links" rows="2" placeholder="LinkedIn | https://…">{parse<{ label: string; url: string }[]>(edit?.links_json, []).map((l) => `${l.label} | ${l.url}`).join("\n")}</textarea><p class="hint">“Label | https://url”, one per line.</p></div>
+      <div class="field"><label for="au-img">Portrait</label><select id="au-img" name="image_id"><option value="">None</option>{images.map((i) => <option value={i.id} selected={edit?.image_id === i.id}>{i.title}</option>)}</select><p class="hint">Only a photo the person supplied or approved.</p></div>
+      <div class="ad-actions"><button class="btn btn-sm" type="submit">{edit ? "Save profile" : "Add profile"}</button>{edit && <a class="btn btn-ghost btn-sm" href="/admin/insights/authors">Cancel</a>}</div>
+    </form>
+  </div>
+</Admin>

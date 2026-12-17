@@ -1,0 +1,506 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import {
+  INSIGHT_FORMATS, STATUS_LABELS, PRODUCT_KEYS, SEARCH_INTENTS, REVIEW_DAYS, LIVE_STATUSES, articlePageId, getArticle, listCategories, listSeries,
+  parse, previewUrl, revisions, tagsFor, type AuthorRow, type SeoPageRow, type Source, type Sponsor, type TagRow,
+} from "~/lib/server/insights";
+import { CHECKS, briefFor, runChecks, type CheckResult, type InsightBrief } from "~/lib/server/insights-checks";
+import { WORKFLOW, canTransition, compactDiff, fieldChanges, getRevision, isExceptable, lineDiff, readExceptions, toLondonInput } from "~/lib/server/insights-admin";
+import { getSettings } from "~/lib/server/settings";
+import { MODULES, COMPETENCIES } from "~/lib/content";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const id = Astro.params.id ?? "";
+const a = await getArticle(id);
+if (!a) return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const role = "admin" as const;
+const live = LIVE_STATUSES.includes(a.status);
+const slugLocked = live || !!a.published_at;
+
+const [cats, series, tagsAll, mine, authors, images, page, clusters, cornerstones, brief, revs] = await Promise.all([
+  listCategories(), listSeries(), all<TagRow>("SELECT * FROM ins_tags WHERE status = 'active' ORDER BY name"), tagsFor(a.id),
+  all<AuthorRow>("SELECT * FROM ins_authors WHERE archived = 0 ORDER BY kind = 'team' DESC, name"),
+  all<{ id: string; title: string; licence: string | null; width: number | null; height: number | null }>("SELECT id, title, licence, width, height FROM ins_images ORDER BY created_at DESC LIMIT 300"),
+  first<SeoPageRow>("SELECT * FROM seo_pages WHERE id = ?", articlePageId(a.id)),
+  all<{ id: string; name: string }>("SELECT id, name FROM seo_clusters ORDER BY sort, name"),
+  all<{ id: string; url: string; title: string }>("SELECT id, url, title FROM seo_pages WHERE is_cornerstone = 1 AND id != ? ORDER BY title", articlePageId(a.id)),
+  briefFor(a), revisions(a.id),
+]);
+let checks: CheckResult[] = [];
+let checkError = "";
+try { checks = (await runChecks(a.id)).results; } catch (e) { checkError = e instanceof Error ? e.message : String(e); }
+const blockingIds = new Set(CHECKS.filter((c) => c.blocking).map((c) => c.id));
+const groups = {
+  blocking: checks.filter((c) => c.status === "fail" && blockingIds.has(c.id)),
+  warn: checks.filter((c) => c.status === "warn" || (c.status === "fail" && !blockingIds.has(c.id))),
+  excepted: checks.filter((c) => c.status === "excepted"),
+  pass: checks.filter((c) => c.status === "pass"),
+};
+const { meta: exMeta } = readExceptions(a);
+const exBy = new Map((await all<{ id: string; email: string }>("SELECT id, email FROM users WHERE id IN (" + (Object.values(exMeta).map(() => "?").join(",") || "''") + ")", ...Object.values(exMeta).map((m) => m.by))).map((u) => [u.id, u.email]));
+
+const myTags = new Set(mine.map((t) => t.id));
+const authorIds = parse<string[]>(a.author_ids_json, ["editorial-team"]);
+const reviewerIds = parse<string[]>(a.reviewer_ids_json, []);
+const orderBy = (list: AuthorRow[], chosen: string[]) => [...chosen.map((x) => list.find((l) => l.id === x)).filter(Boolean) as AuthorRow[], ...list.filter((l) => !chosen.includes(l.id))];
+const sources = parse<Source[]>(a.sources_json, []);
+const srcRows = [...sources, ...Array.from({ length: Math.max(2, 5 - sources.length) }, () => ({ title: "", publisher: "", url: "", accessed: "", note: "" } as Source))];
+const sponsor = parse<Sponsor | null>(a.sponsor_json, null);
+const products = new Set(parse<string[]>(a.products_json, []));
+const modules = new Set(parse<string[]>(a.modules_json, []));
+const comps = new Set(parse<string[]>(a.competencies_json, []));
+const jurisdictions = parse<string[]>(a.jurisdictions_json, ["England and Wales"]);
+const b = parse<Partial<InsightBrief>>(brief?.brief_json, {});
+const lines = (x?: unknown[]) => (x ?? []).map((v) => (typeof v === "string" ? v : Object.values(v as object).filter(Boolean).join(" | "))).join("\n");
+const defaultReview = s.insights.reviewDays[a.format] ?? REVIEW_DAYS[a.format] ?? 365;
+
+const actorIds = [...new Set(revs.map((r) => r.actor).filter((x): x is string => !!x && !x.includes(":")))];
+const actorEmail = new Map((actorIds.length ? await all<{ id: string; email: string }>(`SELECT id, email FROM users WHERE id IN (${actorIds.map(() => "?").join(",")})`, ...actorIds) : []).map((u) => [u.id, u.email]));
+const previewLink = a.preview_token ? previewUrl(a, a.preview_token) : null;
+const nextStep = WORKFLOW[WORKFLOW.indexOf(a.status) + 1];
+const prevStep = WORKFLOW[WORKFLOW.indexOf(a.status) - 1];
+const allowed = [...WORKFLOW, "update-required" as const, "archived" as const].filter((st) => st !== "archived" && canTransition(role, a.status, st));
+const canPub = ["approved", "scheduled", "update-required", "published"].includes(a.status);
+
+// Revision diff view: ?diff=<rev id> compares that revision with the one before it (or ?against=current).
+const diffRev = Astro.url.searchParams.get("diff");
+let diff: { title: string; lines: ReturnType<typeof compactDiff>; fields: ReturnType<typeof fieldChanges> } | null = null;
+if (diffRev) {
+  const r = await getRevision(diffRev);
+  if (r && r.article_id === a.id) {
+    const after = parse<Record<string, unknown>>(r.snapshot_json, {});
+    const prev = await first<{ snapshot_json: string; revision: number }>("SELECT snapshot_json, revision FROM ins_revisions WHERE article_id = ? AND revision < ? ORDER BY revision DESC LIMIT 1", a.id, r.revision);
+    const against = Astro.url.searchParams.get("against") === "current";
+    const before = against ? after : parse<Record<string, unknown>>(prev?.snapshot_json, {});
+    const target = against ? { ...a, tags: mine.map((t) => t.id) } as Record<string, unknown> : after;
+    diff = {
+      title: against ? `Revision ${r.revision} → current (${a.revision})` : `Revision ${prev?.revision ?? "—"} → ${r.revision}`,
+      lines: compactDiff(lineDiff(String(before.body_md ?? ""), String(target.body_md ?? ""))),
+      fields: fieldChanges(before, target),
+    };
+  }
+}
+const statusTag = (st: string) => `tag st st-${st}`;
+---
+<Admin title={a.title} crumbs={[["/admin/insights", "Insights"], ["/admin/insights/articles", "Articles"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div>
+      <h1>{a.title}</h1>
+      <p><span class={statusTag(a.status)} data-testid="article-status">{STATUS_LABELS[a.status]}</span> · <span class="mono">/insights/{a.slug}</span> · revision {a.revision} · updated {fmtDateTime(a.updated_at)}{a.published_at && <> · first published {fmtShort(a.published_at)}</>}{a.substantive_update_at && <> · substantively updated {fmtShort(a.substantive_update_at)}</>}</p>
+    </div>
+    <div class="ad-actions">
+      {live && <a class="btn btn-outline btn-sm" href={`/insights/${a.slug}`} target="_blank" rel="noopener">View live</a>}
+      {previewLink && <a class="btn btn-outline btn-sm" href={previewLink} target="_blank" rel="noopener" data-testid="preview-link">Open preview</a>}
+      <form method="post" action="/api/admin/insights/articles" class="ad-inline"><input type="hidden" name="action" value="duplicate" /><input type="hidden" name="id" value={a.id} /><button class="btn btn-ghost btn-sm" type="submit">Duplicate</button></form>
+    </div>
+  </div>
+  <ol class="ins-steps" aria-label="Editorial workflow">
+    {[...WORKFLOW, "scheduled", "published"].map((st) => {
+      const order = [...WORKFLOW, "scheduled", "published"];
+      const cur = order.indexOf(a.status);
+      const i = order.indexOf(st);
+      return <li class={st === a.status ? "now" : cur > i || (live && i <= order.indexOf("published")) ? "done" : ""} aria-current={st === a.status ? "step" : undefined}>{STATUS_LABELS[st as keyof typeof STATUS_LABELS]}</li>;
+    })}
+  </ol>
+  <div style="height:.9rem"></div>
+
+  <div class="ins-layout">
+    <div>
+      <form id="ed" class="ins-editor" method="post" action="/api/admin/insights/articles" data-testid="article-form">
+        <input type="hidden" name="action" value="save" /><input type="hidden" name="id" value={a.id} />
+        <div class="ad-card">
+          <div class="field ins-title"><label for="f-title">Title</label><input id="f-title" name="title" type="text" required maxlength="200" value={a.title} /></div>
+          <div class="ad-form-grid" style="grid-template-columns: 2fr 1fr 1fr">
+            <div class="field"><label for="f-slug">Slug</label><input id="f-slug" name="slug" type="text" maxlength="90" value={a.slug} readonly={slugLocked} aria-describedby="f-slug-h" /><p class="hint" id="f-slug-h">{slugLocked ? "Published URLs change only through “Change slug” with an approved redirect." : "Becomes /insights/<slug>. Flat URL: categories and tags never appear in it."}</p></div>
+            <div class="field"><label for="f-format">Format</label><select id="f-format" name="format">{INSIGHT_FORMATS.map((f) => <option value={f.id} selected={a.format === f.id}>{f.name}</option>)}</select></div>
+            <div class="field"><label for="f-cat">Category</label><select id="f-cat" name="category_id"><option value="">— Choose —</option>{cats.map((c) => <option value={c.id} selected={a.category_id === c.id}>{c.name}</option>)}</select></div>
+          </div>
+          <div class="field"><label for="f-dek">Standfirst</label><textarea id="f-dek" name="dek" rows="2" maxlength="400">{a.dek ?? ""}</textarea><p class="hint">One or two sentences under the headline.</p></div>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem">
+          <div class="ad-card-head"><h2>Body</h2><div class="ad-actions"><span class="small muted">Markdown with approved directives (see docs/INSIGHTS_CONTENT_FORMAT.md)</span><button class="btn btn-ghost btn-xs" type="button" data-toggle-preview aria-pressed="true">Hide preview</button></div></div>
+          <div class="ins-md" data-md>
+            <div class="field" style="margin:0"><label for="f-body" class="sr-only">Body (Markdown)</label><textarea id="f-body" name="body_md" spellcheck="true" data-body>{a.body_md}</textarea></div>
+            <div class="ins-preview-pane" aria-live="polite" aria-label="Rendered preview" data-testid="md-preview">
+              <div class="ins-preview-meta" data-preview-meta>Preview renders on the server with the public renderer.</div>
+              <div class="ad-prose" data-preview-body></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem">
+          <h2>Search appearance</h2>
+          <div class="field"><label for="f-seo-title">SEO title <span class="ins-counter" data-count-for="f-seo-title" data-min="20" data-max="70"></span></label><input id="f-seo-title" name="seo_title" type="text" maxlength="120" value={a.seo_title ?? ""} placeholder={a.title} /><p class="hint">20–70 characters. Empty uses the title.</p></div>
+          <div class="field"><label for="f-seo-desc">Meta description <span class="ins-counter" data-count-for="f-seo-desc" data-min="70" data-max="170"></span></label><textarea id="f-seo-desc" name="seo_description" rows="2" maxlength="300">{a.seo_description ?? ""}</textarea><p class="hint">70–170 characters, written for people.</p></div>
+          <div class="ad-form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <div class="field"><label for="f-img">Featured image</label><select id="f-img" name="featured_image_id"><option value="">None</option>{images.map((i) => <option value={i.id} selected={a.featured_image_id === i.id}>{i.title}{i.licence ? "" : " (no licence!)"}</option>)}</select><p class="hint"><a href="/admin/insights/images">Image library</a></p></div>
+            <div class="field"><label for="f-og">Social image</label><select id="f-og" name="og_image_id"><option value="">Same as featured</option>{images.map((i) => <option value={i.id} selected={a.og_image_id === i.id}>{i.title}</option>)}</select></div>
+            <div class="field"><label for="f-hero">Hero layout</label><select id="f-hero" name="hero_layout">{[["", "Default"], ["wide", "Wide image"], ["text", "Text only"]].map(([v, l]) => <option value={v} selected={(a.hero_layout ?? "") === v}>{l}</option>)}</select></div>
+          </div>
+          <label class="small"><input type="checkbox" name="noindex" value="1" checked={!!a.noindex} /> Ask search engines not to index this article (noindex)</label>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem">
+          <h2>Attribution and taxonomy</h2>
+          <div class="ad-grid">
+            <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600">Authors</legend>
+              <div class="ins-pick">{orderBy(authors, authorIds).map((u) => <label><input type="checkbox" name="author_ids" value={u.id} checked={authorIds.includes(u.id)} /> {u.name} <span class="small muted">{u.kind}{u.kind !== "team" && !u.verified_at ? " · unverified" : ""}</span></label>)}</div>
+              <p class="hint">Default: the Editorial Team. Only real, verified people. <a href="/admin/insights/authors">Authors</a></p>
+            </fieldset>
+            <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600">Reviewers</legend>
+              <div class="ins-pick">{orderBy(authors.filter((u) => u.kind !== "team"), reviewerIds).map((u) => <label><input type="checkbox" name="reviewer_ids" value={u.id} checked={reviewerIds.includes(u.id)} /> {u.name} <span class="small muted">{u.verified_at ? "verified" : "unverified"}</span></label>)}{!authors.some((u) => u.kind !== "team") && <span class="small muted">No individual profiles yet.</span>}</div>
+              <p class="hint">Only people who actually reviewed this article. Never describe automated checks as expert review.</p>
+            </fieldset>
+            <fieldset class="field" style="border:0;padding:0;margin:0"><legend class="small" style="font-weight:600">Tags</legend>
+              <input class="ins-filter" type="search" placeholder="Filter tags" aria-label="Filter tags" data-filter="tags" />
+              <div class="ins-pick" data-filter-list="tags">{[...tagsAll.filter((t) => myTags.has(t.id)), ...tagsAll.filter((t) => !myTags.has(t.id))].map((t) => <label><input type="checkbox" name="tags" value={t.id} checked={myTags.has(t.id)} /> {t.name}</label>)}{!tagsAll.length && <span class="small muted">No tags yet.</span>}</div>
+              <p class="hint"><a href="/admin/insights/taxonomy#tags">Manage tags</a></p>
+            </fieldset>
+            <div>
+              <div class="field"><label for="f-series">Series</label><select id="f-series" name="series_id"><option value="">None</option>{series.map((x) => <option value={x.id} selected={a.series_id === x.id}>{x.name}</option>)}</select></div>
+              <div class="field"><label for="f-jur">Jurisdictions</label><input id="f-jur" name="jurisdictions" type="text" value={jurisdictions.join(", ")} /><p class="hint">Comma-separated.</p></div>
+              {!live && a.status !== "scheduled" && <div class="field"><label for="f-planned">Planned publication date</label><input id="f-planned" name="planned_at" type="datetime-local" value={toLondonInput(a.scheduled_at)} /><p class="hint">Places the article on the calendar. Publishing still needs Approved and the checks.</p></div>}
+              <div class="field"><label for="f-review">Review interval (days)</label><input id="f-review" name="review_interval_days" type="number" min="0" max="1095" value={a.review_interval_days ?? ""} placeholder={String(defaultReview)} /><p class="hint">Empty uses the format default ({defaultReview}). 0 = no scheduled review.{a.next_review_at && ` Next review ${fmtShort(a.next_review_at)}.`}</p></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem">
+          <h2>Educational and commercial relationships</h2>
+          <p class="ins-group-h">Products</p>
+          <div class="ins-pick ins-pick-cols" style="max-height:none">{PRODUCT_KEYS.map((p) => <label><input type="checkbox" name="products" value={p} checked={products.has(p)} /> {p}</label>)}</div>
+          <div class="ad-grid" style="margin-top:0.6rem">
+            <div><p class="ins-group-h">Course modules</p><div class="ins-pick">{MODULES.map((m) => <label><input type="checkbox" name="modules" value={m.id} checked={modules.has(m.id)} /> {m.number}. {m.title}</label>)}</div></div>
+            <div><p class="ins-group-h">Competencies</p><div class="ins-pick">{COMPETENCIES.map((c) => <label><input type="checkbox" name="competencies" value={c.id} checked={comps.has(c.id)} /> {c.label}</label>)}</div></div>
+          </div>
+          <div class="ad-grid" style="margin-top:0.6rem">
+            <div class="field"><label for="f-take">Key takeaways</label><textarea id="f-take" name="takeaways" rows="4">{parse<string[]>(a.takeaways_json, []).join("\n")}</textarea><p class="hint">One per line, up to 8.</p></div>
+            <div class="field"><label for="f-rel">Pinned related articles</label><textarea id="f-rel" name="related_overrides" rows="4" placeholder="slug-of-article">{parse<string[]>(a.related_overrides_json, []).join("\n")}</textarea><p class="hint">Slugs, one per line (overrides the automatic related list).</p></div>
+          </div>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem" id="sources">
+          <h2>Sources</h2>
+          <p class="small muted">Every factual claim should be traceable. Prefer primary sources (legislation, regulators, official statistics).</p>
+          <div class="ins-src ins-src-head" aria-hidden="true"><span>Title</span><span>Publisher</span><span>URL</span><span>Accessed</span><span>Note</span></div>
+          {srcRows.map((x, i) => (
+            <div class="ins-src">
+              <input type="text" name="src_title" aria-label={`Source ${i + 1} title`} value={x.title} maxlength="300" />
+              <input type="text" name="src_publisher" aria-label={`Source ${i + 1} publisher`} value={x.publisher ?? ""} maxlength="200" />
+              <input type="url" name="src_url" aria-label={`Source ${i + 1} URL`} value={x.url ?? ""} placeholder="https://" />
+              <input type="date" name="src_accessed" aria-label={`Source ${i + 1} accessed`} value={x.accessed ?? ""} />
+              <input type="text" name="src_note" aria-label={`Source ${i + 1} note`} value={x.note ?? ""} maxlength="300" />
+            </div>
+          ))}
+          <p class="hint">Save to get more empty rows.</p>
+        </div>
+
+        <div class="ad-card" style="margin-top: 0.9rem" id="disclosure">
+          <h2>Sponsorship and partner disclosure</h2>
+          <p class="small muted">Commercial partners never bypass editorial checks. Links to sponsored hosts are rendered with <span class="mono">rel="sponsored nofollow"</span>.</p>
+          <div class="ad-form-grid" style="grid-template-columns: 2fr 1fr 2fr">
+            <div class="field"><label for="f-sp-name">Sponsor or partner name</label><input id="f-sp-name" name="sponsor_name" type="text" maxlength="120" value={sponsor?.name ?? ""} /></div>
+            <div class="field"><label for="f-sp-kind">Relationship</label><select id="f-sp-kind" name="sponsor_kind">{[["sponsored", "Sponsored"], ["partner", "Partner content"], ["institutional", "Institutional contribution"]].map(([v, l]) => <option value={v} selected={sponsor?.kind === v}>{l}</option>)}</select></div>
+            <div class="field"><label for="f-sp-hosts">Sponsored hosts</label><input id="f-sp-hosts" name="sponsor_hosts" type="text" value={(sponsor?.hosts ?? []).join(", ")} placeholder="example.com" data-sponsor-hosts /></div>
+          </div>
+          <div class="field"><label for="f-sp-disc">Disclosure text</label><textarea id="f-sp-disc" name="sponsor_disclosure" rows="2" maxlength="600">{sponsor?.disclosure ?? ""}</textarea><p class="hint">Shown prominently to readers. Required when a sponsor is named.</p></div>
+        </div>
+
+        <details class="ad-card ad-details" style="margin-top: 0.9rem" open={a.format === "research" || a.format === "interview" || !!a.research_json || !!a.interview_json}>
+          <summary>Research report and interview extras (JSON)</summary>
+          <div class="ad-grid">
+            <div class="field"><label for="f-research">Research extras</label><textarea id="f-research" name="research_json" rows="7" class="mono" placeholder='{"summary":"…","methodology":"…","limitations":"…","charts":[],"press":"…"}'>{a.research_json ? JSON.stringify(parse(a.research_json, {}), null, 2) : ""}</textarea><p class="hint">For the Research report format. Only genuine, sufficient data: see <a href="/admin/insights/research">Research</a>.</p></div>
+            <div class="field"><label for="f-interview">Interview extras</label><textarea id="f-interview" name="interview_json" rows="7" class="mono" placeholder='{"subject":"…","subjectRole":"…"}'>{a.interview_json ? JSON.stringify(parse(a.interview_json, {}), null, 2) : ""}</textarea><p class="hint">For interviews with real, consenting people only.</p></div>
+          </div>
+        </details>
+
+        <div class="ins-savebar">
+          <input class="grow" type="text" name="revision_note" maxlength="300" placeholder="Revision note (optional)" aria-label="Revision note" />
+          {live && <label><input type="checkbox" name="substantive" value="1" data-testid="substantive" /> Substantive update (changes the date readers see)</label>}
+          <button class="btn btn-sm" type="submit">Save</button>
+        </div>
+      </form>
+
+      <section class="ad-section" id="registry">
+        <form class="ad-card" method="post" action="/api/admin/insights/articles" data-testid="registry-form">
+          <div class="ad-card-head"><h2>Search intent record</h2><span class="small muted">The article's entry in the intent ownership registry</span></div>
+          <input type="hidden" name="action" value="registry" /><input type="hidden" name="id" value={a.id} />
+          <div class="ad-form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <div class="field"><label for="r-intent">Primary intent</label><select id="r-intent" name="primary_intent"><option value="">— Choose —</option>{SEARCH_INTENTS.map((x) => <option value={x} selected={page?.primary_intent === x}>{x}</option>)}</select></div>
+            <div class="field"><label for="r-query">Primary query</label><input id="r-query" name="primary_query" type="text" maxlength="160" value={page?.primary_query ?? ""} /></div>
+            <div class="field"><label for="r-topic">Primary topic</label><input id="r-topic" name="primary_topic" type="text" maxlength="160" value={page?.primary_topic ?? ""} /></div>
+            <div class="field"><label for="r-cluster">Topic cluster</label><select id="r-cluster" name="cluster_id"><option value="">— None —</option>{clusters.map((c) => <option value={c.id} selected={page?.cluster_id === c.id}>{c.name}</option>)}</select></div>
+            <div class="field"><label for="r-corner">Cornerstone</label><select id="r-corner" name="cornerstone_page_id"><option value="">— None —</option>{cornerstones.map((c) => <option value={c.id} selected={page?.cornerstone_page_id === c.id}>{c.title} ({c.url})</option>)}</select></div>
+            <div class="field"><label for="r-aud">Audience</label><input id="r-aud" name="audience" type="text" maxlength="200" value={page?.audience ?? ""} /></div>
+          </div>
+          <div class="ad-grid">
+            <div class="field"><label for="r-related">Related queries</label><textarea id="r-related" name="related_queries" rows="3">{parse<string[]>(page?.related_queries_json, []).join("\n")}</textarea></div>
+            <div><label class="small" style="display:flex;gap:.4rem;margin-top:1.6rem"><input type="checkbox" name="is_cornerstone" value="1" checked={page?.is_cornerstone === 1} /> This article is the cornerstone of its cluster</label>{!clusters.length && <p class="hint">No clusters exist yet: they are created from the semantic architecture import.</p>}</div>
+          </div>
+          <div class="ad-actions"><button class="btn btn-outline btn-sm" type="submit">Save intent record</button></div>
+        </form>
+      </section>
+
+      <section class="ad-section" id="brief">
+        <form class="ad-card" method="post" action="/api/admin/insights/articles" data-testid="brief-form">
+          <div class="ad-card-head"><h2>Semantic content brief</h2><span class={`tag ${brief ? brief.status === "approved" ? "tag-ok" : "tag-gold" : "tag-muted"}`}>{brief ? brief.status : "none"}</span></div>
+          <input type="hidden" name="action" value="brief" /><input type="hidden" name="id" value={a.id} />
+          <div class="ad-form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            <div class="field"><label for="b-title">Proposed title</label><input id="b-title" name="b_title" type="text" required maxlength="200" value={b.title ?? a.title} /></div>
+            <div class="field"><label for="b-slug">Proposed slug</label><input id="b-slug" name="b_slug" type="text" maxlength="90" value={b.slug ?? a.slug} /></div>
+            <div class="field"><label for="b-intent">Primary intent</label><select id="b-intent" name="b_primaryIntent" required>{SEARCH_INTENTS.map((x) => <option value={x} selected={(b.primaryIntent ?? page?.primary_intent ?? "informational") === x}>{x}</option>)}</select></div>
+            <div class="field"><label for="b-topic">Primary topic</label><input id="b-topic" name="b_primaryTopic" type="text" required maxlength="160" value={b.primaryTopic ?? page?.primary_topic ?? ""} /></div>
+            <div class="field"><label for="b-query">Primary query</label><input id="b-query" name="b_primaryQuery" type="text" maxlength="160" value={b.primaryQuery ?? page?.primary_query ?? ""} /></div>
+            <div class="field"><label for="b-level">Knowledge level</label><input id="b-level" name="b_knowledgeLevel" type="text" required maxlength="120" value={b.knowledgeLevel ?? ""} placeholder="e.g. new to legal support" /></div>
+          </div>
+          <div class="ad-form-grid" style="grid-template-columns: repeat(2, minmax(0, 1fr))">
+            <div class="field"><label for="b-aud">Target audience</label><input id="b-aud" name="b_audience" type="text" required maxlength="300" value={b.audience ?? page?.audience ?? ""} /></div>
+            <div class="field"><label for="b-corner">Cornerstone page (id or URL)</label><input id="b-corner" name="b_cornerstone" type="text" maxlength="200" value={b.cornerstone ?? page?.cornerstone_page_id ?? ""} /></div>
+          </div>
+          <div class="field"><label for="b-angle">Distinct editorial angle</label><textarea id="b-angle" name="b_angle" rows="2" required maxlength="1000">{b.angle ?? ""}</textarea></div>
+          <div class="ad-form-grid" style="grid-template-columns: repeat(3, minmax(0, 1fr))">
+            {([["b_supportingQuestions", "Supporting questions", b.supportingQuestions], ["b_coverage", "Required coverage", b.coverage], ["b_exclusions", "Out of scope", b.exclusions],
+               ["b_entities", "Professional entities", b.entities], ["b_terminology", "Terminology", b.terminology], ["b_relatedQueries", "Related queries", b.relatedQueries],
+               ["b_supportingArticles", "Existing supporting articles", b.supportingArticles], ["b_commercialPages", "Relevant commercial pages", b.commercialPages], ["b_modules", "Relevant course modules", b.modules],
+               ["b_outboundLinks", "Proposed internal links (url | anchor | why)", b.outboundLinks], ["b_inboundOpportunities", "Inbound opportunities (url | anchor | why)", b.inboundOpportunities], ["b_sources", "Required sources (title | url)", b.sources]] as [string, string, unknown[] | undefined][]).map(([n, l, v]) => (
+              <div class="field"><label for={n}>{l}</label><textarea id={n} name={n} rows="3">{lines(v)}</textarea></div>
+            ))}
+          </div>
+          <div class="field"><label for="b-overlap">Potential overlap with existing content</label><textarea id="b-overlap" name="b_overlapNotes" rows="2" maxlength="2000">{b.overlapNotes ?? ""}</textarea></div>
+          <div class="ad-actions"><label class="small"><input type="radio" name="b_status" value="draft" checked={brief?.status !== "approved"} /> Draft</label><label class="small"><input type="radio" name="b_status" value="approved" checked={brief?.status === "approved"} /> Approved</label><button class="btn btn-outline btn-sm" type="submit">Save brief</button></div>
+          <p class="hint">One item per line. No arbitrary word counts; cover the intent fully without padding.</p>
+        </form>
+      </section>
+
+      <section class="ad-section" id="revisions">
+        <div class="ad-card">
+          <div class="ad-card-head"><h2>Revision history</h2><span class="small muted">{revs.length} revision{revs.length === 1 ? "" : "s"}</span></div>
+          {diff && (
+            <div data-testid="diff-view" style="margin-bottom: 0.9rem">
+              <h3>{diff.title}</h3>
+              {diff.fields.length > 0 && <table class="ad-table" style="margin-bottom:.6rem"><thead><tr><th scope="col">Field</th><th scope="col">Before</th><th scope="col">After</th></tr></thead><tbody>{diff.fields.slice(0, 30).map((f) => <tr><td class="mono">{f.field}</td><td class="wrap-text small">{f.before.slice(0, 300)}</td><td class="wrap-text small">{f.after.slice(0, 300)}</td></tr>)}</tbody></table>}
+              <pre class="ins-diff" aria-label="Body changes">{diff.lines.length === 0 || diff.lines.every((l) => l.op === " " || l.op === "…") ? <div class="gap">No changes to the body</div> : diff.lines.map((l) => <div class={l.op === "+" ? "add" : l.op === "-" ? "del" : l.op === "…" ? "gap" : ""}>{l.op === "…" ? "⋯" : `${l.op} ${l.text}`}</div>)}</pre>
+              <p class="small"><a href={`/admin/insights/articles/${a.id}#revisions`}>Close diff</a></p>
+            </div>
+          )}
+          <div class="ad-table-wrap" style="max-height: 360px">
+            <table class="ad-table">
+              <thead><tr><th scope="col">Rev</th><th scope="col">When</th><th scope="col">By</th><th scope="col">Note</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+              <tbody>
+                {revs.map((r) => (
+                  <tr class={r.revision === a.revision ? "hl" : ""}>
+                    <td class="num">{r.revision}{r.substantive ? <span class="tag tag-gold" title="Substantive update" style="margin-left:.3rem">S</span> : null}</td>
+                    <td class="nowrap small">{fmtDateTime(r.created_at)}</td>
+                    <td class="small clip" title={r.actor ?? ""}>{r.actor ? actorEmail.get(r.actor) ?? r.actor : "—"}</td>
+                    <td class="small">{r.note ?? ""}</td>
+                    <td><div class="ad-actions">
+                      <a class="btn btn-ghost btn-xs" href={`?diff=${r.id}#revisions`}>Changes</a>
+                      {r.revision !== a.revision && <a class="btn btn-ghost btn-xs" href={`?diff=${r.id}&against=current#revisions`}>vs current</a>}
+                      {r.revision !== a.revision && <form method="post" action="/api/admin/insights/articles" class="ad-inline" data-confirm={`Restore the content of revision ${r.revision} as a new revision? Slug, status and dates are not changed.`}><input type="hidden" name="action" value="restore" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="rev" value={r.id} /><button class="btn btn-outline btn-xs" type="submit">Restore</button></form>}
+                    </div></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <aside class="ins-side" aria-label="Workflow and checks">
+      <div class="ad-card">
+        <h2>Workflow</h2>
+        <div class="ins-stack">
+          {nextStep && canTransition(role, a.status, nextStep) && (
+            <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="to" value={nextStep} /><button class="btn btn-sm" type="submit" style="width:100%" data-testid="next-status">Move to {STATUS_LABELS[nextStep]}</button></form>
+          )}
+          {prevStep && canTransition(role, a.status, prevStep) && (
+            <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="to" value={prevStep} /><button class="btn btn-ghost btn-sm" type="submit" style="width:100%">Send back to {STATUS_LABELS[prevStep]}</button></form>
+          )}
+          {allowed.length > 0 && (
+            <form method="post" action="/api/admin/insights/articles" class="ad-inline"><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={a.id} />
+              <label for="to-any" class="sr-only">Set status</label>
+              <select id="to-any" name="to">{allowed.map((st) => <option value={st}>{STATUS_LABELS[st]}</option>)}</select>
+              <button class="btn btn-outline btn-xs" type="submit">Set</button>
+            </form>
+          )}
+          {a.status === "scheduled" && <p class="small">Scheduled for <strong>{fmtDateTime(a.scheduled_at)}</strong> (Europe/London). Checks run again then.</p>}
+          {a.status === "scheduled" && <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="unschedule" /><input type="hidden" name="id" value={a.id} /><button class="btn btn-ghost btn-sm" type="submit" style="width:100%">Cancel schedule</button></form>}
+        </div>
+      </div>
+
+      <div class="ad-card" data-testid="publish-panel">
+        <h2>{live ? "Republish" : "Publish"}</h2>
+        {!canPub && <p class="small muted">Move the article to <strong>Approved</strong> to publish or schedule it. Every blocking check must pass or carry a recorded exception.</p>}
+        {canPub && (
+          <div class="ins-stack">
+            <form method="post" action="/api/admin/insights/articles" data-confirm={live ? "Republish this article now?" : "Publish this article now? It becomes public at its URL immediately."}>
+              <input type="hidden" name="action" value="publish" /><input type="hidden" name="id" value={a.id} />
+              {a.published_at && <label class="small" style="display:flex;gap:.35rem;margin-bottom:.4rem"><input type="checkbox" name="substantive" value="1" /> This is a substantive update</label>}
+              <button class="btn btn-sm" type="submit" style="width:100%" data-testid="publish-now">{a.status === "update-required" ? "Republish (clears update-required)" : "Publish now"}</button>
+            </form>
+            {!live && (
+              <form method="post" action="/api/admin/insights/articles">
+                <input type="hidden" name="action" value="schedule" /><input type="hidden" name="id" value={a.id} />
+                <label for="sch-at" class="small">Schedule (Europe/London)</label>
+                <div class="ad-inline"><input id="sch-at" type="datetime-local" name="at" required value={toLondonInput(a.scheduled_at)} /><button class="btn btn-outline btn-xs" type="submit">Schedule</button></div>
+              </form>
+            )}
+          </div>
+        )}
+      </div>
+
+      <div class="ad-card" id="checks" data-testid="checks">
+        <div class="ad-card-head"><h2>Pre-publication checks</h2><span class={`tag ${groups.blocking.length ? "tag-bad" : "tag-ok"}`} data-testid="checks-summary">{groups.blocking.length ? `${groups.blocking.length} blocking` : "Ready"}</span></div>
+        {checkError && <div class="notice notice-bad"><p>{checkError}</p></div>}
+        {([["Blocking", groups.blocking, "fail"], ["Warnings", groups.warn, "warn"], ["Excepted", groups.excepted, "excepted"], ["Passed", groups.pass, "pass"]] as [string, CheckResult[], string][]).filter(([, list]) => list.length).map(([label, list, cls]) => (
+          <>
+            <p class="ins-group-h">{label} ({list.length})</p>
+            {cls === "pass" ? (
+              <details><summary class="small">Show passed checks</summary><ul class="ins-checks">{list.map((c) => <li class="ins-check pass"><strong>{c.label}</strong><span class="d">{c.detail}</span></li>)}</ul></details>
+            ) : (
+              <ul class="ins-checks">
+                {list.map((c) => (
+                  <li class={`ins-check ${cls}`} data-check={c.id}>
+                    <strong>{c.label}</strong><span class="d">{c.detail}</span>
+                    {c.status === "excepted" && (
+                      <div class="small" style="margin-top:.25rem">Exception: “{c.exception}”{exMeta[c.id] && <span class="muted"> — {exBy.get(exMeta[c.id].by) ?? exMeta[c.id].byEmail ?? exMeta[c.id].by}, {fmtDateTime(exMeta[c.id].at)}</span>}
+                        <form method="post" action="/api/admin/insights/articles" class="ad-inline"><input type="hidden" name="action" value="unexception" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="check" value={c.id} /><button class="btn btn-ghost btn-xs" type="submit">Remove exception</button></form>
+                      </div>
+                    )}
+                    {c.status === "fail" && isExceptable(c.id) && (
+                      <details><summary>Record an exception</summary>
+                        <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="exception" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="check" value={c.id} />
+                          <label class="sr-only" for={`ex-${c.id}`}>Reason this check is genuinely inapplicable</label>
+                          <textarea id={`ex-${c.id}`} name="reason" required minlength="10" maxlength="500" placeholder="Why is this requirement genuinely inapplicable?"></textarea>
+                          <button class="btn btn-outline btn-xs" type="submit">Record exception</button></form>
+                      </details>
+                    )}
+                    {c.status === "fail" && !isExceptable(c.id) && <div class="small muted" style="margin-top:.2rem">Cannot be excepted: fix the issue.</div>}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </>
+        ))}
+      </div>
+
+      <div class="ad-card">
+        <h2>Draft preview</h2>
+        {previewLink ? (
+          <>
+            <p class="small">Anyone with this link can view the unpublished article. Revoke it when review is done.</p>
+            <input type="text" readonly value={previewLink} aria-label="Preview link" data-testid="preview-url" onfocus="this.select()" />
+            <form method="post" action="/api/admin/insights/articles" style="margin-top:.4rem"><input type="hidden" name="action" value="preview-token" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="revoke" value="1" /><button class="btn btn-ghost btn-xs" type="submit">Revoke link</button></form>
+          </>
+        ) : (
+          <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="preview-token" /><input type="hidden" name="id" value={a.id} /><button class="btn btn-outline btn-sm" type="submit" data-testid="make-preview">Create preview link</button></form>
+        )}
+      </div>
+
+      <form class="ad-card" method="post" action="/api/admin/insights/articles" data-testid="slug-form" data-confirm={slugLocked ? "Change the URL of a published article? The old URL will redirect permanently." : undefined}>
+        <h2>Change slug</h2>
+        <input type="hidden" name="action" value="slug" /><input type="hidden" name="id" value={a.id} />
+        <div class="field"><label for="new-slug">New slug</label><input id="new-slug" name="slug" type="text" required maxlength="90" value={a.slug} /></div>
+        {slugLocked && (
+          <>
+            <div class="field"><label for="slug-reason">Reason</label><input id="slug-reason" name="reason" type="text" required maxlength="300" /></div>
+            <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="approve_redirect" value="1" required /> I approve a permanent redirect from /insights/{a.slug} to the new URL</label>
+          </>
+        )}
+        <button class="btn btn-outline btn-sm" type="submit" style="margin-top:.4rem">Change slug</button>
+      </form>
+
+      <div class="ad-card ins-danger">
+        <h2>Update or archive</h2>
+        <div class="ins-stack">
+          {a.status === "published" && <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={a.id} /><input type="hidden" name="to" value="update-required" /><button class="btn btn-outline btn-sm" type="submit" style="width:100%">Mark update required</button></form>}
+          {a.status === "archived" ? (
+            <form method="post" action="/api/admin/insights/articles"><input type="hidden" name="action" value="unarchive" /><input type="hidden" name="id" value={a.id} /><button class="btn btn-outline btn-sm" type="submit" style="width:100%">Restore to draft</button></form>
+          ) : (
+            <details>
+              <summary class="small">Archive this article…</summary>
+              <form method="post" action="/api/admin/insights/articles" data-testid="archive-form" data-confirm={live ? "Take this published article offline?" : "Archive this article?"}>
+                <input type="hidden" name="action" value="archive" /><input type="hidden" name="id" value={a.id} />
+                <div class="field"><label for="ar-reason">Reason</label><input id="ar-reason" name="reason" type="text" required maxlength="300" /></div>
+                {live && (
+                  <fieldset style="border:0;padding:0;margin:0 0 .5rem"><legend class="small" style="font-weight:600">What should /insights/{a.slug} do?</legend>
+                    <label class="small" style="display:flex;gap:.4rem"><input type="radio" name="mode" value="redirect" required /> Redirect permanently to another article</label>
+                    <input type="text" name="to" placeholder="destination-slug" aria-label="Redirect destination slug" maxlength="90" />
+                    <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="approve_redirect" value="1" /> I approve this redirect</label>
+                    <label class="small" style="display:flex;gap:.4rem"><input type="radio" name="mode" value="gone" /> 410 Gone (removed deliberately)</label>
+                    <label class="small" style="display:flex;gap:.4rem"><input type="radio" name="mode" value="notfound" /> 404 Not found</label>
+                  </fieldset>
+                )}
+                {live && <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="confirm" value="1" required /> I confirm this published article should go offline</label>}
+                <button class="btn btn-outline btn-sm" type="submit" style="margin-top:.4rem">Archive</button>
+              </form>
+            </details>
+          )}
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <script is:inline>
+    (function () {
+      var body = document.querySelector("[data-body]");
+      var out = document.querySelector("[data-preview-body]");
+      var meta = document.querySelector("[data-preview-meta]");
+      var hosts = document.querySelector("[data-sponsor-hosts]");
+      var wrap = document.querySelector("[data-md]");
+      var toggle = document.querySelector("[data-toggle-preview]");
+      var timer = null, seq = 0;
+      function render() {
+        if (!body || !out || wrap.classList.contains("solo")) return;
+        var my = ++seq;
+        fetch("/api/admin/insights/preview", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ body_md: body.value, sponsor_hosts: hosts ? hosts.value : "" }) })
+          .then(function (r) { return r.json(); })
+          .then(function (j) {
+            if (my !== seq || !j.ok) return;
+            out.innerHTML = j.html;
+            meta.textContent = j.words + " words · " + j.readingMinutes + " min · " + j.headings.length + " headings · " + j.internalLinks + " internal / " + j.externalLinks + " external links" + (j.warnings.length ? " · ⚠ " + j.warnings.join("; ") : "");
+          })
+          .catch(function () { meta.textContent = "Preview unavailable."; });
+      }
+      if (body) {
+        body.addEventListener("input", function () { clearTimeout(timer); timer = setTimeout(render, 700); });
+        render();
+      }
+      if (toggle) toggle.addEventListener("click", function () {
+        var solo = wrap.classList.toggle("solo");
+        toggle.setAttribute("aria-pressed", solo ? "false" : "true");
+        toggle.textContent = solo ? "Show preview" : "Hide preview";
+        if (!solo) render();
+      });
+      document.querySelectorAll("[data-count-for]").forEach(function (c) {
+        var el = document.getElementById(c.getAttribute("data-count-for"));
+        var min = +c.getAttribute("data-min"), max = +c.getAttribute("data-max");
+        function upd() { var n = (el.value || el.placeholder || "").length; c.textContent = n + " / " + min + "–" + max; c.className = "ins-counter" + (n > max ? " over" : n < min ? " under" : ""); }
+        el.addEventListener("input", upd); upd();
+      });
+      document.querySelectorAll("[data-filter]").forEach(function (f) {
+        var list = document.querySelector('[data-filter-list="' + f.getAttribute("data-filter") + '"]');
+        f.addEventListener("input", function () {
+          var q = f.value.toLowerCase();
+          list.querySelectorAll("label").forEach(function (l) { l.hidden = q && l.textContent.toLowerCase().indexOf(q) < 0; });
+        });
+      });
+      var form = document.getElementById("ed"), dirty = false;
+      if (form) {
+        form.addEventListener("input", function () { dirty = true; });
+        form.addEventListener("submit", function () { dirty = false; });
+        window.addEventListener("beforeunload", function (e) { if (dirty) { e.preventDefault(); e.returnValue = ""; } });
+      }
+    })();
+  </script>
+</Admin>

@@ -1,0 +1,118 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { sendingBudget, subscriberTopics, TRANSACTIONAL_RESERVE } from "~/lib/server/newsletter";
+import { getSettings } from "~/lib/server/settings";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const STATUSES = ["pending", "active", "unsubscribed", "bounced"];
+const status = STATUSES.includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const q = (sp.get("q") ?? "").trim().toLowerCase().slice(0, 100);
+const source = (sp.get("source") ?? "").slice(0, 80);
+const where: string[] = ["1=1"]; const params: unknown[] = [];
+if (status) { where.push("status = ?"); params.push(status); }
+if (q) { where.push("lower(email) LIKE ?"); params.push(`%${q}%`); }
+if (source) { where.push("source = ?"); params.push(source); }
+// Tokens and token hashes are never selected.
+const subs = await all<{ id: string; email: string; name: string | null; status: string; prefs_json: string | null; source: string | null; source_ref: string | null; consent_text: string | null; consent_at: number | null; created_at: number; confirmed_at: number | null; unsubscribed_at: number | null; user_id: string | null }>(
+  `SELECT id, email, name, status, prefs_json, source, source_ref, consent_text, consent_at, created_at, confirmed_at, unsubscribed_at, user_id FROM newsletter_subscribers WHERE ${where.join(" AND ")} ORDER BY created_at DESC LIMIT 200`, ...params);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM newsletter_subscribers GROUP BY status");
+const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+const sources = await all<{ source: string; n: number; active: number }>("SELECT COALESCE(source, 'unknown') AS source, COUNT(*) AS n, SUM(status = 'active') AS active FROM newsletter_subscribers GROUP BY 1 ORDER BY n DESC LIMIT 12");
+const campaigns = await all<{ id: string; subject: string; status: string; scheduled_at: number | null; sent_at: number | null; recipients: number; sent_count: number; updated_at: number }>(
+  "SELECT id, subject, status, scheduled_at, sent_at, recipients, sent_count, updated_at FROM newsletter_campaigns ORDER BY COALESCE(sent_at, scheduled_at, updated_at) DESC LIMIT 50");
+const budget = await sendingBudget();
+const s = await getSettings();
+const signups30 = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_subscribers WHERE created_at >= ?", Date.now() - 30 * 86_400_000))?.n ?? 0;
+const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-gold", sending: "tag-warn", sent: "tag-ok", cancelled: "tag-muted" };
+---
+<Admin title="ALA Briefing" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>ALA Briefing</h1><p>The Academy's editorial newsletter. Only confirmed subscribers receive editions; every email has a one-click unsubscribe link.</p></div>
+    <div class="ad-actions">
+      <form method="post" action="/api/admin/insights/campaigns" class="ad-inline"><input type="hidden" name="action" value="digest" /><button class="btn btn-sm" type="submit" data-testid="generate-digest">Generate digest</button></form>
+      <a class="btn btn-outline btn-sm" href="/api/admin/insights/newsletter" download data-testid="export-csv">Export active (CSV)</a>
+    </div>
+  </div>
+
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Active</div><div class="v" data-testid="active-count">{cnt("active")}</div></div>
+    <div class="ad-kpi"><div class="l">Awaiting confirmation</div><div class="v">{cnt("pending")}</div></div>
+    <div class="ad-kpi"><div class="l">Unsubscribed</div><div class="v">{cnt("unsubscribed")}</div></div>
+    <div class="ad-kpi"><div class="l">Sign-ups, 30 days</div><div class="v">{signups30}</div></div>
+    <div class="ad-kpi gold"><div class="l">Can send now</div><div class="v">{budget.budget}</div><div class="s">{budget.newsletterToday} sent today</div></div>
+  </div>
+
+  <div class="notice notice-warn ad-section">
+    <p><strong>Sending capacity.</strong> Editions go out in batches of {s.insights.newsletterBatch} per hourly run, up to {s.insights.newsletterDailyCap} a day, and never beyond {Math.round((1 - TRANSACTIONAL_RESERVE) * 100)}% of the global cap of {s.limits.emailsPerDay} emails a day. The email provider's own plan limits also apply: Resend's free plan is understood to allow about 100 emails a day and 3,000 a month (to be confirmed against the current plan), far below these caps. Larger lists need a paid sending plan, which requires founder approval; until then keep the caps within the plan.</p>
+  </div>
+
+  <section class="ad-section" id="campaigns">
+    <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
+      <div>
+        <h2>Campaigns</h2>
+        <div class="ad-table-wrap tall">
+          <table class="ad-table" data-testid="campaigns-table">
+            <thead><tr><th scope="col">Edition</th><th scope="col">Status</th><th scope="col" class="num">Sent</th><th scope="col">When</th></tr></thead>
+            <tbody>
+              {campaigns.map((c) => (
+                <tr><td><a href={`/admin/insights/newsletter/campaigns/${c.id}`}><strong>{c.subject}</strong></a></td><td><span class={`tag ${CSTATUS[c.status] ?? ""}`}>{c.status}</span></td><td class="num">{c.sent_count}{c.recipients ? ` / ${c.recipients}` : ""}</td><td class="small nowrap">{c.sent_at ? `Sent ${fmtShort(c.sent_at)}` : c.scheduled_at ? fmtDateTime(c.scheduled_at) : `Edited ${fmtShort(c.updated_at)}`}</td></tr>
+              ))}
+              {!campaigns.length && <tr><td colspan="4" class="ad-empty">No campaigns yet. Generate a digest or create a draft.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ins-stack">
+        <form class="ad-card" method="post" action="/api/admin/insights/campaigns" data-testid="new-campaign">
+          <h2>New campaign</h2>
+          <input type="hidden" name="action" value="create" />
+          <div class="field"><label for="nc-subject">Subject</label><input id="nc-subject" name="subject" type="text" required maxlength="150" /></div>
+          <button class="btn btn-sm" type="submit">Create draft</button>
+        </form>
+        <div class="ad-card"><h2>Acquisition by source</h2>
+          {sources.length ? <table class="ad-table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">Sign-ups</th><th scope="col" class="num">Active</th></tr></thead><tbody>{sources.map((x) => <tr><td class="small"><a href={`?source=${encodeURIComponent(x.source)}#subscribers`}>{x.source}</a></td><td class="num">{x.n}</td><td class="num">{x.active}</td></tr>)}</tbody></table> : <p class="small muted">No subscribers yet.</p>}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-section" id="subscribers">
+    <h2>Subscribers</h2>
+    <form class="ad-filters" method="get">
+      <div class="f f-grow"><label for="sq">Email</label><input id="sq" name="q" type="search" value={q} /></div>
+      <div class="f"><label for="ss">Status</label><select id="ss" name="status" data-autosubmit><option value="">All</option>{STATUSES.map((x) => <option value={x} selected={status === x}>{x} ({cnt(x)})</option>)}</select></div>
+      {source && <input type="hidden" name="source" value={source} />}
+      <button class="btn btn-sm" type="submit">Filter</button>
+    </form>
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="subscribers-table">
+        <thead><tr><th scope="col">Subscriber</th><th scope="col">Status</th><th scope="col">Topics</th><th scope="col">Source</th><th scope="col">Consent record</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {subs.map((r) => (
+            <tr class={r.status !== "active" ? "dim" : ""}>
+              <td><strong>{r.email}</strong>{r.name && <div class="small muted">{r.name}</div>}{r.user_id && <div class="small muted">has an Academy account</div>}</td>
+              <td><span class={`tag ${r.status === "active" ? "tag-ok" : r.status === "pending" ? "tag-gold" : "tag-muted"}`}>{r.status}</span></td>
+              <td class="small">{subscriberTopics(r.prefs_json).join(", ") || "all topics"}</td>
+              <td class="small">{r.source ?? "—"}{r.source_ref && <div class="muted">partner {r.source_ref}</div>}</td>
+              <td class="small">
+                <details><summary>Signed up {fmtShort(r.created_at)}</summary>
+                  <dl class="ins-kv" style="margin-top:.3rem"><dt>Consent given</dt><dd>{fmtDateTime(r.consent_at)}</dd><dt>Wording</dt><dd>{r.consent_text ?? "—"}</dd><dt>Confirmed</dt><dd>{fmtDateTime(r.confirmed_at)}</dd>{r.unsubscribed_at && <><dt>Unsubscribed</dt><dd>{fmtDateTime(r.unsubscribed_at)}</dd></>}</dl>
+                </details>
+              </td>
+              <td>{r.status !== "unsubscribed" && <form method="post" action="/api/admin/insights/newsletter" class="ad-inline" data-confirm={`Unsubscribe ${r.email}?`}><input type="hidden" name="action" value="unsubscribe" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value="/admin/insights/newsletter#subscribers" /><button class="btn btn-ghost btn-xs" type="submit">Unsubscribe</button></form>}</td>
+            </tr>
+          ))}
+          {!subs.length && <tr><td colspan="6" class="ad-empty">No subscribers match.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  </section>
+</Admin>

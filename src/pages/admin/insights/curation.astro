@@ -1,0 +1,84 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { CURATION_SLOTS, HOMEPAGE_LAYOUTS, getCuration, type ListSlot } from "~/lib/server/insights-admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const pool = await all<{ id: string; title: string; status: string; format: string; published_at: number | null; has_ex: number }>(
+  "SELECT id, title, status, format, published_at, (instr(body_md, '{{exercise:') > 0) AS has_ex FROM ins_articles WHERE status IN ('published','update-required','scheduled') ORDER BY COALESCE(published_at, scheduled_at) DESC LIMIT 300");
+const slots = Object.keys(CURATION_SLOTS) as ListSlot[];
+const values = Object.fromEntries(await Promise.all(slots.map(async (s) => [s, (await getCuration<{ ids: string[] }>(s, { ids: [] })).ids ?? []]))) as Record<ListSlot, string[]>;
+const layout = (await getCuration<{ layout: string }>("homepage_layout", { layout: "magazine" })).layout;
+const title = (id: string) => pool.find((p) => p.id === id)?.title;
+---
+<Admin title="Homepage curation" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Homepage curation</h1><p>What the /insights homepage leads with. Only published (or scheduled) articles can be placed. Empty slots fall back to the newest articles.</p></div></div>
+
+  <form class="ad-card" method="post" action="/api/admin/insights/curation" style="margin-bottom: .9rem">
+    <input type="hidden" name="action" value="layout" />
+    <fieldset style="border:0;padding:0;margin:0"><legend><h2 style="margin:0 0 .4rem">Layout</h2></legend>
+      <div class="ad-actions">
+        {HOMEPAGE_LAYOUTS.map((l) => <label class="small" style="display:flex;gap:.4rem;margin-right:1rem"><input type="radio" name="layout" value={l} checked={layout === l} /> {l === "magazine" ? "Magazine (lead story with a supporting column)" : "Lead and grid (lead story above a grid)"}</label>)}
+        <button class="btn btn-outline btn-sm" type="submit">Save layout</button>
+      </div>
+    </fieldset>
+  </form>
+
+  <div class="ad-grid ad-grid-3">
+    {slots.map((slot) => (
+      <form class="ad-card ins-cur" id={slot} method="post" action="/api/admin/insights/curation" data-cur data-max={CURATION_SLOTS[slot].max} data-testid={`slot-${slot}`}>
+        <div class="ad-card-head"><h2>{CURATION_SLOTS[slot].label}</h2><span class="small muted">max {CURATION_SLOTS[slot].max}</span></div>
+        <p class="small muted">{CURATION_SLOTS[slot].hint}</p>
+        <input type="hidden" name="action" value="list" /><input type="hidden" name="slot" value={slot} />
+        <ol data-list>
+          {values[slot].map((id) => (
+            <li data-id={id}><span>{title(id) ?? <span class="ins-bad">{id} (not published)</span>}</span>
+              <span class="ad-actions"><button type="button" class="btn btn-ghost btn-xs" data-up aria-label="Move up">↑</button><button type="button" class="btn btn-ghost btn-xs" data-down aria-label="Move down">↓</button><button type="button" class="btn btn-ghost btn-xs" data-remove aria-label="Remove">✕</button></span>
+              <input type="hidden" name="ids" value={id} /></li>
+          ))}
+        </ol>
+        <div class="ad-inline" style="margin-bottom:.6rem">
+          <label class="sr-only" for={`add-${slot}`}>Add an article</label>
+          <select id={`add-${slot}`} data-add><option value="">Add an article…</option>{pool.filter((p) => slot !== "showcase" || p.has_ex || p.format === "interactive").map((p) => <option value={p.id}>{p.title}{p.status === "scheduled" ? " (scheduled)" : ""}</option>)}</select>
+          <button type="button" class="btn btn-outline btn-xs" data-add-btn>Add</button>
+        </div>
+        <button class="btn btn-sm" type="submit">Save {CURATION_SLOTS[slot].label.toLowerCase()}</button>
+      </form>
+    ))}
+  </div>
+  <p class="small muted ad-section">Slots and shapes read by the homepage: <span class="mono">featured</span>, <span class="mono">editors_picks</span>, <span class="mono">showcase</span> → <span class="mono">{'{"ids":[…]}'}</span>; <span class="mono">homepage_layout</span> → <span class="mono">{'{"layout":"magazine"}'}</span>.</p>
+  <script is:inline>
+    document.querySelectorAll("[data-cur]").forEach(function (f) {
+      var list = f.querySelector("[data-list]"), max = +f.getAttribute("data-max");
+      function row(id, text) {
+        var li = document.createElement("li"); li.setAttribute("data-id", id);
+        var s = document.createElement("span"); s.textContent = text; li.appendChild(s);
+        var a = document.createElement("span"); a.className = "ad-actions";
+        [["data-up", "↑", "Move up"], ["data-down", "↓", "Move down"], ["data-remove", "✕", "Remove"]].forEach(function (b) {
+          var x = document.createElement("button"); x.type = "button"; x.className = "btn btn-ghost btn-xs"; x.setAttribute(b[0], ""); x.textContent = b[1]; x.setAttribute("aria-label", b[2]); a.appendChild(x);
+        });
+        li.appendChild(a);
+        var h = document.createElement("input"); h.type = "hidden"; h.name = "ids"; h.value = id; li.appendChild(h);
+        return li;
+      }
+      f.addEventListener("click", function (e) {
+        var t = e.target, li = t.closest && t.closest("li");
+        if (t.hasAttribute("data-up") && li.previousElementSibling) { list.insertBefore(li, li.previousElementSibling); t.focus(); }
+        else if (t.hasAttribute("data-down") && li.nextElementSibling) { list.insertBefore(li.nextElementSibling, li); t.focus(); }
+        else if (t.hasAttribute("data-remove")) li.remove();
+        else if (t.hasAttribute("data-add-btn")) {
+          var sel = f.querySelector("[data-add]"); if (!sel.value) return;
+          if (list.querySelector('[data-id="' + sel.value + '"]')) return;
+          if (list.children.length >= max) { alert("This slot holds at most " + max + " articles."); return; }
+          list.appendChild(row(sel.value, sel.options[sel.selectedIndex].text)); sel.value = "";
+        }
+      });
+    });
+  </script>
+</Admin>

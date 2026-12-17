@@ -1,0 +1,97 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { INSIGHT_FORMATS, INSIGHT_STATUSES, STATUS_LABELS, listCategories, listAuthors, parse } from "~/lib/server/insights";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const status = (INSIGHT_STATUSES as readonly string[]).includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const cats = await listCategories();
+const authors = await listAuthors();
+const category = cats.some((c) => c.id === sp.get("category")) ? sp.get("category")! : "";
+const format = INSIGHT_FORMATS.some((f) => f.id === sp.get("format")) ? sp.get("format")! : "";
+const author = authors.some((x) => x.id === sp.get("author")) ? sp.get("author")! : "";
+const q = (sp.get("q") ?? "").trim().slice(0, 100);
+const view = sp.get("view") === "review" ? "review" : "";
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const per = 50;
+const where: string[] = ["1=1"];
+const params: unknown[] = [];
+if (status) { where.push("a.status = ?"); params.push(status); }
+else if (!sp.has("all")) where.push("a.status != 'archived'");
+if (category) { where.push("a.category_id = ?"); params.push(category); }
+if (format) { where.push("a.format = ?"); params.push(format); }
+if (author) { where.push("EXISTS (SELECT 1 FROM json_each(COALESCE(a.author_ids_json, '[\"editorial-team\"]')) j WHERE j.value = ?)"); params.push(author); }
+if (q) { where.push("(lower(a.title) LIKE ? OR lower(a.slug) LIKE ? OR lower(COALESCE(a.dek,'')) LIKE ?)"); const l = `%${q.toLowerCase()}%`; params.push(l, l, l); }
+if (view === "review") { where.push("a.next_review_at IS NOT NULL AND a.next_review_at <= ? AND a.status IN ('published','update-required')"); params.push(Date.now() + 30 * 86_400_000); }
+const total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM ins_articles a WHERE ${where.join(" AND ")}`, ...params))?.n ?? 0;
+const rows = await all<{ id: string; slug: string; title: string; status: string; format: string; category_id: string | null; author_ids_json: string | null; updated_at: number; published_at: number | null; scheduled_at: number | null; next_review_at: number | null; word_count: number | null; revision: number }>(
+  `SELECT a.id, a.slug, a.title, a.status, a.format, a.category_id, a.author_ids_json, a.updated_at, a.published_at, a.scheduled_at, a.next_review_at, a.word_count, a.revision
+   FROM ins_articles a WHERE ${where.join(" AND ")} ORDER BY ${view === "review" ? "a.next_review_at" : "a.updated_at DESC"} LIMIT ? OFFSET ?`, ...params, per, (page - 1) * per);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM ins_articles GROUP BY status");
+const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+const catName = (id: string | null) => cats.find((c) => c.id === id)?.name ?? "—";
+const fmtName = (id: string) => INSIGHT_FORMATS.find((f) => f.id === id)?.name ?? id;
+const authorNames = (j: string | null) => parse<string[]>(j, ["editorial-team"]).map((x) => authors.find((a) => a.id === x)?.name ?? x).join(", ");
+const qs = (patch: Record<string, string>) => { const u = new URLSearchParams(sp); for (const [k, v] of Object.entries(patch)) v ? u.set(k, v) : u.delete(k); return `?${u}`; };
+---
+<Admin title="Articles" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>Articles</h1><p>Every Insights article and idea, from first idea to archive. Public URLs are flat: <span class="mono">/insights/&lt;slug&gt;</span>.</p></div>
+  </div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1fr) 320px; align-items: start">
+    <section>
+      <nav class="ad-actions" aria-label="Status" style="margin-bottom:.6rem">
+        <a class={`btn btn-xs ${!status ? "" : "btn-ghost"}`} href={qs({ status: "", page: "" })}>All active</a>
+        {INSIGHT_STATUSES.map((s) => <a class={`btn btn-xs ${status === s ? "" : "btn-ghost"}`} href={qs({ status: s, page: "" })}>{STATUS_LABELS[s]} <span class="muted">({cnt(s)})</span></a>)}
+      </nav>
+      <form class="ad-filters" method="get">
+        {status && <input type="hidden" name="status" value={status} />}
+        <div class="f f-grow"><label for="q">Search</label><input id="q" name="q" type="search" value={q} placeholder="Title, slug or standfirst" /></div>
+        <div class="f"><label for="fc">Category</label><select id="fc" name="category" data-autosubmit><option value="">All</option>{cats.map((c) => <option value={c.id} selected={category === c.id}>{c.name}</option>)}</select></div>
+        <div class="f"><label for="ff">Format</label><select id="ff" name="format" data-autosubmit><option value="">All</option>{INSIGHT_FORMATS.map((f) => <option value={f.id} selected={format === f.id}>{f.name}</option>)}</select></div>
+        <div class="f"><label for="fa">Author</label><select id="fa" name="author" data-autosubmit><option value="">All</option>{authors.map((x) => <option value={x.id} selected={author === x.id}>{x.name}</option>)}</select></div>
+        <button class="btn btn-sm" type="submit">Filter</button>
+      </form>
+      <div class="ad-table-wrap tall">
+        <table class="ad-table" data-testid="articles-table">
+          <thead><tr><th scope="col">Article</th><th scope="col">Status</th><th scope="col">Format</th><th scope="col">Category</th><th scope="col">Authors</th><th scope="col" class="num">Words</th><th scope="col">Dates</th></tr></thead>
+          <tbody>
+            {rows.map((r) => (
+              <tr class={r.status === "archived" ? "dim" : ""}>
+                <td><a href={`/admin/insights/articles/${r.id}`}><strong>{r.title}</strong></a><div class="small muted mono">/insights/{r.slug}</div></td>
+                <td><span class={`tag st st-${r.status}`}>{STATUS_LABELS[r.status as keyof typeof STATUS_LABELS] ?? r.status}</span></td>
+                <td class="small">{fmtName(r.format)}</td>
+                <td class="small">{catName(r.category_id)}</td>
+                <td class="small clip" title={authorNames(r.author_ids_json)}>{authorNames(r.author_ids_json)}</td>
+                <td class="num">{r.word_count ?? 0}</td>
+                <td class="small nowrap">
+                  {r.status === "scheduled" ? <>Scheduled {fmtShort(r.scheduled_at)}</> : r.published_at ? <>Published {fmtShort(r.published_at)}</> : <>Edited {fmtShort(r.updated_at)}</>}
+                  {r.next_review_at && <div class={r.next_review_at < Date.now() ? "ins-bad" : "muted"}>Review {fmtShort(r.next_review_at)}</div>}
+                </td>
+              </tr>
+            ))}
+            {!rows.length && <tr><td colspan="7" class="ad-empty">No articles match.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+      <div class="ad-pager"><span class="muted">{total} article{total === 1 ? "" : "s"}</span>{page > 1 && <a class="btn btn-ghost btn-xs" href={qs({ page: String(page - 1) })}>Previous</a>}{page * per < total && <a class="btn btn-ghost btn-xs" href={qs({ page: String(page + 1) })}>Next</a>}</div>
+      <p class="small"><a href={qs({ all: "1", status: "" })}>Include archived</a> · <a href={qs({ view: view ? "" : "review" })}>{view ? "All articles" : "Due for review (30 days)"}</a></p>
+    </section>
+    <form class="ad-card" id="new-article" method="post" action="/api/admin/insights/articles" data-testid="new-article-form">
+      <h2>New article</h2>
+      <p class="small muted">Starts as an idea. Write a semantic brief before drafting.</p>
+      <input type="hidden" name="action" value="create" />
+      <div class="field"><label for="n-title">Working title</label><input id="n-title" name="title" type="text" required minlength="5" maxlength="200" /></div>
+      <div class="field"><label for="n-format">Format</label><select id="n-format" name="format">{INSIGHT_FORMATS.map((f) => <option value={f.id}>{f.name}</option>)}</select></div>
+      <div class="field"><label for="n-cat">Category</label><select id="n-cat" name="category_id"><option value="">Later</option>{cats.map((c) => <option value={c.id}>{c.name}</option>)}</select></div>
+      <button class="btn btn-sm" type="submit">Create</button>
+    </form>
+  </div>
+</Admin>

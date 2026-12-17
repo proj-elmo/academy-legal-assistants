@@ -1,0 +1,97 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+import { publicExercise, validateExercise, EXERCISE_KINDS, type ExerciseSpec } from "~/lib/engine/exercise";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const rows = await all<{ id: string; kind: string; title: string | null; spec_json: string; article_id: string | null; status: string; updated_at: number; slug: string | null }>(
+  "SELECT e.*, a.slug FROM ins_exercises e LEFT JOIN ins_articles a ON a.id = e.article_id ORDER BY e.updated_at DESC");
+const editId = Astro.url.searchParams.get("edit");
+const isNew = Astro.url.searchParams.has("new");
+const edit = editId ? await first<(typeof rows)[number]>("SELECT e.*, NULL AS slug FROM ins_exercises e WHERE e.id = ?", editId) : null;
+const errsOf = (json: string) => { try { return validateExercise(JSON.parse(json)); } catch { return ["Spec is not valid JSON"]; } };
+const errs = edit ? errsOf(edit.spec_json) : [];
+const pub = edit && !errs.length ? publicExercise(edit.id, edit.title, JSON.parse(edit.spec_json) as ExerciseSpec) : null;
+const articles = await all<{ id: string; title: string }>("SELECT id, title FROM ins_articles WHERE status != 'archived' ORDER BY title LIMIT 400");
+const TEMPLATE = JSON.stringify({ kind: "choice", prompt: "A client emails a signed document after the deadline. What should you do first?", options: [{ id: "a", text: "File it and say nothing" }, { id: "b", text: "Tell the supervising solicitor straight away" }], answer: "b", feedback: { a: "Missed deadlines must be escalated.", b: "Correct: escalate promptly." }, explanation: "Deadlines are a supervision matter." }, null, 2);
+---
+<Admin title="Exercises" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Interactive exercises</h1><p>Approved, controlled component types only ({EXERCISE_KINDS.join(", ")}). Embed with <span class="mono">{"{{exercise:<id>}}"}</span>. Answers stay on the server and are marked there.</p></div><a class="btn btn-sm" href="?new=1#editor">New exercise</a></div>
+  <div class="ad-table-wrap tall">
+    <table class="ad-table" data-testid="exercises-table">
+      <thead><tr><th scope="col">Exercise</th><th scope="col">Kind</th><th scope="col">Article</th><th scope="col">Validation</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead>
+      <tbody>
+        {rows.map((r) => { const e = errsOf(r.spec_json); return (
+          <tr class={r.id === editId ? "hl" : r.status !== "active" ? "dim" : ""}>
+            <td><a href={`?edit=${r.id}#editor`}><strong>{r.title ?? r.id}</strong></a><div class="mono small muted">{r.id}</div></td>
+            <td class="small">{r.kind}</td>
+            <td class="small">{r.slug ? <span class="mono">/insights/{r.slug}</span> : "—"}</td>
+            <td>{e.length ? <span class="tag tag-bad">{e.length} error{e.length === 1 ? "" : "s"}</span> : <span class="tag tag-ok">valid</span>}</td>
+            <td><span class={`tag ${r.status === "active" ? "" : "tag-muted"}`}>{r.status}</span></td>
+            <td class="small nowrap">{fmtShort(r.updated_at)}</td>
+          </tr>
+        ); })}
+        {!rows.length && <tr><td colspan="6" class="ad-empty">No exercises yet.</td></tr>}
+      </tbody>
+    </table>
+  </div>
+
+  {(edit || isNew) && (
+    <div class="ad-grid ad-section" id="editor" style="align-items:start">
+      <form class="ad-card" method="post" action="/api/admin/insights/exercises" data-testid="exercise-form">
+        <h2>{edit ? `Edit ${edit.id}` : "New exercise"}</h2>
+        <input type="hidden" name="action" value="save" />{!edit && <input type="hidden" name="is_new" value="1" />}
+        <div class="ad-form-grid" style="grid-template-columns: repeat(2, minmax(0,1fr))">
+          <div class="field"><label for="ex-id">Id</label><input id="ex-id" name="id" type="text" required maxlength="64" pattern="[a-z0-9][a-z0-9-]*" value={edit?.id ?? ""} readonly={!!edit} /></div>
+          <div class="field"><label for="ex-title">Title</label><input id="ex-title" name="title" type="text" maxlength="160" value={edit?.title ?? ""} /></div>
+          <div class="field"><label for="ex-art">Article</label><select id="ex-art" name="article_id"><option value="">None</option>{articles.map((a) => <option value={a.id} selected={edit?.article_id === a.id}>{a.title}</option>)}</select></div>
+          <div class="field"><label for="ex-status">Status</label><select id="ex-status" name="status"><option value="active" selected={edit?.status !== "inactive"}>active</option><option value="inactive" selected={edit?.status === "inactive"}>inactive</option></select></div>
+        </div>
+        <div class="field"><label for="ex-spec">Spec (JSON)</label><textarea id="ex-spec" name="spec_json" rows="18" class="mono" required>{edit?.spec_json ?? TEMPLATE}</textarea><p class="hint">Includes answers and feedback; only the public part (no answers) is ever sent to readers.</p></div>
+        {errs.length > 0 && <div class="notice notice-bad"><p><strong>Validation errors:</strong></p><ul class="small">{errs.map((e) => <li>{e}</li>)}</ul></div>}
+        <button class="btn btn-sm" type="submit">Validate and save</button>
+      </form>
+      <div class="ad-card" data-testid="exercise-test">
+        <h2>Test it</h2>
+        {!pub && <p class="small muted">Save a valid spec to try it as a reader would.</p>}
+        {pub && (
+          <form data-ex-test={pub.id}>
+            <p><strong>{pub.prompt}</strong></p>
+            {"context" in pub && pub.context && <p class="small muted">{pub.context}</p>}
+            {(pub.kind === "choice" || pub.kind === "multi") && pub.options.map((o) => <label class="small" style="display:flex;gap:.4rem"><input type={pub.kind === "choice" ? "radio" : "checkbox"} name="opt" value={o.id} /> {o.text}</label>)}
+            {pub.kind === "sequence" && pub.items.map((o, i) => <label class="small" style="display:flex;gap:.4rem;align-items:center"><input type="number" name={`seq:${o.id}`} min="1" max={pub.items.length} value={i + 1} style="width:4.5rem" aria-label={`Position of ${o.text}`} /> {o.text}</label>)}
+            {pub.kind === "sort" && pub.items.map((o) => <label class="small" style="display:flex;gap:.4rem;align-items:center">{o.text} <select name={`sort:${o.id}`}>{pub.buckets.map((bk) => <option value={bk.id}>{bk.text}</option>)}</select></label>)}
+            {pub.kind === "doc-review" && pub.document.lines.map((o) => <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="line" value={o.id} /> {o.text}</label>)}
+            <button class="btn btn-outline btn-sm" type="submit" style="margin-top:.5rem">Mark my answer</button>
+            <pre class="ins-diff" style="margin-top:.6rem;padding:.5rem" data-ex-result aria-live="polite" hidden></pre>
+          </form>
+        )}
+      </div>
+    </div>
+  )}
+  <script is:inline>
+    document.querySelectorAll("[data-ex-test]").forEach(function (f) {
+      f.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var fd = new FormData(f), r = {}, order = [], place = {}, opts = fd.getAll("opt"), lines = fd.getAll("line");
+        fd.forEach(function (v, k) {
+          if (k.indexOf("seq:") === 0) order.push([+v, k.slice(4)]);
+          if (k.indexOf("sort:") === 0) place[k.slice(5)] = v;
+        });
+        r = { choice: opts[0], choices: opts, order: order.sort(function (a, b) { return a[0] - b[0]; }).map(function (x) { return x[1]; }), placement: place, lines: lines };
+        fetch("/api/admin/insights/exercises", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "test", id: f.getAttribute("data-ex-test"), response: r }) })
+          .then(function (x) { return x.json(); }).then(function (j) {
+            var out = f.querySelector("[data-ex-result]");
+            out.hidden = false;
+            out.textContent = j.ok ? ("Score " + j.result.score + " / " + j.result.max + (j.result.correct ? " (correct)" : "") + "\n" + j.result.feedback + (j.result.explanation ? "\n\n" + j.result.explanation : "")) : (j.error || "Failed");
+          });
+      });
+    });
+  </script>
+</Admin>

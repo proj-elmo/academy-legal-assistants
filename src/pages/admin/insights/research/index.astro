@@ -1,0 +1,38 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const rows = await all<{ id: string; title: string; status: string; min_responses: number; updated_at: number; n: number; slug: string | null }>(
+  "SELECT p.id, p.title, p.status, p.min_responses, p.updated_at, (SELECT COUNT(*) FROM research_responses r WHERE r.project_id = p.id) AS n, a.slug FROM research_projects p LEFT JOIN ins_articles a ON a.id = p.article_id ORDER BY p.updated_at DESC");
+const TAG: Record<string, string> = { planning: "tag-muted", collecting: "tag-gold", closed: "", analysing: "tag-warn", published: "tag-ok", abandoned: "tag-muted" };
+---
+<Admin title="Research" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Research projects</h1><p>Original surveys collected anonymously through the Academy. Unpublished projects stay here. Results are published only once enough genuine responses exist; nothing is ever invented or extrapolated.</p></div></div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="research-table">
+        <thead><tr><th scope="col">Project</th><th scope="col">Status</th><th scope="col" class="num">Responses</th><th scope="col">Report</th><th scope="col">Updated</th></tr></thead>
+        <tbody>
+          {rows.map((r) => (
+            <tr><td><a href={`/admin/insights/research/${r.id}`}><strong>{r.title}</strong></a></td><td><span class={`tag ${TAG[r.status] ?? ""}`}>{r.status}</span></td>
+              <td class="num">{r.n} / {r.min_responses}</td><td class="small">{r.slug ? <span class="mono">/insights/{r.slug}</span> : "—"}</td><td class="small nowrap">{fmtShort(r.updated_at)}</td></tr>
+          ))}
+          {!rows.length && <tr><td colspan="5" class="ad-empty">No research projects yet.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <form class="ad-card" method="post" action="/api/admin/insights/research" data-testid="new-research">
+      <h2>New project</h2>
+      <input type="hidden" name="action" value="create" />
+      <div class="field"><label for="rp-title">Title</label><input id="rp-title" name="title" type="text" required maxlength="200" placeholder="e.g. State of Remote Legal Support" /></div>
+      <button class="btn btn-sm" type="submit">Create</button>
+    </form>
+  </div>
+</Admin>

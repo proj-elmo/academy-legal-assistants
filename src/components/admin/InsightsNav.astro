@@ -1,0 +1,14 @@
+---
+/** Section navigation for Admin → Insights (editorial CMS). */
+const path = Astro.url.pathname.replace(/\/$/, "");
+const items: [string, string][] = [
+  ["/admin/insights", "Overview"], ["/admin/insights/articles", "Articles"], ["/admin/insights/calendar", "Calendar"], ["/admin/insights/curation", "Homepage"],
+  ["/admin/insights/taxonomy", "Taxonomy"], ["/admin/insights/authors", "Authors"], ["/admin/insights/images", "Images"], ["/admin/insights/exercises", "Exercises"],
+  ["/admin/insights/redirects", "Redirects"], ["/admin/insights/newsletter", "ALA Briefing"], ["/admin/insights/research", "Research"],
+  ["/admin/insights/agents", "Agents"], ["/admin/insights/team", "Team"], ["/admin/insights/settings", "Settings"],
+];
+const current = (href: string) => (href === "/admin/insights" ? path === href : path === href || path.startsWith(href + "/"));
+---
+<nav class="ad-tabs ins-tabs" aria-label="Insights sections">
+  {items.map(([href, label]) => <a href={href} aria-current={current(href) ? "page" : undefined}>{label}</a>)}
+</nav>

@@ -1,0 +1,100 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { appUrl } from "~/lib/server/env";
+import { fmtDateTime } from "~/lib/server/time";
+import { toLondonInput } from "~/lib/server/insights-admin";
+import { RESEARCH_NEXT, SUPPRESS_BELOW, aggregate, getProject, isOpen, surveyOf } from "~/lib/server/research";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const p = await getProject(Astro.params.id ?? "");
+if (!p) return new Response("Not found", { status: 404 });
+const agg = await aggregate(p);
+const survey = surveyOf(p);
+const articles = await all<{ id: string; title: string; format: string }>("SELECT id, title, format FROM ins_articles WHERE status != 'archived' ORDER BY format = 'research' DESC, title LIMIT 400");
+const gatePct = Math.min(100, Math.round((agg.total / p.min_responses) * 100));
+const gateOpen = agg.total >= p.min_responses;
+const EXAMPLE = JSON.stringify({ intro: "Takes about three minutes. Answers are anonymous and reported only in aggregate.", questions: [
+  { id: "role", type: "single", prompt: "Which best describes your current role?", options: [{ id: "assistant", label: "Legal assistant" }, { id: "secretary", label: "Legal secretary" }, { id: "paralegal", label: "Paralegal" }, { id: "other", label: "Other legal support role" }] },
+  { id: "tools", type: "multiple", prompt: "Which of these do you use at least weekly?", options: [{ id: "cms", label: "Case management system" }, { id: "dms", label: "Document management system" }, { id: "esign", label: "E-signature" }] },
+  { id: "confidence", type: "scale", prompt: "How confident do you feel using legal technology?", min: 1, max: 5, minLabel: "Not at all", maxLabel: "Very" },
+] }, null, 2);
+const publicUrl = appUrl(`/insights/research/${p.id}`);
+---
+<Admin title={p.title} crumbs={[["/admin/insights", "Insights"], ["/admin/insights/research", "Research"]]}>
+  <InsightsNav />
+  <div class="ad-head">
+    <div><h1>{p.title}</h1><p><span class="tag" data-testid="research-status">{p.status}</span> · {agg.total} response{agg.total === 1 ? "" : "s"} · {isOpen(p) ? <a href={`/insights/research/${p.id}`} target="_blank" rel="noopener">survey open</a> : "survey not open"}</p></div>
+    <div class="ad-actions">
+      {RESEARCH_NEXT[p.status].map((to) => (
+        <form method="post" action="/api/admin/insights/research" class="ad-inline" data-confirm={to === "abandoned" ? "Abandon this project?" : undefined}>
+          <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={p.id} /><input type="hidden" name="to" value={to} />
+          <button class={`btn btn-sm ${to === "abandoned" ? "btn-ghost" : to === "published" ? "" : "btn-outline"}`} type="submit" disabled={to === "published" && !gateOpen} data-testid={`research-to-${to}`}>{to === "collecting" ? (p.status === "closed" ? "Reopen survey" : "Start collecting") : to === "published" ? "Mark results published" : to === "closed" ? "Close survey" : to === "analysing" ? "Start analysis" : to === "planning" ? "Back to planning" : "Abandon"}</button>
+        </form>
+      ))}
+    </div>
+  </div>
+
+  <div class="ins-layout">
+    <div>
+      <form class="ad-card" method="post" action="/api/admin/insights/research" data-testid="research-form">
+        <h2>Project</h2>
+        <input type="hidden" name="action" value="save" /><input type="hidden" name="id" value={p.id} />
+        <div class="field"><label for="p-title">Title</label><input id="p-title" name="title" type="text" required maxlength="200" value={p.title} /></div>
+        <div class="field"><label for="p-summary">Summary</label><textarea id="p-summary" name="summary" rows="3" maxlength="3000">{p.summary ?? ""}</textarea></div>
+        <div class="field"><label for="p-method">Methodology</label><textarea id="p-method" name="methodology" rows="4" maxlength="5000">{p.methodology ?? ""}</textarea><p class="hint">Who was asked, how they were reached (including any partner distribution), dates, sample size and limitations.</p></div>
+        <div class="ad-form-grid" style="grid-template-columns: repeat(4, minmax(0,1fr))">
+          <div class="field"><label for="p-min">Minimum responses to publish</label><input id="p-min" name="min_responses" type="number" min="10" max="100000" required value={p.min_responses} /></div>
+          <div class="field"><label for="p-open">Opens (London)</label><input id="p-open" name="opens_at" type="datetime-local" value={toLondonInput(p.opens_at)} /></div>
+          <div class="field"><label for="p-close">Closes (London)</label><input id="p-close" name="closes_at" type="datetime-local" value={toLondonInput(p.closes_at)} /></div>
+          <div class="field"><label for="p-art">Report article</label><select id="p-art" name="article_id"><option value="">None yet</option>{articles.map((a) => <option value={a.id} selected={p.article_id === a.id}>{a.title}{a.format === "research" ? "" : ` (${a.format})`}</option>)}</select></div>
+        </div>
+        <div class="field"><label for="p-survey">Survey questions (JSON)</label><textarea id="p-survey" name="survey_json" rows="16" class="mono" readonly={agg.total > 0} placeholder={EXAMPLE}>{p.survey_json ?? ""}</textarea>
+          <p class="hint">Question types: <span class="mono">single</span>, <span class="mono">multiple</span>, <span class="mono">scale</span>. Free-text questions and questions asking for names, emails, phone numbers or addresses are refused. {agg.total > 0 ? "Locked: responses exist." : ""}</p>
+          {!p.survey_json && <details class="ad-details"><summary class="small">Show an example survey</summary><pre class="ins-diff" style="padding:.5rem">{EXAMPLE}</pre></details>}
+        </div>
+        <button class="btn btn-sm" type="submit">Save project</button>
+      </form>
+
+      <section class="ad-section" data-testid="research-results">
+        <h2>Aggregate results</h2>
+        <p class="small muted">Counts and percentages only. Any question answered by fewer than {SUPPRESS_BELOW} people is suppressed. Individual responses are never displayed.</p>
+        {agg.questions.length === 0 && <p class="small muted">No survey defined yet.</p>}
+        {agg.questions.map((q) => (
+          <div class="ad-card" style="margin-bottom:.6rem">
+            <div class="ad-card-head"><h3>{q.prompt}</h3><span class="small muted">{q.type} · {q.respondents} respondent{q.respondents === 1 ? "" : "s"}{q.mean !== undefined ? ` · mean ${q.mean}` : ""}</span></div>
+            {q.suppressed ? <p class="small muted" data-testid="suppressed">Suppressed: fewer than {SUPPRESS_BELOW} responses.</p> : (
+              <div class="ins-bars">{q.rows.map((r) => <div class="r"><span>{r.label}</span><span class="b" aria-hidden="true"><span style={`width:${r.pct}%`}></span></span><span class="num">{r.count}</span><span class="num">{r.pct}%</span></div>)}</div>
+            )}
+          </div>
+        ))}
+        {agg.total > 0 && (
+          <div class="ad-card"><h3>Responses by partner distribution code</h3>
+            {agg.partners.length ? <table class="ad-table"><tbody>{agg.partners.map((x) => <tr><td class="mono">{x.code}</td><td class="num">{x.count}</td></tr>)}</tbody></table> : <p class="small muted">No partner code has {SUPPRESS_BELOW} or more responses.</p>}
+            {agg.partnersSuppressed > 0 && <p class="small muted">{agg.partnersSuppressed} code{agg.partnersSuppressed === 1 ? "" : "s"} with fewer than {SUPPRESS_BELOW} responses not shown.</p>}
+          </div>
+        )}
+      </section>
+    </div>
+    <aside class="ins-side">
+      <div class="ins-gate" data-testid="publish-gate">
+        <h2 style="font-size:1.05rem">Publication gate</h2>
+        <div class={`ins-meter ${gateOpen ? "ok" : ""}`}><span style={`width:${gatePct}%`}></span></div>
+        <p class="small"><strong>{agg.total}</strong> of <strong>{p.min_responses}</strong> genuine responses ({gatePct}%).</p>
+        <p class="small">{gateOpen ? "Enough responses have been collected. Analyse them, write the report article and have it checked before publishing." : "Results cannot be published until the minimum is reached. Do not publish partial findings."}</p>
+      </div>
+      <div class="ad-card">
+        <h2>Survey link</h2>
+        <p class="small">Public page (open only while collecting):</p>
+        <input type="text" readonly value={publicUrl} aria-label="Survey link" onfocus="this.select()" />
+        <p class="small muted" style="margin-top:.4rem">Partners can share <span class="mono">?p=&lt;code&gt;</span> to attribute responses to their distribution. No names or emails are collected.</p>
+        {survey && <p class="small">{survey.questions.length} question{survey.questions.length === 1 ? "" : "s"}.</p>}
+        <p class="small muted">Updated {fmtDateTime(p.updated_at)}</p>
+      </div>
+    </aside>
+  </div>
+</Admin>

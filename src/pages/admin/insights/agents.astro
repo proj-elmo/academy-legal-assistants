@@ -1,0 +1,71 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { AGENT_SCOPES, parse } from "~/lib/server/insights";
+import { getSettings } from "~/lib/server/settings";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+// A freshly created token is handed over once through a short-lived cookie, then deleted.
+let fresh: { id: string; token: string } | null = null;
+const c = Astro.cookies.get("ala_agent_token")?.value;
+if (c) { try { fresh = JSON.parse(c); } catch { fresh = null; } Astro.cookies.delete("ala_agent_token", { path: "/admin/insights/agents" }); }
+Astro.response.headers.set("cache-control", "no-store");
+const rows = await all<{ id: string; name: string; scopes_json: string; created_at: number; last_used_at: number | null; expires_at: number | null; revoked_at: number | null; email: string | null }>(
+  "SELECT t.id, t.name, t.scopes_json, t.created_at, t.last_used_at, t.expires_at, t.revoked_at, u.email FROM agent_tokens t LEFT JOIN users u ON u.id = t.created_by ORDER BY t.revoked_at IS NOT NULL, t.created_at DESC");
+const s = await getSettings();
+const now = Date.now();
+const SCOPE_HINT: Record<string, string> = {
+  read: "Read articles, registry and taxonomy", plan: "Create proposals and briefs", draft: "Create and edit drafts", links: "Propose and apply link amendments",
+  media: "Upload images with licence metadata", review: "Move articles to review", publish: "Publish approved articles (only if enabled in Settings)", analytics: "Read editorial analytics", seo: "Update the intent registry and conflicts",
+};
+---
+<Admin title="Agent tokens" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Agent tokens</h1><p>Scoped credentials for authorised publishing agents (for example Claude Code using the Insights CLI). Tokens are shown once and stored only as hashes.</p></div></div>
+  {fresh && (
+    <div class="notice notice-ok" data-testid="fresh-token">
+      <p><strong>Copy this token now.</strong> It will not be shown again.</p>
+      <div class="ins-token" tabindex="0">{fresh.token}</div>
+    </div>
+  )}
+  <div class="notice"><p>Agent publishing is <strong>{s.insights.agentPublish === "allowed" ? "allowed" : "disabled"}</strong> (<a href="/admin/insights/settings">Settings</a>). Even when allowed, agents can publish only articles an editor has approved, and every publication runs the pre-publication checks.</p></div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(300px, 1fr); align-items:start">
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="tokens-table">
+        <thead><tr><th scope="col">Agent</th><th scope="col">Scopes</th><th scope="col">Created</th><th scope="col">Last used</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Revoke</span></th></tr></thead>
+        <tbody>
+          {rows.map((r) => {
+            const st = r.revoked_at ? "revoked" : r.expires_at && r.expires_at < now ? "expired" : "active";
+            return (
+              <tr class={st !== "active" ? "dim" : ""} data-token={r.id}>
+                <td><strong>{r.name}</strong><div class="mono small muted">{r.id}</div></td>
+                <td class="small">{parse<string[]>(r.scopes_json, []).join(", ")}</td>
+                <td class="small nowrap">{fmtShort(r.created_at)}<div class="muted">{r.email ?? ""}</div></td>
+                <td class="small nowrap">{r.last_used_at ? fmtDateTime(r.last_used_at) : "never"}</td>
+                <td><span class={`tag ${st === "active" ? "tag-ok" : "tag-muted"}`} data-testid="token-status">{st}</span>{r.expires_at && st === "active" && <div class="small muted">expires {fmtShort(r.expires_at)}</div>}</td>
+                <td>{st === "active" && <form method="post" action="/api/admin/insights/agents" class="ad-inline" data-confirm={`Revoke “${r.name}”? The agent loses access immediately.`}><input type="hidden" name="action" value="revoke" /><input type="hidden" name="id" value={r.id} /><button class="btn btn-ghost btn-xs" type="submit">Revoke</button></form>}</td>
+              </tr>
+            );
+          })}
+          {!rows.length && <tr><td colspan="6" class="ad-empty">No agent tokens.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <form class="ad-card" method="post" action="/api/admin/insights/agents" data-testid="token-form">
+      <h2>Create a token</h2>
+      <input type="hidden" name="action" value="create" />
+      <div class="field"><label for="ag-name">Name</label><input id="ag-name" name="name" type="text" required maxlength="80" placeholder="e.g. Claude Code (editorial drafts)" /></div>
+      <fieldset class="field" style="border:0;padding:0"><legend class="small" style="font-weight:600">Scopes</legend>
+        <div class="ins-pick" style="max-height:none">{AGENT_SCOPES.map((sc) => <label><input type="checkbox" name="scopes" value={sc} checked={sc === "read"} /> <span><strong>{sc}</strong> <span class="muted">{SCOPE_HINT[sc]}</span></span></label>)}</div>
+        <p class="hint">Grant the least that the task needs.</p>
+      </fieldset>
+      <div class="field"><label for="ag-exp">Expires</label><select id="ag-exp" name="expires"><option value="7">In 7 days</option><option value="30" selected>In 30 days</option><option value="90">In 90 days</option><option value="365">In a year</option><option value="never">Never</option></select></div>
+      <button class="btn btn-sm" type="submit">Create token</button>
+    </form>
+  </div>
+</Admin>

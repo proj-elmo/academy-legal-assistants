@@ -1,0 +1,148 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { INSIGHT_FORMATS, REVIEW_DAYS } from "~/lib/server/insights";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const cats = await all<{ id: string; name: string; description: string | null; sort: number; n: number }>(
+  "SELECT c.*, (SELECT COUNT(*) FROM ins_articles a WHERE a.category_id = c.id) AS n FROM ins_categories c ORDER BY c.sort, c.name");
+const tags = await all<{ id: string; name: string; description: string | null; status: string; merged_into: string | null; n: number }>(
+  "SELECT t.*, (SELECT COUNT(*) FROM ins_article_tags x WHERE x.tag_id = t.id) AS n FROM ins_tags t ORDER BY t.status != 'active', t.name");
+const series = await all<{ id: string; name: string; description: string | null; archived: number; n: number }>(
+  "SELECT s.*, (SELECT COUNT(*) FROM ins_articles a WHERE a.series_id = s.id) AS n FROM ins_series s ORDER BY s.archived, s.name");
+const active = tags.filter((t) => t.status === "active");
+const edit = Astro.url.searchParams.get("tag");
+---
+<Admin title="Taxonomy" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Taxonomy</h1><p>Categories, tags and series are attributes only: they never appear in an article's URL.</p></div></div>
+
+  <section id="categories">
+    <h2>Categories</h2>
+    <p class="small muted">The eight editorial categories. Edit names, descriptions and order; categories in use cannot be deleted.</p>
+    <div class="ad-table-wrap tall">
+      <table class="ad-table">
+        <thead><tr><th scope="col">Id</th><th scope="col">Name and description</th><th scope="col" class="num">Sort</th><th scope="col" class="num">Articles</th><th scope="col"><span class="sr-only">Save</span></th></tr></thead>
+        <tbody>
+          {cats.map((c) => (
+            <tr>
+              <td class="mono small">{c.id}</td>
+              <td colspan="2">
+                <form method="post" action="/api/admin/insights/taxonomy" id={`cat-${c.id}`} class="ad-form-grid" style="grid-template-columns: minmax(0,1fr) minmax(0,2fr) 5rem">
+                  <input type="hidden" name="action" value="category-save" /><input type="hidden" name="id" value={c.id} />
+                  <input type="text" name="name" value={c.name} required maxlength="80" aria-label={`Name of ${c.id}`} />
+                  <input type="text" name="description" value={c.description ?? ""} maxlength="400" aria-label={`Description of ${c.id}`} />
+                  <input type="number" name="sort" value={c.sort} min="-1000" max="1000" aria-label={`Sort order of ${c.id}`} />
+                </form>
+              </td>
+              <td class="num">{c.n}</td>
+              <td><button class="btn btn-outline btn-xs" type="submit" form={`cat-${c.id}`}>Save</button></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="ad-section" id="tags">
+    <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
+      <div>
+        <h2>Tags</h2>
+        <div class="ad-table-wrap tall">
+          <table class="ad-table" data-testid="tags-table">
+            <thead><tr><th scope="col">Tag</th><th scope="col">Status</th><th scope="col" class="num">Articles</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+            <tbody>
+              {tags.map((t) => (
+                <tr class={t.status !== "active" ? "dim" : t.id === edit ? "hl" : ""} data-tag={t.id}>
+                  <td><strong>{t.name}</strong> <span class="mono small muted">{t.id}</span>{t.description && <div class="small muted">{t.description}</div>}</td>
+                  <td><span class={`tag ${t.status === "active" ? "tag-ok" : "tag-muted"}`}>{t.status}</span>{t.merged_into && <div class="small muted">→ {t.merged_into}</div>}</td>
+                  <td class="num">{t.n}</td>
+                  <td>
+                    {t.status !== "merged" && (
+                      <div class="ad-actions">
+                        <a class="btn btn-ghost btn-xs" href={`?tag=${t.id}#tags`}>Edit</a>
+                        <form method="post" action="/api/admin/insights/taxonomy" class="ad-inline"><input type="hidden" name="action" value={t.status === "active" ? "tag-archive" : "tag-unarchive"} /><input type="hidden" name="id" value={t.id} /><button class="btn btn-ghost btn-xs" type="submit">{t.status === "active" ? "Archive" : "Restore"}</button></form>
+                      </div>
+                    )}
+                  </td>
+                </tr>
+              ))}
+              {!tags.length && <tr><td colspan="4" class="ad-empty">No tags yet.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ins-stack">
+        {edit && tags.find((t) => t.id === edit && t.status !== "merged") && (() => { const t = tags.find((x) => x.id === edit)!; return (
+          <>
+            <form class="ad-card" method="post" action="/api/admin/insights/taxonomy">
+              <h3>Edit “{t.name}”</h3>
+              <input type="hidden" name="action" value="tag-save" /><input type="hidden" name="id" value={t.id} />
+              <div class="field"><label for="te-name">Name</label><input id="te-name" name="name" type="text" required maxlength="60" value={t.name} /></div>
+              <div class="field"><label for="te-desc">Description</label><textarea id="te-desc" name="description" rows="2" maxlength="400">{t.description ?? ""}</textarea></div>
+              <button class="btn btn-outline btn-sm" type="submit">Save tag</button>
+            </form>
+            <form class="ad-card" method="post" action="/api/admin/insights/taxonomy" data-testid="merge-form">
+              <h3>Merge “{t.name}” into…</h3>
+              <p class="small muted">Articles tagged “{t.name}” move to the target tag. The old tag stays as an alias pointing to it.</p>
+              <input type="hidden" name="action" value="tag-merge" /><input type="hidden" name="id" value={t.id} />
+              <div class="field"><label for="tm-into">Target tag</label><select id="tm-into" name="into" required><option value="">— Choose —</option>{active.filter((x) => x.id !== t.id).map((x) => <option value={x.id}>{x.name}</option>)}</select></div>
+              <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="confirm" value="1" required /> Merge (cannot be undone automatically)</label>
+              <button class="btn btn-outline btn-sm" type="submit" style="margin-top:.4rem">Merge tags</button>
+            </form>
+          </>
+        ); })()}
+        <form class="ad-card" method="post" action="/api/admin/insights/taxonomy" data-testid="tag-create-form">
+          <h3>New tag</h3>
+          <input type="hidden" name="action" value="tag-create" />
+          <div class="field"><label for="tn-name">Tag name</label><input id="tn-name" name="name" type="text" required maxlength="60" /></div>
+          <div class="field"><label for="tn-id">Id (optional)</label><input id="tn-id" name="id" type="text" maxlength="60" pattern="[a-z0-9]+(-[a-z0-9]+)*" /><p class="hint">Defaults to a slug of the name; used as the ?tag= filter.</p></div>
+          <div class="field"><label for="tn-desc">Description</label><textarea id="tn-desc" name="description" rows="2" maxlength="400"></textarea></div>
+          <button class="btn btn-sm" type="submit">Create tag</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="ad-section" id="series">
+    <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
+      <div>
+        <h2>Series</h2>
+        <div class="ad-table-wrap tall">
+          <table class="ad-table">
+            <thead><tr><th scope="col">Series</th><th scope="col" class="num">Articles</th><th scope="col">Archived</th><th scope="col"><span class="sr-only">Save</span></th></tr></thead>
+            <tbody>
+              {series.map((x) => (
+                <tr class={x.archived ? "dim" : ""}>
+                  <td><form method="post" action="/api/admin/insights/taxonomy" id={`ser-${x.id}`} class="ad-form-grid" style="grid-template-columns: minmax(0,1fr) minmax(0,2fr)"><input type="hidden" name="action" value="series-save" /><input type="hidden" name="id" value={x.id} />
+                    <input type="text" name="name" value={x.name} required maxlength="100" aria-label={`Name of series ${x.id}`} /><input type="text" name="description" value={x.description ?? ""} maxlength="400" aria-label={`Description of series ${x.id}`} /></form></td>
+                  <td class="num">{x.n}</td>
+                  <td><label class="small"><input type="checkbox" name="archived" value="1" form={`ser-${x.id}`} checked={!!x.archived} /> Archived</label></td>
+                  <td><button class="btn btn-outline btn-xs" type="submit" form={`ser-${x.id}`}>Save</button></td>
+                </tr>
+              ))}
+              {!series.length && <tr><td colspan="4" class="ad-empty">No series yet.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <form class="ad-card" method="post" action="/api/admin/insights/taxonomy">
+        <h3>New series</h3>
+        <input type="hidden" name="action" value="series-create" />
+        <div class="field"><label for="sn-name">Series name</label><input id="sn-name" name="name" type="text" required maxlength="100" /></div>
+        <div class="field"><label for="sn-desc">Description</label><textarea id="sn-desc" name="description" rows="2" maxlength="400"></textarea></div>
+        <button class="btn btn-sm" type="submit">Create series</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="ad-section" id="formats">
+    <h2>Formats</h2>
+    <p class="small muted">Fixed in code. Default review intervals can be overridden in <a href="/admin/insights/settings">Settings</a>.</p>
+    <div class="ad-table-wrap tall"><table class="ad-table"><thead><tr><th scope="col">Id</th><th scope="col">Name</th><th scope="col" class="num">Default review (days)</th></tr></thead><tbody>{INSIGHT_FORMATS.map((f) => <tr><td class="mono small">{f.id}</td><td>{f.name}</td><td class="num">{REVIEW_DAYS[f.id] || "none"}</td></tr>)}</tbody></table></div>
+  </section>
+</Admin>

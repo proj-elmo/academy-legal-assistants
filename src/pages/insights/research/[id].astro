@@ -1,0 +1,66 @@
+---
+import Base from "~/layouts/Base.astro";
+import { getProject, isOpen, surveyOf } from "~/lib/server/research";
+import { fmtDate } from "~/lib/server/time";
+
+/**
+ * Public survey page for an ALA research project. Open only while the project is collecting.
+ * Anonymous: no name, email or free text is asked for. Not indexed.
+ */
+const p = await getProject(Astro.params.id ?? "");
+if (!p || ["planning", "abandoned"].includes(p.status)) return new Response("Not found", { status: 404 });
+const open = isOpen(p);
+const survey = surveyOf(p);
+const done = Astro.url.searchParams.get("done") === "1";
+const error = (Astro.url.searchParams.get("error") ?? "").slice(0, 200);
+const partner = (Astro.url.searchParams.get("p") ?? "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+---
+<Base title={`${p.title}: survey`} description={p.summary ?? "An anonymous survey from the Academy of Legal Assistants."} noindex>
+  <section class="section">
+    <div class="wrap-narrow">
+      <p class="eyebrow">ALA Insights research</p>
+      <h1>{p.title}</h1>
+      {p.summary && <p class="lede">{p.summary}</p>}
+      {done ? (
+        <div class="notice notice-ok" role="status" data-testid="survey-thanks"><p><strong>Thank you.</strong> Your anonymous response has been recorded. Results are published only in aggregate, once enough people have taken part.</p></div>
+      ) : !open || !survey ? (
+        <div class="notice"><p>This survey is not collecting responses at the moment.{p.closes_at && p.closes_at < Date.now() ? ` It closed on ${fmtDate(p.closes_at)}.` : ""}</p></div>
+      ) : (
+        <form method="post" action="/api/insights/research-response" class="form-card survey" data-testid="survey-form">
+          {error && <div class="notice notice-bad" role="alert"><p>{error}</p></div>}
+          {survey.intro && <p>{survey.intro}</p>}
+          <input type="hidden" name="project" value={p.id} />
+          {partner && <input type="hidden" name="p" value={partner} />}
+          {survey.questions.map((q, i) => (
+            <fieldset class="field survey-q">
+              <legend><span class="muted">{i + 1}.</span> {q.prompt}{q.required === false && <span class="muted"> (optional)</span>}</legend>
+              {q.type === "scale" ? (
+                <div class="survey-scale">
+                  {q.minLabel && <span class="muted small">{q.minLabel}</span>}
+                  {Array.from({ length: q.max - q.min + 1 }, (_, k) => q.min + k).map((v) => <label class="check"><input type="radio" name={`q_${q.id}`} value={v} required={q.required !== false} /> {v}</label>)}
+                  {q.maxLabel && <span class="muted small">{q.maxLabel}</span>}
+                </div>
+              ) : q.options.map((o) => (
+                <label class="check"><input type={q.type === "single" ? "radio" : "checkbox"} name={`q_${q.id}`} value={o.id} required={q.type === "single" && q.required !== false} /> {o.label}</label>
+              ))}
+            </fieldset>
+          ))}
+          <div class="field">
+            <label class="check"><input type="checkbox" name="consent" value="1" required /> I am taking part voluntarily and agree that my anonymous answers may be used, in aggregate only, in Academy of Legal Assistants research.</label>
+            <p class="hint">We do not ask for your name or email. A one-way hash of your connection is kept briefly to prevent repeated submissions. See our <a href="/privacy">privacy notice</a>.</p>
+          </div>
+          <button class="btn" type="submit">Submit my answers</button>
+        </form>
+      )}
+      {p.methodology && <details class="survey-method"><summary>How this research works</summary><p>{p.methodology}</p></details>}
+    </div>
+  </section>
+</Base>
+<style>
+  .survey-q { border: 0; border-top: 1px solid var(--rule); padding: 1rem 0 0.5rem; margin: 0; }
+  .survey-q legend { font-weight: 600; color: var(--green-900); margin-bottom: 0.5rem; padding: 0; }
+  .survey-q .check { display: flex; gap: 0.5rem; align-items: baseline; margin: 0.3rem 0; font-weight: 400; }
+  .survey-scale { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; align-items: center; }
+  .survey-method { margin-top: 1.5rem; }
+  .survey-method summary { cursor: pointer; color: var(--green-800); font-weight: 600; }
+</style>

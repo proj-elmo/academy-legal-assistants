@@ -1,0 +1,63 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import InsightsNav from "~/components/admin/InsightsNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all, first } from "~/lib/server/db";
+import { getEnv } from "~/lib/server/env";
+import { fmtShort } from "~/lib/server/time";
+import { IMAGE_SOURCES } from "~/lib/server/insights-admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const q = (Astro.url.searchParams.get("q") ?? "").trim().slice(0, 80);
+const rows = await all<{ id: string; r2_key: string | null; path: string | null; title: string; alt: string; caption: string | null; source: string | null; licence: string | null; attribution: string | null; width: number | null; height: number | null; mime: string | null; bytes: number | null; created_at: number; uses: number }>(
+  `SELECT i.*, (SELECT COUNT(*) FROM ins_articles a WHERE a.featured_image_id = i.id OR a.og_image_id = i.id OR instr(a.body_md, i.id) > 0) AS uses
+   FROM ins_images i ${q ? "WHERE lower(i.title) LIKE ? OR lower(i.alt) LIKE ?" : ""} ORDER BY i.created_at DESC LIMIT 200`, ...(q ? [`%${q.toLowerCase()}%`, `%${q.toLowerCase()}%`] : []));
+const editId = Astro.url.searchParams.get("edit");
+const edit = editId ? rows.find((r) => r.id === editId) ?? (await first<(typeof rows)[number]>("SELECT *, 0 AS uses FROM ins_images WHERE id = ?", editId)) : null;
+const hasR2 = !!getEnv().FILES;
+const SRC_LABEL: Record<string, string> = { original: "Original (Academy-made)", "academy-screenshot": "Academy platform screenshot", licensed: "Licensed from a third party", contributor: "Supplied by a contributor" };
+const kb = (n: number | null) => (n ? `${Math.round(n / 1024)} KB` : "");
+---
+<Admin title="Images" crumbs={[["/admin/insights", "Insights"]]}>
+  <InsightsNav />
+  <div class="ad-head"><div><h1>Image library</h1><p>Original diagrams, real Academy screenshots and properly licensed images, stored on the Academy's own infrastructure. No hotlinking, no generic stock imagery of gavels or scales.</p></div></div>
+  {!hasR2 && <div class="notice notice-warn"><p>File storage (R2) is not enabled on this deployment: uploads are unavailable.</p></div>}
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1fr) 340px; align-items:start">
+    <section>
+      <form class="ad-filters" method="get"><div class="f f-grow"><label for="iq">Search</label><input id="iq" name="q" type="search" value={q} placeholder="Title or alt text" /></div><button class="btn btn-sm" type="submit">Search</button></form>
+      <div class="ins-imgs" data-testid="image-grid">
+        {rows.map((r) => (
+          <article class="ins-img">
+            <div class="thumb"><img src={`/api/admin/insights/images?id=${r.id}`} alt={r.alt} loading="lazy" width={r.width ?? undefined} height={r.height ?? undefined} /></div>
+            <div class="meta">
+              <strong>{r.title}</strong>
+              <span class="muted">{r.width && r.height ? `${r.width}×${r.height}` : "size unknown"} · {r.mime?.replace("image/", "") ?? "—"} {kb(r.bytes)}</span>
+              <span>{r.licence ? <span class="tag tag-ok">licence recorded</span> : <span class="tag tag-bad">no licence</span>} <span class="small muted">{r.source ?? ""}</span></span>
+              <span class="small muted mono">{`{{figure:${r.id}}}`}</span>
+              <span class="small muted">Used by {r.uses} article{r.uses === 1 ? "" : "s"} · {fmtShort(r.created_at)}</span>
+              <div class="ad-actions"><a class="btn btn-ghost btn-xs" href={`?edit=${r.id}#editor`}>Details</a>
+                {r.uses === 0 && <form method="post" action="/api/admin/insights/images" class="ad-inline" data-confirm={`Delete “${r.title}”?`}><input type="hidden" name="action" value="delete" /><input type="hidden" name="id" value={r.id} /><button class="btn btn-ghost btn-xs" type="submit">Delete</button></form>}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      {!rows.length && <p class="ad-empty">No images yet.</p>}
+      <p class="small muted" style="margin-top:.8rem">Responsive variants (smaller widths, WebP/AVIF) are produced offline before upload and recorded in the image's variants list; no paid image service is used. Upload images already sized to at most about 2000px wide and compressed.</p>
+    </section>
+    <form id="editor" class="ad-card" method="post" action="/api/admin/insights/images" enctype="multipart/form-data" data-testid="image-form">
+      <h2>{edit ? "Image details" : "Upload an image"}</h2>
+      <input type="hidden" name="action" value={edit ? "save" : "upload"} />{edit && <input type="hidden" name="id" value={edit.id} />}
+      {!edit && <div class="field"><label for="im-file">Image file</label><input id="im-file" name="file" type="file" accept="image/png,image/jpeg,image/webp" required disabled={!hasR2} /><p class="hint">PNG, JPEG or WebP, up to 5 MB. SVG is not accepted.</p></div>}
+      <div class="field"><label for="im-title">Title</label><input id="im-title" name="title" type="text" required maxlength="160" value={edit?.title ?? ""} /></div>
+      <div class="field"><label for="im-alt">Alt text</label><textarea id="im-alt" name="alt" rows="2" required maxlength="300">{edit?.alt ?? ""}</textarea><p class="hint">Describe what the image shows for someone who cannot see it.</p></div>
+      <div class="field"><label for="im-cap">Caption</label><input id="im-cap" name="caption" type="text" maxlength="300" value={edit?.caption ?? ""} /></div>
+      <div class="field"><label for="im-src">Source</label><select id="im-src" name="source" required><option value="">— Choose —</option>{IMAGE_SOURCES.map((s) => <option value={s} selected={edit?.source === s}>{SRC_LABEL[s]}</option>)}</select></div>
+      <div class="field"><label for="im-lic">Licence or usage rights</label><input id="im-lic" name="licence" type="text" required maxlength="300" value={edit?.licence ?? ""} placeholder="e.g. Created by the Academy; all rights reserved" /></div>
+      <div class="field"><label for="im-att">Attribution requirements</label><input id="im-att" name="attribution" type="text" required maxlength="300" value={edit?.attribution ?? ""} placeholder="e.g. None required" /></div>
+      <div class="ad-actions"><button class="btn btn-sm" type="submit" disabled={!edit && !hasR2}>{edit ? "Save details" : "Upload"}</button>{edit && <a class="btn btn-ghost btn-sm" href="/admin/insights/images">Cancel</a>}</div>
+    </form>
+  </div>
+</Admin>
