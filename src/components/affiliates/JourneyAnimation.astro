@@ -1,0 +1,54 @@
+---
+/**
+ * The referral journey, as an ordered list that reads correctly without animation. With motion allowed,
+ * the steps light in turn along a ruled track; with prefers-reduced-motion every step is shown at once.
+ */
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+
+const s = await getSettings();
+const a = s.affiliates;
+const cur = s.pricing.currency;
+const site = (Astro.site?.hostname ?? "academyoflegalassistants.com").replace(/^www\./, "");
+---
+<div class="af-journey">
+  <div class="af-journey-track" aria-hidden="true"><span></span></div>
+  <ol class="af-journey-steps">
+    <li style="--i:0">
+      <div class="af-jv af-jv-post" aria-hidden="true">
+        <span class="l w80"></span><span class="l w60"></span>
+        <span class="lnk">{site}/r/YOURCODE</span>
+      </div>
+      <p class="af-jn">01</p>
+      <h3>A visitor discovers the Academy</h3>
+      <p>They follow your link from an article, newsletter, video or talk.</p>
+    </li>
+    <li style="--i:1">
+      <div class="af-jv af-jv-lesson" aria-hidden="true">
+        <span class="bar"><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="l w70"></span><span class="chip">Begin your first day</span>
+      </div>
+      <p class="af-jn">02</p>
+      <h3>They try the free lesson</h3>
+      <p>No sign-up or payment details: a working day at a fictional firm, with a competency report.</p>
+    </li>
+    <li style="--i:2">
+      <div class="af-jv af-jv-pay" aria-hidden="true">
+        <span class="row"><span>ALA Certification</span><b>{fmtMoney(s.pricing.certificationPence, cur)}</b></span>
+        <span class="row muted"><span>Paid</span><b>✓</b></span>
+      </div>
+      <p class="af-jn">03</p>
+      <h3>They enrol in certification</h3>
+      <p>Within {a.attributionDays} days of following your link, where the referral can be recorded (see the questions below).</p>
+    </li>
+    <li style="--i:3">
+      <div class="af-jv af-jv-led" aria-hidden="true">
+        <span class="row"><span>Commission recorded</span><b>{a.standardPercent}%</b></span>
+        <span class="row muted"><span>Pending · {a.holdDays}-day hold</span></span>
+      </div>
+      <p class="af-jn">04</p>
+      <h3>Commission is recorded</h3>
+      <p>It appears in your dashboard as pending, becomes payable after the {a.holdDays}-day holding period and is paid in the monthly run.</p>
+    </li>
+  </ol>
+</div>

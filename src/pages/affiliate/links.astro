@@ -1,0 +1,130 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext, ahref } from "~/components/affiliate/access";
+import { all } from "~/lib/server/db";
+import { byCampaign, lastDays } from "~/lib/server/partner-reports";
+import { referralUrl } from "~/lib/server/referrals";
+import { REFERRAL_DESTINATIONS } from "~/lib/engine/commission";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const showArchived = Astro.url.searchParams.get("archived") === "1";
+const now = Date.now();
+const r30 = lastDays(30, now);
+type LinkRow = { id: string; destination: string; campaign: string | null; label: string | null; archived: number; created_at: number; clicks: number; clicks30: number; registrations: number; purchases: number };
+const data = p ? await (async () => {
+  const links = await all<LinkRow>(
+    `SELECT l.id, l.destination, l.campaign, l.label, l.archived, l.created_at,
+       (SELECT COUNT(*) FROM referral_clicks k WHERE k.link_id = l.id AND k.suspicious = 0) AS clicks,
+       (SELECT COUNT(*) FROM referral_clicks k WHERE k.link_id = l.id AND k.suspicious = 0 AND k.created_at >= ?) AS clicks30,
+       (SELECT COUNT(*) FROM attribution_events e JOIN attributions a ON a.id = e.attribution_id WHERE a.link_id = l.id AND e.event = 'register') AS registrations,
+       (SELECT COUNT(*) FROM order_attributions o JOIN attributions a ON a.id = o.attribution_id WHERE a.link_id = l.id AND o.status = 'eligible') AS purchases
+     FROM referral_links l WHERE l.partner_id = ? ORDER BY l.archived, l.created_at DESC LIMIT 500`,
+    r30.from, p.id,
+  );
+  const campaigns = await byCampaign(p.id, lastDays(90, now));
+  return { links, campaigns };
+})() : null;
+const destLabel = (d: string) => REFERRAL_DESTINATIONS.find((x) => x.path === d)?.label ?? d;
+const visible = data?.links.filter((l) => showArchived || !l.archived) ?? [];
+const archivedCount = data?.links.filter((l) => l.archived).length ?? 0;
+const qrq = c.q ? `?p=${c.partner?.id}` : "";
+---
+<AffiliateShell ctx={c} title="Referral links" heading="Referral links" lede="Create a tracked link for each place you share the Academy. Every link records clicks and the referral funnel separately, and has its own QR code for print and slides.">
+  {p && data && (
+    <>
+      <section class="en-card" aria-labelledby="new-link-h">
+        <h2 class="h3" id="new-link-h">Create a link</h2>
+        <form class="af-form-grid" method="post" action="/api/affiliate/links" data-af-api>
+          <div class="field"><label for="nl-dest">Destination</label>
+            <select id="nl-dest" name="destination" required>{REFERRAL_DESTINATIONS.map((d) => <option value={d.path}>{d.label}</option>)}</select>
+          </div>
+          <div class="field"><label for="nl-camp">Campaign identifier</label>
+            <input id="nl-camp" name="campaign" type="text" maxlength="40" placeholder="e.g. newsletter-march" autocomplete="off" aria-describedby="nl-camp-h" />
+            <p class="hint" id="nl-camp-h">Lowercase letters, digits and dashes. Use one per channel to compare them.</p>
+          </div>
+          <div class="field"><label for="nl-label">Label <span class="muted small">(only you see this)</span></label>
+            <input id="nl-label" name="label" type="text" maxlength="80" placeholder="e.g. Blog sidebar" autocomplete="off" />
+          </div>
+          <div class="af-form-actions">
+            <button class="btn" type="submit" disabled={c.readOnly}>Create link</button>
+            <p class="af-err small" role="alert" data-af-error></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="en-section" aria-labelledby="links-h">
+        <div class="en-card-head">
+          <h2 class="h3 af-h2" id="links-h">{showArchived ? "All links" : "Active links"} <span class="af-count">{visible.length}</span></h2>
+          {archivedCount > 0 && <a href={ahref(c, "/affiliate/links", showArchived ? {} : { archived: "1" })}>{showArchived ? "Hide archived" : `Show archived (${archivedCount})`}</a>}
+        </div>
+        {visible.length === 0 ? (
+          <div class="af-empty"><p><strong>No tracked links yet.</strong></p><p class="muted small">Your plain referral link always works. Create tracked links to see which places bring visitors who go on to enrol.</p></div>
+        ) : (
+          <ul class="af-links" data-testid="aff-links">
+            {visible.map((l) => {
+              const url = referralUrl(Astro.url.origin, p.code, l.destination, l.campaign, l.id);
+              return (
+                <li class={`af-link ${l.archived ? "is-archived" : ""}`} data-link={l.id}>
+                  <div class="af-link-head">
+                    <div>
+                      <h3>{l.label || destLabel(l.destination)}</h3>
+                      <p class="small muted">{l.label ? destLabel(l.destination) + " · " : ""}Created {fmtShort(l.created_at)}{l.archived ? " · Archived" : ""}</p>
+                    </div>
+                    {l.campaign && <span class="tag tag-gold">{l.campaign}</span>}
+                  </div>
+                  <div class="af-copy-row af-copy-light">
+                    <label class="sr-only" for={`u-${l.id}`}>Link for {l.label || destLabel(l.destination)}</label>
+                    <input id={`u-${l.id}`} type="text" readonly value={url} />
+                    <button class="btn btn-outline btn-sm" type="button" data-copy={`u-${l.id}`}>Copy</button>
+                  </div>
+                  <dl class="af-link-stats">
+                    <div><dt>Clicks</dt><dd>{l.clicks.toLocaleString("en-GB")}</dd></div>
+                    <div><dt>Last 30 days</dt><dd>{l.clicks30.toLocaleString("en-GB")}</dd></div>
+                    <div><dt>Registrations</dt><dd>{l.registrations.toLocaleString("en-GB")}</dd></div>
+                    <div><dt>Purchases</dt><dd>{l.purchases.toLocaleString("en-GB")}</dd></div>
+                  </dl>
+                  <div class="af-link-actions">
+                    <details class="af-qr">
+                      <summary>QR code</summary>
+                      <div class="af-qr-body">
+                        <img src={`/api/affiliate/qr/${l.id}.svg${qrq}`} width="148" height="148" loading="lazy" alt={`QR code for ${l.label || destLabel(l.destination)}`} />
+                        <a class="btn btn-outline btn-sm" href={`/api/affiliate/qr/${l.id}.svg${qrq ? qrq + "&" : "?"}download=1`} download>Download SVG</a>
+                      </div>
+                    </details>
+                    {!c.readOnly && (
+                      <form method="post" action="/api/affiliate/links" data-af-api>
+                        <input type="hidden" name="id" value={l.id} />
+                        <button class="btn btn-ghost btn-sm" type="submit" name="action" value={l.archived ? "restore" : "archive"}>{l.archived ? "Restore" : "Archive"}</button>
+                        <span class="af-err small" role="alert" data-af-error></span>
+                      </form>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <section class="en-section" aria-labelledby="camp-h">
+        <div class="en-card-head"><h2 class="h3 af-h2" id="camp-h">By campaign, last 90 days</h2><a href={ahref(c, "/affiliate/performance", { range: "90" })}>Performance <span class="arrow"></span></a></div>
+        {data.campaigns.length === 0 ? <p class="muted small">No campaign activity in the last 90 days.</p> : (
+          <div class="table-wrap">
+            <table class="table af-table" data-testid="aff-campaigns">
+              <caption class="sr-only">Referral performance by campaign identifier, last 90 days</caption>
+              <thead><tr><th scope="col">Campaign</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Commission</th></tr></thead>
+              <tbody>
+                {data.campaigns.map((x) => (
+                  <tr><th scope="row">{x.campaign}</th><td class="num">{x.clicks}</td><td class="num">{x.lessonStarts}</td><td class="num">{x.registrations}</td><td class="num">{x.purchases}</td><td class="num">{x.conversion}%</td><td class="num">{fmtMoney(x.grossPence)}</td><td class="num">{fmtMoney(x.commissionPence)}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  )}
+</AffiliateShell>

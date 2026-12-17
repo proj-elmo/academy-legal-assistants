@@ -1,0 +1,86 @@
+---
+/**
+ * Interactive earnings calculator. Prices, VAT and tiers come from settings; the same pure estimate
+ * function renders the default figures on the server and updates them in the browser.
+ */
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import { estimate, fmtCount, fmtEstimate, type EstimateConfig } from "~/scripts/affiliates/estimate";
+
+const s = await getSettings();
+const a = s.affiliates;
+const cur = s.pricing.currency;
+const tiers = [...a.tiers].sort((x, y) => x.minMonthlyEnrolments - y.minMonthlyEnrolments).map((t) => ({ ...t, percent: Math.min(t.percent, a.maxPercent) }));
+const cfg: EstimateConfig = {
+  certificationPence: s.pricing.certificationPence,
+  completePence: s.pricing.completePence,
+  completeInstalments: s.pricing.completeInstalments,
+  vatRatePercent: a.vatRatePercent,
+  currency: cur,
+  tiers,
+};
+const defaults = { visitors: 200, conversionPercent: 1, certificationShare: 60, instalmentShare: 50, ratePercent: a.standardPercent };
+const e = estimate(cfg, defaults);
+const instalments = s.pricing.completeInstalments > 1;
+const defaultTier = tiers.find((t) => t.percent === a.standardPercent)?.id ?? tiers[0]?.id;
+const vatWord = a.vatRatePercent ? `excluding VAT at ${a.vatRatePercent}%` : "";
+---
+<div class="af-calc" data-af-calc data-config={JSON.stringify(cfg)}>
+  <div class="af-calc-controls" role="group" aria-label="Earnings calculator inputs">
+    <div class="af-range">
+      <div class="af-range-top"><label for="calc-visitors">Visitors you refer each month</label><output for="calc-visitors" data-out="visitors">{defaults.visitors.toLocaleString("en-GB")}</output></div>
+      <input id="calc-visitors" type="range" min="50" max="5000" step="50" value={defaults.visitors} data-in="visitors" aria-describedby="calc-visitors-h" />
+      <p class="hint" id="calc-visitors-h">People who follow your referral link to the Academy.</p>
+    </div>
+    <div class="af-range">
+      <div class="af-range-top"><label for="calc-conv">Share who enrol</label><output for="calc-conv" data-out="conversionPercent">{defaults.conversionPercent}%</output></div>
+      <input id="calc-conv" type="range" min="0.25" max="5" step="0.25" value={defaults.conversionPercent} data-in="conversionPercent" aria-describedby="calc-conv-h" />
+      <p class="hint" id="calc-conv-h">Of the visitors you refer, the percentage who go on to buy. This varies widely with your audience.</p>
+    </div>
+    <div class="af-range">
+      <div class="af-range-top"><label for="calc-mix">Enrolments choosing ALA Certification</label><output for="calc-mix" data-out="certificationShare">{defaults.certificationShare}%</output></div>
+      <input id="calc-mix" type="range" min="0" max="100" step="5" value={defaults.certificationShare} data-in="certificationShare" aria-describedby="calc-mix-h" />
+      <p class="hint" id="calc-mix-h">The rest choose ALA Complete.</p>
+    </div>
+    {instalments && (
+      <div class="af-range">
+        <div class="af-range-top"><label for="calc-inst">ALA Complete paid in {s.pricing.completeInstalments} instalments</label><output for="calc-inst" data-out="instalmentShare">{defaults.instalmentShare}%</output></div>
+        <input id="calc-inst" type="range" min="0" max="100" step="5" value={defaults.instalmentShare} data-in="instalmentShare" aria-describedby="calc-inst-h" />
+        <p class="hint" id="calc-inst-h">Instalment commission accrues as each payment is collected.</p>
+      </div>
+    )}
+    <fieldset class="af-tiers">
+      <legend>Commission rate</legend>
+      <div class="af-tier-opts">
+        {tiers.map((t) => (
+          <label class="af-tier">
+            <input type="radio" name="rate" value={t.percent} data-in="ratePercent" checked={t.id === defaultTier} />
+            <span class="af-tier-p">{t.percent}%</span>
+            <span class="af-tier-n">{t.name}</span>
+            <span class="af-tier-r">{t.minMonthlyEnrolments ? `${t.minMonthlyEnrolments}+ enrolments in 30 days` : "From your first referral"}</span>
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  </div>
+
+  <div class="af-calc-out" aria-labelledby="calc-out-h">
+    <p class="af-illus" id="calc-out-h">Illustrative — not a guarantee of earnings</p>
+    <dl class="af-calc-figs" aria-live="polite" aria-atomic="true">
+      <div><dt>Estimated enrolments a month</dt><dd data-res="enrolments">{fmtCount(e.enrolments)}</dd></div>
+      <div class="is-main"><dt>Estimated monthly commission</dt><dd data-res="monthly" data-testid="calc-monthly">{fmtEstimate(e.monthlyPence, cur)}</dd></div>
+      <div><dt>Estimated annual commission</dt><dd data-res="annual" data-testid="calc-annual">{fmtEstimate(e.annualPence, cur)}</dd></div>
+    </dl>
+    {instalments && <p class="af-calc-note" data-res="first">In your first month, while instalment plans are starting, about <strong data-res="firstMonth">{fmtEstimate(e.firstMonthPence, cur)}</strong>. The rest accrues as later instalments are collected.</p>}
+    <p class="af-calc-note" data-res="tierNote">{e.qualifyingTier ? <>At this volume you would qualify for the <strong data-res="tier">{e.qualifyingTier.name}</strong> rate of {e.qualifyingTier.percent}%.</> : null}</p>
+    <div class="af-formula">
+      <p class="af-formula-h">How this is worked out</p>
+      <p><span class="af-f">visitors × share who enrol = enrolments</span><span class="af-f">enrolments × average price excluding VAT × rate = commission</span></p>
+      <p class="small">Prices used: ALA Certification {fmtMoney(s.pricing.certificationPence, cur)}, ALA Complete {fmtMoney(s.pricing.completePence, cur)}{vatWord ? `, both including VAT; commission is calculated on the price ${vatWord}` : ""}. At the selected rate that is <span data-res="perCert">{fmtMoney(Math.round(e.perCertificationPence), cur)}</span> per ALA Certification and <span data-res="perComplete">{fmtMoney(Math.round(e.perCompletePence), cur)}</span> per ALA Complete.</p>
+      <p class="small">The estimate assumes every enrolment is paid in full and none is refunded, and that no discount applies. Real results depend entirely on your audience and how you promote the Academy. Many affiliates will earn less.</p>
+    </div>
+  </div>
+</div>
+<script>
+  import "~/scripts/affiliates/calculator";
+</script>

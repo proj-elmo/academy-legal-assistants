@@ -1,0 +1,107 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext } from "~/components/affiliate/access";
+import { productLabel } from "~/components/affiliate/labels";
+import { all, parseJson } from "~/lib/server/db";
+import { fmtDate, fmtMoney, fmtShort } from "~/lib/server/time";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const s = c.settings;
+type CodeRow = { code: string; description: string | null; percent_off: number | null; amount_off_pence: number | null; product: string; max_redemptions: number | null; redemptions: number; expires_at: number | null; active: number; created_at: number; orders: number };
+type Req = { id: string; status: string; detail_json: string | null; created_at: number; resolved_at: number | null };
+const data = p ? await (async () => {
+  const codes = await all<CodeRow>(
+    `SELECT d.*, (SELECT COUNT(*) FROM order_attributions o WHERE o.partner_id = d.partner_id AND o.discount_code = d.code COLLATE NOCASE AND o.status = 'eligible') AS orders
+     FROM discount_codes d WHERE d.partner_id = ? ORDER BY d.active DESC, d.created_at DESC`, p.id,
+  );
+  const requests = await all<Req>("SELECT id, status, detail_json, created_at, resolved_at FROM partner_flags WHERE partner_id = ? AND kind = 'code-request' ORDER BY created_at DESC LIMIT 10", p.id);
+  return { codes, requests };
+})() : null;
+const now = Date.now();
+const codeState = (x: CodeRow) => !x.active ? ["Inactive", "tag-muted"] : x.expires_at && x.expires_at < now ? ["Expired", "tag-muted"] : x.max_redemptions && x.redemptions >= x.max_redemptions ? ["Fully used", "tag-muted"] : ["Live", "tag-ok"];
+const openReq = data?.requests.find((r) => r.status === "open");
+const reqLabel: Record<string, string> = { open: "Awaiting review", actioned: "Reviewed", dismissed: "Declined" };
+---
+<AffiliateShell ctx={c} title="Promotional codes" heading="Promotional codes" lede="Codes give your audience a discount at checkout and credit the enrolment to you, even without a click on your link. The Academy issues every code: you can request one below.">
+  {p && data && (
+    <>
+      <section class="en-section af-first" aria-labelledby="codes-h">
+        <h2 class="h3 af-h2" id="codes-h">Your codes</h2>
+        {data.codes.length === 0 ? (
+          <div class="af-empty"><p><strong>No codes issued yet.</strong></p><p class="muted small">Request a code below. Once issued, it appears here with its redemptions.</p></div>
+        ) : (
+          <ul class="af-codes" data-testid="aff-codes">
+            {data.codes.map((x) => {
+              const [label, tone] = codeState(x);
+              return (
+                <li class="af-code-card">
+                  <div class="af-code-top"><span class={`tag ${tone}`}>{label}</span><span class="small muted">{productLabel(x.product)}</span></div>
+                  <p class="af-code-v" id={`code-${x.code}`}>{x.code}</p>
+                  <p class="af-code-off">{x.percent_off ? `${x.percent_off}% off` : x.amount_off_pence ? `${fmtMoney(x.amount_off_pence)} off` : "Discount"}</p>
+                  <dl class="af-link-stats">
+                    <div><dt>Redemptions</dt><dd>{x.redemptions}{x.max_redemptions ? ` of ${x.max_redemptions}` : ""}</dd></div>
+                    <div><dt>Credited orders</dt><dd>{x.orders}</dd></div>
+                    <div><dt>Expires</dt><dd>{x.expires_at ? fmtShort(x.expires_at) : "No end date"}</dd></div>
+                  </dl>
+                  <button class="btn btn-outline btn-sm" type="button" data-copy={`code-${x.code}`}>Copy code</button>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </section>
+
+      <div class="en-grid en-g-main en-section">
+        <section class="en-card" aria-labelledby="req-h">
+          <h2 class="h3" id="req-h">Request a code</h2>
+          {openReq ? (
+            <div class="notice" data-testid="aff-code-pending">
+              <p>Your request for a {parseJson<{ percent?: number }>(openReq.detail_json, {}).percent ?? "?"}% code, sent {fmtDate(openReq.created_at)}, is awaiting review. We will email you when it has been considered.</p>
+            </div>
+          ) : (
+            <form method="post" action="/api/affiliate/code-request" data-af-api>
+              <fieldset class="af-fieldset">
+                <legend>Discount for your audience</legend>
+                <div class="af-radio-row">
+                  {s.affiliates.allowedCodePercents.map((pc, i) => (
+                    <label class="af-radio"><input type="radio" name="percent" value={pc} checked={i === 0} required /> <span>{pc}% off</span></label>
+                  ))}
+                </div>
+              </fieldset>
+              <div class="field"><label for="cr-pref">Preferred code <span class="muted small">(optional)</span></label>
+                <input id="cr-pref" name="preferred" type="text" maxlength="16" pattern="[A-Za-z0-9]{4,16}" placeholder={`e.g. ${p.code}`} autocomplete="off" aria-describedby="cr-pref-h" />
+                <p class="hint" id="cr-pref-h">4 to 16 letters and digits. The Academy may choose a different code.</p>
+              </div>
+              <div class="field"><label for="cr-purpose">Where will you use it? <span class="muted small">(optional)</span></label>
+                <textarea id="cr-purpose" name="purpose" maxlength="400" rows="3" placeholder="e.g. My monthly newsletter for legal support staff"></textarea>
+              </div>
+              <button class="btn" type="submit" disabled={c.readOnly}>Send request</button>
+              <p class="af-err small" role="alert" data-af-error></p>
+            </form>
+          )}
+          {data.requests.filter((r) => r.status !== "open").length > 0 && (
+            <ul class="en-list af-req-hist">
+              {data.requests.filter((r) => r.status !== "open").map((r) => {
+                const d = parseJson<{ percent?: number }>(r.detail_json, {});
+                return <li><span class="t">{d.percent ?? "?"}% code · requested {fmtShort(r.created_at)}</span><span class="tag tag-muted">{reqLabel[r.status] ?? r.status}</span></li>;
+              })}
+            </ul>
+          )}
+        </section>
+        <aside class="en-card en-card-quiet af-policy" aria-labelledby="pol-h">
+          <h2 class="h3" id="pol-h">Discount policy</h2>
+          <ul>
+            <li>Codes are issued by the Academy and are subject to its discount policy. Available discounts are {s.affiliates.allowedCodePercents.map((x) => `${x}%`).join(" or ")}.</li>
+            <li>A code used at checkout {s.affiliates.codeTakesPrecedence ? "takes precedence over link referrals" : "counts alongside link referrals"} and credits the enrolment to you.</li>
+            <li>Commission is calculated on the amount actually paid, after the discount and excluding VAT.</li>
+            <li>Codes are for your own audience. Do not post them on coupon, voucher or cashback sites, and do not use them in paid search.</li>
+            <li>The Academy may limit, change or withdraw a code at any time, for example if it appears where it should not.</li>
+          </ul>
+          <a href="/affiliates/guidelines">Advertising guidelines <span class="arrow"></span></a>
+        </aside>
+      </div>
+    </>
+  )}
+</AffiliateShell>

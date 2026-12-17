@@ -1,0 +1,275 @@
+---
+import Base from "~/layouts/Base.astro";
+import Motif from "~/components/marketing/Motif.astro";
+import Calculator from "~/components/affiliates/Calculator.astro";
+import InterfaceComposition from "~/components/affiliates/InterfaceComposition.astro";
+import JourneyAnimation from "~/components/affiliates/JourneyAnimation.astro";
+import LearningShowcase from "~/components/affiliates/LearningShowcase.astro";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import { REFERRAL_DESTINATIONS, netOfVat } from "~/lib/engine/commission";
+import "~/styles/marketing.css";
+import "~/styles/affiliates.css";
+
+const s = await getSettings();
+const a = s.affiliates;
+const p = s.pricing;
+const cur = p.currency;
+const money = (pence: number) => fmtMoney(pence, cur);
+const tiers = [...a.tiers].sort((x, y) => x.minMonthlyEnrolments - y.minMonthlyEnrolments).map((t) => ({ ...t, percent: Math.min(t.percent, a.maxPercent) }));
+const topPercent = Math.max(a.standardPercent, ...tiers.map((t) => t.percent));
+const vat = a.vatRatePercent;
+const commissionOn = (pence: number, pct = a.standardPercent) => Math.round((netOfVat(pence, vat) * pct) / 100);
+const instalments = p.completeInstalments > 1;
+const instalmentPence = instalments ? Math.round(p.completePence / p.completeInstalments) : 0;
+const products = [
+  { name: "ALA Certification", price: money(p.certificationPence), note: "Full programme, assessments and the certification exam", commission: commissionOn(p.certificationPence) },
+  { name: "ALA Complete", price: money(p.completePence), note: `Certification plus ${p.completeIncludedMonths} months of membership and CPD from certification`, commission: commissionOn(p.completePence) },
+  ...(instalments ? [{ name: `ALA Complete in ${p.completeInstalments} instalments`, price: `${p.completeInstalments} × about ${money(instalmentPence)}`, note: `Interest-free; ${money(p.completePence)} in total`, commission: commissionOn(p.completePence), instal: true }] : []),
+];
+const renewalText = a.renewalPercent > 0
+  ? `${a.renewalPercent}% on membership renewals by members you referred.`
+  : "Membership renewals are not commissionable unless agreed with you in writing.";
+
+const audiences: [string, string][] = [
+  ["Legal careers content creators", "Writers, podcasters and video makers who help people into legal support roles."],
+  ["Bloggers and publishers", "Independent blogs and online publications about law, careers and work."],
+  ["Newsletter operators", "Newsletters read by students, career changers and legal support staff."],
+  ["Career coaches", "Coaches who advise people moving into, or progressing within, legal work."],
+  ["Recruitment professionals", "Recruiters and agencies placing legal assistants and secretaries."],
+  ["Legal education websites", "Sites that guide readers through study options in law."],
+  ["Student societies", "Law, careers and employability societies at universities and colleges."],
+  ["Professional communities", "Networks and forums for people working in legal support."],
+  ["Virtual assistant communities", "Groups for virtual and freelance assistants adding legal work."],
+  ["Social media creators", "Creators who share study, career or workplace content."],
+  ["Independent educators", "Tutors and trainers whose learners would benefit from the programme."],
+];
+
+const faqs: [string, string][] = [
+  ["Who can join?", `Anyone aged 18 or over who can promote the Academy honestly to a relevant audience, subject to the <a href="/affiliates/terms">programme terms</a>. There is no joining fee and no minimum audience size. Most applications are approved once the email address is confirmed; some are reviewed by the Academy team first.`],
+  ["How is a referral attributed to me?", `When someone follows your referral link, the referral lasts ${a.attributionDays} days. If several affiliates have referred the same person, the ${a.attributionModel === "first" ? "first" : "most recent"} eligible referral within the window is credited.${a.codeTakesPrecedence ? " A promotional code issued to you and used at checkout takes precedence over a link." : ""} You cannot earn commission on your own purchases.`],
+  ["Does it depend on cookies?", "Partly. The Academy only remembers a referral in the visitor's browser if they accept analytics cookies. Without that consent, a referral still counts if the visitor is signed in when they follow your link, creates their account in that visit, or uses a promotional code issued to you. We never use fingerprinting or other ways around a visitor's choice."],
+  ["What is commission calculated on?", `Eligible revenue actually collected, excluding VAT${vat ? ` (currently ${vat}%)` : ""}, discounts, refunds and chargebacks. For ALA Complete paid in instalments, commission accrues as each instalment is collected.`],
+  ["When and how am I paid?", `Commission is held for ${a.holdDays} days to allow for refunds, then becomes payable. Payable commission is paid monthly by bank transfer once your balance reaches ${money(a.payoutThresholdPence)}; smaller balances carry forward to the next month.`],
+  ["What happens if a learner is refunded?", "The commission on the refunded amount is reversed. If it has already been paid, the reversal is deducted from your next payment; a negative balance carries forward rather than being invoiced."],
+  ["Do I have to disclose that I am an affiliate?", `Yes. Every promotion must make clear that you may earn commission, in a way your audience will notice before they click. The <a href="/affiliates/guidelines">advertising guidelines</a> give wording you can use.`],
+  ["Can you tell me how much I will earn?", "No. Earnings depend entirely on your audience and how you promote the Academy, and many affiliates earn little or nothing. The calculator on this page is illustrative only. We do not publish earnings figures or success stories."],
+  ["Will I see who my referrals are?", "No. You see aggregate figures: clicks, free lessons started, accounts, enrolments and commission. Affiliates never receive learners' names, email addresses or other personal data."],
+];
+
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const strip = (h: string) => h.replace(/<[^>]+>/g, "");
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "ALA affiliate programme",
+    url: site + "/affiliates",
+    description: "The Academy of Legal Assistants legal training affiliate programme: commission on eligible enrolments you generate.",
+    isPartOf: { "@type": "WebSite", name: "Academy of Legal Assistants", url: site + "/" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: faqs.map(([q, ans]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: strip(ans) } })),
+  },
+];
+---
+<Base
+  title="Affiliate programme — earn commission promoting legal assistant training"
+  description={`Join the Academy of Legal Assistants affiliate programme: ${a.standardPercent}% commission on eligible enrolments, a ${a.attributionDays}-day attribution window and monthly payments. An education affiliate programme for creators, coaches, recruiters and communities.`}
+  jsonld={jsonld}
+>
+  <!-- ============================================================ Hero -->
+  <section class="af-hero guilloche" aria-labelledby="af-h1">
+    <div class="wrap af-hero-grid">
+      <div class="af-hero-copy">
+        <p class="eyebrow">ALA affiliate programme</p>
+        <h1 id="af-h1">Help develop the next generation of legal professionals. <em>Earn as you do.</em></h1>
+        <p class="lede">Introduce your audience to interactive professional legal education and earn commission on eligible enrolments you generate.</p>
+        <div class="btn-row af-hero-ctas">
+          <a class="btn btn-gold btn-lg" href="/affiliates/apply"><span class="arrow">Become an ALA affiliate</span></a>
+          <a class="btn btn-outline btn-lg" href="/first-day">Explore the Academy</a>
+        </div>
+      </div>
+      <div class="af-hero-art">
+        <InterfaceComposition />
+      </div>
+    </div>
+    <div class="wrap">
+      <dl class="af-keys" data-testid="af-keys">
+        <div><dt>Standard commission</dt><dd data-testid="af-standard">{a.standardPercent}%</dd></div>
+        <div><dt>Attribution window</dt><dd>{a.attributionDays} days</dd></div>
+        <div><dt>Payments</dt><dd>Monthly</dd></div>
+        <div><dt>Joining fee</dt><dd>None</dd></div>
+        <div><dt>Minimum audience</dt><dd>None</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- ============================================================ Commission -->
+  <section class="section bg-white rule-top" aria-labelledby="comm-h" id="commission">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="comm-h">A clear commission structure.</h2>
+        <p>Commission is a share of eligible revenue actually collected, excluding VAT, discounts, refunds and chargebacks. Every figure on this page is set out in the <a href="/affiliates/terms">programme terms</a>.</p>
+      </div>
+      <div class="af-comm">
+        <div class="af-comm-tiers">
+          <h3 class="af-h3">Rates</h3>
+          <ol class="af-tierlist">
+            {tiers.map((t, i) => (
+              <li class={i === 0 ? "is-base" : ""}>
+                <span class="p">{t.percent}%</span>
+                <span class="n">{t.name}</span>
+                <span class="r">{t.minMonthlyEnrolments ? `When you generate ${t.minMonthlyEnrolments} or more eligible enrolments in 30 days` : "From your first eligible enrolment"}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="small muted">Tiers are reviewed on a rolling 30-day basis. No rate exceeds {a.maxPercent}%.</p>
+        </div>
+        <dl class="mk-dl af-terms-dl">
+          <dt>Attribution window</dt><dd><span class="v">{a.attributionDays} days</span> from the visitor following your link</dd>
+          <dt>Holding period</dt><dd><span class="v">{a.holdDays} days</span> before commission becomes payable, to allow for refunds</dd>
+          <dt>Payout threshold</dt><dd><span class="v">{money(a.payoutThresholdPence)}</span> — smaller balances carry forward</dd>
+          <dt>Payments</dt><dd><span class="v">Monthly</span> by bank transfer</dd>
+          <dt>Instalments</dt><dd>Commission accrues as each instalment is collected</dd>
+          <dt>Renewals</dt><dd data-testid="af-renewal">{renewalText}</dd>
+        </dl>
+      </div>
+
+      <div class="af-products">
+        <h3 class="af-h3">Eligible products</h3>
+        <div class="table-wrap">
+          <table class="table af-ptable">
+            <thead><tr><th scope="col">Product</th><th scope="col">Price (incl. VAT)</th><th scope="col">Commission at {a.standardPercent}%</th></tr></thead>
+            <tbody>
+              {products.map((x) => (
+                <tr>
+                  <th scope="row"><span class="pn">{x.name}</span><span class="pd">{x.note}</span></th>
+                  <td class="num" data-testid={x.name === "ALA Certification" ? "af-price-cert" : x.name === "ALA Complete" ? "af-price-complete" : undefined}>{x.price}</td>
+                  <td class="num">{money(x.commission)}{"instal" in x && x.instal ? <span class="pd">accrued across {p.completeInstalments} payments</span> : null}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="small muted">Commission shown is calculated on the full price excluding VAT{vat ? ` at ${vat}%` : ""}, with no discount applied. Membership{a.membershipPercent > 0 ? ` first payments earn ${a.membershipPercent}%` : " and CPD subscriptions are not commissionable unless agreed"}.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Calculator -->
+  <section class="section bg-green af-calc-sec" aria-labelledby="calc-h" id="calculator">
+    <div class="wrap">
+      <div class="mk-sh af-sh-dark">
+        <h2 id="calc-h">Estimate what you could earn.</h2>
+        <p>Adjust the figures to match your audience. The defaults are deliberately modest: most audiences convert at well under one or two per cent. This is an illustration using today's prices and rates, not a forecast.</p>
+      </div>
+      <Calculator />
+    </div>
+  </section>
+
+  <!-- ============================================================ How it works -->
+  <section class="section" aria-labelledby="how-h" id="how">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="how-h">How the programme works.</h2>
+        <p>Three steps, with everything you need in your affiliate dashboard: tracked links to any public page, campaign tags, marketing resources and a commission ledger you can reconcile.</p>
+      </div>
+      <ol class="af-jse">
+        <li><span class="k">Join</span><h3>Apply in a few minutes</h3><p>Tell us about your audience and how you would promote the Academy. Confirm your email address and most accounts open straight away.</p></li>
+        <li><span class="k">Share</span><h3>Recommend something worth trying</h3><p>Send people to the free interactive lesson, the qualification page or pricing, with your own link and campaign tags.</p></li>
+        <li><span class="k">Earn</span><h3>Commission on enrolments</h3><p>When someone you referred enrols, commission is recorded and paid monthly once it clears the holding period.</p></li>
+      </ol>
+      <JourneyAnimation />
+    </div>
+  </section>
+
+  <!-- ============================================================ Genuine learning experience -->
+  <section class="section bg-paper rule-top" aria-labelledby="gen-h" id="learning">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="gen-h">Promote a genuine learning experience.</h2>
+        <p>You do not have to send people to a payment page. Point them at the free interactive lesson, <em>Your First Day at a Law Firm</em>: about twelve minutes, no sign-up, and a personal competency report at the end. People who enrol have already seen how they will learn.</p>
+      </div>
+      <LearningShowcase />
+      <div class="af-dest">
+        <div>
+          <h3 class="af-h3">Where your links can point</h3>
+          <p class="muted">Every referral link can lead to any of these pages, and to individual curriculum modules. Add a campaign tag to see which placements work.</p>
+          <a class="btn btn-outline" href="/first-day"><span class="arrow">Try the free lesson yourself</span></a>
+        </div>
+        <ul class="af-dest-list">
+          {REFERRAL_DESTINATIONS.map((d) => <li><span>{d.label}</span><code>{d.path}</code></li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ Who -->
+  <section class="section" aria-labelledby="who-h" id="who">
+    <div class="wrap af-who">
+      <div class="af-who-intro">
+        <p class="eyebrow">Eligibility</p>
+        <h2 id="who-h">Who can become an affiliate?</h2>
+        <p>The programme is for people and organisations whose audience includes aspiring and working legal assistants. Size matters less than relevance: a small, engaged readership is welcome.</p>
+        <p class="small muted">All affiliates are subject to the <a href="/affiliates/terms">programme terms</a> and eligibility checks. We may decline applications that do not fit the Academy's audience or standards.</p>
+        <div class="af-who-art" aria-hidden="true"><Motif kind="ledger" /></div>
+      </div>
+      <ol class="af-who-list">
+        {audiences.map(([t, d], i) => (
+          <li><span class="n">{String(i + 1).padStart(2, "0")}</span><span class="t">{t}</span><span class="d">{d}</span></li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============================================================ Standards -->
+  <section class="section-tight bg-white rule-top" aria-labelledby="std-h">
+    <div class="wrap af-std">
+      <div>
+        <h2 id="std-h" class="af-std-h">Recommend the Academy as it is.</h2>
+        <p>ALA certification is a private professional credential. It is not a regulated qualification, does not confer solicitor or chartered legal executive status, and does not guarantee employment, income or progression. Affiliates must describe it accurately and disclose the affiliate relationship.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-outline" href="/affiliates/guidelines">Advertising and brand guidelines</a>
+        <a class="btn btn-ghost" href="/affiliates/terms">Programme terms (draft)</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ FAQ -->
+  <section class="section bg-paper rule-top" aria-labelledby="faq-h" id="faq">
+    <div class="wrap af-faq">
+      <div>
+        <h2 id="faq-h">Questions affiliates ask.</h2>
+        <p class="muted">Anything else? <a href="/contact">Contact the Academy</a>.</p>
+      </div>
+      <div class="mk-faq">
+        {faqs.map(([q, ans]) => (
+          <details>
+            <summary>{q}</summary>
+            <div class="a"><p set:html={ans} /></div>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CTA -->
+  <section class="mk-band section" aria-labelledby="cta-h">
+    <div class="wrap mk-band-inner">
+      <div>
+        <p class="eyebrow">Apply</p>
+        <h2 id="cta-h">Become an ALA affiliate.</h2>
+        <p>No joining fee and no minimum audience. {a.standardPercent}% commission on eligible enrolments{topPercent > a.standardPercent ? `, rising to ${topPercent}% at higher volumes` : ""}, paid monthly.</p>
+        <div class="btn-row mt-2">
+          <a class="btn btn-gold btn-lg" href="/affiliates/apply"><span class="arrow">Become an ALA affiliate</span></a>
+          <a class="btn btn-outline btn-lg" href="/first-day">Explore the Academy</a>
+        </div>
+      </div>
+      <div class="mk-band-art"><Motif kind="arches" /></div>
+    </div>
+  </section>
+</Base>

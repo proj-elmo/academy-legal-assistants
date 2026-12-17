@@ -1,0 +1,84 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext } from "~/components/affiliate/access";
+import { CHANNEL_LABELS, RESOURCE_CATEGORIES, listResources, renderResourceText, type ResourceRow } from "~/lib/server/resources";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const items = p ? await listResources("affiliate", p.id) : [];
+const vars = p ? { code: p.code, origin: Astro.url.origin, settings: c.settings } : null;
+const groups = RESOURCE_CATEGORIES.map((cat) => ({ ...cat, items: items.filter((x) => x.category === cat.id) })).filter((g) => g.items.length);
+const channels = [...new Set(items.map((x) => x.channel).filter(Boolean))] as string[];
+const sizeKey = (x: ResourceRow) => (x.kind === "image" && x.width && x.height && x.path?.startsWith("/partner-assets/") ? `${x.width}x${x.height}` : "");
+const sizes = [...new Set(items.map(sizeKey).filter(Boolean))].sort((a, b) => Number(a.split("x")[0]) - Number(b.split("x")[0]));
+const assetSrc = (x: ResourceRow) => (x.path?.startsWith("/partner-assets/") && p ? `${x.path}?code=${encodeURIComponent(p.code)}` : x.path ?? "");
+const fileName = (x: ResourceRow) => (x.path ?? "asset").split("/").pop()!.replace(/\.svg$/, "") + (x.path?.startsWith("/partner-assets/") && p ? `-${p.code.toLowerCase()}` : "") + ".svg";
+---
+<AffiliateShell ctx={c} title="Resources" heading="Marketing resources" lede="Graphics, copy and campaign ideas you can use as they are. Graphics are generated with your referral code; links in the copy are already yours.">
+  {p && vars && (
+    <>
+      <aside class="af-disclose" aria-labelledby="disc-h">
+        <div>
+          <h2 id="disc-h">Always disclose</h2>
+          <p>Say clearly, before anyone clicks, that you may earn a commission, and add <strong>#ad</strong> on social media. Describe ALA Certification as the Academy's private professional credential: never as regulated, accredited by a regulator, or a route to becoming a solicitor. Do not promise jobs, income or promotion.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="/affiliates/guidelines">Read the guidelines</a>
+      </aside>
+
+      <div class="af-res-filter" data-res-filter>
+        <ul class="af-chips" aria-label="Filter by category">
+          <li><button type="button" class="af-chip" aria-pressed="true" data-res-cat="">All<span class="c">{items.length}</span></button></li>
+          {groups.map((g) => <li><button type="button" class="af-chip" aria-pressed="false" data-res-cat={g.id}>{g.label}<span class="c">{g.items.length}</span></button></li>)}
+        </ul>
+        <div class="af-res-selects">
+          <div class="field"><label for="res-ch">Channel</label>
+            <select id="res-ch" data-res-channel><option value="">All channels</option>{channels.map((ch) => <option value={ch}>{CHANNEL_LABELS[ch] ?? ch}</option>)}</select>
+          </div>
+          <div class="field"><label for="res-sz">Size</label>
+            <select id="res-sz" data-res-size><option value="">All sizes</option>{sizes.map((sz) => <option value={sz}>{sz.replace("x", " × ")}</option>)}</select>
+          </div>
+          <p class="small muted" aria-live="polite" data-res-count>{items.length} resources</p>
+        </div>
+      </div>
+
+      {groups.map((g) => (
+        <section class="en-section af-res-group" aria-labelledby={`rg-${g.id}`} data-res-group={g.id}>
+          <div class="af-res-head"><h2 class="h3 af-h2" id={`rg-${g.id}`}>{g.label}</h2><p class="small muted">{g.blurb}</p></div>
+          <ul class={g.items.some((x) => x.kind === "image") ? "af-res-grid" : "af-res-list"}>
+            {g.items.map((x) => (
+              <li class={`af-res af-res-${x.kind}`} data-res={x.id} data-cat={x.category} data-channel={x.channel ?? ""} data-size={sizeKey(x)}>
+                {x.kind === "image" && (
+                  <>
+                    <div class={`af-res-preview ${x.category === "brand" ? "is-brand" : ""}`} style={x.width && x.height && x.category !== "brand" ? `aspect-ratio:${x.width}/${x.height}` : undefined}>
+                      <img src={assetSrc(x)} alt={`Preview: ${x.title}`} loading="lazy" decoding="async" width={x.width ?? undefined} height={x.height ?? undefined} />
+                    </div>
+                    <div class="af-res-meta">
+                      <div><h3>{x.title}</h3><p class="small muted">{x.width && x.height ? `${x.width} × ${x.height}px · ` : ""}SVG{x.channel ? ` · ${CHANNEL_LABELS[x.channel] ?? x.channel}` : ""}</p></div>
+                      <a class="btn btn-outline btn-sm" href={assetSrc(x)} download={fileName(x)}>Download</a>
+                    </div>
+                  </>
+                )}
+                {x.kind === "text" && x.body && (
+                  <>
+                    <div class="af-res-meta"><div><h3>{x.title}</h3>{x.channel && <p class="small muted">{CHANNEL_LABELS[x.channel] ?? x.channel}</p>}</div>
+                      <button class="btn btn-outline btn-sm" type="button" data-copy={`rt-${x.id}`}>Copy text</button>
+                    </div>
+                    <label class="sr-only" for={`rt-${x.id}`}>{x.title}</label>
+                    <textarea id={`rt-${x.id}`} class="af-res-text" readonly rows={Math.min(14, Math.max(3, renderResourceText(x.body, vars).split("\n").length + Math.ceil(x.body.length / 110)))}>{renderResourceText(x.body, vars)}</textarea>
+                  </>
+                )}
+                {x.kind === "page" && x.path && (
+                  <a class="af-res-page" href={x.path}><h3>{x.title}</h3><span class="arrow small">Open</span></a>
+                )}
+                {x.kind === "file" && x.media_key && (
+                  <div class="af-res-meta"><div><h3>{x.title}</h3><p class="small muted">File resource: ask the Academy team for a copy.</p></div></div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </>
+  )}
+</AffiliateShell>

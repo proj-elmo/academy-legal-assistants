@@ -1,0 +1,74 @@
+---
+/**
+ * Hero composition: the free lesson's inbox (from the real lesson content), the certification seal
+ * and an illustrative affiliate dashboard. Static HTML; decorative copies of real screens. The
+ * dashboard figures are samples, labelled as such, and are derived from real prices and rates.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { LESSON } from "~/lib/server/free-lesson";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import { netOfVat } from "~/lib/engine/commission";
+
+const s = await getSettings();
+const cur = s.pricing.currency;
+const inbox = LESSON.exercises.inbox;
+const mails = inbox.items.slice(0, 4);
+const actions = inbox.actions.slice(0, 3);
+const site = (Astro.site?.hostname ?? "academyoflegalassistants.com").replace(/^www\./, "");
+// Sample figures for the dashboard preview: two enrolments at the standard rate.
+const sample = { clicks: 184, lessons: 23, accounts: 9, enrolments: 2 };
+const pending = Math.round(netOfVat(s.pricing.certificationPence, s.affiliates.vatRatePercent) * s.affiliates.standardPercent / 100) * sample.enrolments;
+const bars = [3, 5, 4, 8, 6, 9, 7, 11, 8, 12, 10, 14];
+const maxBar = Math.max(...bars);
+---
+<div class="af-comp" role="img" aria-label="Illustration: the free interactive lesson's inbox at a fictional firm, the ALA Certified Legal Assistant seal, and an illustrative affiliate dashboard with sample figures.">
+  <div class="af-comp-lesson" aria-hidden="true">
+    <div class="af-win-bar">
+      <span class="af-win-firm"><Emblem size={18} light /> {LESSON.firm.short}</span>
+      <span class="af-win-meta">Day 1 · 09:30</span>
+      <span class="af-win-xp">120 <small>XP</small></span>
+    </div>
+    <div class="af-win-steps"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div>
+    <div class="af-les-body">
+      <p class="af-les-k">Part 2 of 5 · {inbox.title}</p>
+      <ul class="af-les-mail">
+        {mails.map((m, i) => (
+          <li class={i === 1 ? "is-sel" : i > 1 ? "is-unread" : ""}>
+            <span class="f">{m.from}</span><span class="t">{m.time}</span>
+            <span class="s">{m.subject}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="af-les-acts">
+        {actions.map((x, i) => <span class={i === 2 ? "on" : ""}>{x.label}</span>)}
+      </div>
+    </div>
+  </div>
+
+  <div class="af-comp-seal" aria-hidden="true">
+    <img src="/brand/badge-certified.svg" alt="" width="112" height="112" loading="eager" decoding="async" />
+    <p class="af-seal-n">ALA Certified <br />Legal Assistant</p>
+    <p class="af-seal-s">Verifiable credential</p>
+  </div>
+
+  <div class="af-comp-dash" aria-hidden="true">
+    <div class="af-dash-top">
+      <span>Affiliate dashboard</span>
+      <span class="af-illus-tag">Illustrative</span>
+    </div>
+    <div class="af-dash-link"><span>{site}/r/</span><b>YOURCODE</b></div>
+    <dl class="af-dash-kpis">
+      <div><dt>Clicks</dt><dd>{sample.clicks}</dd></div>
+      <div><dt>Free lessons</dt><dd>{sample.lessons}</dd></div>
+      <div><dt>Enrolments</dt><dd>{sample.enrolments}</dd></div>
+    </dl>
+    <svg class="af-dash-chart" viewBox="0 0 240 56" preserveAspectRatio="none" focusable="false">
+      {bars.map((b, i) => <rect x={i * 20 + 3} y={56 - (b / maxBar) * 50} width="12" height={(b / maxBar) * 50} rx="1" class={i >= bars.length - 2 ? "g" : ""} />)}
+    </svg>
+    <div class="af-dash-led">
+      <span>Commission pending</span><b>{fmtMoney(pending, cur)}</b>
+    </div>
+    <p class="af-dash-foot">Sample figures for illustration only</p>
+  </div>
+</div>

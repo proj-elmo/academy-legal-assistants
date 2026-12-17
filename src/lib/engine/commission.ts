@@ -155,7 +155,7 @@ export function balances(rows: { status: CommissionStatus; amount: number }[]) {
 /** A partner can be paid when the approved balance reaches the threshold and payout details are on file. */
 export function payoutEligible(o: { approvedPence: number; thresholdPence: number; active: boolean; hasPayoutDetails: boolean }) {
   if (!o.active) return { ok: false, reason: "Account not active" };
-  if (o.approvedPence < o.thresholdPence) return { ok: false, reason: `Approved balance is below the ${o.thresholdPence / 100} payout threshold` };
+  if (o.approvedPence < o.thresholdPence) return { ok: false, reason: `Approved balance is below the £${(o.thresholdPence / 100).toFixed(o.thresholdPence % 100 ? 2 : 0)} payout threshold` };
   if (!o.hasPayoutDetails) return { ok: false, reason: "Add payout details to receive payments" };
   return { ok: true, reason: "" };
 }

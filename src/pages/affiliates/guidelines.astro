@@ -1,0 +1,187 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import Emblem from "~/components/Emblem.astro";
+import { claimIssues } from "~/lib/engine/commission";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import "~/styles/marketing.css";
+import "~/styles/affiliates.css";
+
+const s = await getSettings();
+const cur = s.pricing.currency;
+const sections: [string, string][] = [
+  ["principles", "Principles"],
+  ["disclosure", "Disclosure"],
+  ["describing", "Describing the Academy"],
+  ["claims", "Prohibited claims"],
+  ["dodont", "Do and don't"],
+  ["methods", "Methods we do not allow"],
+  ["brand", "Brand usage"],
+  ["review", "Review and enforcement"],
+];
+
+// Each example is checked by the same rules that review affiliate copy, so the categories shown here
+// are exactly the ones the platform flags.
+const examples = [
+  "Get a guaranteed job as a legal assistant",
+  "Guaranteed income once you are certified",
+  "Guaranteed promotion within a year",
+  "ALA certification is accredited by the SRA",
+  "An SRA-approved course",
+  "A regulated qualification for legal assistants",
+  "Qualify as a paralegal in weeks",
+  "Equivalent to a degree in law",
+  "Endorsed by the Law Society",
+];
+const claimRows = examples.map((e) => ({ example: e, category: claimIssues(e)[0] ?? "Prohibited claim" }));
+const categories = [...new Set(claimRows.map((r) => r.category))];
+const palette = [
+  { name: "Deep green", hex: "#14261F", fg: "#fff" },
+  { name: "Ivory", hex: "#F7F3EA", fg: "#14261F" },
+  { name: "Restrained gold", hex: "#9A7A2E", fg: "#fff" },
+];
+---
+<Base
+  title="Affiliate advertising and brand guidelines"
+  description="How ALA affiliates should promote the Academy of Legal Assistants: disclosure wording, accurate descriptions, prohibited claims and methods, and brand usage rules."
+>
+  <PageHead
+    eyebrow="Affiliate programme"
+    title="Advertising and brand guidelines"
+    lede="How to recommend the Academy honestly and well. These guidelines form part of the affiliate programme terms."
+    crumbs={[["/affiliates", "Affiliate programme"], ["", "Guidelines"]]}
+    motif="folio"
+  />
+
+  <div class="section-tight wrap">
+    <div class="mk-doc">
+      <nav class="mk-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+      <article class="mk-legal">
+        <section id="principles">
+          <h2>Principles</h2>
+          <p>The Academy is a professional education body. People who follow your recommendation are making a decision about their career, often with their own money. Promote the Academy the way you would want a colleague to recommend a course to you:</p>
+          <ul>
+            <li><strong>Be open</strong> that you may earn commission.</li>
+            <li><strong>Be accurate</strong> about what the programme is and is not.</li>
+            <li><strong>Be specific</strong> about what you have seen yourself. Trying the free lesson before you write about it is the best preparation.</li>
+            <li><strong>Be respectful</strong> of your audience's choices, privacy and inboxes.</li>
+          </ul>
+        </section>
+
+        <section id="disclosure">
+          <h2>Disclosure</h2>
+          <p>UK advertising rules require marketing to be obviously identifiable as marketing. The Advertising Standards Authority and the Competition and Markets Authority both expect affiliate links and codes to be clearly disclosed. Your disclosure must be:</p>
+          <ul>
+            <li><strong>Upfront</strong> — visible before someone clicks or reads on, not hidden in a bio, footer or after a “see more” cut;</li>
+            <li><strong>Clear</strong> — plain words such as “Ad” or “affiliate link”, not “sp”, “collab” or an emoji;</li>
+            <li><strong>On every placement</strong> — each post, story frame, video, email or page that carries your link or code.</li>
+          </ul>
+          <h3>Wording you can use</h3>
+          <p class="af-quote"><small>Social post or short video</small>#Ad — affiliate link. I earn commission if you enrol through it, at no extra cost to you.</p>
+          <p class="af-quote"><small>Article or newsletter</small>This article contains affiliate links to the Academy of Legal Assistants. If you enrol through them I may earn a commission. It does not change the price you pay or what I think of the course.</p>
+          <p class="af-quote"><small>Video or podcast (said aloud and shown on screen)</small>This is an ad: I'm an affiliate of the Academy of Legal Assistants and earn commission on enrolments through my link.</p>
+          <p class="af-quote"><small>Promotional code</small>Ad — use my affiliate code at checkout. I earn commission on enrolments that use it.</p>
+        </section>
+
+        <section id="describing">
+          <h2>Describing the Academy</h2>
+          <p>Accurate descriptions you are welcome to use:</p>
+          <ul>
+            <li>“ALA Certified Legal Assistant is a private professional credential from the Academy of Legal Assistants.”</li>
+            <li>“An online programme for legal assistants supporting solicitors in England and Wales, with interactive lessons, law-firm simulations and a final exam.”</li>
+            <li>“You can try a free interactive lesson — a first day at a fictional law firm — with no sign-up.”</li>
+            <li>“ALA Certification costs {fmtMoney(s.pricing.certificationPence, cur)}” (always check the <a href="/pricing">current price</a> before publishing).</li>
+          </ul>
+          <p>Always make clear, where relevant, that the credential is <strong>not a regulated qualification</strong> and does not authorise anyone to give legal advice or carry out reserved legal activities.</p>
+        </section>
+
+        <section id="claims">
+          <h2>Prohibited claims</h2>
+          <p>Never state or imply any of the following. The platform checks co-branded pages and submitted copy against these categories:</p>
+          <ul data-testid="claim-categories">
+            {categories.map((c) => <li>{c}</li>)}
+          </ul>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Example of what not to say</th><th scope="col">Why</th></tr></thead>
+              <tbody>
+                {claimRows.map((r) => <tr><td>“{r.example}”</td><td>{r.category}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <p>Also never invent statistics, testimonials, reviews, pass rates, salary figures or success stories, or present your own estimate of anyone's earnings — including your own affiliate earnings — as typical.</p>
+        </section>
+
+        <section id="dodont">
+          <h2>Do and don't</h2>
+          <div class="af-dodont">
+            <div class="do">
+              <h3>Do</h3>
+              <ul>
+                <li>Link to the free lesson so people can judge the teaching for themselves.</li>
+                <li>Share your own honest experience of the lessons and simulations.</li>
+                <li>Say who the programme suits — and who it does not.</li>
+                <li>Use the current prices and the official resources in your dashboard.</li>
+                <li>Tag campaigns so you can see what works.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h3>Don't</h3>
+              <ul>
+                <li>Promise jobs, salaries, promotions or exam results.</li>
+                <li>Call the credential accredited, regulated or equivalent to a qualification.</li>
+                <li>Pose as the Academy, or as an independent reviewer without disclosure.</li>
+                <li>Create urgency with invented deadlines or “last places”.</li>
+                <li>Buy your own enrolment through your link, or pay people to use it.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="methods">
+          <h2>Methods we do not allow</h2>
+          <ul>
+            <li><strong>Brand bidding</strong>: paid search or social ads on the Academy's names, domain or misspellings.</li>
+            <li><strong>Cookie stuffing</strong>: any referral without a deliberate click — hidden frames, pop-unders, auto-redirects, extensions.</li>
+            <li>Coupon, voucher and cashback sites, unless agreed in writing.</li>
+            <li>Unsolicited email or messages, and bought or scraped lists.</li>
+            <li>Lookalike domains, profiles or pages that could be mistaken for the Academy.</li>
+          </ul>
+        </section>
+
+        <section id="brand">
+          <h2>Brand usage</h2>
+          <h3>Name</h3>
+          <p>Write “Academy of Legal Assistants” in full on first mention; “the Academy” or “ALA” afterwards. The credential is “ALA Certified Legal Assistant”.</p>
+          <h3>Typeface</h3>
+          <p>The Academy's only typeface is <strong>Gill Sans Nova</strong>, for headings and text alike, and it is never set in italics. The webfont is licensed to the Academy and must not be copied or redistributed; if you do not hold your own licence, set Academy material in your usual typeface rather than an imitation.</p>
+          <h3>Colour</h3>
+          <div class="af-swatches">
+            {palette.map((c) => <div class="af-swatch"><i style={`background:${c.hex}`}></i><span>{c.name}<code>{c.hex}</code></span></div>)}
+          </div>
+          <p>Use gold sparingly, as an accent. Do not place the Academy's marks on purple or blue gradients, busy photographs or clashing colours.</p>
+          <h3>Emblem and clear space</h3>
+          <div class="af-clear">
+            <span class="af-clear-box"><Emblem size={72} /></span>
+            <p class="small muted" style="max-width:40ch;margin:0">Leave clear space around the emblem equal to the height of its crown (the arches) on every side. Minimum size on screen: 24 pixels.</p>
+          </div>
+          <ul>
+            <li>Use only the files supplied in your dashboard's marketing resources.</li>
+            <li>Do not redraw, recolour, stretch, rotate, outline, animate or add effects to the emblem, or combine it with your own logo into a single mark.</li>
+            <li>Do not pair the Academy with gavels, scales of justice, wigs or anything that suggests it is a court, regulator or law firm.</li>
+            <li>Make it clear that your content is yours: you may say you are an affiliate of the Academy, not a representative of it.</li>
+          </ul>
+        </section>
+
+        <section id="review">
+          <h2>Review and enforcement</h2>
+          <p>We review affiliate content from time to time and may ask you to change or remove it. Breaches can lead to commission being withheld or reversed and to suspension or removal from the programme, as set out in the <a href="/affiliates/terms">programme terms</a>. If you are unsure whether something is allowed, <a href="/contact">ask us before you publish</a>.</p>
+        </section>
+      </article>
+    </div>
+  </div>
+</Base>

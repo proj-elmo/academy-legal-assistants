@@ -1,0 +1,109 @@
+---
+/**
+ * Shell for every affiliate dashboard page: the learner app layout, the affiliate sub-navigation,
+ * a read-only banner for administrators, and the state page shown instead of the content when the
+ * account is missing or not active.
+ */
+import App from "~/layouts/App.astro";
+import type { AffiliateCtx } from "./access";
+import { ahref } from "./access";
+import { fmtDate } from "~/lib/server/time";
+import "~/styles/engage.css";
+import "~/styles/affiliate-dash.css";
+
+interface Props { ctx: AffiliateCtx; title: string; heading?: string; lede?: string }
+const { ctx, title, heading, lede } = Astro.props;
+const path = Astro.url.pathname.replace(/\/$/, "") || "/affiliate";
+const nav: [string, string][] = [
+  ["/affiliate", "Overview"],
+  ["/affiliate/links", "Links"],
+  ["/affiliate/codes", "Codes"],
+  ["/affiliate/performance", "Performance"],
+  ["/affiliate/commissions", "Commissions"],
+  ["/affiliate/resources", "Resources"],
+  ["/affiliate/settings", "Settings"],
+];
+const p = ctx.partner;
+const state = !p ? "none" : p.status;
+const states: Record<string, { tone: string; label: string; h: string; body: string; cta?: [string, string]; alt?: [string, string] }> = {
+  none: {
+    tone: "locked", label: "No affiliate account", h: "Recommend the Academy and earn commission",
+    body: "Your account is not part of the affiliate programme yet. Affiliates earn commission on eligible enrolments from people they refer, with their own links, campaign tracking, promotional resources and monthly payouts.",
+    cta: ["/affiliates/apply", "Apply to join"], alt: ["/affiliates", "About the programme"],
+  },
+  unverified: {
+    tone: "due", label: "Confirm your email", h: "Confirm your email address to continue",
+    body: "We sent a confirmation link to the email address on your application. Open it on this device to verify the address; your application is then reviewed or approved straight away.",
+    alt: ["/affiliates", "About the programme"],
+  },
+  pending: {
+    tone: "due", label: "Pending review", h: "Your application is being reviewed",
+    body: `Thank you for applying${p ? `, ${p.name.split(" ")[0]}` : ""}. A member of the Academy team reviews every application that needs a closer look, usually within a few working days. We will email ${p?.contact_email ?? "you"} as soon as there is a decision.`,
+    alt: ["/affiliates/guidelines", "Read the advertising guidelines"],
+  },
+  suspended: {
+    tone: "lapsed", label: "Suspended", h: "Your affiliate account is suspended",
+    body: "While the account is suspended, your links still take visitors to the Academy but new referrals do not earn commission and payouts are on hold.",
+    cta: ["/contact", "Contact the Academy"],
+  },
+  rejected: {
+    tone: "lapsed", label: "Not approved", h: "Your application was not approved",
+    body: "We were not able to approve this application. If your circumstances change, you are welcome to contact us.",
+    cta: ["/contact", "Contact the Academy"],
+  },
+  closed: {
+    tone: "locked", label: "Closed", h: "This affiliate account is closed",
+    body: "The account no longer earns commission. Statements for past payouts remain available on request.",
+    cta: ["/contact", "Contact the Academy"],
+  },
+};
+const st = state === "active" ? null : states[state] ?? states.closed;
+---
+<App title={title} wide>
+  <div class="af">
+    {ctx.readOnly && p && (
+      <div class="notice notice-warn af-readonly" role="status">
+        Viewing <strong>{p.name}</strong> ({p.code}) as an administrator. This view is read-only. <a href={`/admin`}>Back to operations</a>
+      </div>
+    )}
+    {!st && <nav class="af-nav" aria-label="Affiliate area">
+      <span class="af-nav-brand" aria-hidden="true">Affiliate</span>
+      <ul>
+        {nav.map(([href, label]) => <li><a href={ahref(ctx, href)} aria-current={path === href ? "page" : undefined}>{label}</a></li>)}
+      </ul>
+    </nav>}
+
+    {st ? (
+      <section class="en-card en-card-dark af-state" aria-labelledby="af-state-h" data-testid="affiliate-state" data-state={state}>
+        <span class={`af-pill af-pill-${st.tone}`}>{st.label}</span>
+        <h1 id="af-state-h">{st.h}</h1>
+        <p>{st.body}</p>
+        {state === "suspended" && p?.status_reason && <p class="af-state-reason"><span class="en-label">Reason given</span><br />{p.status_reason}</p>}
+        {state === "rejected" && p?.status_reason && <p class="af-state-reason"><span class="en-label">Reason given</span><br />{p.status_reason}</p>}
+        {p && <p class="small muted">Account {p.code} · applied {fmtDate(p.created_at)}</p>}
+        <div class="btn-row">
+          {st.cta && <a class="btn btn-gold" href={st.cta[0]}><span class="arrow">{st.cta[1]}</span></a>}
+          {st.alt && <a class="btn btn-outline af-on-dark" href={st.alt[0]}>{st.alt[1]}</a>}
+        </div>
+      </section>
+    ) : (
+      <>
+        {(heading || lede) && (
+          <header class="en-head af-head">
+            <div>
+              <p class="eyebrow">Affiliate programme</p>
+              {heading && <h1>{heading}</h1>}
+              {lede && <p>{lede}</p>}
+            </div>
+            <slot name="actions" />
+          </header>
+        )}
+        <slot />
+      </>
+    )}
+  </div>
+</App>
+
+<script>
+  import "~/scripts/affiliate/dash.ts";
+</script>

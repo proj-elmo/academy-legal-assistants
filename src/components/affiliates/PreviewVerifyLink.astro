@@ -1,0 +1,22 @@
+---
+/**
+ * Preview deployments send no email. As PreviewSignInLink does for ordinary sign-in, show the newest
+ * affiliate verification link for the address straight after applying. Never rendered in production.
+ */
+import { first } from "~/lib/server/db";
+import { getEnv, isPreview } from "~/lib/server/env";
+
+interface Props { email: string }
+const { email } = Astro.props;
+let link: string | null = null;
+if (isPreview() && getEnv().EMAIL_PROVIDER !== "resend" && email) {
+  const row = await first<{ text: string }>("SELECT text FROM email_outbox WHERE to_email = ? AND template = 'affiliate-verify' ORDER BY created_at DESC LIMIT 1", email.toLowerCase());
+  const m = row?.text.match(/https?:\/\/\S+\/auth\/verify\?token=[\w%-]+/);
+  if (m) { const u = new URL(m[0]); link = u.pathname + u.search; }
+}
+---
+{link && (
+  <div class="notice" style="margin-top:1rem">
+    <p><strong>Preview site:</strong> emails are not sent here. <a href={link}>Open your verification link</a>. Every email the site would have sent is listed in the <a href="/dev/outbox">outbox</a>.</p>
+  </div>
+)}

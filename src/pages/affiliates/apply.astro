@@ -1,0 +1,171 @@
+---
+import Base from "~/layouts/Base.astro";
+import Turnstile from "~/components/Turnstile.astro";
+import PreviewVerifyLink from "~/components/affiliates/PreviewVerifyLink.astro";
+import { COUNTRIES, handleApplication } from "~/components/affiliates/application";
+import { AUDIENCE_TYPES, affiliateFor } from "~/lib/server/partners";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import { readBody } from "~/lib/web/http";
+import { clean } from "~/lib/server/security";
+import "~/styles/affiliates.css";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const s = await getSettings();
+const a = s.affiliates;
+const cur = s.pricing.currency;
+const user = Astro.locals.user;
+const existing = user ? await affiliateFor(user.id) : null;
+const live = existing && !["unverified", "rejected", "closed"].includes(existing.status);
+
+let values = { name: user?.name ?? "", email: user?.email ?? "", country: "", website: "", channel: "", audienceType: "", methods: "", acceptTerms: false, marketing: false };
+let errors: Record<string, string> = {};
+let error = "";
+let sent: { email: string; status: "sent" | "exists" } | null = null;
+
+if (Astro.request.method === "POST") {
+  const b = await readBody(Astro.request);
+  values = {
+    name: clean(b.name, 80), email: user?.email ?? clean(b.email, 160), country: clean(b.country, 60), website: clean(b.website, 200), channel: clean(b.channel, 200),
+    audienceType: clean(b.audienceType, 60), methods: clean(b.methods, 1000), acceptTerms: b.acceptTerms === "on", marketing: b.marketing === "on",
+  };
+  const r = await handleApplication(Astro.request, b, user);
+  if (r.ok) sent = { email: r.email, status: r.status };
+  else { errors = r.errors ?? {}; error = r.error ?? "Please try again."; Astro.response.status = r.status; }
+}
+const err = (k: string) => (errors[k] ? { "aria-invalid": "true", "aria-describedby": `${k}-err` } : {});
+const tiersMax = Math.max(...a.tiers.map((t) => t.percent));
+---
+<Base
+  title="Apply to the ALA affiliate programme"
+  description={`Apply to become an Academy of Legal Assistants affiliate. ${a.standardPercent}% commission on eligible enrolments, a ${a.attributionDays}-day attribution window, monthly payments and no joining fee.`}
+>
+  <section class="section-tight af-apply">
+    <div class="wrap af-apply-grid">
+      <div class="af-apply-main">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/affiliates">Affiliate programme</a> <span aria-hidden="true">/</span> <span aria-current="page">Apply</span></nav>
+        {sent ? (
+          <div class="form-card" data-testid="check-email">
+            <p class="eyebrow">Check your inbox</p>
+            {sent.status === "sent" ? (
+              <>
+                <h1 class="af-form-h">Confirm your email address</h1>
+                <p>We have sent a link to <strong>{sent.email}</strong>. Open it to confirm your address and finish your application. The link works once and expires in 48 hours.</p>
+                <p>Most applications are approved as soon as the address is confirmed. A few are checked by the Academy team first; if yours is, we will email you when it has been reviewed.</p>
+                <p class="small muted">Nothing arrived? Check your spam folder, or <a href="/affiliates/apply">apply again</a> to receive a new link.</p>
+                <PreviewVerifyLink email={sent.email} />
+              </>
+            ) : (
+              <>
+                <h1 class="af-form-h">You already have an affiliate account</h1>
+                <p>An affiliate account already exists for <strong>{sent.email}</strong>. Sign in with that address to open your dashboard.</p>
+                <div class="btn-row"><a class="btn" href="/affiliate"><span class="arrow">Go to your affiliate dashboard</span></a></div>
+              </>
+            )}
+          </div>
+        ) : live ? (
+          <div class="form-card" data-testid="already-affiliate">
+            <p class="eyebrow">ALA affiliate programme</p>
+            <h1 class="af-form-h">You are already an affiliate</h1>
+            <p>Your affiliate account is {existing!.status === "active" ? "active" : existing!.status === "pending" ? "being reviewed" : existing!.status}. Your links, reports and commission are in your dashboard.</p>
+            <div class="btn-row"><a class="btn" href="/affiliate"><span class="arrow">Go to your affiliate dashboard</span></a></div>
+          </div>
+        ) : (
+          <form method="post" class="form-card af-form" novalidate data-af-apply>
+            <p class="eyebrow">ALA affiliate programme</p>
+            <h1 class="af-form-h">Apply to become an affiliate</h1>
+            <p class="muted">It takes about three minutes. There is no fee and no minimum audience size. We email you a link to confirm your address{user ? "" : " and create your sign-in"}.</p>
+            <div class="notice notice-bad" role="alert" data-form-error hidden={!error}>{error}</div>
+
+            <fieldset class="af-fs">
+              <legend>About you</legend>
+              <div class="field">
+                <label for="af-name">Full name</label>
+                <input id="af-name" name="name" type="text" autocomplete="name" required maxlength="80" value={values.name} {...err("name")} />
+                <p class="af-err" id="name-err" data-err="name">{errors.name}</p>
+              </div>
+              <div class="field">
+                <label for="af-email">Email address</label>
+                <input id="af-email" name="email" type="email" autocomplete="email" required maxlength="160" value={values.email} readonly={!!user} aria-describedby={user ? "email-hint" : errors.email ? "email-err" : undefined} aria-invalid={errors.email ? "true" : undefined} />
+                {user && <p class="hint" id="email-hint">You are signed in, so the affiliate account is added to this account. To apply with a different address, sign out first.</p>}
+                <p class="af-err" id="email-err" data-err="email">{errors.email}</p>
+              </div>
+              <div class="field">
+                <label for="af-country">Country of residence</label>
+                <select id="af-country" name="country" required {...err("country")}>
+                  <option value="">Choose a country</option>
+                  {COUNTRIES.map((c) => <option value={c} selected={values.country === c}>{c}</option>)}
+                </select>
+                <p class="af-err" id="country-err" data-err="country">{errors.country}</p>
+              </div>
+            </fieldset>
+
+            <fieldset class="af-fs">
+              <legend>Your audience</legend>
+              <div class="field">
+                <label for="af-website">Website <span class="af-opt">or give your main channel below</span></label>
+                <input id="af-website" name="website" type="url" inputmode="url" autocomplete="url" maxlength="200" placeholder="https://" value={values.website} {...err("website")} />
+                <p class="af-err" id="website-err" data-err="website">{errors.website}</p>
+              </div>
+              <div class="field">
+                <label for="af-channel">Primary channel</label>
+                <input id="af-channel" name="channel" type="text" maxlength="200" value={values.channel} aria-describedby="channel-hint" />
+                <p class="hint" id="channel-hint">For example a newsletter name, a social media handle, a YouTube channel or a student society.</p>
+              </div>
+              <div class="field">
+                <label for="af-audience">Audience type</label>
+                <select id="af-audience" name="audienceType" required {...err("audienceType")}>
+                  <option value="">Choose the closest description</option>
+                  {AUDIENCE_TYPES.map((t) => <option value={t} selected={values.audienceType === t}>{t}</option>)}
+                </select>
+                <p class="af-err" id="audienceType-err" data-err="audienceType">{errors.audienceType}</p>
+              </div>
+              <div class="field">
+                <label for="af-methods">How do you intend to promote the Academy?</label>
+                <textarea id="af-methods" name="methods" required maxlength="1000" rows="5" aria-describedby={`methods-hint${errors.methods ? " methods-err" : ""}`} aria-invalid={errors.methods ? "true" : undefined}>{values.methods}</textarea>
+                <p class="hint" id="methods-hint">For example reviews, careers articles, a newsletter feature, a session for your society. Paid search on the Academy's name, coupon and cashback sites and unsolicited email are not permitted.</p>
+                <p class="af-err" id="methods-err" data-err="methods">{errors.methods}</p>
+              </div>
+            </fieldset>
+
+            <div class="hp" aria-hidden="true"><label for="af-url">Leave this empty</label><input id="af-url" name="url" tabindex="-1" autocomplete="off" /></div>
+
+            <div class="field">
+              <label class="check"><input type="checkbox" name="acceptTerms" required checked={values.acceptTerms} {...err("acceptTerms")} /> <span>I accept the <a href="/affiliates/terms" target="_blank">affiliate programme terms</a> and will follow the <a href="/affiliates/guidelines" target="_blank">advertising and brand guidelines</a>, including clear disclosure of the affiliate relationship.</span></label>
+              <p class="af-err" id="acceptTerms-err" data-err="acceptTerms">{errors.acceptTerms}</p>
+            </div>
+            <div class="field">
+              <label class="check"><input type="checkbox" name="marketing" checked={values.marketing} aria-describedby="mk-hint" /> <span>Optional: email me programme news, new resources and promotional opportunities.</span></label>
+              <p class="hint" id="mk-hint">Leave unticked if you would rather not. You will still receive essential emails about your affiliate account and payments.</p>
+            </div>
+            <Turnstile />
+            <button class="btn btn-gold btn-lg af-submit" type="submit"><span class="arrow">Submit application</span></button>
+            <p class="small muted mt-1">We use your details to assess and run your affiliate account, as described in our <a href="/privacy">privacy notice</a>.</p>
+          </form>
+        )}
+      </div>
+
+      <aside class="af-apply-side" aria-labelledby="side-h">
+        <h2 id="side-h" class="af-side-h">The programme at a glance</h2>
+        <dl class="af-side-dl">
+          <div><dt>Standard commission</dt><dd>{a.standardPercent}%</dd></div>
+          {tiersMax > a.standardPercent && <div><dt>Enhanced tiers</dt><dd>up to {tiersMax}%</dd></div>}
+          <div><dt>Attribution window</dt><dd>{a.attributionDays} days</dd></div>
+          <div><dt>Payments</dt><dd>Monthly</dd></div>
+          <div><dt>Payout threshold</dt><dd>{fmtMoney(a.payoutThresholdPence, cur)}</dd></div>
+          <div><dt>Joining fee</dt><dd>None</dd></div>
+        </dl>
+        <p class="small muted">Commission is calculated on eligible revenue actually collected, excluding VAT, and is subject to the <a href="/affiliates/terms">programme terms</a>. Earnings are not guaranteed.</p>
+        <h3 class="af-side-h3">What happens next</h3>
+        <ol class="af-side-steps">
+          <li>Confirm your email address from the link we send.</li>
+          <li>Most applications are approved straight away; some are reviewed by the Academy team.</li>
+          <li>Your dashboard gives you referral links, campaign tracking and marketing resources.</li>
+        </ol>
+      </aside>
+    </div>
+  </section>
+  <script>
+    import "~/scripts/affiliates/apply";
+  </script>
+</Base>

@@ -1,0 +1,134 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext, ahref, currentRate } from "~/components/affiliate/access";
+import { funnel, lastDays } from "~/lib/server/partner-reports";
+import { partnerBalances, statement } from "~/lib/server/commissions";
+import { effectiveTerms } from "~/lib/server/partners";
+import { referralUrl } from "~/lib/server/referrals";
+import { REFERRAL_DESTINATIONS, nextPayoutDate, payoutEligible } from "~/lib/engine/commission";
+import { fmtDate, fmtMoney, fmtShort } from "~/lib/server/time";
+import { entryLabel, productLabel, statusLabel } from "~/components/affiliate/labels";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const s = c.settings;
+const now = Date.now();
+const data = p ? await (async () => {
+  const [f30, fAll, bal, rate, terms, recent] = await Promise.all([
+    funnel(p.id, lastDays(30, now)), funnel(p.id, { from: 0, to: now + 1 }), partnerBalances(p.id), currentRate(p, s), effectiveTerms(p), statement(p.id, 0, now + 1),
+  ]);
+  const hasPayoutDetails = !!p.payout_details_json && p.payout_method !== "none";
+  const elig = payoutEligible({ approvedPence: bal.approved, thresholdPence: terms.payoutThresholdPence, active: true, hasPayoutDetails });
+  const reason = !elig.ok && bal.approved < terms.payoutThresholdPence
+    ? `Approved balance is below the ${fmtMoney(terms.payoutThresholdPence)} payout threshold`
+    : elig.reason;
+  return { f30, fAll, bal, rate, terms, recent: recent.slice(0, 5), elig: { ok: elig.ok, reason }, hasPayoutDetails, next: nextPayoutDate(now, s.affiliates.payoutDay) };
+})() : null;
+const base = p ? referralUrl(Astro.url.origin, p.code, "/") : "";
+const firstName = c.partner?.name.split(" ")[0] ?? "";
+const n = (x: number) => x.toLocaleString("en-GB");
+const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits: 1 })}%`;
+---
+<AffiliateShell ctx={c} title="Affiliate overview" heading={p ? (c.readOnly ? `${p.name} · affiliate overview` : `Welcome back, ${firstName}`) : undefined} lede={p ? "Your referrals, earnings and next payout at a glance. Figures cover the last 30 days unless stated; learners you refer are never identified." : undefined}>
+  {p && data && (
+    <>
+      <section class="en-card en-card-dark af-hero" aria-labelledby="af-code-h">
+        <div class="af-hero-main">
+          <span class="en-label">Your referral code</span>
+          <h2 id="af-code-h" class="af-code" data-testid="aff-code">{p.code}</h2>
+          <div class="af-copy-row">
+            <label class="sr-only" for="af-base">Your referral link</label>
+            <input id="af-base" type="text" readonly value={base} />
+            <button class="btn btn-gold btn-sm" type="button" data-copy="af-base">Copy link</button>
+          </div>
+          <p class="small muted">Share this link, or build one for a specific page below. Always disclose that you may earn commission.</p>
+        </div>
+        <dl class="af-facts">
+          <div><dt>Current tier</dt><dd data-testid="aff-tier">{data.rate.individual ? "Individual rate" : data.rate.tier.name}</dd></div>
+          <div><dt>Commission rate</dt><dd>{pct(data.rate.percent)} of eligible net revenue</dd></div>
+          <div><dt>Eligible enrolments, 30 days</dt><dd>{n(data.rate.enrolments30d)}</dd></div>
+          {data.rate.next && !data.rate.individual && (
+            <div><dt>Next tier</dt><dd>{data.rate.next.name} at {data.rate.next.minMonthlyEnrolments} · {data.rate.next.minMonthlyEnrolments - data.rate.enrolments30d} to go</dd></div>
+          )}
+        </dl>
+      </section>
+
+      <section class="en-section" aria-labelledby="af-kpi-h">
+        <div class="en-card-head"><h2 class="h3 af-h2" id="af-kpi-h">Referral funnel</h2><a href={ahref(c, "/affiliate/performance")}>Full performance <span class="arrow"></span></a></div>
+        <ul class="af-kpis" data-testid="aff-kpis">
+          {([
+            ["Referral clicks", data.f30.clicks, data.fAll.clicks],
+            ["Unique visitors", data.f30.uniqueVisitors, data.fAll.uniqueVisitors],
+            ["Free lesson starts", data.f30.lessonStarts, data.fAll.lessonStarts],
+            ["Free lesson completions", data.f30.lessonCompletions, data.fAll.lessonCompletions],
+            ["Registrations", data.f30.registrations, data.fAll.registrations],
+            ["Purchases", data.f30.purchases, data.fAll.purchases],
+          ] as [string, number, number][]).map(([l, v, all]) => (
+            <li><span class="af-kpi-l">{l}</span><span class="af-kpi-v">{n(v)}</span><span class="af-kpi-s">{n(all)} all time</span></li>
+          ))}
+        </ul>
+        <ul class="af-rates" aria-label="Conversion rates, last 30 days">
+          <li><span>Visitor to free lesson</span><strong>{pct(data.f30.rates.clickToLesson)}</strong></li>
+          <li><span>Free lesson to registration</span><strong>{pct(data.f30.rates.lessonToRegister)}</strong></li>
+          <li><span>Registration to purchase</span><strong>{pct(data.f30.rates.registerToPurchase)}</strong></li>
+          <li><span>Visitor to purchase</span><strong>{pct(data.f30.rates.clickToPurchase)}</strong></li>
+        </ul>
+      </section>
+
+      <div class="en-grid en-g-main en-section">
+        <section class="en-card" aria-labelledby="af-money-h">
+          <div class="en-card-head"><h2 class="h3" id="af-money-h">Commission</h2><a href={ahref(c, "/affiliate/commissions")}>Ledger <span class="arrow"></span></a></div>
+          <ul class="af-balances" data-testid="aff-balances">
+            <li><span class="af-dot af-dot-pending"></span><span>Pending</span><strong>{fmtMoney(data.bal.pending)}</strong><small>In the {data.terms.holdDays}-day holding period</small></li>
+            <li><span class="af-dot af-dot-approved"></span><span>Approved</span><strong>{fmtMoney(data.bal.approved + data.bal.payable)}</strong><small>{data.bal.payable ? `${fmtMoney(data.bal.payable)} in a payout being prepared` : "Ready for the next payout"}</small></li>
+            <li><span class="af-dot af-dot-paid"></span><span>Paid</span><strong>{fmtMoney(data.bal.paid)}</strong><small>All time</small></li>
+          </ul>
+          {data.recent.length > 0 ? (
+            <ul class="en-list af-recent">
+              {data.recent.map((r) => (
+                <li><span><span class="t">{entryLabel(r.entry_type)} · {productLabel(r.product)}</span><br /><span class="s">{fmtShort(r.occurred_at)} · {statusLabel(r.status)}</span></span><strong class={r.amount_pence < 0 ? "af-neg" : ""}>{fmtMoney(r.amount_pence)}</strong></li>
+              ))}
+            </ul>
+          ) : <p class="muted small">No commission yet. Your first eligible enrolment will appear here as pending.</p>}
+        </section>
+        <section class="en-card af-payout" aria-labelledby="af-payout-h">
+          <span class="en-label">Next scheduled payout</span>
+          <h2 class="h3" id="af-payout-h">{fmtDate(data.next)}</h2>
+          <p class={`af-elig ${data.elig.ok ? "is-ok" : ""}`} data-testid="aff-eligibility">{data.elig.ok ? "Your approved balance will be included in this payout." : data.elig.reason}</p>
+          <p class="small muted">Payouts are prepared on day {s.affiliates.payoutDay} of each month for approved balances of {fmtMoney(data.terms.payoutThresholdPence)} or more.</p>
+          {!data.hasPayoutDetails && !c.readOnly && <a class="btn btn-outline btn-sm" href="/affiliate/settings#payout">Add payout details</a>}
+          <div class="af-tier">
+            <span class="en-label">Tier progress</span>
+            {data.rate.next && !data.rate.individual ? (
+              <>
+                <p class="small"><strong>{data.rate.enrolments30d}</strong> of {data.rate.next.minMonthlyEnrolments} eligible enrolments in the last 30 days for <strong>{data.rate.next.name}</strong> ({pct(data.rate.next.percent)}).</p>
+                <div class="progress progress-gold" role="progressbar" aria-label={`Progress to ${data.rate.next.name}`} aria-valuemin="0" aria-valuemax={data.rate.next.minMonthlyEnrolments} aria-valuenow={data.rate.enrolments30d}><span style={`width:${Math.min(100, (data.rate.enrolments30d / data.rate.next.minMonthlyEnrolments) * 100)}%`}></span></div>
+              </>
+            ) : <p class="small">{data.rate.individual ? "You have an individually agreed rate." : "You are on the highest tier."}</p>}
+          </div>
+        </section>
+      </div>
+
+      <section class="en-card en-section" aria-labelledby="af-lb-h" data-link-builder data-base={base}>
+        <div class="en-card-head"><h2 class="h3" id="af-lb-h">Quick link builder</h2><a href={ahref(c, "/affiliate/links")}>All links <span class="arrow"></span></a></div>
+        <form class="af-lb" method="post" action="/api/affiliate/links" data-af-api data-af-next={ahref(c, "/affiliate/links")}>
+          <div class="field"><label for="lb-dest">Destination</label>
+            <select id="lb-dest" name="destination" data-lb-dest>{REFERRAL_DESTINATIONS.map((d) => <option value={d.path}>{d.label}</option>)}</select>
+          </div>
+          <div class="field"><label for="lb-camp">Campaign <span class="muted small">(optional)</span></label>
+            <input id="lb-camp" name="campaign" type="text" maxlength="40" placeholder="e.g. linkedin-january" autocomplete="off" data-lb-campaign />
+          </div>
+          <div class="field af-lb-out"><label for="lb-out">Your link</label>
+            <div class="af-copy-row af-copy-light"><input id="lb-out" type="text" readonly value={base} data-lb-out /><button class="btn btn-outline btn-sm" type="button" data-copy="lb-out">Copy</button></div>
+          </div>
+          <div class="af-lb-save">
+            <button class="btn btn-sm" type="submit" disabled={c.readOnly}>Save as tracked link</button>
+            <p class="small muted">Saved links get their own statistics and QR code.</p>
+            <p class="af-err small" role="alert" data-af-error></p>
+          </div>
+        </form>
+      </section>
+    </>
+  )}
+</AffiliateShell>

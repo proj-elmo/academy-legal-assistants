@@ -1,0 +1,74 @@
+---
+/**
+ * "Promote a genuine learning experience": static copies of screens from the free lesson, built from
+ * its real content. Nothing here reveals how an item is marked: no option is shown as right or wrong.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { LESSON } from "~/lib/server/free-lesson";
+import { COMPETENCIES } from "~/lib/content";
+import { radarSvg } from "~/scripts/free/radar";
+
+const doc = LESSON.exercises.document;
+const sheet = doc.matterSheet.slice(0, 4);
+const paras = ["p1", "p2"].map((b) => doc.segments.filter((x) => x.block === b));
+const q = LESSON.exercises.quiz.items.find((x) => x.format === "single") ?? LESSON.exercises.quiz.items[0];
+const rooms = LESSON.rooms.slice(0, 9);
+const sampleScores: Record<string, number> = { profession: 0.8, organisation: 0.72, infosec: 0.9, documents: 0.6, conduct: 0.85, judgement: 0.7, terminology: 0.66 };
+const radar = radarSvg(
+  LESSON.competencies.map((id) => {
+    const c = COMPETENCIES.find((x) => x.id === id) as { label?: string; short?: string } | undefined;
+    return { short: c?.short ?? id, label: c?.label ?? id, score: sampleScores[id] ?? 0.7 };
+  }),
+  { size: 300, idPrefix: "af" },
+);
+const steps = LESSON.scenes.filter((x) => !["intro", "results"].includes(x.id));
+---
+<div class="af-show">
+  <figure class="af-show-a">
+    <div class="af-screen" aria-hidden="true">
+      <div class="af-win-bar"><span class="af-win-firm"><Emblem size={18} light /> {LESSON.firm.short}</span><span class="af-win-meta">{steps[2]?.clock} · {doc.title}</span></div>
+      <div class="af-doc">
+        <dl class="af-doc-sheet">
+          {sheet.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}
+        </dl>
+        <div class="af-doc-letter">
+          {paras.map((segs, i) => <p>{segs.map((x, j) => <><span class={i === 1 && j === 0 ? "is-hover" : ""}>{x.text}</span>{" "}</>)}</p>)}
+          <span class="af-doc-tip">Select any sentence you would flag before it goes out</span>
+        </div>
+      </div>
+    </div>
+    <figcaption><strong>Interactive exercises.</strong> Check a client letter against the matter sheet, triage a live inbox and handle a branching phone call at a fictional Bristol firm.</figcaption>
+  </figure>
+
+  <figure class="af-show-b">
+    <div class="af-screen" aria-hidden="true">
+      <div class="af-win-bar"><span class="af-win-firm">Knowledge check</span><span class="af-win-meta">{steps[4]?.clock}</span></div>
+      <div class="af-quiz">
+        <p class="af-quiz-q">{q.prompt}</p>
+        <ul>{(q.options ?? []).slice(0, 4).map((o) => <li><i></i>{o.text}</li>)}</ul>
+        <div class="af-fb"><span class="af-fb-i">✓</span><span><strong>Marked straight away.</strong> Every answer comes with an explanation of the reasoning and the XP earned.</span></div>
+      </div>
+    </div>
+    <figcaption><strong>Immediate feedback.</strong> Answers are marked as you go, with the reasoning explained.</figcaption>
+  </figure>
+
+  <figure class="af-show-c">
+    <div class="af-screen af-screen-dark" aria-hidden="true">
+      <div class="af-report">
+        <p class="af-report-k">Your day in review · sample</p>
+        <div class="af-radar" set:html={radar} />
+      </div>
+    </div>
+    <figcaption><strong>Competency assessment.</strong> A personal report across seven competencies, with the modules to study next. Sample values shown.</figcaption>
+  </figure>
+
+  <figure class="af-show-d">
+    <div class="af-screen" aria-hidden="true">
+      <div class="af-win-bar"><span class="af-win-firm"><Emblem size={18} light /> {LESSON.firm.short}</span><span class="af-win-meta">{steps[0]?.clock} · {steps[0]?.title}</span></div>
+      <div class="af-floor">
+        {rooms.map((r) => <span class={r.you ? "you" : ""}>{r.label}<small>{r.you ? "You are here" : `${r.people.length} ${r.people.length === 1 ? "person" : "people"}`}</small></span>)}
+      </div>
+    </div>
+    <figcaption><strong>The virtual law firm.</strong> Find your way around {LESSON.firm.name}, a fictional firm, and meet the people a legal assistant works with.</figcaption>
+  </figure>
+</div>

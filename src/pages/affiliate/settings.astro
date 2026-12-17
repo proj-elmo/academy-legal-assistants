@@ -1,0 +1,91 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext } from "~/components/affiliate/access";
+import { parseJson } from "~/lib/server/db";
+import { fmtDate } from "~/lib/server/time";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const pd = p ? parseJson<{ holder?: string; bank?: string; accountLast4?: string; sortCodeLast2?: string; updatedAt?: number } | null>(p.payout_details_json, null) : null;
+const hasPayout = !!pd && p?.payout_method !== "none";
+const ro = c.readOnly;
+---
+<AffiliateShell ctx={c} title="Affiliate settings" heading="Settings" lede="Your payout reference, profile and email preferences.">
+  {p && (
+    <div class="af-settings">
+      <section class="en-card" id="payout" aria-labelledby="pay-h">
+        <div class="en-card-head"><h2 class="h3" id="pay-h">Payout details</h2>{hasPayout ? <span class="tag tag-ok">On file</span> : <span class="tag tag-muted">Not added</span>}</div>
+        <div class="notice af-secure">
+          <p><strong>We never ask for full bank details here.</strong> Enter a reference so we can recognise your account. When your first payout is due, the Academy contacts you at {p.contact_email} and collects full bank details securely, outside this dashboard. Payouts are made by bank transfer in pounds sterling.</p>
+        </div>
+        {hasPayout && pd && (
+          <dl class="af-dl af-dl-compact" data-testid="aff-payout-ref">
+            <div><dt>Method</dt><dd>Bank transfer</dd></div>
+            <div><dt>Account holder</dt><dd>{pd.holder}</dd></div>
+            <div><dt>Bank</dt><dd>{pd.bank}</dd></div>
+            <div><dt>Account number</dt><dd>•••• {pd.accountLast4}</dd></div>
+            <div><dt>Sort code</dt><dd>••-••-{pd.sortCodeLast2}</dd></div>
+            {pd.updatedAt && <div><dt>Updated</dt><dd>{fmtDate(pd.updatedAt)}</dd></div>}
+          </dl>
+        )}
+        <form class="af-form-grid af-form-2" method="post" action="/api/affiliate/settings" data-af-api>
+          <input type="hidden" name="section" value="payout" />
+          <div class="field"><label for="pd-holder">Account holder name</label><input id="pd-holder" name="holder" type="text" maxlength="80" required autocomplete="off" value={pd?.holder ?? ""} disabled={ro} /></div>
+          <div class="field"><label for="pd-bank">Bank name</label><input id="pd-bank" name="bank" type="text" maxlength="80" required autocomplete="off" value={pd?.bank ?? ""} disabled={ro} /></div>
+          <div class="field"><label for="pd-last4">Last 4 digits of the account number</label><input id="pd-last4" name="last4" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required autocomplete="off" value={pd?.accountLast4 ?? ""} disabled={ro} aria-describedby="pd-last4-h" /><p class="hint" id="pd-last4-h">Only the last four digits. Never the full number.</p></div>
+          <div class="field"><label for="pd-sort">Last 2 digits of the sort code</label><input id="pd-sort" name="sortLast2" type="text" inputmode="numeric" pattern="[0-9]{2}" maxlength="2" required autocomplete="off" value={pd?.sortCodeLast2 ?? ""} disabled={ro} /></div>
+          <div class="af-form-actions">
+            <button class="btn" type="submit" disabled={ro}>{hasPayout ? "Update payout reference" : "Save payout reference"}</button>
+            <p class="af-err small" role="alert" data-af-error></p>
+          </div>
+        </form>
+        {hasPayout && !ro && (
+          <form method="post" action="/api/affiliate/settings" data-af-api class="af-inline">
+            <input type="hidden" name="section" value="payout-clear" />
+            <button class="linklike small" type="submit">Remove payout reference</button>
+            <span class="af-err small" role="alert" data-af-error></span>
+          </form>
+        )}
+      </section>
+
+      <section class="en-card" aria-labelledby="prof-h">
+        <h2 class="h3" id="prof-h">Profile</h2>
+        <form class="af-form-grid af-form-1" method="post" action="/api/affiliate/settings" data-af-api>
+          <input type="hidden" name="section" value="profile" />
+          <div class="field"><label for="pf-name">Name</label><input id="pf-name" name="name" type="text" maxlength="80" required value={p.name} disabled={ro} /></div>
+          <div class="field"><label for="pf-web">Website</label><input id="pf-web" name="website" type="url" maxlength="200" placeholder="https://" value={p.website ?? ""} disabled={ro} /></div>
+          <div class="field"><label for="pf-ch">Main promotional channel</label><input id="pf-ch" name="channel" type="text" maxlength="120" placeholder="e.g. LinkedIn, newsletter" value={p.channel ?? ""} disabled={ro} /></div>
+          <div class="af-form-actions">
+            <button class="btn btn-outline" type="submit" disabled={ro}>Save profile</button>
+            <p class="af-err small" role="alert" data-af-error></p>
+          </div>
+        </form>
+        <dl class="af-dl af-dl-compact">
+          <div><dt>Contact email</dt><dd data-testid="aff-contact-email">{p.contact_email}</dd></div>
+          <div><dt>Referral code</dt><dd>{p.code}</dd></div>
+          <div><dt>Member since</dt><dd>{fmtDate(p.approved_at ?? p.created_at)}</dd></div>
+          {p.terms_accepted_at && <div><dt>Terms accepted</dt><dd>{fmtDate(p.terms_accepted_at)}{p.terms_version ? ` · version ${p.terms_version}` : ""}</dd></div>}
+        </dl>
+        <p class="small muted">To change your contact email or referral code, <a href="/contact">contact the Academy</a>. Codes are not changed once in use, so existing links keep working.</p>
+      </section>
+
+      <section class="en-card" aria-labelledby="em-h">
+        <h2 class="h3" id="em-h">Email preferences</h2>
+        <form method="post" action="/api/affiliate/settings" data-af-api data-af-next="stay">
+          <input type="hidden" name="section" value="consent" />
+          <label class="check"><input type="checkbox" name="consent" value="1" checked={!!p.marketing_consent_at} disabled={ro} data-testid="aff-consent" /> <span>Email me when new promotional resources are added</span></label>
+          <p class="hint">Service emails about your account, commission and payouts are always sent.</p>
+          <button class="btn btn-outline btn-sm" type="submit" disabled={ro}>Save preference</button>
+          <p class="af-err small" role="status" data-af-error></p>
+        </form>
+      </section>
+
+      <section class="en-card en-card-quiet" aria-labelledby="terms-h">
+        <h2 class="h3" id="terms-h">Programme terms</h2>
+        <p class="small">Your participation is governed by the affiliate programme terms and the advertising guidelines. Commission rates, holding periods and payout thresholds are set out on your dashboard.</p>
+        <div class="btn-row"><a href="/affiliates/terms">Affiliate programme terms <span class="arrow"></span></a><a href="/affiliates/guidelines">Advertising guidelines <span class="arrow"></span></a></div>
+      </section>
+    </div>
+  )}
+</AffiliateShell>

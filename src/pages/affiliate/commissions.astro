@@ -1,0 +1,127 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext, ahref } from "~/components/affiliate/access";
+import { entryLabel, payoutStatusLabel, productLabel, statusLabel } from "~/components/affiliate/labels";
+import { recentMonths, statementPeriod } from "~/components/affiliate/period";
+import { all } from "~/lib/server/db";
+import { partnerBalances, statement } from "~/lib/server/commissions";
+import { effectiveTerms } from "~/lib/server/partners";
+import { nextPayoutDate, payoutEligible } from "~/lib/engine/commission";
+import { fmtDate, fmtMoney, fmtShort } from "~/lib/server/time";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const s = c.settings;
+const now = Date.now();
+const per = statementPeriod(Astro.url.searchParams, now);
+type Payout = { id: string; period: string; amount_pence: number; status: string; method: string | null; reference: string | null; created_at: number; paid_at: number | null };
+const data = p ? await (async () => {
+  const [rows, bal, terms, payouts] = await Promise.all([
+    statement(p.id, per.from, per.to), partnerBalances(p.id), effectiveTerms(p),
+    all<Payout>("SELECT id, period, amount_pence, status, method, reference, created_at, paid_at FROM payouts WHERE partner_id = ? AND status != 'cancelled' ORDER BY created_at DESC LIMIT 60", p.id),
+  ]);
+  const hasPayoutDetails = !!p.payout_details_json && p.payout_method !== "none";
+  const elig = payoutEligible({ approvedPence: bal.approved, thresholdPence: terms.payoutThresholdPence, active: true, hasPayoutDetails });
+  const reason = !elig.ok && bal.approved < terms.payoutThresholdPence ? `Approved balance is below the ${fmtMoney(terms.payoutThresholdPence)} payout threshold.` : elig.reason;
+  const totals = rows.reduce((a, r) => { a.amount += r.amount_pence; a.gross += r.gross_pence; if (r.amount_pence < 0) a.adjust += r.amount_pence; return a; }, { amount: 0, gross: 0, adjust: 0 });
+  return { rows, bal, terms, payouts, elig: { ok: elig.ok, reason }, hasPayoutDetails, totals, nextPending: rows.filter((r) => r.status === "pending" && r.amount_pence > 0).sort((a, b) => a.eligible_at - b.eligible_at)[0] ?? null };
+})() : null;
+const csvQ = new URLSearchParams();
+if (per.month) csvQ.set("month", per.month);
+if (per.fromDay) csvQ.set("from", per.fromDay);
+if (per.toDay) csvQ.set("to", per.toDay);
+if (c.readOnly && p) csvQ.set("p", p.id);
+const csvHref = `/affiliate/statement.csv${csvQ.toString() ? "?" + csvQ : ""}`;
+const months = recentMonths(12, now);
+---
+<AffiliateShell ctx={c} title="Commissions" heading="Commissions" lede={`Every commission is held for ${s.affiliates.holdDays} days to allow for refunds, then approved and paid in the next monthly payout once your approved balance reaches the threshold. Refunds and chargebacks appear as negative adjustments; history is never rewritten.`}>
+  {p && data && (
+    <>
+      <section class="af-first" aria-labelledby="bal-h">
+        <h2 class="sr-only" id="bal-h">Balances</h2>
+        <ul class="af-bal-strip" data-testid="aff-bal-strip">
+          <li><span class="af-kpi-l"><span class="af-dot af-dot-pending"></span>Pending</span><span class="af-kpi-v">{fmtMoney(data.bal.pending)}</span><span class="af-kpi-s">{data.nextPending ? `Next approval due ${fmtShort(data.nextPending.eligible_at)}` : "Nothing in holding"}</span></li>
+          <li><span class="af-kpi-l"><span class="af-dot af-dot-approved"></span>Approved</span><span class="af-kpi-v">{fmtMoney(data.bal.approved)}</span><span class="af-kpi-s">Awaiting the next payout</span></li>
+          <li><span class="af-kpi-l"><span class="af-dot af-dot-payable"></span>In payout</span><span class="af-kpi-v">{fmtMoney(data.bal.payable)}</span><span class="af-kpi-s">Being prepared or sent</span></li>
+          <li><span class="af-kpi-l"><span class="af-dot af-dot-paid"></span>Paid</span><span class="af-kpi-v">{fmtMoney(data.bal.paid)}</span><span class="af-kpi-s">All time</span></li>
+          {data.bal.disputed !== 0 && <li><span class="af-kpi-l"><span class="af-dot af-dot-hold"></span>On hold</span><span class="af-kpi-v">{fmtMoney(data.bal.disputed)}</span><span class="af-kpi-s">Payment disputed</span></li>}
+        </ul>
+        <div class={`af-elig-bar ${data.elig.ok ? "is-ok" : ""}`} data-testid="aff-payout-elig">
+          <div><strong>Next payout run: {fmtDate(nextPayoutDate(now, s.affiliates.payoutDay))}</strong><span>{data.elig.ok ? "You are eligible: your approved balance will be included." : data.elig.reason}</span></div>
+          {!data.hasPayoutDetails && !c.readOnly && <a class="btn btn-outline btn-sm" href="/affiliate/settings#payout">Add payout details</a>}
+        </div>
+      </section>
+
+      <section class="en-section af-statement" aria-labelledby="ledger-h">
+        <div class="af-ledger-head">
+          <div>
+            <h2 class="h3 af-h2" id="ledger-h">Ledger · {per.label}</h2>
+            <p class="small muted print-only">{p.name} · {p.code} · statement generated {fmtDate(now)}</p>
+          </div>
+          <form class="af-period no-print" method="get" aria-label="Statement period">
+            {c.readOnly && <input type="hidden" name="p" value={p.id} />}
+            <div class="field"><label for="st-month">Month</label>
+              <select id="st-month" name="month">
+                <option value="">All time</option>
+                {months.map((m) => <option value={m.key} selected={per.month === m.key}>{m.label}</option>)}
+              </select>
+            </div>
+            <button class="btn btn-outline btn-sm" type="submit">Show</button>
+            <a class="btn btn-sm" href={csvHref} data-testid="aff-csv">Download CSV</a>
+            <button class="btn btn-ghost btn-sm" type="button" data-print>Print</button>
+          </form>
+        </div>
+        <details class="af-range no-print" open={!!(per.fromDay || per.toDay) || undefined}>
+          <summary>Custom date range</summary>
+          <form method="get" class="af-period">
+            {c.readOnly && <input type="hidden" name="p" value={p.id} />}
+            <div class="field"><label for="st-from">From</label><input id="st-from" type="date" name="from" value={per.fromDay} /></div>
+            <div class="field"><label for="st-to">To</label><input id="st-to" type="date" name="to" value={per.toDay} /></div>
+            <button class="btn btn-outline btn-sm" type="submit">Apply</button>
+            {(per.fromDay || per.toDay || per.month) && <a class="small" href={ahref(c, "/affiliate/commissions")}>Clear</a>}
+          </form>
+        </details>
+        {data.rows.length === 0 ? (
+          <div class="af-empty"><p><strong>No ledger entries in this period.</strong></p><p class="muted small">Commission appears here as pending as soon as a referred payment is collected.</p></div>
+        ) : (
+          <div class="table-wrap">
+            <table class="table af-table af-stack" data-testid="aff-ledger">
+              <caption class="sr-only">Commission ledger entries, newest first</caption>
+              <thead><tr><th scope="col">Date</th><th scope="col">Entry</th><th scope="col">Product</th><th scope="col">Campaign</th><th scope="col" class="num">Payment</th><th scope="col" class="num">Rate</th><th scope="col" class="num">Commission</th><th scope="col">Status</th></tr></thead>
+              <tbody>
+                {data.rows.map((r) => (
+                  <tr class={r.amount_pence < 0 ? "is-neg" : ""}>
+                    <td data-label="Date" class="nowrap">{fmtShort(r.occurred_at)}</td>
+                    <td data-label="Entry">{entryLabel(r.entry_type)}{r.note && r.entry_type !== "accrual" && <span class="small muted"><br />{r.note}</span>}</td>
+                    <td data-label="Product">{productLabel(r.product)}</td>
+                    <td data-label="Campaign">{r.campaign ?? <span class="muted">—</span>}</td>
+                    <td data-label="Payment" class="num">{r.entry_type === "manual" ? "—" : fmtMoney(r.gross_pence)}</td>
+                    <td data-label="Rate" class="num">{r.rate_bps ? `${r.rate_bps / 100}%` : "—"}</td>
+                    <td data-label="Commission" class="num"><strong>{fmtMoney(r.amount_pence)}</strong></td>
+                    <td data-label="Status"><span class={`af-st af-st-${r.status}`}>{statusLabel(r.status)}</span>{r.status === "pending" && r.amount_pence > 0 && <span class="small muted"><br />Approval due {fmtShort(r.eligible_at)}</span>}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot><tr><th scope="row" colspan="4">Total for {per.label.toLowerCase()}{data.totals.adjust < 0 && <span class="small muted"> · includes {fmtMoney(data.totals.adjust)} in adjustments</span>}</th><td class="num">{fmtMoney(data.totals.gross)}</td><td></td><td class="num"><strong>{fmtMoney(data.totals.amount)}</strong></td><td></td></tr></tfoot>
+            </table>
+          </div>
+        )}
+        <p class="small muted">Payment is the amount the referred learner paid, including VAT. Commission is calculated on the amount net of VAT{s.affiliates.vatRatePercent ? ` (${s.affiliates.vatRatePercent}%)` : ""} and after any discount. Reversed entries relate to fully refunded payments and are not payable.</p>
+      </section>
+
+      <section class="en-section" aria-labelledby="payouts-h">
+        <h2 class="h3 af-h2" id="payouts-h">Payout history</h2>
+        {data.payouts.length === 0 ? <p class="muted small">No payouts yet. Your first payout is prepared on the first payout run after your approved balance reaches {fmtMoney(data.terms.payoutThresholdPence)}.</p> : (
+          <div class="table-wrap">
+            <table class="table af-table af-stack" data-testid="aff-payouts">
+              <caption class="sr-only">Payouts</caption>
+              <thead><tr><th scope="col">Period</th><th scope="col" class="num">Amount</th><th scope="col">Status</th><th scope="col">Method</th><th scope="col">Reference</th><th scope="col">Paid</th></tr></thead>
+              <tbody>{data.payouts.map((x) => <tr><td data-label="Period">{/^\d{4}-\d{2}$/.test(x.period) ? new Date(x.period + "-01T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }) : x.period}</td><td data-label="Amount" class="num">{fmtMoney(x.amount_pence)}</td><td data-label="Status"><span class={`af-st af-st-${x.status}`}>{payoutStatusLabel(x.status)}</span></td><td data-label="Method">{x.method === "manual-bank" ? "Bank transfer" : x.method ?? "—"}</td><td data-label="Reference">{x.reference ?? "—"}</td><td data-label="Paid">{x.paid_at ? fmtShort(x.paid_at) : "—"}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  )}
+</AffiliateShell>

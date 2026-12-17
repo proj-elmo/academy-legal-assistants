@@ -4,12 +4,16 @@ import "~/styles/app.css";
 import Emblem from "~/components/Emblem.astro";
 import { takeFlash } from "~/lib/web/http";
 import { getMemberStatus } from "~/lib/server/status";
+import { membershipsFor } from "~/lib/server/partners";
 
 interface Props { title: string; wide?: boolean; focus?: boolean }
 const { title, wide = false, focus = false } = Astro.props;
 const user = Astro.locals.user!;
 const status = await getMemberStatus(user.id);
 const flash = takeFlash(Astro);
+const partnerships = await membershipsFor(user.id).catch(() => []);
+const hasAffiliate = partnerships.some((p) => p.kind === "affiliate");
+const orgs = partnerships.filter((p) => p.kind === "organisation");
 const path = Astro.url.pathname;
 const items: [string, string, boolean?][] = [
   ["/dashboard", "Dashboard"],
@@ -54,6 +58,9 @@ const df = focus || user.distraction_free === 1;
         {items.map(([href, label]) => <a href={href} aria-current={path === href || path.startsWith(href + "/") ? "page" : undefined}>{label}</a>)}
         <div class="side-label">Professional</div>
         {pro.map(([href, label]) => <a href={href} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
+        {(hasAffiliate || orgs.length > 0) && <div class="side-label">Partnerships</div>}
+        {hasAffiliate && <a href="/affiliate" aria-current={path === "/affiliate" || path.startsWith("/affiliate/") ? "page" : undefined}>Affiliate</a>}
+        {orgs.length > 0 && <a href="/partner" aria-current={path.startsWith("/partner/") || path === "/partner" ? "page" : undefined}>{orgs.length === 1 ? orgs[0].name : "Organisations"}</a>}
         {user.role === "admin" && <><div class="side-label">Operations</div><a href="/admin">Admin</a></>}
       </nav>
       <div class="side-foot">

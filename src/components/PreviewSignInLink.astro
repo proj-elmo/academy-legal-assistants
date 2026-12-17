@@ -10,7 +10,7 @@ interface Props { email: string }
 const { email } = Astro.props;
 let link: string | null = null;
 if (isPreview() && getEnv().EMAIL_PROVIDER !== "resend" && email) {
-  const row = await first<{ text: string }>("SELECT text FROM email_outbox WHERE to_email = ? AND template = 'magic-link' ORDER BY created_at DESC LIMIT 1", email.toLowerCase());
+  const row = await first<{ text: string }>("SELECT text FROM email_outbox WHERE to_email = ? AND template IN ('magic-link','affiliate-verify','partner-invite','group-invite') ORDER BY created_at DESC LIMIT 1", email.toLowerCase());
   const m = row?.text.match(/https?:\/\/\S+\/auth\/verify\?token=[\w%-]+/);
   if (m) { const u = new URL(m[0]); link = u.pathname + u.search; }
 }

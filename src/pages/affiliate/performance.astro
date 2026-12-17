@@ -1,0 +1,160 @@
+---
+import AffiliateShell from "~/components/affiliate/AffiliateShell.astro";
+import { affiliateContext, ahref } from "~/components/affiliate/access";
+import { barChart, bucketLabel, change } from "~/components/affiliate/charts";
+import { productLabel } from "~/components/affiliate/labels";
+import { byCampaign, byProduct, funnel, instalmentCompletion, series } from "~/lib/server/partner-reports";
+import { DAY_MS } from "~/lib/engine/commission";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+
+const c = await affiliateContext(Astro);
+if (c instanceof Response) return c;
+const p = c.active;
+const RANGES = [7, 30, 90, 365];
+const days = RANGES.includes(Number(Astro.url.searchParams.get("range"))) ? Number(Astro.url.searchParams.get("range")) : 30;
+const defaultBucket = days <= 30 ? "day" : days <= 90 ? "week" : "month";
+const gq = Astro.url.searchParams.get("g");
+const bucket = (gq === "day" || gq === "week" || gq === "month") && !(gq === "day" && days > 90) ? gq : defaultBucket;
+const now = Date.now();
+const cur = { from: now - days * DAY_MS, to: now };
+const prev = { from: cur.from - days * DAY_MS, to: cur.from };
+const data = p ? await (async () => {
+  const [f, fp, ser, camps, prods, inst] = await Promise.all([funnel(p.id, cur), funnel(p.id, prev), series(p.id, cur, bucket), byCampaign(p.id, cur), byProduct(p.id, cur), instalmentCompletion(p.id)]);
+  return { f, fp, ser, camps, prods, inst };
+})() : null;
+const n = (x: number) => x.toLocaleString("en-GB");
+const money = (x: number) => fmtMoney(x);
+const moneyAxis = (x: number) => (x >= 100000 ? `£${Math.round(x / 100000)}k` : `£${Math.round(x / 100)}`);
+const funnelSteps = data ? [
+  ["Unique visitors", data.f.uniqueVisitors || data.f.clicks],
+  ["Free lesson starts", data.f.lessonStarts],
+  ["Free lesson completions", data.f.lessonCompletions],
+  ["Registrations", data.f.registrations],
+  ["Purchases", data.f.purchases],
+] as [string, number][] : [];
+const fMax = Math.max(1, ...funnelSteps.map((x) => x[1]));
+const compare = data ? [
+  ["Referral clicks", data.f.clicks, data.fp.clicks, n],
+  ["Registrations", data.f.registrations, data.fp.registrations, n],
+  ["Purchases", data.f.purchases, data.fp.purchases, n],
+  ["Revenue generated", data.f.grossPence, data.fp.grossPence, money],
+  ["Commission earned", data.f.commissionPence, data.fp.commissionPence, money],
+] as [string, number, number, (x: number) => string][] : [];
+const bucketName = { day: "Daily", week: "Weekly", month: "Monthly" }[bucket];
+---
+<AffiliateShell ctx={c} title="Performance" heading="Performance" lede="How your referrals move from first click to enrolment. Everything here is aggregated: the Academy never shows you who your referrals are.">
+  {p && data && (
+    <>
+      <div class="af-filters">
+        <nav class="af-seg" aria-label="Report period">
+          {RANGES.map((r) => <a href={ahref(c, "/affiliate/performance", { range: String(r), ...(gq ? { g: bucket } : {}) })} aria-current={r === days ? "true" : undefined}>{r === 365 ? "12 months" : `${r} days`}</a>)}
+        </nav>
+        <nav class="af-seg" aria-label="Grouping">
+          {(["day", "week", "month"] as const).filter((b) => !(b === "day" && days > 90)).map((b) => <a href={ahref(c, "/affiliate/performance", { range: String(days), g: b })} aria-current={b === bucket ? "true" : undefined}>{{ day: "Daily", week: "Weekly", month: "Monthly" }[b]}</a>)}
+        </nav>
+        <span class="small muted">{fmtShort(cur.from)} – {fmtShort(cur.to)} · compared with the previous {days} days</span>
+      </div>
+
+      <section aria-labelledby="cmp-h" class="af-first">
+        <h2 class="sr-only" id="cmp-h">This period compared with the previous period</h2>
+        <ul class="af-compare" data-testid="aff-compare">
+          {compare.map(([l, a, b, fmt]) => {
+            const ch = change(a, b);
+            return (
+              <li>
+                <span class="af-kpi-l">{l}</span>
+                <span class="af-kpi-v">{fmt(a)}</span>
+                <span class={`af-delta af-delta-${ch.dir}`}>
+                  {ch.dir !== "flat" && <span aria-hidden="true">{ch.dir === "up" ? "▲" : "▼"}</span>}
+                  {ch.pct === null ? "New this period" : ch.dir === "flat" ? "No change" : `${ch.pct > 0 ? "+" : ""}${ch.pct}%`}
+                  <span class="muted"> vs {fmt(b)}</span>
+                </span>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section class="en-section" aria-labelledby="series-h">
+        <h2 class="h3 af-h2" id="series-h">{bucketName} trend</h2>
+        <div class="af-charts">
+          <figure class="en-card af-fig">
+            <figcaption><span class="en-label">Referral clicks</span><strong>{n(data.f.clicks)}</strong></figcaption>
+            <Fragment set:html={barChart(data.ser.map((x) => x.key), data.ser.map((x) => x.clicks), { title: `${bucketName} referral clicks`, tone: "green" })} />
+          </figure>
+          <figure class="en-card af-fig">
+            <figcaption><span class="en-label">Purchases</span><strong>{n(data.f.purchases)}</strong></figcaption>
+            <Fragment set:html={barChart(data.ser.map((x) => x.key), data.ser.map((x) => x.purchases), { title: `${bucketName} referred purchases`, tone: "green" })} />
+          </figure>
+          <figure class="en-card af-fig">
+            <figcaption><span class="en-label">Commission earned</span><strong>{money(data.f.commissionPence)}</strong></figcaption>
+            <Fragment set:html={barChart(data.ser.map((x) => x.key), data.ser.map((x) => x.commissionPence), { title: `${bucketName} commission earned`, tone: "gold", format: moneyAxis })} />
+          </figure>
+        </div>
+        <details class="af-table-toggle">
+          <summary>Show the data as a table</summary>
+          <div class="table-wrap">
+            <table class="table af-table" data-testid="aff-series-table">
+              <caption class="sr-only">{bucketName} clicks, purchases, revenue and commission</caption>
+              <thead><tr><th scope="col">Period</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Commission</th></tr></thead>
+              <tbody>{data.ser.map((x) => <tr><th scope="row">{bucketLabel(x.key)}</th><td class="num">{x.clicks}</td><td class="num">{x.purchases}</td><td class="num">{money(x.grossPence)}</td><td class="num">{money(x.commissionPence)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        </details>
+      </section>
+
+      <div class="en-grid en-g-2 en-section">
+        <section class="en-card" aria-labelledby="funnel-h">
+          <h2 class="h3" id="funnel-h">Funnel</h2>
+          <ol class="af-funnel" data-testid="aff-funnel">
+            {funnelSteps.map(([l, v], i) => (
+              <li>
+                <span class="af-funnel-l">{l}</span>
+                <span class="af-funnel-bar" style={`--w:${Math.max(v ? 2 : 0, (v / fMax) * 100)}%`}><span></span></span>
+                <span class="af-funnel-v">{n(v)}{i > 0 && funnelSteps[i - 1][1] > 0 && <small>{Math.round((v / funnelSteps[i - 1][1]) * 1000) / 10}% of previous</small>}</span>
+              </li>
+            ))}
+          </ol>
+          <p class="small muted">Unique visitors are counted per day without cookies unless the visitor accepted analytics cookies. Purchases include enrolments credited through your promotional codes.</p>
+        </section>
+        <section class="en-card" aria-labelledby="money-h">
+          <h2 class="h3" id="money-h">Revenue and commission</h2>
+          <dl class="af-dl">
+            <div><dt>Revenue generated</dt><dd>{money(data.f.grossPence)}</dd></div>
+            <div><dt>Eligible net revenue (ex VAT)</dt><dd>{money(data.f.netPence)}</dd></div>
+            <div><dt>Commission earned</dt><dd>{money(data.f.commissionPence)}</dd></div>
+            <div><dt>Average commission per purchase</dt><dd>{data.f.purchases ? money(Math.round(data.f.commissionPence / data.f.purchases)) : "—"}</dd></div>
+            {data.inst && data.inst.plans > 0 && <div><dt>Instalment plans completed</dt><dd>{data.inst.completed ?? 0} of {data.inst.plans}{data.inst.inProgress ? ` · ${data.inst.inProgress} in progress` : ""}</dd></div>}
+          </dl>
+          <p class="small muted">Revenue counts payments collected in the period, including later instalments; refunded amounts are deducted.</p>
+        </section>
+      </div>
+
+      <section class="en-section" aria-labelledby="pcamp-h">
+        <h2 class="h3 af-h2" id="pcamp-h">Campaigns</h2>
+        {data.camps.length === 0 ? <p class="muted small">No campaign activity in this period.</p> : (
+          <div class="table-wrap">
+            <table class="table af-table">
+              <caption class="sr-only">Performance by campaign</caption>
+              <thead><tr><th scope="col">Campaign</th><th scope="col" class="num">Clicks</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Commission</th></tr></thead>
+              <tbody>{data.camps.map((x) => <tr><th scope="row">{x.campaign}</th><td class="num">{x.clicks}</td><td class="num">{x.lessonStarts}</td><td class="num">{x.registrations}</td><td class="num">{x.purchases}</td><td class="num">{x.conversion}%</td><td class="num">{money(x.grossPence)}</td><td class="num">{money(x.commissionPence)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
+      <section class="en-section" aria-labelledby="prod-h">
+        <h2 class="h3 af-h2" id="prod-h">Products</h2>
+        {data.prods.length === 0 ? <p class="muted small">No referred purchases in this period.</p> : (
+          <div class="table-wrap">
+            <table class="table af-table" data-testid="aff-products">
+              <caption class="sr-only">Referred purchases by product</caption>
+              <thead><tr><th scope="col">Product</th><th scope="col" class="num">Orders</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Commission</th></tr></thead>
+              <tbody>{data.prods.map((x) => <tr><th scope="row">{productLabel(x.product)}</th><td class="num">{x.orders}</td><td class="num">{money(x.grossPence)}</td><td class="num">{money(x.commissionPence)}</td></tr>)}</tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    </>
+  )}
+</AffiliateShell>

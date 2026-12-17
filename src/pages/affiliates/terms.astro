@@ -1,0 +1,244 @@
+---
+import Base from "~/layouts/Base.astro";
+import PageHead from "~/components/marketing/PageHead.astro";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney } from "~/lib/server/time";
+import "~/styles/marketing.css";
+import "~/styles/affiliates.css";
+
+const s = await getSettings();
+const a = s.affiliates;
+const cur = s.pricing.currency;
+const money = (p: number) => fmtMoney(p, cur);
+const tiers = [...a.tiers].sort((x, y) => x.minMonthlyEnrolments - y.minMonthlyEnrolments);
+const ord = (n: number) => n + (n % 10 === 1 && n % 100 !== 11 ? "st" : n % 10 === 2 && n % 100 !== 12 ? "nd" : n % 10 === 3 && n % 100 !== 13 ? "rd" : "th");
+const sections: [string, string][] = [
+  ["about", "About these terms"],
+  ["eligibility", "Eligibility and approval"],
+  ["commission", "Commission"],
+  ["eligible", "Commission eligibility"],
+  ["attribution", "Attribution"],
+  ["payouts", "Payouts"],
+  ["refunds", "Refunds, chargebacks and adjustments"],
+  ["promotion", "Promotional standards"],
+  ["disclosure", "Disclosure"],
+  ["claims", "Prohibited claims"],
+  ["prohibited", "Prohibited methods"],
+  ["recruitment", "Recruitment and career services"],
+  ["brand", "Use of the Academy's brand"],
+  ["privacy", "Privacy and data"],
+  ["tax", "Tax and status"],
+  ["ending", "Suspension and termination"],
+  ["changes", "Changes and general terms"],
+];
+---
+<Base
+  title="Affiliate programme terms (draft)"
+  description="Draft terms of the Academy of Legal Assistants affiliate programme: eligibility, commission, attribution, payouts, refunds, disclosure, prohibited claims and methods, privacy and termination."
+>
+  <PageHead
+    eyebrow="Affiliate programme"
+    title="Affiliate programme terms"
+    lede="The agreement between the Academy of Legal Assistants and each affiliate. Figures in these terms reflect the programme's current settings."
+    crumbs={[["/affiliates", "Affiliate programme"], ["", "Terms"]]}
+    motif="document"
+  >
+    <div class="af-draft" role="note" data-testid="draft-notice">
+      <div>
+        <strong>Draft — subject to legal review</strong>
+        <p>These terms are a working draft. They have not yet been reviewed by a solicitor and may change before the programme opens generally. Version {a.termsVersion}.</p>
+      </div>
+    </div>
+  </PageHead>
+
+  <div class="section-tight wrap">
+    <div class="mk-doc">
+      <nav class="mk-toc" aria-label="On this page">
+        <p>On this page</p>
+        <ol>{sections.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+      </nav>
+      <article class="mk-legal">
+        <section id="about">
+          <h2>About these terms</h2>
+          <p>These terms govern your participation in the Academy of Legal Assistants affiliate programme (“the programme”). “We”, “us” and “the Academy” mean the Academy of Legal Assistants, operated by <span class="mk-placeholder">[legal entity name, company number and registered address to be confirmed]</span>. “You” means the person or organisation accepted as an affiliate.</p>
+          <p>You accept these terms when you apply. They sit alongside the Academy's <a href="/terms">terms of use</a>, <a href="/privacy">privacy notice</a> and the <a href="/affiliates/guidelines">advertising and brand guidelines</a>, which form part of these terms. Organisations with a separate written partnership agreement are governed by that agreement where it differs.</p>
+          <p>You are an independent contractor. Nothing in these terms creates employment, partnership, agency or joint venture, and you may not make commitments on the Academy's behalf.</p>
+        </section>
+
+        <section id="eligibility">
+          <h2>Eligibility and approval</h2>
+          <ul>
+            <li>You must be at least 18 years old and able to enter into a binding contract. Organisations must be lawfully constituted and apply through an authorised representative.</li>
+            <li>You must give accurate information in your application and keep it up to date, including your website or main promotional channel and how you intend to promote the Academy.</li>
+            <li>You must confirm your email address. Low-risk applications are normally approved automatically once it is confirmed; others are reviewed by the Academy team. We may ask for further information and may decline any application, giving reasons where we reasonably can.</li>
+            <li>There is no fee to join and no minimum audience size. One affiliate account is permitted per person or organisation.</li>
+            <li>Employees of the Academy, and members of their immediate household, are not eligible.</li>
+            <li>The programme is separate from learner accounts: applying does not affect any enrolment, and an enrolment gives no entitlement to join.</li>
+            <li>Your audience and content must be suitable for a professional education brand. We may decline or end participation for content that is unlawful, misleading, hateful, sexually explicit, or that promotes gambling, unlicensed financial products or academic dishonesty.</li>
+          </ul>
+        </section>
+
+        <section id="commission">
+          <h2>Commission</h2>
+          <p>Commission is a percentage of the eligible revenue the Academy actually collects from a customer you referred. The current rates are:</p>
+          <div class="table-scroll">
+            <table>
+              <thead><tr><th scope="col">Rate</th><th scope="col">Commission</th><th scope="col">Applies when</th></tr></thead>
+              <tbody>
+                {tiers.map((t) => <tr><td>{t.name}</td><td>{t.percent}%</td><td>{t.minMonthlyEnrolments ? `You generated ${t.minMonthlyEnrolments} or more eligible enrolments in the previous 30 days` : "Standard rate for every affiliate"}</td></tr>)}
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li>The standard rate is {a.standardPercent}%. An enhanced rate applies to enrolments made while you meet its threshold, assessed on a rolling 30-day basis. We may assign an enhanced rate by written agreement. No rate exceeds {a.maxPercent}%.</li>
+            <li>“Eligible revenue” means the amount collected for an eligible product, <strong>excluding VAT</strong>{a.vatRatePercent ? ` (currently ${a.vatRatePercent}%)` : ""}, and after any discount, refund or chargeback.</li>
+            <li>Where a customer pays in instalments, commission accrues on each instalment when it is collected. Instalments that are not collected earn no commission.</li>
+            <li>{a.renewalPercent > 0 ? `Membership renewals by a customer you referred earn ${a.renewalPercent}%.` : "Membership renewals are not commissionable unless we have agreed otherwise with you in writing."} {a.membershipPercent > 0 ? `The first membership payment after an included period earns ${a.membershipPercent}%.` : "Membership and CPD subscriptions are not commissionable unless agreed in writing."}</li>
+            <li>Commission is recorded in your affiliate dashboard as <em>pending</em> when payment is collected, becomes <em>approved</em> after a holding period of {a.holdDays} days, and is then included in the next payout.</li>
+          </ul>
+        </section>
+
+        <section id="eligible">
+          <h2>Commission eligibility</h2>
+          <p>Eligible products are ALA Certification and ALA Complete (paid upfront or in instalments), bought by a new customer at the Academy's published prices, less any discount. No commission is payable on:</p>
+          <ul>
+            <li>your own purchases, or purchases by anyone acting with or for you, or by members of your own affiliate account;</li>
+            <li>purchases by a customer who had already bought the same product, or who enrolled before your referral;</li>
+            <li>orders placed through an employer, institution or partner under a separate agreement (such as licence seats or access codes), unless that agreement says otherwise;</li>
+            <li>referrals obtained through a prohibited method, in breach of these terms or the guidelines, or that we reasonably consider fraudulent;</li>
+            <li>amounts refunded, charged back or not collected.</li>
+          </ul>
+        </section>
+
+        <section id="attribution">
+          <h2>Attribution</h2>
+          <ul>
+            <li>A referral is created when a visitor follows your referral link (or a page address with your referral code), arrives through your approved co-branded page, or uses a promotional code issued to you. It remains eligible for <strong>{a.attributionDays} days</strong>.</li>
+            <li>Where more than one affiliate or partner has referred the same customer, the {a.attributionModel === "first" ? "earliest" : "last"} eligible referral within its window is credited. {a.codeTakesPrecedence ? "A promotional code issued to an affiliate and used at checkout takes precedence over any link referral." : ""}</li>
+            <li>A referral is fixed to an order when the order's first payment is collected. Later instalments of that order follow the same attribution.</li>
+            <li><strong>Consent.</strong> The Academy remembers a referral in the visitor's browser only if they accept analytics cookies. Without that consent, a referral can still be recorded if the visitor is signed in when they follow your link, creates their account in that visit, or uses a promotional code issued to you. We do not use fingerprinting or any other technique to track a visitor who has declined. Some referrals will therefore not be recorded, and no commission is payable on a referral we could not record.</li>
+            <li>Our records of clicks, referrals and orders are final, save for manifest error. If you believe a referral was missed, tell us within 60 days of the purchase.</li>
+          </ul>
+        </section>
+
+        <section id="payouts">
+          <h2>Payouts</h2>
+          <ul>
+            <li>Payout batches are prepared monthly, on or around the {ord(a.payoutDay)} of each month, for approved commission.</li>
+            <li>A payout is made once your approved balance reaches <strong>{money(a.payoutThresholdPence)}</strong>. Smaller balances carry forward to the following month.</li>
+            <li>Payment is by bank transfer to an account in your name (or your organisation's name). You must keep your payout details and any tax information we reasonably request up to date; payouts are held until they are complete.</li>
+            <li>Payments are made in pounds sterling. Any charges levied by your bank are your responsibility.</li>
+            <li>If you are registered for VAT, you must tell us; we will agree how VAT on your commission is invoiced. <span class="mk-placeholder">[Self-billing arrangements to be confirmed]</span></li>
+          </ul>
+        </section>
+
+        <section id="refunds">
+          <h2>Refunds, chargebacks and adjustments</h2>
+          <ul>
+            <li>If an order is refunded in whole or part, or a payment is charged back, the commission on that amount is reversed.</li>
+            <li>Chargebacks are treated as refunds. While a payment dispute is open, the related commission is held; if the dispute is resolved in the Academy's favour, it is released.</li>
+            <li>If the commission has not yet been paid, it is cancelled. If it has already been paid, the reversal is deducted from your next payout.</li>
+            <li>If reversals exceed your balance, the <strong>negative balance is carried forward</strong> and set against future commission. We will not ordinarily ask you to repay it, except where it arises from fraud or a breach of these terms.</li>
+            <li>We may correct errors in your balance at any time, and may withhold commission while we investigate suspected fraud or a breach.</li>
+          </ul>
+        </section>
+
+        <section id="promotion">
+          <h2>Promotional standards</h2>
+          <p>You must promote the Academy honestly, accurately and lawfully, and in line with the <a href="/affiliates/guidelines">advertising and brand guidelines</a>. In particular you must:</p>
+          <ul>
+            <li>describe ALA certification as a private professional credential awarded by the Academy, which is not a regulated qualification and does not authorise anyone to give legal advice or carry out reserved legal activities;</li>
+            <li>use only current prices and product details from the Academy's website;</li>
+            <li>comply with the law that applies to your promotion, including consumer protection law, the UK Code of Non-broadcast Advertising and Direct &amp; Promotional Marketing (the CAP Code), data protection law and the Privacy and Electronic Communications Regulations;</li>
+            <li>comply with the rules of any platform you use.</li>
+          </ul>
+        </section>
+
+        <section id="disclosure">
+          <h2>Disclosure</h2>
+          <p>Advertising rules in the UK require that marketing communications are obviously identifiable as such. The Advertising Standards Authority (ASA), which applies the CAP Code, and the Competition and Markets Authority (CMA) both expect people who earn commission from links or codes to make that clear to their audience.</p>
+          <ul>
+            <li>Every promotion that contains your referral link or code, or that you are paid or rewarded for, must clearly disclose the commercial relationship.</li>
+            <li>The disclosure must be prominent and appear <em>before</em> the audience engages with the content or clicks the link — not only in a profile, footer, or after a “see more” cut.</li>
+            <li>Use plain words such as “Ad” or “affiliate link”. Vague terms (such as “sp”, “collab” or “thanks to the Academy”) are not enough on their own.</li>
+            <li>Follow the current ASA, CAP and CMA guidance on influencer and affiliate marketing, and the equivalent rules in any other country where your audience is.</li>
+          </ul>
+        </section>
+
+        <section id="claims">
+          <h2>Prohibited claims</h2>
+          <p>You must not state or imply, in any words, images or context, that ALA certification or the Academy:</p>
+          <ul>
+            <li>guarantees employment, a job, an interview or a placement;</li>
+            <li>guarantees income, a salary level or a pay rise;</li>
+            <li>guarantees promotion or career progression;</li>
+            <li>is accredited, approved or endorsed by any external body, including the Solicitors Regulation Authority, CILEX, the Law Society, Ofqual, any government department or any university;</li>
+            <li>is regulated, or is an official or regulated qualification;</li>
+            <li>is endorsed by, or affiliated with, any institution or employer, unless the Academy has confirmed that relationship publicly;</li>
+            <li>is equivalent to a degree, the LPC, the SQE, a CILEX qualification or any regulated qualification level, or qualifies anyone as a solicitor, paralegal, chartered legal executive or barrister.</li>
+          </ul>
+          <p>You must not invent statistics, testimonials, reviews or success stories, or present your own estimate of earnings or outcomes as fact. Our systems check promotional copy and co-branded pages for these claims.</p>
+        </section>
+
+        <section id="prohibited">
+          <h2>Prohibited methods</h2>
+          <ul>
+            <li><strong>Brand bidding.</strong> Bidding on “Academy of Legal Assistants”, “ALA Certified”, the Academy's other names or domain, or close variants or misspellings, in paid search or social advertising; and using them in ad copy or display URLs.</li>
+            <li><strong>Cookie stuffing and forced clicks.</strong> Setting referral cookies or firing referral links without a deliberate click by the visitor, including through hidden frames, pop-unders, scripts, browser extensions or automatic redirects.</li>
+            <li>Coupon, voucher, cashback, reward or incentivised-traffic sites, unless we have agreed in writing.</li>
+            <li>Unsolicited email, messages or texts, purchased lists, or any marketing without the recipient's consent where the law requires it.</li>
+            <li>Misleading redirects, typo-squatting domains, or websites or social accounts that could be mistaken for the Academy's own.</li>
+            <li>Offering learners cash, refunds or other inducements to buy through your link.</li>
+            <li>Generating clicks or registrations by automated means or through any person paid to click.</li>
+          </ul>
+        </section>
+
+        <section id="recruitment">
+          <h2>Recruitment and career services</h2>
+          <p>If you provide recruitment, placement or career services, you must not make access to any work, placement, interview or opportunity conditional on buying Academy training. Training must remain an optional, independent purchase. Arrangements of this kind are reviewed individually.</p>
+        </section>
+
+        <section id="brand">
+          <h2>Use of the Academy's brand</h2>
+          <p>We grant you a limited, non-exclusive, revocable licence to use the Academy's name, emblem and the marketing resources in your dashboard solely to promote the Academy under these terms, as set out in the guidelines. You must not alter the emblem, combine it with other marks, register domains, social handles or trade marks containing the Academy's names, or use the Academy's brand in a way that suggests you are the Academy or speak for it. The licence ends when your participation ends.</p>
+        </section>
+
+        <section id="privacy">
+          <h2>Privacy and data</h2>
+          <ul>
+            <li>Affiliates <strong>never receive learners' personal data</strong>. Reports show aggregate figures only: clicks, free lessons started, accounts created, enrolments and commission. You will not be told who bought, or be given names, email addresses or other details.</li>
+            <li>We process your own personal data to assess your application, run your account, calculate and pay commission, prevent fraud and meet legal obligations, as described in our <a href="/privacy">privacy notice</a>.</li>
+            <li>If you collect personal data from your audience (for example, for your own newsletter), you are responsible for doing so lawfully. You must not pass it to us or represent that it is collected for the Academy.</li>
+          </ul>
+        </section>
+
+        <section id="tax">
+          <h2>Tax and status</h2>
+          <p>You are responsible for declaring and paying any tax due on commission you receive. We may require tax or identity information before making payments, and may report payments to tax authorities where the law requires.</p>
+        </section>
+
+        <section id="ending">
+          <h2>Suspension and termination</h2>
+          <ul>
+            <li>You may leave the programme at any time from your dashboard or by contacting us.</li>
+            <li>We may end your participation on 30 days' notice for any reason, or immediately if you breach these terms or the guidelines, act fraudulently or dishonestly, or bring the Academy into disrepute.</li>
+            <li>We may suspend your account, links and payouts while we investigate a suspected breach. We will tell you why unless the law or the investigation prevents it.</li>
+            <li>On ending, your links stop earning commission. Approved commission earned in accordance with these terms is paid once it reaches the threshold, or within 90 days if it does not, unless ending was for fraud or a serious breach, in which case unpaid commission connected with it is forfeited.</li>
+            <li>You must then stop using the Academy's brand and remove referral links and promotional material within a reasonable time.</li>
+          </ul>
+        </section>
+
+        <section id="changes">
+          <h2>Changes and general terms</h2>
+          <ul>
+            <li>We may change these terms, rates, thresholds or the products in the programme. We will give at least 30 days' notice of changes that reduce your commission; changes apply to referrals made after they take effect. Continuing in the programme after that date is acceptance.</li>
+            <li>Nothing in these terms limits liability that cannot be limited by law. Otherwise, our total liability to you under these terms in any 12-month period is limited to the commission paid or payable to you in that period, and neither party is liable for indirect or consequential loss.</li>
+            <li>You will compensate us for losses arising from your breach of these terms, including regulatory complaints about your promotions.</li>
+            <li>These terms are governed by the law of England and Wales, and the courts of England and Wales have exclusive jurisdiction. <span class="mk-placeholder">[Subject to legal review]</span></li>
+            <li>Questions about these terms: <a href="/contact">contact the Academy</a>.</li>
+          </ul>
+        </section>
+      </article>
+    </div>
+  </div>
+</Base>
