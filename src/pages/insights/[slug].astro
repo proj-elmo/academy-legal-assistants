@@ -28,7 +28,16 @@ import { motifSvg } from "~/components/insights/motif";
 const slug = String(Astro.params.slug ?? "");
 const previewParam = Astro.url.searchParams.get("preview");
 const resolved = /^[a-z0-9-]{1,90}$/.test(slug) ? await resolvePublic(slug, previewParam) : null;
-if (!resolved) return Astro.rewrite("/404");
+if (!resolved) {
+  // Articles archived as "gone" by an administrator answer 410 so search engines drop them promptly.
+  const gone = await first<{ value_json: string }>("SELECT value_json FROM ins_curation WHERE slot = 'archived_gone'");
+  const goneSlugs: string[] = gone ? (JSON.parse(gone.value_json || "{}").slugs ?? []) : [];
+  if (goneSlugs.includes(slug)) {
+    const page = await Astro.rewrite("/404");
+    return new Response(page.body, { status: 410, headers: page.headers });
+  }
+  return Astro.rewrite("/404");
+}
 if ("redirect" in resolved) return Astro.redirect(resolved.redirect, 301);
 const { article: a, preview } = resolved;
 if (preview) {

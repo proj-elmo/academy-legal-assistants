@@ -157,8 +157,8 @@ export const DEFAULT_SETTINGS: Settings = {
     reviewDays: {},
     agentPublish: "disabled",
     linkAmendments: "approval",
-    newsletterBatch: 200,
-    newsletterDailyCap: 1000,
+    newsletterBatch: 40, // sized for the Resend free tier (about 100/day); raise only with a paid plan approved by the founder
+    newsletterDailyCap: 80,
     maxClickDepth: 3,
   },
   assessment: {
