@@ -1,6 +1,6 @@
 import { PDFDocument, rgb, type PDFPage, type PDFFont } from "pdf-lib";
-import fontkit from "@pdf-lib/fontkit";
-import { GSN_BOOK_TTF, GSN_SEMIBOLD_TTF, GSN_BOOK_BADGE_WOFF2, GSN_SEMIBOLD_BADGE_WOFF2 } from "./brand-fonts";
+import { embedBrandFont } from "./pdf-font";
+import { GSN_BOOK_TTF, GSN_SEMIBOLD_TTF, GSN_BOOK_METRICS, GSN_SEMIBOLD_METRICS, GSN_BOOK_BADGE_WOFF2, GSN_SEMIBOLD_BADGE_WOFF2 } from "./brand-fonts";
 import qrcode from "qrcode-generator";
 import { first, run } from "./db";
 import { appUrl, getEnv } from "./env";
@@ -183,9 +183,8 @@ export async function certificatePdf(cert: { credential_id: string; holder_name:
   const page = pdf.addPage([841.89, 595.28]); // A4 landscape
   const W = page.getWidth(), H = page.getHeight();
   // Gill Sans Nova throughout (the brand's only typeface): Book for text, SemiBold for labels.
-  pdf.registerFontkit(fontkit);
-  const book = await pdf.embedFont(b64(GSN_BOOK_TTF), { subset: true });
-  const semi = await pdf.embedFont(b64(GSN_SEMIBOLD_TTF), { subset: true });
+  const book = embedBrandFont(pdf, b64(GSN_BOOK_TTF), GSN_BOOK_METRICS, "GillSansNova-Book");
+  const semi = embedBrandFont(pdf, b64(GSN_SEMIBOLD_TTF), GSN_SEMIBOLD_METRICS, "GillSansNova-SemiBold");
   const serif = book, serifItalic = book, sans = book, sansBold = semi;
   cert = { ...cert, holder_name: drawable(book, cert.holder_name) };
 
