@@ -71,10 +71,15 @@ export async function overlapReport(c: Candidate, limit = 8): Promise<OverlapHit
     if (c.pageId && p.id === c.pageId) continue;
     const pQueries = [p.primary_query, ...parse<string[]>(p.related_queries_json, [])].filter(Boolean) as string[];
     let query = 0;
-    for (const a of cQueries) {
-      for (const b of pQueries) query = Math.max(query, phraseSimilarity(a, b));
-      query = Math.max(query, phraseSimilarity(a, p.title) * 0.85);
-    }
+    cQueries.forEach((a, i) => {
+      pQueries.forEach((b, j) => {
+        // A phrase that reduces to a single meaningful term ("skills") is too generic to prove a clash on its own.
+        if (tokens(a).length < 2 || tokens(b).length < 2) return;
+        // Related queries are secondary signals: primary-vs-primary counts in full, anything involving a related query less.
+        query = Math.max(query, phraseSimilarity(a, b) * (i === 0 && j === 0 ? 1 : 0.8));
+      });
+      if (tokens(a).length >= 2) query = Math.max(query, phraseSimilarity(a, p.title) * (i === 0 ? 0.85 : 0.7));
+    });
     const title = phraseSimilarity(c.title, p.title);
     let body = 0;
     const doc = docs.get(p.id);
