@@ -74,7 +74,7 @@ export function normaliseConfig(input: Partial<PartnerPageConfig> & Record<strin
     offer: clean(input.offer, 300),
     products: (Array.isArray(input.products) ? input.products : DEFAULT_PAGE.products).filter((p): p is "certification" | "complete" => p === "certification" || p === "complete"),
     promoCode: input.promoCode ? clean(input.promoCode, 40).toUpperCase() : null,
-    showDemo: input.showDemo !== false && input.showDemo !== "false",
+    showDemo: input.showDemo !== false && (input.showDemo as unknown) !== "false",
     primaryCta: cta(input.primaryCta, DEFAULT_PAGE.primaryCta)!,
     secondaryCta: cta(input.secondaryCta, null),
     campaign: input.campaign ? clean(input.campaign, 40).toLowerCase().replace(/[^a-z0-9-]+/g, "-") : null,
