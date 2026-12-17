@@ -247,6 +247,7 @@ export function safeDestination(path: string | null | undefined): string {
   if (REFERRAL_DESTINATIONS.some((d) => d.path === clean)) return clean;
   if (/^\/partners\/[a-z0-9-]{2,60}$/.test(clean)) return clean;
   if (/^\/curriculum\/[a-z0-9-]{1,40}$/.test(clean)) return clean;
+  if (clean === "/insights" || /^\/insights\/[a-z0-9][a-z0-9-]{1,90}$/.test(clean)) return clean;
   return "/";
 }
 

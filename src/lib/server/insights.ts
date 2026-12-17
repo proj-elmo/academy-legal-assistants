@@ -399,8 +399,9 @@ export async function pageForPath(path: string): Promise<SeoPageRow | null> {
  * the template links the article page adds (cornerstone, related, CTA) when supplied.
  * Link types are classified against the registry.
  */
-export async function captureArticleLinks(a: ArticleRow, rendered?: RenderedArticle, templateLinks: { href: string; text: string; location: string }[] = []) {
+export async function captureArticleLinks(a: ArticleRow, rendered?: RenderedArticle, templateLinks?: { href: string; text: string; location: string }[]) {
   const r = rendered ?? renderFor(a);
+  if (!templateLinks) templateLinks = LIVE_STATUSES.includes(a.status) ? await (await import("./insights-related")).templateLinksFor(a) : [];
   const src = articlePageId(a.id);
   const me = await first<SeoPageRow>("SELECT * FROM seo_pages WHERE id = ?", src);
   const t = Date.now();

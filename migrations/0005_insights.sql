@@ -426,3 +426,29 @@ INSERT OR IGNORE INTO ins_authors (id, name, kind, role_title, bio, created_at, 
   ('editorial-team', 'Academy of Legal Assistants Editorial Team', 'team', 'Editorial team',
    'Articles written and maintained by the Academy''s editorial team. Professional education, not legal advice.',
    CAST(strftime('%s','now') AS INTEGER) * 1000, CAST(strftime('%s','now') AS INTEGER) * 1000);
+
+-- Editorial roles beyond site administrators: editors (review, approve, publish) and contributors (own drafts).
+CREATE TABLE IF NOT EXISTS ins_staff (
+  user_id TEXT PRIMARY KEY,
+  role TEXT NOT NULL,                  -- editor | contributor
+  created_by TEXT,
+  created_at INTEGER NOT NULL
+);
+
+-- Proposed amendments to existing articles (bidirectional linking, corrections). Applied only after approval
+-- unless settings.insights.linkAmendments = 'direct' and the change is a minor link insertion.
+CREATE TABLE IF NOT EXISTS ins_amendments (
+  id TEXT PRIMARY KEY,
+  article_id TEXT NOT NULL,
+  kind TEXT NOT NULL,                  -- link | text
+  find_text TEXT NOT NULL,             -- exact text in body_md to replace (must occur once)
+  replace_text TEXT NOT NULL,
+  rec_id TEXT,                         -- seo_link_recs.id when it implements a recommendation
+  reason TEXT,
+  status TEXT NOT NULL DEFAULT 'proposed', -- proposed | approved | applied | rejected | stale
+  proposed_by TEXT,
+  decided_by TEXT,
+  created_at INTEGER NOT NULL,
+  decided_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS idx_ins_amendments_article ON ins_amendments(article_id, status);
