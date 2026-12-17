@@ -41,7 +41,7 @@ if (Astro.request.method === "POST" && !st.enrolled) {
   const wantsInstalments = plan === "instalments" && instalmentsOffered(s.pricing, product);
   if (code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
   else if (b.action === "pay") {
-    if (code && !(await validateDiscount(code))) error = "That discount code is not valid. Remove it or try another.";
+    if (code && !(await validateDiscount(code, product))) error = "That discount code is not valid. Remove it or try another.";
     else if (!terms) error = "Please accept the terms to continue.";
     else if (!digital) error = "Please confirm the digital content acknowledgement to continue.";
     else if (wantsInstalments && !instalmentAck) error = "Please confirm that you understand the instalment schedule.";
@@ -56,7 +56,7 @@ if (Astro.request.method === "POST" && !st.enrolled) {
     }
   }
 }
-const discount = code ? await validateDiscount(code) : null;
+const discount = code ? await validateDiscount(code, product) : null;
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : "That discount code is not valid.") : "";
 const canInstal = instalmentsOffered(s.pricing, "complete");

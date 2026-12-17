@@ -75,6 +75,9 @@ export interface RegistrationMeta {
   years: number;
   listed: boolean;
   marketing: boolean;
+  /** Referral code and campaign carried in the URL (partner pages, referral links) — attribution without cookies. */
+  ref?: string;
+  refCampaign?: string;
 }
 
 /**
@@ -131,6 +134,9 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
   ]);
   await ensureProfile(id, name, Math.max(0, Math.min(60, Number(meta.years) || 0)), !!meta.listed);
   await audit(id, "user.register", id);
+  if (meta.ref && /^[A-Za-z0-9]{3,24}$/.test(meta.ref)) {
+    try { await (await import("./referrals")).attachReferralToUser(meta.ref, meta.refCampaign ?? null, id, "link"); } catch { /* never block registration */ }
+  }
   await track("register", { userId: id });
   await sendEmail("welcome", claimed.email, { name }, id);
   return { userId: id, redirect: claimed.redirect, created: true };

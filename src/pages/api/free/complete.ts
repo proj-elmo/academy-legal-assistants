@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { noteReferralEvent } from "~/lib/server/referrals";
 import { FreeLessonError, completeAttempt, currentAttempt, readState } from "~/lib/server/free-lesson";
 import { bad, json } from "~/lib/web/http";
 import { guardFree } from "./_guard";
@@ -12,6 +13,7 @@ export const POST: APIRoute = async (ctx) => {
   if (!row) return bad("Your session has expired. Reload the page to start again.", 409);
   try {
     const s = await completeAttempt(row, readState(row), { userId, visitor: ctx.locals.visitor });
+    await noteReferralEvent(ctx.cookies, "free_lesson_complete", userId);
     return json({ ok: true, summary: s, signedIn: !!userId });
   } catch (e) {
     if (e instanceof FreeLessonError) return bad(e.message, 409);

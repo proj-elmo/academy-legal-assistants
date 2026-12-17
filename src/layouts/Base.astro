@@ -123,6 +123,13 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
             </ul>
           </div>
           <div>
+            <h4>Work with us</h4>
+            <ul>
+              <li><a href="/affiliates">Affiliate programme</a></li>
+              <li><a href="/partnerships">Partnerships</a></li>
+            </ul>
+          </div>
+          <div>
             <h4>Help</h4>
             <ul>
               <li><a href="/faq">FAQ</a></li>
@@ -142,7 +149,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
     </footer>
   )}
   <div class="consent" role="dialog" aria-live="polite" aria-label="Cookie preferences" data-consent hidden={consent !== null}>
-    <p><strong>Cookies.</strong> We use essential cookies to keep you signed in. With your permission we also use one first-party analytics cookie to understand which pages help people. No advertising or third-party tracking. <a href="/cookies">Cookie policy</a>.</p>
+    <p><strong>Cookies.</strong> We use essential cookies to keep you signed in. With your permission we also use first-party analytics cookies to understand which pages help people and to remember which affiliate or partner referred you, so they can be credited. No advertising or third-party tracking. <a href="/cookies">Cookie policy</a>.</p>
     <div class="btn-row">
       <button class="btn btn-sm" type="button" data-consent-choice="analytics">Allow analytics</button>
       <button class="btn btn-outline btn-sm" type="button" data-consent-choice="essential">Essential only</button>
@@ -156,7 +163,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
       document.querySelectorAll("[data-consent-choice]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           var v = btn.getAttribute("data-consent-choice");
-          fetch("/api/consent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ choice: v }) }).finally(function () { c.hidden = true; });
+          fetch("/api/consent", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ choice: v, page: location.pathname + location.search }) }).finally(function () { c.hidden = true; });
         });
       });
       var o = document.querySelector("[data-consent-open]");

@@ -19,7 +19,11 @@ export type TemplateId =
   | "enquiry-confirmation" | "enquiry-reply" | "subscription-cancelled" | "admin-alert" | "support-received"
   // Commerce and conversion funnel
   | "instalment-receipt" | "instalment-failed" | "included-ending"
-  | "followup-recap" | "followup-certification" | "followup-complete" | "checkout-recovery";
+  | "followup-recap" | "followup-certification" | "followup-complete" | "checkout-recovery"
+  // Affiliate programme and institutional partnerships (transactional account messages unless noted)
+  | "affiliate-verify" | "affiliate-pending" | "affiliate-approved" | "partner-activated" | "partner-suspended" | "partner-invite"
+  | "affiliate-first-referral" | "affiliate-first-enrolment" | "commission-approved" | "partner-monthly-summary" | "payout-statement"
+  | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
@@ -333,6 +337,152 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         ].filter(Boolean),
         cta: { label: "Compare options", url: appUrl("/pricing") },
       });
+    // ---------------------------------------------------------------- affiliates and partners
+    case "affiliate-verify":
+      return L("Confirm your email to join the ALA affiliate programme", {
+        preheader: "One step left: confirm your email address.",
+        heading: "Confirm your email address",
+        paragraphs: [
+          `Hello ${e(d.name || "there")},`,
+          "Thank you for applying to the Academy of Legal Assistants affiliate programme. Confirm your email address to finish your application and open your affiliate dashboard.",
+          "Most applications are approved straight away. A few are checked by the Academy team first; if yours is, we will email you when it has been reviewed.",
+          "This link works once and expires in 48 hours.",
+        ],
+        cta: { label: "Confirm and continue", url: String(d.url) },
+        footnote: "If you did not apply, ignore this email and no account will be created.",
+      });
+    case "affiliate-pending":
+      return L("Your affiliate application is being reviewed", {
+        preheader: "We will email you when it has been reviewed.",
+        heading: "Your application is with us",
+        paragraphs: [`${e(d.name)}, your email address is confirmed and your application is now with the Academy team for a short review. We will email you as soon as a decision is made.`],
+      });
+    case "affiliate-approved":
+      return L("You are now an ALA affiliate", {
+        preheader: `Your referral code is ${d.code}.`,
+        heading: "Welcome to the affiliate programme",
+        paragraphs: [
+          `${e(d.name)}, your affiliate account is active. Your referral code is <strong>${e(d.code)}</strong>.`,
+          "From your dashboard you can create referral links to the free lesson and other pages, generate QR codes, download promotional materials and follow your referrals and commission.",
+          "Please read the advertising guidelines before you start: say clearly that you are an affiliate, and never describe ALA certification as regulated, accredited or as a route to guaranteed work.",
+        ],
+        cta: { label: "Open your affiliate dashboard", url: String(d.url) },
+      });
+    case "partner-activated":
+      return L(`Your ${d.name} partner account is active`, {
+        preheader: "Your partnership dashboard is ready.",
+        heading: "Your partner account is active",
+        paragraphs: [
+          `The ${e(d.name)} partnership account with the Academy of Legal Assistants is now active.`,
+          "Your dashboard shows referral links, campaigns, your co-branded page (once published), group enrolments where agreed, and performance and commission reports.",
+        ],
+        cta: { label: "Open the partner dashboard", url: String(d.url) },
+      });
+    case "partner-suspended":
+      return L("Your account has been suspended", {
+        preheader: "Referral tracking and commission are paused.",
+        heading: "Account suspended",
+        paragraphs: [
+          `${e(d.name)}, your affiliate or partner account with the Academy of Legal Assistants has been suspended. While it is suspended, new referrals are not tracked and commission is not approved.`,
+          ...(d.reason ? [`Reason: ${e(d.reason)}`] : []),
+          "If you think this is a mistake, reply through the contact page and the team will review it.",
+        ],
+      });
+    case "partner-invite":
+      return L(`You have been invited to the ${d.org} partner account`, {
+        preheader: "Accept the invitation to access the partnership dashboard.",
+        heading: `Join ${e(d.org)} on the Academy`,
+        paragraphs: [
+          `Hello ${e(d.name || "there")},`,
+          `You have been invited to the <strong>${e(d.org)}</strong> partnership account with the Academy of Legal Assistants, with the <strong>${e(d.role)}</strong> role.`,
+          "The link below signs you in (creating an account if you do not have one) and adds you to the team. It expires in 14 days.",
+        ],
+        cta: { label: "Accept the invitation", url: String(d.url) },
+      });
+    case "affiliate-first-referral":
+      return L("Your first referral has arrived", {
+        preheader: "Someone has followed one of your referral links.",
+        heading: "Your first referral",
+        paragraphs: [`${e(d.name)}, someone has just followed one of your referral links. You can follow what happens next — free lesson, registration and enrolment — in your dashboard.`],
+        cta: { label: "View your performance", url: String(d.url) },
+      });
+    case "affiliate-first-enrolment":
+      return L("Your first referred enrolment", {
+        preheader: "Commission has been recorded and is in its holding period.",
+        heading: "Your first referred enrolment",
+        paragraphs: [
+          `${e(d.name)}, a learner you referred has enrolled. Commission has been recorded as pending.`,
+          "Pending commission is held for the holding period (to allow for refunds and payment settlement) and is then approved automatically. Approved commission is paid monthly once you reach the payout threshold.",
+        ],
+        cta: { label: "View commission", url: String(d.url) },
+      });
+    case "commission-approved":
+      return L("Commission approved", {
+        preheader: `${d.amount} of commission has been approved.`,
+        heading: "Commission approved",
+        paragraphs: [`${e(d.name)}, ${e(d.amount)} of commission has completed its holding period and is now approved. It will be included in the next monthly payout once your approved balance reaches the payout threshold.`],
+        cta: { label: "View your balance", url: String(d.url) },
+      });
+    case "partner-monthly-summary":
+      return L(`Your referral summary for ${d.period}`, {
+        preheader: `${d.clicks} clicks, ${d.enrolments} enrolments, ${d.commission} commission.`,
+        heading: `${e(d.period)} summary`,
+        paragraphs: [
+          `${e(d.name)}, here is how your referrals performed in ${e(d.period)}.`,
+          `<strong>${e(d.clicks)}</strong> referral clicks · <strong>${e(d.lessons)}</strong> free lesson starts · <strong>${e(d.registrations)}</strong> registrations · <strong>${e(d.enrolments)}</strong> enrolments.`,
+          `Commission recorded: <strong>${e(d.commission)}</strong>. Approved balance: <strong>${e(d.approved)}</strong>.`,
+        ],
+        cta: { label: "See full reports", url: String(d.url) },
+      });
+    case "payout-statement":
+      return L(`Payout statement for ${d.period}`, {
+        preheader: `${d.amount} is being prepared for payment.`,
+        heading: "Your payout is being prepared",
+        paragraphs: [`${e(d.name)}, a payout of <strong>${e(d.amount)}</strong> for ${e(d.period)} has been approved and will be paid to the account details you provided. A statement is available in your dashboard.`],
+        cta: { label: "Download your statement", url: String(d.url) },
+      });
+    case "payout-paid":
+      return L("Your payout has been sent", {
+        preheader: `${d.amount} has been paid.`,
+        heading: "Payout sent",
+        paragraphs: [`${e(d.name)}, your payout of <strong>${e(d.amount)}</strong> for ${e(d.period)} has been sent (reference ${e(d.reference)}). Bank transfers usually arrive within one to three working days.`],
+        cta: { label: "View payment history", url: String(d.url) },
+      });
+    case "partner-resources":
+      return L("New promotional resources are available", {
+        preheader: "Fresh materials for your audience.",
+        heading: "New promotional resources",
+        paragraphs: [`${e(d.name)}, new materials have been added to your resource library: ${e(d.items)}.`],
+        cta: { label: "Open the resource library", url: String(d.url) },
+      });
+    case "partner-terms-changed":
+      return L("A change to your commercial terms", {
+        preheader: "Please review the updated terms.",
+        heading: "Your terms have changed",
+        paragraphs: [
+          `${e(d.name)}, the commercial terms of your account have been updated: ${e(d.summary)}.`,
+          `The change applies from ${e(d.effective)}. Commission already recorded is not affected.`,
+        ],
+        cta: { label: "Review your terms", url: String(d.url) },
+      });
+    case "partner-enquiry-ack":
+      return L("Thank you for your partnership enquiry", {
+        preheader: "We have received your enquiry and will be in touch.",
+        heading: "We have received your enquiry",
+        paragraphs: [
+          `Hello ${e(d.name)},`,
+          `Thank you for your interest in partnering with the Academy of Legal Assistants on behalf of ${e(d.org)}. Your enquiry has been recorded and a member of the team will reply to discuss how a partnership could work for your organisation.`,
+          "In the meantime, you are welcome to try the free interactive lesson, which shows how the Academy's learning works.",
+        ],
+        cta: { label: "Try the free lesson", url: appUrl("/first-day") },
+      });
+    case "partner-enquiry-admin":
+      return L(`New partnership enquiry: ${d.org}`, {
+        preheader: `${d.type} · ${d.size}`,
+        heading: "New partnership enquiry",
+        paragraphs: [`<strong>${e(d.org)}</strong> (${e(d.type)}, audience ${e(d.size)}, ${e(d.coverage)}).`, `Interested in: ${e(d.models)}.`, `Contact: ${e(d.contact)}, ${e(d.title)}.`],
+        cta: { label: "Review in the admin", url: String(d.url) },
+      });
     case "checkout-recovery":
       return L("Your enrolment is waiting", {
         preheader: "You started enrolling but did not finish. No payment was taken.",
@@ -423,4 +573,7 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "membership", "renewal-reminder", "payment-failed", "cpd-reminder", "cpd-renewed", "cpd-lapsed", "cpd-reinstated", "verification-expired",
   "enquiry-received", "enquiry-confirmation", "enquiry-reply", "subscription-cancelled", "admin-alert", "support-received",
   "instalment-receipt", "instalment-failed", "included-ending", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery",
+  "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
+  "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
+  "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin",
 ];

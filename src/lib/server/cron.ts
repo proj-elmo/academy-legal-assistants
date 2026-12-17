@@ -14,6 +14,7 @@ import { londonDay, addDaysToDay, weekStart, DAY_MS } from "./time";
 import { recommendations } from "./learning";
 import { funnelJobs } from "./funnel";
 import { cpdJobs } from "./cpd";
+import { partnerJobs } from "./partner-jobs";
 
 type JobResult = { job: string; ok: boolean; detail?: unknown; ms: number };
 
@@ -149,6 +150,7 @@ export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
     ["cpd", () => cpdJobs()],
     ["reminders", () => learningReminders()],
     ["funnel", funnelJobs],
+    ["partners", () => partnerJobs()],
     ["backup", backup],
     ["health", healthChecks],
   ];

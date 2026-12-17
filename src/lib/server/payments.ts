@@ -65,7 +65,7 @@ export async function validateDiscount(code: string | null | undefined, product 
     "SELECT * FROM discount_codes WHERE code = ? COLLATE NOCASE",
     code.trim(),
   );
-  if (!c || !c.active || c.product !== product) return null;
+  if (!c || !c.active || (c.product !== product && c.product !== "all")) return null;
   if (c.expires_at && c.expires_at < Date.now()) return null;
   if (c.max_redemptions !== null && c.redemptions >= c.max_redemptions) return null;
   return c;
@@ -239,7 +239,7 @@ export async function createEnrolmentCheckout(
 ): Promise<string> {
   const o = typeof opts === "string" || opts === null ? { discountCode: opts } : opts;
   const s = await getSettings();
-  const d = await validateDiscount(o.discountCode);
+  const d = await validateDiscount(o.discountCode, o.product ?? "certification");
   const q = quoteEnrolment(s.pricing, o.product ?? "certification", o.plan ?? "upfront", d);
   const attemptId = await recordCheckoutAttempt({ userId: user.id, product: q.product, plan: q.plan, amount: q.total, visitor: o.visitor });
   if (q.total === 0) {
@@ -352,6 +352,8 @@ export async function fulfilEnrolment(o: {
     ...(o.discountCode ? [["UPDATE discount_codes SET redemptions = redemptions + 1 WHERE code = ?", o.discountCode] as [string, ...unknown[]]] : []),
     ...(o.customerId ? [["UPDATE users SET stripe_customer_id = ? WHERE id = ? AND stripe_customer_id IS NULL", o.customerId, o.userId] as [string, ...unknown[]]] : []),
   ]);
+  // Affiliate/partner commission on the collected first payment (idempotent; ignores unreferred orders).
+  await (await import("./commissions")).onPaymentRecorded(o.provider, o.providerRef, { kind: "enrolment", product, plan, discountCode: o.discountCode ?? null, orderKey: `enrolment:${COURSE_ID}` });
   const u = await first<{ email: string; name: string }>("SELECT email, name FROM users WHERE id = ?", o.userId);
   await audit(o.userId, "enrolment.created", o.userId, { amount: o.amount, total, provider: o.provider, product, plan });
   if (!isSyntheticRef(o.providerRef)) await track("purchase", { userId: o.userId, props: { product, plan, amount: total, firstPayment: o.amount } });
@@ -479,6 +481,9 @@ export async function recordInstalmentPaid(o: { userId: string; amount: number; 
   );
   if (!(r.meta.changes ?? 0)) return false; // already recorded
   await run("UPDATE enrolments SET instalments_paid = MIN(instalments_total, instalments_paid + 1), updated_at = ? WHERE user_id = ? AND course_id = ?", Date.now(), o.userId, COURSE_ID);
+  // Commission accrues proportionately as each instalment is actually collected.
+  const enr = await first<{ product: string | null }>("SELECT product FROM enrolments WHERE user_id = ? AND course_id = ?", o.userId, COURSE_ID);
+  await (await import("./commissions")).onPaymentRecorded(o.provider, o.providerRef, { kind: "instalment", product: enr?.product ?? "complete", plan: "instalments", orderKey: `enrolment:${COURSE_ID}` });
   const after = (await instalmentState(o.userId))!;
   await track("instalment_paid", { userId: o.userId, props: { n: after.paid, of: after.count, amount: o.amount } });
   await audit(o.userId, "instalment.paid", o.providerRef, { n: after.paid, of: after.count, amount: o.amount });
@@ -565,10 +570,13 @@ export async function upsertSubscription(o: { userId: string; providerSubId: str
 
 export async function recordSubscriptionPayment(o: { userId: string; plan: Plan; amount: number; provider: string; providerRef: string; chargeRef?: string | null }) {
   if (o.amount <= 0) return; // trial / zero invoices are not payments
+  const prior = await first<{ n: number }>("SELECT COUNT(*) AS n FROM payments WHERE user_id = ? AND kind = 'subscription' AND status != 'failed' AND provider_ref != ?", o.userId, o.providerRef);
   await run(
     "INSERT OR IGNORE INTO payments (id, user_id, kind, plan, amount_pence, status, provider, provider_ref, charge_ref, created_at) VALUES (?, ?, 'subscription', ?, ?, 'paid', ?, ?, ?, ?)",
     newId("pay_"), o.userId, o.plan, o.amount, o.provider, o.providerRef, o.chargeRef ?? null, Date.now(),
   );
+  // Membership commission only when configured (0% by default for both first payments and renewals).
+  await (await import("./commissions")).onPaymentRecorded(o.provider, o.providerRef, { kind: (prior?.n ?? 0) > 0 ? "membership-renewal" : "membership-first", product: "membership", plan: o.plan, orderKey: `membership:${o.userId}` });
 }
 
 // ---------------------------------------------------------------- refunds
@@ -581,6 +589,7 @@ export async function applyRefund(o: { provider: string; providerRef?: string | 
   if (!p) return false;
   const full = o.full || o.refundedPence >= p.amount_pence;
   await run("UPDATE payments SET refunded_pence = ?, status = ? WHERE id = ?", o.refundedPence, full ? "refunded" : "partially_refunded", p.id);
+  await (await import("./commissions")).onPaymentRefunded(p.id);
   if (full && p.kind === "enrolment") {
     const st = await instalmentState(p.user_id);
     await run("UPDATE enrolments SET status = 'refunded', updated_at = ? WHERE user_id = ? AND course_id = ?", Date.now(), p.user_id, COURSE_ID);
@@ -800,10 +809,22 @@ export async function handleStripeEvent(event: any): Promise<"processed" | "igno
       case "charge.refunded":
         await applyRefund({ provider: "stripe", providerRef: idOf(o.payment_intent), chargeRef: o.id, refundedPence: o.amount_refunded, full: o.refunded });
         break;
-      case "charge.dispute.created":
+      case "charge.dispute.created": {
         await run("UPDATE payments SET status = 'disputed' WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
+        const disputed = await first<{ id: string }>("SELECT id FROM payments WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
+        if (disputed) await (await import("./commissions")).holdForDispute(disputed.id);
         await raiseAlert("payment-dispute", "critical", `Payment dispute opened for ${fmtMoney(o.amount)} (${o.reason}). Respond in the Stripe dashboard before the deadline.`, { charge: o.charge });
         break;
+      }
+      case "charge.dispute.closed": {
+        const pay = await first<{ id: string }>("SELECT id FROM payments WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
+        if (!pay) { result = "ignored"; break; }
+        const won = o.status === "won";
+        await run("UPDATE payments SET status = ? WHERE id = ? AND status = 'disputed'", won ? "paid" : "refunded", pay.id);
+        await (await import("./commissions")).resolveDispute(pay.id, won);
+        await audit(null, "payment.dispute_closed", pay.id, { status: o.status });
+        break;
+      }
       default:
         result = "ignored";
     }

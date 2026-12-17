@@ -5,9 +5,10 @@ import { getEnv, isPreview, isProduction, rememberOrigin } from "~/lib/server/en
 import { hmacHex, randomToken } from "~/lib/server/crypto";
 import { clientIp } from "~/lib/server/security";
 import { londonDay } from "~/lib/server/time";
+import { REF_COOKIE, recordReferral } from "~/lib/server/referrals";
 
 const STATIC = /^\/(_astro|_image|fonts|brand|favicon|robots\.txt|sitemap|og\/)/;
-const PRIVATE_PREFIXES = ["/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/mine", "/first-day/results"];
+const PRIVATE_PREFIXES = ["/affiliate", "/partner/", "/r/", "/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/mine", "/first-day/results"];
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -88,6 +89,21 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   } else {
     const salt = getEnv().ANALYTICS_SALT || "ala";
     ctx.locals.visitor = "d:" + (await hmacHex(salt + londonDay(), clientIp(ctx.request) + "|" + ua)).slice(0, 20);
+  }
+
+  // Referral arrivals on any public page (?ref=CODE&c=campaign). Counted once per page load; the
+  // referral is remembered only with analytics consent or for a signed-in account (see referrals.ts).
+  const refCode = ctx.request.method === "GET" ? url.searchParams.get("ref") : null;
+  if (refCode && !url.searchParams.has("rr") && /^[A-Za-z0-9]{3,24}$/.test(refCode) && !path.startsWith("/api/") && !path.startsWith("/r/") && !BOT_UA.test(ua)) {
+    const already = ctx.cookies.get(REF_COOKIE)?.value;
+    const seen = ctx.request.headers.get("sec-fetch-site") === "same-origin" && !!already;
+    if (!seen) {
+      try {
+        await recordReferral({ request: ctx.request, cookies: ctx.cookies, code: refCode, destination: path, campaign: url.searchParams.get("c"), consent: ctx.locals.consent, visitor: ctx.locals.visitor, userId: ctx.locals.user?.id ?? null, source: path.startsWith("/partners/") ? "partner-page" : "link" });
+      } catch (e) {
+        console.error("referral failed", e);
+      }
+    }
   }
 
   const response = await next();

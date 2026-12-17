@@ -1,4 +1,5 @@
 import type { APIRoute } from "astro";
+import { noteReferralEvent } from "~/lib/server/referrals";
 import { track } from "~/lib/server/analytics";
 import { createAttempt, currentAttempt, readState, resumeView, summary } from "~/lib/server/free-lesson";
 import { bad, json } from "~/lib/web/http";
@@ -18,5 +19,6 @@ export const POST: APIRoute = async (ctx) => {
   }
   await createAttempt(ctx.cookies, userId, ctx.locals.visitor);
   await track("free_lesson_start", { path: "/first-day", userId, visitor: ctx.locals.visitor, props: b.restart ? { restart: true } : undefined });
+  await noteReferralEvent(ctx.cookies, "free_lesson_start", userId);
   return json({ ok: true, resumed: false, state: {}, summary: null });
 };

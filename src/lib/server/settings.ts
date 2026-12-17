@@ -32,6 +32,39 @@ export interface Settings {
     /** Days after finishing the free lesson for the consented follow-up emails. */
     followUpDays: number[];
   };
+  /** Affiliate programme defaults. Organisations can override any of these in their own commercial terms. */
+  affiliates: {
+    enabled: boolean;
+    /** Standard commission, percent of eligible net revenue. */
+    standardPercent: number;
+    /** Enhanced tiers. A tier applies when the affiliate's eligible enrolments in the last 30 days reach `minMonthlyEnrolments`, or when assigned. */
+    tiers: { id: string; name: string; percent: number; minMonthlyEnrolments: number }[];
+    /** Hard ceiling for any affiliate rate (tiers and individual overrides are clamped to it). */
+    maxPercent: number;
+    attributionDays: number;
+    payoutThresholdPence: number;
+    /** Days a commission is held before it can be approved (refund rights, settlement). */
+    holdDays: number;
+    /** Day of the month on which payout batches are prepared. */
+    payoutDay: number;
+    /** Commission on membership renewals by a referred member (0 = none). */
+    renewalPercent: number;
+    /** Commission on the first membership payment after ALA Complete's included year ends. */
+    membershipPercent: number;
+    /** Prices include VAT at this rate; commission is calculated on the amount net of VAT. 0 if not VAT registered. */
+    vatRatePercent: number;
+    /** last | first: which eligible referral wins when several apply. */
+    attributionModel: "last" | "first";
+    /** A partner's promotional code used at checkout takes precedence over a link referral. */
+    codeTakesPrecedence: boolean;
+    /** Low-risk applications are approved automatically once the email address is verified. */
+    autoApproveLowRisk: boolean;
+    /** Risk score at or above which an application waits for review. */
+    reviewRiskScore: number;
+    termsVersion: string;
+    /** Discounts an affiliate may be given for their own promotional code (admin still issues each code). */
+    allowedCodePercents: number[];
+  };
   assessment: {
     modulePassPercent: number;
     moduleQuestionCount: number;
@@ -78,6 +111,29 @@ export const DEFAULT_SETTINGS: Settings = {
   pricing: { currency: "gbp", certificationPence: 14900, completePence: 17900, completeInstalments: 3, completeIncludedMonths: 12, monthlyPence: 999, annualPence: 9900 },
   cpd: { unitsRequired: 4, passPercent: 75, questionCount: 8, reminderDays: [90, 30, 7] },
   funnel: { abandonedCheckoutHours: 20, followUpDays: [1, 4, 10] },
+  affiliates: {
+    enabled: true,
+    standardPercent: 25,
+    tiers: [
+      { id: "standard", name: "Standard", percent: 25, minMonthlyEnrolments: 0 },
+      { id: "silver", name: "Enhanced", percent: 30, minMonthlyEnrolments: 10 },
+      { id: "gold", name: "Premier", percent: 35, minMonthlyEnrolments: 25 },
+    ],
+    maxPercent: 35,
+    attributionDays: 90,
+    payoutThresholdPence: 5000,
+    holdDays: 30,
+    payoutDay: 5,
+    renewalPercent: 0,
+    membershipPercent: 0,
+    vatRatePercent: 20,
+    attributionModel: "last",
+    codeTakesPrecedence: true,
+    autoApproveLowRisk: true,
+    reviewRiskScore: 40,
+    termsVersion: "2026-12-draft",
+    allowedCodePercents: [5, 10],
+  },
   assessment: {
     modulePassPercent: 70,
     moduleQuestionCount: 15,

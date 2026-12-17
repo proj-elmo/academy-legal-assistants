@@ -5,6 +5,7 @@ import { first } from "~/lib/server/db";
 import { limitByIp, safeRedirect } from "~/lib/server/security";
 import { readBody } from "~/lib/web/http";
 import { claimFreeAttempt } from "~/lib/server/free-lesson";
+import { claimReferral } from "~/lib/server/referrals";
 
 // GET shows a confirmation button so email link scanners cannot consume the token.
 const token = Astro.url.searchParams.get("token") ?? "";
@@ -18,8 +19,12 @@ if (Astro.request.method === "POST") {
   await createSession(Astro.cookies, r.userId, Astro.request.headers.get("user-agent"));
   // Attach any free-lesson attempt made anonymously in this browser to the account.
   const claimed = await claimFreeAttempt(Astro.cookies, r.userId, Astro.locals.visitor);
+  // Attach a referral held in this browser (with consent) to the account, and note the registration.
+  await claimReferral(Astro.cookies, r.userId, r.created);
   const dest = safeRedirect(r.redirect, "/dashboard");
-  return Astro.redirect(r.created && !(claimed && dest.startsWith("/first-day")) ? "/dashboard?welcome=1" : dest);
+  // Affiliate verification and partner invitations always continue to their own page.
+  const keep = /^\/(affiliate|partner)\//.test(dest) || (claimed && dest.startsWith("/first-day"));
+  return Astro.redirect(r.created && !keep ? "/dashboard?welcome=1" : dest);
 }
 ---
 <Base title="Confirm sign-in" noindex>

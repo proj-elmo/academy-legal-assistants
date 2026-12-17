@@ -21,7 +21,7 @@ if (Astro.request.method === "POST") {
   else if (!(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "We could not verify you are human. Please try again.";
   else if (!(await limitByIp(Astro.request, "register", 8, 3600)) || !(await rateLimit("reg:" + values.email, 4, 3600))) error = "Too many attempts. Please wait a while and try again.";
   else {
-    await issueMagicLink({ email: values.email, purpose: "register", redirect: next, meta: { name: values.name, years: Number(values.years) || 0, listed: values.listed, marketing: values.marketing } });
+    await issueMagicLink({ email: values.email, purpose: "register", redirect: next, meta: { name: values.name, years: Number(values.years) || 0, listed: values.listed, marketing: values.marketing, ref: Astro.url.searchParams.get("ref") ?? undefined, refCampaign: Astro.url.searchParams.get("c") ?? undefined } });
     sentTo = values.email;
   }
 }
