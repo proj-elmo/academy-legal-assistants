@@ -72,7 +72,7 @@ const fileName = (x: ResourceRow) => (x.path ?? "asset").split("/").pop()!.repla
                   <a class="af-res-page" href={x.path}><h3>{x.title}</h3><span class="arrow small">Open</span></a>
                 )}
                 {x.kind === "file" && x.media_key && (
-                  <div class="af-res-meta"><div><h3>{x.title}</h3><p class="small muted">File resource: ask the Academy team for a copy.</p></div></div>
+                  <div class="af-res-meta"><div><h3>{x.title}</h3><p class="small muted">File resource.</p></div><a class="btn btn-outline btn-sm" href={`/api/partner-resource?id=${encodeURIComponent(x.id)}`} download>Download</a></div>
                 )}
               </li>
             ))}
