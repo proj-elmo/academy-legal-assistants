@@ -1,0 +1,77 @@
+---
+/** Manage an ALA Briefing subscription with the token from any briefing email: topics, unsubscribe, resubscribe. */
+import Base from "~/layouts/Base.astro";
+import "~/styles/insights.css";
+import { byManageToken, CONSENT_TEXT, NEWSLETTER_TOPICS, resubscribe, topicsOf, unsubscribe, updatePreferences } from "~/lib/server/newsletter-public";
+import { limitByIp } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+const token = (Astro.url.searchParams.get("token") ?? "").trim();
+let row = await byManageToken(token);
+let saved = "";
+let error = "";
+if (Astro.request.method === "POST" && row) {
+  if (!(await limitByIp(Astro.request, "nl-prefs", 30, 3600))) return new Response("Too many requests", { status: 429 });
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  const action = String(b.action ?? "save");
+  if (action === "unsubscribe") { row = await unsubscribe(token, "page"); saved = "unsubscribed"; }
+  else if (action === "resubscribe") {
+    if (!(b.consent === "yes" || b.consent === "on")) error = "Tick the box to confirm you would like to receive ALA Briefing again.";
+    else { row = await resubscribe(token); saved = "resubscribed"; }
+  } else { row = await updatePreferences(token, b.topics); saved = "saved"; }
+}
+const topics = topicsOf(row);
+Astro.response.headers.set("Cache-Control", "private, no-store");
+const masked = row ? row.email.replace(/^(.{1,2})[^@]*(@.*)$/, "$1•••$2") : "";
+---
+<Base title="ALA Briefing preferences" noindex bodyClass="ins-body">
+  <section class="section-tight">
+    <div class="wrap ins-bstate">
+      <div class="form-card">
+        <p class="eyebrow">ALA Briefing</p>
+        {!row ? (
+          <>
+            <h1>This link is not valid</h1>
+            <p>The link may be incomplete. Use the link at the foot of any ALA Briefing email, or <a href="/insights/briefing#subscribe">subscribe again</a>.</p>
+          </>
+        ) : (
+          <>
+            <h1>Your briefing preferences</h1>
+            <p class="muted">For {masked} · Status: <strong data-testid="briefing-status">{row.status === "active" ? "Subscribed" : row.status === "pending" ? "Awaiting confirmation" : "Unsubscribed"}</strong></p>
+            {saved === "saved" && <div class="notice notice-ok" role="status">Your topics have been saved.</div>}
+            {saved === "unsubscribed" && <div class="notice notice-ok" role="status" data-testid="briefing-unsubscribed">You have been unsubscribed. You will not receive ALA Briefing again unless you resubscribe.</div>}
+            {saved === "resubscribed" && <div class="notice notice-ok" role="status">Welcome back: you are subscribed again.</div>}
+            {error && <div class="notice notice-bad" role="alert">{error}</div>}
+            {row.status !== "unsubscribed" ? (
+              <>
+                <form method="post">
+                  <input type="hidden" name="action" value="save" />
+                  <fieldset class="field" style="border:0;padding:0;margin:0 0 1rem">
+                    <legend style="font-weight:600;color:var(--green-900);margin-bottom:.6rem">Topics</legend>
+                    {NEWSLETTER_TOPICS.map((t) => <label class="check" style="margin-bottom:.45rem"><input type="checkbox" name="topics" value={t.id} checked={topics.includes(t.id)} /> {t.label}</label>)}
+                    <p class="hint">Choosing none is the same as choosing all.</p>
+                  </fieldset>
+                  <button class="btn" type="submit">Save topics</button>
+                </form>
+                <hr />
+                <form method="post">
+                  <input type="hidden" name="action" value="unsubscribe" />
+                  <p>Stop receiving ALA Briefing altogether.</p>
+                  <button class="btn btn-outline" type="submit" data-testid="unsubscribe-briefing">Unsubscribe</button>
+                </form>
+              </>
+            ) : row.confirmed_at ? (
+              <form method="post">
+                <input type="hidden" name="action" value="resubscribe" />
+                <label class="check" style="margin-bottom:1rem"><input type="checkbox" name="consent" value="yes" required /> {CONSENT_TEXT}</label>
+                <button class="btn" type="submit">Resubscribe</button>
+              </form>
+            ) : (
+              <p><a href="/insights/briefing#subscribe">Subscribe again</a></p>
+            )}
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

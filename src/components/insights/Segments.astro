@@ -1,0 +1,45 @@
+---
+/** Renders an article body: HTML segments as-is (already sanitised by insights-render) and embeds with their components. */
+import type { Segment } from "~/lib/server/insights-render";
+import Diagram from "~/components/learn/diagrams/Diagram.astro";
+import Exercise from "./Exercise.astro";
+import Chart from "./Chart.astro";
+import Timeline from "./Timeline.astro";
+import Process from "./Process.astro";
+import DocumentEmbed from "./DocumentEmbed.astro";
+import QA from "./QA.astro";
+import CtaBlock from "./CtaBlock.astro";
+import Figure from "./Figure.astro";
+import Newsletter from "./Newsletter.astro";
+import { ctaFor, diagramFor, exerciseFor, imageById } from "./data.server";
+import { getSettings } from "~/lib/server/settings";
+interface Props { segments: Segment[]; articleId: string; slug: string; preview?: string | null; interviewSubject?: string | null; newsletterShown?: boolean }
+const { segments, articleId, slug, preview, interviewSubject } = Astro.props;
+const settings = await getSettings();
+// Resolve embed data up front (exercises, images, diagrams).
+const data = await Promise.all(segments.map(async (s) => {
+  if (s.type !== "embed") return null;
+  if (s.kind === "exercise") return exerciseFor(s.id);
+  if (s.kind === "figure") return imageById(s.id);
+  if (s.kind === "diagram") return diagramFor(s.id);
+  if (s.kind === "cta") return ctaFor(s.id, settings);
+  return null;
+}));
+---
+{segments.map((s, i) => {
+  const uid = `emb-${i}`;
+  if (s.type === "html") return <Fragment set:html={s.html} />;
+  switch (s.kind) {
+    case "exercise": return <Exercise ex={data[i] as any} articleId={articleId} preview={preview} />;
+    case "figure": return <Figure image={data[i] as any} alt={s.alt} caption={s.caption} />;
+    case "diagram": return data[i] ? <div class="ins-embed ins-diagram"><Diagram block={data[i] as any} /></div> : null;
+    case "cta": return data[i] ? <CtaBlock cta={data[i] as any} /> : null;
+    case "newsletter": return <Newsletter source={`article:${slug}`} articleId={articleId} variant="inline" id={`briefing-${i}`} />;
+    case "chart": return <Chart data={s.data} error={s.error} uid={uid} />;
+    case "timeline": return <Timeline items={s.items} uid={uid} />;
+    case "process": return <Process steps={s.steps} uid={uid} />;
+    case "document": return <DocumentEmbed header={s.header} lines={s.lines} notes={s.notes} uid={uid} />;
+    case "qa": return <QA pairs={s.pairs} subject={interviewSubject} />;
+  }
+  return null;
+})}

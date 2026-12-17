@@ -1,0 +1,14 @@
+---
+import type { Heading } from "~/lib/server/insights-render";
+interface Props { headings: Heading[]; label?: string }
+const { headings, label = "In this article" } = Astro.props;
+const h2 = headings.filter((h) => h.depth === 2);
+---
+{h2.length >= 2 && (
+  <nav class="ins-toc" aria-labelledby="toc-h" data-toc>
+    <p class="ins-toc-h" id="toc-h">{label}</p>
+    <ol>
+      {h2.map((h) => <li><a href={`#${h.id}`} data-toc-link={h.id}>{h.text}</a></li>)}
+    </ol>
+  </nav>
+)}

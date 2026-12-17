@@ -1,0 +1,255 @@
+---
+/**
+ * ALA Insights: the publication's front page and its library.
+ * Unfiltered page 1 is the curated front page (featured composition from ins_curation, latest,
+ * editor's picks, interactive showcase, category sections, research, ALA Briefing) followed by the
+ * library. Filtered, searched or paginated URLs show the library. Filtered and searched URLs are
+ * noindex,follow with the canonical at /insights; unfiltered page 2+ is self-canonical.
+ */
+import Base from "~/layouts/Base.astro";
+import Masthead from "~/components/insights/Masthead.astro";
+import Story from "~/components/insights/Story.astro";
+import Library from "~/components/insights/Library.astro";
+import Newsletter from "~/components/insights/Newsletter.astro";
+import Exercise from "~/components/insights/Exercise.astro";
+import "~/styles/insights.css";
+import { all } from "~/lib/server/db";
+import { listPublished } from "~/lib/server/insights";
+import {
+  curatedKeys, exerciseFor, facets as getFacets, filterNames, homeLayout, hydrate, isFiltered, liveByKeys, parseLibrary, runLibrary, type Card,
+} from "~/components/insights/data.server";
+import { artHtml, kickerHtml, metaLine } from "~/components/insights/cards";
+
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const state = parseLibrary(Astro.url.searchParams);
+const filtered = isFiltered(state);
+const libraryMode = filtered || state.page > 1;
+const [facets, names, lib] = await Promise.all([getFacets(), filterNames(), runLibrary(state)]);
+if (state.page > 1 && state.page > lib.pages) return Astro.rewrite("/404");
+const empty = facets.total === 0;
+
+// ----- Front page -----
+let layout: "magazine" | "lead-grid" = "magazine";
+let lead: Card | null = null;
+let secondary: Card[] = [];
+let latest: Card[] = [];
+let picks: Card[] = [];
+let sections: { id: string; name: string; description: string | null; cards: Card[] }[] = [];
+let interactive: Card[] = [];
+let showcase: { card: Card; ex: Awaited<ReturnType<typeof exerciseFor>> } | null = null;
+let research: Card[] = [];
+if (!libraryMode && !empty) {
+  layout = await homeLayout();
+  const newest = await hydrate((await listPublished({ sort: "newest", perPage: 16 })).items);
+  const featured = await hydrate(await liveByKeys(await curatedKeys("featured")));
+  const used = new Set<string>();
+  const take = (list: Card[], n: number) => { const out: Card[] = []; for (const c of list) { if (out.length >= n) break; if (!used.has(c.id)) { out.push(c); used.add(c.id); } } return out; };
+  const top = take([...featured, ...newest], 4);
+  lead = top[0] ?? null;
+  secondary = top.slice(1);
+  // Editor's picks are an explicit selection: shown even when also featured (except the lead story).
+  picks = (await hydrate(await liveByKeys(await curatedKeys("editors_picks")))).filter((c) => c.id !== lead?.id).slice(0, 4);
+  picks.forEach((c) => used.add(c.id));
+  latest = take(newest, 6);
+  // Interactive learning: interactive-format articles and articles with exercises.
+  const ints = await all<{ id: string; slug: string; title: string; dek: string | null; format: string; category_id: string | null; series_id: string | null; featured_image_id: string | null; reading_minutes: number | null; published_at: number | null; substantive_update_at: number | null; body_md: string }>(
+    `SELECT id, slug, title, dek, format, category_id, series_id, featured_image_id, reading_minutes, published_at, substantive_update_at, body_md FROM ins_articles
+      WHERE status IN ('published','update-required') AND (format = 'interactive' OR body_md LIKE '%{{exercise:%') ORDER BY (format = 'interactive') DESC, published_at DESC LIMIT 5`);
+  interactive = await hydrate(ints);
+  for (const row of ints) {
+    const m = /\{\{\s*exercise:([A-Za-z0-9_-]+)\s*\}\}/.exec(row.body_md);
+    const ex = m ? await exerciseFor(m[1]) : null;
+    if (ex) { showcase = { card: interactive.find((c) => c.id === row.id)!, ex }; break; }
+  }
+  for (const cat of facets.categories.filter((c) => c.count > 0)) {
+    const cards = (await hydrate((await listPublished({ category: cat.id, perPage: 6 })).items)).filter((c) => !used.has(c.id)).slice(0, 4);
+    if (cards.length) { cards.forEach((c) => used.add(c.id)); sections.push({ id: cat.id, name: cat.name, description: cat.description, cards }); }
+  }
+  research = await hydrate((await listPublished({ format: "research", perPage: 3 })).items);
+}
+
+const canonical = filtered ? `${site}/insights` : state.page > 1 ? `${site}/insights?page=${state.page}` : `${site}/insights`;
+const robots = filtered ? "noindex,follow" : undefined;
+const title = libraryMode ? (filtered ? "Search the ALA Insights library" : `ALA Insights library, page ${state.page}`) : "ALA Insights — perspectives and practical knowledge for legal support professionals";
+const description = "ALA Insights from the Academy of Legal Assistants: career guides, practical legal skills, legal technology, professional development and analysis for legal assistants in England and Wales.";
+const jsonld = libraryMode ? undefined : {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: "ALA Insights",
+  url: `${site}/insights`,
+  description,
+  inLanguage: "en-GB",
+  isPartOf: { "@type": "WebSite", name: "Academy of Legal Assistants", url: site + "/" },
+  publisher: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+  ...(latest.length || lead ? { mainEntity: { "@type": "ItemList", itemListElement: [lead, ...secondary, ...latest].filter(Boolean).slice(0, 10).map((c, i) => ({ "@type": "ListItem", position: i + 1, url: `${site}${c!.url}`, name: c!.title })) } } : {}),
+};
+const mag = layout === "magazine";
+---
+<Base title={title} description={description} canonical={canonical} robots={robots} jsonld={jsonld} bodyClass="ins-body ins-home">
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title="ALA Insights" href="/insights/rss.xml" />
+    {state.page > 1 && <link rel="prev" href={state.page === 2 ? `${site}/insights` : `${site}/insights?page=${state.page - 1}`} />}
+  </Fragment>
+
+  <Masthead compact={libraryMode} categories={facets.categories} current={state.category} h1={!libraryMode} />
+
+  {!libraryMode && empty && (
+    <section class="ins-firstissue" aria-labelledby="fi-h">
+      <div class="wrap">
+        <div class="ins-fi-grid">
+          <div>
+            <p class="ins-sec-kicker">First issues in preparation</p>
+            <h2 id="fi-h">A publication for the people who keep legal work moving.</h2>
+            <p class="ins-fi-lede">ALA Insights will publish career guides, practical skills explainers, legal technology guides, interactive exercises and analysis for legal assistants, legal secretaries and paralegals in England and Wales — written and maintained by the Academy's editorial team.</p>
+            <div class="btn-row mt-2">
+              <a class="btn btn-gold btn-lg" href="/first-day"><span class="arrow">Try the free lesson — no sign-up</span></a>
+              <a class="btn btn-outline btn-lg" href="#briefing">Get ALA Briefing</a>
+            </div>
+            <p class="ins-fi-note"><a href="/first-day">Your First Day at a Law Firm</a>: an interactive, 12-minute lesson set in a fictional firm, with a personal competency report at the end.</p>
+          </div>
+          <div class="ins-fi-cover" aria-hidden="true" set:html={artHtml({ slug: "first-issues-in-preparation", category: "careers", image: null }, "square")} />
+        </div>
+        <div class="ins-coverage">
+          <h3 class="ins-coverage-h">What we will cover</h3>
+          <ol class="ins-coverage-list">
+            {facets.categories.map((c, i) => (
+              <li><span class="ins-cov-n">{String(i + 1).padStart(2, "0")}</span><div><p class="ins-cov-t">{c.name}</p>{c.description && <p class="ins-cov-d">{c.description}</p>}</div></li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {!libraryMode && lead && (
+    <section class={`ins-front ins-front-${layout}`} aria-labelledby="front-h">
+      <h2 id="front-h" class="sr-only">Featured</h2>
+      <div class="wrap">
+        {mag ? (
+          <div class="ins-mag">
+            <article class="ins-lead" data-article={lead.id}>
+              <a class="ins-lead-art ins-art" href={lead.url} tabindex="-1" aria-hidden="true" set:html={artHtml(lead, "wide", true)} />
+              <div class="ins-lead-body">
+                <Fragment set:html={kickerHtml(lead)} />
+                <h3 class="ins-lead-title"><a href={lead.url}>{lead.title}</a></h3>
+                {lead.dek && <p class="ins-lead-dek">{lead.dek}</p>}
+                <p class="ins-meta" set:html={metaLine(lead)} />
+              </div>
+            </article>
+            {secondary.length > 0 && (
+              <div class="ins-mag-side">
+                {secondary.map((c, i) => <Story card={c} size={i === 0 ? "md" : "text"} level={3} />)}
+              </div>
+            )}
+          </div>
+        ) : (
+          <div class="ins-lg">
+            <article class="ins-lead ins-lead-wide" data-article={lead.id}>
+              <div class="ins-lead-body">
+                <Fragment set:html={kickerHtml(lead)} />
+                <h3 class="ins-lead-title"><a href={lead.url}>{lead.title}</a></h3>
+                {lead.dek && <p class="ins-lead-dek">{lead.dek}</p>}
+                <p class="ins-meta" set:html={metaLine(lead)} />
+                <a class="btn btn-outline mt-1" href={lead.url}><span class="arrow">Read the article</span></a>
+              </div>
+              <a class="ins-lead-art ins-art" href={lead.url} tabindex="-1" aria-hidden="true" set:html={artHtml(lead, "wide", true)} />
+            </article>
+            {secondary.length > 0 && <div class="ins-lg-row">{secondary.map((c) => <Story card={c} size="sm" level={3} />)}</div>}
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {!libraryMode && (latest.length > 0 || picks.length > 0) && (
+    <section class="ins-latest-wrap" aria-label="Latest and editor's picks">
+      <div class="wrap ins-split">
+        {latest.length > 0 && (
+          <div class="ins-latest">
+            <div class="ins-sec-head"><h2 id="latest-h">Latest</h2><a class="ins-more" href="/insights?sort=newest#library"><span class="arrow">All articles</span></a></div>
+            <ol class="ins-latest-list">
+              {latest.map((c) => (
+                <li>
+                  <time class="ins-latest-date" datetime={c.publishedAt ? new Date(c.publishedAt).toISOString() : undefined}>{c.publishedAt ? new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "short", timeZone: "Europe/London" }).format(new Date(c.publishedAt)) : ""}</time>
+                  <Story card={c} size="text" level={3} />
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+        {picks.length > 0 && (
+          <aside class="ins-picks" aria-labelledby="picks-h">
+            <p class="ins-sec-kicker">Selected by the editors</p>
+            <h2 id="picks-h">Editor's picks</h2>
+            <ol>{picks.map((c, i) => <li><span class="ins-pick-n" aria-hidden="true">{i + 1}</span><Story card={c} size="text" level={3} dek={false} /></li>)}</ol>
+          </aside>
+        )}
+      </div>
+    </section>
+  )}
+
+  {!libraryMode && (showcase || interactive.length > 0) && (
+    <section class="ins-showcase" aria-labelledby="show-h">
+      <div class="wrap ins-show-grid">
+        <div class="ins-show-intro">
+          <p class="ins-sec-kicker">Interactive learning</p>
+          <h2 id="show-h">Don't just read about the work. Try it.</h2>
+          <p>Some Insights articles include short exercises drawn from the Academy's way of teaching: a judgement call, a document to check, a process to put in order. Your answer is marked as soon as you submit it, with an explanation.</p>
+          {interactive.length > 0 && (
+            <ul class="ins-show-list">{interactive.slice(0, 4).map((c) => <li><a href={c.url}>{c.title}</a>{c.readingMinutes && <span> · {c.readingMinutes} min</span>}</li>)}</ul>
+          )}
+          <p class="ins-show-next">Want the full experience? <a href="/first-day">Your First Day at a Law Firm</a> is a free, 12-minute interactive lesson set in a fictional firm — no sign-up needed.</p>
+          <a class="btn btn-gold" href="/first-day"><span class="arrow">Try the free lesson</span></a>
+        </div>
+        {showcase && (
+          <div class="ins-show-ex">
+            <Exercise ex={showcase.ex} articleId={showcase.card.id} variant="showcase" />
+            <p class="ins-show-from">From <a href={showcase.card.url}>{showcase.card.title}</a></p>
+          </div>
+        )}
+      </div>
+    </section>
+  )}
+
+  {!libraryMode && sections.map((s, i) => (
+    <section class={`ins-cat${i % 2 ? " ins-cat-alt" : ""}`} aria-labelledby={`cat-${s.id}`}>
+      <div class="wrap">
+        <div class="ins-sec-head ins-cat-head">
+          <div><h2 id={`cat-${s.id}`}>{s.name}</h2>{s.description && <p class="ins-cat-desc">{s.description}</p>}</div>
+          <a class="ins-more" href={`/insights?category=${s.id}#library`}><span class="arrow">More in {s.name}</span></a>
+        </div>
+        {i % 2 === 0 ? (
+          <div class={`ins-cat-a${s.cards.length === 1 ? " is-single" : ""}`}>
+            <Story card={s.cards[0]} size="md" level={3} />
+            {s.cards.length > 1 && <div class="ins-cat-list">{s.cards.slice(1).map((c) => <Story card={c} size="sm" level={3} />)}</div>}
+          </div>
+        ) : (
+          <div class="ins-cat-cols">{s.cards.map((c) => <Story card={c} size="text" level={3} />)}</div>
+        )}
+      </div>
+    </section>
+  ))}
+
+  {!libraryMode && research.length > 0 && (
+    <section class="ins-research" aria-labelledby="res-h">
+      <div class="wrap">
+        <div class="ins-sec-head"><div><p class="ins-sec-kicker">Original research</p><h2 id="res-h">Research and reports</h2></div><a class="ins-more" href="/insights?format=research#library"><span class="arrow">All research</span></a></div>
+        <div class={`ins-research-list${research.length === 1 ? " is-single" : ""}`}>{research.map((c) => <Story card={c} size="md" level={3} />)}</div>
+      </div>
+    </section>
+  )}
+
+  {!libraryMode && (
+    <div class="wrap ins-home-briefing"><Newsletter source="insights-home" variant="band" /></div>
+  )}
+
+  {!empty || libraryMode ? (
+    <Library state={state} cards={lib.cards} total={lib.total} pages={lib.pages} effectiveSort={lib.effectiveSort} popularOk={lib.popularOk} names={names} facets={facets} headingLevel={libraryMode ? 1 : 2} />
+  ) : null}
+
+  {libraryMode && <div class="wrap ins-home-briefing"><Newsletter source="insights-library" variant="band" /></div>}
+
+  <script>
+    import "~/scripts/insights-home";
+  </script>
+</Base>

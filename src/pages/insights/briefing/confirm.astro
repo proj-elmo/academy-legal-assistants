@@ -1,0 +1,53 @@
+---
+/** Confirm an ALA Briefing subscription. GET shows a button (mail scanners must not confirm on their own); POST confirms. */
+import Base from "~/layouts/Base.astro";
+import "~/styles/insights.css";
+import { confirmSubscription, pendingByToken } from "~/lib/server/newsletter-public";
+import { limitByIp } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+const token = (Astro.url.searchParams.get("token") ?? "").trim();
+let state: "ask" | "done" | "invalid" = "invalid";
+let manage = "";
+if (Astro.request.method === "POST") {
+  if (!(await limitByIp(Astro.request, "nl-confirm", 30, 3600))) return new Response("Too many requests", { status: 429 });
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  const row = await confirmSubscription(String(b.token ?? token));
+  if (row) { state = "done"; manage = row.unsubscribe_token; }
+} else {
+  const row = await pendingByToken(token);
+  state = row ? "ask" : "invalid";
+}
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+<Base title="Confirm your ALA Briefing subscription" noindex bodyClass="ins-body">
+  <section class="section-tight">
+    <div class="wrap ins-bstate">
+      <div class="form-card">
+        <p class="eyebrow">ALA Briefing</p>
+        {state === "done" ? (
+          <>
+            <h1 data-testid="briefing-confirmed">You are subscribed</h1>
+            <p>Thank you. ALA Briefing will arrive periodically, when there is something worth sending. Every email has a link to change your topics or unsubscribe.</p>
+            <div class="btn-row mt-1">
+              <a class="btn" href="/insights"><span class="arrow">Read ALA Insights</span></a>
+              <a class="btn btn-outline" href={`/insights/briefing/preferences?token=${encodeURIComponent(manage)}`} data-testid="manage-link">Choose topics</a>
+            </div>
+          </>
+        ) : state === "ask" ? (
+          <form method="post">
+            <h1>Confirm your subscription</h1>
+            <p>Confirm that you would like to receive ALA Briefing, the editorial newsletter of the Academy of Legal Assistants.</p>
+            <input type="hidden" name="token" value={token} />
+            <button class="btn" type="submit" data-testid="confirm-briefing">Confirm my subscription</button>
+          </form>
+        ) : (
+          <>
+            <h1>This link is not valid</h1>
+            <p>The confirmation link may be incomplete, already used or more than 7 days old. You can <a href="/insights/briefing#subscribe">subscribe again</a>; if you are already subscribed, nothing changes.</p>
+          </>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

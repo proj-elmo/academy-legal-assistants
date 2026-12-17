@@ -1,0 +1,22 @@
+---
+import type { AuthorRow } from "~/lib/server/insights";
+import { parse } from "~/lib/server/insights";
+interface Props { authors: AuthorRow[]; reviewers?: AuthorRow[] }
+const { authors, reviewers = [] } = Astro.props;
+const mono = (n: string) => n.split(/\s+/).filter((w) => /^[A-Z]/.test(w)).map((w) => w[0]).slice(0, 2).join("");
+const safeLinks = (a: AuthorRow) => parse<{ label: string; url: string }[]>(a.links_json, []).filter((l) => /^https:\/\//.test(l.url ?? "")).slice(0, 3);
+---
+<section class="ins-authors" aria-label="About the authors">
+  {authors.map((a) => (
+    <div class="ins-author">
+      <span class="ins-author-mark" aria-hidden="true">{a.kind === "team" ? "ALA" : mono(a.name)}</span>
+      <div>
+        <p class="ins-author-name">{a.name}{a.role_title && <span class="ins-author-role">{a.role_title}</span>}</p>
+        {a.bio && <p class="ins-author-bio">{a.bio}</p>}
+        {parse<string[]>(a.expertise_json, []).length > 0 && <p class="ins-author-exp">Writes on: {parse<string[]>(a.expertise_json, []).join(", ")}</p>}
+        {safeLinks(a).length > 0 && <p class="ins-author-links">{safeLinks(a).map((l) => <a href={l.url} rel="noopener noreferrer" target="_blank">{l.label}<span class="sr-only"> (opens in a new tab)</span></a>)}</p>}
+      </div>
+    </div>
+  ))}
+  {reviewers.length > 0 && <p class="ins-reviewed">Reviewed by {reviewers.map((r) => r.name + (r.role_title ? `, ${r.role_title}` : "")).join("; ")}.</p>}
+</section>

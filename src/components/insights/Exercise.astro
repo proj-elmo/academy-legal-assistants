@@ -1,0 +1,90 @@
+---
+/**
+ * An interactive exercise. Only the public form of the exercise is in the page (no answers,
+ * feedback or explanations); responses are marked by /api/insights/exercise.
+ */
+import type { PublicExercise } from "~/lib/engine/exercise";
+import { inlineMd } from "~/lib/server/insights-render";
+interface Props { ex: PublicExercise | null; articleId?: string; preview?: string | null; variant?: "article" | "showcase" }
+const { ex, articleId, preview, variant = "article" } = Astro.props;
+const KIND: Record<string, string> = { choice: "Judgement call", multi: "Select all that apply", sequence: "Put in order", sort: "Sort it out", "doc-review": "Document review" };
+const uid = ex ? `ex-${ex.id}` : "";
+---
+{ex && (
+  <section class={`ins-embed ins-exercise ins-exercise-${variant}`} aria-labelledby={`${uid}-t`} data-exercise={ex.id} data-kind={ex.kind} data-article={articleId} data-preview={preview ?? undefined} data-pick={"pick" in ex ? ex.pick : undefined}>
+    <header class="ex-head">
+      <p class="ins-embed-kicker">Practise this · {KIND[ex.kind]}</p>
+      <h3 class="ex-title" id={`${uid}-t`}>{ex.title ?? "Try it"}</h3>
+    </header>
+    {ex.context && <div class="ex-context" set:html={inlineMd(ex.context)} />}
+    <p class="ex-prompt" id={`${uid}-p`} set:html={inlineMd(ex.prompt)} />
+    <form class="ex-form" data-ex-form aria-describedby={`${uid}-p`}>
+      {(ex.kind === "choice" || ex.kind === "multi") && (
+        <fieldset class="ex-options">
+          <legend class="sr-only">{ex.kind === "multi" ? `Choose ${ex.pick ?? "all that apply"}` : "Choose one"}</legend>
+          {ex.kind === "multi" && ex.pick && <p class="ex-hint">Select {ex.pick}.</p>}
+          {ex.options.map((o, i) => (
+            <label class="ex-opt" data-opt={o.id}>
+              <input type={ex.kind === "choice" ? "radio" : "checkbox"} name={`${uid}-o`} value={o.id} />
+              <span class="ex-opt-letter" aria-hidden="true">{String.fromCharCode(65 + i)}</span>
+              <span class="ex-opt-text" set:html={inlineMd(o.text)} />
+              <span class="ex-opt-note" data-note hidden />
+            </label>
+          ))}
+        </fieldset>
+      )}
+      {ex.kind === "sequence" && (
+        <div>
+          <p class="ex-hint" id={`${uid}-h`}>Use the buttons to move each step up or down, then check your order.</p>
+          <ol class="ex-seq" data-seq aria-describedby={`${uid}-h`}>
+            {ex.items.map((it) => (
+              <li class="ex-seq-item" data-id={it.id}>
+                <span class="ex-seq-text" set:html={inlineMd(it.text)} />
+                <span class="ex-seq-btns">
+                  <button type="button" class="ex-move" data-move="-1" aria-label="Move up">↑</button>
+                  <button type="button" class="ex-move" data-move="1" aria-label="Move down">↓</button>
+                </span>
+                <span class="ex-opt-note" data-note hidden />
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+      {ex.kind === "sort" && (
+        <div class="ex-sort">
+          {ex.items.map((it) => (
+            <div class="ex-sort-item" data-id={it.id}>
+              <label for={`${uid}-s-${it.id}`} set:html={inlineMd(it.text)} />
+              <select id={`${uid}-s-${it.id}`} name={it.id}>
+                <option value="">Choose…</option>
+                {ex.buckets.map((b) => <option value={b.id}>{b.text}</option>)}
+              </select>
+              <span class="ex-opt-note" data-note hidden />
+            </div>
+          ))}
+        </div>
+      )}
+      {ex.kind === "doc-review" && (
+        <fieldset class="ex-doc">
+          <legend class="sr-only">Select the {ex.pick} {ex.pick === 1 ? "line that contains" : "lines that contain"} a problem.</legend>
+          <div class="doc-sheet ex-doc-sheet">
+            {(ex.document.title || ex.document.meta) && <div class="doc-header">{ex.document.title && <p><strong>{ex.document.title}</strong></p>}{ex.document.meta && <p>{ex.document.meta}</p>}</div>}
+            {ex.document.lines.map((l) => (
+              <label class="ex-line" data-opt={l.id}>
+                <input type="checkbox" value={l.id} name={`${uid}-l`} />
+                <span class="ex-line-text">{l.text}</span>
+                <span class="ex-opt-note" data-note hidden />
+              </label>
+            ))}
+          </div>
+        </fieldset>
+      )}
+      <div class="ex-actions">
+        <button type="submit" class="btn" data-ex-submit>Check my answer</button>
+        <button type="button" class="btn btn-outline" data-ex-reset hidden>Try again</button>
+      </div>
+      <div class="ex-result" data-ex-result role="status" aria-live="polite" tabindex="-1"></div>
+    </form>
+    <noscript><p class="ex-hint">This exercise needs JavaScript to check your answer.</p></noscript>
+  </section>
+)}

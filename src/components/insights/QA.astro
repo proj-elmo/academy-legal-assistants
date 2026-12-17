@@ -1,0 +1,15 @@
+---
+/** Interview questions and answers in a distinct editorial layout. */
+import { inlineMd } from "~/lib/server/insights-render";
+interface Props { pairs: { q: string; a: string }[]; subject?: string | null }
+const { pairs, subject } = Astro.props;
+const initials = (s?: string | null) => (s ?? "").split(/\s+/).filter(Boolean).map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "A";
+---
+<div class="ins-qa">
+  {pairs.map((p) => (
+    <div class="qa-pair">
+      <p class="qa-q"><span class="qa-who" aria-hidden="true">ALA</span><span class="sr-only">Question: </span><span set:html={inlineMd(p.q)} /></p>
+      <div class="qa-a"><span class="qa-who qa-who-a" aria-hidden="true">{initials(subject)}</span><span class="sr-only">Answer{subject ? ` (${subject})` : ""}: </span><div>{p.a.split(/\n{2,}/).map((para) => <p set:html={inlineMd(para)} />)}</div></div>
+    </div>
+  ))}
+</div>

@@ -1,0 +1,14 @@
+---
+/** Share links: plain URLs only (no third-party scripts). */
+interface Props { url: string; title: string; position?: string }
+const { url, title, position = "top" } = Astro.props;
+const li = `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`;
+const mail = `mailto:?subject=${encodeURIComponent(title)}&body=${encodeURIComponent(`${title}\n\n${url}`)}`;
+---
+<div class="ins-share" data-share={position}>
+  <span class="ins-share-l">Share</span>
+  <button type="button" class="ins-share-btn" data-copy-link={url}><span data-copy-label>Copy link</span></button>
+  <a class="ins-share-btn" href={li} rel="noopener noreferrer" target="_blank">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a>
+  <a class="ins-share-btn" href={mail}>Email</a>
+  <span class="sr-only" role="status" aria-live="polite" data-copy-status></span>
+</div>

@@ -25,7 +25,11 @@ export type TemplateId =
   | "affiliate-first-referral" | "affiliate-first-enrolment" | "commission-approved" | "partner-monthly-summary" | "payout-statement"
   | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin"
   // Group enrolments: a learner invited to a seat in an organisation's licence pool
-  | "group-invite";
+  | "group-invite"
+  // ALA Briefing: double opt-in confirmation (transactional: it is the reply to a sign-up request)
+  | "newsletter-confirm"
+  // ALA Briefing editions (sent only to confirmed subscribers, always with one-click unsubscribe)
+  | "newsletter-campaign";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
@@ -485,6 +489,28 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [`<strong>${e(d.org)}</strong> (${e(d.type)}, audience ${e(d.size)}, ${e(d.coverage)}).`, `Interested in: ${e(d.models)}.`, `Contact: ${e(d.contact)}, ${e(d.title)}.`],
         cta: { label: "Review in the admin", url: String(d.url) },
       });
+    case "newsletter-confirm":
+      return L("Confirm your ALA Briefing subscription", {
+        preheader: "One click to confirm: nothing is sent until you do.",
+        heading: "Confirm your subscription",
+        paragraphs: [
+          "Thank you for signing up to ALA Briefing, the editorial newsletter of the Academy of Legal Assistants.",
+          "Please confirm that you would like to receive it. Until you do, we will not send you the briefing.",
+          "This link expires in 7 days.",
+        ],
+        cta: { label: "Confirm my subscription", url: String(d.url) },
+        footnote: `If you did not sign up, ignore this email and you will not be subscribed. You can <a href="${e(d.manage)}" style="color:${C.muted}">manage or cancel</a> at any time.`,
+      });
+    case "newsletter-campaign": {
+      // body_html is built by newsletter.ts from escaped text and inline-safe Markdown; paragraphs are separated by blank lines.
+      const r = layout({
+        preheader: String(d.preheader || "ALA Briefing from the Academy of Legal Assistants."),
+        heading: String(d.subject || "ALA Briefing"),
+        paragraphs: String(d.body_html || "").split("\n\n").filter(Boolean),
+        footnote: `You are receiving ALA Briefing because you subscribed and confirmed your address. <a href="${e(d.unsubscribe)}" style="color:${C.muted}">Unsubscribe in one click</a>.`,
+      });
+      return { subject: String(d.subject || "ALA Briefing"), ...r };
+    }
     case "group-invite":
       return L(`${d.org} has arranged a place for you with the Academy of Legal Assistants`, {
         preheader: `Claim your ${d.product} place, arranged by ${d.org}.`,
@@ -511,10 +537,11 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
   }
 }
 
-export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: string | null): Promise<{ status: string }> {
+export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: string | null, opts?: { unsubscribeUrl?: string }): Promise<{ status: string }> {
   const envv = getEnv();
   const settings = await getSettings();
-  let unsubscribeUrl: string | undefined;
+  // Callers with their own unsubscribe mechanism (ALA Briefing) pass it here; it also sets the List-Unsubscribe headers.
+  let unsubscribeUrl: string | undefined = opts?.unsubscribeUrl;
   if (CONSENTED.includes(t)) {
     // Never send promotional follow-ups without recorded marketing consent.
     const u = userId ? await first<{ marketing_opt_in: number; status: string; unsubscribe_token: string | null }>("SELECT marketing_opt_in, status, unsubscribe_token FROM users WHERE id = ?", userId) : null;
@@ -591,4 +618,5 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
   "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "group-invite",
+  "newsletter-confirm", "newsletter-campaign",
 ];

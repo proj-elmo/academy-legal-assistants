@@ -1,0 +1,32 @@
+---
+/** The ALA Insights masthead: publication name, positioning line, dateline and section navigation. */
+import type { CategoryRow } from "~/lib/server/insights";
+interface Props { compact?: boolean; categories?: (Pick<CategoryRow, "id" | "name"> & { count?: number })[]; current?: string; h1?: boolean }
+const { compact = false, categories = [], current = "", h1 = true } = Astro.props;
+const now = new Date();
+const weekday = new Intl.DateTimeFormat("en-GB", { weekday: "long", timeZone: "Europe/London" }).format(now);
+const today = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" }).format(now);
+const Tag = h1 ? "h1" : "p";
+const withContent = categories.filter((c) => c.count === undefined || c.count > 0);
+---
+<header class={`ins-masthead${compact ? " is-compact" : ""}`}>
+  <div class="wrap">
+    <div class="ins-dateline">
+      <span><span class="ins-weekday">{weekday}, </span>{today}</span>
+      <span class="ins-dateline-mid">Academy of Legal Assistants</span>
+      <span><a href="/insights/briefing">ALA Briefing</a><span class="ins-dot" aria-hidden="true">·</span><a href="/insights/rss.xml">RSS</a></span>
+    </div>
+    <div class="ins-masthead-main">
+      <Tag class="ins-title"><a href="/insights"><span class="ins-title-ala">ALA</span> Insights</a></Tag>
+      {!compact && <p class="ins-positioning">Perspectives, practical knowledge and professional development for the people who keep legal work moving in England and Wales.</p>}
+    </div>
+    {withContent.length > 0 && (
+      <nav class="ins-sections" aria-label="Insights sections">
+        <ul>
+          <li><a href="/insights" aria-current={!current ? "page" : undefined}>Latest</a></li>
+          {withContent.map((c) => <li><a href={`/insights?category=${c.id}#library`} aria-current={current === c.id ? "page" : undefined}>{c.name}</a></li>)}
+        </ul>
+      </nav>
+    )}
+  </div>
+</header>

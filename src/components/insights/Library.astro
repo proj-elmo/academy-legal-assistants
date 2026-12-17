@@ -1,0 +1,86 @@
+---
+/**
+ * The searchable, filterable library. A plain GET form (works without JavaScript); with
+ * JavaScript, results update in place from /api/insights/search and the URL is kept shareable.
+ */
+import type { LibraryState } from "./data.server";
+import { SORTS } from "./data.server";
+import { resultsHtml, type Names } from "./library";
+import type { Card } from "./data.server";
+interface Props {
+  state: LibraryState; cards: Card[]; total: number; pages: number; effectiveSort: string; popularOk: boolean; names: Names; headingLevel?: 1 | 2;
+  facets: { categories: { id: string; name: string; count: number }[]; tags: { id: string; name: string; count: number }[]; formats: { id: string; name: string; count: number }[]; series: { id: string; name: string; count: number }[]; total: number };
+}
+const { state, cards, total, pages, effectiveSort, popularOk, names, facets, headingLevel = 2 } = Astro.props;
+const H = headingLevel === 1 ? "h1" : "h2";
+const sorts = SORTS.filter((s) => (s.id !== "popular" || popularOk));
+const cats = facets.categories.filter((c) => c.count > 0 || c.id === state.category);
+---
+<section class="ins-library" id="library" aria-labelledby="lib-h" data-library>
+  <div class="wrap">
+    <div class="ins-sec-head ins-lib-head">
+      <div>
+        <p class="ins-sec-kicker">The library</p>
+        <H id="lib-h">{headingLevel === 1 ? "Search ALA Insights" : "Every article, searchable"}</H>
+      </div>
+      <p class="ins-lib-total">{facets.total} published {facets.total === 1 ? "article" : "articles"}</p>
+    </div>
+    <div class="ins-lib-grid">
+      <form class="ins-filters" method="get" action="/insights#library" role="search" aria-label="Search and filter articles" data-lib-form>
+        <div class="field ins-search">
+          <label for="lib-q">Search</label>
+          <div class="ins-search-row">
+            <input id="lib-q" type="search" name="q" value={state.q} placeholder="Search titles, topics and text" autocomplete="off" maxlength="120" />
+            <button class="btn btn-sm" type="submit">Search</button>
+          </div>
+        </div>
+        <div class="field">
+          <label for="lib-cat">Category</label>
+          <select id="lib-cat" name="category">
+            <option value="">All categories</option>
+            {cats.map((c) => <option value={c.id} selected={c.id === state.category}>{c.name} ({c.count})</option>)}
+          </select>
+        </div>
+        {facets.formats.length > 0 && (
+          <div class="field">
+            <label for="lib-fmt">Format</label>
+            <select id="lib-fmt" name="format">
+              <option value="">All formats</option>
+              {facets.formats.map((f) => <option value={f.id} selected={f.id === state.format}>{f.name} ({f.count})</option>)}
+            </select>
+          </div>
+        )}
+        {(facets.series.length > 0 || state.series) && (
+          <div class="field">
+            <label for="lib-ser">Series</label>
+            <select id="lib-ser" name="series">
+              <option value="">All series</option>
+              {facets.series.map((s) => <option value={s.id} selected={s.id === state.series}>{s.name} ({s.count})</option>)}
+            </select>
+          </div>
+        )}
+        <div class="field">
+          <label for="lib-sort">Sort by</label>
+          <select id="lib-sort" name="sort">
+            {sorts.map((s) => <option value={s.id === "newest" ? "" : s.id} selected={s.id === effectiveSort} disabled={s.id === "relevance" && !state.q}>{s.label}{s.id === "relevance" && !state.q ? " (with a search)" : ""}</option>)}
+          </select>
+        </div>
+        {facets.tags.length > 0 && (
+          <fieldset class="ins-tagset">
+            <legend>Topics <span class="muted">(choose any)</span></legend>
+            <div class="ins-tagset-list">
+              {facets.tags.map((t) => (
+                <label class="ins-tagopt"><input type="checkbox" name="tag" value={t.id} checked={state.tags.includes(t.id)} /><span>{t.name}</span></label>
+              ))}
+            </div>
+          </fieldset>
+        )}
+        <div class="ins-filter-actions">
+          <button class="btn" type="submit" data-lib-apply>Apply filters</button>
+          <a class="ins-reset" href="/insights#library" data-lib-link>Reset</a>
+        </div>
+      </form>
+      <div class="ins-results" data-lib-results aria-live="polite" aria-busy="false" set:html={resultsHtml({ cards, total, pages, state, names, effectiveSort })} />
+    </div>
+  </div>
+</section>

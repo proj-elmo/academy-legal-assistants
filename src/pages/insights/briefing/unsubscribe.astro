@@ -1,0 +1,51 @@
+---
+/**
+ * Unsubscribe from ALA Briefing with the token in every email. GET asks for confirmation (link
+ * scanners must not unsubscribe people); POST unsubscribes. RFC 8058 one-click: a POST with body
+ * "List-Unsubscribe=One-Click" to /insights/briefing/unsubscribe?token=<token> unsubscribes and
+ * returns plain text.
+ */
+import Base from "~/layouts/Base.astro";
+import "~/styles/insights.css";
+import { byManageToken, unsubscribe } from "~/lib/server/newsletter-public";
+import { limitByIp } from "~/lib/server/security";
+import { readBody } from "~/lib/web/http";
+
+const token = (Astro.url.searchParams.get("token") ?? "").trim();
+let row = await byManageToken(token);
+let done = false;
+if (Astro.request.method === "POST") {
+  if (!(await limitByIp(Astro.request, "nl-unsub", 60, 3600))) return new Response("Too many requests", { status: 429 });
+  const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
+  const oneClick = String(b["List-Unsubscribe"] ?? "") === "One-Click";
+  if (row) { row = await unsubscribe(token, oneClick ? "one-click" : "page"); done = true; }
+  if (oneClick) return new Response(row ? "Unsubscribed" : "Unknown token", { status: row ? 200 : 404, headers: { "content-type": "text/plain; charset=utf-8", "cache-control": "no-store" } });
+}
+Astro.response.headers.set("Cache-Control", "private, no-store");
+---
+<Base title="Unsubscribe from ALA Briefing" noindex bodyClass="ins-body">
+  <section class="section-tight">
+    <div class="wrap ins-bstate">
+      <div class="form-card">
+        <p class="eyebrow">ALA Briefing</p>
+        {!row ? (
+          <><h1>This link is not valid</h1><p>The unsubscribe link may be incomplete. Use the link at the foot of any ALA Briefing email.</p></>
+        ) : done || row.status === "unsubscribed" ? (
+          <>
+            <h1 data-testid="briefing-unsubscribed">You have been unsubscribed</h1>
+            <p>You will no longer receive ALA Briefing. Changed your mind? <a href={`/insights/briefing/preferences?token=${encodeURIComponent(token)}`}>Resubscribe</a>.</p>
+          </>
+        ) : (
+          <form method="post">
+            <h1>Unsubscribe from ALA Briefing</h1>
+            <p>Stop receiving ALA Briefing at this address. Account emails from the Academy are not affected.</p>
+            <div class="btn-row">
+              <button class="btn" type="submit" data-testid="unsubscribe-briefing">Unsubscribe</button>
+              <a class="btn btn-outline" href={`/insights/briefing/preferences?token=${encodeURIComponent(token)}`}>Change topics instead</a>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  </section>
+</Base>

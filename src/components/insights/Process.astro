@@ -1,0 +1,25 @@
+---
+/** A numbered process diagram. With JavaScript each step can be expanded in turn ("walk through"); without it, everything is visible. */
+import { inlineMd } from "~/lib/server/insights-render";
+interface Props { steps: { title: string; detail: string }[]; uid: string }
+const { steps, uid } = Astro.props;
+---
+<figure class="ins-embed ins-process" aria-labelledby={`${uid}-t`} data-process>
+  <figcaption class="ins-embed-head">
+    <span class="ins-embed-kicker">Process</span>
+    <span class="ins-embed-title" id={`${uid}-t`}>{steps.length} steps</span>
+    <span class="ins-process-ctl" hidden data-process-ctl>
+      <button type="button" class="btn btn-outline btn-sm" data-process-prev>Previous step</button>
+      <button type="button" class="btn btn-sm" data-process-next>Next step</button>
+    </span>
+  </figcaption>
+  <ol class="pr-steps" style={`--n:${steps.length}`}>
+    {steps.map((s, i) => (
+      <li class="pr-step" data-step={i}>
+        <span class="pr-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+        <p class="pr-title" set:html={inlineMd(s.title)} />
+        {s.detail && <p class="pr-detail" set:html={inlineMd(s.detail)} />}
+      </li>
+    ))}
+  </ol>
+</figure>

@@ -1,0 +1,307 @@
+---
+/**
+ * An ALA Insights article at its single canonical URL, /insights/<slug>. Drafts are visible only
+ * with the article's preview token (never indexed). Changed slugs answer with a 301 to the new
+ * URL. The template adapts to the article's format (guide, interactive, research report,
+ * interview, collection, announcement, briefing edition, analysis, standard article).
+ */
+import Base from "~/layouts/Base.astro";
+import Segments from "~/components/insights/Segments.astro";
+import Toc from "~/components/insights/Toc.astro";
+import AuthorBox from "~/components/insights/AuthorBox.astro";
+import Sources from "~/components/insights/Sources.astro";
+import Share from "~/components/insights/Share.astro";
+import Story from "~/components/insights/Story.astro";
+import CtaBlock from "~/components/insights/CtaBlock.astro";
+import Newsletter from "~/components/insights/Newsletter.astro";
+import Chart from "~/components/insights/Chart.astro";
+import "~/styles/learn.css";
+import "~/styles/insights.css";
+import { authorsFor, parse, renderFor, resolvePublic, STATUS_LABELS, tagsFor, type AuthorRow, type Source, type Sponsor } from "~/lib/server/insights";
+import { inlineMd, type ChartData } from "~/lib/server/insights-render";
+import { relatedFor, staticCornerstone } from "~/lib/server/insights-related";
+import { all, first } from "~/lib/server/db";
+import { getSettings } from "~/lib/server/settings";
+import { categories, formatName, hydrate, imageById, isoDate, liveByKeys, longDate, primaryCta } from "~/components/insights/data.server";
+import { motifSvg } from "~/components/insights/motif";
+
+const slug = String(Astro.params.slug ?? "");
+const previewParam = Astro.url.searchParams.get("preview");
+const resolved = /^[a-z0-9-]{1,90}$/.test(slug) ? await resolvePublic(slug, previewParam) : null;
+if (!resolved) return Astro.rewrite("/404");
+if ("redirect" in resolved) return Astro.redirect(resolved.redirect, 301);
+const { article: a, preview } = resolved;
+if (preview) {
+  Astro.response.headers.set("Cache-Control", "private, no-store");
+  Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
+}
+
+const settings = await getSettings();
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const url = `${site}/insights/${a.slug}`;
+const r = renderFor(a);
+const [authors, tags, cats] = await Promise.all([authorsFor(a), tagsFor(a.id), categories()]);
+const reviewerIds = parse<string[]>(a.reviewer_ids_json, []);
+const reviewers = reviewerIds.length ? await all<AuthorRow>(`SELECT * FROM ins_authors WHERE id IN (${reviewerIds.map(() => "?").join(",")})`, ...reviewerIds) : [];
+const cat = cats.find((c) => c.id === a.category_id) ?? null;
+const series = a.series_id ? await first<{ id: string; name: string }>("SELECT id, name FROM ins_series WHERE id = ?", a.series_id) : null;
+const takeaways = parse<string[]>(a.takeaways_json, []).filter((t) => typeof t === "string" && t.trim());
+const sources = parse<Source[]>(a.sources_json, []).filter((s) => s && s.title);
+const sponsor = parse<Sponsor | null>(a.sponsor_json, null);
+const research = a.format === "research" ? parse<{ summary?: string; methodology?: string; limitations?: string; charts?: ChartData[]; press?: string | { contact?: string; notes?: string; embargo?: string } } | null>(a.research_json, null) : null;
+const interview = a.format === "interview" ? parse<{ subject?: string; subjectRole?: string; intro?: string } | null>(a.interview_json, null) : null;
+const hero = (await imageById(a.featured_image_id)) ?? null;
+const ogImg = (await imageById(a.og_image_id)) ?? hero;
+const relatedRaw = await relatedFor(a, 4);
+const relatedCards = await hydrate(relatedRaw as any);
+const related = relatedRaw.map((x, i) => ({ ...relatedCards[i], label: x.label }));
+const cornerstone = await staticCornerstone(a);
+const cta = primaryCta(a, settings);
+const collection = a.format === "collection" ? await hydrate(await liveByKeys(parse<string[]>(a.related_overrides_json, []))) : [];
+const exerciseCount = r.embeds.filter((e) => e.kind === "exercise").length;
+
+const isGuide = ["career-guide", "practical-guide", "explainer", "technology-guide"].includes(a.format);
+const fmtLabel = a.format === "article" ? "" : formatName(a.format);
+const isNews = a.format === "announcement";
+const showToc = !isNews && a.format !== "briefing" && r.headings.filter((h) => h.depth === 2).length >= 2;
+const updated = a.substantive_update_at && a.published_at && a.substantive_update_at > a.published_at ? a.substantive_update_at : null;
+// Dated update notes: substantive revisions with a note, made after first publication, newest first.
+const history = a.published_at
+  ? await all<{ revision: number; note: string; created_at: number }>(
+      "SELECT revision, note, created_at FROM ins_revisions WHERE article_id = ? AND substantive = 1 AND note IS NOT NULL AND trim(note) != '' AND created_at > ? ORDER BY created_at DESC LIMIT 20", a.id, a.published_at)
+  : [];
+const title = a.seo_title || a.title;
+const description = a.seo_description || a.dek || `${a.title}: ${cat?.name ?? "ALA Insights"} from the Academy of Legal Assistants.`;
+const coverUrl = `${site}/insights/cover/${a.slug}.svg`;
+const absImg = (src: string) => (src.startsWith("http") ? src : site + src);
+const ogImage = ogImg ? absImg(ogImg.src) : undefined; // SVG covers are not accepted by most social platforms: fall back to the site card.
+
+const publisher = { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/", logo: { "@type": "ImageObject", url: site + "/brand/emblem.svg" } };
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": isNews ? "NewsArticle" : "Article",
+    headline: a.title.slice(0, 110),
+    description,
+    image: [ogImg ? absImg(ogImg.src) : coverUrl],
+    datePublished: isoDate(a.published_at),
+    dateModified: isoDate(updated ?? a.published_at),
+    author: authors.map((x) => (x.kind === "team" || x.kind === "institution" ? { "@type": "Organization", name: x.name, url: site + "/insights" } : { "@type": "Person", name: x.name, ...(x.role_title ? { jobTitle: x.role_title } : {}) })),
+    publisher,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+    inLanguage: "en-GB",
+    isAccessibleForFree: true,
+    ...(cat ? { articleSection: cat.name } : {}),
+    ...(tags.length ? { keywords: tags.map((t) => t.name).join(", ") } : {}),
+    ...(r.words ? { wordCount: r.words } : {}),
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Insights", item: site + "/insights" },
+      ...(cat ? [{ "@type": "ListItem", position: 2, name: cat.name, item: `${site}/insights?category=${cat.id}` }] : []),
+      { "@type": "ListItem", position: cat ? 3 : 2, name: a.title },
+    ],
+  },
+];
+---
+<Base title={title} description={description} canonical={url} noindex={preview || a.noindex === 1} jsonld={jsonld} ogType="article" ogImage={ogImage} bodyClass="ins-body ins-article-page">
+  <Fragment slot="head">
+    <link rel="alternate" type="application/rss+xml" title="ALA Insights" href="/insights/rss.xml" />
+    {a.published_at && <meta property="article:published_time" content={isoDate(a.published_at)} />}
+    {updated && <meta property="article:modified_time" content={isoDate(updated)} />}
+    {cat && <meta property="article:section" content={cat.name} />}
+    {tags.map((t) => <meta property="article:tag" content={t.name} />)}
+  </Fragment>
+
+  <div class="ins-progress" aria-hidden="true"><span data-progress-bar></span></div>
+  {preview && (
+    <div class="ins-preview-bar" role="note" data-testid="preview-bar">
+      <div class="wrap"><strong>Preview</strong> · {STATUS_LABELS[a.status] ?? a.status} · Not published and not indexed. Do not share this link outside the editorial team.</div>
+    </div>
+  )}
+
+  <article class={`ins-article fmt-${a.format}${isGuide ? " is-guide" : ""}`} data-ins-article={preview ? undefined : a.id} data-ins-slug={a.slug}>
+    <header class="ins-ahead">
+      <div class="wrap">
+        <nav class="ins-crumbs" aria-label="Breadcrumb">
+          <ol>
+            <li><a href="/insights">Insights</a></li>
+            {cat && <li><a href={`/insights?category=${cat.id}#library`}>{cat.name}</a></li>}
+            <li aria-current="page"><span>{a.title}</span></li>
+          </ol>
+        </nav>
+        {a.format === "briefing" && <p class="ins-edition-mark">ALA Briefing</p>}
+        <p class="ins-kicker ins-kicker-lg">
+          {cat && <span>{cat.name}</span>}
+          {fmtLabel && <span class="ins-format">{fmtLabel}</span>}
+          {series && <span class="ins-format">Series: <a href={`/insights?series=${series.id}#library`}>{series.name}</a></span>}
+          {sponsor && <span class="ins-sponsored">{sponsor.kind === "sponsored" ? "Sponsored" : sponsor.kind === "partner" ? "Partner content" : "Institutional contribution"}</span>}
+        </p>
+        <h1 class="ins-headline">{a.title}</h1>
+        {a.dek && <p class="ins-dek">{a.dek}</p>}
+        <div class="ins-byline">
+          <p class="ins-by">By {authors.map((x, i) => <>{i > 0 && (i === authors.length - 1 ? " and " : ", ")}<span class="ins-by-name">{x.name}</span></>)}</p>
+          <p class="ins-dates">
+            {a.published_at ? <span>Published <time datetime={isoDate(a.published_at)}>{longDate(a.published_at)}</time></span> : <span>Not yet published</span>}
+            {updated && <span>Updated <time datetime={isoDate(updated)}>{longDate(updated)}</time></span>}
+            {a.reading_minutes && <span>{a.reading_minutes} min read</span>}
+            {exerciseCount > 0 && <span>{exerciseCount} {exerciseCount === 1 ? "exercise" : "exercises"}</span>}
+          </p>
+          <Share url={url} title={a.title} />
+        </div>
+      </div>
+    </header>
+
+    <figure class={`ins-hero${hero ? " has-image" : ""}`}>
+      <div class="wrap">
+        <div class="ins-hero-art ins-art">
+          {hero ? <img src={hero.src} alt={hero.alt} width={hero.width ?? undefined} height={hero.height ?? undefined} fetchpriority="high" decoding="async" /> : <Fragment set:html={motifSvg(a.slug, a.category_id, { ratio: "wide" })} />}
+        </div>
+        {hero && (hero.caption || hero.credit) && <figcaption>{hero.caption}{hero.credit && <span class="ins-credit">{hero.credit}</span>}</figcaption>}
+      </div>
+    </figure>
+
+    <div class="ins-abody wrap">
+      <aside class="ins-rail" aria-label="Article tools">
+        {showToc && <Toc headings={r.headings} label={isGuide ? "In this guide" : "In this article"} />}
+        {cornerstone && (
+          <div class="ins-rail-note"><p class="ins-rail-h">Start here</p><a href={cornerstone.url}>{cornerstone.title}</a></div>
+        )}
+      </aside>
+
+      <div class="ins-main">
+        {sponsor && (
+          <aside class="ins-disclosure" role="note">
+            <p><strong>{sponsor.kind === "sponsored" ? "Sponsored content" : sponsor.kind === "partner" ? "Partner content" : "Institutional contribution"}{sponsor.name ? `: ${sponsor.name}` : ""}.</strong> {sponsor.disclosure}</p>
+            <p class="small">The Academy's editorial standards apply to every article. Sponsors and partners do not approve or change editorial content.</p>
+          </aside>
+        )}
+
+        {research?.summary && (
+          <section class="ins-exec" aria-labelledby="exec-h">
+            <h2 id="exec-h">Executive summary</h2>
+            {research.summary.split(/\n{2,}/).map((p) => <p set:html={inlineMd(p)} />)}
+          </section>
+        )}
+
+        {interview?.subject && (
+          <aside class="ins-subject" aria-label="About the interview">
+            <p class="ins-subject-l">In conversation</p>
+            <p class="ins-subject-name">{interview.subject}</p>
+            {interview.subjectRole && <p class="ins-subject-role">{interview.subjectRole}</p>}
+            {interview.intro && <p set:html={inlineMd(interview.intro)} />}
+          </aside>
+        )}
+
+        {takeaways.length > 0 && (
+          <section class="ins-takeaways" aria-labelledby="kt-h">
+            <h2 id="kt-h">Key takeaways</h2>
+            <ul>{takeaways.map((t) => <li set:html={inlineMd(t)} />)}</ul>
+          </section>
+        )}
+
+        {showToc && (
+          <details class="ins-toc-mobile">
+            <summary>{isGuide ? "In this guide" : "In this article"}</summary>
+            <ol>{r.headings.filter((h) => h.depth === 2).map((h) => <li><a href={`#${h.id}`}>{h.text}</a></li>)}</ol>
+          </details>
+        )}
+
+        <div class="ins-prose" data-article-body>
+          <Segments segments={r.segments} articleId={a.id} slug={a.slug} preview={preview ? previewParam : null} interviewSubject={interview?.subject} />
+        </div>
+
+        {collection.length > 0 && (
+          <section class="ins-collection" aria-labelledby="col-h">
+            <h2 id="col-h">In this collection</h2>
+            <ol>
+              {collection.map((c, i) => (
+                <li>
+                  <span class="ins-col-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <p class="ins-kicker"><span>{c.categoryName}</span>{c.format !== "article" && <span class="ins-format">{c.formatName}</span>}</p>
+                    <h3><a href={c.url}>{c.title}</a></h3>
+                    {c.dek && <p>{c.dek}</p>}
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </section>
+        )}
+
+        {research && (research.charts?.length || research.methodology || research.limitations) && (
+          <section class="ins-method" aria-labelledby="method-h">
+            {(research.charts ?? []).map((c, i) => <Chart data={c} uid={`rc-${i}`} />)}
+            <h2 id="method-h">Methodology</h2>
+            {research.methodology ? research.methodology.split(/\n{2,}/).map((p) => <p set:html={inlineMd(p)} />) : <p>The methodology for this report is set out in the body above.</p>}
+            {research.limitations && (
+              <>
+                <h3>Limitations</h3>
+                {research.limitations.split(/\n{2,}/).map((p) => <p set:html={inlineMd(p)} />)}
+              </>
+            )}
+          </section>
+        )}
+        {research?.press && (
+          <aside class="ins-press" aria-label="For journalists">
+            <p class="ins-rail-h">For journalists</p>
+            {typeof research.press === "string" ? <p set:html={inlineMd(research.press)} /> : (
+              <>
+                {research.press.embargo && <p><strong>Embargo:</strong> {research.press.embargo}</p>}
+                {research.press.notes && <p set:html={inlineMd(research.press.notes)} />}
+                {research.press.contact && <p>Media enquiries: {research.press.contact}</p>}
+              </>
+            )}
+            <p>You may quote this report with attribution to the Academy of Legal Assistants and a link to this page. <a href="/contact">Contact the Academy</a></p>
+          </aside>
+        )}
+
+        <p class="ins-disclaimer">ALA Insights is professional education, not legal advice. Legal assistants support solicitors and do not give legal advice; where a matter needs legal advice, it should go to a solicitor.{a.jurisdictions_json && parse<string[]>(a.jurisdictions_json, []).length > 0 ? ` Jurisdiction: ${parse<string[]>(a.jurisdictions_json, []).join(", ")}.` : ""}</p>
+
+        {history.length > 0 && (
+          <section class="ins-history" aria-labelledby="hist-h" data-testid="update-history">
+            <h2 id="hist-h">Update history</h2>
+            <ol>{history.map((h) => <li><time datetime={isoDate(h.created_at)}>{longDate(h.created_at)}</time><span>{h.note}</span></li>)}</ol>
+          </section>
+        )}
+
+        {tags.length > 0 && (
+          <nav class="ins-tags" aria-label="Topics">
+            <span class="ins-tags-l">Topics</span>
+            <ul>{tags.map((t) => <li><a href={`/insights?tag=${t.id}#library`}>{t.name}</a></li>)}</ul>
+          </nav>
+        )}
+
+        <Sources sources={sources} />
+        <AuthorBox authors={authors} reviewers={reviewers} />
+        <Share url={url} title={a.title} position="end" />
+      </div>
+    </div>
+
+    {cta && (
+      <div class="wrap ins-endcta"><CtaBlock cta={cta} variant="end" /></div>
+    )}
+  </article>
+
+  {related.length > 0 && (
+    <section class="ins-related" aria-labelledby="rel-h">
+      <div class="wrap">
+        <div class="ins-sec-head"><h2 id="rel-h">Continue reading</h2><a class="ins-more" href="/insights#library"><span class="arrow">The library</span></a></div>
+        <div class="ins-related-grid" style={`--n:${Math.max(3, related.length)}`}>
+          {related.map((c) => <Story card={c} size="md" level={3} label={c.label} />)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="wrap ins-article-briefing">
+    <Newsletter source={`article:${a.slug}`} articleId={a.id} variant="band" id="briefing-end" />
+  </div>
+
+  <script>
+    import "~/scripts/insights-article";
+  </script>
+</Base>

@@ -1,0 +1,14 @@
+---
+import type { Cta } from "./data.server";
+interface Props { cta: Cta; variant?: "inline" | "end" }
+const { cta, variant = "inline" } = Astro.props;
+---
+<aside class={`ins-cta ins-cta-${variant}`} aria-label={cta.eyebrow} data-cta={cta.product}>
+  <div>
+    <p class="ins-cta-eyebrow">{cta.eyebrow}</p>
+    <p class="ins-cta-title">{cta.title}</p>
+    <p class="ins-cta-text">{cta.text}</p>
+    {cta.note && <p class="ins-cta-note">{cta.note}</p>}
+  </div>
+  <a class={`btn ${variant === "end" ? "btn-gold" : ""}`} href={cta.href}><span class="arrow">{cta.label}</span></a>
+</aside>

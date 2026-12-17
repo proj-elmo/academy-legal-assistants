@@ -1,0 +1,41 @@
+---
+/**
+ * ALA Briefing sign-up. Works as a plain form post; with JavaScript it submits in place.
+ * The consent wording shown here is stored verbatim with the subscription.
+ */
+import Turnstile from "~/components/Turnstile.astro";
+import { CONSENT_TEXT, NEWSLETTER_TOPICS } from "~/lib/server/newsletter-public";
+interface Props { source: string; articleId?: string; variant?: "band" | "inline" | "page"; heading?: string; id?: string }
+const { source, articleId, variant = "band", heading = "ALA Briefing", id = "briefing" } = Astro.props;
+const hid = `${id}-h`;
+---
+<section class={`ins-briefing ins-briefing-${variant}`} aria-labelledby={hid} id={id}>
+  <div class="ins-briefing-inner">
+    <div class="ins-briefing-intro">
+      <p class="ins-briefing-mark" aria-hidden="true">ALA Briefing</p>
+      <h2 id={hid}>{variant === "page" ? "Subscribe" : heading === "ALA Briefing" ? "The briefing for legal support professionals." : heading}</h2>
+      <p>Periodic, considered email from the Academy's editorial team: new Insights articles, practical guidance and new learning resources. No daily noise, no third-party advertising.</p>
+      {variant !== "page" && <p class="ins-briefing-more"><a href="/insights/briefing">About ALA Briefing and your privacy</a></p>}
+    </div>
+    <form class="ins-briefing-form" method="post" action="/api/newsletter/subscribe" data-briefing-form novalidate>
+      <input type="hidden" name="source" value={source} />
+      {articleId && <input type="hidden" name="articleId" value={articleId} />}
+      <div class="hp" aria-hidden="true"><label>Website <input type="text" name="website" tabindex="-1" autocomplete="off" /></label></div>
+      <div class="ins-briefing-row">
+        <label for={`${id}-email`} class="sr-only">Email address</label>
+        <input id={`${id}-email`} type="email" name="email" required autocomplete="email" placeholder="Your email address" />
+        <button class="btn btn-gold" type="submit">Subscribe</button>
+      </div>
+      <details class="ins-briefing-topics" open={variant === "page"}>
+        <summary>Choose topics <span class="muted">(all by default)</span></summary>
+        <fieldset>
+          <legend class="sr-only">Topics</legend>
+          {NEWSLETTER_TOPICS.map((t) => <label class="check"><input type="checkbox" name="topics" value={t.id} checked /> {t.label}</label>)}
+        </fieldset>
+      </details>
+      <label class="check ins-consent"><input type="checkbox" name="consent" value="yes" required /> <span>{CONSENT_TEXT.replace("privacy notice.", "")}<a href="/privacy">privacy notice</a>.</span></label>
+      <Turnstile />
+      <p class="ins-briefing-status" role="status" aria-live="polite" data-briefing-status></p>
+    </form>
+  </div>
+</section>

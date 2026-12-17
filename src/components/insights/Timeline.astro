@@ -1,0 +1,20 @@
+---
+import { inlineMd } from "~/lib/server/insights-render";
+interface Props { items: { when: string; title: string; detail: string }[]; uid: string }
+const { items, uid } = Astro.props;
+---
+<figure class="ins-embed ins-timeline" aria-labelledby={`${uid}-t`}>
+  <figcaption class="ins-embed-head"><span class="ins-embed-kicker">Timeline</span><span class="ins-embed-title sr-only" id={`${uid}-t`}>Timeline of {items.length} stages</span></figcaption>
+  <ol class="tl-list">
+    {items.map((it) => (
+      <li class="tl-item">
+        <span class="tl-when">{it.when}</span>
+        <span class="tl-dot" aria-hidden="true" />
+        <div class="tl-body">
+          <p class="tl-title" set:html={inlineMd(it.title)} />
+          {it.detail && <p class="tl-detail" set:html={inlineMd(it.detail)} />}
+        </div>
+      </li>
+    ))}
+  </ol>
+</figure>

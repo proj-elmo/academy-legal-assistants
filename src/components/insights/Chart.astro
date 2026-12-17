@@ -1,0 +1,99 @@
+---
+/**
+ * Accessible inline SVG chart from a ```chart fence (bar | stacked | line). No chart library.
+ * The SVG has a text alternative and the full data is available as a table.
+ */
+import type { ChartData } from "~/lib/server/insights-render";
+interface Props { data: ChartData | null; error?: string; uid: string }
+const { data, error, uid } = Astro.props;
+const COLORS = ["#14261F", "#9A7A2E", "#4D7363", "#B5933F", "#8AA79A", "#5A6360"];
+const fmt = (n: number) => n.toLocaleString("en-GB", { maximumFractionDigits: 2 });
+const nice = (max: number) => {
+  if (max <= 0) return 1;
+  const p = Math.pow(10, Math.floor(Math.log10(max)));
+  const m = max / p;
+  return (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p;
+};
+let svg = "";
+let summary = "";
+const labels: string[] = [];
+if (data) {
+  for (const s of data.series) for (const v of s.values) if (!labels.includes(v.label)) labels.push(v.label);
+  const val = (si: number, l: string) => data.series[si].values.find((v) => v.label === l)?.value ?? 0;
+  const unit = data.unit ? ` ${data.unit}` : "";
+  const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  if (data.type === "line") {
+    const W = 720, H = 340, L = 56, R = 24, T = 20, B = 44;
+    const max = nice(Math.max(...data.series.flatMap((s) => s.values.map((v) => v.value)), 0));
+    const x = (i: number) => L + (labels.length === 1 ? (W - L - R) / 2 : (i * (W - L - R)) / (labels.length - 1));
+    const y = (v: number) => T + (H - T - B) * (1 - v / max);
+    const parts: string[] = [];
+    for (let k = 0; k <= 4; k++) { const v = (max * k) / 4; parts.push(`<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" class="ch-grid"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" class="ch-tick">${fmt(v)}</text>`); }
+    const every = Math.ceil(labels.length / 8);
+    labels.forEach((l, i) => { if (i % every === 0 || i === labels.length - 1) parts.push(`<text x="${x(i)}" y="${H - B + 20}" text-anchor="middle" class="ch-tick">${esc(l)}</text>`); });
+    data.series.forEach((s, si) => {
+      const pts = labels.map((l, i) => `${x(i).toFixed(1)},${y(val(si, l)).toFixed(1)}`).join(" ");
+      parts.push(`<polyline points="${pts}" fill="none" stroke="${COLORS[si % COLORS.length]}" stroke-width="2.5"/>`);
+      labels.forEach((l, i) => parts.push(`<circle cx="${x(i)}" cy="${y(val(si, l))}" r="3.5" fill="${COLORS[si % COLORS.length]}"/>`));
+    });
+    svg = `<svg viewBox="0 0 ${W} ${H}" class="ch-svg" role="img" aria-labelledby="${uid}-t ${uid}-d">${parts.join("")}</svg>`;
+  } else {
+    const stacked = data.type === "stacked";
+    const n = data.series.length;
+    const bandH = stacked || n === 1 ? 30 : 18 * n + 8, gap = 14;
+    const W = 720, T = 8;
+    const totals = labels.map((l) => (stacked ? data.series.reduce((a, _s, si) => a + val(si, l), 0) : Math.max(...data.series.map((_s, si) => val(si, l)))));
+    const max = nice(Math.max(...totals, 0));
+    const plotL = 0, plotR = W - 70;
+    const sx = (v: number) => ((plotR - plotL) * v) / max;
+    const parts: string[] = [];
+    let yy = T;
+    labels.forEach((l) => {
+      parts.push(`<text x="${plotL}" y="${yy + 13}" class="ch-label">${esc(l)}</text>`);
+      const top = yy + 20;
+      if (stacked) {
+        let acc = 0;
+        data.series.forEach((_s, si) => { const v = val(si, l); parts.push(`<rect x="${plotL + sx(acc)}" y="${top}" width="${Math.max(0, sx(v))}" height="${bandH - 8}" fill="${COLORS[si % COLORS.length]}"/>`); acc += v; });
+        parts.push(`<text x="${plotL + sx(acc) + 8}" y="${top + (bandH - 8) / 2 + 5}" class="ch-value">${fmt(acc)}${esc(unit)}</text>`);
+      } else {
+        data.series.forEach((_s, si) => {
+          const v = val(si, l), h = n === 1 ? bandH - 8 : 16, by = top + si * 18;
+          parts.push(`<rect x="${plotL}" y="${by}" width="${Math.max(0, sx(v))}" height="${h}" fill="${COLORS[si % COLORS.length]}"/>`);
+          parts.push(`<text x="${plotL + sx(v) + 8}" y="${by + h / 2 + 5}" class="ch-value">${fmt(v)}${esc(unit)}</text>`);
+        });
+      }
+      yy = top + bandH + gap;
+    });
+    const H = yy;
+    parts.unshift(`<line x1="${plotL}" x2="${plotL}" y1="${T}" y2="${H - gap}" class="ch-axis"/>`);
+    svg = `<svg viewBox="0 0 ${W} ${H}" class="ch-svg" role="img" aria-labelledby="${uid}-t ${uid}-d">${parts.join("")}</svg>`;
+  }
+  const top = labels.map((l) => [l, data.series.reduce((a, _s, si) => a + val(si, l), 0)] as const).sort((a, b) => b[1] - a[1])[0];
+  summary = `${data.type === "line" ? "Line chart" : data.type === "stacked" ? "Stacked bar chart" : "Bar chart"} of ${labels.length} ${labels.length === 1 ? "category" : "categories"}${data.series.length > 1 ? ` across ${data.series.length} series (${data.series.map((s) => s.name).join(", ")})` : ""}${data.unit ? `, in ${data.unit}` : ""}.${top && data.type !== "line" ? ` Highest: ${top[0]} (${fmt(top[1])}${data.unit ? ` ${data.unit}` : ""}).` : ""} The full figures are in the data table.`;
+}
+---
+{data ? (
+  <figure class="ins-embed ins-chart" aria-labelledby={`${uid}-t`}>
+    <figcaption class="ins-embed-head">
+      <span class="ins-embed-kicker">Chart</span>
+      <span class="ins-embed-title" id={`${uid}-t`}>{data.title ?? "Chart"}</span>
+    </figcaption>
+    <p class="sr-only" id={`${uid}-d`}>{summary}</p>
+    {data.series.length > 1 && (
+      <ul class="ch-legend" aria-hidden="true">{data.series.map((s, i) => <li><span style={`background:${COLORS[i % COLORS.length]}`} />{s.name}</li>)}</ul>
+    )}
+    <div class="ch-wrap" set:html={svg} />
+    <details class="ch-table">
+      <summary>View the data as a table</summary>
+      <div class="ins-table" role="region" tabindex="0" aria-label={`Data: ${data.title ?? "chart"}`}>
+        <table>
+          <thead><tr><th scope="col">{data.type === "line" ? "Period" : "Category"}</th>{data.series.map((s) => <th scope="col">{s.name}{data.unit ? ` (${data.unit})` : ""}</th>)}</tr></thead>
+          <tbody>{labels.map((l) => <tr><th scope="row">{l}</th>{data.series.map((s) => <td>{fmt(s.values.find((v) => v.label === l)?.value ?? 0)}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </details>
+    {(data.source || data.note) && <p class="ins-embed-source">{data.note && <span>{data.note} </span>}{data.source && <span>Source: {data.source}</span>}</p>}
+  </figure>
+) : (
+  <p class="ins-embed-error" hidden>{error}</p>
+)}

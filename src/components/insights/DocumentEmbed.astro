@@ -1,0 +1,22 @@
+---
+/** An annotated document: the document with numbered markers, and the annotations alongside. */
+import { inlineMd } from "~/lib/server/insights-render";
+interface Props { header: string[]; lines: string[]; notes: { n: string; text: string }[]; uid: string }
+const { header, lines, notes, uid } = Astro.props;
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const marked = (l: string) => esc(l).replace(/\[(\d+)\]/g, (_m, n) => `<a class="doc-mark" href="#${uid}-n${n}" id="${uid}-m${n}" aria-label="Annotation ${n}">${n}</a>`);
+---
+<figure class="ins-embed ins-document" aria-labelledby={`${uid}-t`}>
+  <figcaption class="ins-embed-head"><span class="ins-embed-kicker">Annotated document</span><span class="ins-embed-title" id={`${uid}-t`}>{header[0] ?? "Example document"}</span></figcaption>
+  <div class="doc-grid">
+    <div class="doc-sheet">
+      {header.length > 0 && <div class="doc-header">{header.map((h) => <p>{h}</p>)}</div>}
+      <div class="doc-body">{lines.map((l) => (l.trim() ? <p set:html={marked(l)} /> : <p class="doc-gap" aria-hidden="true" />))}</div>
+    </div>
+    {notes.length > 0 && (
+      <ol class="doc-notes" aria-label="Annotations">
+        {notes.map((n) => <li id={`${uid}-n${n.n}`}><a class="doc-note-n" href={`#${uid}-m${n.n}`} aria-label={`Back to marker ${n.n}`}>{n.n}</a><p set:html={inlineMd(n.text)} /></li>)}
+      </ol>
+    )}
+  </div>
+</figure>

@@ -1,0 +1,12 @@
+---
+import type { CardImage } from "./data.server";
+interface Props { image: CardImage | null; alt?: string; caption?: string }
+const { image, alt, caption } = Astro.props;
+const cap = caption ?? image?.caption ?? "";
+---
+{image && (
+  <figure class="ins-figure">
+    <img src={image.src} alt={alt || image.alt} width={image.width ?? undefined} height={image.height ?? undefined} loading="lazy" decoding="async" />
+    {(cap || image.credit) && <figcaption>{cap}{image.credit && <span class="ins-credit">{image.credit}</span>}</figcaption>}
+  </figure>
+)}

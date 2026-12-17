@@ -1,0 +1,21 @@
+---
+/**
+ * An editorial story teaser. Sizes: "lead" (large art beside or above the headline), "md" (art above),
+ * "sm" (small art beside), "text" (rule-separated headline only).
+ */
+import type { Card } from "./data.server";
+import { artHtml, kickerHtml, metaLine } from "./cards";
+interface Props { card: Card; size?: "lead" | "md" | "sm" | "text"; level?: 2 | 3 | 4; eager?: boolean; dek?: boolean; label?: string }
+const { card: c, size = "md", level = 3, eager = false, dek = true, label } = Astro.props;
+const H = `h${level}` as "h2" | "h3" | "h4";
+const ratio = size === "lead" ? "wide" : size === "sm" ? "square" : "card";
+---
+<article class={`ins-story ins-story-${size}`} data-article={c.id}>
+  {size !== "text" && <a class="ins-story-art ins-art" href={c.url} tabindex="-1" aria-hidden="true" set:html={artHtml(c, ratio, eager)} />}
+  <div class="ins-story-body">
+    {label ? <p class="ins-kicker"><span>{label}</span></p> : <Fragment set:html={kickerHtml(c)} />}
+    <H class="ins-story-title"><a href={c.url}>{c.title}</a></H>
+    {dek && c.dek && <p class="ins-story-dek">{c.dek}</p>}
+    <p class="ins-meta" set:html={metaLine(c)} />
+  </div>
+</article>
