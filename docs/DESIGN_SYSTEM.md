@@ -28,10 +28,13 @@ Gold is used sparingly: rules, eyebrows, the active badge and one highlight per 
 
 ## Typography
 
-- **Display:** Newsreader Variable (optical sizing), weight 400, tight leading, with italic for emphasis inside headings.
-- **Body/UI:** Gill Sans Nova — Book (400), SemiBold (600), Bold (700) — at 18px base (its small x-height needs the extra size) and 1.6 line height. The WOFF2 files are in `public/fonts/` and declared with `@font-face` in `global.css`; Book and SemiBold are preloaded. Gill Sans Nova is a commercial Monotype typeface: keep the web licence current and do not redistribute the files.
-- Newsreader is served from the site with `@fontsource-variable`, so no third-party font requests are made.
-- Emails and SVG badges list Gill Sans first and fall back to Helvetica/Arial, because email clients cannot rely on webfonts.
+- **One typeface: Gill Sans Nova**, everywhere: Book (400), SemiBold (600), Bold (700). Nothing else is used for headings, body, UI, figures, emails, badges, the certificate PDF or the social image.
+- Headings use Book at weight 400 with tight leading. The `--serif` and `--mono` tokens still exist by name but both resolve to Gill Sans Nova; figures use `font-variant-numeric: tabular-nums`.
+- There is no italic in the supplied family, so nothing is slanted: `font-synthesis: none`, and `em` is upright SemiBold (in headings, upright and gold).
+- Body text is 18px (Gill Sans has a small x-height) with 1.6 line height. The WOFF2 files are in `public/fonts/` and declared with `@font-face` in `global.css`; Book and SemiBold are preloaded.
+- **Embedded copies.** `scripts/build-brand-fonts.py` writes `src/lib/server/brand-fonts.ts`: Latin subsets as TrueType for the certificate PDF (pdf-lib cannot read WOFF2), and tiny WOFF2 subsets embedded in the badge, logo and wordmark SVGs, which are often shown as images that cannot fetch webfonts. Names with characters outside the PDF subset fall back to the base letter (Nguyễn → Nguyen). The font files permit embedding (OS/2 fsType 0).
+- Emails list Gill Sans Nova first. Email clients do not load webfonts, so recipients without Gill Sans installed see the Helvetica/Arial fallback.
+- Gill Sans Nova is a commercial Monotype typeface: keep the web licence current (it must cover web, PDF and SVG embedding) and do not redistribute the files.
 - Scale: `h1` clamp(2.2–3.6rem), the hero up to 4.6rem, `h2` clamp(1.65–2.4rem), `h3` 1.4rem. Text measure is 68ch.
 - Eyebrows are 0.75rem uppercase with 0.18em tracking in gold ink, preceded by a short gold rule.
 

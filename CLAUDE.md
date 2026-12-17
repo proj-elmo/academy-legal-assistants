@@ -29,5 +29,5 @@ Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST), Resend. **Zero runtime
 - Certification is a private credential: never describe it as regulated or as conferring solicitor status.
 - All prices/thresholds come from `getSettings()`; never hard-code £ amounts in pages.
 - State-changing API routes: use `apiUser`/`apiAdmin` (they enforce same-origin) and rate-limit public endpoints.
-- Brand: deep green `#14261F`, ivory `#F7F3EA`, restrained gold `#9A7A2E`; Newsreader (display) + Gill Sans Nova (body/UI; licensed webfont in public/fonts — do not redistribute). No gavels, scales, purple/blue SaaS gradients.
+- Brand: deep green `#14261F`, ivory `#F7F3EA`, restrained gold `#9A7A2E`; Gill Sans Nova is the only typeface, everywhere (headings too; no italics; licensed webfont in public/fonts — do not redistribute; PDF/SVG subsets via scripts/build-brand-fonts.py). No gavels, scales, purple/blue SaaS gradients.
 - Accessibility: keyboard operable, visible focus, labels, `prefers-reduced-motion` respected.

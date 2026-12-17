@@ -30,7 +30,7 @@ interface Rendered { subject: string; html: string; text: string }
 const C = { navy: "#14261F", ivory: "#F7F3EA", gold: "#9A7A2E", ink: "#1C2321", muted: "#5B6461", rule: "#E2DCCD" };
 
 function layout(opts: { preheader: string; heading: string; paragraphs: string[]; cta?: { label: string; url: string }; footnote?: string; unsubscribeUrl?: string }): { html: string; text: string } {
-  const p = opts.paragraphs.map((x) => `<p style="margin:0 0 16px;font:16px/1.6 Georgia,'Times New Roman',serif;color:${C.ink}">${x}</p>`).join("");
+  const p = opts.paragraphs.map((x) => `<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.ink}">${x}</p>`).join("");
   const cta = opts.cta
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${C.navy};border-radius:2px"><a href="${opts.cta.url}" style="display:inline-block;padding:14px 26px;font:600 15px/1 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em">${escapeHtml(opts.cta.label)}</a></td></tr></table>
        <p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">If the button does not work, copy this link into your browser:<br><span style="word-break:break-all;color:${C.navy}">${opts.cta.url}</span></p>`
@@ -43,7 +43,7 @@ function layout(opts: { preheader: string; heading: string; paragraphs: string[]
 <tr><td style="background:${C.navy};padding:22px 32px;border-bottom:3px solid ${C.gold}">
 <span style="font:600 13px/1 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;letter-spacing:.22em;color:#E9DDBC;text-transform:uppercase">Academy of Legal Assistants</span></td></tr>
 <tr><td style="padding:36px 32px 12px">
-<h1 style="margin:0 0 20px;font:400 28px/1.25 Georgia,'Times New Roman',serif;color:${C.navy}">${escapeHtml(opts.heading)}</h1>
+<h1 style="margin:0 0 20px;font:400 28px/1.25 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.navy}">${escapeHtml(opts.heading)}</h1>
 ${p}${cta}
 ${opts.footnote ? `<p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">${opts.footnote}</p>` : ""}
 </td></tr>
@@ -365,7 +365,7 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
   const ov = settings.emailOverrides[t];
   if (ov?.subject) r.subject = ov.subject;
   if (ov?.intro) {
-    r.html = r.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 Georgia,serif;color:${C.ink}">${escapeHtml(ov.intro)}</p>`);
+    r.html = r.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.ink}">${escapeHtml(ov.intro)}</p>`);
     r.text = ov.intro + "\n\n" + r.text;
   }
 

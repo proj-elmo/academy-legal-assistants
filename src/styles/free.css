@@ -45,7 +45,7 @@
 .fd-intro { padding-top: clamp(2.5rem, 7vw, 5rem); }
 .fd-intro-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(2rem, 6vw, 5rem); align-items: center; }
 .fd-intro h1 { font-size: clamp(2.6rem, 6.4vw, 4.9rem); line-height: 1; letter-spacing: -0.022em; max-width: 12ch; margin-bottom: 0.45em; }
-.fd-intro h1 em { font-style: italic; color: var(--gold-ink); display: block; }
+.fd-intro h1 em { font-style: normal; color: var(--gold-ink); display: block; }
 .fd-intro-copy > p:not(.eyebrow):not(.lede) { max-width: 58ch; color: var(--ink-2); }
 .fd-intro-form { margin-top: 1.75rem; max-width: 30rem; }
 .fd-intro-form input { max-width: 20rem; }
@@ -298,7 +298,7 @@
 .fd-bub .who { display: block; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; margin-bottom: 0.2rem; opacity: 0.75; }
 .fd-bub.is-caller { align-self: flex-start; background: var(--white); border: 1px solid var(--rule); border-bottom-left-radius: 4px; }
 .fd-bub.is-you { align-self: flex-end; background: var(--green-900); color: #f3ecda; border-bottom-right-radius: 4px; }
-.fd-bub.is-narrator { align-self: center; max-width: 92%; background: transparent; color: var(--muted); font-style: italic; text-align: center; font-family: var(--serif); padding: 0.2rem 0.5rem; }
+.fd-bub.is-narrator { align-self: center; max-width: 92%; background: transparent; color: var(--muted); font-style: normal; text-align: center; font-family: var(--serif); padding: 0.2rem 0.5rem; }
 .fd-bub.is-fb { align-self: stretch; max-width: none; border-radius: var(--r); border-left: 3px solid var(--green-700); background: var(--info-bg); font-size: 0.92rem; }
 .fd-bub.is-fb.is-correct { border-color: var(--ok); background: var(--ok-bg); }
 .fd-bub.is-fb.is-partial { border-color: var(--warn); background: var(--warn-bg); }

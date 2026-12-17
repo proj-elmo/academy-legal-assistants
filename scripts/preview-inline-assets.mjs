@@ -9,7 +9,6 @@
  *      service binding named STATIC, and provides an ASSETS shim to the Astro adapter.
  *
  * Run after `astro build --mode preview`; deploy (1) first, then (2), each with wrangler.
- * Newsreader's Vietnamese and Latin Extended subsets are omitted: English text never requests them.
  */
 import { cpSync, mkdirSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative, extname } from "node:path";
@@ -18,7 +17,7 @@ const root = new URL("../.cloudflare/output/v1/workers/default/", import.meta.ur
 const assets = join(root, "assets");
 const bundle = join(root, "bundle");
 const out = new URL("../.cloudflare/preview-static/", import.meta.url).pathname;
-const SKIP = /(vietnamese|latin-ext)|^_headers$/;
+const SKIP = /^_headers$/;
 const TYPES = {
   ".css": "text/css; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".svg": "image/svg+xml",
   ".xml": "application/xml; charset=utf-8", ".txt": "text/plain; charset=utf-8", ".woff2": "font/woff2", ".png": "image/png",

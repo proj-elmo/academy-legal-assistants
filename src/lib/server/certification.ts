@@ -1,4 +1,6 @@
-import { PDFDocument, StandardFonts, rgb, type PDFPage, type PDFFont } from "pdf-lib";
+import { PDFDocument, rgb, type PDFPage, type PDFFont } from "pdf-lib";
+import fontkit from "@pdf-lib/fontkit";
+import { GSN_BOOK_TTF, GSN_SEMIBOLD_TTF, GSN_BOOK_BADGE_WOFF2, GSN_SEMIBOLD_BADGE_WOFF2 } from "./brand-fonts";
 import qrcode from "qrcode-generator";
 import { first, run } from "./db";
 import { appUrl, getEnv } from "./env";
@@ -102,6 +104,10 @@ export function qrSvg(text: string, size = 160, fg = "#14261F"): string {
 
 // ------------------------------------------------------------------ badges (SVG)
 
+/** Gill Sans Nova embedded in the badge: it is often shown as an <img>, which cannot fetch webfonts. */
+export const BADGE_FONT_STYLE = `<style>@font-face{font-family:"GSN Badge";src:url(data:font/woff2;base64,${GSN_BOOK_BADGE_WOFF2}) format("woff2");font-weight:300 499}@font-face{font-family:"GSN Badge";src:url(data:font/woff2;base64,${GSN_SEMIBOLD_BADGE_WOFF2}) format("woff2");font-weight:500 900}</style>`;
+export const BADGE_FONT = `'GSN Badge', 'Gill Sans Nova', 'Gill Sans', sans-serif`;
+
 export function badgeSvg(kind: "certified" | "active", opts: { credential?: string; year?: string; validUntil?: string } = {}): string {
   const active = kind === "active";
   const ring = active ? "#9A7A2E" : "#14261F";
@@ -115,18 +121,18 @@ export function badgeSvg(kind: "certified" | "active", opts: { credential?: stri
     return `<line x1="${(120 + r1 * Math.cos(a)).toFixed(1)}" y1="${(120 + r1 * Math.sin(a)).toFixed(1)}" x2="${(120 + r2 * Math.cos(a)).toFixed(1)}" y2="${(120 + r2 * Math.sin(a)).toFixed(1)}" stroke="${ring}" stroke-width="1.2"/>`;
   }).join("");
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Academy of Legal Assistants — ${label.toLowerCase()} badge">
-<defs><path id="arcTop" d="M 38 120 A 82 82 0 0 1 202 120"/><path id="arcBot" d="M 46 128 A 74 74 0 0 0 194 128"/></defs>
+${BADGE_FONT_STYLE}<defs><path id="arcTop" d="M 38 120 A 82 82 0 0 1 202 120"/><path id="arcBot" d="M 46 128 A 74 74 0 0 0 194 128"/></defs>
 <circle cx="120" cy="120" r="118" fill="${field}" stroke="${ring}" stroke-width="3"/>${ticks}
 <circle cx="120" cy="120" r="98" fill="none" stroke="${ring}" stroke-width="1"/>
 <circle cx="120" cy="120" r="62" fill="none" stroke="${ring}" stroke-width="1.5"/>
-<text font-family="Georgia, 'Times New Roman', serif" font-size="11" letter-spacing="1.6" fill="${ink}"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ACADEMY OF LEGAL ASSISTANTS</textPath></text>
-<text font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="${ring === "#14261F" && !active ? "#9A7A2E" : ink}"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">${label}</textPath></text>
+<text font-family="${BADGE_FONT}" font-size="11" letter-spacing="1.6" fill="${ink}"><textPath href="#arcTop" startOffset="50%" text-anchor="middle">ACADEMY OF LEGAL ASSISTANTS</textPath></text>
+<text font-family="${BADGE_FONT}" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="${ring === "#14261F" && !active ? "#9A7A2E" : ink}"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">${label}</textPath></text>
 <g transform="translate(120 100) scale(0.85)" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="square">
 <path d="M-26 22 V-4 A26 26 0 0 1 26 -4 V22"/><path d="M-15 22 V-2 A15 15 0 0 1 15 -2 V22"/><line x1="-34" y1="22" x2="34" y2="22"/><line x1="-30" y1="28" x2="30" y2="28"/></g>
-<text x="120" y="143" text-anchor="middle" font-family="Georgia, serif" font-size="14" fill="${ink}" letter-spacing="2">ACLA</text>
+<text x="120" y="143" text-anchor="middle" font-family="${BADGE_FONT}" font-size="14" fill="${ink}" letter-spacing="2">ACLA</text>
 ${active && opts.validUntil
-  ? `<text x="120" y="157" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="6.5" fill="${ink}" letter-spacing="1.2">ACTIVE UNTIL</text><text x="120" y="167" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
-  : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="'Gill Sans Nova', 'Gill Sans', Helvetica, Arial, sans-serif" font-size="7.5" fill="${ink}" letter-spacing="1.5">EARNED ${opts.year}</text>` : ""}
+  ? `<text x="120" y="157" text-anchor="middle" font-family="${BADGE_FONT}" font-size="6.5" fill="${ink}" letter-spacing="1.2">ACTIVE UNTIL</text><text x="120" y="167" text-anchor="middle" font-family="${BADGE_FONT}" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
+  : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="${BADGE_FONT}" font-size="7.5" fill="${ink}" letter-spacing="1.5">EARNED ${opts.year}</text>` : ""}
 </svg>`;
 }
 
@@ -136,6 +142,18 @@ const NAVY = rgb(0x14 / 255, 0x26 / 255, 0x1f / 255);
 const GOLD = rgb(0x9a / 255, 0x7a / 255, 0x2e / 255);
 const IVORY = rgb(0xfa / 255, 0xf6 / 255, 0xec / 255);
 const MUTED = rgb(0.36, 0.39, 0.38);
+
+const b64 = (s: string) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+
+/** Keep only characters the embedded font can draw: accents outside it fall back to the base letter, anything else to "?". */
+function drawable(font: PDFFont, text: string): string {
+  const ok = new Set(font.getCharacterSet());
+  return [...text].map((ch) => {
+    if (ok.has(ch.codePointAt(0)!)) return ch;
+    const base = ch.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    return base && [...base].every((c) => ok.has(c.codePointAt(0)!)) ? base : "?";
+  }).join("");
+}
 
 function centred(page: PDFPage, text: string, y: number, font: PDFFont, size: number, color = NAVY, spacing = 0) {
   const w = font.widthOfTextAtSize(text, size) + spacing * (text.length - 1);
@@ -164,10 +182,12 @@ export async function certificatePdf(cert: { credential_id: string; holder_name:
   pdf.setCreator("Academy of Legal Assistants");
   const page = pdf.addPage([841.89, 595.28]); // A4 landscape
   const W = page.getWidth(), H = page.getHeight();
-  const serif = await pdf.embedFont(StandardFonts.TimesRoman);
-  const serifItalic = await pdf.embedFont(StandardFonts.TimesRomanItalic);
-  const sans = await pdf.embedFont(StandardFonts.Helvetica);
-  const sansBold = await pdf.embedFont(StandardFonts.HelveticaBold);
+  // Gill Sans Nova throughout (the brand's only typeface): Book for text, SemiBold for labels.
+  pdf.registerFontkit(fontkit);
+  const book = await pdf.embedFont(b64(GSN_BOOK_TTF), { subset: true });
+  const semi = await pdf.embedFont(b64(GSN_SEMIBOLD_TTF), { subset: true });
+  const serif = book, serifItalic = book, sans = book, sansBold = semi;
+  cert = { ...cert, holder_name: drawable(book, cert.holder_name) };
 
   page.drawRectangle({ x: 0, y: 0, width: W, height: H, color: IVORY });
   page.drawRectangle({ x: 22, y: 22, width: W - 44, height: H - 44, borderColor: NAVY, borderWidth: 2.2 });

@@ -9,7 +9,7 @@ const rows = await all<{ id: string; to_email: string; template: string; subject
 );
 ---
 <html lang="en"><head><meta name="robots" content="noindex" /><title>Dev outbox</title></head>
-<body style="font-family:system-ui;max-width:900px;margin:2rem auto">
+<body style="font-family:'Gill Sans Nova','Gill Sans',sans-serif;max-width:900px;margin:2rem auto">
 <h1>Development outbox</h1>
 {rows.map((r) => (
   <article style="border:1px solid #ccc;padding:1rem;margin:1rem 0" data-template={r.template} data-to={r.to_email}>

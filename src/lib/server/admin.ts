@@ -306,7 +306,7 @@ export function applyEmailOverride(r: { subject: string; html: string; text: str
   const out = { ...r };
   if (ov?.subject) out.subject = ov.subject;
   if (ov?.intro) {
-    out.html = out.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 Georgia,serif;color:#1C2321">${esc(ov.intro)}</p>`);
+    out.html = out.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:#1C2321">${esc(ov.intro)}</p>`);
     out.text = ov.intro + "\n\n" + out.text;
   }
   return out;

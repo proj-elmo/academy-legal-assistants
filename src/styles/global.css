@@ -1,6 +1,4 @@
 /* Academy of Legal Assistants — design system. See DESIGN_SYSTEM.md. */
-@import "@fontsource-variable/newsreader/opsz.css";
-@import "@fontsource-variable/newsreader/opsz-italic.css";
 
 /* Gill Sans Nova (licensed webfont, self-hosted from /public/fonts). */
 @font-face { font-family: "Gill Sans Nova"; src: url("/fonts/GillSansNova-Book.woff2") format("woff2"); font-weight: 300 400; font-style: normal; font-display: swap; }
@@ -34,9 +32,10 @@
   --warn-bg: #fbf1d9;
   --info-bg: #e9eef2;
 
-  --serif: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  /* One typeface throughout: Gill Sans Nova. --serif is kept as the display token name; it is Gill Sans Nova too. */
+  --serif: "Gill Sans Nova", "Gill Sans", "Gill Sans MT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --sans: "Gill Sans Nova", "Gill Sans", "Gill Sans MT", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --mono: "Gill Sans Nova", "Gill Sans", "Gill Sans MT", system-ui, sans-serif; /* figures use tabular-nums */
 
   --r: 3px;
   --r-lg: 4px;
@@ -50,7 +49,10 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; scroll-behavior: smooth; font-synthesis: none; }
+/* Only Gill Sans Nova Book, SemiBold and Bold exist: no italic or other faces are synthesised. Emphasis is upright. */
+em, i, cite, q, dfn, address { font-style: normal; }
+em { font-weight: 600; }
 body {
   margin: 0;
   font-family: var(--sans);
@@ -69,6 +71,7 @@ a:hover { color: var(--gold-ink); }
 hr { border: 0; border-top: 1px solid var(--rule); margin: 2.5rem 0; }
 
 h1, h2, h3, h4 { font-family: var(--serif); font-weight: 400; line-height: 1.15; color: var(--green-900); margin: 0 0 0.6em; letter-spacing: -0.01em; }
+h1 em, h2 em, h3 em, h4 em { font-style: normal; font-weight: inherit; } /* Gill Sans Nova has no italic here: emphasis in headings is carried by colour */
 h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
 h2 { font-size: clamp(1.65rem, 3vw, 2.4rem); }
 h3 { font-size: 1.4rem; }
@@ -242,7 +245,7 @@ textarea { min-height: 7rem; resize: vertical; }
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; padding: clamp(3.5rem, 9vw, 7rem) 0 clamp(3rem, 7vw, 5rem); }
 .hero h1 { max-width: 16ch; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1.02; letter-spacing: -0.02em; }
-.hero h1 em { font-style: italic; color: var(--gold-ink); }
+.hero h1 em { font-style: normal; color: var(--gold-ink); }
 .hero-motif { position: absolute; right: -6rem; top: 50%; transform: translateY(-50%); width: min(46vw, 620px); opacity: 0.9; pointer-events: none; }
 @media (max-width: 900px) { .hero-motif { display: none; } }
 .page-head { padding: clamp(3rem, 7vw, 5rem) 0 clamp(2rem, 4vw, 3rem); border-bottom: 1px solid var(--rule); }

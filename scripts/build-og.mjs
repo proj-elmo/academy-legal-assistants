@@ -5,7 +5,7 @@ const emblem = readFileSync("public/brand/emblem.svg", "utf8");
 const font = (f) => "data:font/woff2;base64," + readFileSync(`public/fonts/${f}`).toString("base64");
 const html = `<!doctype html><html><head><style>
 @font-face{font-family:GSN;src:url(${font("GillSansNova-Book.woff2")});font-weight:400}@font-face{font-family:GSN;src:url(${font("GillSansNova-SemiBold.woff2")});font-weight:600}
-body{margin:0;width:1200px;height:630px;background:#14261F;font-family:Georgia,serif;color:#F7F3EA;position:relative;overflow:hidden}
+body{margin:0;width:1200px;height:630px;background:#14261F;font-family:GSN,sans-serif;color:#F7F3EA;position:relative;overflow:hidden}
 .g{position:absolute;inset:0;background-image:radial-gradient(circle at 1px 1px,rgba(247,243,234,.07) 1px,transparent 0);background-size:22px 22px}
 .e{position:absolute;right:90px;top:120px;width:390px;height:390px;opacity:.95}
 .t{position:absolute;left:90px;top:150px;width:620px}
