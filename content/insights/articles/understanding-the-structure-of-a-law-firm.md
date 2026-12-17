@@ -1,8 +1,8 @@
 ---
 {
   "slug": "understanding-the-structure-of-a-law-firm",
-  "title": "Understanding the structure of a law firm",
-  "dek": "Who owns a law firm, who does the legal work, who keeps it compliant and who keeps it running? A clear guide to how firms in England and Wales are organised, and where legal support roles fit.",
+  "title": "Law firm structure explained: who owns it, who runs it, and where you fit",
+  "dek": "Who owns a law firm, who does the legal work, who keeps it compliant and who keeps the lights on? A plain-English guide to law firm structure in England and Wales, and where legal support roles sit within it.",
   "format": "explainer",
   "category": "legal-workplace",
   "tags": ["law-firm-structure", "legal-assistants", "professional-conduct", "teamwork"],
@@ -23,13 +23,13 @@
   "jurisdictions": ["England and Wales"],
   "takeaways": [
     "Law firms in England and Wales can be run by a sole practitioner, as a partnership, as a limited liability partnership or as a company, and some are licensed as alternative business structures with non-lawyer owners or managers.",
-    "Inside the firm, work is organised around fee earners (who carry out and are responsible for client work), the support staff who work with them, and business services teams who run the firm.",
+    "Inside the firm, work is organised around fee earners (who carry out and answer for client work), the support staff who work with them, and the business services teams who run the firm.",
     "Firms regulated by the SRA must have named compliance roles, including a Compliance Officer for Legal Practice (COLP) and a Compliance Officer for Finance and Administration (COFA).",
-    "Every matter follows a broadly similar path, from enquiry and conflict check to closure and archiving, and support staff contribute at every stage.",
+    "Every matter follows a broadly similar path, from enquiry and conflict check to closure and archiving, and support staff have a hand in every stage.",
     "Knowing the structure tells you who to ask, who is accountable and where to escalate. That is the practical reason to learn it."
   ],
-  "seoTitle": "Law Firm Structure Explained: Roles, Teams and Ownership",
-  "seoDescription": "How law firms in England and Wales are organised: ownership, partners and fee earners, compliance roles such as COLP and COFA, business services and support.",
+  "seoTitle": "Law firm structure explained: roles, teams and ownership",
+  "seoDescription": "Law firm structure in England and Wales explained: ownership, partners and fee earners, compliance roles such as COLP and COFA, business services and support.",
   "sources": [
     { "id": "s1", "title": "SRA Authorisation of Firms Rules", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/standards-regulations/authorisation-firms-rules/", "accessed": "2026-12-17", "note": "Authorisation of firms and the requirement for a COLP and COFA." },
     { "id": "s2", "title": "Responsibilities of COLPs and COFAs (guidance)", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/solicitors/guidance/responsibilities-of-colps-and-cofas/", "accessed": "2026-12-17", "note": "What the compliance officer roles involve." },
@@ -63,7 +63,7 @@
           { "id": "colp", "text": "Compliance Officer for Legal Practice (COLP)", "bucket": "compliance" },
           { "id": "cofa", "text": "Compliance Officer for Finance and Administration (COFA)", "bucket": "compliance" }
         ],
-        "explanation": "Firms vary, and some people wear more than one hat: a partner may also be the COLP, and some paralegals and legal assistants record chargeable time. The broad split between fee earners, legal support, business services and compliance roles holds in most firms."
+        "explanation": "Firms vary, and some people wear more than one hat: a partner may also be the COLP, and some paralegals and legal assistants record chargeable time. Even so, the broad split between fee earners, legal support, business services and compliance roles holds in most firms."
       }
     }
   ],
@@ -110,15 +110,15 @@
   ]
 }
 ---
-## Why structure matters to you
+## Why law firm structure matters to you
 
-On your first day in a law firm, you will meet partners, associates, trainees, paralegals, secretaries, the accounts team, IT, risk and compliance, and perhaps people with titles you have never heard. It can feel like a maze. Understanding the structure turns it into a map: it tells you who owns a decision, who is accountable for a piece of work and who to go to when something is wrong.
+Day one in a law firm is a parade of titles. Partners, associates, trainees, paralegals, secretaries, the accounts team, IT, risk and compliance, and at least one person whose job title nobody, including them, can quite explain. It feels like a maze. Understanding law firm structure turns it into a map: it tells you who owns a decision, who answers for a piece of work, and whose door to knock on when something goes wrong.
 
-This guide explains how firms in England and Wales are owned and organised, the main roles and teams, and how a matter moves through a firm. It is written for people in or entering legal support. If you are still deciding which support role suits you, read [legal assistant vs legal secretary vs paralegal](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) alongside it.
+This guide covers how firms in England and Wales are owned and organised, the main roles and teams, and how a matter travels through a firm from first phone call to archive box. It is written for people in legal support or on their way in. If you are still weighing up which support role suits you, read our comparison of [legal assistants, legal secretaries and paralegals](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) alongside it.
 
 ## How law firms are owned
 
-A firm's legal structure determines who owns it, who shares the profits and who bears the risk. You will mainly notice it in titles and in the firm's name.
+A firm's legal structure decides who owns it, who shares the profits and who carries the risk. Day to day, you mostly notice it in people's titles and in the letters after the firm's name.
 
 | Structure | In outline | What you might notice |
 |---|---|---|
@@ -128,29 +128,29 @@ A firm's legal structure determines who owns it, who shares the profits and who 
 | Company | A limited company owned by shareholders and run by directors | "Limited" or "Ltd"; directors rather than partners |
 | Alternative business structure (ABS) | A firm licensed under the Legal Services Act 2007 that has non-lawyer owners or managers | May be owned by, or part of, a wider business; you may see non-lawyers in senior management |
 
-Firms providing reserved legal activities must be authorised by a regulator. For solicitors' firms, that is usually the Solicitors Regulation Authority, under its [Authorisation of Firms Rules](https://www.sra.org.uk/solicitors/standards-regulations/authorisation-firms-rules/).
+Firms providing reserved legal activities must be authorised by a regulator. For solicitors' firms that is usually the Solicitors Regulation Authority, under its [Authorisation of Firms Rules](https://www.sra.org.uk/solicitors/standards-regulations/authorisation-firms-rules/).
 
 ### Partners and members
 
-In many firms, partners are the senior lawyers who own the business. Firms use different arrangements: some distinguish between **equity partners**, who share in the profits and own a stake, and **salaried** or **fixed-share partners**, who are senior lawyers with partner status but a different financial arrangement. Titles vary widely, so take your cue from how your firm uses them.
+In many firms the partners are the senior lawyers who own the business. The arrangements differ from firm to firm: some distinguish between **equity partners**, who own a stake and share in the profits, and **salaried** or **fixed-share partners**, senior lawyers with the partner title on the door but a different financial deal behind it. Titles vary enormously, so take your cue from how your own firm uses them, and don't ask anyone at the Christmas party which kind they are.
 
 ## How firms are managed
 
-Ownership and management are not the same thing. In all but the smallest firms, the owners delegate the day-to-day running of the business to a smaller group. Titles vary, but you will commonly meet:
+Owning a firm and running it are different jobs. In all but the smallest practices, the owners hand day-to-day management to a smaller group. Titles vary, but you will commonly meet:
 
-- a **senior partner** or **chair**, who often leads the partnership and represents the firm externally;
-- a **managing partner** or **chief executive**, responsible for running the firm as a business;
-- a **management board** or **executive committee**, which makes strategic and financial decisions;
-- **heads of department** or **practice group leaders**, who manage the lawyers and work in a practice area;
-- senior business managers, such as a **chief operating officer**, **finance director** or, in smaller firms, a **practice manager** who covers finance, people, premises and IT.
+- a **senior partner** or **chair**, who often leads the partnership and represents the firm to the outside world;
+- a **managing partner** or **chief executive**, who runs the firm as a business;
+- a **management board** or **executive committee**, which takes strategic and financial decisions;
+- **heads of department** or **practice group leaders**, who manage the lawyers and the work in a practice area;
+- senior business managers, such as a **chief operating officer**, a **finance director** or, in smaller firms, a **practice manager** who covers finance, people, premises and IT in one heroic job description.
 
-For legal support staff, the most important layer is usually the closest one: your team leader, the head of your department and the fee earners you support. But knowing who sits above them helps you understand where decisions about systems, policies and resourcing are actually made.
+For legal support staff, the layer that matters most is usually the nearest one: your team leader, your head of department and the fee earners you support. Still, knowing who sits above them tells you where decisions about systems, policies and resourcing actually get made, which explains a great deal about why the new time recording system arrived when it did.
 
 ## The people: fee earners and the teams around them
 
 ### Fee earners
 
-A **fee earner** is anyone whose time on client work is recorded and, usually, billed. Fee earners carry out and take responsibility for legal work. They typically include:
+A **fee earner** is anyone whose time on client work is recorded and, usually, billed. Fee earners carry out legal work and take responsibility for it. They typically include:
 
 - **Partners** and other senior lawyers, who lead client relationships and supervise teams.
 - **Associates** and **senior associates**, qualified solicitors who run matters.
@@ -160,35 +160,35 @@ A **fee earner** is anyone whose time on client work is recorded and, usually, b
 
 ### Legal support
 
-Legal support staff work directly alongside fee earners. Titles include **legal assistant**, **legal secretary**, **practice assistant**, **team assistant** and **legal virtual assistant**. The work covers document preparation, diary and deadline management, file management, correspondence, client onboarding support, billing support and much more. In some firms, legal assistants also record chargeable time.
+Legal support staff work shoulder to shoulder with fee earners. The titles include **legal assistant**, **legal secretary**, **practice assistant**, **team assistant** and **legal virtual assistant**. The work spans document preparation, diary and deadline management, file management, correspondence, client onboarding support, billing support and a long tail of everything else. In some firms, legal assistants record chargeable time too.
 
-What all these roles have in common is that they support solicitors rather than advise clients. Our guide to [what a legal assistant does](/insights/what-does-a-legal-assistant-do) explains the role in detail, and [how solicitors and legal support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together) explains how the working relationship operates day to day.
+The common thread is that these roles support solicitors; they do not advise clients. Our guide to [what a legal assistant does all day](/insights/what-does-a-legal-assistant-do) explains the role in detail, and our piece on [how solicitors and support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together) covers the working relationship as it plays out day to day.
 
 ### Supervision runs through everything
 
-The SRA's [Code of Conduct for Firms](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/) requires firms to have effective systems for supervising clients' matters. In practice, every piece of client work has a responsible fee earner, and every member of staff has someone who directs and checks their work. Knowing who that is for each matter you touch is one of the first things to establish.
+The SRA's [Code of Conduct for Firms](https://www.sra.org.uk/solicitors/standards-regulations/code-conduct-firms/) requires firms to have effective systems for supervising clients' matters. In practice, every piece of client work has a responsible fee earner, and everyone on the staff has someone who directs and checks their work. Working out who that is for each matter you touch is one of the first jobs in any new seat.
 
 ## Named compliance roles
 
-SRA-authorised firms must appoint people to specific compliance roles. The two you will hear about most are:
+SRA-authorised firms must appoint people to particular compliance roles. The two you will hear about most are:
 
 - **Compliance Officer for Legal Practice (COLP).** Responsible for the firm's systems for complying with the SRA's regulatory arrangements, and for recording and reporting breaches.
 - **Compliance Officer for Finance and Administration (COFA).** Responsible for compliance with the SRA Accounts Rules, which govern how firms handle client money.
 
-The SRA's guidance on the [responsibilities of COLPs and COFAs](https://www.sra.org.uk/solicitors/guidance/responsibilities-of-colps-and-cofas/) explains the roles. In smaller firms, the same partner may hold both.
+The SRA's guidance on the [responsibilities of COLPs and COFAs](https://www.sra.org.uk/solicitors/guidance/responsibilities-of-colps-and-cofas/) explains both roles. In a smaller firm the same partner may wear both hats.
 
-You may also meet:
+You may also come across:
 
-- a **nominated officer** for money laundering reporting, often called the **MLRO**, which firms within scope of the [Money Laundering Regulations 2017](https://www.legislation.gov.uk/uksi/2017/692/contents) must appoint;
+- a **nominated officer** for money laundering reporting, usually called the **MLRO**, whom firms within scope of the [Money Laundering Regulations 2017](https://www.legislation.gov.uk/uksi/2017/692/contents) must appoint;
 - a **data protection lead** or, where one is required, a **data protection officer**;
 - a **risk and compliance team** in larger firms, handling conflicts, client due diligence, complaints and policies.
 
 > [!KEY] Why support staff need to know these names
-> If you suspect a breach of the rules, a money laundering concern or a data breach, your firm's procedures will tell you who to report it to. Often that is one of these named people. Knowing who they are before you need them is part of acting professionally.
+> If you suspect a breach of the rules, a money laundering concern or a data breach, your firm's procedures will tell you who to report it to, and that is often one of these named people. Knowing who they are before you need them is part of behaving professionally.
 
 ## Business services
 
-Business services teams (sometimes called support functions) run the firm as a business. Larger firms have specialist teams; in smaller firms, a practice manager may cover several areas.
+Business services teams (also called support functions) run the firm as a business. Larger firms have a specialist team for each; in smaller firms, one practice manager may cover several.
 
 | Team | What it does | When you might deal with it |
 |---|---|---|
@@ -202,10 +202,10 @@ Business services teams (sometimes called support functions) run the firm as a b
 
 ## Practice areas and departments
 
-Most firms organise fee earners into departments or practice groups. Common groupings include:
+Most firms group their fee earners into departments or practice groups. The usual line-up:
 
-- **Litigation and dispute resolution**, including commercial disputes, personal injury, employment claims and insolvency. See [an introduction to litigation support](/insights/introduction-to-litigation-support).
-- **Corporate and commercial**, including company transactions, company secretarial work and commercial contracts. See [an introduction to corporate legal support](/insights/introduction-to-corporate-legal-support).
+- **Litigation and dispute resolution**, including commercial disputes, personal injury, employment claims and insolvency. Our [introduction to litigation support](/insights/introduction-to-litigation-support) explains the support side.
+- **Corporate and commercial**, including company transactions, company secretarial work and commercial contracts. See our [introduction to corporate legal support](/insights/introduction-to-corporate-legal-support).
 - **Real estate and conveyancing**, covering commercial property and residential sales and purchases.
 - **Private client**, covering wills, trusts, probate and estate administration.
 - **Family**, covering divorce, finances and children matters.
@@ -213,18 +213,18 @@ Most firms organise fee earners into departments or practice groups. Common grou
 
 ## Types of firm
 
-The same roles appear across very different organisations:
+The same roles crop up in very different organisations:
 
-- **Large and international firms**, with many offices, large specialist teams and extensive business services.
-- **National and regional firms**, offering a broad range of services across several offices.
+- **Large and international firms**, with many offices, big specialist teams and extensive business services.
+- **National and regional firms**, offering a broad spread of services across several offices.
 - **High-street firms**, serving individuals and local businesses, often with small teams covering several practice areas.
 - **Boutique firms**, specialising in a narrow area of law.
 
-Outside private practice, **in-house legal teams** in companies and public bodies also employ legal support staff, although their structure is different because their client is their own organisation.
+Outside private practice, **in-house legal teams** in companies and public bodies also employ legal support staff, although they are structured differently because their client is their own organisation.
 
 ### How firm size shapes support work
 
-The same job title can mean quite different work depending on the firm.
+The same job title can mean quite different days depending on where you sit.
 
 | | Larger firms | Smaller firms |
 |---|---|---|
@@ -234,11 +234,11 @@ The same job title can mean quite different work depending on the firm.
 | Supervision | Layered: team leaders, supervisors, department heads | Direct: often a partner supervises everyone |
 | Who you ask | The right specialist team | Usually the same few people for everything |
 
-Neither is better. Larger firms offer depth and structured progression; smaller firms often offer breadth and earlier responsibility. Knowing which environment suits you is useful when you are [planning your career](/insights/legal-assistant-career-progression).
+Neither is better. Larger firms tend to offer depth and structured progression; smaller firms often offer breadth and responsibility sooner. Knowing which suits you is worth working out when you are [planning your next career move](/insights/legal-assistant-career-progression).
 
 ## How a matter moves through a firm
 
-Whatever the size of the firm, client work follows a broadly similar path.
+Whatever the size of the firm, client work follows a broadly similar route.
 
 ```process
 Enquiry | A potential client makes contact. The firm records the enquiry and identifies who might act.
@@ -247,16 +247,16 @@ Client due diligence | Identity and, where required, anti-money laundering check
 Engagement | The client receives the firm's terms and client care information, and the matter is opened on the system.
 The work | Fee earners advise and act, supported by legal support staff, under supervision.
 Billing | Time and disbursements are recorded and bills are raised, with any client money handled under the Accounts Rules.
-Closure and archiving | The matter is closed, final steps are completed and the file is archived for the required period.
+Closure and archiving | The matter is closed, the final steps are completed and the file is archived for the required period.
 ```
 
-Legal support staff contribute at every stage, from opening the matter to archiving it. Modules 1 and 2 of the [ALA curriculum](/curriculum) cover the profession and life inside a firm in detail.
+Legal support staff have a hand in every stage, from opening the matter to boxing it up for the archive. Modules 1 and 2 of the [ALA curriculum](/curriculum) cover the profession and life inside a firm in detail.
 
 {{exercise:firm-structure-who-is-who}}
 
 ## A quick guide to titles
 
-Titles are not standardised across the profession, so treat this as a general guide.
+Titles are not standardised across the profession, so treat this as a rough guide and expect exceptions.
 
 | Title | Usually means |
 |---|---|
@@ -274,26 +274,26 @@ Titles are not standardised across the profession, so treat this as a general gu
 
 ```qa
 Q: What does "fee earner" mean if I don't record time?
-A: Fee earners are the people whose time on client work generates the firm's fees. Whether legal support staff record chargeable time depends on the firm and the role. Even if you do not, your work contributes directly to matters that are billed.
+A: Fee earners are the people whose time on client work generates the firm's fees. Whether legal support staff record chargeable time depends on the firm and the role. Even if you don't, your work feeds directly into matters that are billed.
 Q: Is an LLP partner the same as a partner in a partnership?
 A: Not legally. In an LLP the owners are members of a separate legal entity, but many LLPs still call their members partners. In everyday working life the distinction rarely affects support staff.
 Q: Who should I go to with a compliance worry?
-A: Start with your supervisor unless the worry concerns them or the firm's policy says otherwise. Your firm's procedures will name who receives reports about breaches of the rules, money laundering suspicions and data breaches, and these are often the COLP, the MLRO and the data protection lead.
+A: Start with your supervisor, unless the worry concerns them or the firm's policy says otherwise. Your firm's procedures will name who receives reports about breaches of the rules, money laundering suspicions and data breaches, and these are often the COLP, the MLRO and the data protection lead.
 Q: Do all firms have a COLP and a COFA?
 A: Firms authorised by the SRA must have both, though in a small firm one person may hold both roles. Firms regulated by other approved regulators have their own requirements.
 ```
 
 ## Putting it into practice
 
-When you join a firm or team, find out:
+When you join a firm or a new team, find out:
 
 1. Who supervises you, and who is responsible for each matter you work on.
 2. Who the COLP, COFA and MLRO are, and how to report a concern.
-3. Which business services teams you will deal with most, and how to contact them.
-4. How a matter is opened and closed in the firm's systems.
+3. Which business services teams you will deal with most, and how to reach them.
+4. How a matter is opened and closed on the firm's systems.
 
-These questions will make you useful quickly. The rest of this series looks at [how solicitors and support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together), the support work in litigation and corporate practice, and [how legal support roles are changing](/insights/future-of-legal-support-roles).
+Get those four answered in your first fortnight and you will be genuinely useful within weeks. The rest of this series looks at [the working relationship between solicitors and their support teams](/insights/how-solicitors-and-legal-support-teams-work-together), the support work in litigation and corporate practice, and [where legal support roles are heading](/insights/future-of-legal-support-roles).
 
-To experience a law firm from the inside before your first day, try the Academy's free interactive lesson, [Your First Day at a Law Firm](/first-day).
+To see a law firm from the inside before your first day, try the Academy's free interactive lesson, [Your First Day at a Law Firm](/first-day).
 
 {{cta:free-lesson}}

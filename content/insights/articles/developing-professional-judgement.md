@@ -1,8 +1,8 @@
 ---
 {
   "slug": "developing-professional-judgement",
-  "title": "Developing professional judgement in legal support work",
-  "dek": "Rules cover the common cases; judgement handles the rest. A practical method for deciding what to do when the right answer is not obvious, and for knowing when, how and to whom to escalate.",
+  "title": "Professional judgement in the workplace: a legal support guide",
+  "dek": "Procedures cover what the firm can predict. Professional judgement in the workplace covers the rest: a practical method for grey areas, and for knowing when, how and to whom to escalate.",
   "format": "interactive",
   "category": "professional-development",
   "tags": [
@@ -55,14 +55,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Professional judgement is the ability to act well in situations the rules do not spell out; it grows through experience, reflection and good supervision.",
-    "A simple method helps: pause, identify what is at stake, check the rules and your limits, consider options, decide, act and record.",
-    "Escalate when something involves legal advice, a deadline at risk, a possible breach, fraud or money laundering, a conflict, or anything beyond your competence.",
-    "Good escalation is prompt, specific and offers the facts, the risk and a suggested next step.",
-    "Reflecting on decisions afterwards, including the ones that went well, is how judgement improves."
+    "Professional judgement is acting well where the rules run out, and it grows through experience, reflection and decent supervision.",
+    "A simple sequence helps: pause, work out what is at stake, check the rules and your limits, weigh the options, decide, act and record.",
+    "Escalate when there is legal advice, a deadline at risk, a possible breach, fraud or money laundering, a conflict, or anything beyond your competence.",
+    "A good escalation is prompt and specific: the facts, the risk and a suggested next step.",
+    "Look back at your decisions afterwards, the good ones included. That is how judgement improves."
   ],
-  "seoTitle": "Developing professional judgement in legal support",
-  "seoDescription": "A practical method for professional judgement in legal support: deciding in unclear situations, when and how to escalate, and building judgement over time.",
+  "seoTitle": "Professional judgement in the workplace: legal support",
+  "seoDescription": "How legal assistants build professional judgement in the workplace: a method for grey areas, when and how to escalate, and the traps that catch people out.",
   "sources": [
     {
       "id": "s1",
@@ -92,14 +92,14 @@
   "exercises": [
     {
       "id": "dpj-escalate-or-handle",
-      "title": "Escalate or handle?",
+      "title": "Yours to handle, or someone else's call?",
       "spec": {
         "kind": "sort",
-        "prompt": "Sort each situation: can a legal assistant normally handle it within their role, or should it be escalated to the supervising solicitor (or the person the firm names) promptly?",
+        "prompt": "Sort each situation: is it something a legal assistant would normally deal with inside their role, or should it go promptly to the supervising solicitor (or whoever the firm names)?",
         "buckets": [
           {
             "id": "handle",
-            "text": "Handle within my role"
+            "text": "Mine to handle"
           },
           {
             "id": "escalate",
@@ -109,49 +109,49 @@
         "items": [
           {
             "id": "copy",
-            "text": "A client asks for a copy of a letter the firm sent them last week",
+            "text": "A client asks for a copy of a letter the firm sent last week",
             "bucket": "handle"
           },
           {
             "id": "deadline",
-            "text": "You find a court deadline in tomorrow's post that is not in the diary",
+            "text": "Tomorrow's post contains a court deadline that is not in the diary",
             "bucket": "escalate"
           },
           {
             "id": "format",
-            "text": "A draft has inconsistent heading styles",
+            "text": "The heading styles in a draft are inconsistent",
             "bucket": "handle"
           },
           {
             "id": "bank",
-            "text": "An email asks you to change a client's bank details before completion",
+            "text": "An email asks you to change a client's bank details just before completion",
             "bucket": "escalate"
           },
           {
             "id": "advice",
-            "text": "A client asks whether they should sign a settlement agreement",
+            "text": "A client asks whether they ought to sign a settlement agreement",
             "bucket": "escalate"
           },
           {
             "id": "book",
-            "text": "A fee earner asks you to book a meeting room for a client meeting",
+            "text": "A fee earner asks you to book a room for a client meeting",
             "bucket": "handle"
           },
           {
             "id": "connection",
-            "text": "You recognise a new client's opponent as a current client of the firm",
+            "text": "You recognise a new client's opponent as an existing client of the firm",
             "bucket": "escalate"
           }
         ],
-        "explanation": "Routine administration is yours to handle. Anything involving advice, deadlines at risk, possible fraud, conflicts or breaches goes to the solicitor or the named person, promptly."
+        "explanation": "Routine administration is yours. Anything touching advice, a deadline at risk, possible fraud, a conflict or a breach goes to the solicitor or the named person, and promptly."
       }
     },
     {
       "id": "dpj-best-escalation",
-      "title": "Write the escalation",
+      "title": "Draft the escalation",
       "spec": {
         "kind": "choice",
-        "prompt": "You notice that a witness statement due to be served tomorrow has not been signed. Which message to the fee earner is the best escalation?",
+        "prompt": "A witness statement due to be served tomorrow has not been signed. Which message to the fee earner is the best escalation?",
         "options": [
           {
             "id": "a",
@@ -172,12 +172,12 @@
         ],
         "answer": "b",
         "feedback": {
-          "a": "Too vague: the fee earner cannot judge urgency.",
-          "b": "Specific, states the risk and deadline, and proposes a next step for the fee earner to approve.",
-          "c": "Signals concern but gives nothing to act on.",
-          "d": "Chasing the client may be the right step, but the fee earner must know a service deadline is at risk."
+          "a": "Far too vague. The fee earner has no idea whether this is urgent.",
+          "b": "Specific, gives the risk and the deadline, and proposes a next step for the fee earner to approve.",
+          "c": "Flags a worry but gives them nothing to act on.",
+          "d": "Chasing the client may well be right, but the fee earner must know a service deadline is in danger."
         },
-        "explanation": "Good escalation gives the facts, the risk and the deadline, and suggests a next step, so the person deciding can act quickly."
+        "explanation": "A good escalation sets out the facts, the risk and the deadline, and suggests a next step, so the person deciding can act straight away."
       }
     }
   ],
@@ -282,112 +282,112 @@
   ]
 }
 ---
-## What professional judgement is
+## Professional judgement in the workplace: the bit the manual leaves out
 
-Rules and procedures cover the situations a firm can predict. Professional judgement is what you use for everything else: the email that does not quite fit the procedure, the caller whose request is unusual, the deadline that seems wrong, the instruction that makes you uneasy. It is the ability to recognise what matters in a situation, decide on a sensible course of action within your role, and know when the decision belongs to someone else.
+Every firm has a procedures manual, and every manual runs out of road somewhere. Professional judgement in the workplace is what takes over at that point: the email that almost fits the process, the caller with an odd request, the court date that looks a day out, the instruction that leaves you slightly uneasy. In practice it means spotting what matters, choosing a sensible course of action inside your role, and recognising when the call is not yours to make.
 
-The legal profession treats judgement as a competence in its own right; the SRA's Statement of Solicitor Competence includes a section on ethics, professionalism and judgment. For legal support professionals, judgement is just as important, because they are often the first to notice that something is wrong. This guide sits alongside our overview of [professional standards in legal administration](/insights/professional-standards-in-legal-administration), which sets out the rules that judgement works within.
+The profession treats this as a skill in its own right. The SRA's Statement of Solicitor Competence has a whole section on ethics, professionalism and judgment (the SRA spells it without the "e"). Support staff need it every bit as much, because the assistant is very often the first person to notice that something is off. Read this alongside our overview of [the professional standards legal administrators work to](/insights/professional-standards-in-legal-administration), which sets the boundaries your judgement operates within.
 
-## A method for unclear situations
+## A method for the grey areas
 
-Experienced practitioners often decide quickly, but underneath there is usually a sequence like this. Using it deliberately, especially early in your career, makes good decisions more reliable.
+Seasoned practitioners seem to decide in a heartbeat. Look closely and there is nearly always a sequence running underneath. Following it on purpose, especially in your first couple of years, makes your decisions far more dependable.
 
 ```process
-Pause | Do not react to pressure or urgency alone. Take a moment, especially if something feels wrong.
-Identify what is at stake | Who could be affected: the client, a third party, the firm? Is there a deadline, money, confidential information or a legal right involved?
-Check the rules and your limits | Is there a firm procedure? Is this within your role, or does it involve advice, a decision on the matter or something beyond your competence?
-Consider the options | What could you do? What is the likely consequence of each, including doing nothing?
-Decide, or escalate | Act if it is within your role and the risk is low; otherwise, escalate promptly to the right person.
-Act and record | Do what you decided, and make an accurate note of what happened and why.
-Reflect | Afterwards, consider what you would do the same or differently.
+Pause | Do not let pressure or urgency make the decision for you. Take a breath, particularly if something feels off.
+Work out what is at stake | Who could be affected: the client, a third party, the firm? Is there a deadline, money, confidential information or a legal right in play?
+Check the rules and your limits | Is there a firm procedure? Is this within your role, or does it stray into advice, a decision on the matter or something beyond your competence?
+Weigh the options | What could you do? What is the likely result of each, including doing nothing?
+Decide, or escalate | Act if it is within your role and the risk is low. Otherwise, escalate promptly to the right person.
+Act and record | Do what you decided and make an accurate note of what happened and why.
+Reflect | Later, ask what you would repeat and what you would change.
 ```
 
 > [!TIP] The newspaper test
-> If a neutral observer read an accurate account of what you did, would it look honest, careful and in the client's interests? If not, stop and think again.
+> Imagine a neutral reader seeing an accurate account of what you did. Would it look honest, careful and in the client's interests? If the answer wobbles, stop and think again.
 
-## When to escalate
+## When to escalate to a solicitor
 
-Escalation is not a sign of weakness. In a well-run firm, asking at the right moment is exactly what supervisors want. As a working rule, escalate promptly when a situation involves:
+Escalating is not an admission of failure. Any supervisor worth their salt would far rather be interrupted at the right moment than discover the problem on Monday. As a working rule, go to someone promptly when the situation involves:
 
-- **legal advice** or a decision on the client's matter;
-- **a deadline at risk**, or a date you think may be wrong;
-- **a possible breach** of confidentiality or data protection, including your own mistake;
-- **possible fraud or money laundering**, such as unexpected changes to bank details or unusual payment arrangements;
-- **a possible conflict of interest**, such as recognising a connection between parties;
+- **legal advice**, or a decision on the client's matter;
+- **a deadline at risk**, or a date you suspect is wrong;
+- **a possible breach** of confidentiality or data protection, your own slip included;
+- **possible fraud or money laundering**, such as a sudden change of bank details or a strange payment arrangement;
+- **a possible conflict of interest**, for example when you recognise a link between parties;
 - **anything beyond your competence** or authority;
-- **pressure to do something that feels wrong**, from anyone.
+- **pressure to do something that feels wrong**, whoever is applying it.
 
-Some concerns go to named people rather than the fee earner: suspected money laundering to the money laundering reporting officer, and data incidents through the firm's incident procedure. Our article on [how solicitors and legal support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together) explains who usually does what.
+Some concerns skip the fee earner and go to a named person: suspected money laundering to the money laundering reporting officer, and data incidents through the firm's incident procedure. Our piece on [how solicitors and support teams divide the work](/insights/how-solicitors-and-legal-support-teams-work-together) sets out who usually does what.
 
 {{exercise:dpj-escalate-or-handle}}
 
-## How to escalate well
+## How to escalate properly
 
-A good escalation lets the person deciding act quickly. It includes:
+"Have you got a sec?" is not an escalation. A useful one lets the decision-maker act in seconds, and contains:
 
-1. **The facts**, briefly: what you found and where.
-2. **The risk**: what could happen, and when.
+1. **The facts**, in brief: what you found and where.
+2. **The risk**: what could go wrong, and when.
 3. **What you have done so far**, if anything.
-4. **A suggested next step**, for them to approve or change.
+4. **A proposed next step**, which they can approve or change.
 
-Choose the right channel for the urgency. A deadline tomorrow needs a conversation or a call, not an email that may sit unread. Afterwards, make a file note of what was raised and agreed.
+Match the channel to the urgency. Something due tomorrow warrants a phone call or a tap on the shoulder, not an email that will sit under forty others. Once it is dealt with, put a file note on the matter recording what was raised and agreed.
 
 {{exercise:dpj-best-escalation}}
 
-## Common traps
+## The usual traps
 
-| Trap | Why it happens | Better approach |
+| Trap | Why it happens | Do this instead |
 | --- | --- | --- |
-| Urgency overriding procedure | Someone insists something must happen now | Urgency is a common feature of fraud and error. Slow down and verify. |
-| Being helpful beyond your role | You want to answer the client's question | Explain what you can, and pass the rest to the solicitor. |
-| Fixing mistakes quietly | Embarrassment | Report promptly. Concealment is far more serious than the error. |
-| Assuming someone else has noticed | Busy teams, shared inboxes | If you see a risk, raise it. Duplicate warnings are cheap. |
-| Deferring to seniority when something is wrong | Reluctance to challenge | Raise it respectfully with facts; escalate further if needed. |
+| Urgency trumping procedure | Someone insists it must happen right now | Manufactured urgency is a classic feature of fraud and error. Slow down and verify. |
+| Helping beyond your role | You want to answer the client's question | Explain what you can and hand the rest to the solicitor. |
+| Quietly fixing your own mistake | Embarrassment | Report it promptly. A cover-up is far more serious than the original slip. |
+| Assuming someone else has spotted it | Busy teams, shared inboxes | If you see a risk, say so. A duplicate warning costs nothing. |
+| Deferring to rank when something is wrong | Nobody likes challenging a partner | Raise it politely with the facts, and go further up if you need to. |
 
-## Judgement under pressure: deadlines
+## Judgement against the clock
 
-Many of the hardest calls in legal support involve time. If you find a deadline that is not in the diary or looks wrong, the cost of raising it unnecessarily is small and the cost of staying silent can be very large. Our guide to [managing deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) covers the systems that reduce these moments, and the judgement needed when they still occur.
+A good share of the hardest calls in legal support are about time. If you come across a deadline that is missing from the diary or looks wrong, the price of raising it needlessly is a mildly awkward moment. The price of staying quiet can be enormous. Our guide to [keeping on top of law firm deadlines](/insights/managing-deadlines-in-a-law-firm) covers the systems that make these moments rarer, and the judgement you still need when they happen.
 
 ## Confidentiality calls
 
-Confidentiality is where judgement is tested most often: a caller who sounds authoritative, a relative who is worried, a colleague who asks about a matter they are not working on. The default is to disclose nothing without authority and pass requests to the fee earner. Our guide to [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) works through the common scenarios.
+Nothing tests judgement more often than confidentiality. The caller who sounds terribly official, the anxious relative, the colleague asking idly about a matter they are not on. Your default is to disclose nothing without authority and pass the request to the fee earner. Our guide to [keeping client information confidential](/insights/client-confidentiality-in-legal-practice) works through the scenarios you will meet.
 
 ## A worked example
 
-It is Friday afternoon. A fee earner is on holiday until Monday. An email arrives from the other side's solicitors on one of her matters, proposing a settlement and saying the offer is open "until 5pm today". The client has emailed separately, asking you whether he should accept.
+Picture this. It is Friday afternoon and the fee earner is on holiday until Monday. An email lands from the other side's solicitors on one of her matters, proposing a settlement that is open "until 5pm today". Separately, the client emails you to ask whether he should take it.
 
-Working through the method:
+Run the method:
 
-- **Pause.** The time pressure is real, but you are not the person who can accept an offer.
-- **What is at stake?** A settlement decision with a deadline; the client's legal position; possibly costs consequences.
+- **Pause.** The time pressure is genuine, but you are not the person who can accept an offer.
+- **What is at stake?** A settlement decision with a deadline attached, the client's legal position and possibly the costs consequences.
 - **Rules and limits.** Advising the client and responding to the offer are decisions for a solicitor. You must not advise.
-- **Options.** Do nothing (the offer may lapse without anyone deciding); reply to the client with your view (advice, so no); escalate to the supervising partner or another solicitor covering the fee earner's work.
-- **Decide.** Escalate immediately, in person or by phone, to the solicitor covering the matter.
-- **Act and record.** Tell the client politely that a solicitor will contact him today, make a file note of the emails and the escalation, and confirm with the covering solicitor that they have it.
+- **Options.** Do nothing (the offer may lapse with nobody having decided); give the client your own view (that is advice, so no); or escalate to the supervising partner or another solicitor covering her work.
+- **Decide.** Escalate at once, face to face or by phone, to whoever is covering the matter.
+- **Act and record.** Tell the client courteously that a solicitor will contact him today, file-note both emails and the escalation, and check the covering solicitor has actually picked it up.
 
-The judgement here was not legal analysis. It was recognising that a decision only a solicitor could make was at risk of not being made at all, and making sure the right person had it in time.
+No legal analysis was needed. The judgement lay in seeing that a decision only a solicitor could take was in danger of not being taken at all, and getting it to the right desk in time.
 
 ## Frequently asked questions
 
 ```qa
 Q: Will I look incompetent if I escalate too often?
-A: Supervisors would much rather hear about a risk unnecessarily than not at all. Over time, as you learn which issues are routine, you will escalate more selectively. Good escalation messages, short and specific, also show competence.
-Q: What if the person I need is unavailable?
-A: Find out in advance who covers each fee earner's work. If nobody is available and the matter is urgent, go to the supervising partner or a compliance officer.
-Q: What if I disagree with the decision after escalating?
-A: Say so respectfully, with your reasons. If you believe something improper is happening, use the firm's procedures for raising concerns.
+A: Supervisors would much rather hear about a risk that turns out to be nothing than not hear at all. As you learn which issues are routine you will naturally become more selective. Short, specific escalation messages also make you look competent rather than anxious.
+Q: What if the person I need is not around?
+A: Find out ahead of time who covers each fee earner's work. If nobody is available and the matter is urgent, go to the supervising partner or a compliance officer.
+Q: What if I disagree with the decision once I have escalated?
+A: Say so, politely and with your reasons. If you believe something improper is going on, use the firm's procedure for raising concerns.
 Q: Can judgement be taught?
-A: It can be developed. Realistic scenarios, good supervision and regular reflection all help, which is why scenario-based practice is used widely in professional education.
+A: It can be developed. Realistic scenarios, decent supervision and regular reflection all help, which is why scenario-based practice is common across professional education.
 ```
 
-## How judgement grows
+## How good judgement is built
 
-Judgement improves through three things:
+It comes from three places:
 
-- **Experience**, especially varied experience with good supervision.
-- **Reflection**: thinking through decisions afterwards, including ones that went well. Recording them briefly in a [competency record](/insights/maintaining-a-competency-record) turns experience into learning.
-- **Practice in safe settings**: working through realistic scenarios where a wrong decision costs nothing.
+- **Experience**, ideally varied and well supervised.
+- **Reflection**: going back over decisions afterwards, the ones that went well included. Jotting them down in a [competency record](/insights/maintaining-a-competency-record) is how experience turns into learning.
+- **Practice somewhere safe**: realistic scenarios where a wrong call costs nothing.
 
-That last point is why the Academy builds judgement into its teaching through scenarios and law-firm simulations, described on the [learning experience page](/learning-experience). Professional judgement and escalation is one of the competencies assessed in the [ALA Certified Legal Assistant qualification](/qualification). You can try a short version in the [free first-day lesson](/first-day), which includes deciding how a concern should travel through a firm.
+That third point is why the Academy teaches judgement through scenarios and law-firm simulations, which the [learning experience page](/learning-experience) describes. Professional judgement and escalation is one of the competencies assessed in the [ALA Certified Legal Assistant qualification](/qualification). For a taste, the [free first-day lesson](/first-day) includes deciding how a concern should travel through a firm.
 
-This article is professional education, not legal advice. It describes practice in England and Wales.
+This article is professional education, not legal advice, and describes practice in England and Wales.

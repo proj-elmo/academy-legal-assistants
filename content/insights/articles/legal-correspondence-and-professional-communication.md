@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-correspondence-and-professional-communication",
-  "title": "Legal correspondence and professional communication: letters, emails and clients",
-  "dek": "How legal assistants write letters and emails that are accurate, clear and safe to send, and how to communicate with clients professionally: the right channel, the right tone, and the boundary between updating a client and advising them.",
+  "title": "Legal correspondence and client communication: letters, emails and knowing when to stop",
+  "dek": "Legal correspondence outlives everyone who wrote it. How legal assistants write letters and emails that are accurate, clear and safe to send, and how to handle clients well: the right channel, the right tone, and the line between updating a client and advising them.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -56,14 +56,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Every letter or email from a law firm is a permanent record: check recipients, references, dates and attachments before it goes.",
-    "Choose the channel deliberately: formal letter for formal steps, email for routine updates, the telephone when a conversation will resolve more, secure methods for sensitive material.",
-    "Plain English is a professional standard, not a simplification; explain legal terms the client needs.",
-    "You can give clients factual and administrative updates; advice and anything about their legal position is for the solicitor.",
-    "Never act on a change of bank details or an unusual payment request received by email; follow firm verification procedures."
+    "Every letter and email a firm sends is a permanent record, so check recipients, references, dates and attachments before it leaves.",
+    "Choose the channel on purpose: a formal letter for formal steps, email for routine updates, the phone when talking will settle more, secure methods for anything sensitive.",
+    "Plain English is a professional standard. Explain the legal terms the client actually needs.",
+    "Factual and administrative updates are yours to give; advice, and anything about the client's legal position, belongs to the solicitor.",
+    "Never act on a change of bank details or an odd payment request that arrives by email. Follow the firm's verification procedure."
   ],
-  "seoTitle": "Legal correspondence and client communication: a guide",
-  "seoDescription": "How legal assistants write accurate letters and emails and communicate with clients professionally: channels, tone, structure, boundaries and a model letter.",
+  "seoTitle": "Legal correspondence and client communication guide",
+  "seoDescription": "How legal assistants write accurate letters and emails and handle clients well: choosing the channel, tone, structure, boundaries and an annotated model letter.",
   "sources": [
     {
       "id": "s1",
@@ -104,8 +104,8 @@
       "title": "Reply to an anxious client",
       "spec": {
         "kind": "choice",
-        "prompt": "Which reply is the most appropriate for a legal assistant to send?",
-        "context": "Illustrative email from a client, Mrs Patel, at 16:40 on a Thursday: \"I haven't heard anything for two weeks. Have the other side replied? Should I just accept their offer and get this over with? I'm really worried.\" The fee earner, Ms Okafor, is in a meeting until 17:30. The file shows the other side's reply arrived yesterday and is with Ms Okafor.",
+        "prompt": "Which reply is the right one for a legal assistant to send?",
+        "context": "Illustrative email from a client, Mrs Patel, at 16:40 on a Thursday: \"I haven't heard anything for two weeks. Have the other side replied? Should I just accept their offer and get this over with? I'm really worried.\" The fee earner, Ms Okafor, is in a meeting until 17:30. The file shows the other side's reply came in yesterday and is with Ms Okafor.",
         "options": [
           {
             "id": "a",
@@ -126,12 +126,12 @@
         ],
         "answer": "b",
         "feedback": {
-          "a": "This gives advice and predicts the fee earner's view. Whether to accept an offer is a legal question for the solicitor, and reassurance must never become a promise.",
-          "b": "Correct. It acknowledges the concern, gives a factual update, routes the question about the offer to the solicitor, sets an expectation you have checked you can meet, and protects the client from acting before advice.",
-          "c": "Leaving a worried client without acknowledgement overnight damages trust. A short factual holding reply is appropriate; just do not stray into advice.",
-          "d": "Sending the other side's letter without the fee earner's instruction or advice risks the client acting on it unadvised, and puts the decision on the client without support."
+          "a": "This gives advice and second-guesses the fee earner. Whether to accept an offer is a legal question for the solicitor, and reassurance must never turn into a promise.",
+          "b": "Correct. It acknowledges the worry, gives a factual update, routes the offer question to the solicitor, sets an expectation you have checked you can meet, and stops the client acting before they are advised.",
+          "c": "Leaving a worried client unacknowledged overnight erodes trust. A short, factual holding reply is right; just keep well clear of advice.",
+          "d": "Forwarding the other side's letter without the fee earner's instruction or advice risks the client acting on it unadvised, and dumps the decision on them with no support."
         },
-        "explanation": "A good holding reply acknowledges, updates with facts, routes legal questions to the solicitor and sets a realistic next step. Before promising 'by the end of tomorrow', you would check with the fee earner or the diary; in practice you might send the reply after a quick message to Ms Okafor."
+        "explanation": "A good holding reply acknowledges, updates with facts, sends the legal question to the solicitor and sets a realistic next step. Before promising 'by the end of tomorrow' you would check the diary or with the fee earner; in practice you might send it straight after a quick message to Ms Okafor."
       }
     }
   ],
@@ -253,32 +253,32 @@
   ]
 }
 ---
-## Why correspondence deserves real care
+## Legal correspondence lasts longer than you do
 
-Every letter and email a law firm sends is a permanent record. It may be read by the client, the other side, an insurer, a court or a regulator, sometimes years later. It can create obligations, waive rights, or become evidence of what the firm knew and when. That is why law firms are particular about format, wording and checking, and why a legal assistant who drafts correspondence well is trusted quickly.
+Write an email at 6.42pm on a Friday and you may have forgotten it by Monday. The file will not. Legal correspondence is a permanent record that the client, the other side, an insurer, a judge or a regulator may read, sometimes years after everyone involved has changed desks. A letter can create obligations, waive rights or become exhibit A in an argument about what the firm knew and when. That is why firms fuss so much over format, wording and checking, and why a legal assistant who drafts well earns trust remarkably fast.
 
-This guide covers two closely linked skills: writing correspondence, and communicating with clients more broadly. It is part of our map of [the core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants).
+This guide covers two skills that are joined at the hip: writing the correspondence, and talking to clients more generally. It belongs to our wider map of [the practical skills every legal assistant needs](/insights/essential-practical-skills-for-legal-assistants).
 
 > [!NOTE] Supporting, not advising
-> Legal assistants draft correspondence on instruction and give clients factual and administrative updates. Advice, and anything about a client's legal position, is for the solicitor. This article is professional education, not legal advice.
+> Legal assistants draft correspondence on instruction and give clients factual and administrative updates. Advice, and anything about a client's legal position, belongs to the solicitor. This article is professional education, not legal advice.
 
-## Choosing the right channel
+## Pick the channel before you pick the words
 
-Before you write, decide how to communicate. The wrong channel can be as damaging as the wrong words.
+The wrong channel can do as much harm as the wrong sentence, so decide how before you decide what.
 
 | Situation | Usually best | Why |
 |---|---|---|
-| A formal step: a notice, a letter before claim, a letter enclosing a contract for signature | Letter (often sent as a PDF attachment by email, and by post where required) | Formality, a clear record, signature by the fee earner |
-| A routine update or a document request | Email | Quick, recorded, easy to file |
-| Something complicated, sensitive or likely to upset | Telephone call (or meeting), followed by a short written confirmation and a file note | Tone and questions are handled in real time; the record follows |
-| Sensitive documents or large bundles | The firm's secure portal or approved secure transfer | Protects confidentiality |
-| Bank details or payment instructions | Only through the firm's set procedure, never changed on the strength of an email | Payment diversion fraud targets exactly this |
+| A formal step: a notice, a letter before claim, a letter enclosing a contract for signature | Letter (often a PDF attached to an email, plus post where required) | Formality, a clean record, the fee earner's signature |
+| A routine update or a request for documents | Email | Quick, recorded, easy to file |
+| Anything complicated, sensitive or likely to upset | A phone call (or meeting), then a short written confirmation and a file note | Tone and questions get handled live; the record follows |
+| Sensitive documents or hefty bundles | The firm's secure portal or approved secure transfer | Keeps them confidential |
+| Bank details or payment instructions | Only through the firm's set procedure, never changed because an email said so | This is exactly what payment diversion fraud goes after |
 
-Firms often have rules about which matters may be discussed by email at all and how documents may be sent. Follow them, and ask when unsure.
+Many firms have rules on which matters may be discussed by email at all, and how documents may travel. Follow them, and ask when you are not sure.
 
-## The anatomy of a professional letter
+## How a legal letter is built
 
-Firms use house templates, so you will rarely build a letter from scratch. You do need to know what each element does, so you can spot when one is wrong.
+House templates mean you will seldom start a letter from a blank page. You still need to know what every part is doing, so you notice when one is wrong.
 
 ```document
 Wrenfield Marsh LLP (the fictional firm from the Academy free lesson)
@@ -304,96 +304,96 @@ Wrenfield Marsh LLP
 
 Enc. Schedule of documents (14 items) [8]
 ---
-1: Salutation matches the sign-off: "Dear Mr Mensah" pairs with "Yours sincerely"; "Dear Sirs" or "Dear Sir or Madam" pairs with "Yours faithfully". Many firms now address other firms by name; follow house style.
-2: The heading identifies the matter in the terms both sides use. Check party names against the file exactly.
-3: Open by tying the letter to what it answers, with the date of that letter checked against the file.
-4: One point per paragraph. The request ("confirm safe receipt") is explicit.
-5: Substantive positions come from the fee earner. A legal assistant drafting this sentence copies the approved wording; never paraphrase a legal position.
-6: Tells the reader who to contact; useful when the letter is signed in the firm's name.
-7: Many firms sign letters to other firms in the firm's name. Who may sign, and how, is a firm decision.
-8: The enclosure line is a promise. Check the attachments match it, in number and version, before sending.
+1: The salutation decides the sign-off. "Dear Mr Mensah" goes with "Yours sincerely"; "Dear Sirs" or "Dear Sir or Madam" goes with "Yours faithfully". Many firms now write to other firms by name, so follow house style.
+2: The heading names the matter the way both sides name it. Check the party names against the file, letter for letter.
+3: Open by anchoring the letter to whatever it answers, with that letter's date checked against the file.
+4: One point per paragraph, and the request ("confirm safe receipt") is spelled out.
+5: Substantive positions come from the fee earner. If you are drafting this line, copy the approved wording. Never paraphrase a legal position.
+6: Tells the reader who to call, which matters when the letter is signed in the firm's name.
+7: Many firms sign letters to other firms in the firm's name. Who may sign, and how, is the firm's call.
+8: The enclosure line is a promise. Make sure the attachments match it, in number and version, before it goes.
 ```
 
-## The anatomy of a professional email
+## How a professional email is built
 
-Email is faster and less formal, but in a law firm it is still correspondence on the record.
+Email is quicker and less starchy, but in a law firm it is still correspondence on the record.
 
-- **Subject line:** matter reference and a specific subject, such as "004512 Smith v Jones: disclosure documents attached". Clients and colleagues search by subject.
-- **Recipients:** check every address, especially when autocomplete suggests one. Use "cc" only for people who need to know; use "bcc" sparingly and never to hide recipients from a client in a way that could mislead.
-- **Opening:** answer or state the purpose in the first two lines.
-- **Body:** short paragraphs, one topic per email where possible. If you need a numbered list of actions, use one.
-- **Attachments:** name them clearly; open each one before sending to check it is the right document and version.
-- **Sign-off:** the firm's standard signature and any required regulatory information.
-- **Filing:** save it to the matter file under firm procedure, with any attachments.
+- **Subject line:** the matter reference and a specific subject, such as "004512 Smith v Jones: disclosure documents attached". People search by subject, so make it findable.
+- **Recipients:** check every address, and be most suspicious when autocomplete is being helpful. Copy in only people who need to know. Use bcc sparingly, and never to hide recipients from a client in a way that could mislead.
+- **Opening:** answer the question, or state the purpose, in the first two lines.
+- **Body:** short paragraphs, ideally one topic per email. If there is a list of actions, number it.
+- **Attachments:** name them clearly, and open each one before sending to confirm it is the right document and the right version.
+- **Sign-off:** the firm's standard signature and any regulatory information it requires.
+- **Filing:** save it to the matter file under firm procedure, attachments included.
 
 > [!WARNING] Autocomplete and "reply all"
-> Sending to the wrong recipient is one of the most common causes of confidentiality breaches in law firms. Slow down at the recipient line. If you do send something to the wrong person, tell your supervisor at once: firms need to assess quickly whether there is a data breach to manage.
+> The wrong recipient is one of the most common causes of confidentiality breaches in law firms. Slow right down at the "To" line. If something does go to the wrong person, tell your supervisor immediately: the firm needs to work out quickly whether it has a data breach to manage.
 
-## Plain English and the right tone
+## Plain English in legal correspondence
 
-Plain English is not dumbing down. It is precision without fog. Government writing guidance takes the same view: specialist audiences benefit from plain language too, and where a legal term is genuinely needed it should be explained.
+Plain English is precision with the fog cleared, and nobody sensible calls that dumbing down. Government writing guidance agrees: specialist readers do better with plain language too, and where a legal term is genuinely needed, it should be explained.
 
-Some practical rules:
+Some working rules:
 
-- Prefer short sentences and active verbs: "We have received the contract" rather than "The contract has been received by this firm".
-- Replace archaic phrases: "please find enclosed" becomes "I enclose"; "we would be grateful if you would" becomes "please".
-- Keep the legal term where it matters, and explain it for a client: "the other side's defence (their formal written response to the claim)".
-- Be warm but not casual with clients. Exclamation marks, emojis and humour rarely survive being read later in a dispute.
-- Never guess. If you do not know, say you will find out, and then do so.
+- Short sentences and active verbs: "We have received the contract", not "The contract has been received by this firm".
+- Retire the antiques: "please find enclosed" becomes "I enclose"; "we would be grateful if you would" becomes "please".
+- Keep the legal term where it matters and explain it for a client: "the other side's defence (their formal written response to the claim)".
+- Warm, never matey, with clients. Exclamation marks, emojis and jokes rarely survive being reread in the middle of a dispute.
+- Don't guess. If you don't know, say you will find out, then find out.
 
-For the terms you are likely to need to explain, see our guide to [legal terminology for legal assistants](/insights/legal-terminology-for-legal-assistants).
+For the terms you will most often have to explain, see our [plain guide to legal terminology](/insights/legal-terminology-for-legal-assistants).
 
-## Checking before you send
+## The thirty-second check
 
-A thirty-second check prevents most correspondence errors:
+Half a minute before you press send stops most correspondence errors:
 
 ```process
-Recipient | Right person, right address, right firm; cc and bcc deliberate.
-References | Our ref, your ref and matter heading match the file.
-Dates | Every date in the letter checked against the source document.
-Names and figures | Party names spelled exactly; sums match the source.
+Recipient | Right person, right address, right firm; any cc and bcc deliberate.
+References | Our ref, your ref and the matter heading match the file.
+Dates | Every date checked against its source document.
+Names and figures | Party names spelt exactly; sums match the source.
 Attachments | Opened, correct version, matching the enclosure line.
-Approval | The fee earner has approved anything substantive, and the right person signs.
+Approval | The fee earner has approved anything substantive, and the right person is signing.
 ```
 
-For a fuller, multi-pass method for longer documents, see [legal document formatting and proofreading](/insights/legal-document-formatting-and-proofreading).
+For a fuller, several-pass method for longer documents, see [our proofreading and formatting guide](/insights/legal-document-formatting-and-proofreading).
 
-## Communicating with clients professionally
+## Talking to clients like a professional
 
-Most client contact a legal assistant has is not about the law at all. It is about reassurance, information and reliability. Clients are often anxious, unfamiliar with the process and paying for the service. Small things carry weight: calls returned when promised, names remembered, updates sent before the client has to chase.
+Most of a legal assistant's client contact has nothing to do with law. It is about reassurance, information and doing what you said you would. Clients are often anxious, new to the process and paying for the privilege, so small things land heavily: the call returned when promised, the name remembered, the update that arrives before they have had to chase.
 
-The SRA's standards require that clients are given information in a way they can understand, so they can make informed decisions. You contribute by communicating clearly and by making sure anything that needs the solicitor reaches the solicitor.
+The SRA's standards require that clients get information in a way they can understand, so they can make informed decisions. Your part is to communicate clearly and make sure anything that needs the solicitor gets to the solicitor.
 
-### What you can and cannot say
+### Where your answers stop
 
 | Usually fine for a legal assistant | For the solicitor |
 |---|---|
-| Confirming receipt of documents or payments | Whether the client should accept an offer, sign, or take any step |
-| Explaining the next administrative step and its timing, if confirmed | What a document or event means for the client's legal position |
-| Booking appointments and explaining what to bring | Predicting outcomes or timescales the solicitor has not confirmed |
-| Passing on and following up messages | Commenting on the strength of the client's case or the other side's |
+| Confirming that documents or payments have arrived | Whether the client should accept an offer, sign, or take any step |
+| Explaining the next administrative step and its timing, once confirmed | What a document or event means for the client's legal position |
+| Booking appointments and saying what to bring | Predicting outcomes or timescales the solicitor has not confirmed |
+| Passing on messages and following them up | Commenting on how strong the client's case, or the other side's, looks |
 
-When a client asks a question on the right-hand side, acknowledge it warmly, take an accurate message, tell them who will respond and roughly when, and make sure it happens.
+When a client asks a right-hand-column question, acknowledge it kindly, take an accurate message, tell them who will come back to them and roughly when, and then make sure it happens.
 
-### Managing expectations
+### No silence, no surprises
 
-Clients rarely complain about bad news delivered well; they complain about silence and surprises. Tell clients what will happen next and when you will next be in touch, even if the answer is "we are waiting for the other side, and I will update you on Friday either way". Then do it.
+Clients rarely complain about bad news delivered well. They complain about silence and surprises. Tell them what happens next and when they will next hear from you, even if the honest answer is "we are waiting for the other side, and I will update you on Friday either way". Then update them on Friday.
 
-### Difficult conversations
+### When the client is upset
 
-An upset or angry client deserves a calm, respectful response. Listen without interrupting, acknowledge the feeling, summarise what you have heard, explain what you can do now, and escalate. Do not argue, speculate or promise. If a client expresses dissatisfaction with the firm's service, tell the fee earner promptly: firms have a complaints procedure, and complaints need to be recognised and handled under it. If a client seems vulnerable or at risk, raise it with the fee earner straight away.
+An upset or angry client is owed a calm, respectful response. Listen without interrupting, acknowledge how they feel, sum up what you have heard, explain what you can do right now, and escalate. Don't argue, speculate or promise. If a client is unhappy with the firm's service, tell the fee earner promptly: firms have a complaints procedure, and complaints have to be recognised and dealt with under it. If a client seems vulnerable or at risk, raise it with the fee earner at once.
 
 {{exercise:corr-anxious-client-reply}}
 
 ## Confidentiality in every message
 
-Before discussing a matter, make sure you are speaking to the client or someone they have authorised. Be careful with voicemail, shared inboxes and family members who call on a client's behalf. If in doubt, take a message and verify. Our guide to [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) covers the professional duty in depth.
+Before you discuss a matter, be sure you are speaking to the client or to someone they have authorised. Take care with voicemail, shared inboxes and the well-meaning relative who rings on the client's behalf. If in doubt, take a message and verify. The professional duty is covered in depth in our guide to [confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
 
 > [!WARNING] Payment instructions by email
-> Fraudsters intercept or imitate law firm and client email accounts to divert payments, a risk the SRA highlights in its cybercrime material. Never change bank details, or tell a client the firm's bank details have changed, because of an email. Follow your firm's verification procedure, usually a call to a known number. See [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals).
+> Fraudsters break into or mimic law firm and client email accounts to divert payments, a risk the SRA flags in its cybercrime material. Never change bank details, or tell a client the firm's details have changed, because of an email. Follow your firm's verification procedure, which usually means a call to a known number. Our guide to [spotting phishing and payment fraud](/insights/cybersecurity-for-legal-support-professionals) explains how the scam works.
 
-## Building the skill
+## Getting better at it
 
-Ask fee earners to show you their amendments to your drafts and the reason for each. Keep a file of good letters (anonymised) from your practice area to learn the patterns. Read the other side's letters for structure as well as content. And practise: the Academy's [free first-day lesson](/first-day) includes checking a letter before it goes out and handling a difficult telephone call, with feedback. The skills are assessed in depth within the [ALA Certified Legal Assistant qualification](/qualification), a private professional credential.
+Ask fee earners to talk you through their changes to your drafts, and why they made each one. Keep an anonymised file of good letters from your practice area and learn their patterns. Read the other side's letters for their structure as well as what they say. And practise: the Academy's [free first-day lesson](/first-day) has you check a letter before it goes out and handle a tricky phone call, with feedback. These skills are assessed in depth in the [ALA Certified Legal Assistant qualification](/qualification), a private professional credential.
 
-Good correspondence also depends on [well-prepared meetings](/insights/preparing-for-client-meetings) and a [well-kept file](/insights/how-to-prepare-a-legal-case-file): a letter can only be as accurate as the record it is written from.
+Good correspondence also leans on [properly prepared client meetings](/insights/preparing-for-client-meetings) and [a file kept in good order](/insights/how-to-prepare-a-legal-case-file). A letter can never be more accurate than the record it was written from.

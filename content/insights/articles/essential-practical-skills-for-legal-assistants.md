@@ -1,8 +1,8 @@
 ---
 {
   "slug": "essential-practical-skills-for-legal-assistants",
-  "title": "Essential practical skills for legal assistants: the complete guide",
-  "dek": "The everyday craft that makes a legal assistant trusted: organising files, writing to clients, producing accurate documents, speaking the language of the law, protecting deadlines and preparing meetings. What each skill involves, how they fit together, and how to build them deliberately.",
+  "title": "Legal assistant skills: the six practical skills that make you indispensable",
+  "dek": "Nobody gets promoted for knowing the law of tort. The legal assistant skills that earn trust are the unglamorous ones: a tidy file, a clean letter, an accurate document, the right word, a protected deadline and a meeting that runs. What each involves, how they fit together and how to build them deliberately.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -64,13 +64,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Six practical skills carry most legal support work: file management, correspondence and client communication, document accuracy, legal terminology, deadline control and meeting preparation.",
-    "Every skill rests on the same three habits: check before you send, record what happened, and escalate early to the responsible fee earner.",
-    "A legal assistant supports the solicitor's judgement; deciding legal questions, giving advice or fixing deadlines belongs to the fee earner.",
-    "Skills grow fastest through deliberate practice and honest self-assessment, recorded so you can show them to an employer."
+    "Six practical skills carry most legal support work: the matter file, correspondence and client contact, document accuracy, legal terminology, deadline control and meeting preparation.",
+    "Three habits sit under all of them: check before it leaves you, record what happened, and escalate early to the responsible fee earner.",
+    "You support the solicitor's judgement. Legal questions, advice and which deadlines apply are the fee earner's to decide.",
+    "Skills grow fastest through deliberate practice and honest self-assessment, written down so you can show an employer."
   ],
-  "seoTitle": "Essential practical skills for legal assistants (UK guide)",
-  "seoDescription": "The six practical skills every legal assistant in England and Wales needs: files, correspondence, documents, terminology, deadlines and meetings, explained.",
+  "seoTitle": "Legal assistant skills: the six that matter (UK guide)",
+  "seoDescription": "The six practical skills every legal assistant in England and Wales needs, from the matter file to the diary, what good looks like, and how to build them fast.",
   "sources": [
     {
       "id": "s1",
@@ -103,8 +103,8 @@
       "title": "Yours to do, or the fee earner's to decide?",
       "spec": {
         "kind": "sort",
-        "prompt": "Sort each task by who should act. Use the rule of thumb from this guide: you organise, record and check; the responsible fee earner decides legal questions, deadlines and advice.",
-        "context": "You support a solicitor on a busy civil litigation and commercial caseload in England.",
+        "prompt": "Sort each task by who should act. The rule of thumb from this guide: you organise, record and check; the responsible fee earner decides legal questions, deadlines and advice.",
+        "context": "You support a solicitor with a busy civil litigation and commercial caseload in England.",
         "buckets": [
           {
             "id": "you",
@@ -132,7 +132,7 @@
           },
           {
             "id": "advice",
-            "text": "A client asks whether they should accept the other side's offer",
+            "text": "A client asks whether they ought to accept the other side's offer",
             "bucket": "refer"
           },
           {
@@ -142,12 +142,12 @@
           },
           {
             "id": "extend",
-            "text": "The other side's solicitor asks to agree an extension of time",
+            "text": "The other side's solicitor asks you to agree an extension of time",
             "bucket": "refer"
           },
           {
             "id": "room",
-            "text": "Book a meeting room and send the agenda the solicitor approved",
+            "text": "Book a meeting room and send round the agenda the solicitor approved",
             "bucket": "you"
           },
           {
@@ -156,7 +156,7 @@
             "bucket": "tell"
           }
         ],
-        "explanation": "Routine organisation and checking is your work. Anything new that affects dates or the client's position should be recorded and drawn to the fee earner's attention at once (a new order goes into the diary and to the fee earner the same day). Questions of advice, and agreements with the other side that change the timetable, are for the fee earner to decide before anyone responds."
+        "explanation": "Routine organising and checking is yours. Anything new that touches dates or the client's position gets recorded and put in front of the fee earner straight away (a new order goes in the diary and to the fee earner the same day). Advice, and any agreement with the other side that moves the timetable, is for the fee earner to decide before anyone replies."
       }
     }
   ],
@@ -308,152 +308,152 @@
   ]
 }
 ---
-## What "practical skills" means in legal support
+## Legal assistant skills: what supervisors actually mean
 
-Ask a supervising solicitor what makes a legal assistant valuable and the answer is rarely knowledge of the law. It is reliability: the file is where it should be, the letter went out correctly, the date was in the diary, the client was called back. Practical skills are the craft that produces that reliability.
+Ask a supervising solicitor what makes a legal assistant worth their weight and you will rarely hear "a deep grasp of the law of tort". You will hear something like: the file is always where it should be, the letter went out right, the date was in the diary, the client got their call back. That is reliability, and the practical legal assistant skills in this guide are the craft that produces it.
 
-This guide maps the six practical skills that carry most legal support work in England and Wales, explains what good looks like in each, and shows how they connect. Each section links to a detailed guide. If you are still deciding whether the role is right for you, start with [what a legal assistant does day to day](/insights/what-does-a-legal-assistant-do); this guide assumes you want to get good at the work itself.
+Below are the six skills that carry most legal support work in England and Wales, what good looks like in each, and how they lock together. Every section points to a fuller guide. If you are still weighing up whether the job is for you, begin with [a plain account of what a legal assistant does all day](/insights/what-does-a-legal-assistant-do). This one assumes you have decided, and now want to be good at it.
 
 > [!NOTE] Professional education, not legal advice
-> This guide describes good practice for legal support staff. Legal assistants work under the supervision of solicitors and other authorised professionals, who remain responsible for legal judgements and advice. Your firm's own procedures always take precedence.
+> This guide describes good practice for legal support staff. Legal assistants work under the supervision of solicitors and other authorised professionals, who remain responsible for legal judgements and advice. Where your firm has its own procedure, the procedure wins.
 
-## The habits underneath every skill
+## Three habits that sit under everything
 
-Before the six skills, three habits. They sound simple, and they are what distinguish a dependable legal assistant from a merely busy one.
+Before the six skills, three habits. They look almost insultingly simple. They are also what separates the legal assistant everyone wants on their matter from the one who is merely always busy.
 
 ```process
-Check before it leaves you | Names, dates, references, enclosures and recipients are confirmed against the file every time, not just when something feels wrong.
-Record what happened | Calls, instructions, decisions and documents go onto the matter file promptly, in a form a colleague could pick up tomorrow.
-Escalate early | Anything that affects a deadline, the client's position or confidentiality goes to the responsible fee earner straight away, with the facts and a suggested next step.
+Check before it leaves you | Names, dates, references, enclosures and recipients get checked against the file every single time, including the times you feel sure.
+Record what happened | Calls, instructions, decisions and documents go on the matter file promptly, written so a colleague could pick it up cold tomorrow.
+Escalate early | Anything touching a deadline, the client's position or confidentiality goes to the responsible fee earner at once, with the facts and a suggested next step.
 ```
 
-The third habit matters most, because it defines the boundary of the role. Solicitors are accountable under the SRA's standards for the work they supervise, and firms must have effective systems for supervising client matters. In practice that means a legal assistant organises, records, drafts on instruction and checks, while the fee earner decides questions of law, strategy, advice and what deadlines apply. Knowing where that line sits, and saying so politely when a client or colleague pushes you over it, is itself a practical skill. Our guide to [developing professional judgement](/insights/developing-professional-judgement) explores it further.
+The third habit is the one that draws the edges of the role. Under the SRA's standards, solicitors stay accountable for the work they supervise, and firms must have effective systems for supervising client matters. Translated into office life: you organise, record, draft on instruction and check, and the fee earner decides the law, the strategy, the advice and which deadlines apply. Knowing where that line runs, and holding it politely when a client or a colleague leans on you to cross it, is a skill in its own right. There is more on that in our piece on [building sound professional judgement](/insights/developing-professional-judgement).
 
-## Skill one: building and maintaining the matter file
+## Skill one: the matter file
 
-Every piece of work a law firm does belongs to a matter, and every matter has a file: today usually electronic, held in a document management or practice management system, sometimes with a physical file for originals. A well-kept file lets anyone in the team answer three questions in under a minute: what has happened, what is happening next, and where is the document I need?
+Everything a firm does belongs to a matter, and every matter has a file. These days that usually means the document management or practice management system, sometimes with a physical file for originals. A decent file lets anyone in the team answer three questions inside a minute: what has happened, what happens next, and where is the thing I need?
 
-Good file practice means consistent folder structures, meaningful document names, correspondence filed the day it arrives or leaves, file notes for every substantive call, and originals logged and kept safe. Poor file practice is invisible until it is expensive: a missing letter on the eve of a hearing, an outdated draft sent to a client, an original deed nobody can find.
+Good practice is unglamorous: consistent folders, document names that mean something, correspondence filed the day it comes in or goes out, a file note for every call that matters, originals logged and locked away. Bad practice stays invisible right up until it becomes expensive. The letter that cannot be found the night before a hearing. The superseded draft sent to the client. The original deed that has, apparently, evaporated.
 
-Our step-by-step guide to [organising a case file from opening to closure](/insights/how-to-prepare-a-legal-case-file) covers structure, indexing, file notes and the checks that keep a file trustworthy.
+Our walk-through on [organising a case file from opening to closure](/insights/how-to-prepare-a-legal-case-file) covers structure, indexing, file notes and the checks that keep a file honest.
 
-## Skill two: correspondence and client communication
+## Skill two: correspondence and talking to clients
 
-Letters and emails are a law firm's product as much as its advice. They create records, can become evidence, and are read closely by clients, opponents and sometimes judges. A legal assistant drafts routine correspondence, prepares letters for signature and manages a great deal of the day-to-day contact with clients.
+Letters and emails are as much a firm's product as its advice. They create a record, they can end up as evidence, and they are read closely by clients, opponents and occasionally judges. Legal assistants draft routine correspondence, prepare letters for signature and handle a great deal of the day-to-day contact with clients.
 
 What good looks like:
 
-- **Right format, right channel.** A formal letter for formal steps, email for routine updates, the telephone when a conversation will resolve something faster, and the firm's secure methods for anything sensitive.
-- **Plain English.** Clear, short sentences; legal terms explained where a client needs them. Government plain English guidance makes the same point: where a legal term is necessary, explain it.
-- **Accurate references and recipients.** The single most damaging correspondence errors are sending the right letter to the wrong person and sending the wrong attachment.
-- **Expectations managed.** Clients should know what happens next and roughly when, without anyone promising an outcome.
+- **The right format down the right channel.** A formal letter for formal steps, email for routine updates, the phone when a five-minute conversation will save six emails, and the firm's secure methods for anything sensitive.
+- **Plain English.** Short, clear sentences, with legal terms explained when the client needs them. The government's plain English guidance says the same: if a legal term is necessary, explain it.
+- **Correct references and recipients.** The two errors that do the most harm are the right letter to the wrong person and the wrong attachment to the right one.
+- **Expectations handled.** The client should know what happens next and roughly when, without anyone promising how it ends.
 
-The detailed guide to [legal correspondence and professional communication](/insights/legal-correspondence-and-professional-communication) includes an annotated model letter and a response-choice exercise.
+Our detailed guide to [professional legal correspondence](/insights/legal-correspondence-and-professional-communication) has an annotated model letter and a reply-choosing exercise.
 
-## Skill three: document formatting and proofreading
+## Skill three: formatting and proofreading
 
-Legal documents are precise instruments. A wrong date in a notice, an inconsistent party name or a clause reference that no longer points to the right clause after redrafting can undermine a document's effect. Legal assistants are often the last pair of eyes before something is signed, sent or filed.
+Legal documents are precision tools. A wrong date in a notice, a party name spelt two ways, a clause reference that quietly points at the wrong clause after the third round of redrafting: any of these can undermine what the document is meant to do. Legal assistants are often the last pair of eyes before something is signed, sent or filed, which is a responsibility worth taking personally.
 
-The skill has two halves. Formatting means applying house style consistently: numbering, defined terms, headers and footers, cross-references and the firm's templates. Proofreading means a structured, multi-pass check, where you read once for sense, once for consistency (names, dates, figures, defined terms), and once for presentation, rather than a single quick skim.
+There are two halves. Formatting is applying house style consistently: numbering, defined terms, headers and footers, cross-references, the firm's templates. Proofreading is a structured check in several passes (once for sense, once for consistency of names, dates, figures and defined terms, once for presentation) rather than a single hopeful skim.
 
-See the full method, with a proofreading exercise, in [legal document formatting and proofreading](/insights/legal-document-formatting-and-proofreading).
+The full method, with an exercise, is in [our guide to legal document formatting and proofreading](/insights/legal-document-formatting-and-proofreading).
 
-## Skill four: legal terminology
+## Skill four: the language of the law
 
-You cannot organise a file, take a message or proofread a document properly if you do not understand the words in it. Legal language has three layers: core concepts (claimant, defendant, liability, consideration), document and procedural terms (statement of case, disclosure, completion, exchange) and the shorthand of practice (WP, STC, p.p., enc.).
+You cannot file, take a message or proofread properly if you do not understand the words on the page. Legal vocabulary comes in three layers: core concepts (claimant, defendant, liability, consideration), document and procedural terms (statement of case, disclosure, completion, exchange), and the shorthand of practice (WP, STC, p.p., enc.).
 
-The aim is not to memorise a dictionary. It is to recognise the terms that change what you should do: "without prejudice" changes how a letter is filed and who may see it; "subject to contract" signals no binding deal yet; a date for "service" is not the same as a date for "filing". Our guide to [legal terminology for legal assistants](/insights/legal-terminology-for-legal-assistants) groups the vocabulary by what it means for your work.
+Nobody needs to swallow a law dictionary. What you need is to recognise the terms that change what you do next. "Without prejudice" changes how a letter is filed and who gets to see it. "Subject to contract" means there is no binding deal yet. A date for "service" and a date for "filing" are not the same date. Our [legal terminology guide for assistants](/insights/legal-terminology-for-legal-assistants) groups the vocabulary by what it means for your work.
 
-## Skill five: deadline and diary control
+## Skill five: deadlines and the diary
 
-Missed deadlines are among the most serious risks a law firm faces. Deadlines come from statute (such as limitation periods), procedural rules, court orders, contracts and promises made to clients. A legal assistant's job is to **record, remind and check**, not to decide which rule applies or how a period is calculated; that is the fee earner's responsibility.
+A missed deadline sits near the top of any law firm's list of nightmares. Deadlines come from statute (limitation periods, for instance), procedural rules, court orders, contracts and promises made to clients. Your part is to **record, remind and check**. Deciding which rule applies, or how a period is counted, belongs to the fee earner.
 
-In practice: every date-bearing document is read on arrival, key dates go into the firm's central diary system with reminders well before the date, diary entries are checked by the fee earner, and anything at risk is escalated in writing early enough for something to be done. Our guide to [managing deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) includes a prioritisation exercise.
+In practice that looks like this: every document with a date in it is read on arrival, key dates go into the firm's central diary with reminders set well ahead, the fee earner checks the entries, and anything in danger is flagged in writing while there is still time to fix it. See [our guide to managing deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm), which includes a prioritisation exercise.
 
-## Skill six: preparing for client meetings
+## Skill six: getting meetings right
 
-Meetings are where clients form their view of the firm. A well-prepared meeting has the right people, the right room or video link, a clear agenda, the documents everyone needs, and any identity or onboarding requirements dealt with in advance. Afterwards, an attendance note records what was discussed and agreed, and follow-up actions are diarised.
+Meetings are where clients make up their minds about a firm. A properly prepared one has the right people, a room or video link that works, a clear agenda, the documents everyone needs and any identity or onboarding checks done in advance. Afterwards there is an attendance note recording what was discussed and agreed, and the follow-up actions are in the diary.
 
-The detailed guide to [preparing for client meetings](/insights/preparing-for-client-meetings) sets out a preparation timeline and an annotated attendance note.
+Our guide to [preparing for client meetings](/insights/preparing-for-client-meetings) sets out a preparation timeline and an annotated attendance note.
 
-## How the skills fit together: an illustrative day
+## How the skills interlock: an illustrative day
 
-Skills rarely appear one at a time. The illustration below is hypothetical, but typical of how they interlock on a single matter.
+The skills rarely turn up one at a time. The day below is hypothetical, but anyone who has sat on a litigation team will recognise its shape.
 
 ```timeline
-09:05 | Post and email triage | A sealed court order arrives by email. You save it to the matter, read it for dates, and draft diary entries for the fee earner to check (deadlines, files).
-09:40 | Escalate | You email the fee earner: the order, the dates you have drafted, and a note that one step falls in two weeks (judgement, escalation).
-10:30 | Client call | The client asks what the order means. You explain the next administrative steps, take a careful message on the substantive question and pass it on (communication, boundaries).
-11:15 | File note | You record the call on the file within the hour (files, record keeping).
-14:00 | Letter to client | On instruction, you draft a covering letter enclosing the order, in plain English, and proofread it against the order itself (correspondence, proofreading, terminology).
-16:00 | Meeting set-up | You arrange a client meeting to discuss the next step, circulate the agenda and prepare the meeting pack (meetings).
+09:05 | Triage | A sealed court order arrives by email. You save it to the matter, read it for dates and draft diary entries for the fee earner to check (deadlines, files).
+09:40 | Escalate | You email the fee earner the order, your draft dates and a note that one step falls in a fortnight (judgement, escalation).
+10:30 | Client call | The client wants to know what the order means. You explain the next administrative steps, take a careful message on the substantive question and pass it on (communication, boundaries).
+11:15 | File note | The call is on the file within the hour (files, record keeping).
+14:00 | Letter to client | On instruction, you draft a covering letter enclosing the order in plain English and proofread it against the order itself (correspondence, proofreading, terminology).
+16:00 | Meeting set-up | You arrange a client meeting about the next step, circulate the agenda and build the meeting pack (meetings).
 ```
 
-Notice how a single incoming document triggers all six skills, and how the escalation at 09:40 makes everything after it safer.
+One incoming document has set off all six skills, and the email at 09:40 has made every later step safer.
 
 {{exercise:pskills-who-decides}}
 
-## Where technology fits
+## Where technology comes in
 
-Each of these skills is now carried out through software: practice management systems hold the diary and matter records, document management systems hold the file, and email, video calls and shared workspaces carry most communication. Technology changes the tools, not the underlying discipline. A misfiled email in a document management system is just as lost as a misfiled letter in a cabinet. For the systems themselves, see our companion guide to [the software legal assistants use](/insights/essential-software-for-legal-assistants).
+All six skills now run through software. Practice management systems hold the diary and matter records, document management holds the file, and email, video calls and shared workspaces carry most of the talking. The tools have changed. The discipline has not: an email misfiled in the DMS is exactly as lost as a letter misfiled in a cabinet. For the systems themselves, see [the software legal assistants rely on](/insights/essential-software-for-legal-assistants).
 
-## How the skills change across practice areas
+## Same skills, different departments
 
-The six skills are constant; what they are applied to changes. The table below gives a flavour of how the same skill looks in different teams. It is illustrative, not exhaustive, and every firm organises work differently.
+The six skills stay the same; what they get pointed at changes. The table gives a flavour of how one skill looks in different teams. It is illustrative rather than complete, and every firm carves up the work in its own way.
 
 | Skill | Litigation | Residential property | Corporate | Private client |
 |---|---|---|---|---|
-| Matter files | Correspondence, statements of case, evidence and orders kept apart | Title, searches, enquiries and completion documents | Deal documents, due diligence material, board papers | Wills, estate assets and liabilities, family correspondence |
-| Correspondence | Letters to the other side and the court, approved by the fee earner | Frequent updates to buyers and sellers, lenders and agents | Distribution of drafts to large deal teams | Sensitive letters to families, often at difficult times |
-| Documents | Witness statements, bundles, schedules | Contracts and transfer deeds prepared from precedents | Long agreements with many cross-references and versions | Wills and powers of attorney with formal signing requirements |
+| Matter files | Correspondence, statements of case, evidence and orders kept separate | Title, searches, enquiries and completion papers | Deal documents, due diligence material, board papers | Wills, estate assets and liabilities, family letters |
+| Correspondence | Letters to the other side and the court, approved by the fee earner | A steady stream of updates to buyers, sellers, lenders and agents | Sending drafts round very large deal teams | Delicate letters to families, often at hard moments |
+| Documents | Witness statements, bundles, schedules | Contracts and transfer deeds built from precedents | Long agreements full of cross-references and versions | Wills and powers of attorney with formal signing requirements |
 | Terminology | Claimant, disclosure, directions, service | Exchange, completion, searches, requisitions | Heads of terms, warranties, disclosure letter, completion | Executor, probate, estate, attorney |
-| Deadlines | Court orders and procedural rules | Exchange and completion dates; search validity | Signing and completion timetables; filing deadlines | Estate administration milestones and filing dates |
-| Meetings | Witness meetings and conferences with counsel | Signing appointments, often by video | Completion meetings and signing logistics | Will signings, with careful attention to capacity and witnesses as directed by the fee earner |
+| Deadlines | Court orders and procedural rules | Exchange and completion dates; how long searches stay valid | Signing and completion timetables; filing deadlines | Estate administration milestones and filing dates |
+| Meetings | Witness meetings and conferences with counsel | Signing appointments, often by video | Completion meetings and signing logistics | Will signings, with close attention to capacity and witnesses as the fee earner directs |
 
-If you are choosing where to build your career, our [introduction to litigation support](/insights/introduction-to-litigation-support) and [introduction to corporate legal support](/insights/introduction-to-corporate-legal-support) describe two common paths in more detail.
+If you are still choosing a direction, our [primer on litigation support work](/insights/introduction-to-litigation-support) and [primer on corporate legal support](/insights/introduction-to-corporate-legal-support) look at two common paths in more depth.
 
-## Mistakes new legal assistants commonly make, and how to avoid them
+## First-year mistakes, and how to dodge them
 
-Almost every experienced legal assistant can list the errors they made in their first year. None of them is unusual, and all are avoidable with method.
+Ask any seasoned legal assistant about their first year and they will produce a list with very little prompting. None of the entries is unusual. All of them can be avoided with method.
 
-1. **Filing without reading.** A letter or order goes straight into the file, and the date inside it is never diarised. Fix: read every incoming document for dates and actions before filing it.
-2. **Trusting memory over the source.** A date, figure or name is typed from memory into a letter. Fix: always check against the original document, even when you are sure.
-3. **Sending before checking.** An email goes to an autocompleted address, or with yesterday's draft attached. Fix: a thirty-second check of recipient, attachment and references before every send.
-4. **Answering the question behind the question.** A client asks a simple question that is really a request for advice, and a well-meaning answer strays into it. Fix: give the facts you can, and route anything about their position to the fee earner.
-5. **Waiting too long to escalate.** A problem is noticed at 10:00 and raised at 16:30, when nothing can be done. Fix: escalate early, in writing, with options.
-6. **Private systems.** Personal to-do lists, desktop copies of documents and private calendars that nobody else can see. Fix: use the firm's central systems for anything a colleague might need.
-7. **Not asking.** Fear of looking inexperienced leads to guessing. Fix: ask, write down the answer, and you will rarely need to ask twice.
+1. **Filing without reading.** The letter or order goes straight onto the file and the date inside it never reaches the diary. Fix: read every incoming document for dates and actions before you file it.
+2. **Trusting memory over the source.** A date, figure or name typed from memory. Fix: check against the original, especially when you are certain.
+3. **Sending before checking.** Autocomplete picks the wrong address, or yesterday's draft goes out attached. Fix: thirty seconds on recipient, attachment and references before every send.
+4. **Answering the question behind the question.** A client asks something simple that is really a request for advice, and a kind answer drifts into it. Fix: give the facts you can and send anything about their position to the fee earner.
+5. **Sitting on a problem.** Spotted at 10am, mentioned at 4.30pm, when nothing can be done. Fix: escalate early, in writing, with options.
+6. **Private systems.** Personal to-do lists, documents saved to the desktop, a calendar only you can see. Fix: anything a colleague might need lives in the firm's central systems.
+7. **Not asking.** Worry about looking green leads to guessing. Fix: ask, write the answer down, and you will seldom need to ask twice.
 
-Notice that every one of these is a failure of one of the three habits: check, record, escalate.
+Every item on that list is one of the three habits (check, record, escalate) going missing.
 
-## What supervisors look for
+## What your supervisor is quietly watching
 
-Supervising solicitors rarely judge a legal assistant on any single piece of work. They notice patterns over weeks: whether work comes back accurate, whether deadlines are flagged before they become emergencies, whether clients speak well of their contact with the team, and whether problems are raised early and honestly. A legal assistant who reliably does those things is given more responsibility, more interesting work and more trust with clients. That trust, more than any single technical skill, is what drives progression; our guide to [legal assistant career progression](/insights/legal-assistant-career-progression) explains the routes it opens.
+Supervising solicitors seldom judge a legal assistant on a single piece of work. They watch the pattern over weeks. Does work come back accurate? Are deadlines flagged before they turn into emergencies? Do clients speak well of the team? Are problems raised early and honestly? Tick those boxes reliably and you get more responsibility, better work and more trust with clients. That trust, more than any single technical trick, is what moves careers; our guide to [how legal assistants progress](/insights/legal-assistant-career-progression) maps the routes it opens.
 
-## Assessing your own skills honestly
+## Rate yourself, honestly
 
-Self-assessment is more useful when it is specific. Use the table below to rate yourself and pick one or two areas to work on this month.
+Self-assessment only helps if it is specific. Use the table to place yourself, then pick one or two rows to work on this month.
 
 | Skill | Foundation level | Confident level | Evidence you could show |
 |---|---|---|---|
-| Matter files | Files documents correctly when told where | Keeps a file complete and indexed without prompting; spots gaps | A file index you built; a closure checklist you completed |
-| Correspondence | Drafts routine letters from templates | Drafts clear, accurate letters needing few amendments | Before-and-after drafts (anonymised) |
-| Documents | Applies house style with guidance | Proofreads systematically and catches consistency errors | A proofreading checklist you use |
-| Terminology | Recognises common terms | Understands which terms change the action needed | A personal glossary by practice area |
-| Deadlines | Enters dates when given | Reads documents for dates, diarises, and escalates risk early | A reminder system you maintain |
+| Matter files | Files documents correctly when told where | Keeps a file complete and indexed unprompted; spots the gaps | A file index you built; a closure checklist you completed |
+| Correspondence | Drafts routine letters from templates | Drafts clear, accurate letters that come back with few changes | Before-and-after drafts (anonymised) |
+| Documents | Applies house style with guidance | Proofreads systematically and catches consistency errors | The proofreading checklist you use |
+| Terminology | Recognises common terms | Knows which terms change the action needed | A personal glossary by practice area |
+| Deadlines | Enters dates when given them | Reads documents for dates, diarises, flags risk early | A reminder system you run |
 | Meetings | Books rooms and calls | Prepares full packs and accurate attendance notes | A meeting checklist; an anonymised attendance note |
 
-Recording this evidence as you go makes appraisals and job applications far easier. Our guides to [maintaining a competency record](/insights/maintaining-a-competency-record) and [showing practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers) explain how.
+Collect the evidence as you go and appraisals and applications get much easier. Our pieces on [keeping a competency record](/insights/maintaining-a-competency-record) and [proving your practical skills to an employer](/insights/how-to-show-practical-legal-skills-to-employers) explain how.
 
-## How to build practical skills deliberately
+## Building legal assistant skills on purpose
 
-Skills come from doing the work with feedback, not from reading about it. Some approaches that work well:
+Skills come from doing the work and getting feedback, not from reading about it (yes, we see the irony). Approaches that pay off:
 
-1. **Ask for the template and the reason.** When you are shown a firm procedure, ask why each step exists. You will remember the step, and you will recognise when a situation does not fit it.
-2. **Keep a mistakes log.** Note every correction a fee earner makes to your work, and the pattern behind it. Most people find the same three or four error types recur.
-3. **Practise on realistic material.** Simulated files, letters and diaries let you make mistakes safely. The Academy's [free first-day lesson](/first-day) lets you triage an inbox, check a letter and handle a call at a fictional firm, with feedback.
-4. **Learn the vocabulary of one practice area at a time.** Depth in the area you support beats a thin layer across all of them.
-5. **Review your week.** Ten minutes each Friday on what went well, what nearly went wrong and what you will do differently is the simplest form of continuing professional development. See [what continuing professional development means for legal support staff](/insights/what-is-continuing-professional-development).
+1. **Ask for the template and the reason behind it.** When someone shows you a procedure, ask why each step exists. You will remember the step, and you will spot the day a situation does not fit it.
+2. **Keep a mistakes log.** Note every correction a fee earner makes and the pattern underneath. Most people find the same three or four error types turning up again and again.
+3. **Practise on realistic material.** Simulated files, letters and diaries let you get things wrong where it costs nothing. The Academy's [free first-day lesson](/first-day) puts you at a fictional firm to triage an inbox, check a letter and take a call, with feedback.
+4. **Learn one practice area's vocabulary at a time.** Depth in the area you support beats a thin coat across all of them.
+5. **Review your week.** Ten minutes on a Friday on what went well, what nearly went wrong and what you would change is the simplest CPD there is. See [what continuing professional development looks like for support staff](/insights/what-is-continuing-professional-development).
 
 {{cta:free-lesson}}
 
@@ -461,15 +461,15 @@ Skills come from doing the work with feedback, not from reading about it. Some a
 
 ```qa
 Q: Do I need a qualification to have these skills?
-A: No. These skills are built through practice and feedback, and many excellent legal assistants learned them on the job. Structured training can speed things up and give you a way to evidence what you can do. The Academy's [ALA Certified Legal Assistant qualification](/qualification) assesses these practical skills; it is a private professional credential, not a regulated qualification, and it does not confer solicitor or any other protected status.
+A: No. They are built through practice and feedback, and plenty of first-rate legal assistants learned them on the job. Structured training can speed things up and gives you a way to evidence what you can do. The Academy's [Certified Legal Assistant credential](/qualification) assesses these practical skills; it is a private professional credential, not a regulated qualification, and it does not confer solicitor or any other protected status.
 Q: Which skill should a complete beginner learn first?
-A: Terminology and file management, together. Understanding the words lets you read the documents; a clear file structure gives you somewhere to put them. Correspondence and deadline control build naturally on both.
-Q: Can a legal assistant give a client information about their matter?
-A: Legal assistants routinely give factual, administrative updates under their firm's procedures: that a document has been received, when a meeting is booked, what the next administrative step is. Advice about what the client should do, or what something means for their legal position, is for the solicitor. When in doubt, take a careful message and pass it on.
-Q: How do these skills differ between practice areas?
-A: The six skills are the same everywhere; the documents, deadlines and vocabulary differ. A conveyancing assistant's key dates are exchange and completion; a litigation assistant's come from court orders and procedural rules. See our [introduction to litigation support](/insights/introduction-to-litigation-support) and [introduction to corporate legal support](/insights/introduction-to-corporate-legal-support) for area-specific detail.
+A: Terminology and file management, side by side. Knowing the words lets you read the documents, and a clear file structure gives you somewhere to put them. Correspondence and deadline control grow naturally out of both.
+Q: Can a legal assistant tell a client about their matter?
+A: Yes, within limits. Legal assistants routinely give factual, administrative updates under firm procedure: a document has arrived, a meeting is booked, here is the next administrative step. Advice on what the client should do, or what something means for their legal position, is the solicitor's. If in doubt, take a careful message and pass it on.
+Q: Do these skills differ between practice areas?
+A: The six skills are the same everywhere; the documents, deadlines and vocabulary change. A conveyancing assistant lives by exchange and completion dates, a litigation assistant by court orders and procedural rules. Our guides to [supporting a litigation team](/insights/introduction-to-litigation-support) and [supporting corporate lawyers](/insights/introduction-to-corporate-legal-support) go into the detail.
 ```
 
 ## Where to go next
 
-Start with the skill you use most this week, then work outwards. The [Academy curriculum](/curriculum) shows how these skills are taught in depth across modules on communication, documents, file management and deadlines, and the [qualification page](/qualification) explains how they are assessed.
+Start with whichever skill you are using most this week and work outwards from there. The [Academy curriculum](/curriculum) shows how each one is taught in depth across modules on communication, documents, file management and deadlines, and [the qualification page](/qualification) sets out how they are assessed.

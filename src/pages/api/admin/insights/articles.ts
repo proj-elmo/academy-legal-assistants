@@ -112,6 +112,18 @@ export const POST: APIRoute = async (ctx) => {
       b._back = "/admin/insights/articles";
       return backTo(ctx, b, blocked.length ? `${out.length - blocked.length} published; ${blocked.length} blocked: ${blocked.map((o) => `${o.slug} (${(o.failing ?? []).join("; ").slice(0, 160)})`).join(" · ").slice(0, 900)}` : `${out.length} article(s) published together.`, blocked.length ? "bad" : undefined);
     }
+    if (b.action === "import-live") {
+      // Update a published article from its content file (admin only; checks re-run, reverted on a blocking failure).
+      const file = String(b.file ?? "");
+      if (!file || file.length > 400_000) throw new Invalid("Send the article file in `file`.");
+      const { importArticleFile } = await import("~/lib/server/insights-api");
+      const jsonOut = (v: unknown, status = 200) => new Response(JSON.stringify(v), { status, headers: { "content-type": "application/json" } });
+      try {
+        return jsonOut({ ok: true, data: await importArticleFile(file, adminActor(me), { updateLive: true, note: str(b.note, "Note", 300) || undefined }) });
+      } catch (e) {
+        return jsonOut({ ok: false, error: e instanceof Error ? e.message : "Failed" }, e instanceof InsightError ? e.status : 400);
+      }
+    }
     switch (b.action) {
       case "create": {
         const title = str(b.title, "Working title", 200, true);

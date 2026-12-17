@@ -99,6 +99,15 @@ guarded and never blocks publication. The hourly job does the same for scheduled
      They are still recorded as revisions.
 4. The run is audited as `insights.bidirectional_linking`.
 
+### Updating a published article from its file
+
+Imports never touch a live article. An administrator can update one from its content file with
+`POST /api/admin/insights/articles` (JSON: `action: "import-live"`, `file`, optional `note`), using an
+admin session. The slug and status are kept and the change is saved as a revision with the note. The
+pre-publication checks are then re-run. If a blocking check fails, the previous revision is restored
+and the response says `reverted` with the failing checks. Each update is audited as
+`insights.article_live_updated` or `insights.article_live_update_reverted`.
+
 ### Publishing a linked set together
 
 Articles that link to each other cannot pass the render check one at a time while the others are unpublished. Select them in Admin → Insights → Articles and use **Publish selected together** (`publishBatch` in `insights-checks.ts`): every check still runs, and only links between members of the batch count as live. For large batches on the Workers free plan, send the batch in small parts (the API takes the whole set in `batch` and the part to handle in `ids`).

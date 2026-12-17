@@ -1,8 +1,8 @@
 ---
 {
   "slug": "document-management-in-law-firms",
-  "title": "Document management in law firms: systems, versions and good habits",
-  "dek": "How law firm document management systems organise documents and emails by matter, why profiles and version control matter so much, how access controls and ethical walls work, and the daily habits that keep every document findable and safe.",
+  "title": "Law firm document management: the DMS habits that save your skin",
+  "dek": "How law firm document management systems file every document and email by matter, why profiles and version control matter more than anyone admits, how access controls and ethical walls work, and the daily habits that keep the file findable and safe.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -60,14 +60,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A document management system organises every document and email by client and matter, so the firm has one authoritative copy of each.",
-    "Profiles and names are how documents are found later; fill them in accurately every time.",
-    "Version control is the DMS's most important safeguard: always work in the system, never from a desktop copy.",
-    "Access controls and ethical walls protect confidentiality; never work around them.",
-    "File email to the matter promptly; an unfiled email is invisible to everyone but you."
+    "A DMS holds every document and email by client and matter, so the firm has one authoritative copy of each.",
+    "Profiles and names are how anyone finds a document in three years' time. Fill them in properly, every time.",
+    "Version control is the system's best safeguard, and it only works if you open and save in the DMS, never from a desktop copy.",
+    "Access controls and ethical walls protect confidentiality. Do not work round them, and do not ask a colleague to.",
+    "File email to the matter on the day. An unfiled email is invisible to everyone except you."
   ],
-  "seoTitle": "Document management in law firms: a practical guide",
-  "seoDescription": "How law firm document management systems work: workspaces, profiles, version control, email filing, ethical walls and retention, and the habits staff need.",
+  "seoTitle": "Law firm document management: a practical DMS guide",
+  "seoDescription": "Law firm document management explained: DMS workspaces, profiles, version control, email filing, ethical walls and retention, plus the habits staff need.",
   "sources": [
     {
       "id": "s1",
@@ -108,12 +108,12 @@
       "title": "Which version goes out?",
       "spec": {
         "kind": "choice",
-        "prompt": "What should you do?",
-        "context": "Illustrative scenario: the fee earner asks you to send the agreed version of a supply agreement to the other side. In the DMS, the document shows version 6, last edited yesterday by the fee earner. A colleague emails you a file called 'Supply Agreement FINAL.docx' from her desktop, saying 'this is the one'. The two documents differ in clause 12.",
+        "prompt": "What do you do?",
+        "context": "Illustrative scenario: the fee earner asks you to send the agreed version of a supply agreement to the other side. In the DMS the document is at version 6, last edited yesterday by the fee earner. A colleague then emails you a file called 'Supply Agreement FINAL.docx' from her desktop with the words 'this is the one'. The two documents differ in clause 12.",
         "options": [
           {
             "id": "a",
-            "text": "Send the colleague's 'FINAL' file, because it says final and she worked on the matter."
+            "text": "Send the colleague's 'FINAL' file. It says final, and she has worked on the matter."
           },
           {
             "id": "b",
@@ -121,21 +121,21 @@
           },
           {
             "id": "c",
-            "text": "Send neither yet: tell the fee earner the two documents differ in clause 12, run a comparison, and send only the version the fee earner confirms, saving it into the DMS as a new version if needed."
+            "text": "Hold both: tell the fee earner the documents differ in clause 12, run a comparison, and send only the version the fee earner confirms, saving it into the DMS as a new version if needed."
           },
           {
             "id": "d",
-            "text": "Merge the two documents yourself, taking the clause 12 wording that looks more favourable to the client."
+            "text": "Merge the two yourself, taking whichever clause 12 wording looks better for the client."
           }
         ],
         "answer": "c",
         "feedback": {
-          "a": "File names prove nothing. A desktop copy outside the DMS may be out of date or contain unagreed changes.",
-          "b": "Version 6 is probably right, but the documents differ on a substantive clause. Sending without resolving the difference risks sending the wrong terms.",
-          "c": "Correct. A discrepancy in substantive wording is a question for the fee earner. A comparison shows exactly what differs, and the confirmed version should live in the DMS so there is one authoritative copy.",
-          "d": "Choosing contract wording is a legal decision. Never resolve substantive differences yourself."
+          "a": "A file name proves nothing. A desktop copy outside the DMS may be stale or carry changes nobody agreed.",
+          "b": "Version 6 is probably right, but the documents differ on a substantive clause. Sending before that is resolved risks sending the wrong terms.",
+          "c": "Correct. A difference in substantive wording is a question for the fee earner. A comparison shows exactly what differs, and the confirmed version belongs in the DMS so there is one authoritative copy.",
+          "d": "Choosing contract wording is a legal decision. Substantive differences are never yours to settle."
         },
-        "explanation": "Version control only works if everyone works in the system. Copies held outside it create exactly this kind of conflict. Spot it, compare, escalate, and make sure the confirmed version is the one saved in the DMS."
+        "explanation": "Version control works only if everyone works inside the system. Copies kept outside it cause precisely this sort of clash. Spot it, compare, escalate, and make sure the confirmed version is the one saved in the DMS."
       }
     }
   ],
@@ -260,26 +260,26 @@
   ]
 }
 ---
-## Why law firms use document management systems
+## Why law firm document management matters
 
-A busy law firm produces and receives an enormous volume of documents and emails: drafts, signed agreements, letters, court documents, evidence, notes. Without a system, they scatter across personal drives, inboxes and desktops, and nobody can be certain which copy is current or whether the file is complete.
+A busy firm generates paper the way a kettle generates steam. Drafts, signed agreements, letters, court documents, evidence, attendance notes. Left to themselves they scatter across personal drives, inboxes and desktops, and before long nobody can say which copy is current or whether the file is complete. Law firm document management exists to stop that happening.
 
-A document management system (DMS) solves this by holding every document and email in one place, organised by client and matter, with a full version history and controlled access. For the firm it supports supervision, confidentiality and continuity. For a legal assistant it is the place you save, find and send almost everything.
+A document management system (DMS) keeps every document and email in one place, filed by client and matter, with a full version history and controlled access. The firm gets supervision, confidentiality and continuity out of it. You get the place where you save, find and send almost everything you touch.
 
-This guide explains how document management systems typically work and the habits that make them reliable. It is part of our [guide to the software legal assistants use](/insights/essential-software-for-legal-assistants). For the practical method of organising a matter file, which applies whatever system you use, see [how to prepare a legal case file](/insights/how-to-prepare-a-legal-case-file).
+This guide covers how these systems typically work and the habits that make them trustworthy. It belongs to our wider [round-up of the software legal assistants use every day](/insights/essential-software-for-legal-assistants). For the method of organising a matter file, which holds good on any system, see [our guide to preparing a legal case file](/insights/how-to-prepare-a-legal-case-file).
 
 > [!NOTE] Systems differ
-> Products vary in terminology and features. This article describes concepts common across the category, not any particular product.
+> Products vary in their terminology and features. This article describes concepts common across the category, not any particular product.
 
 ## Workspaces and folders
 
-Most systems organise documents into a workspace (sometimes called a matter folder or matter site) for each matter, usually created automatically when the matter is opened in the [practice management system](/insights/legal-practice-management-systems). Inside, firms typically use standard folders, such as correspondence, drafts, court documents and notes, so that every matter looks the same.
+Most systems give each matter its own workspace (you may hear matter folder or matter site), usually created automatically when the matter is opened in the [practice management system](/insights/legal-practice-management-systems). Inside sit standard folders, such as correspondence, drafts, court documents and notes, so that every matter in the firm looks the same.
 
-Use the firm's structure as it is. Creating your own extra folders or saving into the wrong one makes documents harder for colleagues to find.
+Use the structure you are given. Inventing your own folders, or saving into the wrong one, turns a two-second search into a twenty-minute hunt for whoever comes next.
 
-## Profiles: how documents are found
+## Profiles: how documents get found
 
-When a document is saved, the DMS usually asks for a profile: structured information such as the client and matter number, document type, description, author and date. Some firms rely heavily on profiles; others on file names and folders. Either way, this information is how documents will be found, often years later and by someone else.
+Save a document and the DMS will usually ask for a profile: structured details such as client and matter number, document type, description, author and date. Some firms lean heavily on profiles, others on file names and folders. Either way, this is how the document will be found, quite possibly years later by somebody who has never met you.
 
 | Profile field | Good | Poor |
 |---|---|---|
@@ -289,11 +289,11 @@ When a document is saved, the DMS usually asks for a profile: structured informa
 | Date | Date of the document | Left as today's date for an old scanned document |
 
 > [!TIP] Profile as if you will not be here
-> Write descriptions for a colleague who has never seen the matter and is searching for the document under pressure. Specific beats short.
+> Write the description for a colleague who has never seen the matter and is hunting for the document at 7pm with a partner hovering. Specific beats short.
 
-## Version control: the most important safeguard
+## Legal document version control
 
-Legal documents go through many drafts. A DMS keeps each saved version (version 1, 2, 3 and so on) so the history is preserved and the latest is clear. Many systems also use check-out and check-in: when you open a document to edit it, it is locked so others cannot change it at the same time, and your changes are saved back when you check it in.
+Legal documents go through draft after draft. A DMS keeps each saved version (1, 2, 3 and onwards), so the history survives and the latest is obvious. Many systems also use check-out and check-in: open a document to edit and it locks, so nobody else can change it at the same time, and your changes go back in when you check it in.
 
 ```process
 Open from the DMS | Always open the document from the system, never from an email attachment or a desktop copy.
@@ -303,72 +303,72 @@ Save back and check in | Save to the DMS with a note of what changed, and releas
 Send the right version | When sending, attach from the DMS and confirm the version number matches the one approved.
 ```
 
-The most serious version errors happen when people step outside the system: a document emailed around and edited in several places, a "final" saved to a desktop, two people editing different copies at once. Once that happens, nobody can be sure which version contains the agreed wording.
+The really nasty version errors happen when people step outside the system. A document emailed round and edited in four places. A "FINAL v2 (use this one)" on someone's desktop. Two people editing different copies at once. After that, nobody can swear which version holds the agreed wording.
 
 {{exercise:dms-version-choice}}
 
-For checking documents before they are sent, including comparing versions and removing metadata, see [legal document formatting and proofreading](/insights/legal-document-formatting-and-proofreading).
+For the checks a document needs before it leaves the building, including comparing versions and stripping metadata, see our guide to [formatting and proofreading legal documents](/insights/legal-document-formatting-and-proofreading).
 
-## Filing email
+## Email filing in a law firm
 
-Email is a large part of the record on every matter, and an email sitting only in your inbox is invisible to the fee earner, to a colleague covering the matter, and to the firm. Most firms expect client and matter emails, and their attachments, to be filed to the DMS promptly, often using an add-in that suggests the right matter or files whole conversations.
+Email is a huge slice of the record on every matter, and an email that lives only in your inbox is invisible to the fee earner, to whoever covers your desk, and to the firm. Most firms expect client and matter emails, attachments included, to be filed to the DMS promptly, often through an add-in that suggests the matter or files whole conversations.
 
 Good habits:
 
-- file on the day, both incoming and outgoing;
-- check the suggested matter is correct before accepting it;
-- file the whole conversation where a thread matters;
-- do not keep separate "personal" copies of matter emails.
+- file on the day, incoming and outgoing;
+- check the suggested matter before accepting it;
+- file the whole conversation where the thread matters;
+- keep no private "just in case" copies of matter emails.
 
 ## Searching effectively
 
-Most systems offer search by profile fields and full text. Good searching saves hours:
+Most systems let you search by profile fields and by full text. Searching well saves hours:
 
-- start with the matter number to narrow the field;
-- use document type and date range filters;
+- start with the matter number to narrow things down;
+- use the document type and date range filters;
 - search for distinctive words (a party name, a clause heading) rather than common ones;
-- if a search returns nothing, check you have access to the matter and the right filters before concluding the document does not exist.
+- if nothing comes back, check your access to the matter and your filters before declaring the document does not exist.
 
-If you cannot find a document that should exist, say so early. A missing document may be a filing gap that needs fixing before it matters.
+If a document that ought to be there is missing, say so early. It may be a filing gap that needs closing before it becomes somebody's problem in court.
 
 ## Access controls and ethical walls
 
-Solicitors must keep the affairs of current and former clients confidential, and firms use their DMS to help. Access controls restrict who can see particular matters. An ethical wall (or information barrier) goes further, preventing specific people or teams from accessing a matter, for example where the firm acts for clients whose interests could conflict, or where a member of staff has a personal connection to a matter.
+Solicitors must keep the affairs of current and former clients confidential, and firms use the DMS to help. Access controls limit who can see particular matters. An ethical wall (or information barrier) goes further and blocks specific people or teams from a matter, for example where the firm acts for clients whose interests could conflict, or where someone on staff has a personal connection to it.
 
-What this means for you:
+In practice:
 
-- never try to get around a restriction, or ask a colleague to send you a document you cannot access yourself;
-- if you can see a matter that you think you should not, tell your supervisor;
-- if you have a personal connection to a matter (you know a party, for instance), tell the fee earner so they can decide whether a wall is needed.
+- never try to get round a restriction, or ask a colleague to forward a document you cannot open yourself;
+- if you can see a matter you think you should not, tell your supervisor;
+- if you have a personal connection to a matter (you know one of the parties, say), tell the fee earner so they can decide whether a wall is needed.
 
-The professional duty behind these controls is explained in [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
+The professional duty behind all this is set out in our guide to [client confidentiality in a law firm](/insights/client-confidentiality-in-legal-practice).
 
 ## Sharing documents outside the firm
 
-When documents need to go to clients, counsel or the other side, use the firm's approved method: an email attachment from the DMS, a secure portal, or a secure file transfer service. Before sending:
+When documents go to clients, counsel or the other side, use the firm's approved route: an attachment sent from the DMS, a secure portal or a secure file transfer service. Before anything goes:
 
 - confirm the version;
-- check that metadata and tracked changes are dealt with under firm procedure;
-- make sure the recipient is right.
+- deal with metadata and tracked changes under firm procedure;
+- make sure the recipient is the right one.
 
-Shared online workspaces bring their own questions about guest access and editing rights; see [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice).
+Shared online workspaces raise their own questions about guest access and editing rights; our piece on [collaborating digitally in legal practice](/insights/digital-collaboration-in-legal-practice) covers them.
 
 ## Scanning and paper
 
-Many firms scan incoming post into the DMS and keep paper only where needed, for example for original deeds or wills, which are logged separately. Scan to the right matter, profile scans properly (never leave them as "Scan001"), check the scan is complete and legible, and follow firm policy on what happens to the paper afterwards. Originals must never be destroyed after scanning unless firm policy and the fee earner clearly allow it.
+Plenty of firms scan incoming post into the DMS and keep paper only where they must, for example original deeds or wills, which are logged separately. Scan to the right matter, profile the scan properly (nothing called "Scan001", ever), check it is complete and legible, and follow firm policy on what happens to the paper next. Originals are never destroyed after scanning unless firm policy and the fee earner clearly allow it.
 
 ## Retention and closure
 
-When a matter closes, its workspace is usually closed or archived, with a retention or review date set under the firm's policy. Personal data should not be kept longer than needed, and firms decide retention periods by matter type, legal and insurance requirements. Your role is usually to make sure the workspace is complete before closure: everything filed, nothing left in inboxes, drafts clearly distinguished from final versions.
+When a matter closes, its workspace is usually closed or archived and given a retention or review date under the firm's policy. Personal data should not be kept longer than needed, and firms set retention periods by matter type and by legal and insurance requirements. Your job is normally to make sure the workspace is complete before it shuts: everything filed, nothing stranded in inboxes, drafts clearly distinguishable from final versions.
 
 ## Habits that make a DMS work
 
-1. Always open, save and send from the DMS.
+1. Open, save and send from the DMS. Always.
 2. Profile and name every document accurately.
-3. Create new versions for each round of changes, as your firm requires.
+3. Create a new version for each round of changes, as your firm requires.
 4. File emails on the day.
-5. Check in what you check out.
-6. Respect access restrictions and report any that look wrong.
-7. Never keep matter documents on your desktop, personal drive or personal email.
+5. Check in whatever you check out.
+6. Respect access restrictions and flag any that look wrong.
+7. Keep no matter documents on your desktop, personal drive or personal email.
 
-These habits sit at the heart of the Academy's teaching on legal technology and matter management; see the [curriculum](/curriculum). For how the DMS fits with the other systems in a firm, return to the [legal technology guide](/insights/essential-software-for-legal-assistants).
+These habits sit at the centre of the Academy's teaching on legal technology and matter management, which you can see laid out in [the course curriculum](/curriculum). For how the DMS fits alongside the other systems in a firm, head back to our [legal technology overview](/insights/essential-software-for-legal-assistants).

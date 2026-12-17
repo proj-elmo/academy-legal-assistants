@@ -1,8 +1,8 @@
 ---
 {
   "slug": "how-to-become-a-legal-assistant",
-  "title": "How to become a legal assistant in England and Wales",
-  "dek": "A clear route into legal support work: what the role involves, what employers look for, the training options worth knowing about, and a practical plan for getting your first job.",
+  "title": "How to become a legal assistant in England and Wales: the version nobody puts in the advert",
+  "dek": "How to become a legal assistant without wasting a year or a course fee: what the job really involves, what employers quietly screen for, which training routes are worth knowing about, and a practical plan for landing your first role.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -64,14 +64,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Legal assistant is not a regulated title: employers set their own entry requirements, and many value organisation, accuracy and judgement as much as formal qualifications.",
-    "Legal assistants support solicitors; they do not give legal advice, and reserved legal activities under the Legal Services Act 2007 are carried on by authorised people.",
-    "The main routes in are direct entry from administrative work, apprenticeships, legal or general degrees, and structured training such as CILEX qualifications or private certification.",
-    "A strong application shows evidence of the work itself: accurate documents, careful handling of information and sensible escalation.",
-    "Your first role is a starting point: legal support careers can lead to senior assistant, paralegal, legal executive or solicitor routes, or into operations and legal technology."
+    "Legal assistant is not a regulated title. Employers set their own entry requirements, and many rate organisation, accuracy and judgement as highly as any certificate.",
+    "Legal assistants support solicitors and do not give legal advice; reserved legal activities under the Legal Services Act 2007 are carried on by authorised people.",
+    "The main ways in are direct entry from admin work, apprenticeships, legal or general degrees, and structured training such as CILEX qualifications or private certification.",
+    "Strong applications show evidence of the work itself: accurate documents, careful handling of information and sensible escalation.",
+    "The first job is a starting point. It can lead to senior assistant, paralegal, legal executive or solicitor routes, or into operations and legal technology."
   ],
-  "seoTitle": "How to become a legal assistant (England & Wales guide)",
-  "seoDescription": "How to become a legal assistant in England and Wales: what the role involves, what employers look for, training routes and a step-by-step plan for a first job.",
+  "seoTitle": "How to become a legal assistant in England and Wales",
+  "seoDescription": "How to become a legal assistant in England and Wales: what the job involves, what employers screen for, the training routes, and a plan for your first role.",
   "sources": [
     {
       "id": "s1",
@@ -117,25 +117,25 @@
   "exercises": [
     {
       "id": "htb-which-task-is-yours",
-      "title": "Which of these tasks belongs with a legal assistant?",
+      "title": "Whose job is it?",
       "spec": {
         "kind": "sort",
-        "prompt": "Sort each task: is it typical legal assistant work, or something the supervising solicitor must handle?",
+        "prompt": "Sort each task: is it everyday legal assistant work, or something the supervising solicitor must handle?",
         "context": "You support a solicitor in a small litigation team in England.",
         "buckets": [
           {
             "id": "assistant",
-            "text": "Typical legal assistant work"
+            "text": "Everyday legal assistant work"
           },
           {
             "id": "solicitor",
-            "text": "For the supervising solicitor"
+            "text": "One for the supervising solicitor"
           }
         ],
         "items": [
           {
             "id": "diary",
-            "text": "Entering a court deadline in the matter diary and the team calendar",
+            "text": "Putting a court deadline in the matter diary and the team calendar",
             "bucket": "assistant"
           },
           {
@@ -145,12 +145,12 @@
           },
           {
             "id": "advice",
-            "text": "Telling a client whether their claim is likely to succeed",
+            "text": "Telling a client whether their claim is likely to win",
             "bucket": "solicitor"
           },
           {
             "id": "letter",
-            "text": "Preparing a draft letter from a precedent for the solicitor to check",
+            "text": "Drafting a letter from a precedent for the solicitor to check",
             "bucket": "assistant"
           },
           {
@@ -160,23 +160,23 @@
           },
           {
             "id": "filenote",
-            "text": "Writing a file note of a client's telephone message",
+            "text": "Writing a file note of a client's phone message",
             "bucket": "assistant"
           }
         ],
-        "explanation": "Legal assistants organise, prepare, record and check. Advising on merits and negotiating terms are decisions for the solicitor responsible for the matter."
+        "explanation": "Legal assistants organise, prepare, record and check. Advising on the merits and negotiating terms are decisions for the solicitor responsible for the matter."
       }
     },
     {
       "id": "htb-first-steps-order",
-      "title": "Put a sensible job-search plan in order",
+      "title": "Put the job hunt in order",
       "spec": {
         "kind": "sequence",
-        "prompt": "Put these steps in the most sensible order for someone starting a search for their first legal assistant role.",
+        "prompt": "Put these steps in the most sensible order for someone hunting for their first legal assistant role.",
         "items": [
           {
             "id": "understand",
-            "text": "Find out what the role involves day to day"
+            "text": "Find out what the job involves day to day"
           },
           {
             "id": "audit",
@@ -184,18 +184,18 @@
           },
           {
             "id": "gaps",
-            "text": "Close the most important gaps with targeted learning"
+            "text": "Close the biggest gaps with targeted learning"
           },
           {
             "id": "evidence",
-            "text": "Rewrite your CV around evidence of accurate, organised work"
+            "text": "Rebuild your CV around evidence of accurate, organised work"
           },
           {
             "id": "apply",
-            "text": "Apply selectively and prepare for each interview"
+            "text": "Apply selectively and prepare properly for each interview"
           }
         ],
-        "explanation": "Understanding the role first lets you judge which of your skills matter, which gaps are worth closing, and how to present evidence before you apply."
+        "explanation": "Once you understand the role you can judge which of your skills count, which gaps are worth closing and how to present your evidence before you apply."
       }
     }
   ],
@@ -323,24 +323,24 @@
   ]
 }
 ---
-## What a legal assistant is, and what the role is not
+## What a legal assistant is, and what the job is not
 
-A legal assistant supports solicitors and other lawyers in running client matters. In practice that means keeping files organised, preparing and checking documents, managing diaries and deadlines, handling correspondence and calls, and making sure the solicitor has what they need, when they need it. Firms use the title in different ways: in one firm it is an entry-level administrative role, in another it sits close to paralegal work. If you want the detail, our guide to [what a legal assistant does day to day](/insights/what-does-a-legal-assistant-do) walks through the duties and a typical day.
+If you are working out how to become a legal assistant, start by forgetting the job title. Firms use it to mean wildly different things. In one office it is an entry-level admin post; down the road it is paralegal work in all but name. The constant is the core: you support solicitors and other lawyers in running client matters. That means files kept in order, documents prepared and checked, diaries and deadlines guarded, letters and calls handled, and the solicitor given what they need before they realise they need it. For the full rundown, our guide to [a legal assistant's day-to-day duties](/insights/what-does-a-legal-assistant-do) walks through a typical day.
 
-Two points shape everything else in this guide.
+Two facts shape everything that follows.
 
-First, **"legal assistant" is not a regulated title in England and Wales.** There is no single qualification you must hold and no register you must join. Each employer decides what it wants, which is why job adverts vary so much. That is good news for career changers: what you can do often matters more than a particular certificate.
+First, **"legal assistant" is not a regulated title in England and Wales.** There is no compulsory qualification and no register to join. Each employer decides what it wants, which is why the adverts read as though they were written on different planets. For career changers this is good news: what you can actually do often counts for more than any particular certificate.
 
-Second, **legal assistants support solicitors; they do not give legal advice.** The Legal Services Act 2007 defines six reserved legal activities: exercising rights of audience, conducting litigation, reserved instrument activities, probate activities, notarial activities and administering oaths. These may be carried on only by people who are authorised or exempt under the Act. In a law firm, the solicitor responsible for a matter makes the legal decisions and supervises the work, and support staff work within that supervision.
+Second, **legal assistants support solicitors; they do not give legal advice.** The Legal Services Act 2007 defines six reserved legal activities: exercising rights of audience, conducting litigation, reserved instrument activities, probate activities, notarial activities and administering oaths. Only people who are authorised or exempt under the Act may carry them on. In a firm, the solicitor responsible for a matter takes the legal decisions and supervises the work, and support staff operate inside that supervision.
 
 > [!KEY] The one line to remember
-> A good legal assistant prepares, organises, records, checks and escalates. Deciding what the law means for a client, and telling them, belongs to the solicitor.
+> A good legal assistant prepares, organises, records, checks and escalates. Working out what the law means for a client, and telling them, belongs to the solicitor.
 
-Because firms use job titles loosely, it is worth knowing how the legal assistant role compares with its neighbours. Our comparison of [how legal assistant, legal secretary and paralegal roles differ](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) sets out the distinctions and where they blur.
+Because titles get used so loosely, it helps to know where the boundaries lie with the neighbouring jobs. Our side-by-side look at [legal assistants, legal secretaries and paralegals](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) shows where the roles differ and where they cheerfully overlap.
 
-## What employers look for
+## What employers look for when they hire
 
-Read enough legal assistant job adverts and the same requirements come up, in different words. They fall into four groups.
+Read enough adverts and the same four demands keep reappearing in different outfits.
 
 | What employers ask for | What it means in practice | How you can show it |
 | --- | --- | --- |
@@ -349,31 +349,31 @@ Read enough legal assistant job adverts and the same requirements come up, in di
 | Communication | Clear, polite, professional emails and calls; accurate messages and file notes | Writing samples; customer-facing experience |
 | Discretion and judgement | Confidential information is protected; you know when to escalate | Examples of handling sensitive information; knowing your limits |
 
-Technical skills come next: confident use of Word, Outlook and Excel, typing speed for some roles, and familiarity with case or practice management software. Legal knowledge is helpful but is often the thing employers expect to teach. What they cannot easily teach is care, reliability and good judgement about when to ask.
+Technical skills come next: confident Word, Outlook and Excel, typing speed for some roles, and some familiarity with case or practice management software. Legal knowledge is welcome but is often the bit the firm expects to teach you. The things it cannot easily teach are care, reliability and a good instinct for when to ask. Every supervising partner has a story about a brilliant graduate who never checked anything.
 
-Our article on [how to show practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers) explains how to turn these qualities into evidence on a CV and in an application.
+Our guide to [proving your practical legal skills to an employer](/insights/how-to-show-practical-legal-skills-to-employers) shows how to turn those qualities into evidence on a CV and in an application.
 
 {{exercise:htb-which-task-is-yours}}
 
 ## Do you need qualifications?
 
-Not necessarily. Because the role is unregulated, many people move into legal assistant work from general administration, customer service, hospitality, retail management or other office roles, and learn the legal side on the job. Others arrive with a law degree or a legal qualification and use the role as a first step towards becoming a paralegal or solicitor.
+Not necessarily. Because the role is unregulated, plenty of people arrive from general administration, customer service, hospitality, retail management or other office work and pick up the legal side on the job. Others come in with a law degree or a legal qualification and treat the role as the first rung towards paralegal or solicitor.
 
-That said, structured learning helps in three ways: it gives you the vocabulary and procedures of a law firm before your first day, it shows an employer you are serious, and it gives you something concrete to talk about at interview. The main options are:
+Structured learning still earns its keep. It gives you a law firm's vocabulary and procedures before day one, it tells an employer you mean it, and it hands you something concrete to talk about at interview. The main options:
 
-- **Apprenticeships.** The National Careers Service lists paralegal apprenticeships at Level 3 (advanced) and Level 5 (higher), combining paid work with study. Employers set their own entry requirements.
-- **Degrees.** A law degree is not required for legal assistant roles, but a degree in any subject can help with some employers and keeps the solicitor route open later.
-- **CILEX qualifications.** CILEX's professional qualification is designed to be started without prior legal qualifications and can lead, with qualifying experience, to becoming a Chartered Legal Executive.
-- **Short courses and private certification.** Courses focused on legal administration and practical skills. These vary widely in quality and status, so check what you are buying.
+- **Apprenticeships.** The National Careers Service lists paralegal apprenticeships at Level 3 (advanced) and Level 5 (higher), which combine paid work with study. Employers set their own entry requirements.
+- **Degrees.** You do not need a law degree for legal assistant roles, but a degree in any subject helps with some employers and keeps the solicitor route open for later.
+- **CILEX qualifications.** The CILEX professional qualification is designed to be started without any prior legal qualification and can lead, with qualifying experience, to becoming a Chartered Legal Executive.
+- **Short courses and private certification.** Courses in legal administration and practical skills. Quality and status vary enormously, so find out what you are buying before you buy it.
 
-Our guide to [legal assistant qualifications](/insights/legal-assistant-qualifications) compares these routes in more depth, and [understanding professional certification](/insights/understanding-professional-certification) explains the difference between a regulated qualification and a private credential, which is worth knowing before you pay for any course.
+Our comparison of [the qualifications open to legal assistants](/insights/legal-assistant-qualifications) goes into each route, and our explainer on [what professional certification does and does not mean](/insights/understanding-professional-certification) sets out the difference between a regulated qualification and a private credential. Read it before you hand over a card number to anyone.
 
 > [!NOTE] Be wary of overclaiming, including ours
-> No course makes you a solicitor or a regulated professional unless it is part of a regulated route. Check what a qualification actually signifies, who awards it and whether employers recognise it.
+> No course makes you a solicitor or a regulated professional unless it forms part of a regulated route. Check what a qualification actually signifies, who awards it and whether employers recognise it.
 
-## A step-by-step route into your first role
+## Steps to become a legal assistant: a practical route in
 
-There is no single correct path, but most successful job searches follow a pattern.
+There is no single correct path, but most job hunts that work follow roughly this shape.
 
 ```process
 Understand the work | Read about the role, talk to people who do it, and try realistic tasks, so you know what you are applying for.
@@ -387,69 +387,69 @@ Start well | Ask questions, keep notes, learn the firm's procedures and build a 
 
 ### Step 1: understand the work
 
-Job adverts are a poor guide to what a day actually feels like. Before you apply, get a realistic picture: read about how [law firms are structured](/insights/understanding-the-structure-of-a-law-firm), talk to anyone you know who works in legal support, and try the tasks yourself. The Academy's [free interactive lesson, Your First Day at a Law Firm](/first-day), puts you in a fictional firm for about twelve minutes: you triage an inbox, check a letter and handle a call, and receive a competency report at the end. No sign-up is needed.
+Adverts tell you very little about how the day actually feels, which tends to involve more paginating and fewer dramatic courtroom moments than television suggests. Before applying, get a realistic picture: read up on [how a law firm is organised](/insights/understanding-the-structure-of-a-law-firm), talk to anyone you know in legal support, and try the tasks for yourself. The Academy's [free interactive lesson, Your First Day at a Law Firm](/first-day), drops you into a fictional firm for about twelve minutes. You triage an inbox, check a letter and handle a call, then get a competency report at the end. No sign-up needed.
 
 ### Step 2: audit your transferable skills
 
-Most people underestimate how much of their experience transfers. If you have managed a busy diary, handled complaints calmly, processed payments accurately, or kept confidential HR or medical information secure, you have done work that maps directly onto legal support. Write each skill down with a specific example.
+Almost everyone undersells this. Run a packed diary, calm down an irate customer, process payments without a penny out, or keep confidential HR or medical records locked down, and you have done work that maps straight onto legal support. Write each skill down next to a specific example you could talk about.
 
-### Step 3: close the most important gaps
+### Step 3: close the gaps that matter
 
-The gaps that matter most to employers are usually:
+The gaps employers care about most are usually these:
 
-- **Vocabulary.** Knowing what a matter, a fee earner, a precedent, an exhibit or a limitation date is. Our guide to [legal terminology for legal assistants](/insights/legal-terminology-for-legal-assistants) is a good starting point.
-- **Confidentiality.** Understanding why client information is protected and how easily it is disclosed by accident. See [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
-- **Deadlines.** Understanding why a missed date can cause serious harm to a client, and how firms protect against it.
+- **Vocabulary.** Knowing what a matter, a fee earner, a precedent, an exhibit or a limitation date is. Our [glossary-style guide to legal terminology](/insights/legal-terminology-for-legal-assistants) is a sensible place to start.
+- **Confidentiality.** Grasping why client information is protected and how easily it leaks by accident. See [how client confidentiality works in a law firm](/insights/client-confidentiality-in-legal-practice).
+- **Deadlines.** Understanding why a missed date can do a client serious harm, and how firms defend against it.
 
 ### Step 4: build evidence
 
-Employers in legal services are, understandably, cautious. Concrete evidence reduces the risk of hiring you. A clean, accurate CV is itself evidence; beyond that, a short work sample or a description of a process you improved can set you apart.
+Legal employers are cautious, and with reason. Concrete evidence lowers the risk of taking you on. A clean, accurate CV is evidence in itself. Beyond that, a short work sample or a description of a process you improved will lift you out of the pile.
 
 ### Step 5: choose where to apply
 
-High street firms, regional firms, large commercial firms, in-house legal teams and public bodies all employ legal support staff. Practice area matters too: litigation work is deadline-driven, conveyancing is process-heavy, private client work involves sensitive family situations. You do not need to choose a specialism forever, but tailoring each application to the firm's work makes a difference.
+High street firms, regional firms, big commercial firms, in-house legal teams and public bodies all hire legal support staff. Practice area matters as well: litigation runs on deadlines, conveyancing on process, and private client work on delicate family situations. You are not choosing a specialism for life, but tailoring each application to what the firm actually does pays off.
 
 ### Step 6: prepare for interviews
 
-Legal assistant interviews tend to test accuracy, confidentiality, prioritisation and how you handle mistakes. Our guide to [legal assistant interview questions](/insights/legal-assistant-interview-questions) covers the common questions and how to structure strong answers.
+Interviews for these roles tend to probe accuracy, confidentiality, prioritisation and what you do when you get something wrong. Our guide to [the questions legal assistant interviews usually ask](/insights/legal-assistant-interview-questions) covers the regulars and how to build a strong answer.
 
 ### Step 7: start well
 
-The first months set your reputation. Learn the firm's procedures, ask when you are unsure, write things down and check your own work. Keep a simple record of what you learn and the tasks you can now do; it becomes valuable at your first appraisal and is the start of a [competency record](/insights/maintaining-a-competency-record).
+Reputations get set in the first few months. Learn the firm's procedures, ask when unsure, write things down and check your own work before anyone else has to. Keep a simple note of what you have learned and what you can now do. It is gold at your first appraisal and the beginning of a proper [competency record](/insights/maintaining-a-competency-record).
 
 {{exercise:htb-first-steps-order}}
 
 ## If you have no legal experience
 
-Most people start without it. The practical question is how to persuade an employer to take the risk. The answer is usually a combination of transferable experience, visible effort to learn, and a willingness to start in a role that gets you inside a firm, such as legal administration, reception, post room or document support. Our guide to [becoming a legal assistant with no experience](/insights/legal-assistant-without-experience) covers specific strategies, including which entry roles lead most naturally into legal assistant work.
+Most people start without any. The real question is how to persuade a firm to take a chance on you. The answer is usually a blend of transferable experience, visible effort to learn, and a willingness to get through the door in a role such as legal administration, reception, the post room or document support. Our guide to [getting a legal assistant job with no experience](/insights/legal-assistant-without-experience) has specific tactics, including which entry roles lead most naturally into legal assistant work.
 
 ## Where the career can lead
 
-A legal assistant role is a starting point as much as a destination. Common directions include:
+The job is a starting point as much as a destination. Common next moves:
 
-- **Senior or specialist legal assistant**, with responsibility for a team's processes or a complex area of work.
+- **Senior or specialist legal assistant**, running a team's processes or a complex area of work.
 - **Paralegal**, taking on more substantive legal work under supervision.
 - **Chartered Legal Executive**, through the CILEX route.
 - **Solicitor**, through the Solicitors Qualifying Examination route, which the SRA sets out as a degree or equivalent, passing SQE1 and SQE2, two years of qualifying work experience, and meeting character and suitability requirements; or through a solicitor apprenticeship.
-- **Operations, compliance, legal technology or practice management** roles that build on knowledge of how firms run.
+- **Operations, compliance, legal technology or practice management** roles that build on knowing how firms run.
 
-Our guide to [legal assistant career progression](/insights/legal-assistant-career-progression) explains each route and what helps you move along it.
+Our guide to [how legal assistants progress](/insights/legal-assistant-career-progression) explains each route and what helps you move along it.
 
 ## What about pay?
 
-Pay varies with region, firm size, practice area and experience, and we do not publish salary figures we cannot source reliably. The National Careers Service publishes indicative pay and hours in its job profiles for related roles such as legal secretary and paralegal; treat any figure as a guide and check current adverts in your area.
+Pay depends on region, firm size, practice area and experience, and we do not publish salary figures we cannot reliably source. The National Careers Service publishes indicative pay and hours in its job profiles for related roles such as legal secretary and paralegal. Treat any figure as a guide and check current adverts where you live.
 
 ## Common mistakes to avoid
 
-- **Applying for every legal job at once.** A tailored application to ten firms usually beats a generic one to a hundred.
-- **Underselling transferable experience.** Employers want evidence of accuracy, organisation and discretion, wherever you gained it.
-- **A CV with errors.** For a role where accuracy is the core skill, a typo in your CV is evidence against you.
-- **Overstating legal knowledge.** Say what you know and how you learned it. Claiming more invites questions you cannot answer.
+- **Applying for every legal job going.** Ten tailored applications usually beat a hundred identical ones.
+- **Underselling transferable experience.** Employers want evidence of accuracy, organisation and discretion, wherever you picked it up.
+- **A CV with errors in it.** When accuracy is the core skill, a typo on page one is evidence for the prosecution.
+- **Overstating your legal knowledge.** Say what you know and how you learned it. Claiming more invites questions you cannot answer.
 - **Paying for a course without checking what it signifies.** Read what the provider says the qualification does and does not mean.
 
 ## Choosing where to start: firm type and practice area
 
-Where you start shapes what you learn first. None of these settings is better than the others; they suit different people.
+Where you start shapes what you learn first. No setting is better than another; they suit different temperaments.
 
 | Setting | What the work tends to feel like | Worth knowing |
 | --- | --- | --- |
@@ -459,35 +459,35 @@ Where you start shapes what you learn first. None of these settings is better th
 | In-house legal team | Supporting lawyers employed by a company or public body | Closer to the organisation's business; fewer client-facing calls |
 | Public sector and courts | Administrative roles in courts, tribunals and public legal services | Different processes and employers; strong procedural focus |
 
-Practice areas also differ in rhythm. Litigation is driven by court deadlines; residential conveyancing by process steps and completion dates; private client work by sensitive personal circumstances; corporate work by transaction timetables. Our introductions to [litigation support](/insights/introduction-to-litigation-support) and [corporate legal support](/insights/introduction-to-corporate-legal-support) describe two of the most common settings in more detail.
+Practice areas have their own rhythm too. Litigation marches to court deadlines; residential conveyancing to process steps and completion dates; private client work to sensitive personal circumstances; corporate work to the transaction timetable and the inevitable late-night signing. Our introductions to [supporting a litigation team](/insights/introduction-to-litigation-support) and [corporate legal support](/insights/introduction-to-corporate-legal-support) describe two of the commonest settings in detail.
 
 ## The skills behind the job
 
-If you want to prepare before applying, concentrate on the practical skills that every legal support role relies on: preparing case files, writing professional correspondence, formatting and proofreading documents, managing deadlines and preparing for client meetings. Our guide to the [essential practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants) introduces each one, and is a good companion to this article. Confident use of everyday software matters too; see [essential software for legal assistants](/insights/essential-software-for-legal-assistants).
+If you want to prepare before you apply, concentrate on the practical skills every legal support role leans on: preparing case files, writing professional correspondence, formatting and proofreading documents, managing deadlines and getting ready for client meetings. Our overview of [the practical skills every legal assistant needs](/insights/essential-practical-skills-for-legal-assistants) introduces each one and pairs well with this guide. Being at home with everyday software matters as much; see [the software legal assistants rely on](/insights/essential-software-for-legal-assistants).
 
-Remote and freelance legal support is a growing option for people with experience. If that interests you, our guide to [becoming a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant) explains how it differs from an office-based role, including the extra responsibility for confidentiality and security that comes with working independently.
+Remote and freelance legal support is a growing option once you have some experience behind you. If it appeals, our guide to [working as a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant) explains how it differs from an office job, including the extra responsibility for confidentiality and security that comes with working on your own.
 
 ## Frequently asked questions
 
 ```qa
 Q: Do I need a law degree to become a legal assistant?
-A: No. A law degree is not required for legal assistant roles in England and Wales. Some employers prefer graduates, but many recruit people with strong administrative or customer-facing experience and train them in legal procedures.
+A: No. A law degree is not required for legal assistant roles in England and Wales. Some employers prefer graduates, but many recruit people with strong administrative or customer-facing experience and teach them the legal procedures.
 Q: Is "legal assistant" a regulated job?
 A: No. The title is not protected, so employers set their own requirements. The firms that employ legal assistants are regulated, which is why professional standards still shape the work.
 Q: Can a legal assistant give legal advice?
-A: No. Legal assistants support solicitors. Advice on a client's legal position, and reserved legal activities such as conducting litigation, belong to authorised people. Passing a client's question to the solicitor promptly is part of doing the job well.
+A: No. Legal assistants support solicitors. Advice on a client's legal position, and reserved legal activities such as conducting litigation, belong to authorised people. Getting a client's question to the solicitor promptly is part of doing the job well.
 Q: How long does it take to become a legal assistant?
-A: There is no fixed timescale, because there is no mandatory qualification. Some people move straight in from related work; others spend months or years on an apprenticeship or a qualification first. What matters to most employers is evidence that you can do the work.
+A: There is no fixed timescale, because there is no compulsory qualification. Some people move straight across from related work; others spend months or years on an apprenticeship or qualification first. What most employers want is evidence that you can do the work.
 Q: Can I work as a legal assistant from home?
-A: Some firms offer hybrid or remote roles, and some experienced assistants work as freelance legal virtual assistants. Remote work brings extra responsibilities for confidentiality and information security, and many people build experience in a firm first.
+A: Some firms offer hybrid or remote roles, and some experienced assistants work as freelance legal virtual assistants. Remote work brings extra responsibility for confidentiality and information security, and many people build experience inside a firm first.
 ```
 
 ## A realistic next step
 
-If you are still deciding whether legal support suits you, the most useful thing you can do this week is try the work. Spend twelve minutes in the Academy's free lesson and see how you find triaging a fee earner's inbox and checking a letter for errors.
+Still unsure whether legal support suits you? The most useful thing you can do this week is try it. Give the Academy's free lesson twelve minutes and see how you get on triaging a fee earner's inbox and catching the errors in a letter.
 
 {{cta:free-lesson}}
 
-If you decide to go further, the Academy's [ALA Certified Legal Assistant qualification](/qualification) is one structured option: a private professional credential, assessed through module assessments, simulations and a final examination. It is not a regulated qualification and does not confer solicitor or any other protected status, but it gives employers something they can check. Whatever route you choose, the principles above apply.
+If you decide to go further, the Academy's [ALA Certified Legal Assistant qualification](/qualification) is one structured option: a private professional credential, assessed through module assessments, simulations and a final examination. It is not a regulated qualification and does not confer solicitor or any other protected status, but it gives employers something they can check. Whichever route you take, the principles above hold.
 
 This article is professional education, not legal or careers advice. It describes England and Wales.

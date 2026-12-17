@@ -1,8 +1,8 @@
 ---
 {
   "slug": "cybersecurity-for-legal-support-professionals",
-  "title": "Cybersecurity for legal support professionals: recognising and stopping the threats",
-  "dek": "Law firms hold confidential information and client money, which makes their staff prime targets. How phishing, payment diversion fraud, impersonation and account takeover work, the warning signs, and exactly what to do when something looks wrong.",
+  "title": "Cybersecurity for law firm staff: phishing, payment fraud and how not to be the way in",
+  "dek": "Law firms hold secrets and move client money, and the people on the inbox and the phones are the first thing a fraudster meets. A practical guide to cybersecurity for law firm staff: how the cons work, the warning signs, and exactly what to do when an email smells wrong.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -58,14 +58,14 @@
     "United Kingdom"
   ],
   "takeaways": [
-    "Criminals target law firm staff because firms hold confidential data and move client money; legal support staff are often the first point of contact.",
-    "Pressure, secrecy and changes to payment details are the strongest warning signs, whoever the message appears to come from.",
-    "Never change bank details or make a payment on the strength of an email; verify by calling a number you already hold.",
-    "Report suspicious messages and mistakes immediately using your firm's procedure; speed limits the damage, and the firm may have legal reporting deadlines.",
-    "Strong unique passwords, multi-factor authentication and locked screens stop many attacks before they start."
+    "Fraudsters target law firms because they hold confidential data and move client money, and support staff are usually the first people an attacker reaches.",
+    "Pressure, secrecy and new bank details are the giveaways, whoever the message claims to be from.",
+    "Bank details never change and payments never go out because an email said so: ring a number you already hold.",
+    "If you clicked, say so at once and in full. Speed limits the damage, and the firm may be up against a legal reporting deadline.",
+    "Unique passwords, multi-factor authentication and a locked screen stop a lot of attacks before they begin."
   ],
-  "seoTitle": "Cybersecurity for legal support staff: phishing and fraud",
-  "seoDescription": "How legal support staff can recognise phishing, payment diversion fraud and impersonation, respond correctly and protect client data and money in a UK law firm.",
+  "seoTitle": "Cybersecurity for law firm staff: phishing and fraud",
+  "seoDescription": "How law firm support staff spot phishing, payment diversion fraud and impersonation, what to do if you clicked, and the habits that keep client money safe.",
   "sources": [
     {
       "id": "s1",
@@ -122,10 +122,10 @@
       "title": "Spot the warning signs",
       "spec": {
         "kind": "doc-review",
-        "prompt": "This email has arrived in the shared inbox you manage. Select every line that contains a warning sign described in this guide.",
+        "prompt": "This has just landed in the shared inbox you look after. Select every line that shows a warning sign from this guide.",
         "document": {
           "title": "Incoming email (illustrative)",
-          "meta": "The client, Mr Ben Carter, is buying a house; completion is on Friday. His email address on file is ben.carter@example.com.",
+          "meta": "The client, Mr Ben Carter, is buying a house and completion is on Friday. The email address on file for him is ben.carter@example.com.",
           "lines": [
             {
               "id": "f1",
@@ -164,12 +164,12 @@
           "f6"
         ],
         "notes": {
-          "f1": "The sender address differs from the one on file. Display names are easy to fake; check the actual address.",
-          "f4": "Any change of bank details or request for the firm's account details by email is the classic sign of payment diversion fraud.",
-          "f5": "Discouraging a call is designed to stop you verifying. Verification by phone on a known number is exactly what you should do.",
-          "f6": "Artificial urgency pressures you into skipping checks."
+          "f1": "Not the address on file. Display names cost nothing to fake, so always look at the actual address.",
+          "f4": "A change of bank details, or a request for the firm's account details, by email is the textbook opening of payment diversion fraud.",
+          "f5": "Asking you not to ring is designed to stop you checking. A call to a number you already hold is precisely the right move.",
+          "f6": "Manufactured urgency is there to hurry you past the checks."
         },
-        "explanation": "The subject line and opening look genuine because fraudsters often have access to real correspondence, so a correct matter reference proves nothing. The warning signs are a different sender address, a payment or bank detail request, discouraging verification, and urgency. Do not reply or click anything: report it under firm procedure and alert the fee earner, who will contact the client on a number already held on file."
+        "explanation": "The subject line and opening look genuine because fraudsters are often reading the real correspondence, so a correct matter reference proves nothing. The giveaways are the different sender address, the bank detail request, the discouragement from calling and the deadline. Don't reply and don't click: report it under firm procedure and alert the fee earner, who will contact the client on a number already on the file."
       }
     },
     {
@@ -177,34 +177,34 @@
       "title": "You clicked the link",
       "spec": {
         "kind": "choice",
-        "prompt": "What should you do first?",
-        "context": "You clicked a link in an email that seemed to come from the firm's IT team and entered your password on the page that opened. A minute later you notice the web address was not your firm's.",
+        "prompt": "What do you do first?",
+        "context": "An email that looked like it came from the firm's IT team had a link in it. You clicked, and typed your password into the page that opened. A minute later you notice the web address wasn't your firm's.",
         "options": [
           {
             "id": "a",
-            "text": "Change your password later today and say nothing, since you caught it quickly."
+            "text": "Change your password later today and keep quiet, since you spotted it quickly."
           },
           {
             "id": "b",
-            "text": "Report it immediately to IT or the person named in your firm's procedure, explaining exactly what you clicked and entered, and follow their instructions."
+            "text": "Report it straight away to IT or whoever your firm's procedure names, saying exactly what you clicked and typed, and do what they tell you."
           },
           {
             "id": "c",
-            "text": "Delete the email so nobody else clicks it, then carry on."
+            "text": "Delete the email so nobody else falls for it, and get on with your day."
           },
           {
             "id": "d",
-            "text": "Reply to the email asking whether it is genuine."
+            "text": "Reply to the email and ask if it's genuine."
           }
         ],
         "answer": "b",
         "feedback": {
-          "a": "Attackers can use stolen credentials within minutes. Staying silent also prevents the firm assessing whether data has been accessed, which it may have a legal duty to report quickly.",
-          "b": "Correct. Speed matters most. Reporting honestly lets the firm reset access, check for misuse and decide on any notifications. Firms with a good security culture treat prompt reporting as the right behaviour.",
-          "c": "Deleting the email destroys evidence IT may need and does nothing about your exposed password.",
-          "d": "Replying engages the attacker and confirms your address is active."
+          "a": "Stolen logins can be used within minutes. Keeping quiet also stops the firm working out whether data has been accessed, which it may have a legal duty to report quickly.",
+          "b": "Correct. Speed is everything. An honest report lets the firm reset access, look for misuse and decide on any notifications. A firm with a healthy security culture treats a prompt report as exactly the right behaviour.",
+          "c": "Deleting it throws away evidence IT may need, and does nothing about the password you have just handed over.",
+          "d": "Replying engages the attacker and confirms your address is live."
         },
-        "explanation": "Mistakes happen to careful people; phishing is designed to fool them. The serious error is delay. Report immediately, with the details, and follow instructions."
+        "explanation": "Careful people get phished; that is the whole design. The real mistake is sitting on it. Report at once, with the details, and follow instructions."
       }
     }
   ],
@@ -331,105 +331,105 @@
   ]
 }
 ---
-## Why legal support staff are targets
+## Cybersecurity for law firm staff: why the support desk is the front line
 
-Law firms hold exactly what criminals want: confidential information about individuals and businesses, and large sums of client money moving to and from bank accounts, often on predictable dates. The SRA's thematic review of cybercrime affecting firms found that email modification fraud was the most frequently reported attack, with phishing and telephone-based scams also common.
+Ask a fraudster where the secrets and the money are kept and you will be pointed at a law firm. Firms sit on confidential information about people and businesses, and they move large sums of client money in and out of bank accounts, frequently on dates that are written into the correspondence for anyone to read. That is why cybersecurity for law firm staff is not an IT department hobby. When the SRA reviewed cybercrime affecting firms, email modification fraud was the attack reported most often, with phishing and phone scams close behind.
 
-Legal support staff are often the first point of contact: managing shared inboxes, answering calls, handling documents and preparing payments. Attackers know this. The good news is that the same position makes you one of the firm's strongest defences.
+Now think about who sits on the shared inbox, answers the phones, chases the documents and sets up the payment requests. Support staff are usually the first human any attacker meets. The cheering corollary is that the same seat makes you one of the best defences the firm has.
 
-This guide focuses on recognising and responding to threats. It is part of our [guide to the software legal assistants use](/insights/essential-software-for-legal-assistants). If you work from home, our guide to [managing confidential information remotely](/insights/managing-confidential-information-remotely) covers the controls for remote working.
+This piece is about spotting threats and reacting properly. It sits within our wider [guide to the systems legal assistants use every day](/insights/essential-software-for-legal-assistants). The home-working side of things (screens, routers, the kitchen table) lives in our guide to [keeping client material safe when you work remotely](/insights/managing-confidential-information-remotely).
 
-> [!NOTE] Follow your firm's procedure
-> Every firm has its own security policies and reporting routes. This article explains the principles; your firm's procedure tells you exactly whom to contact and how.
+> [!NOTE] Your firm's procedure wins
+> Every firm has its own security policy and its own reporting route. What follows is the principle. Your firm's procedure tells you who to ring, what button to press and in what order.
 
-## The main threats
+## The cons you will meet
 
-| Threat | What it looks like | Typical aim |
+| Threat | What turns up | What they are after |
 |---|---|---|
-| Phishing | An email designed to make you click a link, open an attachment or enter your password | Stealing credentials or installing malicious software |
-| Spear phishing | A phishing email tailored to you or your firm, using real names and details | The same, but more convincing |
-| Payment diversion fraud (email modification fraud) | A message, apparently from a client, the firm or another firm, changing bank details | Diverting a payment to the criminal's account |
-| Business email compromise | A criminal gains access to a real email account and sends messages from it | Fraud using a trusted identity |
-| CEO fraud or "whaling" | A message apparently from a partner or senior manager demanding an urgent payment or confidential information | Fraud through authority and pressure |
-| Vishing and smishing | Telephone calls or text messages impersonating IT, a bank, a client or a court | Obtaining information, passwords or payments |
-| Malicious attachments | Invoices, "scanned documents" or court papers carrying malware | Access to systems, ransomware |
+| Phishing | An email that wants you to click a link, open an attachment or type in your password | Your login, or a foothold for malicious software |
+| Spear phishing | Phishing built around you or your firm, with real names and real details | The same prize, with a much better disguise |
+| Payment diversion fraud (email modification fraud) | A message that looks like it comes from the client, your firm or the other side, announcing new bank details | Redirecting a payment into the criminal's account |
+| Business email compromise | Someone gets into a genuine mailbox and writes from it | Fraud wearing a trusted face |
+| CEO fraud, or "whaling" | A "partner" or senior manager who needs an urgent payment or confidential information, now | Fraud by rank and pressure |
+| Vishing and smishing | Calls or texts pretending to be IT, a bank, a client or a court | Information, passwords or money |
+| Malicious attachments | An "invoice", a "scanned document", some "court papers", all carrying malware | A way into the systems, ransomware |
 
-Criminals increasingly use AI tools to write convincing messages and, in some cases, imitate voices. Polished writing is no longer a sign that a message is genuine. See [AI and the legal assistant role](/insights/ai-and-the-legal-assistant-role).
+The scammer's emails used to give themselves away with clumsy English. Not any more. Criminals now use AI tools to write fluent messages and, in some cases, to mimic voices, so a well-written email tells you nothing about who wrote it. Our piece on [where AI fits in the legal assistant's work](/insights/ai-and-the-legal-assistant-role) picks up the wider story.
 
-## The warning signs
+## How to spot a phishing email: watch the request, not the spelling
 
-The NCSC notes that spotting every phishing email is hard, which is why firms use several layers of defence. Your layer is noticing and reporting. The strongest warning signs are about the request, not the spelling:
+The NCSC is candid that catching every phishing email is hard, which is why organisations build several layers of defence. You are one of those layers, and your job is to notice and report. The tells worth watching are in what the message asks you to do:
 
-- **A change to payment or bank details**, or a request for the firm's account details, by email or message.
-- **Urgency or pressure:** "within the hour", "or the deal will fail", "the partner needs this now".
-- **Secrecy or bypassing process:** "don't call", "keep this between us", "no need to go through accounts".
-- **A sender address that does not match** the one on file, even if the display name is right.
-- **Unexpected links or attachments**, especially asking you to log in.
-- **Unusual requests from familiar people:** a partner asking you to buy gift vouchers, or a client suddenly writing in a different style.
-- **Correct details used to build trust:** a real matter reference or completion date does not prove a message is genuine, because criminals often have access to real correspondence.
+- **New payment or bank details**, or a request for the firm's own account details, arriving by email or message.
+- **A clock ticking:** "within the hour", "or the deal falls over", "the partner needs this now".
+- **Secrecy, or a shortcut round the process:** "don't ring me", "keep this between us", "no need to involve accounts".
+- **A sender address that is not the one on file**, even though the display name looks right.
+- **Links or attachments nobody was expecting**, especially ones that want you to log in.
+- **Familiar people behaving oddly:** the partner who suddenly wants gift vouchers bought, the client who writes like a different person.
+- **Real details used as bait:** a correct matter number or completion date proves nothing, because fraudsters are often reading the real correspondence.
 
 {{exercise:cyber-spot-red-flags}}
 
-## Payment diversion fraud: the threat that costs most
+## Payment diversion fraud: the one that empties the account
 
-Payment diversion fraud deserves special attention because the losses can be devastating and hard to recover. A typical pattern, here described in illustrative terms:
+Of everything here, this is the con with the biggest losses and the worst recovery prospects. In illustrative terms, it usually runs like this:
 
 ```timeline
-Weeks before | Access | A criminal gains access to an email account belonging to the client, the firm or another party, often through phishing, and reads the correspondence quietly.
-Days before | Preparation | The criminal learns the transaction timetable, the people involved and how they write.
-Critical moment | Interception | Just before a payment, the criminal sends a convincing email (from the real account or a lookalike) giving "new" bank details.
-Payment | Diversion | Money is sent to the criminal's account and moved on quickly.
-After | Discovery | The real recipient asks where the money is; recovery may be difficult.
+Weeks before | Access | Someone gets into an email account belonging to the client, the firm or another party (phishing is the usual route) and reads along quietly.
+Days before | Preparation | They learn the timetable, who is involved and how each person writes.
+Critical moment | Interception | Just before money moves, a convincing email arrives from the real account or a lookalike with "updated" bank details.
+Payment | Diversion | The funds land in the criminal's account and are moved on fast.
+After | Discovery | The genuine recipient asks where their money is. Getting it back may be hard.
 ```
 
-The defence is a firm rule, applied every time: **bank details are never changed, and payments are never made, on the strength of an email.** Changes are verified by calling the person on a number already held on file (never a number in the suspicious message), following your firm's procedure. Many firms also tell clients at the start of a matter that the firm will never change its bank details by email. If a client tells you they have received such an email, treat it as urgent and tell the fee earner and the firm's designated contact at once.
+The defence is a rule that never bends: **no change of bank details, and no payment, ever happens because an email said so.** Any change is checked by phoning the person on a number already on the file (never one supplied in the suspect message), following your firm's procedure. Plenty of firms also warn clients at the outset that the firm will never change its bank details by email. If a client rings to say they have had exactly that email, treat it as urgent and tell the fee earner and the firm's designated contact immediately.
 
-> [!WARNING] If a payment may have been diverted
-> Speed is everything. Tell the fee earner and your firm's designated contact (often the finance team or compliance officer) immediately. Banks may be able to act if they are told quickly.
+> [!WARNING] If money may already have gone
+> Minutes count. Tell the fee earner and the firm's designated contact (often finance or the compliance officer) at once. Banks can sometimes act, but only if they hear quickly.
 
-## What to do when something looks wrong
+## What to do when something smells wrong
 
 ```process
-Stop | Do not click, open, reply, forward to colleagues or pay.
-Verify independently | If you need to check whether a request is real, contact the person using details you already hold, not those in the message.
-Report | Use your firm's reporting route straight away: a report button, the IT helpdesk or the named contact.
-Preserve | Do not delete the message unless told to; IT may need it.
-Record | Note what happened and when, especially if you clicked or entered anything.
+Stop | Don't click, open, reply, forward it round the office or pay.
+Verify independently | If you need to know whether a request is genuine, contact the person on details you already hold, never the ones in the message.
+Report | Use the firm's route straight away: the report button, the IT helpdesk or the named contact.
+Preserve | Leave the message where it is unless told otherwise. IT may need it.
+Record | Write down what happened and when, especially if you clicked or typed anything.
 ```
 
-Outside work, or if your firm's procedure tells you to, suspicious emails can also be forwarded to the NCSC's Suspicious Email Reporting Service at report@phishing.gov.uk, and suspicious text messages to 7726.
+Outside work, or where your firm's procedure says so, suspicious emails can also go to the NCSC's Suspicious Email Reporting Service at report@phishing.gov.uk, and dodgy texts can be forwarded to 7726.
 
-## If you made a mistake
+## You clicked. Now what?
 
-Phishing is designed to fool careful people. If you clicked a link, opened an attachment, entered your password or sent something to the wrong place, the most important thing is to **report it immediately and honestly**. Attackers can act within minutes, and the firm needs to reset access, check what happened and decide on next steps.
+Phishing is built to catch careful people, so being caught is not a character flaw. What matters is what happens in the next few minutes. If you clicked a link, opened an attachment, typed in your password or sent something to the wrong person, **report it straight away and tell the whole truth**. Attackers can use a stolen login within minutes, and the firm has to reset access, work out what happened and decide what comes next.
 
-There may also be legal deadlines. Where a personal data breach is likely to result in a risk to people's rights and freedoms, organisations must notify the Information Commissioner's Office without undue delay and, where feasible, within 72 hours of becoming aware of it. Firms may also have reporting obligations to their regulator. Deciding whether and what to report is for the firm, not you; your job is to make sure the firm knows in time to decide.
+The clock may be a legal one too. Where a personal data breach is likely to result in a risk to people's rights and freedoms, the organisation must notify the Information Commissioner's Office without undue delay and, where feasible, within 72 hours of becoming aware of it. Firms may also owe reports to their regulator. Whether to report, and what, is the firm's decision. Yours is making sure the firm finds out in time to make it.
 
 {{exercise:cyber-clicked-link}}
 
-## Everyday habits that stop attacks
+## Small habits, big returns
 
-Many attacks fail at the first hurdle if basic habits are in place. The NCSC's guidance for small organisations sets out a sensible baseline.
+A surprising number of attacks fall over at the first step if the basics are in place. The NCSC's guidance for small organisations is a sensible baseline.
 
-| Habit | Why it works |
+| Habit | Why it pays |
 |---|---|
-| Use a strong, unique password for each account, or a password manager if your firm provides one | A password stolen from one service cannot open another |
-| Use multi-factor authentication wherever the firm enables it | A stolen password alone is not enough |
-| Never approve a sign-in prompt you did not start | Attackers sometimes trigger repeated prompts hoping you will approve one |
-| Lock your screen whenever you step away | Prevents casual access and shoulder surfing |
-| Install updates when prompted | Closes known security weaknesses |
-| Use only firm-approved systems and devices | Keeps client data inside the firm's protections |
-| Check recipients before sending | Misdirected email is a common cause of breaches |
-| Be careful what you share publicly about your work | Attackers research staff on social media to build convincing messages |
+| A strong, different password for every account, or the firm's password manager if there is one | A password stolen from one service won't open the next |
+| Multi-factor authentication wherever the firm switches it on | A stolen password on its own gets nobody in |
+| Never approve a sign-in prompt you didn't trigger | Attackers fire off repeated prompts hoping a tired thumb taps "yes" |
+| Lock the screen every time you stand up | Stops casual snooping and shoulder surfing |
+| Install updates when asked | Closes holes that are already publicly known |
+| Stick to firm-approved systems and devices | Keeps client data inside the firm's protections |
+| Read the recipient line before you hit send | Misdirected email is a common cause of breaches |
+| Think before posting about work online | Attackers mine social media for the details that make a message convincing |
 
-## Telephone and in-person tactics
+## The phone call and the stranger at reception
 
-Not every attack arrives by email. Be wary of callers claiming to be from IT asking for your password or a code (genuine IT staff should never need your password), callers claiming to be a client but unable to confirm details, and unexpected "couriers" or visitors asking for documents. Verify identity under firm procedure, and if in doubt, take a message and call back on a known number.
+Not every attack comes by email. Be wary of the caller from "IT" who needs your password or a code (genuine IT staff should never need your password), the "client" who can't confirm basic details, and the unexpected courier or visitor who has come to collect some documents. Check identity under your firm's procedure. If in any doubt, take a message and ring back on a number you already know.
 
-## Confidentiality and the bigger picture
+## Where this sits in your wider duties
 
-Cybersecurity is one part of a wider duty. Solicitors must keep clients' affairs confidential, and firms must keep personal data secure under UK data protection law. Your security habits are how those duties are met day to day. For the professional duty itself, see [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice); for safe handling of payment-related correspondence, see [legal correspondence and professional communication](/insights/legal-correspondence-and-professional-communication).
+Security is how bigger obligations get honoured on an ordinary Tuesday. Solicitors must keep their clients' affairs confidential, and firms must keep personal data secure under UK data protection law. Your habits at the keyboard are where those duties are actually met. For the professional duty in full, read [our guide to client confidentiality](/insights/client-confidentiality-in-legal-practice); for handling letters and emails that mention payments, see [writing professional legal correspondence](/insights/legal-correspondence-and-professional-communication).
 
-The Academy's [curriculum](/curriculum) includes a full module on data protection and information security, covering phishing, payment diversion fraud and breach escalation, assessed within the [ALA Certified Legal Assistant qualification](/qualification).
+The Academy's [course curriculum](/curriculum) includes a full module on data protection and information security, covering phishing, payment diversion fraud and breach escalation. It is assessed as part of the [ALA Certified Legal Assistant qualification](/qualification).
 
 {{cta:certification}}

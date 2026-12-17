@@ -1,8 +1,8 @@
 ---
 {
   "slug": "building-a-professional-development-plan",
-  "title": "Building a professional development plan for a legal support career",
-  "dek": "A practical method for turning career ambitions into a short, specific plan: assess where you are, set a few well-chosen goals, choose the right learning and review it before your next appraisal.",
+  "title": "How to build a professional development plan that survives past your appraisal",
+  "dek": "A professional development plan should fit on one page and change what you do on Monday. Here is a six-step method for legal support staff: honest self-assessment, a few sharp goals, the right mix of learning and regular reviews.",
   "format": "practical-guide",
   "category": "professional-development",
   "tags": [
@@ -51,14 +51,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A development plan is forward-looking: where you are, where you want to be, and the specific steps between.",
-    "Start with an honest self-assessment against a competency framework and evidence from your recent work.",
-    "Limit yourself to two to four goals, each specific, evidenced and time-bound.",
-    "Choose learning methods that include practice at work, not only courses.",
-    "Share the plan with your supervisor and review it every few months."
+    "A development plan looks forward: where you are, where you are heading and the specific steps in between.",
+    "Assess yourself against a competency framework and real evidence from recent work, not a general feeling.",
+    "Two to four goals is plenty, and each needs an outcome, proof and a deadline.",
+    "Courses give you knowledge; supervised practice at work is what makes you competent.",
+    "Show the plan to your supervisor and review it every two or three months."
   ],
-  "seoTitle": "How to build a professional development plan (legal)",
-  "seoDescription": "A step-by-step method for a professional development plan in legal support: self-assessment, specific goals, learning methods, a worked example and reviews.",
+  "seoTitle": "Professional development plan: a guide for legal support",
+  "seoDescription": "How to write a professional development plan in legal support: honest self-assessment, sharp goals, the right learning, a worked example and regular reviews.",
   "sources": [
     {
       "id": "s1",
@@ -80,10 +80,10 @@
   "exercises": [
     {
       "id": "pdp-smart-goal",
-      "title": "Which goal is best written?",
+      "title": "Spot the goal that will actually get done",
       "spec": {
         "kind": "choice",
-        "prompt": "Which of these development goals is written most usefully?",
+        "prompt": "Four development goals from four appraisal forms. Which one is written in a way that will actually be useful?",
         "options": [
           {
             "id": "a",
@@ -104,12 +104,12 @@
         ],
         "answer": "c",
         "feedback": {
-          "a": "Too vague: there is no way to tell when you have achieved it.",
-          "b": "Unrealistic and unmeasurable.",
-          "c": "Specific, evidenced, realistic and time-bound, with the learning route built in.",
-          "d": "Describes an input, not an outcome."
+          "a": "Far too vague. There is no point at which anyone could say you have done it.",
+          "b": "Admirable ambition, but unrealistic and impossible to measure.",
+          "c": "Specific, evidenced, realistic and time-bound, with the route to getting there written in.",
+          "d": "That describes an input. It says nothing about what you will be able to do afterwards."
         },
-        "explanation": "A useful goal names the outcome, how you will show it, the learning route and the deadline."
+        "explanation": "A goal worth writing down names the outcome, the evidence that will prove it, how you will learn it and the date it will be done by."
       }
     }
   ],
@@ -201,133 +201,135 @@
   ]
 }
 ---
-## What a development plan is, and why it helps
+## What a professional development plan is actually for
 
-A professional development plan is a short document that answers three questions: where am I now, where do I want to be, and what specific steps will get me there? It looks forward. Its partner, the competency record, looks back at what you have done and can show.
+Everyone in legal support has seen the appraisal "development" box filled in at 4.55pm with "keen to learn more". A professional development plan is the cure: one page answering three blunt questions: where am I now, where do I want to get to, and what, specifically, am I going to do about it?
 
-Without a plan, development tends to be reactive: you attend whatever training appears and hope it adds up. With one, you choose learning that moves you towards a goal, and you can show your supervisor exactly what support you need. If you are new to the idea of CPD, our guide to [what continuing professional development is](/insights/what-is-continuing-professional-development) explains the cycle this plan fits into.
+It faces forward. Its sibling, the competency record, faces backwards and holds the proof of what you have already done.
 
-The approach below mirrors the cycle the SRA describes for solicitors' continuing competence (reflect, identify needs, plan and address them) adapted for legal support roles.
+Without a plan, development happens to you: you go on whatever course gets circulated and hope it adds up to a career. With one, you pick learning because it moves you somewhere, and you can ask your supervisor for something precise. If CPD as a concept is still a bit hazy, start with our explainer on [how continuing professional development works](/insights/what-is-continuing-professional-development), because this plan is one stage of that cycle.
 
-## Step 1: decide your direction
+The method below borrows the loop the SRA sets out for solicitors' continuing competence (reflect, identify needs, plan, address them) and adapts it for people who support solicitors rather than act as them.
 
-Start with the bigger picture. In two to three years, do you want to:
+## Step 1: pick a direction
 
-- be an excellent, trusted legal assistant in your current team;
-- become a senior or specialist legal assistant or team lead;
-- move into paralegal work;
-- start a route towards qualifying as a lawyer; or
-- move across into operations, compliance or legal technology?
+Before you write a single goal, look two or three years out. Which of these sounds most like you?
 
-You do not need certainty, but you do need a direction, because it determines which skills matter most. Our guide to [legal assistant career progression](/insights/legal-assistant-career-progression) describes each route.
+- the legal assistant your team cannot imagine managing without;
+- a senior or specialist assistant, or the person who runs the support team;
+- a paralegal;
+- someone starting on a route to qualifying as a lawyer; or
+- someone moving sideways into operations, compliance or legal technology.
 
-## Step 2: assess where you are, honestly
+Unsure is fine. No direction at all is not, because direction decides which skills are worth your time. Our piece on [where a legal assistant career can lead](/insights/legal-assistant-career-progression) walks through each of these routes.
 
-Self-assessment works best against a framework and evidence, not general impressions.
+## Step 2: take an honest look at where you stand
 
-**Use a framework.** List the competencies that matter in your role. A practical set for legal support might be: professional conduct and confidentiality, professional judgement and escalation, client communication, document preparation, matter and file management, diary and deadline management, billing and financial administration, legal technology, and practice-area knowledge. For an example of how a regulator structures competence, look at the SRA's Statement of Solicitor Competence; parts of it, such as working with other people and managing your own work, translate well to support roles.
+"I'm quite good at most things" is not a self-assessment. You need a framework and evidence.
 
-**Use evidence.** For each competency, look at your last three months. Where did you work confidently? Where did you hesitate, need help or make errors? What feedback did you receive?
+**The framework.** Write down the competencies your role actually runs on. For legal support, a workable list is: professional conduct and confidentiality; judgement and knowing when to escalate; client communication; document preparation; matter and file management; diary and deadline control; billing and financial administration; legal technology; and knowledge of your practice area. For a regulator's version, read the SRA's Statement of Solicitor Competence: it was written for solicitors, but sections such as working with other people and managing your own work sit comfortably on a support role.
 
-Rate each competency simply: confident, developing, or new to me. The "developing" areas that matter for your direction are your best candidates for goals.
+**The evidence.** Go through the last three months, competency by competency. Where were you sure-footed? Where did you hover, ask for help or get something wrong? What feedback did you actually get?
 
-## Step 3: choose two to four goals
+Then give each one a plain rating: confident, developing, or new to me. Your best goal candidates are the "developing" areas that matter for the direction you chose in step 1.
 
-Fewer goals, done well, beat a long list. Choose goals that:
+## Step 3: settle on two to four goals
 
-- matter for your direction;
-- address a real gap visible in your work; and
+Eleven goals is a wish list. Pick a handful that:
+
+- serve your direction;
+- fix a gap that shows up in your actual work; and
 - can be achieved, at least in part, within six to twelve months.
 
-Write each goal so that it is **specific, evidenced and time-bound**: what you will be able to do, how you will show it, and by when.
+Each goal should be **specific, evidenced and time-bound**. Say what you will be able to do, how anyone could tell, and the date by which they will be able to tell.
 
 {{exercise:pdp-smart-goal}}
 
-## Step 4: choose how you will learn
+## Step 4: decide how you will learn it
 
-People often default to courses. Courses help with knowledge, but competence usually comes from practice with feedback. For each goal, combine methods:
+The reflex is to book a course. Courses give you knowledge, but nobody learned to prepare a bundle from slides about bundles: competence comes from doing it and having it checked. Mix your methods:
 
-| Method | Good for | Example |
+| Method | What it gives you | For instance |
 | --- | --- | --- |
-| Course or module | Knowledge and frameworks | A module on court bundle requirements |
-| Shadowing | Seeing how an expert works | Watching a senior assistant prepare a completion |
-| Stretch task with review | Turning knowledge into competence | Preparing a bundle that your supervisor checks |
-| Reading guidance | Understanding rules and procedures | Court guidance; firm procedures |
-| Feedback | Calibrating your judgement | Asking for specific comments on a draft |
-| Teaching | Consolidating learning | Writing a checklist for new starters |
+| Course or module | Knowledge and a framework to hang it on | A module on court bundle requirements |
+| Shadowing | A close look at how an expert actually does it | Sitting with a senior assistant through a completion |
+| Stretch task with review | The jump from knowing to doing | A bundle you prepare and your supervisor checks |
+| Reading guidance | The rules and the procedure behind the task | Court guidance; the firm's own procedures |
+| Feedback | A reality check on your judgement | Asking for specific comments on one draft |
+| Teaching | Making the learning stick | Writing the checklist for the next new starter |
 
-## Step 5: write it down
+## Step 5: put your professional development plan on one page
 
-Keep the plan to one page. A simple format works well:
+Three pages and you will never open it again. One page, roughly like this, is plenty:
 
 ```document
 Professional development plan: legal assistant, litigation team
 Period: January to December
-Direction: progress towards paralegal work in litigation
+Direction: working towards paralegal work in litigation
 ---
-Goal 1: Prepare trial bundles independently [1]
-Evidence: two bundles signed off by my supervisor without corrections, by end of March
-Learning: shadow one bundle; study the court's bundle guidance; prepare two under review
-Goal 2: Draft routine procedural letters for review [2]
+Goal 1: Prepare trial bundles without supervision [1]
+Evidence: two bundles signed off by my supervisor with no corrections, by end of March
+Learning: shadow one bundle; read the court's bundle guidance; prepare two under review
+Goal 2: Draft routine procedural letters for checking [2]
 Evidence: ten letters approved with minor or no changes, by end of June
-Learning: study firm precedents; ask for written feedback on the first five
-Goal 3: Understand how the team's matters are costed and billed [3]
-Evidence: prepare three draft bills that need no correction, by end of September
+Learning: work through the firm's precedents; ask for written comments on the first five
+Goal 3: Learn how the team's matters are costed and billed [3]
+Evidence: three draft bills that need no correction, by end of September
 Learning: billing module; time with the accounts team
-Support needed: monthly 20-minute check-in with supervisor [4]
+Support needed: a 20-minute monthly check-in with my supervisor [4]
 ---
-1: Specific outcome, observable evidence and a deadline.
-2: Moves the role towards more substantive work, consistent with the direction.
-3: Builds commercial awareness as well as a technical skill.
-4: Naming the support needed makes the conversation with your supervisor easier.
+1: A specific outcome, evidence anyone could see, and a deadline.
+2: Pushes the role towards more substantive work, in line with the stated direction.
+3: Adds commercial awareness alongside a technical skill.
+4: Naming the support up front makes the conversation with your supervisor far easier.
 ```
 
-## Step 6: share it and review it
+## Step 6: show it to someone, then keep coming back to it
 
-Share the plan with your supervisor or manager. They control access to the stretch work that turns learning into competence, and they will be more willing to provide it when they can see a clear plan. Many firms build this conversation into appraisals.
+Give the plan to your supervisor or manager. They hold the keys to the stretch work that turns learning into competence, and they are far likelier to hand it over when there is a written plan.
 
-Review the plan every two or three months:
+Put a review in the diary every two or three months and ask yourself:
 
-- What progress have you made against each goal?
-- What evidence do you now have?
-- Has anything changed in your role or direction?
-- What will you do next?
+- How far have I got with each goal?
+- What evidence do I now have?
+- Has my role, my team or my direction shifted?
+- What happens next?
 
-Record the evidence as you go in your [competency record](/insights/maintaining-a-competency-record). When review time comes, the record shows what you have achieved and the plan shows what is next.
+Log the evidence as it arrives in your [record of competence](/insights/maintaining-a-competency-record). At review time the record shows what you have done and the plan shows what comes next.
 
-> [!TIP] Include one goal about the business
-> Development is more visible when it connects to the firm's clients and commercial priorities. A goal that builds your understanding of billing, client service or the firm's market often makes a strong addition; see [developing commercial awareness](/insights/developing-commercial-awareness).
+> [!TIP] Give one goal a commercial edge
+> Development gets noticed when decision-makers can see how it touches clients and fees. A goal built around billing, client service or the firm's market is often the one partners remember; our guide to [building commercial awareness](/insights/developing-commercial-awareness) has ideas.
 
-## Common pitfalls
+## Where plans usually go wrong
 
-| Pitfall | What it looks like | The fix |
+| Trap | How it shows up | What to do instead |
 | --- | --- | --- |
-| Too many goals | Ten goals, none progressing | Keep two to four; park the rest for the next review |
-| Goals without evidence | "Improve my drafting" | Say how you will show it: "ten letters approved with minor or no changes" |
-| Inputs, not outcomes | "Attend three courses" | Name what you will be able to do as a result |
-| A plan nobody else sees | Development stalls for lack of opportunities | Share it with your supervisor and agree what support is realistic |
-| Set and forget | The plan is written once for an appraisal | Diary a review every two or three months |
-| Ignoring the business | Development is invisible to decision-makers | Include one goal linked to clients or the firm's priorities |
+| Too many goals | Ten of them, none moving | Keep two to four and park the rest until the next review |
+| No evidence | "Improve my drafting" | State the proof: "ten letters approved with minor or no changes" |
+| Inputs dressed as outcomes | "Attend three courses" | Name what you will be able to do afterwards |
+| The secret plan | Nobody offers you the work you need | Share it with your supervisor and agree what support is realistic |
+| Write once, file forever | Produced for one appraisal, never seen again | Diary a review every two or three months |
+| Ignoring the business | Your progress is invisible to the people who decide | Include one goal tied to clients or the firm's priorities |
 
-## If your firm has its own template
+## When the firm already has a template
 
-Many firms have a standard appraisal or development template. Use it: it is what your manager expects to see. The method above still applies; it simply helps you fill in the template with specific, evidenced goals rather than general aspirations. If your firm has a competency framework for support staff, use it in step 2 instead of building your own.
+Lots of firms have their own development form. Use it: it is what your manager expects, and a home-made rival looks like you are making a point. The method above just gives you something better to put in the boxes than good intentions. If the firm has a competency framework for support staff, use that in step 2 in place of your own list.
 
-## Frequently asked questions
+## Questions people ask
 
 ```qa
 Q: How long should a development plan be?
-A: One page is usually enough. Longer plans tend not to be used.
-Q: How far ahead should I plan?
-A: Set a direction for two to three years and specific goals for the next six to twelve months. Review every few months and roll the plan forward.
-Q: What if my supervisor is not interested?
-A: Keep the plan anyway and use it to direct your own learning. Ask for specific, small things, such as feedback on one draft or the chance to shadow one task, which are easier to agree to. If your firm has a training or HR contact, they may help.
-Q: Should my plan include goals outside my current role?
-A: Yes, if they support your direction, but balance them with goals that make you better at the job you have now. Excellence in your current role is usually the strongest argument for progression.
+A: One page will usually do. The longer the plan, the less likely anyone is to use it.
+Q: How far ahead should it look?
+A: Set a direction for two to three years and specific goals for the next six to twelve months. Review every few months and roll it forward.
+Q: What if my supervisor shows no interest?
+A: Keep the plan anyway and use it to steer your own learning. Ask for small, specific things that are easy to say yes to, such as comments on one draft or the chance to shadow one task. A training or HR contact at the firm may also help.
+Q: Can I include goals that go beyond my current role?
+A: Yes, if they serve your direction, but balance them with goals that make you better at the job you already have. Being excellent where you are is usually the strongest case for moving up.
 ```
 
-## Finding learning resources
+## Where to find the learning
 
-Your firm's training, your supervisor and the guidance published by regulators and professional bodies are the first places to look. For structured learning, the Academy's [curriculum page](/curriculum) shows the competencies covered in its programme, and ALA Certified Legal Assistants can use the CPD library included in [ALA Membership](/membership). Whatever you use, choose it because it serves a goal in your plan.
+Start close to home: firm training, your supervisor, and what regulators and professional bodies publish free. If you want something structured, the Academy's [curriculum](/curriculum) sets out the competencies its programme covers, and ALA Certified Legal Assistants have the CPD library that comes with [membership of the Academy](/membership). Whatever you choose, choose it because a goal on your one page needs it.
 
-This article is professional education, not careers advice. It describes practice in England and Wales.
+This article is professional education, not careers advice, and describes practice in England and Wales.

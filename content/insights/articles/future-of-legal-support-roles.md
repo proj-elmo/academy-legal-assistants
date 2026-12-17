@@ -1,8 +1,8 @@
 ---
 {
   "slug": "future-of-legal-support-roles",
-  "title": "The future of legal support roles: a considered view",
-  "dek": "Technology, regulation and new ways of working are all reshaping legal support. Rather than offer forecasts, this analysis looks at the documented forces at work in England and Wales, what they suggest about the skills that will matter, and how to prepare.",
+  "title": "The future of legal support roles: a view without the hype",
+  "dek": "Technology, regulation and new ways of working are all reshaping legal support. Instead of forecasts, this looks at the documented forces at work in England and Wales, the skills they point to and how to get ready.",
   "format": "analysis",
   "category": "legal-workplace",
   "tags": ["future-of-work", "artificial-intelligence", "legal-assistants", "career-progression", "professional-judgement"],
@@ -22,14 +22,14 @@
   "competencies": ["technology", "judgement", "organisation", "profession"],
   "jurisdictions": ["England and Wales"],
   "takeaways": [
-    "No one can reliably forecast the number or shape of legal support jobs. What can be observed are the forces at work: technology adoption, regulatory change, clarified rules on delegation, and remote and hybrid working.",
-    "Regulators are clear that firms and solicitors remain accountable for their work whether or not technology is used. That keeps verification, judgement and supervision at the centre of legal work.",
-    "Tasks that consist mainly of producing first drafts or moving information between systems are the most exposed to change; tasks that require judgement, accuracy checking, client care and process ownership are likely to matter more.",
-    "Regulatory change keeps creating new administrative and compliance work, such as identity verification at Companies House and evolving data protection law.",
-    "The most resilient preparation is a combination of deep legal process knowledge, confident and critical use of technology, and evidence of continuing development."
+    "Nobody can reliably forecast the number or shape of legal support jobs. What you can observe are the forces at work: technology, regulatory change, clearer rules on delegation, and remote and hybrid working.",
+    "Regulators are clear that firms and solicitors stay accountable for their work whether or not technology is used, which keeps checking, judgement and supervision at the heart of legal work.",
+    "Work that is mostly first drafts or shifting data between systems is the most exposed; judgement, accuracy checking, client care and owning a process are likely to count for more.",
+    "Regulatory change keeps creating new administrative and compliance work, from Companies House identity verification to changes in data protection law.",
+    "The best preparation combines deep knowledge of legal process, confident and sceptical use of technology, and evidence that you keep developing."
   ],
-  "seoTitle": "The Future of Legal Support Roles: A Considered View",
-  "seoDescription": "How technology, regulation and new ways of working are changing legal support in England and Wales, which skills will matter, and how to prepare, without hype.",
+  "seoTitle": "The future of legal support roles: a hype-free view",
+  "seoDescription": "How technology, regulation and new ways of working are changing legal support roles in England and Wales, which skills will count and how to prepare. No hype.",
   "sources": [
     { "id": "s1", "title": "Risk Outlook report: The use of artificial intelligence in the legal market", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/sra/research-publications/artificial-intelligence-legal-market/", "accessed": "2026-12-17", "note": "The SRA's assessment of opportunities and risks of AI; solicitors remain accountable for services whether or not AI is used." },
     { "id": "s2", "title": "Risk Outlook report: Serving clients' needs in a changing legal market", "publisher": "Solicitors Regulation Authority", "url": "https://www.sra.org.uk/sra/research-publications/clients-changing-legal-market/", "accessed": "2026-12-17", "note": "The SRA's view of a changing legal market, including firms' adoption of technology." },
@@ -42,24 +42,24 @@
   "exercises": [
     {
       "id": "future-ai-chronology",
-      "title": "Checking an AI-assisted draft",
+      "title": "The polished AI draft",
       "spec": {
         "kind": "choice",
-        "prompt": "Your firm has approved an AI tool for drafting. A fee earner asks you to use it to produce a first-draft chronology from 60 emails on a matter. The draft looks polished. What should you do next?",
+        "prompt": "Your firm has approved an AI drafting tool. A fee earner asks you to use it to turn 60 emails on a matter into a first-draft chronology. The result looks immaculate. What do you do next?",
         "options": [
-          { "id": "send", "text": "Send it to the fee earner as finished work, since the tool is approved by the firm" },
-          { "id": "verify", "text": "Check every entry against the source emails, correct errors and gaps, note how it was produced, and then send it to the fee earner for review" },
-          { "id": "client", "text": "Send it straight to the client to save time, as it is only factual" },
-          { "id": "discard", "text": "Discard it and refuse to use AI tools at all" }
+          { "id": "send", "text": "Send it to the fee earner as finished work, because the firm has approved the tool" },
+          { "id": "verify", "text": "Check every entry against the source emails, correct errors and gaps, note how it was produced, then send it to the fee earner for review" },
+          { "id": "client", "text": "Send it straight to the client to save time, since it is purely factual" },
+          { "id": "discard", "text": "Bin it and refuse to use AI tools at all" }
         ],
         "answer": "verify",
         "feedback": {
-          "send": "Approval of a tool does not mean its output is accurate. Polished text can still contain errors or omissions.",
-          "verify": "Right. Verification against the sources, transparency about method and supervision by the fee earner are what accountability requires.",
-          "client": "Nothing goes to the client without the fee earner's approval, however factual it seems.",
-          "discard": "Refusing an approved tool is not the answer either. The skill is using it critically and within the firm's policy."
+          "send": "An approved tool is not the same as accurate output. Beautifully formatted text can still be wrong or incomplete.",
+          "verify": "Right. Checking against the sources, being open about how it was made and leaving the fee earner to supervise is what accountability requires.",
+          "client": "Nothing reaches the client without the fee earner's approval, however factual it looks.",
+          "discard": "Refusing an approved tool does not help either. The skill lies in using it critically and within the firm's policy."
         },
-        "explanation": "Regulators expect firms to remain accountable for their work whether or not technology is used. For support staff, that makes careful verification, honest reporting and working within firm policy core skills."
+        "explanation": "Regulators expect firms to stay accountable for their work whether or not technology is involved. For support staff, that makes careful checking, honest reporting and working within firm policy core skills."
       }
     }
   ],
@@ -104,103 +104,103 @@
   ]
 }
 ---
-## Why this is not a forecast
+## The future of legal support roles: why we are not making predictions
 
-Articles about the future of work often lead with confident numbers: jobs lost, jobs created, percentages of tasks automated. We do not do that here. Nobody can reliably forecast how many legal support roles there will be in ten years, or exactly what they will involve, and invented certainty is not useful to anyone planning a career.
+Pieces about the future of work love a big number. So many jobs gone, so many created, such a percentage of tasks automated by some convenient year. You will not find one here. Nobody can reliably say how many legal support roles there will be in ten years or what they will look like, and a made-up figure is no help to someone deciding what to do with their career.
 
-What we can do is look at forces that are documented and already affecting legal practice in England and Wales, and think carefully about what they suggest. This is analysis, not prediction. For the role of artificial intelligence in day-to-day tasks, see our separate article on [AI and the legal assistant role](/insights/ai-and-the-legal-assistant-role). For personal routes forward, see [legal assistant career progression](/insights/legal-assistant-career-progression).
+What we can do is set out the forces already at work in practice in England and Wales, the ones that are documented rather than rumoured, and think hard about where they point. That is analysis, not prophecy. If your interest is the day-to-day effect of artificial intelligence on the job, we cover that in [what AI means for legal assistants](/insights/ai-and-the-legal-assistant-role). If it is your own next move, read our guide to [how legal assistants progress](/insights/legal-assistant-career-progression).
 
-## Four forces at work
+## Four forces reshaping the work
 
-### 1. Technology, and especially generative AI
+### 1. Technology, and generative AI in particular
 
-Legal practice has used technology for a long time: case management systems, document automation, e-disclosure platforms and e-signatures are all well established. What is new is generative AI, which can produce fluent first drafts, summaries and chronologies.
+Law firms have been living with technology for decades. Case management systems, document automation, e-disclosure platforms and e-signatures are old news to anyone who has done a stint in a busy team. The newcomer is generative AI, which can turn out a fluent first draft, summary or chronology in seconds.
 
-The SRA has published Risk Outlook reports on [the use of artificial intelligence in the legal market](https://www.sra.org.uk/sra/research-publications/artificial-intelligence-legal-market/) and on [serving clients' needs in a changing legal market](https://www.sra.org.uk/sra/research-publications/clients-changing-legal-market/), describing both the opportunities and the risks of firms' growing use of technology. A consistent theme in its approach is that solicitors and firms remain accountable to clients for the services they provide, whether or not AI is used.
+The SRA has published Risk Outlook reports on [the use of artificial intelligence in the legal market](https://www.sra.org.uk/sra/research-publications/artificial-intelligence-legal-market/) and on [serving clients' needs in a changing legal market](https://www.sra.org.uk/sra/research-publications/clients-changing-legal-market/), setting out the opportunities and the risks of firms' growing reliance on technology. One theme runs through its approach: solicitors and firms stay accountable to clients for the services they provide, whether or not AI was involved.
 
 ### 2. Accountability and supervision
 
-That principle of accountability matters for support roles. If the firm remains responsible for the output, someone must check it. Supervision duties in the SRA Codes, and the SRA's guidance on effective supervision, continue to apply however the work is produced. Technology changes who or what produces a first draft; it does not remove the need for someone to verify it and someone to take responsibility for it.
+That point about accountability matters enormously for support staff. If the firm is answerable for the output, somebody has to check the output. The supervision duties in the SRA Codes, and the SRA's guidance on effective supervision, apply however the work was produced. Technology changes who, or what, writes the first draft. Someone still has to verify it, and someone still has to put their name to it.
 
-### 3. Clarified rules on delegation
+### 3. Clearer rules on delegation
 
-In 2026 the Court of Appeal decided *CILEX and others v Mazur and others* [2026] EWCA Civ 369, holding that people who are not authorised may carry out tasks within the conduct of litigation for and on behalf of an authorised individual who keeps direction, control and responsibility, with proper supervision. The decision followed a period of significant uncertainty in the profession about what support staff could do on litigation files. It confirms that supervised delegation is a legitimate way of delivering legal work, while placing weight on how that supervision is organised and evidenced.
+In 2026 the Court of Appeal decided CILEX and others v Mazur and others [2026] EWCA Civ 369. It held that people who are not authorised may carry out tasks within the conduct of litigation for and on behalf of an authorised individual who keeps direction, control and responsibility, with proper supervision. The ruling followed a stretch of real anxiety in the profession about what support staff could and could not touch on a litigation file. It confirms supervised delegation as a legitimate way of delivering legal work, while putting weight on how that supervision is organised and evidenced.
 
 ### 4. Regulatory change and new ways of working
 
-Regulation continues to generate administrative and compliance work. Two recent examples are identity verification at Companies House, introduced under the Economic Crime and Corporate Transparency Act 2023 and described on [GOV.UK](https://www.gov.uk/guidance/verify-your-identity-for-companies-house), and the [Data (Use and Access) Act 2025](https://www.legislation.gov.uk/ukpga/2025/18/contents), which amends UK data protection law. Each change needs people who understand the new requirements and can apply them accurately.
+Regulation keeps producing administrative and compliance work, and someone has to do it properly. Two recent examples: identity verification at Companies House, brought in under the Economic Crime and Corporate Transparency Act 2023 and explained on [GOV.UK](https://www.gov.uk/guidance/verify-your-identity-for-companies-house), and the [Data (Use and Access) Act 2025](https://www.legislation.gov.uk/ukpga/2025/18/contents), which amends UK data protection law. Every change of this kind needs people who understand the new requirements and can apply them accurately.
 
-At the same time, remote and hybrid working have become part of normal practice for many firms, and the SRA's supervision guidance explicitly addresses them. Our series on [remote legal support](/insights/how-to-become-a-legal-virtual-assistant) looks at what that means in practice.
+Meanwhile remote and hybrid working have settled into normal life at many firms, and the SRA's supervision guidance deals with them expressly. Our series on [legal support from a distance](/insights/how-to-become-a-legal-virtual-assistant) looks at what that means on the ground.
 
-## What this suggests about tasks
+## Which tasks are moving, and which matter more
 
-Putting these forces together, it is reasonable to think about legal support tasks along a spectrum. This is a way of thinking, not a prediction about any particular role.
+Put those forces together and it helps to think of support work as a spectrum. Treat this as a way of thinking, not a verdict on any particular job.
 
 | More exposed to change | Likely to matter more |
 |---|---|
-| Producing first drafts from templates or precedents | Checking drafts against sources, instructions and the law as directed by the fee earner |
-| Re-keying information between systems | Owning and improving the process, and the data quality, across systems |
-| Routine transcription | Judgement about what needs escalating, and to whom |
-| Manual document sorting at volume | Designing and supervising review workflows; spotting what does not fit |
-| Generic scheduling and reminders | Deadline control where the consequences of error are serious |
+| Producing first drafts from templates or precedents | Checking drafts against sources, instructions and the law, as the fee earner directs |
+| Re-keying data from one system into another | Owning and improving the process, and the quality of the data, across systems |
+| Routine transcription | Judging what needs escalating, and to whom |
+| Sorting documents by hand at volume | Designing and supervising review workflows; spotting the document that does not fit |
+| Generic scheduling and reminders | Deadline control where a mistake has serious consequences |
 | Standard client updates | Client care in difficult, sensitive or high-stakes situations |
 
-The right-hand column has a common thread: **judgement, accuracy and responsibility**. These are the capabilities that accountability requires, and they are hard to delegate to a tool.
+Read down the right-hand column and the pattern is obvious: **judgement, accuracy and responsibility**. Those are exactly what accountability demands, and they are awkward things to hand to a tool.
 
 {{exercise:future-ai-chronology}}
 
-## Role shapes that are already visible
+## Role shapes you can already see
 
-Some ways of working that already exist in parts of the profession suggest directions for legal support careers. None of them is new, and none is guaranteed to grow, but each draws on the capabilities above.
+Some ways of working already exist in corners of the profession and hint at where legal support careers could go. None is new and none is guaranteed to grow, but each relies on the capabilities in that right-hand column.
 
-- **Specialist support** in a demanding practice area, where deep procedural knowledge makes someone hard to replace.
-- **Legal operations and process roles**, focused on how work flows through a team and its systems.
-- **Technology-focused support**, configuring and championing the tools a team uses, and training colleagues.
-- **Compliance and risk support**, applying regulatory requirements such as client due diligence, data protection and filing obligations.
+- **Specialist support** in a demanding practice area, where deep procedural knowledge makes you very hard to replace.
+- **Legal operations and process roles**, concerned with how work moves through a team and its systems.
+- **Technology-focused support**: configuring the team's tools, championing them and training colleagues to use them.
+- **Compliance and risk support**, applying requirements such as client due diligence, data protection and filing obligations.
 - **Remote and freelance support**, working across firms under clear agreements and supervision.
-- **Routes into qualification**, for those who want them: the SRA's [Solicitors Qualifying Examination](https://www.sra.org.uk/become-solicitor/sqe/) route allows qualifying work experience to be gained in a range of roles, and CILEX offers its own qualifications.
+- **Routes into qualification** for those who want one. The SRA's [Solicitors Qualifying Examination](https://www.sra.org.uk/become-solicitor/sqe/) route lets qualifying work experience be gained in a range of roles, and CILEX offers its own qualifications.
 
-## What is unlikely to change
+## What almost certainly stays the same
 
-It is easy to focus on what might change and overlook what almost certainly will not. Several features of legal work in England and Wales are rooted in law and regulation rather than in technology or fashion.
+Everyone wants to talk about what might change. Far fewer people mention what almost certainly will not, and a good deal of legal work in England and Wales rests on law and regulation rather than on technology or fashion.
 
-- **Supervision and accountability.** Authorised people and firms remain responsible for client work, and supervision duties apply however and wherever the work is done.
-- **Confidentiality and privilege.** Duties to keep client affairs confidential, and the protection of privileged material, apply to every new tool and way of working.
-- **Reserved legal activities.** The Legal Services Act 2007 continues to reserve certain activities to authorised and exempt persons. Support staff work for and on behalf of those people.
-- **The firm structure around the work.** Firms will still need people who understand how matters are opened, managed, billed and closed, and where each fits in [the structure of a law firm](/insights/understanding-the-structure-of-a-law-firm).
-- **Clients' need to be understood.** Clients in difficult situations will still value a knowledgeable, discreet and responsive person at the firm.
+- **Supervision and accountability.** Authorised people and firms stay responsible for client work, and supervision duties apply however and wherever the work gets done.
+- **Confidentiality and privilege.** The duty to keep a client's affairs confidential, and the protection of privileged material, follow every new tool and way of working.
+- **Reserved legal activities.** The Legal Services Act 2007 still reserves certain activities to authorised and exempt persons. Support staff work for and on behalf of those people.
+- **The firm around the work.** Firms will still need people who understand how matters are opened, run, billed and closed, and where each piece sits in [how a law firm is organised](/insights/understanding-the-structure-of-a-law-firm).
+- **Clients who need to be understood.** A client in a mess will still value someone at the firm who knows what they are doing, keeps their counsel and calls back.
 
-These constants are a useful anchor when you read confident claims about the future, from any direction.
+Keep these constants in mind whenever you read a confident claim about the future, from any direction.
 
-## Questions to ask a prospective employer
+## Questions to put to a prospective employer
 
-If you are considering a new role, the way a firm talks about change tells you a lot about how it will develop its people. Questions worth asking include:
+How a firm talks about change says a lot about how it treats its people. If you are weighing up a move, try these at interview:
 
-1. How does the team use technology today, and how are support staff trained on new tools?
-2. What is the firm's policy on using AI tools, and who checks the output?
-3. How is supervision organised, particularly for remote or hybrid staff?
-4. Are support staff involved in improving processes and templates?
-5. What development and progression routes have people in this role taken?
+1. How does the team use technology at the moment, and how are support staff trained on new tools?
+2. What is the firm's policy on AI tools, and who checks what they produce?
+3. How is supervision organised, especially for remote or hybrid staff?
+4. Do support staff get a say in improving processes and templates?
+5. Where have previous people in this role gone next?
 
-There are no single right answers, but a firm that has thought about these questions is more likely to invest in the people who support its lawyers.
+There are no single correct answers. A firm that has clearly thought about them, though, is more likely to invest in the people who keep its lawyers upright.
 
-## How to prepare
+## How to prepare for what comes next
 
 ```process
-Deepen your legal process knowledge | Understand not just what to do but why, in at least one practice area. Depth is what makes verification possible.
-Use technology critically | Learn your firm's approved tools well, and learn their limits. Practise checking output against sources.
-Strengthen your judgement | Learn when to escalate, how to report uncertainty and how supervision works. See our guide to developing professional judgement.
-Own a process | Volunteer to improve a checklist, a template or a workflow. Process ownership is a visible, transferable skill.
-Keep evidence of your development | Maintain a competency record and a development plan, and refresh them regularly.
+Go deeper on legal process | Learn why each step happens, as well as what it is, in at least one practice area. Depth is what makes proper checking possible.
+Use technology with a sceptical eye | Get to know your firm's approved tools well, including where they fall down. Practise checking output against the sources.
+Sharpen your judgement | Learn when to escalate, how to flag uncertainty and how supervision works. Our guide to developing professional judgement covers this.
+Own a process | Offer to improve a checklist, a template or a workflow. Owning a process is a visible skill that travels with you.
+Keep evidence of your development | Maintain a competency record and a development plan, and refresh both regularly.
 ```
 
-Our guides to [developing professional judgement](/insights/developing-professional-judgement), [building a professional development plan](/insights/building-a-professional-development-plan) and [what continuing professional development is](/insights/what-is-continuing-professional-development) go further.
+For more, see our guides to [building judgement you can rely on](/insights/developing-professional-judgement), [writing a development plan that gets used](/insights/building-a-professional-development-plan) and [how CPD works](/insights/what-is-continuing-professional-development).
 
 > [!KEY] The constant
-> Whatever changes, legal work remains supervised, accountable and confidential. People who understand those obligations, and can show that they meet them, are well placed whatever the tools look like.
+> Whatever the tools look like, legal work stays supervised, accountable and confidential. People who understand those obligations, and can show they meet them, are in a good position.
 
-## Our perspective, declared
+## Our interest, declared
 
-The Academy of Legal Assistants provides education and a private professional credential for legal support staff, so we have an interest in this subject. We have tried to keep this analysis to documented facts and reasoned inference, and to avoid predictions we cannot support. The [ALA Certified Legal Assistant qualification](/qualification) is not regulated or externally accredited and does not confer solicitor or any other protected status. [ALA Membership](/membership) includes annual CPD for those who want structured ongoing development.
+The Academy of Legal Assistants provides education and a private professional credential for legal support staff, so we are hardly neutral on this subject. We have tried to stick to documented facts and reasoned inference and to avoid predictions we cannot back up. The [ALA Certified Legal Assistant qualification](/qualification) is not regulated or externally accredited and does not confer solicitor or any other protected status. [Membership of the Academy](/membership) includes annual CPD for anyone who wants structured ongoing development.
 
 {{cta:cpd}}

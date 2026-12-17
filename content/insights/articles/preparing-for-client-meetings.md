@@ -1,8 +1,8 @@
 ---
 {
   "slug": "preparing-for-client-meetings",
-  "title": "Preparing for client meetings: a legal assistant's checklist and timeline",
-  "dek": "How legal assistants prepare client meetings that run smoothly, in person or by video: booking, identity and onboarding checks, the meeting pack, accessibility, on-the-day support and an accurate attendance note afterwards.",
+  "title": "Preparing for a client meeting: the legal assistant's checklist and timeline",
+  "dek": "Preparing for a client meeting, in person or on video, is where good legal assistants show their worth: booking, identity and onboarding checks, the meeting pack, adjustments, the day itself and a prompt, accurate attendance note.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -58,14 +58,14 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Preparation starts when the meeting is booked: purpose, attendees, format and any adjustments are settled first.",
-    "Onboarding and identity requirements for new clients must be dealt with under firm procedure, usually before substantive work begins.",
-    "A good meeting pack lets the fee earner run the meeting without searching for anything.",
-    "Confidentiality applies to rooms, screens and video links as much as to documents.",
-    "The attendance note, written promptly, is the meeting's lasting record; follow-up actions are diarised the same day."
+    "Preparation starts the moment the meeting is booked: settle the purpose, attendees, format and any adjustments first.",
+    "Onboarding and identity requirements for new clients are handled under firm procedure, usually before any substantive work.",
+    "A good meeting pack means the fee earner never has to hunt for anything mid-meeting.",
+    "Confidentiality covers rooms, screens and video links as well as documents.",
+    "The attendance note, written promptly, is the lasting record; follow-up actions go in the diary the same day."
   ],
-  "seoTitle": "Preparing for client meetings: a legal assistant's checklist",
-  "seoDescription": "How legal assistants prepare client meetings in person or by video: booking, ID checks, meeting packs, accessibility, confidentiality and attendance notes.",
+  "seoTitle": "Preparing for a client meeting: legal assistant guide",
+  "seoDescription": "Preparing for a client meeting in a law firm, in person or by video: booking, ID checks, meeting packs, adjustments, confidentiality and the attendance note.",
   "sources": [
     {
       "id": "s1",
@@ -87,26 +87,26 @@
   "exercises": [
     {
       "id": "meeting-prep-sequence",
-      "title": "Put the meeting preparation in order",
+      "title": "Get the preparation in the right order",
       "spec": {
         "kind": "sequence",
-        "prompt": "A fee earner asks you to arrange a first meeting with a new client. Put these steps in the order recommended in this guide.",
+        "prompt": "A fee earner asks you to set up a first meeting with a new client. Put these steps in the order this guide recommends.",
         "items": [
           {
             "id": "purpose",
-            "text": "Confirm the purpose, attendees, format and duration with the fee earner"
+            "text": "Agree the purpose, attendees, format and duration with the fee earner"
           },
           {
             "id": "book",
-            "text": "Book the room or video link and send the client a written confirmation"
+            "text": "Book the room or video link and confirm to the client in writing"
           },
           {
             "id": "onboard",
-            "text": "Check onboarding and identity requirements are under way under firm procedure"
+            "text": "Check that onboarding and identity requirements are under way under firm procedure"
           },
           {
             "id": "pack",
-            "text": "Assemble the meeting pack and circulate the agenda"
+            "text": "Put together the meeting pack and circulate the agenda"
           },
           {
             "id": "dayof",
@@ -114,10 +114,10 @@
           },
           {
             "id": "note",
-            "text": "Draft or file the attendance note and diarise follow-up actions"
+            "text": "Draft or file the attendance note and diarise the follow-up actions"
           }
         ],
-        "explanation": "Everything depends on knowing the purpose and the people, so that comes first. Booking and written confirmation give the client time to prepare and raise needs. Onboarding requirements run in parallel well before the meeting, so they never hold up the meeting itself. The pack follows once the agenda is settled. Afterwards, the note and follow-up actions complete the record."
+        "explanation": "Everything hangs on knowing the purpose and the people, so that comes first. Booking and written confirmation give the client time to prepare and mention any needs. Onboarding runs alongside, well ahead of the meeting, so it never holds the meeting up. The pack follows once the agenda is settled. Afterwards, the note and follow-up actions complete the record."
       }
     }
   ],
@@ -236,85 +236,85 @@
   ]
 }
 ---
-## Why meeting preparation matters
+## Why preparing for a client meeting is as much your job as the fee earner's
 
-For many clients, a meeting is the moment the firm becomes real. They arrive anxious, often unsure what to bring or what will happen, and form a view of the firm in the first few minutes. For the fee earner, a meeting is expensive time that should be spent on the client's problem, not on hunting for a document or fixing a video link.
+For a lot of clients, the first meeting is when the firm stops being a website and becomes real. They turn up nervous, unsure what to bring or what happens next, and they have made their mind up about you within minutes. For the fee earner, a meeting is expensive time that ought to go on the client's problem, not on rummaging for a document or wrestling with a video link that will not connect.
 
-Legal assistants make meetings work. This guide follows a meeting from booking to follow-up. It is part of our guide to [the core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants).
+Preparing for a client meeting is where a good legal assistant quietly earns their keep. This guide follows a meeting from the moment it is booked to the follow-up letter. It belongs to our wider guide to [the practical skills every legal assistant needs](/insights/essential-practical-skills-for-legal-assistants).
 
 ## The preparation timeline
 
 ```timeline
-When booked | Purpose and logistics | Confirm with the fee earner what the meeting is for, who attends, in person or video, how long, and any known needs.
-Soon after | Confirm to the client | Send written confirmation: date, time, place or link, who they will meet, what to bring, how to raise any access needs.
-Well before | Onboarding and compliance | For a new client, make sure identity and other onboarding steps are under way under firm procedure.
-Two or three days before | Meeting pack and agenda | Assemble the pack, circulate the agenda if appropriate, check documents are current.
-The day before | Final checks | Confirm attendance, room or link, refreshments, any interpreter or adjustment arrangements.
-On the day | Support | Check the room or link, greet the client, support the fee earner as asked.
-Same day after | Record and follow up | Attendance note drafted or filed; actions and dates diarised; follow-up letter prepared on instruction.
+When booked | Purpose and logistics | Agree with the fee earner what the meeting is for, who attends, in person or video, how long, and any needs already known.
+Soon after | Confirm to the client | Send written confirmation: date, time, place or link, who they will meet, what to bring and how to raise any access needs.
+Well before | Onboarding and compliance | For a new client, make sure identity and the other onboarding steps are under way under firm procedure.
+Two or three days before | Meeting pack and agenda | Put the pack together, circulate the agenda if appropriate and check every document is current.
+The day before | Final checks | Confirm attendance, the room or link, refreshments and any interpreter or adjustment arrangements.
+On the day | Support | Check the room or link, greet the client and support the fee earner as asked.
+Same day, afterwards | Record and follow up | Attendance note drafted or filed; actions and dates diarised; follow-up letter prepared on instruction.
 ```
 
-## Booking: settle the purpose first
+## Booking: pin down the purpose first
 
-Before booking anything, get four answers from the fee earner:
+Do not book a thing until the fee earner has given you four answers:
 
-1. **Purpose.** A first meeting to take instructions, a signing, a progress review, preparation for a hearing? The purpose decides everything else.
-2. **Attendees.** Who from the firm, who from the client side, and anyone else (an interpreter, a family member supporting the client, counsel, an expert). Check with the fee earner before inviting anyone outside the client, because confidentiality and privilege can be affected.
-3. **Format.** In person, by video or by telephone, and whether the client has a preference or a need.
-4. **Duration.** Including time before for setting up and after for the fee earner to record actions.
+1. **Purpose.** A first meeting to take instructions, a signing, a progress review, preparation for a hearing? The purpose dictates everything else.
+2. **Attendees.** Who from the firm, who from the client's side, and anyone else (an interpreter, a family member supporting the client, counsel, an expert). Check with the fee earner before inviting anyone beyond the client, because confidentiality and privilege can be affected.
+3. **Format.** In person, video or telephone, and whether the client has a preference or a need.
+4. **Duration.** Including time beforehand to set up and time afterwards for the fee earner to capture actions.
 
-Then book the room or link, block the fee earner's diary (including preparation time), and confirm to the client in writing.
+Then book the room or link, block out the fee earner's diary (preparation time included), and confirm to the client in writing.
 
 > [!TIP] What to tell the client in advance
-> Tell clients what to bring (identity documents if required, letters they have received, relevant paperwork), how long the meeting will take, who they will meet, where to go or how to join, and who to contact if they need any adjustments. Clients who know what to expect arrive better prepared and less anxious.
+> Tell clients what to bring (identity documents if required, letters they have received, any relevant paperwork), how long the meeting will last, who they will meet, where to go or how to join, and who to contact about adjustments. A client who knows what to expect arrives better prepared and a good deal calmer.
 
 ## Onboarding and identity requirements
 
-Before a firm acts for a new client, it must complete its onboarding procedures, which normally include a conflict check and identity verification and other due diligence under the firm's anti-money laundering obligations. Legal assistants often gather documents and information for these steps. The decisions within them belong to the fee earner and the firm's compliance staff.
+Before a firm acts for a new client it has to complete its onboarding procedures. These normally include a conflict check, identity verification and other due diligence under the firm's anti-money laundering obligations. Legal assistants often collect the documents and information for these steps. The decisions within them belong to the fee earner and the firm's compliance staff.
 
-Two practical points: start early, so missing documents do not hold up the meeting; and never imply to a client that the firm is acting for them before onboarding is complete. If someone arrives at a meeting without the documents they were asked to bring, tell the fee earner rather than improvising.
+Two practical points. Start early, so a missing passport copy does not hold the meeting hostage. And never suggest to a client that the firm is acting for them before onboarding is complete. If someone arrives without the documents they were asked for, tell the fee earner rather than improvising.
 
 ## The meeting pack
 
-A meeting pack lets the fee earner run the meeting without searching for anything. Typical contents:
+A proper meeting pack means the fee earner never has to say "bear with me" while they hunt for something. The usual contents:
 
 | Item | Notes |
 |---|---|
-| Agenda | Short and practical; often shared with the client in advance |
-| Key documents | The latest versions only, clearly labelled; flagged pages if helpful |
+| Agenda | Short and practical; often shared with the client beforehand |
+| Key documents | Latest versions only, clearly labelled, with pages flagged if that helps |
 | Chronology or summary | For an existing matter, a one-page note of where things stand, if the fee earner wants one |
-| Previous attendance note | So the meeting picks up where the last one ended |
-| Forms and documents for signature | With signature positions marked, and enough copies |
+| Previous attendance note | So the meeting picks up where the last one left off |
+| Forms and documents for signature | Signature positions marked, and enough copies |
 | Client details | Correct names, contact details and preferred form of address |
 | Practical sheet | Room, link, dial-in back-up, interpreter details, refreshments, parking or access notes |
 
-Check every document is the current version. Taking a superseded draft into a signing meeting is a serious error. For version control, see [legal document formatting and proofreading](/insights/legal-document-formatting-and-proofreading).
+Check that every document is the current version. Walking a superseded draft into a signing meeting is the kind of mistake people still talk about years later, and not fondly. Our guide to [formatting and proofreading legal documents](/insights/legal-document-formatting-and-proofreading) covers version control.
 
 ## Accessibility and adjustments
 
-Some clients need adjustments to take part fully: step-free access, a hearing loop, large-print documents, a longer meeting with breaks, or an interpreter. Ask in the confirmation, record what is needed, and arrange it in advance. Where an interpreter is needed, the fee earner will decide who is suitable; it is generally better to use an independent professional than a family member, particularly where the client may be vulnerable or the matter is sensitive. If anything suggests a client may be vulnerable, tell the fee earner before the meeting.
+Some clients need adjustments to take part properly: step-free access, a hearing loop, large-print documents, a longer meeting with breaks, or an interpreter. Ask in the confirmation, note what is needed and sort it out in advance. Where an interpreter is required, the fee earner decides who is suitable. An independent professional is generally a better choice than a family member, especially if the client may be vulnerable or the matter is sensitive. If anything hints that a client may be vulnerable, tell the fee earner before the meeting.
 
 ## Confidentiality in rooms and on screens
 
-Confidentiality applies to the meeting itself, not just to the file:
+Confidentiality covers the meeting itself as much as the file:
 
-- Book a private room; check no documents from a previous meeting remain on the table or the screen.
-- Do not leave a client unaccompanied in areas where other clients' papers are visible.
-- Check who the client brings, and tell the fee earner before the meeting starts; the fee earner decides whether others stay.
-- For video meetings, use the firm's approved platform, send links only to confirmed attendees, use waiting rooms or similar controls where available, and check who has joined before discussion begins. The NCSC publishes guidance on securing online meetings.
+- Book a private room, and check that nothing from the previous meeting is still on the table or the screen.
+- Never leave a client on their own anywhere other clients' papers are on view.
+- Note who the client has brought with them and tell the fee earner before you start; the fee earner decides whether they stay.
+- For video meetings, use the firm's approved platform, send links only to confirmed attendees, use waiting rooms or similar controls where available, and check who has joined before anyone says anything of substance. The NCSC publishes guidance on securing online meetings.
 - Never record a meeting without the fee earner's instruction and everyone's knowledge.
 
-For video tools and shared workspaces more generally, see our guide to [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice).
+For video tools and shared workspaces generally, see our guide to [working together digitally in legal practice](/insights/digital-collaboration-in-legal-practice).
 
 ## On the day
 
-Arrive early to check the room or test the link. Have the pack ready, refreshments arranged and the reception team briefed with the client's name. Greet the client by name and tell the fee earner they have arrived. If you sit in on the meeting, your usual role is to take notes, manage documents and record actions; speak when invited, and never answer a legal question put to you during the meeting.
+Get there early to check the room or test the link. Have the pack ready, refreshments organised and reception primed with the client's name. Greet the client by name and let the fee earner know they have arrived. If you sit in, your job is usually notes, documents and actions. Speak when invited, and never answer a legal question put to you in the room, however directly it is asked.
 
-If something goes wrong (the client is late, the link fails, a document is missing), tell the fee earner calmly with a proposed fix: a phone dial-in, a short delay, a document emailed to the room.
+When something goes wrong (the client is late, the link dies, a document has gone missing), tell the fee earner calmly and bring a fix with you: a phone dial-in, a short delay, the document emailed to the room.
 
 ## After the meeting: the attendance note
 
-An attendance note is the meeting's lasting record. Many fee earners write their own; some ask a legal assistant who attended to draft one for them to check. Either way, it should be done promptly, factually and in a consistent format.
+The attendance note is the meeting's permanent record. Many fee earners write their own; some ask an assistant who sat in to draft one for checking. Either way it should be done promptly, factually and in a consistent format.
 
 ```document
 Attendance note (illustrative)
@@ -329,29 +329,29 @@ Agreed actions: JS to send site diary by 21 January. Legal assistant to send JS 
 Next contact: AO to call JS on 22 January. [7]
 Note prepared by: legal assistant, 14 January 2027, for AO to approve [8]
 ---
-1: Exact time and duration support billing and the record.
-2: Everyone present, with roles. Anyone else in the room is recorded too.
-3: Format matters later if anyone asks how information was shared.
-4: One line of purpose helps a reader find the right note quickly.
-5: Facts and what was said, not opinion. Advice given is recorded in the fee earner's words, and the fee earner checks it.
-6: Each action has an owner and a date.
-7: The next contact is diarised.
-8: Drafted notes are approved by the fee earner before they become the record.
+1: The exact time and duration support billing and the record.
+2: Everyone present, with their roles. Anyone else in the room goes in too.
+3: The format matters later if anyone asks how information was shared.
+4: A one-line purpose lets a reader find the right note fast.
+5: Facts and what was said, not opinion. Advice is recorded in the fee earner's words, and the fee earner checks it.
+6: Every action has an owner and a date.
+7: The next contact goes in the diary.
+8: A drafted note becomes the record only once the fee earner approves it.
 ```
 
-Then diarise every action and date the same day, send any promised documents, and prepare a follow-up letter if the fee earner instructs one. See [managing deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) for how to record dates reliably, and [how to prepare a legal case file](/insights/how-to-prepare-a-legal-case-file) for filing the note.
+Then diarise every action and date that same day, send whatever was promised, and prepare a follow-up letter if the fee earner asks for one. Our guide to [keeping control of deadlines](/insights/managing-deadlines-in-a-law-firm) explains how to record dates reliably, and [building a well-ordered case file](/insights/how-to-prepare-a-legal-case-file) covers where the note should live.
 
 {{exercise:meeting-prep-sequence}}
 
-## A meeting preparation checklist
+## Client meeting checklist
 
-- Purpose, attendees, format and duration confirmed with the fee earner
-- Room or link booked; fee earner's diary blocked with preparation time
-- Written confirmation sent to the client, including what to bring and how to request adjustments
+- Purpose, attendees, format and duration agreed with the fee earner
+- Room or link booked; fee earner's diary blocked, including preparation time
+- Written confirmation sent to the client, covering what to bring and how to ask for adjustments
 - Onboarding and identity steps under way for a new client
-- Adjustments and interpreter arranged if needed
+- Adjustments and interpreter arranged where needed
 - Meeting pack assembled with current versions; agenda circulated if appropriate
 - Room or link checked on the day; reception briefed
 - Attendance note drafted or filed; actions diarised; follow-up sent
 
-Good meetings rely on good [client communication](/insights/legal-correspondence-and-professional-communication) before and after them. To practise handling clients and inbox priorities in a simulated working day, try the Academy's [free first-day lesson](/first-day); the [curriculum](/curriculum) covers diary management, client communication and onboarding in depth.
+A good meeting rests on good [communication with clients](/insights/legal-correspondence-and-professional-communication) before and after it. To practise handling clients and a busy inbox in a simulated working day, try the Academy's [free first-day lesson](/first-day); the [curriculum](/curriculum) covers diary management, client communication and onboarding in depth.

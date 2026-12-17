@@ -129,21 +129,31 @@ export async function lastEditedByHuman(articleId: string): Promise<{ human: boo
 /** Brief fields may be a string or a list; the registry stores plain text. */
 const strOf = (v: unknown): string | undefined => typeof v === "string" ? v.slice(0, 2000) : Array.isArray(v) ? v.filter((x) => typeof x === "string").join("; ").slice(0, 2000) || undefined : undefined;
 
-export async function importArticleFile(text: string, actor: Actor) {
+/**
+ * `updateLive` (administrators only): update an article that is already published from its file.
+ * The status and slug are kept, the change is recorded as a revision with `note`, the
+ * pre-publication checks are re-run, and if any blocking check fails the previous revision is
+ * restored so the live page never carries content that would not have passed publication.
+ */
+export async function importArticleFile(text: string, actor: Actor, opts: { updateLive?: boolean; note?: string } = {}) {
   const { fm, body } = parseArticleFile(text);
   const warnings: string[] = [];
   const slug = String(fm.slug ?? "");
   if (!slug) throw new InsightError("Front matter needs a slug.");
   const existing = await getArticleBySlug(slug);
-  if (existing) {
+  const liveUpdate = !!(opts.updateLive && existing && LIVE_STATUSES.includes(existing.status));
+  if (opts.updateLive && !actor.isAdmin) throw new InsightError("Only administrators can update a published article from a file.", 403);
+  if (existing && !liveUpdate) {
     if (LIVE_STATUSES.includes(existing.status) || ["approved", "scheduled"].includes(existing.status)) return { slug, id: existing.id, action: "skipped", reason: `Article is ${existing.status}; imports create drafts only.`, warnings };
     const h = await lastEditedByHuman(existing.id);
     if (h.human) return { slug, id: existing.id, action: "skipped", reason: `Last revision by ${h.actor} (a person); not overwritten.`, warnings };
   }
-  if (fm.status === "published" || fm.status === "scheduled") warnings.push(`Status "${fm.status}" ignored: imports create drafts only.`);
-  const input = await articleInputFrom({ ...fm, body, status: AGENT_STATUSES.includes(fm.status) ? fm.status : "draft" }, warnings);
+  if (!liveUpdate && (fm.status === "published" || fm.status === "scheduled")) warnings.push(`Status "${fm.status}" ignored: imports create drafts only.`);
+  const prevRev = liveUpdate ? await first<{ id: string }>("SELECT id FROM ins_revisions WHERE article_id = ? ORDER BY revision DESC LIMIT 1", existing!.id) : null;
+  const { status: _ignored, ...fmNoStatus } = fm;
+  const input = await articleInputFrom(liveUpdate ? { ...fmNoStatus, body } : { ...fm, body, status: AGENT_STATUSES.includes(fm.status) ? fm.status : "draft" }, warnings);
   if (existing) delete input.slug;
-  input.revision_note = existing ? "Re-imported from content file" : "Imported from content file";
+  input.revision_note = liveUpdate ? (opts.note?.slice(0, 300) || "Updated from content file") : existing ? "Re-imported from content file" : "Imported from content file";
   const saved = await saveArticle(existing?.id ?? null, input, actor.ref);
 
   // Exercises referenced by the article (answers stay server-side).
@@ -178,8 +188,22 @@ export async function importArticleFile(text: string, actor: Actor) {
   }, actor.ref);
   warnings.push(...reg.notes);
   if (reg.skipped.length) warnings.push(`Registry fields edited by a person kept: ${reg.skipped.join(", ")}`);
-  await auditWrite(actor, existing ? "insights.article_reimported" : "insights.article_imported", saved.id, { slug, exercises });
-  return { slug, id: saved.id, action: existing ? "updated" : "created", status: saved.status, exercises, warnings };
+  if (liveUpdate) {
+    const { runChecks } = await import("./insights-checks");
+    const c = await runChecks(saved.id);
+    const failing = c.results.filter((r) => r.status === "fail").map((r) => `${r.id}: ${r.detail}`);
+    if (c.blocking) {
+      if (prevRev) {
+        const { restoreRevision } = await import("./insights-admin");
+        await restoreRevision(saved.id, prevRev.id, actor.ref);
+      }
+      await auditWrite(actor, "insights.article_live_update_reverted", saved.id, { slug, failing });
+      return { slug, id: saved.id, action: "reverted", reason: "Blocking checks failed; previous revision restored.", failing, warnings };
+    }
+    warnings.push(...c.results.filter((r) => r.status === "warn").map((r) => `Check warning ${r.id}: ${r.detail}`));
+  }
+  await auditWrite(actor, liveUpdate ? "insights.article_live_updated" : existing ? "insights.article_reimported" : "insights.article_imported", saved.id, { slug, exercises });
+  return { slug, id: saved.id, action: liveUpdate ? "updated-live" : existing ? "updated" : "created", status: saved.status, exercises, warnings };
 }
 
 export async function articleOr404(id: string) {
