@@ -38,7 +38,7 @@ R2 is optional on preview. Without it, profile photo uploads are switched off an
 
 Some networks swap the authorization header for Cloudflare's static-asset upload, which makes that step fail with 401. In that case, deploy the preview as two Workers, which is how the current preview is deployed:
 
-1. `ADMIN_EMAILS=admin@example.com npx astro build --mode preview`
+1. `ADMIN_EMAILS=admin@example.com npx astro build --mode preview && node scripts/minify-bundle.mjs` (the minify step keeps the Worker, about 2.7 MB gzipped, under the free plan script limit)
 2. `node scripts/preview-inline-assets.mjs`: writes a static Worker (`.cloudflare/preview-static/`, about 0.6 MB compressed, holding CSS, JS, fonts and images) and an app entry (`bundle/preview-entry.mjs`) that forwards asset paths to it.
 3. `PREVIEW_D1_ID=<ala-db-preview id> node scripts/preview-wrangler.mjs`: writes `.cloudflare/wrangler.preview-static.json` and `.cloudflare/wrangler.preview-app.json`. The app config binds the static Worker as `STATIC`.
 4. `npx wrangler deploy -c .cloudflare/wrangler.preview-static.json`, then `npx wrangler deploy -c .cloudflare/wrangler.preview-app.json`.

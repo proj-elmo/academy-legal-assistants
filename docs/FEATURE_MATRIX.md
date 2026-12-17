@@ -55,3 +55,5 @@ This note compares the learning mechanics of well-known platforms, as they publi
 | First-party analytics, consent, spending protection, backups | ✅ |
 | SEO, accessibility, performance | ✅ see TESTING.md |
 | 14+ email templates and unsubscribe | ✅ 20 templates |
+| Affiliate programme (apply, attribution, ledger, dashboard, resources, payouts) | ✅ see AFFILIATES.md |
+| Institutional partnerships (org accounts, co-branded pages, group licences, reporting) | ✅ |

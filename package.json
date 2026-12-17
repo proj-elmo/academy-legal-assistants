@@ -4,13 +4,13 @@
   "description": "Academy of Legal Assistants — certification, learning and directory platform",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro build && node scripts/minify-bundle.mjs",
     "preview": "astro preview",
     "check": "astro check",
     "validate:content": "node scripts/validate-content.mjs",
     "test": "vitest run",
     "test:e2e": "playwright test --trace off",
-    "deploy": "astro build && cf deploy",
+    "deploy": "npm run build && cf deploy",
     "deploy:preview": "cf deploy --mode preview",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.client.json"
   },

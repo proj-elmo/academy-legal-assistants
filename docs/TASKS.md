@@ -48,10 +48,21 @@ Status of the build against the master brief. "Done" means built, tested, and co
   - Dashboard, users, payments, content overrides, settings (all prices and thresholds), directory moderation and enquiries.
   - Revalidation, announcements, analytics, audit log, system health and CSV exports.
 - **Autonomy**: daily cron for cleanup, Stripe reconciliation, tiers, revalidation, reminders, R2 backup and health alerts to admins.
-- **Testing**: validator, typecheck, 456 unit tests, 58 e2e tests, link crawl and responsive checks. See `TESTING.md`.
+- **Affiliate programme and partnerships**: see `AFFILIATES.md`.
+  - Public pages: `/affiliates` (with calculator, draft terms and guidelines) and `/partnerships` (live platform figures, embedded exercise, enquiry form).
+  - Affiliate accounts: application, verification and risk-based approval; the affiliate dashboard with links, QR codes, codes, analytics, ledger, statements and resources.
+  - Organisation accounts: roles, co-branded `/partners/<slug>` pages, group licences, access codes and consent-based progress.
+  - Money and administration:
+    - first-party attribution;
+    - an append-only commission ledger fed by payments, instalments, refunds and disputes;
+    - payout batches with CSV export;
+    - the admin area, commercial intelligence and the reports API.
+- **Testing**: validator, typecheck, 487 unit tests, 82 e2e tests, link crawl and responsive checks. See `TESTING.md`.
 - **Docs**: MASTER_PLAN, ARCHITECTURE, PRODUCT_REQUIREMENTS, DESIGN_SYSTEM, CURRICULUM, CONTENT_INVENTORY, FEATURE_MATRIX, TESTING, DEPLOYMENT, OPERATIONS, CONTENT_REVIEW_NOTES and CLAUDE.md.
 
 ## Needs founder input before launch
+
+0. **Affiliate programme**: legal review of `docs/legal/*` (all drafts), the commercial terms in settings (25/30/35%, £50, 30 days, 5th of the month, 5% and 10% codes), the self-billing VAT approach, and whether to adopt Stripe Connect later. Payouts are manual bank transfers and nothing is paid automatically.
 
 1. **Legal entity details** (company name, number and address), the **ICO registration number** and the **VAT position**. Placeholders read `[to be confirmed]` on Terms, Privacy and Refunds.
 2. **Lawyer review**:

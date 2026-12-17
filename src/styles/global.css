@@ -122,6 +122,7 @@ small, .small { font-size: 0.875rem; }
 .btn:hover { --bg: var(--green-800); color: var(--fg); }
 /* Long labels (e.g. "Next lesson: …") wrap on narrow screens rather than overflow. */
 @media (max-width: 640px) { .btn { white-space: normal; max-width: 100%; line-height: 1.25; text-align: center; } }
+.nav-cta .btn { white-space: nowrap; }
 select { max-width: 100%; }
 .btn:active { transform: translateY(1px); }
 .btn[disabled], .btn.is-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
