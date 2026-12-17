@@ -99,6 +99,10 @@ guarded and never blocks publication. The hourly job does the same for scheduled
      They are still recorded as revisions.
 4. The run is audited as `insights.bidirectional_linking`.
 
+### Publishing a linked set together
+
+Articles that link to each other cannot pass the render check one at a time while the others are unpublished. Select them in Admin → Insights → Articles and use **Publish selected together** (`publishBatch` in `insights-checks.ts`): every check still runs, and only links between members of the batch count as live. For large batches on the Workers free plan, send the batch in small parts (the API takes the whole set in `batch` and the part to handle in `ids`).
+
 ### Recommendation engine
 
 Candidates are scored deterministically:
