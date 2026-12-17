@@ -1,0 +1,114 @@
+---
+/**
+ * Story C: progress that can be measured. The real competency radar, skill breakdown and
+ * achievement art, animated through twelve weeks of demonstration data (labelled as such).
+ */
+import Badge from "~/components/engage/Badge.astro";
+import { ACHIEVEMENTS, COMPETENCIES, MODULES } from "~/lib/content";
+import { radarSvg } from "~/scripts/free/radar";
+import type { PlatformStats } from "~/lib/server/platform-stats";
+interface Props { stats: PlatformStats }
+const { stats } = Astro.props;
+
+const ids = ["conduct", "judgement", "infosec", "communication", "documents", "deadlines", "matters", "compliance"];
+const comps = ids.map((id) => COMPETENCIES.find((c) => c.id === id)).filter((c): c is NonNullable<typeof c> => !!c);
+// Demonstration data: one learner's profile at four points in twelve weeks.
+const SERIES = [
+  [0.38, 0.3, 0.25, 0.42, 0.35, 0.2, 0.28, 0.22],
+  [0.55, 0.46, 0.44, 0.56, 0.52, 0.38, 0.45, 0.36],
+  [0.71, 0.62, 0.6, 0.66, 0.7, 0.58, 0.61, 0.52],
+  [0.84, 0.76, 0.79, 0.78, 0.82, 0.74, 0.73, 0.69],
+];
+const WEEKS = [1, 4, 8, 12];
+const progress = [0.06, 0.27, 0.55, 0.82];
+const modDone = [0, 3, 9, Math.min(15, stats.modules - 2)];
+const simsDone = [0, 2, 6, Math.min(12, stats.simulations)];
+const achIds = ["first-brief", "streak-7", "foundations-laid", "document-accuracy", "confidentiality-awareness", "halfway", "deadline-management", "professional-judgement"];
+const achWeek = [0, 1, 1, 2, 2, 2, 3, 3];
+const achs = achIds.map((id) => ACHIEVEMENTS.find((a) => a.id === id)).filter((a): a is NonNullable<typeof a> => !!a);
+const recFor = (vals: number[]) => {
+  const i = vals.indexOf(Math.min(...vals));
+  const c = comps[i];
+  const m = MODULES.find((x) => x.competencies.includes(c.id as never));
+  return { comp: c.label, module: m ? `Module ${m.number}: ${m.title}` : "" };
+};
+const milestones = ["Enrolled", "Foundations complete", "Halfway", "Module assessments", "Final examination", "Certified"];
+const msAt = [0, 1, 2, 3];
+const data = {
+  labels: comps.map((c) => ({ short: c.short ?? c.label, label: c.label })),
+  series: SERIES,
+  weeks: WEEKS,
+  progress,
+  modDone,
+  simsDone,
+  achWeek,
+  msAt,
+  rec: SERIES.map(recFor),
+};
+const last = SERIES.length - 1;
+const pts = (w: number) => comps.map((c, i) => ({ short: c.short ?? c.label, label: c.label, score: SERIES[w][i] }));
+const pct = (v: number) => `${Math.round(v * 100)}%`;
+---
+<section class="ps-story ps-progress" aria-labelledby="ps-c-h" data-reveal data-prog>
+  <div class="wrap">
+    <div class="ps-sh ps-sh-row">
+      <div>
+        <p class="eyebrow">C · Progress that can be measured</p>
+        <h2 id="ps-c-h">Development you can see, <span class="ps-gold-ink">competency by competency.</span></h2>
+      </div>
+      <p class="ps-sh-p">Every answer, activity and simulation task is mapped to the Academy's framework of {stats.competencies} competencies. Learners see where they are strong, what to do next and how far they are from certification.</p>
+    </div>
+
+    <div class="ps-prog">
+      <div class="ps-prog-chart">
+        <div class="ps-prog-top">
+          <span class="ps-demo-tag">Demonstration data</span>
+          <div class="ps-weeks" role="group" aria-label="Show the profile at week">
+            {WEEKS.map((w, i) => <button type="button" aria-pressed={i === last ? "true" : "false"} data-week={i}>Week {w}</button>)}
+          </div>
+        </div>
+        <div class="ps-radar" data-radar set:html={radarSvg(pts(last), { size: 360 })} />
+      </div>
+
+      <div class="ps-prog-side">
+        <div class="ps-prog-stats">
+          <div><span class="ps-k">Programme</span><b data-p-prog>{pct(progress[last])}</b><span class="ps-mini"><i data-p-bar style={`width:${pct(progress[last])}`}></i></span></div>
+          <div><span class="ps-k">Module assessments</span><b><span data-p-mod>{modDone[last]}</span><small> of {stats.modules}</small></b></div>
+          <div><span class="ps-k">Simulations</span><b><span data-p-sim>{simsDone[last]}</span><small> passed</small></b></div>
+        </div>
+        <ul class="ps-skill" data-skill>
+          {comps.map((c, i) => (
+            <li><span class="l">{c.label}</span><span class="b"><i style={`width:${pct(SERIES[last][i])}`}></i></span><span class="v">{pct(SERIES[last][i])}</span></li>
+          ))}
+        </ul>
+        <div class="ps-rec">
+          <span class="ps-k">Recommended next</span>
+          <p><strong data-rec-c>{data.rec[last].comp}</strong><span data-rec-m>{data.rec[last].module}</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ps-prog-foot">
+      <div class="ps-ach" aria-label="Achievements (demonstration)">
+        <span class="ps-k">Achievements</span>
+        <ul>
+          {achs.map((a, i) => (
+            <li class="is-on" data-ach={achWeek[i]}>
+              <span class="on"><Badge category={a.category} tier={a.tier} icon={a.icon} size={52} /></span>
+              <span class="off"><Badge category={a.category} tier={a.tier} icon={a.icon} size={52} locked /></span>
+              <span class="t">{a.title}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <div class="ps-miles" aria-label="Milestones (demonstration)">
+        <span class="ps-k">Milestones</span>
+        <ol data-miles>
+          {milestones.map((m, i) => <li class={i <= msAt[last] ? "is-done" : ""}>{m}</li>)}
+        </ol>
+      </div>
+    </div>
+    <p class="ps-fine">Demonstration data for one fictional learner. Experience points, streaks and achievements reward steady practice; certification depends only on assessed results.</p>
+  </div>
+  <script type="application/json" data-prog-json set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
+</section>

@@ -1,0 +1,39 @@
+---
+/** §16 Partnership models. Terms are negotiated individually; no institutional rate is published. */
+const models: { t: string; d: string; fit: string; list?: string[] }[] = [
+  { t: "Distribution and revenue sharing", d: "Recommend the Academy to your audience through tracked links, campaign codes and a co-branded landing page. Referred enrolments are attributed to you and commission is reported in your partner dashboard.", fit: "Publications, communities, education marketplaces" },
+  { t: "Member benefits", d: "Offer the programme or annual CPD to your members on agreed terms, as part of what membership of your organisation provides.", fit: "Professional and membership bodies" },
+  { t: "Co-branded learning experiences", d: "A learning pathway presented under both names, with your introduction, your audience's context and the Academy's interactive delivery, assessment and certification underneath.", fit: "CPD providers, training organisations" },
+  { t: "Institutional and group enrolments", d: "Enrol a cohort and manage it in one place.", fit: "Employers, universities, colleges, recruitment organisations", list: ["Bulk enrolment and group invitations", "Access codes and licence allocation", "Assigned learning pathways", "Organisation-level reporting on progress, certification and CPD"] },
+  { t: "Complementary CPD provision", d: "Pair your own CPD offering with the Academy's annual library for legal support professionals, so your community has a structured route through the year.", fit: "CPD organisations, professional bodies" },
+  { t: "Educational content collaborations", d: "Work with us on scenarios, resources or units in areas where your organisation has particular expertise, reviewed to the Academy's editorial standard.", fit: "Professional bodies, specialist organisations" },
+  { t: "Legal technology partnerships", d: "Explore how legal assistants learn to use the systems firms rely on, from practice management to document automation. We discuss each proposal on its merits.", fit: "Legal technology companies" },
+];
+---
+<section class="ps-models" id="models" aria-labelledby="ps-models-h" data-reveal>
+  <div class="wrap ps-models-grid">
+    <div class="ps-models-head">
+      <p class="eyebrow">Partnership models</p>
+      <h2 id="ps-models-h">Seven ways to work together.</h2>
+      <p>Each partnership is shaped around your organisation, your audience and what you already offer. Most combine two or three of these models.</p>
+      <p class="ps-terms"><strong>Terms are agreed individually.</strong> Revenue shares, member pricing and group licence fees are negotiated with each organisation; we do not publish a standard institutional rate.</p>
+      <a class="btn" href="#enquire"><span class="arrow">Discuss a partnership</span></a>
+    </div>
+    <ol class="ps-ledger">
+      {models.map((m, i) => (
+        <li style={`--i:${i}`}>
+          <span class="n">{String(i + 1).padStart(2, "0")}</span>
+          <div>
+            <h3>{m.t}</h3>
+            <p>{m.d}</p>
+            {m.list && <ul class="ps-ledger-sub">{m.list.map((x) => <li>{x}</li>)}</ul>}
+            <p class="fit"><span>Often suits</span>{m.fit}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+  <div class="wrap">
+    <p class="ps-fine">For recruitment organisations: any educational purchase a candidate makes through a partnership is optional and entirely independent of any work-finding service. Enrolment is never a condition of being put forward for a role.</p>
+  </div>
+</section>

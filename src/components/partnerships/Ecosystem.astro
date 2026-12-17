@@ -1,0 +1,77 @@
+---
+/** §15 Partnership ecosystem: organisation types connecting to the Academy's learning infrastructure. */
+const orgs = [
+  "CPD organisations", "Professional bodies", "Education marketplaces", "Recruitment organisations",
+  "Legal careers publications", "Universities and colleges", "Professional communities", "Legal technology companies",
+];
+const caps = [
+  "Onboarding", "Interactive delivery", "Assessments", "Progress tracking", "Certification",
+  "Credential verification", "Payment processing", "CPD", "Learner support resources",
+];
+const H = 640, hubX = 600, hubY = H / 2;
+const ly = (i: number, n: number) => 40 + (i * (H - 80)) / (n - 1);
+const left = orgs.map((t, i) => ({ t, y: ly(i, orgs.length) }));
+const right = caps.map((t, i) => ({ t, y: ly(i, caps.length) }));
+const pathL = (y: number) => `M300 ${y} C 420 ${y}, 430 ${hubY}, ${hubX - 118} ${hubY}`;
+const pathR = (y: number) => `M${hubX + 118} ${hubY} C 770 ${hubY}, 780 ${y}, 900 ${y}`;
+---
+<section class="ps-story ps-dark ps-eco" aria-labelledby="ps-eco-h" data-reveal>
+  <div class="wrap">
+    <div class="ps-sh ps-sh-center">
+      <p class="ps-eyebrow">The partnership ecosystem</p>
+      <h2 id="ps-eco-h">Your audience. <span class="ps-gold">Our learning infrastructure.</span></h2>
+      <p class="ps-sh-p">Partners bring a professional community. The Academy runs everything a serious learning programme needs, so you can extend your offering without building, staffing or maintaining a learning platform.</p>
+    </div>
+
+    <div class="ps-eco-vis" data-eco>
+      <svg viewBox={`0 0 1200 ${H}`} class="ps-eco-svg" aria-hidden="true">
+        <defs>
+          <radialGradient id="eco-hub" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#2a4a3d" /><stop offset="1" stop-color="#14261f" /></radialGradient>
+        </defs>
+        {left.map((n, i) => <path class="eco-line" d={pathL(n.y)} style={`--i:${i}`} />)}
+        {right.map((n, i) => <path class="eco-line" d={pathR(n.y)} style={`--i:${i}`} />)}
+        {left.map((n, i) => <path class="eco-flow" d={pathL(n.y)} style={`--i:${i}`} />)}
+        {right.map((n, i) => <path class="eco-flow eco-flow-r" d={pathR(n.y)} style={`--i:${i}`} />)}
+        {left.map((n, i) => (
+          <g class="eco-node eco-l" style={`--i:${i}`}>
+            <rect x="40" y={n.y - 22} width="260" height="44" rx="3" />
+            <circle cx="300" cy={n.y} r="4" />
+            <text x="58" y={n.y + 6}>{n.t}</text>
+          </g>
+        ))}
+        {right.map((n, i) => (
+          <g class="eco-node eco-r" style={`--i:${i}`}>
+            <rect x="900" y={n.y - 22} width="260" height="44" rx="3" />
+            <circle cx="900" cy={n.y} r="4" />
+            <text x="922" y={n.y + 6}>{n.t}</text>
+          </g>
+        ))}
+        <g class="eco-hub">
+          <circle cx={hubX} cy={hubY} r="150" class="eco-halo" />
+          <circle cx={hubX} cy={hubY} r="118" fill="url(#eco-hub)" class="eco-hub-c" />
+          <circle cx={hubX} cy={hubY} r="104" class="eco-hub-r" />
+          <g transform={`translate(${hubX} ${hubY - 34}) scale(1.25)`} class="eco-arch">
+            <path d="M-13 12 V-2 A13 13 0 0 1 13 -2 V12 M-7.5 12 V-1 A7.5 7.5 0 0 1 7.5 -1 V12 M-17 12 H17 M-15 16 H15" />
+          </g>
+          <text x={hubX} y={hubY + 22} class="eco-hub-t">Academy of</text>
+          <text x={hubX} y={hubY + 44} class="eco-hub-t">Legal Assistants</text>
+        </g>
+        <text x="170" y="14" class="eco-col">Partners</text>
+        <text x="1030" y="14" class="eco-col">The Academy provides</text>
+      </svg>
+
+      <div class="ps-eco-lists">
+        <div>
+          <h3 class="ps-k">Partner organisations</h3>
+          <ul>{orgs.map((o) => <li>{o}</li>)}</ul>
+        </div>
+        <div class="ps-eco-hub-m" aria-hidden="true"><span>Academy of Legal Assistants</span></div>
+        <div>
+          <h3 class="ps-k">The Academy provides</h3>
+          <ul>{caps.map((c) => <li>{c}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+    <p class="ps-fine ps-fine-dark ps-center">The organisation types above describe who the programme is designed to work with. They are not existing partners.</p>
+  </div>
+</section>

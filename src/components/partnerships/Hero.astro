@@ -1,0 +1,129 @@
+---
+/**
+ * Hero: editorial headline over an animated composition of real interface pieces that plays the
+ * learner journey in sequence. The workspace data comes from the simulation "Who's asking?"; the
+ * badge is the real achievement art. Without JavaScript, or with reduced motion, the composition
+ * is shown in its finished state. The animation pauses off-screen and has a pause control.
+ */
+import Badge from "~/components/engage/Badge.astro";
+import { ACHIEVEMENTS, firmById, simulationById } from "~/lib/content";
+
+const sim = await simulationById("sim-pc-m04-who-is-asking");
+const firm = sim ? firmById(sim.firm) : null;
+const person = (id: string) => firm?.people.find((p) => p.id === id);
+const vars = Object.fromEntries(Object.entries(sim?.variables ?? {}).map(([k, v]) => [k, v[0]]));
+const fill = (s: string) => String(s ?? "").replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
+const fromName = (f: string) => person(f)?.name ?? fill(f).replace(/\s*<.*$/, "");
+const emails = (sim?.workspace.emails ?? []) as { id: string; from: string; subject: string; received: string; body: string }[];
+const assignment = emails.find((e) => e.from === "p-oconnell");
+const others = emails.filter((e) => e !== assignment).slice(0, 3);
+const doc = (sim?.workspace.documents ?? []).find((d: { id: string }) => d.id === "doc-4") as { title: string; folder: string; body: string } | undefined;
+const docLines = (doc?.body ?? "").split(/\n\n+/).map((p) => p.replace(/\*\*/g, ""));
+const key = docLines.find((p) => p.startsWith("Contact instructions")) ?? "";
+const keyParts = key.split(/(?<=SOC\.)\s/);
+const ach = ACHIEVEMENTS.find((a) => a.id === "confidentiality-awareness");
+const short = (s: string) => fromName(s).split(" ")[0];
+---
+<section class="ps-hero" aria-labelledby="ps-hero-h">
+  <div class="ps-hero-glow" aria-hidden="true"></div>
+  <div class="wrap ps-hero-copy">
+    <p class="ps-eyebrow">Institutional &amp; commercial partnerships</p>
+    <h1 id="ps-hero-h">A new standard in <em>professional legal education.</em></h1>
+    <div class="ps-hero-sub">
+      <p class="ps-lede">Give your professional community access to an immersive learning experience, built around the realities of modern legal practice.</p>
+      <div class="btn-row ps-hero-ctas">
+        <a class="btn btn-gold btn-lg" href="#models"><span class="arrow">Explore partnership opportunities</span></a>
+        <a class="btn btn-outline btn-lg" href="/first-day">Experience the platform</a>
+      </div>
+    </div>
+  </div>
+
+  {sim && firm && assignment && (
+    <div class="wrap ps-hero-stage-wrap">
+      <figure class="ps-stage-fig">
+        <div class="hs" data-hs aria-hidden="true">
+          <!-- 1 · Virtual firm inbox -->
+          <div class="hs-win hs-inbox">
+            <div class="hs-bar"><span class="hs-dots"><i></i><i></i><i></i></span><span class="hs-firm">{firm.name}</span><span class="hs-clock">Mon 08:02</span></div>
+            <div class="hs-inbox-grid">
+              <div class="hs-nav">
+                <span class="on">Inbox <b data-hs-count>{emails.length}</b></span>
+                <span>Diary</span>
+                <span>Documents</span>
+                <span>Matters</span>
+                <span>Team chat</span>
+              </div>
+              <ul class="hs-list">
+                <li class="hs-mail hs-new">
+                  <span class="hs-from">{fromName(assignment.from)}<span class="hs-tag">New assignment</span></span>
+                  <span class="hs-subj">{fill(assignment.subject)}</span>
+                  <span class="hs-snip">Thanks for covering. I'm at the County Court until about 1pm and my phone will be off…</span>
+                </li>
+                {others.map((e) => (
+                  <li class="hs-mail">
+                    <span class="hs-from">{fromName(e.from)}</span>
+                    <span class="hs-subj">{fill(e.subject)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <!-- 2 · Document reviewed -->
+          <div class="hs-win hs-doc">
+            <div class="hs-doc-head"><span class="hs-k">Document · {doc?.folder.split(" / ")[0]}</span><strong>{doc?.title}</strong></div>
+            <div class="hs-doc-body">
+              {docLines.filter((p) => p !== key).slice(0, 2).map((p) => <p>{p.length > 96 ? p.slice(0, 94).replace(/\s+\S*$/, "") + "…" : p}</p>)}
+              <p><span>{keyParts[0]} </span><mark class="hs-mark">{keyParts[1] ?? ""}</mark></p>
+            </div>
+          </div>
+
+          <!-- 3–5 · Judgement, decision, feedback -->
+          <div class="hs-win hs-q">
+            <div class="hs-q-head"><span class="hs-k">Professional judgement</span><span class="hs-call"><i></i>Incoming call · 10:14</span></div>
+            <p class="hs-q-stem">Simon Pennington, a beneficiary, asks what the house is worth and when he will be paid. How do you respond?</p>
+            <ol class="hs-opts">
+              <li>Give him the probate valuation you can see on the file.</li>
+              <li class="hs-pick">Take a message for {short("p-oconnell")}. Say nothing about the estate.</li>
+              <li>Transfer him to the executors' direct line.</li>
+            </ol>
+            <div class="hs-fb"><span class="hs-tick">✓</span><span><strong>Well judged.</strong> It follows the supervising solicitor's instruction and the matter summary: Simon is a beneficiary, not the client.</span></div>
+          </div>
+
+          <!-- 6 · Competency rises -->
+          <div class="hs-win hs-comp">
+            <span class="hs-k">Competency profile</span>
+            <div class="hs-bars">
+              <div><span>Conduct &amp; confidentiality</span><b class="hs-v" data-from="61" data-to="72">72%</b><i style="--a:61%;--b:72%"></i></div>
+              <div><span>Professional judgement</span><b class="hs-v" data-from="54" data-to="63">63%</b><i style="--a:54%;--b:63%"></i></div>
+              <div><span>Client communication</span><b>58%</b><i style="--a:58%;--b:58%"></i></div>
+            </div>
+          </div>
+
+          <!-- 7 · Achievement -->
+          {ach && (
+            <div class="hs-win hs-ach">
+              <span class="hs-ach-art"><Badge category={ach.category} tier={ach.tier} icon={ach.icon} size={54} /></span>
+              <span><span class="hs-k">Achievement unlocked</span><strong>{ach.title}</strong></span>
+            </div>
+          )}
+
+          <!-- 8 · Towards the credential -->
+          <div class="hs-win hs-cred">
+            <img src="/brand/badge-certified.svg" alt="" width="64" height="64" loading="eager" />
+            <div>
+              <span class="hs-k">ALA Certified Legal Assistant</span>
+              <div class="hs-cred-bar"><i></i></div>
+              <span class="hs-cred-l"><b class="hs-v" data-from="64" data-to="67">67%</b> of the programme complete</span>
+            </div>
+          </div>
+                  </div>
+        <figcaption class="ps-stage-cap">
+          <span>Illustration of a learner's morning, built from the workspace of the simulation “{sim.title}” at {firm.name}, a fictional firm. Values are illustrative.</span>
+          <button type="button" class="ps-pause" data-hs-pause aria-pressed="false" hidden>Pause animation</button>
+        </figcaption>
+      </figure>
+      <p class="sr-only">The animation shows a new assignment arriving in a virtual law firm's inbox, a matter summary being reviewed, a professional judgement question about a beneficiary's phone call, the learner's decision and feedback, a competency score rising, an achievement being unlocked and progress towards the ALA Certified Legal Assistant credential.</p>
+    </div>
+  )}
+</section>

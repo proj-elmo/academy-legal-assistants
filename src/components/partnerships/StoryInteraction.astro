@@ -1,0 +1,108 @@
+---
+/**
+ * Story B: learning through interaction. Three working demonstrations from free preview content:
+ * a real lesson diagram (explorable), a sequencing activity and the free lesson's letter check.
+ * Sequencing and the letter check are marked on the server (POST /api/partners/demo): the page
+ * holds the items in a shuffled order and never the model order or the errors.
+ */
+import Diagram from "~/components/learn/diagrams/Diagram.astro";
+import Emblem from "~/components/Emblem.astro";
+import { demoDiagram, publicDocument, publicSequence } from "./demo.server";
+import { LESSON } from "~/lib/server/free-lesson";
+import type { PlatformStats } from "~/lib/server/platform-stats";
+interface Props { stats: PlatformStats }
+const { stats } = Astro.props;
+
+const dg = await demoDiagram();
+const seq = await publicSequence();
+const doc = publicDocument();
+const KIND: Record<string, string> = {
+  match: "Matching", sequence: "Sequencing", prioritise: "Prioritising", classify: "Classifying", "spot-error": "Spotting errors",
+  compare: "Comparing drafts", "fill-blank": "Completing text", branching: "Branching scenarios", "email-compose": "Composing emails", "decision-tree": "Decision trees",
+};
+const kinds = stats.activityKinds.slice(0, 8);
+const max = Math.max(1, ...kinds.map((k) => k.count));
+---
+<section class="ps-story ps-interact" aria-labelledby="ps-b-h" data-reveal>
+  <div class="wrap">
+    <div class="ps-sh">
+      <p class="eyebrow">B · Learning through interaction</p>
+      <h2 id="ps-b-h">Every few minutes, <span class="ps-gold-ink">the learner does something.</span></h2>
+      <p class="ps-sh-p">Branching scenarios, explorable diagrams, document checks, ordering and classifying, judgement questions with immediate, explained feedback. Try three of them here; they are marked exactly as they are in the course.</p>
+    </div>
+    <div class="ps-int-grid">
+      <aside class="ps-int-kinds" aria-labelledby="ps-kinds-h">
+        <h3 id="ps-kinds-h" class="ps-k">Interactive activities in lessons</h3>
+        <p class="ps-int-total"><span class="ps-num" data-count={stats.activities}>{stats.activities.toLocaleString("en-GB")}</span> activities, and {stats.diagrams} diagrams</p>
+        <ul>
+          {kinds.map((k) => (
+            <li><span>{KIND[k.kind] ?? k.kind}</span><b>{k.count}</b><i style={`--w:${Math.round((k.count / max) * 100)}%`}></i></li>
+          ))}
+        </ul>
+        <p class="small muted">Counted from the published lessons. Simulations, daily challenges and assessments are additional.</p>
+      </aside>
+
+      <div class="ps-player" data-tabs-root>
+        <div class="ps-player-bar">
+          <span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="ps-tabs" role="tablist" aria-label="Interactive demonstrations">
+            {dg && <button type="button" role="tab" id="pt-dg" aria-controls="pp-dg" aria-selected="true">Interactive diagram</button>}
+            {seq && <button type="button" role="tab" id="pt-seq" aria-controls="pp-seq" aria-selected="false" tabindex="-1">Sequencing</button>}
+            <button type="button" role="tab" id="pt-doc" aria-controls="pp-doc" aria-selected="false" tabindex="-1">Document check</button>
+          </div>
+        </div>
+
+        {dg && (
+          <div class="ps-panel" role="tabpanel" id="pp-dg" aria-labelledby="pt-dg" tabindex="0">
+            <p class="ps-panel-src">From the free preview lesson “{dg.lesson.title}”. Select each stage.</p>
+            <Diagram block={dg.block} />
+          </div>
+        )}
+
+        {seq && (
+          <div class="ps-panel" role="tabpanel" id="pp-seq" aria-labelledby="pt-seq" tabindex="0" hidden data-seq>
+            <p class="ps-panel-src">{seq.source}</p>
+            <h4 class="ps-panel-h" id="seq-h">{seq.title}</h4>
+            <p class="ps-panel-p">{seq.instructions}</p>
+            <ol class="ps-seq" aria-labelledby="seq-h" data-seq-list>
+              {seq.items.map((it) => (
+                <li data-id={it.id}>
+                  <span class="ps-seq-n" aria-hidden="true"></span>
+                  <span class="ps-seq-t">{it.text}</span>
+                  <span class="ps-seq-btns">
+                    <button type="button" class="ps-icon-btn" data-move="-1"><span aria-hidden="true">↑</span><span class="sr-only">Move up: {it.text}</span></button>
+                    <button type="button" class="ps-icon-btn" data-move="1"><span aria-hidden="true">↓</span><span class="sr-only">Move down: {it.text}</span></button>
+                  </span>
+                </li>
+              ))}
+            </ol>
+            <div class="ps-panel-act">
+              <button type="button" class="btn btn-sm" data-seq-check>Check my order</button>
+              <button type="button" class="btn btn-outline btn-sm" data-seq-reset hidden>Try again</button>
+            </div>
+            <div class="ps-result" data-seq-result aria-live="polite" hidden></div>
+          </div>
+        )}
+
+        <div class="ps-panel" role="tabpanel" id="pp-doc" aria-labelledby="pt-doc" tabindex="0" hidden data-doc>
+          <p class="ps-panel-src">From the free lesson “{LESSON.title}”. Laura Fenn has drafted a letter to her client. Compare it with the matter summary and select every passage with an error. There are about {doc.errorCount}.</p>
+          <div class="ps-doc">
+            <article class="ps-letter" aria-label="Draft letter to check">
+              <div class="ps-letter-head"><Emblem size={24} /><span><strong>{LESSON.firm.name}</strong><small>Solicitors · {LESSON.firm.city}</small></span><span class="ps-draft">Draft</span></div>
+              {doc.blocks.map((b) => (
+                <p class={`ps-blk ps-blk-${b.block}`}>{b.segs.map((s) => <button type="button" class="ps-seg" data-seg={s.id} aria-pressed="false">{s.text}</button>)}</p>
+              ))}
+            </article>
+            <aside class="ps-sheet">
+              <p class="ps-k">Matter summary</p>
+              <dl>{doc.sheet.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+              <p class="ps-doc-count"><span data-doc-count>0</span> passages selected</p>
+              <button type="button" class="btn btn-sm" data-doc-check disabled>Send corrections</button>
+            </aside>
+          </div>
+          <div class="ps-result" data-doc-result aria-live="polite" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

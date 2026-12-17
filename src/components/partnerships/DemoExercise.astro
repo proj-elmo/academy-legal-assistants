@@ -1,0 +1,92 @@
+---
+/**
+ * §14 Embedded learning demonstration: three linked moments from the free lesson "Your First Day
+ * at a Law Firm". Options reach the browser without any indication of correctness; each choice is
+ * marked by POST /api/partners/demo, which returns the explanation and credit.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { publicDemo } from "./demo.server";
+const d = publicDemo();
+const comps = d.steps.map((s) => s.competency);
+---
+<section class="ps-demo" id="try" aria-labelledby="ps-demo-h" data-reveal>
+  <div class="wrap">
+    <div class="ps-sh ps-sh-center">
+      <p class="eyebrow">Try it now · about three minutes</p>
+      <h2 id="ps-demo-h">Spend part of a day at <span class="ps-gold-ink">{d.firm.name}.</span></h2>
+      <p class="ps-sh-p">Three linked moments from the Academy's free lesson. Read the situation, decide what you would do and see how it is marked. Your answers are marked on our server and are not stored.</p>
+    </div>
+
+    <div class="ps-ex" data-demo>
+      <div class="ps-ex-main">
+        <div class="ps-ex-bar">
+          <span class="ps-ex-firm"><Emblem size={22} light /><span><strong>{d.firm.short}</strong><small>Practice support · Day 1</small></span></span>
+          <ol class="ps-ex-steps" aria-label="Exercise progress">
+            {d.steps.map((s, i) => <li data-step-dot={s.id} class={i === 0 ? "is-now" : ""}><span>{i + 1}</span><span class="t">{s.clock}</span></li>)}
+          </ol>
+        </div>
+
+        {d.steps.map((s, i) => (
+          <div class="ps-ex-step" data-step={s.id} hidden={i > 0} aria-labelledby={`ex-q-${s.id}`}>
+            <p class="ps-ex-ctx"><span class="ps-ex-clock">{s.clock}</span>{s.context}</p>
+            {"mail" in s && s.mail ? (
+              <article class="ps-ex-mail">
+                <header>
+                  <p class="ps-ex-subj">{s.mail.subject}</p>
+                  <p class="ps-ex-from"><strong>{s.mail.from}</strong> &lt;{s.mail.fromAddress}&gt;<span>Today {s.mail.time}</span></p>
+                </header>
+                {s.mail.body.map((p) => <p>{p}</p>)}
+              </article>
+            ) : (
+              <div class={`ps-ex-call${s.speaker === "Narrator" ? " is-narr" : ""}`}>
+                {s.speaker !== "Narrator" && <p class="ps-ex-call-h"><span class="ps-live"><i></i>Live call</span>Incoming via reception</p>}
+                {"lines" in s && s.lines?.map((l) => <p class={s.speaker === "Narrator" ? "narr" : "line"}>{s.speaker !== "Narrator" && <span class="who">Caller</span>}{l}</p>)}
+              </div>
+            )}
+            <h3 class="ps-ex-q" id={`ex-q-${s.id}`} tabindex="-1">{s.question}</h3>
+            <div class={`ps-ex-opts${"mail" in s ? " is-grid" : ""}`} role="group" aria-labelledby={`ex-q-${s.id}`}>
+              {s.options.map((o) => (
+                <button type="button" class="ps-ex-opt" data-choice={o.id}>
+                  <span class="t">{o.text}</span>{"hint" in o && o.hint && <small>{o.hint}</small>}
+                </button>
+              ))}
+            </div>
+            <div class="ps-ex-fb" data-fb aria-live="polite" hidden></div>
+            <div class="ps-ex-next" hidden data-next-wrap>
+              {i < d.steps.length - 1
+                ? <button type="button" class="btn" data-next><span class="arrow">Continue to {d.steps[i + 1].clock}</span></button>
+                : <button type="button" class="btn btn-gold" data-finish><span class="arrow">See your result</span></button>}
+            </div>
+          </div>
+        ))}
+
+        <div class="ps-ex-done" data-done hidden tabindex="-1">
+          <p class="ps-k">Demonstration complete</p>
+          <p class="ps-ex-done-h">You scored <span data-total>0</span>%.</p>
+          <p>The full free lesson takes about twelve minutes: a floor plan of the firm, a six-message inbox, a letter to check, the whole phone call and a knowledge check, ending in a personal competency report.</p>
+          <div class="btn-row"><a class="btn btn-gold" href="/first-day"><span class="arrow">Take the full free lesson</span></a><button type="button" class="btn btn-ghost" data-restart>Start again</button></div>
+        </div>
+        <noscript><p class="notice notice-warn">This exercise needs JavaScript. You can take the full lesson at <a href="/first-day">/first-day</a>.</p></noscript>
+      </div>
+
+      <aside class="ps-ex-side" aria-labelledby="ps-ci-h">
+        <h3 class="ps-k" id="ps-ci-h">Competency indicator</h3>
+        <div class="ps-ex-ring">
+          <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" /><circle class="val" cx="60" cy="60" r="50" data-ring /></svg>
+          <span class="ps-ex-ring-v"><b data-overall>–</b><small>overall</small></span>
+        </div>
+        <ul class="ps-ex-comps" data-comps>
+          {comps.map((c, i) => (
+            <li data-comp={d.steps[i].id}>
+              <span class="l">{c.label}</span>
+              <span class="b"><i></i></span>
+              <span class="v" data-v>Not yet assessed</span>
+            </li>
+          ))}
+        </ul>
+        <p class="small ps-ex-note">In the full programme every response feeds a learner's competency profile, revision schedule and recommendations.</p>
+        <p class="sr-only" aria-live="polite" data-live></p>
+      </aside>
+    </div>
+  </div>
+</section>

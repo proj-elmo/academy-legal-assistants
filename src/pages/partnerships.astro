@@ -1,0 +1,70 @@
+---
+import Base from "~/layouts/Base.astro";
+import Hero from "~/components/partnerships/Hero.astro";
+import Scale from "~/components/partnerships/Scale.astro";
+import StoryFirm from "~/components/partnerships/StoryFirm.astro";
+import StoryInteraction from "~/components/partnerships/StoryInteraction.astro";
+import StoryProgress from "~/components/partnerships/StoryProgress.astro";
+import StoryCredential from "~/components/partnerships/StoryCredential.astro";
+import StoryCpd from "~/components/partnerships/StoryCpd.astro";
+import DemoExercise from "~/components/partnerships/DemoExercise.astro";
+import Ecosystem from "~/components/partnerships/Ecosystem.astro";
+import Models from "~/components/partnerships/Models.astro";
+import Showcase from "~/components/partnerships/Showcase.astro";
+import Benefits from "~/components/partnerships/Benefits.astro";
+import Faq from "~/components/partnerships/Faq.astro";
+import Enquiry from "~/components/partnerships/Enquiry.astro";
+import "~/styles/learn.css";
+import "~/styles/free.css";
+import "~/styles/pro.css";
+import "~/styles/cpd.css";
+import "~/styles/partnerships.css";
+import { platformStats } from "~/lib/server/platform-stats";
+import { FAQS } from "~/components/partnerships/faq";
+
+const stats = await platformStats();
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const title = "Legal education partnerships for organisations";
+const description = "Institutional and commercial partnerships with the Academy of Legal Assistants: legal training for organisations, legal CPD partnerships, group enrolments and co-branded professional education for legal support professionals.";
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: "Partnerships · Academy of Legal Assistants",
+    url: site + "/partnerships",
+    description,
+    inLanguage: "en-GB",
+    about: ["Legal education partnerships", "Legal CPD partnerships", "Professional education partnerships", "Legal training for organisations"],
+    publisher: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} bodyClass="ps-body">
+  <Hero />
+  <Scale stats={stats} />
+  <div class="ps-chapter" id="platform">
+    <StoryFirm stats={stats} />
+    <StoryInteraction stats={stats} />
+    <StoryProgress stats={stats} />
+    <StoryCredential />
+    <StoryCpd />
+  </div>
+  <DemoExercise />
+  <Ecosystem />
+  <Models />
+  <Showcase stats={stats} />
+  <Benefits stats={stats} />
+  <Faq />
+  <Enquiry />
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/partnerships/demo";
+    import "~/scripts/partnerships/interactions";
+    import "~/scripts/partnerships/enquiry";
+  </script>
+</Base>

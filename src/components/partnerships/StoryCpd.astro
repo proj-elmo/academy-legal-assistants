@@ -1,0 +1,76 @@
+---
+/**
+ * Story E: professional development beyond certification. The CPD dashboard's status ring and
+ * facts (demonstration values), the annual requirement from settings, and the real library:
+ * every unit title is read from the CPD catalogue and only written units are listed.
+ */
+import { CPD_CATALOGUE, cpdIndex } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+
+const s = await getSettings();
+const req = s.cpd.unitsRequired;
+const units = await cpdIndex();
+const cats = CPD_CATALOGUE.categories.map((c) => ({ ...c, units: units.filter((u) => u.category === c.id) })).filter((c) => c.units.length);
+const done = Math.min(req, Math.max(1, req - 1));
+const R = 60, C = 2 * Math.PI * R;
+const sample = cats.slice(0, 4).map((c) => c.units[0]).filter(Boolean);
+const totalMin = units.reduce((a, u) => a + (u.estimatedMinutes || 0), 0);
+---
+<section class="ps-story ps-cpd" aria-labelledby="ps-e-h" data-reveal>
+  <div class="wrap">
+    <div class="ps-sh ps-sh-row">
+      <div>
+        <p class="eyebrow">E · Professional development beyond certification</p>
+        <h2 id="ps-e-h">Not a one-off course. <span class="ps-gold-ink">A professional relationship.</span></h2>
+      </div>
+      <p class="ps-sh-p">After certification, members keep their Active ALA Certified status by completing {req} CPD units in each annual period. Each unit is a short lesson with a marked assessment, recorded automatically in a downloadable CPD record.</p>
+    </div>
+
+    <div class="ps-cpd-grid">
+      <div class="ps-cpd-dash">
+        <div class="ps-cpd-hero">
+          <svg class="cpd-ring" viewBox="0 0 148 148" role="img" aria-label={`Demonstration: ${done} of ${req} CPD units passed this period`}>
+            <defs><linearGradient id="cpd-gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9bd73" /><stop offset="1" stop-color="#9a7a2e" /></linearGradient></defs>
+            <circle class="track" cx="74" cy="74" r={R} />
+            <circle class="val" cx="74" cy="74" r={R} stroke-dasharray={C} stroke-dashoffset={C * (1 - done / req)} data-cpd-ring />
+            {Array.from({ length: req }, (_, i) => {
+              const a = -Math.PI / 2 + (i * 2 * Math.PI) / req;
+              return <line class="tick" x1={74 + (R - 6) * Math.cos(a)} y1={74 + (R - 6) * Math.sin(a)} x2={74 + (R + 6) * Math.cos(a)} y2={74 + (R + 6) * Math.sin(a)} />;
+            })}
+            <text class="n" x="74" y="68">{done}</text>
+            <text class="of" x="74" y="98">of {req} units</text>
+          </svg>
+          <div>
+            <span class="cpd-state cpd-state-active">Active</span>
+            <p class="ps-cpd-h">Active ALA Certified</p>
+            <ol class="cpd-steps" style={`--n:${req}`} aria-hidden="true">{Array.from({ length: req }, (_, i) => <li class={i < done ? "is-done" : ""}></li>)}</ol>
+            <p class="ps-cpd-sub">{req - done} more unit{req - done === 1 ? "" : "s"} to renew for another year</p>
+          </div>
+        </div>
+        <table class="ps-cpd-rec">
+          <caption>CPD record</caption>
+          <thead><tr><th scope="col">Unit</th><th scope="col">Category</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            {sample.slice(0, done).map((u, i) => (
+              <tr><td>{u.title}</td><td>{cats.find((c) => c.id === u.category)?.label}</td><td><span class="tag tag-ok">Passed {[88, 100, 75, 94][i]}%</span></td></tr>
+            ))}
+          </tbody>
+        </table>
+        <p class="ps-demo-tag ps-demo-dark">Demonstration data</p>
+      </div>
+
+      <div class="ps-shelf" aria-labelledby="ps-shelf-h">
+        <h3 id="ps-shelf-h" class="ps-k">The CPD library today · {units.length} units · about {Math.round(totalMin / 60)} hours</h3>
+        <div class="ps-shelf-cols">
+          {cats.map((c) => (
+            <section class="ps-shelf-cat">
+              <h4>{c.label}<span>{c.units.length}</span></h4>
+              <ul>{c.units.slice(0, 4).map((u) => <li>{u.title}</li>)}{c.units.length > 4 && <li class="more">and {c.units.length - 4} more</li>}</ul>
+            </section>
+          ))}
+        </div>
+      </div>
+    </div>
+    <p class="ps-fine">The Academy's CPD programme is an internal professional development standard. It is not externally accredited.</p>
+  </div>
+</section>

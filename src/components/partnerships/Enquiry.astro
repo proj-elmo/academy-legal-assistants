@@ -1,0 +1,66 @@
+---
+/** §19 Enquiry: no account needed. Posts to /api/partners/enquiry (JSON from the script, or a plain form post). */
+import Turnstile from "~/components/Turnstile.astro";
+import { ORG_TYPES } from "~/lib/server/partners";
+import { AUDIENCE_SIZES, COVERAGE, PARTNERSHIP_MODELS } from "./options";
+const sent = Astro.url.searchParams.get("sent") === "1";
+---
+<section class="ps-enq" id="enquire" aria-labelledby="ps-enq-h">
+  <div class="ps-enq-top">
+    <div class="ps-hero-glow" aria-hidden="true"></div>
+    <div class="wrap ps-enq-head">
+      <p class="ps-eyebrow">Partnership enquiries</p>
+      <h2 id="ps-enq-h">Let's build the next generation of <span class="ps-gold">legal support professionals.</span></h2>
+      <p class="ps-lede">Tell us about your organisation and your audience. We will reply personally to discuss which partnership models fit, what your learners would experience and how we would work together.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold btn-lg" href="#enq-form"><span class="arrow">Discuss a partnership</span></a>
+        <a class="btn btn-outline btn-lg" href="/first-day">Experience the Academy</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap ps-enq-body">
+    <div class="ps-enq-aside">
+      <h3>What happens next</h3>
+      <ol class="ps-enq-steps">
+        <li><strong>We read your enquiry</strong><span>A member of the team reviews it and replies by email.</span></li>
+        <li><strong>A conversation</strong><span>We discuss your audience, your goals and the models that suit them.</span></li>
+        <li><strong>A walkthrough</strong><span>We show your team the learner experience, the partner dashboard and the reporting.</span></li>
+        <li><strong>Agreed terms</strong><span>We agree terms in writing before anything goes live.</span></li>
+      </ol>
+      <p class="small muted">No account is needed to enquire. We use your details only to respond to this enquiry; see the <a href="/privacy">privacy notice</a>.</p>
+    </div>
+
+    <div class="ps-enq-card form-card" id="enq-form">
+      <div class="ps-enq-ok" data-enq-ok hidden={!sent} tabindex="-1" role="status" data-testid="enquiry-success">
+        <p class="ps-k">Enquiry received</p>
+        <p class="ps-enq-ok-h">Thank you. We have your enquiry.</p>
+        <p>We have sent a confirmation to your email address, and a member of the team will be in touch to arrange a conversation.</p>
+        <a class="btn btn-outline" href="/first-day">Try the free lesson meanwhile</a>
+      </div>
+      <form method="post" action="/api/partners/enquiry" novalidate data-enq hidden={sent}>
+        <div class="notice notice-bad" role="alert" data-enq-error tabindex="-1" hidden></div>
+        <div class="ps-form-2">
+          <div class="field"><label for="pe-org">Organisation name</label><input id="pe-org" name="org" type="text" autocomplete="organization" required maxlength="160" /><p class="ps-err" id="pe-org-e" data-err="org" hidden></p></div>
+          <div class="field"><label for="pe-web">Website <span class="muted ps-opt">(optional)</span></label><input id="pe-web" name="website" type="text" inputmode="url" autocomplete="url" maxlength="300" placeholder="example.org" /><p class="ps-err" id="pe-web-e" data-err="website" hidden></p></div>
+          <div class="field"><label for="pe-name">Your name</label><input id="pe-name" name="name" type="text" autocomplete="name" required maxlength="120" /><p class="ps-err" id="pe-name-e" data-err="name" hidden></p></div>
+          <div class="field"><label for="pe-title">Job title <span class="muted ps-opt">(optional)</span></label><input id="pe-title" name="title" type="text" autocomplete="organization-title" maxlength="120" /></div>
+          <div class="field ps-span"><label for="pe-email">Professional email address</label><input id="pe-email" name="email" type="email" autocomplete="email" required maxlength="254" /><p class="hint">We reply to this address. It is never shared.</p><p class="ps-err" id="pe-email-e" data-err="email" hidden></p></div>
+          <div class="field"><label for="pe-type">Type of organisation</label><select id="pe-type" name="type" required><option value="">Choose…</option>{ORG_TYPES.map((t) => <option value={t.id}>{t.label}</option>)}</select><p class="ps-err" id="pe-type-e" data-err="type" hidden></p></div>
+          <div class="field"><label for="pe-size">Approximate audience size</label><select id="pe-size" name="size" required><option value="">Choose…</option>{AUDIENCE_SIZES.map((t) => <option value={t.id}>{t.label}</option>)}</select><p class="ps-err" id="pe-size-e" data-err="size" hidden></p></div>
+          <div class="field ps-span"><label for="pe-cov">Geographic coverage</label><select id="pe-cov" name="coverage" required><option value="">Choose…</option>{COVERAGE.map((t) => <option value={t.id}>{t.label}</option>)}</select><p class="ps-err" id="pe-cov-e" data-err="coverage" hidden></p></div>
+        </div>
+        <fieldset class="ps-models-fs" aria-describedby="pe-models-e">
+          <legend>Partnership models you are interested in</legend>
+          <div class="ps-checks">
+            {PARTNERSHIP_MODELS.map((m) => <label class="check"><input type="checkbox" name="models" value={m.id} /><span>{m.label}</span></label>)}
+          </div>
+          <p class="ps-err" id="pe-models-e" data-err="models" hidden></p>
+        </fieldset>
+        <div class="field"><label for="pe-msg">Anything else we should know <span class="muted ps-opt">(optional)</span></label><textarea id="pe-msg" name="message" rows="5" maxlength="4000"></textarea></div>
+        <div class="hp" aria-hidden="true"><label for="pe-fax">Fax</label><input id="pe-fax" name="fax" tabindex="-1" autocomplete="off" /></div>
+        <Turnstile />
+        <button class="btn btn-lg ps-submit" type="submit" data-enq-submit><span class="arrow">Send enquiry</span></button>
+      </form>
+    </div>
+  </div>
+</section>

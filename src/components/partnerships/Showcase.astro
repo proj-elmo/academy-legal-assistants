@@ -1,0 +1,159 @@
+---
+/**
+ * §17 Partner experience showcase: accessible tabs over four product previews. The organisation is
+ * a clearly labelled demonstration organisation and every figure is illustrative.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { qrSvg } from "~/lib/server/certification";
+import { appUrl } from "~/lib/server/env";
+import { MODULES } from "~/lib/content";
+import type { PlatformStats } from "~/lib/server/platform-stats";
+interface Props { stats: PlatformStats }
+const { stats } = Astro.props;
+
+const ORG = "Example Legal Network";
+const slug = "example-legal-network";
+const host = appUrl("/").replace(/^https?:\/\//, "").replace(/\/$/, "");
+const campaign = appUrl(`/partners/${slug}?c=spring-newsletter`);
+const qr = qrSvg(campaign, 96);
+// Illustrative weekly enrolments for a single campaign period (one series, one axis).
+const weekly = [3, 5, 4, 8, 6, 9, 12, 10, 14, 11, 16, 18];
+const wMax = Math.max(...weekly);
+const stages = [
+  { l: "Foundations", v: 0.86 },
+  { l: "Core practice", v: 0.58 },
+  { l: "Practice areas", v: 0.31 },
+  { l: "Certification", v: 0.12 },
+];
+const pathway = MODULES.slice(0, 4).map((m) => `Module ${m.number}: ${m.title}`);
+const tabs = [
+  { id: "land", t: "Co-branded landing page", d: "Each partner has its own page at /partners/<name>: your organisation's name and introduction alongside the Academy, the free lesson as the first step and any member offer you have agreed. Attribution is automatic." },
+  { id: "dash", t: "Partner dashboard", d: "Visits, free lesson starts, enrolments and certifications from your links and campaigns, with commission reporting for revenue-sharing partners. Your team members get roles: owner, admin, marketer, analyst or group manager." },
+  { id: "group", t: "Group learning", d: "Invite a cohort, allocate licences or issue access codes, assign a pathway and follow aggregate progress, certification and CPD participation. Individual learner data is shown only where there is a lawful basis and, where required, the learner's consent." },
+  { id: "kit", t: "Campaign resources", d: "Co-branded graphics, newsletter copy, email templates, social posts, landing pages, tracked campaign links and QR codes, prepared so your team can launch without design work." },
+];
+---
+<section class="ps-show" aria-labelledby="ps-show-h" data-reveal>
+  <div class="wrap">
+    <div class="ps-sh ps-sh-row">
+      <div>
+        <p class="eyebrow">The partner experience</p>
+        <h2 id="ps-show-h">Everything your team needs, <span class="ps-gold-ink">in one place.</span></h2>
+      </div>
+      <p class="ps-sh-p">Partners work in the same platform their learners use. Below, a demonstration organisation, “{ORG}”, shows what that looks like.</p>
+    </div>
+
+    <div class="ps-show-grid" data-tabs-root>
+      <div class="ps-show-tabs" role="tablist" aria-label="Partner experience" aria-orientation="vertical">
+        {tabs.map((t, i) => (
+          <button type="button" role="tab" id={`st-${t.id}`} aria-controls={`sp-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? undefined : "-1"}>
+            <span class="n">{String(i + 1).padStart(2, "0")}</span><span class="t">{t.t}</span><span class="d">{t.d}</span>
+          </button>
+        ))}
+      </div>
+
+      <div class="ps-show-panels">
+        <!-- Landing page -->
+        <div class="ps-browser" role="tabpanel" id="sp-land" aria-labelledby="st-land" tabindex="0">
+          <div class="ps-url"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="u">{host}/partners/{slug}</span><span class="ps-demo-tag">Demonstration organisation</span></div>
+          <div class="sl">
+            <div class="sl-top"><span class="sl-org"><span class="sl-mark" aria-hidden="true">EL</span>{ORG} <small>(demonstration)</small></span><span class="sl-x" aria-hidden="true">×</span><span class="sl-ala"><Emblem size={22} />Academy of Legal Assistants</span></div>
+            <div class="sl-hero">
+              <div>
+                <p class="sl-k">For the {ORG} community</p>
+                <p class="sl-h">Professional education for legal support professionals.</p>
+                <p class="sl-p">Our partner, the Academy of Legal Assistants, offers our community an interactive programme leading to the ALA Certified Legal Assistant credential.</p>
+                <span class="sl-btns"><span class="sl-btn">Start with the free lesson</span><span class="sl-btn o">See the programme</span></span>
+              </div>
+              <div class="sl-offer"><span class="sl-k">Member benefit</span><p>Agreed member terms on enrolment</p><span class="sl-code">Applied automatically from this page</span></div>
+            </div>
+            <div class="sl-row"><span><b>{stats.modules}</b> modules</span><span><b>{stats.simulations}</b> simulations</span><span><b>{stats.cpdUnits}</b> CPD units</span><span>Free 12-minute lesson</span></div>
+          </div>
+        </div>
+
+        <!-- Dashboard -->
+        <div class="ps-browser" role="tabpanel" id="sp-dash" aria-labelledby="st-dash" tabindex="0" hidden>
+          <div class="ps-url"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="u">{host}/partner</span><span class="ps-demo-tag">Illustrative data</span></div>
+          <div class="sd">
+            <div class="sd-head"><strong>{ORG} <small>(demonstration)</small></strong><span>Last 12 weeks</span></div>
+            <div class="sd-kpis">
+              <div><span>Visits from your links</span><b>4,820</b></div>
+              <div><span>Free lesson starts</span><b>612</b></div>
+              <div><span>Enrolments</span><b>116</b></div>
+              <div><span>Certifications</span><b>23</b></div>
+            </div>
+            <figure class="sd-chart">
+              <figcaption>Enrolments per week</figcaption>
+              <div class="sd-bars" role="img" aria-label={`Illustrative enrolments per week: ${weekly.join(", ")}.`}>
+                {weekly.map((v, i) => <span style={`--h:${Math.round((v / wMax) * 100)}%`} title={`Week ${i + 1}: ${v} enrolments`}><i></i>{i === weekly.length - 1 && <b>{v}</b>}</span>)}
+              </div>
+              <div class="sd-axis" aria-hidden="true"><span>Week 1</span><span>Week 12</span></div>
+            </figure>
+            <table class="sd-table">
+              <thead><tr><th scope="col">Campaign</th><th scope="col">Visits</th><th scope="col">Lesson starts</th><th scope="col">Enrolments</th></tr></thead>
+              <tbody>
+                <tr><td>Spring newsletter</td><td>1,940</td><td>288</td><td>51</td></tr>
+                <tr><td>Member portal banner</td><td>1,310</td><td>164</td><td>38</td></tr>
+                <tr><td>Social posts</td><td>1,570</td><td>160</td><td>27</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Group learning -->
+        <div class="ps-browser" role="tabpanel" id="sp-group" aria-labelledby="st-group" tabindex="0" hidden>
+          <div class="ps-url"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="u">{host}/partner/groups</span><span class="ps-demo-tag">Illustrative data</span></div>
+          <div class="sg">
+            <div class="sg-head">
+              <div><span class="sg-k">Group</span><strong>Autumn cohort</strong></div>
+              <div class="sg-lic"><span class="sg-k">Licences</span><b>34</b><small> of 40 allocated</small><span class="ps-mini"><i style="width:85%"></i></span></div>
+              <div><span class="sg-k">Access code</span><code>ELN-AUTUMN-7Q4K</code></div>
+            </div>
+            <div class="sg-grid">
+              <div>
+                <span class="sg-k">Invitations</span>
+                <ul class="sg-funnel">
+                  <li style="--w:100%"><span>Invited</span><b>40</b></li>
+                  <li style="--w:90%"><span>Accepted</span><b>36</b></li>
+                  <li style="--w:85%"><span>Enrolled</span><b>34</b></li>
+                  <li style="--w:24%"><span>Certified</span><b>8</b></li>
+                </ul>
+                <span class="sg-k">Assigned pathway</span>
+                <ol class="sg-path">{pathway.map((p) => <li>{p}</li>)}</ol>
+              </div>
+              <div>
+                <span class="sg-k">Aggregate progress by stage</span>
+                <ul class="sg-stages">{stages.map((s) => <li><span>{s.l}</span><span class="b"><i style={`width:${Math.round(s.v * 100)}%`}></i></span><b>{Math.round(s.v * 100)}%</b></li>)}</ul>
+                <div class="sg-cpd"><span class="sg-k">CPD participation (certified members)</span><b>7 of 8</b><small>on track for this year's requirement</small></div>
+                <p class="sg-note">Individual results appear only where there is a lawful basis to share them and, where required, the learner's consent.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Campaign kit -->
+        <div class="ps-browser" role="tabpanel" id="sp-kit" aria-labelledby="st-kit" tabindex="0" hidden>
+          <div class="ps-url"><span class="hs-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="u">{host}/partner/resources</span><span class="ps-demo-tag">Demonstration organisation</span></div>
+          <div class="sk">
+            <div class="sk-social">
+              <span class="sk-l">Social graphic · 1:1</span>
+              <div class="sk-sq"><span class="sk-sq-k">{ORG} × ALA</span><span class="sk-sq-h">Spend your first day at a law firm.</span><span class="sk-sq-s">Free · 12 minutes · no sign-up</span><span class="sk-sq-e"><Emblem size={26} light /></span></div>
+            </div>
+            <div class="sk-news">
+              <span class="sk-l">Newsletter block</span>
+              <div class="sk-paper"><p class="sk-ph">A new route into legal support work</p><p>Our partner the Academy of Legal Assistants offers an interactive programme built around the realities of practice…</p><span class="sl-btn">Read more</span></div>
+              <span class="sk-l">Email template</span>
+              <div class="sk-paper sk-mail"><span>Subject: Your professional development, with {ORG}</span><span class="sk-line"></span><span class="sk-line s"></span></div>
+            </div>
+            <div class="sk-link">
+              <span class="sk-l">Tracked campaign link</span>
+              <code class="sk-code">{campaign.replace(/^https?:\/\//, "")}</code>
+              <div class="sk-qr" set:html={qr} />
+              <span class="sk-l">QR code for print and events</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+---
+/**
+ * Story A: the virtual law firm. A working preview of the simulation workspace, rendered from the
+ * real simulation "Who's asking?" (inbox, reading pane, matter documents, the learner's task list).
+ * Task titles are shown; options, rubrics and model answers never are.
+ */
+import { firmById, moduleById, simulationById } from "~/lib/content";
+import type { PlatformStats } from "~/lib/server/platform-stats";
+interface Props { stats: PlatformStats }
+const { stats } = Astro.props;
+
+const sim = await simulationById("sim-pc-m04-who-is-asking");
+const firm = sim ? firmById(sim.firm) : null;
+const mod = sim ? moduleById(sim.module) : null;
+const person = (id: string) => firm?.people.find((p) => p.id === id);
+const vars = Object.fromEntries(Object.entries(sim?.variables ?? {}).map(([k, v]) => [k, v[0]]));
+const fill = (s: string) => String(s ?? "").replace(/\{\{day:D\+(\d)\}\}/g, (_, n) => ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"][Number(n)] ?? "").replace(/\{\{(\w+)\}\}/g, (_, k) => vars[k] ?? "");
+const fromName = (f: string) => person(f)?.name ?? fill(f).replace(/\s*<.*$/, "");
+const when = (r: string) => { const [d, t] = r.split(" "); return d === "D+0" ? t : d === "D-3" ? "Fri" : t; };
+type Mail = { id: string; from: string; subject: string; received: string; body: string; important?: boolean };
+const emails = ((sim?.workspace.emails ?? []) as Mail[]).slice().sort((a, b) => b.received.localeCompare(a.received));
+const open = emails.find((e) => e.from === "p-oconnell");
+const openBody = (open?.body ?? "").split(/\n\n+/).map((p) => fill(p).replace(/\*\*/g, "")).filter((p) => !/^Siobhan O'Connell\n|^Thanks,?$/.test(p)).slice(0, 4);
+// Neutral descriptions of each message (what it is, not what to do with it).
+const LABEL: Record<string, [string, string]> = {
+  "p-oconnell": ["Supervisor's instruction", "instr"],
+  "p-hartley": ["Instruction", "instr"],
+  "p-shah": ["Firm policy", "policy"],
+};
+const label = (e: Mail): [string, string] => LABEL[e.from] ?? (/will/i.test(e.subject) ? ["Third party asking about a client", "risk"] : ["External", "ext"]);
+const docs = (sim?.workspace.documents ?? []) as { id: string; title: string; folder: string }[];
+const tasks = (sim?.tasks ?? []) as { id: string; title: string; kind: string }[];
+const kindLabel: Record<string, string> = { choose: "Decide", branching: "Phone call", select: "Select", compose: "Draft", prioritise: "Prioritise", sequence: "Order", schedule: "Diary", reconcile: "Reconcile", classify: "Classify", fields: "Record", proofread: "Proofread" };
+const points = [
+  ["Supervising solicitor instructions", "Work arrives the way it does in practice: from fee earners, with context, constraints and a deadline."],
+  ["Client correspondence", "Real-world emails from clients, relatives, other firms and the public, each with its own risks."],
+  ["Prioritising competing work", "Several people need things at once. Learners decide what comes first, and why."],
+  ["Reviewing documents", "Matter summaries, file notes, policies and precedents sit in the firm's document system."],
+  ["Confidentiality risks", "Who is asking matters. Learners must recognise a third party before anything is disclosed."],
+  ["Professional decisions", "Graded tasks mark each decision and explain it in a structured debrief."],
+];
+---
+{sim && firm && (
+<section class="ps-story ps-dark ps-firm" aria-labelledby="ps-a-h" data-reveal>
+  <div class="wrap ps-firm-grid">
+    <div class="ps-firm-copy">
+      <p class="ps-eyebrow">A · Beyond traditional online courses</p>
+      <h2 id="ps-a-h">A law firm to work in, <span class="ps-gold">not a course to sit through.</span></h2>
+      <p class="ps-lede-sm">Learners join fictional firms and do the work a legal assistant really does. {stats.simulations} simulations across {stats.firms} firms, from a twelve-person private client practice to an international commercial firm.</p>
+      <ol class="ps-firm-points" data-firm-points>
+        {points.map(([t, d], i) => <li style={`--i:${i}`}><span class="n">{String(i + 1).padStart(2, "0")}</span><span><strong>{t}</strong><span>{d}</span></span></li>)}
+      </ol>
+    </div>
+
+    <figure class="ps-firm-fig">
+      <div class="fw" data-fw aria-hidden="true">
+        <div class="fw-bar">
+          <span class="hs-dots"><i></i><i></i><i></i></span>
+          <span class="fw-firm"><strong>{firm.name}</strong><span>{firm.offices?.[0]?.split(" (")[0]}</span></span>
+          <span class="fw-sim">Simulation · {mod ? `Module ${mod.number}` : ""} · Monday 08:47</span>
+        </div>
+        <div class="fw-grid">
+          <nav class="fw-nav">
+            <span class="on">Inbox <b>{emails.length}</b></span>
+            <span>Diary</span>
+            <span>Documents <b>{docs.length}</b></span>
+            <span>Matters</span>
+            <span>Team chat <b>{(sim.workspace.chat ?? []).length}</b></span>
+            <span class="fw-nav-tasks">Your tasks <b>{tasks.length}</b></span>
+          </nav>
+          <ul class="fw-list">
+            {emails.map((e, i) => {
+              const [l, c] = label(e);
+              return (
+                <li class={`fw-mail${e === open ? " is-open" : ""}`} style={`--i:${i}`}>
+                  <span class="fw-from">{fromName(e.from)}<time>{when(e.received)}</time></span>
+                  <span class="fw-subj">{fill(e.subject)}</span>
+                  <span class={`fw-tag fw-tag-${c}`}>{l}</span>
+                </li>
+              );
+            })}
+          </ul>
+          <div class="fw-read">
+            <p class="fw-read-subj">{fill(open?.subject ?? "")}</p>
+            <p class="fw-read-meta"><strong>{fromName(open?.from ?? "")}</strong> · {person(open?.from ?? "")?.role} · to you</p>
+            <div class="fw-read-body">{openBody.map((p) => <p>{p}</p>)}</div>
+            <div class="fw-docs">
+              <span class="fw-k">Matter documents</span>
+              <ul>{docs.map((d) => <li><span class="fw-doc-ico"></span>{d.title}</li>)}</ul>
+            </div>
+          </div>
+          <aside class="fw-tasks">
+            <span class="fw-k">Your tasks · graded</span>
+            <ol>{tasks.map((t, i) => <li style={`--i:${i}`}><span class="fw-task-k">{kindLabel[t.kind] ?? t.kind}</span>{t.title}</li>)}</ol>
+            <span class="fw-flag"><i></i>Confidentiality: three people want information about clients today</span>
+          </aside>
+        </div>
+      </div>
+      <figcaption class="ps-cap-dark">The workspace of “{sim.title}”, rendered from the simulation itself: {emails.length} emails, {docs.length} documents and {tasks.length} graded tasks, about {sim.estimatedMinutes} minutes. The labels on each email describe what it is; deciding what to do is the learner's job. {firm.name}, its people and clients are fictional.</figcaption>
+    </figure>
+  </div>
+</section>
+)}
