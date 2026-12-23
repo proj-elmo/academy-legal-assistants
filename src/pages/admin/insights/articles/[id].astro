@@ -135,6 +135,11 @@ const statusTag = (st: string) => `tag st st-${st}`;
               <div class="ad-prose" data-preview-body></div>
             </div>
           </div>
+          <details class="ins-style" data-style-panel style="margin-top:.8rem">
+            <summary><strong>House style</strong> <span class="small muted" data-style-count>checking…</span></summary>
+            <p class="small muted" style="margin:.4rem 0">Deterministic checks from <code>BRAND_VOICE.md</code>. They flag patterns for review and never block publication.</p>
+            <ol class="small" data-style-list style="margin:0;padding-left:1.2rem"></ol>
+          </details>
         </div>
 
         <div class="ad-card" style="margin-top: 0.9rem">
@@ -451,6 +456,27 @@ const statusTag = (st: string) => `tag st st-${st}`;
     </aside>
   </div>
 
+  <script>
+    import { lintArticleTitle, lintCopy } from "~/lib/engine/copy-lint";
+    const body = document.querySelector<HTMLTextAreaElement>("#f-body");
+    const title = document.querySelector<HTMLInputElement>("#f-title");
+    const list = document.querySelector<HTMLOListElement>("[data-style-list]");
+    const count = document.querySelector<HTMLElement>("[data-style-count]");
+    let timer = 0;
+    const runStyle = () => {
+      if (!body || !list || !count) return;
+      const flags = [...lintArticleTitle(title?.value ?? ""), ...lintCopy(body.value, { kind: "markdown" })].filter((f) => f.severity !== "info");
+      count.textContent = flags.length ? `${flags.length} flag${flags.length === 1 ? "" : "s"} to review` : "no flags";
+      list.replaceChildren(...flags.slice(0, 60).map((f) => {
+        const li = document.createElement("li");
+        li.textContent = `${f.rule === "title-conjoined" || f.rule === "title-form" ? "Title" : `Line ${f.line}`}: ${f.message} “${f.excerpt.slice(0, 90)}”`;
+        return li;
+      }));
+    };
+    body?.addEventListener("input", () => { clearTimeout(timer); timer = window.setTimeout(runStyle, 600); });
+    title?.addEventListener("input", () => { clearTimeout(timer); timer = window.setTimeout(runStyle, 600); });
+    runStyle();
+  </script>
   <script is:inline>
     (function () {
       var body = document.querySelector("[data-body]");

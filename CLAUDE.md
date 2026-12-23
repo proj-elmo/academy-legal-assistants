@@ -3,10 +3,14 @@
 Commercial education, certification and directory platform for legal assistants (England & Wales).
 Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST), Resend. **Zero runtime AI.**
 
+## Copy and editorial voice (read first)
+Before writing or editing ANY public-facing copy (pages, components, emails, notifications, metadata, microcopy, course/CPD/simulation content, Insights articles), read `BRAND_VOICE.md` and follow it. Run `npm run lint:copy -- <paths>` on what you changed and resolve or justify every flag. This applies to every development and content-production agent.
+
 ## Commands
 - `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)
 - `npm run build` — production build (output under `.cloudflare/`)
 - `npm run validate:content` — content validator (`node scripts/validate-content.mjs [m05|sims|reval|resources] [--strict]`)
+- `npm run lint:copy` — editorial copy linter (`scripts/lint-copy.mjs`, rules in `src/lib/engine/copy-lint.ts`; flags, never rewrites)
 - `npm test` — vitest unit tests; `npm run test:e2e` — Playwright journeys
 - Dev sign-in without email: POST `/register` or `/login`, then GET `/api/dev/last-link?to=<email>` and POST the token to `/auth/verify`. `/dev/outbox` lists logged emails. Both 404 in production.
 - Mock payments (dev): `PAYMENTS_MODE=mock` → checkout redirects to `/checkout/test`.
@@ -25,7 +29,8 @@ Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST), Resend. **Zero runtime
 ## Rules
 - Never send correct answers for exam/assessment/revalidation questions to the client. Score server-side.
 - Never publish a member's email or phone. Enquiries route through the platform.
-- No invented statistics, testimonials, partners, accreditation, founding dates or staff.
+- No invented statistics, testimonials, partners, accreditation, founding dates or staff. The only approved team-background statement is the one in BRAND_VOICE.md §11.
+- Footer credit on public pages: "Website and platform built by Elmfields Legal Marketing" (https://www.elmfields.com/). Keep it.
 - Certification is a private credential: never describe it as regulated or as conferring solicitor status.
 - All prices/thresholds come from `getSettings()`; never hard-code £ amounts in pages.
 - State-changing API routes: use `apiUser`/`apiAdmin` (they enforce same-origin) and rate-limit public endpoints.
