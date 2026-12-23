@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-assistant-interview-questions",
-  "title": "Legal assistant interview questions: what they're really asking, and how to answer",
-  "dek": "The legal assistant interview questions law firms ask, what each one is quietly testing, and how to give answers that show accuracy, discretion and sound judgement without sounding rehearsed.",
+  "title": "What questions are asked in a legal assistant interview?",
+  "dek": "The legal assistant interview questions law firms commonly ask, what each one is designed to test, and how to answer questions on confidentiality, priorities and mistakes with specific examples.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -57,14 +57,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Most legal assistant interview questions test four things: accuracy, confidentiality, prioritisation and how you handle mistakes.",
-    "Answer experience questions with a clear situation, what you did and the result. Keep it specific and spend most of your time on the action.",
-    "Scenario questions reward answers that protect the client, involve the solicitor and record what happened.",
-    "Expect a practical test such as proofreading, typing or sorting an inbox, and practise beforehand.",
-    "Bring your own questions about supervision, training and systems: they show you understand the job."
+    "Prepare five or six specific examples from your own work that show accuracy, confidentiality, prioritisation and how you dealt with a mistake.",
+    "In scenario questions, say out loud that you would not give advice, would involve the solicitor and would record what happened.",
+    "Practise a timed proofreading exercise and an inbox sort before the interview, because many firms set one.",
+    "Prepare at least three questions about supervision, work allocation and the systems the team uses."
   ],
-  "seoTitle": "Legal assistant interview questions (and how to answer)",
-  "seoDescription": "Legal assistant interview questions decoded: what each one tests, how to answer on confidentiality, priorities and mistakes, plus skills tests and what to ask.",
+  "seoTitle": "What questions are asked in a legal assistant interview?",
+  "seoDescription": "Common legal assistant interview questions, what each one tests, and how to answer on confidentiality, priorities and mistakes, plus practical tests to expect.",
   "sources": [
     {
       "id": "s1",
@@ -213,58 +212,58 @@
   ]
 }
 ---
-## What legal assistant interview questions are really testing
+## What do legal assistant interview questions test?
 
-Legal assistant interviews range from a cosy chat with a partner who has clearly not read your CV to a structured panel with a timed practical test bolted on the end. Strip away the furniture, though, and most legal assistant interview questions are probing four things:
+Most legal assistant interview questions are designed to test four things, whatever format the interview takes:
 
-1. **Accuracy:** will you get the details right?
-2. **Confidentiality:** will you protect client information, even when someone leans on you?
-3. **Prioritisation:** can you juggle competing demands without a deadline hitting the floor?
-4. **Honesty about mistakes:** will you tell someone straight away when something goes wrong?
+1. **Accuracy:** whether you will get the details right.
+2. **Confidentiality:** whether you will protect client information, including when someone puts pressure on you.
+3. **Prioritisation:** whether you can manage competing demands without missing a deadline.
+4. **Honesty about mistakes:** whether you will tell someone promptly when something goes wrong.
 
-Prepare one or two solid examples for each and you can bend them to fit most questions. Below we take the common questions by type. If you are still at the start of your search, begin with our guide to [how to become a legal assistant](/insights/how-to-become-a-legal-assistant).
+If you prepare one or two good examples for each, you can adapt them to most of the questions below, which are grouped by type. Interviews vary from an informal conversation with a partner to a structured panel with a timed practical test. If you are at the start of your search, read our guide to [how to become a legal assistant](/insights/how-to-become-a-legal-assistant) first.
 
-## How to structure an answer
+## How should you structure an interview answer?
 
-For questions about your experience ("Tell me about a time when..."), a simple frame keeps you from rambling:
+For questions about your experience ("Tell me about a time when..."), a simple structure keeps the answer focused:
 
 ```process
 Situation | One or two sentences of context: where you were and what was at stake.
 Task | What you were responsible for.
-Action | What you did, step by step. This is the meat of the answer.
+Action | What you did, step by step. This should be most of the answer.
 Result | What happened, and what you learned or would do differently.
 ```
 
-You will hear it called the STAR method. The classic failure is a five-minute situation followed by a vague, two-sentence action. Flip that ratio. The interviewer wants to know what you did.
+This is usually called the STAR method. The most common weakness is a long description of the situation followed by a brief, vague account of the action. Reverse that balance, because the interviewer wants to know what you did.
 
 ## Motivation questions
 
 **"Why do you want to work as a legal assistant?"**
-They want a believable reason and some sign you know what the job involves. "I've always loved law" will not carry you on its own. Talk instead about what draws you to the work itself (organisation, accuracy, helping people through matters that genuinely matter to them) and what you have done to find out what it is really like.
+The interviewer is looking for a credible reason and evidence that you understand the job. A general interest in law is not enough on its own. Explain what attracts you to the work itself, such as organising complex information, getting details right and helping clients through matters that are important to them, and what you have done to find out what the role involves.
 
 **"Why this firm?"**
-Show you have looked at their practice areas, clients or approach, then tie it to your own experience: "Your private client team works with older clients; I spent three years in a care setting, handling sensitive information and difficult family conversations."
+Show that you have looked at the firm's practice areas, clients or approach, then connect them to your experience: "Your private client team works with older clients; I spent three years in a care setting, handling sensitive information and difficult family conversations."
 
 **"Where do you see yourself in a few years?"**
-Ambition is welcome, whether that means becoming a paralegal or studying for CILEX qualifications. Just make it clear you want to be very good at this job first.
+Ambition is welcome, whether you plan to become a paralegal or study for CILEX qualifications. Make it clear that you intend to do this job well first.
 
 ## Experience questions
 
 **"Tell me about a time you made a mistake at work."**
-Possibly the most important question in the room. They are testing honesty, and whether you escalate promptly. Pick a real but contained mistake, show that you reported it straight away, explain how you put it right, and say what you changed so it would not happen again. Claiming you don't make mistakes is the quickest way to lose the room.
+This is one of the most important questions in a legal support interview, because it tests honesty and whether you escalate promptly. Choose a real but contained mistake. Explain that you reported it straight away, how you put it right and what you changed to prevent it happening again. Claiming you never make mistakes is the quickest way to lose an interviewer's confidence.
 
 **"Describe a time you managed several urgent tasks at once."**
-Show how you decided what came first (consequence and deadline), how you kept the people affected in the loop, and how you made sure nothing slipped through.
+Explain how you decided what came first (by consequence and deadline), how you kept the people affected informed, and how you made sure nothing was missed.
 
 **"Give an example of when you handled confidential information."**
-Describe the information, the rules you followed and why they existed. An example where you held firm under pressure to share something will land well.
+Describe the information, the rules you followed and the reasons for them. An example in which you declined to share something under pressure is particularly relevant.
 
 **"Tell me about a time you dealt with a difficult person."**
-Legal clients are frequently stressed, and occasionally furious. Show calm, courteous handling, clear boundaries and escalation where it was needed.
+Clients in legal matters are often under stress and are sometimes angry. Show that you stayed calm and courteous, kept clear boundaries and escalated where necessary.
 
 ## Scenario questions
 
-Scenario questions drop you into a hypothetical. The strongest answers nearly always **protect the client, involve the solicitor, and record what happened.**
+Scenario questions ask how you would handle a hypothetical situation. The strongest answers usually protect the client, involve the solicitor and record what happened.
 
 | Scenario | What a strong answer includes |
 | --- | --- |
@@ -274,42 +273,42 @@ Scenario questions drop you into a hypothetical. The strongest answers nearly al
 | Two fee earners both need urgent work by the same time | Clarify deadlines and consequences, tell both, and ask a supervisor to decide if needed |
 | A caller claiming to be the client asks you to change bank details | Treat as a fraud risk; do not act on the call; follow the firm's verification procedure and alert the fee earner |
 
-Our article on [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) sets out the principles behind several of these answers, and our guide to [building professional judgement](/insights/developing-professional-judgement) shows how to reason through situations you have never met before.
+Our article on [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) sets out the principles behind several of these answers. Our guide to [building professional judgement](/insights/developing-professional-judgement) shows how to reason through situations you have not met before.
 
 {{exercise:laiq-best-answer}}
 
-## Practical tests
+## What practical tests do law firms set?
 
-Plenty of firms slip in a short practical test. The usual suspects:
+Many firms include a short practical test. The most common are:
 
-- **Proofreading:** find the errors in a letter or document. Read slowly, check names, dates, figures and cross-references, and don't put your faith in spellcheck.
+- **Proofreading:** finding the errors in a letter or document. Read slowly, check names, dates, figures and cross-references, and do not rely on the spellchecker.
 - **Typing or audio typing:** some roles test speed and accuracy.
-- **Prioritisation:** sort an inbox or a task list and explain your order.
-- **Drafting:** write a short, professional email from a few lines of instructions.
+- **Prioritisation:** sorting an inbox or task list and explaining your order.
+- **Drafting:** writing a short, professional email from brief instructions.
 
-Practise beforehand, against the clock. The Academy's [free first-day lesson](/first-day) includes an inbox triage and a letter check that sit close to what firms actually set.
+Practise beforehand under time pressure. The Academy's [free first-day lesson](/first-day) includes an inbox triage and a letter check similar to the exercises firms set.
 
-## Questions you should ask them
+## What questions should you ask at the end?
 
-At the end you will be asked whether you have any questions. "No, I think you've covered everything" is a wasted opportunity. Good questions show you understand how the role works:
+You will usually be asked whether you have any questions. Use the opportunity, because good questions show that you understand how the role works:
 
 - How is work allocated, and who would I be supporting?
 - How does supervision work, and who do I go to with questions?
 - Which systems does the team use for files, documents and diaries?
-- What does a good first three months look like?
-- What training and development is on offer?
+- What would a good first three months look like?
+- What training and development is available?
 
-## What interviewers should not ask
+## What should interviewers not ask?
 
-Acas and GOV.UK guidance explains that employers should not ask candidates about protected characteristics, and should generally not ask about health or disability before making a job offer, except in limited circumstances such as making reasonable adjustments for the interview itself. If you need adjustments, you are entitled to ask for them. If a question strikes you as out of line, you can politely steer the conversation back to your ability to do the job.
+Acas and GOV.UK guidance explains that employers should not ask candidates about protected characteristics. They should generally not ask about health or disability before making a job offer, except in limited circumstances such as making reasonable adjustments for the interview itself. If you need adjustments, you are entitled to ask for them. If a question seems inappropriate, you can politely bring the conversation back to your ability to do the job.
 
-## On the day
+## Preparing for the day
 
-- **Bring examples, not scripts.** Have five or six specific stories ready covering accuracy, confidentiality, prioritisation, mistakes and difficult people.
-- **Take a notepad.** Jotting down a scenario before you answer shows care, and buys you a few seconds to think.
-- **Think aloud in scenarios.** Interviewers want your reasoning: what is at stake, where your role stops and who you would bring in.
-- **Be honest about what you don't know.** "I haven't used that system, but I learned our booking system in a week by..." beats bluffing every time.
-- **Follow up.** A short thank-you email, checked twice, is one last small proof that your written work is tidy.
+- **Prepare examples rather than scripts.** Have five or six specific accounts ready covering accuracy, confidentiality, prioritisation, mistakes and difficult conversations.
+- **Take a notepad.** Writing down the key points of a scenario before you answer shows care and gives you time to think.
+- **Explain your reasoning in scenarios.** Interviewers want to hear what is at stake, where your role stops and who you would involve.
+- **Be honest about what you do not know.** "I haven't used that system, but I learned our booking system in a week by..." is better than claiming experience you do not have.
+- **Follow up.** A short thank-you email, checked carefully, is a final example of accurate written work.
 
 ## Frequently asked questions
 
@@ -324,8 +323,8 @@ Q: Will I be asked about salary?
 A: Possibly. Research typical pay for similar roles in your area beforehand, for example in current adverts and the National Careers Service job profiles for related roles.
 ```
 
-## Prepare your evidence
+## Building your evidence
 
-Interviews go best when you walk in with a stock of specific examples. Our guide to [proving your practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers) helps you build that evidence bank, and if you are coming in from outside law, read [how to become a legal assistant without experience](/insights/legal-assistant-without-experience).
+Our guide to [showing your practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers) helps you build a set of examples before the interview. If you are moving into law from another field, read [how to become a legal assistant without experience](/insights/legal-assistant-without-experience).
 
 This article is professional education, not careers or legal advice. It describes England and Wales.

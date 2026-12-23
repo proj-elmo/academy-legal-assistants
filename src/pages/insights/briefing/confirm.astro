@@ -28,7 +28,7 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
         {state === "done" ? (
           <>
             <h1 data-testid="briefing-confirmed">You are subscribed</h1>
-            <p>Thank you. ALA Briefing will arrive periodically, when there is something worth sending. Every email has a link to change your topics or unsubscribe.</p>
+            <p>Thank you. ALA Briefing is sent occasionally, when there are new articles or resources to report. Every email has a link to change your topics or unsubscribe.</p>
             <div class="btn-row mt-1">
               <a class="btn" href="/insights"><span class="arrow">Read ALA Insights</span></a>
               <a class="btn btn-outline" href={`/insights/briefing/preferences?token=${encodeURIComponent(manage)}`} data-testid="manage-link">Choose topics</a>

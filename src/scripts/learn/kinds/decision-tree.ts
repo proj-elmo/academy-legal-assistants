@@ -83,7 +83,7 @@ export function decisionTree(host: Host): KindApi {
         const ok = reached === s.expected;
         const exp = nodes[s.expected] as ONode | undefined;
         fb.replaceChildren(
-          h("p", { class: ok ? "dt-ok" : "dt-bad" }, h("strong", {}, ok ? "Correct outcome." : "Not the expected outcome."), ok || !exp ? "" : ` The tree should lead to: ${exp.outcome}`),
+          h("p", { class: ok ? "dt-ok" : "dt-bad" }, h("strong", {}, ok ? "Correct outcome." : "Incorrect outcome."), ok || !exp ? "" : ` The tree should lead to: ${exp.outcome}`),
           i < scenarios.length - 1
             ? h("button", { type: "button", class: "btn btn-sm", onclick: () => runScenario(i + 1, true) }, "Next scenario")
             : h("p", { class: "small muted" }, "All scenarios tested."),

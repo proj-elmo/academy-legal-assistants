@@ -19,9 +19,8 @@ const examMins = settings.assessment.examMinutes;
 <App title="Account">
   <header class="en-head">
     <div>
-      <p class="eyebrow">Settings</p>
       <h1>Account</h1>
-      <p>Your details, learning preferences, examination arrangements and your data.</p>
+      <p>Your personal details, study preferences and examination arrangements, and the data the Academy holds about you.</p>
     </div>
   </header>
 
@@ -32,7 +31,7 @@ const examMins = settings.assessment.examMinutes;
         <div class="field">
           <label for="name">Full name</label>
           <input id="name" name="name" type="text" autocomplete="name" value={u.name} required minlength="2" maxlength="80" />
-          <p class="hint">Used on your account and, if you certify, on your certificate. {status.certificate && "Your issued certificate keeps the name it was issued under — contact support if it needs correcting."}</p>
+          <p class="hint">This name is used on your account and, if you achieve certification, on your certificate. {status.certificate && "Your certificate keeps the name under which it was issued. Contact support if it needs correcting."}</p>
         </div>
         <div class="field">
           <label for="email">Email address</label>
@@ -40,16 +39,16 @@ const examMins = settings.assessment.examMinutes;
           <p class="hint" id="email-hint">You sign in with this address. To change it, contact support. Member since {fmtDate(u.created_at)}.</p>
         </div>
         <div class="field">
-          <label for="goal">Weekly learning goal</label>
+          <label for="goal">Weekly study goal</label>
           <select id="goal" name="weekly_goal_days" style="max-width:220px">{[1, 2, 3, 4, 5, 6, 7].map((n) => <option value={n} selected={n === u.weekly_goal_days}>{n} day{n === 1 ? "" : "s"} a week</option>)}</select>
         </div>
         <fieldset style="border:0;padding:0;margin:0 0 1.2rem">
           <legend class="en-label" style="margin-bottom:.6rem">Email and display</legend>
-          <div class="field"><label class="check"><input type="checkbox" name="reminders_opt_in" checked={u.reminders_opt_in === 1} /> <span>Learning reminders — a gentle nudge if you pause for a few days (at most weekly).</span></label></div>
-          <div class="field"><label class="check"><input type="checkbox" name="marketing_opt_in" checked={u.marketing_opt_in === 1} /> <span>Emails about Academy courses and offers, including free-lesson follow-ups and an enrolment reminder. Optional.</span></label></div>
-          <div class="field"><label class="check"><input type="checkbox" name="distraction_free" checked={u.distraction_free === 1} /> <span>Focus mode by default — hide navigation while learning.</span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="reminders_opt_in" checked={u.reminders_opt_in === 1} /> <span>Study reminders. We email you if you have not studied for a few days, no more than once a week.</span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="marketing_opt_in" checked={u.marketing_opt_in === 1} /> <span>Emails about Academy courses and offers, including follow-ups to the free lesson and an enrolment reminder.</span></label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="distraction_free" checked={u.distraction_free === 1} /> <span>Use focus mode by default, which hides the navigation while you study.</span></label></div>
         </fieldset>
-        <p class="hint" style="margin-top:-.6rem">Service emails (sign-in links, receipts, results) are always sent. Leaderboard settings are on the <a href="/leaderboard">leaderboard</a> page.</p>
+        <p class="hint" style="margin-top:-.6rem">Service emails, such as sign-in links, receipts and results, are always sent. Leaderboard settings are on the <a href="/leaderboard">leaderboard</a> page.</p>
         <button class="btn" type="submit">Save changes</button>
       </form>
     </section>
@@ -58,7 +57,7 @@ const examMins = settings.assessment.examMinutes;
       <h2 id="acc-h">Examination arrangements</h2>
       {settings.assessment.selfDeclaredExtraTime ? (
         <form method="post" action="/api/account/accommodations">
-          <p class="muted">If you have a disability, a specific learning difference or another condition that affects timed assessment, you can give yourself extra time on the final examination. You do not need to provide evidence. The standard time is {examMins} minutes.</p>
+          <p class="muted">If you have a disability, a specific learning difference or another condition that affects timed assessment, you may select extra time for the final examination. No evidence is required. The standard time allowed is {examMins} minutes.</p>
           <fieldset class="en-radio" style="border:0;padding:0;margin:0 0 1rem">
             <legend class="sr-only">Examination time</legend>
             {[[1, "Standard time", examMins], [1.25, "25% extra time", Math.round(examMins * 1.25)], [1.5, "50% extra time", Math.round(examMins * 1.5)]].map(([v, l, m]) => (
@@ -66,20 +65,20 @@ const examMins = settings.assessment.examMinutes;
             ))}
           </fieldset>
           <div class="field">
-            <label for="note">Anything else we should know? <span class="muted" style="font-weight:400">(optional, private)</span></label>
+            <label for="note">Other information about your arrangements <span class="muted" style="font-weight:400">(optional, private)</span></label>
             <textarea id="note" name="accommodation_note" maxlength="500" style="min-height:5rem">{extra?.accommodation_note ?? ""}</textarea>
-            <p class="hint">For other adjustments (for example screen-reader or format needs), tell us here or contact support.</p>
+            <p class="hint">For other adjustments, such as screen-reader or format requirements, describe them here or contact support.</p>
           </div>
           <button class="btn btn-outline" type="submit">Save arrangements</button>
         </form>
       ) : (
-        <p class="muted">To request extra time or other adjustments for the final examination, please contact support. {mult > 1 && `Your current arrangement: ${Math.round((mult - 1) * 100)}% extra time.`}</p>
+        <p class="muted">To request extra time or other adjustments for the final examination, contact support. {mult > 1 && `Your current arrangement: ${Math.round((mult - 1) * 100)}% extra time.`}</p>
       )}
     </section>
 
     <section class="en-card" aria-labelledby="data-h">
       <h2 id="data-h">Your data</h2>
-      <p class="muted">Download a copy of the personal data we hold about you — account, progress, answers, assessment results, achievements, payments and directory profile — as a JSON file.</p>
+      <p class="muted">Download a copy of the personal data we hold about you as a JSON file. It includes your account details, progress, answers, assessment results, achievements, payments and directory profile.</p>
       <form method="post" action="/api/account/export"><button class="btn btn-outline" type="submit">Download my data</button></form>
     </section>
 
@@ -88,7 +87,7 @@ const examMins = settings.assessment.examMinutes;
       <p class="muted">Deleting your account signs you out everywhere, removes your directory profile from public view and replaces your name and email with anonymous placeholders. This cannot be undone.</p>
       <ul class="small muted">
         <li>Your learning progress, certificate access and any remaining enrolment are lost.</li>
-        {status.subscriptionActive && <li>Your Active Verification subscription will be cancelled immediately.</li>}
+        {status.subscriptionActive && <li>Your membership will be cancelled immediately.</li>}
         {status.certificate && <li>Credential {status.certificate.credential_id} stays in the register so earlier verifications remain consistent, but your name will no longer be shown on it.</li>}
         <li>Payment records are kept for as long as the law requires.</li>
       </ul>

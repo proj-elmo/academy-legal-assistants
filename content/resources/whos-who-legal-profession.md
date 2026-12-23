@@ -38,10 +38,10 @@ As a legal assistant you support these activities under supervision. You do not 
 
 ## Oversight and complaints bodies
 
-- **Legal Services Board (LSB)** — oversees the frontline regulators such as the SRA and BSB.
-- **Legal Ombudsman** — independent scheme for service complaints about lawyers once the firm's own complaints process has been used.
-- **Solicitors Disciplinary Tribunal (SDT)** — hears serious allegations of misconduct against solicitors, usually brought by the SRA.
-- **Information Commissioner's Office (ICO)** — regulator for data protection; relevant to every firm.
+- **Legal Services Board (LSB)**: oversees the frontline regulators such as the SRA and BSB.
+- **Legal Ombudsman**: independent scheme for service complaints about lawyers once the firm's own complaints process has been used.
+- **Solicitors Disciplinary Tribunal (SDT)**: hears serious allegations of misconduct against solicitors, usually brought by the SRA.
+- **Information Commissioner's Office (ICO)**: regulator for data protection; relevant to every firm.
 
 ## Courts (civil and criminal)
 
@@ -59,18 +59,18 @@ Courts and most tribunals are administered by **HM Courts & Tribunals Service (H
 
 ## Tribunals you are likely to meet
 
-- **Employment Tribunal** and **Employment Appeal Tribunal** — workplace disputes.
-- **First-tier Tribunal** — organised into chambers covering areas such as tax, immigration and asylum, property and social security.
-- **Upper Tribunal** — hears appeals from the First-tier Tribunal and some judicial review cases.
+- **Employment Tribunal** and **Employment Appeal Tribunal**: workplace disputes.
+- **First-tier Tribunal**: organised into chambers covering areas such as tax, immigration and asylum, property and social security.
+- **Upper Tribunal**: hears appeals from the First-tier Tribunal and some judicial review cases.
 
 ## Other organisations you will deal with
 
-- **HM Land Registry** — registers ownership of land in England and Wales.
-- **Companies House** — keeps the register of companies.
-- **HM Revenue & Customs (HMRC)** — tax, including Stamp Duty Land Tax and inheritance tax.
-- **Office of the Public Guardian (OPG)** — registers lasting powers of attorney.
-- **Probate Registry** — part of HMCTS; issues grants of representation.
-- **Acas** — handles early conciliation before most employment tribunal claims.
+- **HM Land Registry**: registers ownership of land in England and Wales.
+- **Companies House**: keeps the register of companies.
+- **HM Revenue & Customs (HMRC)**: tax, including Stamp Duty Land Tax and inheritance tax.
+- **Office of the Public Guardian (OPG)**: registers lasting powers of attorney.
+- **Probate Registry**: part of HMCTS; issues grants of representation.
+- **Acas**: handles early conciliation before most employment tribunal claims.
 
 ## Practical tips
 

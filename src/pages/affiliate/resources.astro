@@ -15,13 +15,13 @@ const sizes = [...new Set(items.map(sizeKey).filter(Boolean))].sort((a, b) => Nu
 const assetSrc = (x: ResourceRow) => (x.path?.startsWith("/partner-assets/") && p ? `${x.path}?code=${encodeURIComponent(p.code)}` : x.path ?? "");
 const fileName = (x: ResourceRow) => (x.path ?? "asset").split("/").pop()!.replace(/\.svg$/, "") + (x.path?.startsWith("/partner-assets/") && p ? `-${p.code.toLowerCase()}` : "") + ".svg";
 ---
-<AffiliateShell ctx={c} title="Resources" heading="Marketing resources" lede="Graphics, copy and campaign ideas you can use as they are. Graphics are generated with your referral code; links in the copy are already yours.">
+<AffiliateShell ctx={c} title="Resources" heading="Marketing resources" lede="Graphics and copy for promoting the Academy. Graphics carry your referral code, and the links in the copy already include it.">
   {p && vars && (
     <>
       <aside class="af-disclose" aria-labelledby="disc-h">
         <div>
           <h2 id="disc-h">Always disclose</h2>
-          <p>Say clearly, before anyone clicks, that you may earn a commission, and add <strong>#ad</strong> on social media. Describe ALA Certification as the Academy's private professional credential: never as regulated, accredited by a regulator, or a route to becoming a solicitor. Do not promise jobs, income or promotion.</p>
+          <p>State clearly, before anyone clicks, that you may earn commission, and add <strong>#ad</strong> on social media. Describe ALA certification as the Academy's private professional credential. Never describe it as regulated, as accredited by a regulator or as a route to becoming a solicitor, and do not promise jobs, income or promotion.</p>
         </div>
         <a class="btn btn-outline btn-sm" href="/affiliates/guidelines">Read the guidelines</a>
       </aside>

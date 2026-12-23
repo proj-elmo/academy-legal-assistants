@@ -1,8 +1,8 @@
 ---
 {
   "slug": "supporting-uk-law-firms-from-overseas",
-  "title": "Supporting UK law firms from overseas: what must be settled before you log in",
-  "dek": "You can work for a UK law firm from abroad, but it is a good deal more than remote work with a longer commute. Data protection, supervision, local knowledge and your own legal position all need sorting before you open a single client file.",
+  "title": "Can you work for a UK law firm from abroad?",
+  "dek": "You can work for a UK law firm from abroad, but data protection, supervision, England and Wales conventions and your own legal position all need to be settled before you open a client file.",
   "format": "practical-guide",
   "category": "remote-working",
   "tags": [
@@ -59,13 +59,13 @@
     "United Kingdom"
   ],
   "takeaways": [
-    "Accessing a UK firm's personal data from outside the UK can be a 'restricted transfer' under the UK GDPR. Whether it is, and how it is covered, is for the firm to decide and document before you start.",
-    "The firm stays responsible for supervising its clients' matters wherever you sit. Expect clear instructions, agreed overlap hours and checks on your work.",
-    "Supporting a firm in England and Wales means working to its calendar, courts, terminology and conventions, whatever you are used to at home.",
-    "Contract, tax, immigration and local law questions arise in both countries and turn on your circumstances. Take advice from qualified professionals rather than relying on general guidance.",
-    "Do not move, copy or access client data from abroad, even briefly while travelling, without the firm's explicit agreement."
+    "Do not accept login details until the firm has assessed whether your access is a restricted transfer and documented how it is covered.",
+    "Prepare specific answers about where you will work, who else uses the space and which devices you will use.",
+    "Agree a named supervisor, a deputy and fixed overlap hours with UK office time before you start.",
+    "Take advice from qualified advisers on your contract, tax, immigration and local law in each country involved.",
+    "Tell your supervisor where you are before logging in from another country, even while travelling."
   ],
-  "seoTitle": "Work for a UK law firm from abroad: what to sort first",
+  "seoTitle": "Can you work for a UK law firm from abroad?",
   "seoDescription": "How to work for a UK law firm from abroad as legal support: UK GDPR transfers, supervision across time zones, England and Wales conventions and your own advice.",
   "sources": [
     {
@@ -300,26 +300,26 @@
   ]
 }
 ---
-## Can you work for a UK law firm from abroad?
+## What needs to be in place to work for a UK law firm from abroad?
 
-Yes, with conditions. If you want to work for a UK law firm from abroad, the day-to-day skills are the same as in any remote legal support job, which our guide to [setting up as a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant) describes. What changes is the number of legal systems in the room. The firm's duties to its clients, its regulator and the Information Commissioner do not stop at passport control, and the country you are sitting in may have its own say about what you are doing.
+You can work for a UK law firm from abroad, provided the firm has dealt with data protection, confidentiality and supervision, and you have taken advice on your own legal position. The day-to-day skills are the same as in any remote legal support role, which our guide to [setting up as a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant) describes. The difference is that more than one legal system is involved. The firm's duties to its clients, its regulator and the Information Commissioner continue to apply when the work is done outside the UK, and the country you work from may have its own requirements.
 
-This guide sets out the questions that need answering, who answers each one, and what you can do to make the whole thing painless. It is professional education, not legal advice. The firm will make its own decisions, usually with advice, and you should take advice on your own position.
+This guide sets out the questions that need answering, who answers each one, and how you can make the process straightforward. It is professional education, not legal advice. The firm will make its own decisions, usually with advice, and you should take advice on your own position.
 
-> [!WARNING] No shortcuts
-> Do not begin work, or accept login details, on the understanding that the paperwork will follow. Accessing client data from abroad before the firm has assessed the position can put the firm in breach of its obligations, and puts you in a very difficult position if something goes wrong.
+> [!WARNING] Do not start before the paperwork
+> Do not begin work, or accept login details, on the understanding that the paperwork will follow. Accessing client data from abroad before the firm has assessed the position can put the firm in breach of its obligations, and leaves you exposed if something goes wrong.
 
-## UK GDPR and remote access from outside the UK
+## How does UK GDPR apply to remote access from outside the UK?
 
 ### Why location matters
 
-The UK GDPR restricts transfers of personal data to receivers outside the UK unless one of the routes the law allows covers them. Law firm files are stuffed with personal data, often including special category data such as health information, and sometimes criminal offence data.
+The UK GDPR restricts transfers of personal data to receivers outside the UK unless one of the routes the law allows covers them. Law firm files contain large amounts of personal data, often including special category data such as health information, and sometimes criminal offence data.
 
-The ICO's guidance explains that the rules apply when an organisation subject to the UK GDPR sends personal data to, **or makes it accessible to**, a separate receiver located outside the UK. Making data accessible includes letting someone into the systems remotely. So if you are a freelance assistant (a separate business from the firm) logging into its case management system from outside the UK, the firm has to consider whether that is a restricted transfer.
+The ICO's guidance explains that the rules apply when an organisation subject to the UK GDPR sends personal data to, **or makes it accessible to**, a separate receiver located outside the UK. Making data accessible includes giving someone remote access to systems. So if you are a freelance assistant (a separate business from the firm) logging into its case management system from outside the UK, the firm must consider whether that is a restricted transfer.
 
-The ICO's test, set out in [Are we making a restricted transfer?](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-guide-to-international-transfers/are-we-making-a-restricted-transfer/), turns on whether the UK GDPR applies to the processing, whether the data is being sent or made accessible to a receiver located outside the UK, and whether that receiver is a separate legal person. Whether someone employed directly by the firm and working abroad falls inside the rules depends on the arrangement, and that is for the firm to assess.
+The ICO's test, set out in [Are we making a restricted transfer?](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/a-guide-to-international-transfers/are-we-making-a-restricted-transfer/), depends on whether the UK GDPR applies to the processing, whether the data is being sent or made accessible to a receiver located outside the UK, and whether that receiver is a separate legal person. Whether someone employed directly by the firm and working abroad falls within the rules depends on the arrangement, and that is for the firm to assess.
 
-### How a restricted transfer can be covered
+### How can a restricted transfer be covered?
 
 Where there is a restricted transfer, the ICO's [brief guide to international transfers](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/international-transfers/international-transfers-a-guide/) explains that it must be covered by one of three routes:
 
@@ -329,15 +329,15 @@ Where there is a restricted transfer, the ICO's [brief guide to international tr
 | Appropriate safeguards | A recognised mechanism such as the International Data Transfer Agreement (IDTA) or the UK Addendum to the EU standard contractual clauses, usually with a transfer risk assessment | The firm, typically with legal advice; you sign and comply with the terms |
 | Exceptions | Narrow exceptions for specific situations | Rarely suitable for ongoing, routine support work |
 
-Nobody expects you to turn into a data protection lawyer. You should recognise these terms, expect to be handed documents that contain them, and actually read what you sign. A firm that breezily says none of this applies, without having looked, is telling you something about how it handles risk in general.
+You are not expected to become a data protection specialist. You should recognise these terms, expect to receive documents that refer to them, and read what you sign. If a firm says none of this applies without having assessed it, that tells you something about how it manages risk more generally.
 
 ### Your role as a processor
 
-If you are freelance and handle client data only on the firm's instructions, you are likely to be a **processor**, with the firm as **controller**. The ICO's guidance on [controllers and processors](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/) explains the difference. A processor must have a written contract with the controller, act only on documented instructions, keep data secure and help the controller meet its obligations. The law of your own country may pile on further duties.
+If you are freelance and handle client data only on the firm's instructions, you are likely to be a **processor**, with the firm as **controller**. The ICO's guidance on [controllers and processors](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/controllers-and-processors/controllers-and-processors/) explains the difference. A processor must have a written contract with the controller, act only on documented instructions, keep data secure and help the controller meet its obligations. The law of your own country may impose further duties.
 
-## Confidentiality and the firm's regulatory duties
+## What will the firm ask about confidentiality?
 
-Quite apart from data protection, solicitors owe clients a duty of confidentiality, and SRA-regulated firms must keep clients' affairs confidential. The SRA's [guidance on confidentiality of client information](https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/) covers the firm's responsibilities when others, outsourced providers included, handle client information. Expect the firm to ask:
+Separately from data protection, solicitors owe clients a duty of confidentiality, and SRA-regulated firms must keep clients' affairs confidential. The SRA's [guidance on confidentiality of client information](https://www.sra.org.uk/solicitors/guidance/confidentiality-client-information/) covers the firm's responsibilities when others, including outsourced providers, handle client information. Expect the firm to ask:
 
 - exactly where you will work, and whether that will change;
 - who else lives or works in the space you use;
@@ -345,24 +345,24 @@ Quite apart from data protection, solicitors owe clients a duty of confidentiali
 - whether you will ever store anything locally or print;
 - how you will report a lost laptop, a misdirected email or a suspected breach.
 
-Give specific answers. "Somewhere quiet" will not do. Our guide to [handling confidential information when working remotely](/insights/managing-confidential-information-remotely) covers the practical controls, and the wider duty is set out in our explainer on [what client confidentiality requires](/insights/client-confidentiality-in-legal-practice).
+Give specific answers rather than general reassurance. Our guide to [handling confidential information when working remotely](/insights/managing-confidential-information-remotely) covers the practical controls, and the wider duty is set out in our explainer on [what client confidentiality requires](/insights/client-confidentiality-in-legal-practice).
 
-## Supervision across borders
+## How does supervision work across borders?
 
-The SRA's guidance on effective supervision applies to remote and agile working, and the location of the person being supervised is one of the factors firms should weigh when deciding how to supervise. The supervising solicitor stays accountable for the work wherever it gets done.
+The SRA's guidance on effective supervision applies to remote and agile working, and the location of the person being supervised is one of the factors firms should consider when deciding how to supervise. The supervising solicitor remains accountable for the work wherever it is done.
 
-For overseas support, that usually looks like:
+For overseas support, supervision usually involves:
 
 - a named supervisor and a deputy, with agreed times when each can be reached;
 - a working day that overlaps with UK office hours for at least part of the day;
 - written instructions, and written confirmation of what you have done;
-- agreed limits on the kind of work you take on, especially anything close to a deadline.
+- agreed limits on the kind of work you take on, particularly anything close to a deadline.
 
-Our piece on [running legal work across time zones](/insights/working-with-remote-legal-teams-across-time-zones) goes into handovers, overlap hours and escalation in detail.
+Our article on [running legal work across time zones](/insights/working-with-remote-legal-teams-across-time-zones) covers handovers, overlap hours and escalation in detail.
 
-## Working to England and Wales, not your home jurisdiction
+## Which England and Wales conventions do you need to follow?
 
-A firm in England and Wales wants work done its way. If you trained or worked in another legal system, the vocabulary and procedures may look reassuringly familiar while differing in ways that matter.
+A firm in England and Wales expects work to follow its conventions. If you trained or worked in another legal system, the vocabulary and procedures may look familiar while differing in important ways.
 
 | Area | What to check |
 |---|---|
@@ -373,9 +373,9 @@ A firm in England and Wales wants work done its way. If you trained or worked in
 | Terminology | Terms used in England and Wales, which may differ from terms in your home system; our [guide to legal terminology](/insights/legal-terminology-for-legal-assistants) is a useful reference |
 | Procedure | Court and registry processes in England and Wales; never assume a procedure works as it does at home |
 
-## Your own position: contract, tax, immigration and local law
+## What advice do you need on your own position?
 
-This part depends entirely on you: where you live, your nationality and right to work, your status as an employee or a self-employed contractor, and what each country involved requires. No general article, this one included, can tell you what applies.
+Your own position depends on where you live, your nationality and right to work, your status as an employee or a self-employed contractor, and what each country involved requires. A general article cannot tell you what applies in your case.
 
 Before you start, take advice on:
 
@@ -400,14 +400,14 @@ Start with lower-risk work | Build trust on work with comfortable deadlines befo
 
 {{exercise:overseas-before-first-file}}
 
-## Travelling with client work
+## Do the same rules apply when you travel?
 
-None of this only applies to people who live abroad. A UK-based assistant heading off on holiday is in the same boat. Do not take client work abroad, log into systems from another country or pack paper files alongside the sun cream without your firm's explicit agreement. Many firms have a policy on working from abroad, so read it before you book. And if someone asks you to look at something urgent while you are away, tell your supervisor where you are before you log in.
+These points apply to UK-based staff who travel as well as to people who live abroad. Do not take client work abroad, log into systems from another country or travel with paper files without your firm's explicit agreement. Many firms have a policy on working from abroad, so read it before you book. If someone asks you to look at something urgent while you are away, tell your supervisor where you are before you log in.
 
-## Offshore legal support: being found by UK firms
+## How do UK firms find overseas legal support?
 
-Firms that do use overseas support want evidence that you know England and Wales practice, on top of general legal or administrative experience. A structured qualification such as the [ALA Certified Legal Assistant programme](/qualification), built around legal support in England and Wales, can help you show that knowledge. It is a private professional credential and is not regulated or externally accredited. Certified members can create a profile in the Academy's [directory of legal assistants](/directory); enquiries come through the platform rather than via published contact details.
+Firms that use overseas support want evidence that you understand practice in England and Wales, in addition to general legal or administrative experience. A structured qualification such as the [ALA Certified Legal Assistant programme](/qualification), built around legal support in England and Wales, can help you show that knowledge. It is a private professional credential and is not regulated or externally accredited. Certified members can create a profile in the Academy's [directory of legal assistants](/directory); enquiries come through the platform rather than via published contact details.
 
-Nobody can promise steady demand for overseas support, and firms' appetite for it varies. The most persuasive thing you can bring to the first conversation is proof that you have already worked through the questions in this guide.
+Demand for overseas support varies between firms, and nobody can promise a steady flow of work. The most persuasive thing you can bring to a first conversation is evidence that you have already worked through the questions in this guide.
 
 {{cta:certification}}

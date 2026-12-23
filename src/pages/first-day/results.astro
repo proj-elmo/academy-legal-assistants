@@ -22,21 +22,21 @@ const status = await getMemberStatus(u.id);
 const pct = (x: number) => Math.round(x * 100);
 const firstName = u.name.split(" ")[0];
 const R = 52, C = 2 * Math.PI * R;
-const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "Not right" } as Record<string, string>;
+const verdictLabel = { correct: "Correct", partial: "Partly correct", incorrect: "Incorrect" } as Record<string, string>;
 ---
-<App title={`${LESSON.title} — your results`}>
+<App title={`Your results for ${LESSON.title}`}>
   {!report ? (
     <div class="en-card" style="max-width:720px">
       <p class="eyebrow">Free lesson</p>
       <h1 style="font-size:2rem">{row ? "Finish your first day to see your report" : "Try Your First Day at a Law Firm"}</h1>
-      <p class="muted">{row ? "You have started the free lesson but not finished it yet. Your answers so far are saved." : "A 12-minute interactive lesson: triage an inbox, check a letter, handle a phone call and receive a personal competency report."}</p>
-      <a class="btn btn-gold" href="/first-day"><span class="arrow">{row ? "Continue the lesson" : "Start the lesson"}</span></a>
+      <p class="muted">{row ? "You have started the free lesson but not finished it. Your answers so far are saved." : `An interactive lesson of about ${LESSON.estimatedMinutes} minutes. You find your way around a fictional firm, triage an inbox, check a letter, handle a phone call and answer a short knowledge check, then receive a competency report.`}</p>
+      <a class="btn btn-gold" href="/first-day"><span class="arrow">{row ? "Continue the lesson" : "Begin the lesson"}</span></a>
     </div>
   ) : (
     <div class="fd fd-report-ssr">
       <section class="fd-results-hero" style="border-radius:6px">
         <div style="padding-inline:clamp(1.25rem,4vw,2.5rem)">
-          <p class="eyebrow">Full assessment report · completed {fmtDate(row!.completed_at)}</p>
+          <p class="eyebrow">Free lesson report · completed {fmtDate(row!.completed_at)}</p>
           <h1 style="color:#fbf7ec;font-size:clamp(2rem,4.5vw,3rem);max-width:24ch">{firstName}, here is your first day in full.</h1>
           <div class="fd-stats">
             <div class="fd-stat fd-stat-ring">
@@ -45,7 +45,7 @@ const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "No
               <p class="l">Overall score</p>
             </div>
             <div class="fd-stat"><p class="v">{report.xp}<small> XP</small></p><p class="l">Added to your account</p></div>
-            <div class="fd-stat"><p class="v">{report.badges.filter((b) => b.earned).length}<small> of {report.badges.length}</small></p><p class="l">Achievements unlocked</p></div>
+            <div class="fd-stat"><p class="v">{report.badges.filter((b) => b.earned).length}<small> of {report.badges.length}</small></p><p class="l">Achievements earned</p></div>
           </div>
         </div>
       </section>
@@ -62,7 +62,7 @@ const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "No
       <div class="fd-report" aria-labelledby="comp-h">
         <div class="fd-report-chart">
           <h2 id="comp-h" class="fd-h3">Competency profile</h2>
-          <p class="small muted">Each answer is mapped to the Academy's competency framework, the same framework used for every module, simulation and examination.</p>
+          <p class="small muted">Each answer is mapped to the Academy's competency framework, which is also used to report results in the full programme's assessments.</p>
           <div class="fd-radar" set:html={radarSvg(report.competencies.map((c) => ({ short: c.short, label: c.label, score: c.score })))} />
         </div>
         <div class="fd-report-side">
@@ -82,7 +82,7 @@ const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "No
               <span class="fd-badge-art" style="display:block"><Badge category={b.category} tier={b.tier as "bronze" | "silver" | "gold"} icon={b.icon} size={76} locked={!b.earned} /></span>
               <strong>{b.title}</strong>
               <span class="small muted">{b.description}</span>
-              <span class="fd-badge-state small">{b.earned ? "Unlocked" : "Locked"}</span>
+              <span class="fd-badge-state small">{b.earned ? "Earned" : "Not earned"}</span>
             </li>
           ))}
         </ul>
@@ -90,7 +90,7 @@ const verdictLabel = { correct: "Right", partial: "Partly right", incorrect: "No
 
       <section class="fd-sec" aria-labelledby="next-h">
         <h2 id="next-h" class="fd-h3">Recommended next steps</h2>
-        <p class="muted">Ordered from the competency where you have most to gain. Each links to the part of the full programme that develops it.</p>
+        <p class="muted">Listed from your lowest-scoring competency upwards, with the modules of the full programme that cover each one.</p>
         <ol class="fdr-steps">
           {report.nextSteps.map((s) => (
             <li>

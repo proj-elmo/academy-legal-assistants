@@ -27,21 +27,20 @@ const jsonld = {
 };
 ---
 <Base
-  title="Curriculum — ALA Certified Legal Assistant"
-  description={`The full ALA Certified Legal Assistant curriculum: ${stats.modules} modules and ${stats.lessons} lessons across six stages, from the legal profession to practice areas, technology and integrated practice.`}
+  title={`Curriculum and syllabus: ${COURSE.designation}`}
+  description={`The ${COURSE.designation} syllabus: ${stats.modules} modules and ${stats.lessons} lessons in ${COURSE.stages.length} stages, covering the legal profession, professional conduct, core practice skills, the main practice areas, legal technology and integrated practice.`}
   jsonld={jsonld}
 >
   <PageHead
-    eyebrow="Curriculum"
-    title="Twenty modules, from first principles to integrated practice."
-    lede={`${stats.lessons} interactive lessons, ${stats.simulations} law-firm simulations and roughly ${stats.hours} hours of study, arranged in six stages. Each module ends with a graded assessment.`}
-    crumbs={[["/qualification", "Qualification"], ["", "Curriculum"]]}
+    title="Curriculum"
+    lede={`${stats.modules} modules in ${COURSE.stages.length} stages, with ${stats.lessons} interactive lessons, ${stats.simulations} law firm simulations and about ${stats.hours} hours of study. Each module ends with a graded assessment.`}
+    crumbs={[["/qualification", "Certification"], ["", "Curriculum"]]}
     motif="steps"
   >
     <p class="mk-head-meta">
       <span>Jurisdiction <strong>{COURSE.jurisdiction}</strong></span>
       <span>Version <strong>{COURSE.version}</strong></span>
-      <span><strong>{previewCount}</strong> preview lessons free to try</span>
+      <span><strong>{previewCount}</strong> preview lessons free with an account</span>
     </p>
   </PageHead>
 
@@ -100,8 +99,8 @@ const jsonld = {
   <section class="section bg-paper rule-top" aria-labelledby="competencies">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="competencies">The competency framework.</h2>
-        <p>Every lesson, question and simulation task is mapped to one of {COMPETENCIES.length} competencies. Assessment results are reported against the same framework, so revision is targeted.</p>
+        <h2 id="competencies">The competency framework</h2>
+        <p>Every lesson, question and simulation task is mapped to one of {COMPETENCIES.length} competencies. Assessment results are reported against the same framework, so you can see which areas to revise.</p>
       </div>
       <div class="mk-sched-wrap">
         <table class="mk-sched stack-sm">
@@ -117,9 +116,9 @@ const jsonld = {
           </tbody>
         </table>
       </div>
-      <p class="mk-aside-note">Content reflects the law and practice of England and Wales as at the module's review date. Learners are taught to support solicitors and to escalate — not to give legal advice.</p>
+      <p class="mk-aside-note">Content reflects the law and practice of {COURSE.jurisdiction} as at the module's review date. Learners are taught to support solicitors and to escalate matters, not to give legal advice.</p>
     </div>
   </section>
 
-  <ClosingCta title="Try the preview lessons first." />
+  <ClosingCta />
 </Base>

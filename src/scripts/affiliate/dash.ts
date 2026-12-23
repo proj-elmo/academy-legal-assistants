@@ -89,8 +89,8 @@ for (const form of document.querySelectorAll<HTMLFormElement>("form[data-af-api]
     if (err) err.textContent = "";
     try {
       const r = await fetch(form.getAttribute("action") ?? location.pathname, { method: "POST", headers: { "content-type": "application/json", accept: "application/json" }, body: JSON.stringify(data) });
-      const j = await r.json().catch(() => ({ ok: false, error: "Something went wrong" }));
-      if (!r.ok || j.ok === false) throw new Error(j.error || "Something went wrong");
+      const j = await r.json().catch(() => ({ ok: false, error: "The request could not be completed. Try again." }));
+      if (!r.ok || j.ok === false) throw new Error(j.error || "The request could not be completed. Try again.");
       const next = form.dataset.afNext;
       if (next === "stay") {
         announce(j.message || "Saved");

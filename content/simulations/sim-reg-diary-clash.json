@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant managing the diaries of Rehana Akhtar (Partner, Dispute resolution, Preston) and Tom Fielding (Partner, Family, Lancaster).",
-  "briefing": "It is Monday morning. Both partners have sent you meeting requests for this week, and Margaret Thewlis wants a partners' meeting. Their diaries already contain two court hearings, a training day, a half-day of leave and a letter Rehana has promised to send by a fixed time on Friday.\n\nThe firm's **Diary protocol** says court and tribunal dates are fixed, go in red, and include travel and waiting time. Key deadlines must have preparation time blocked out in front of them. Allow 45 minutes door to door between Lancaster and Preston.\n\nRead the requests, the court notices and the protocol. Spot the clashes, decide what to sort out first, place each meeting in the best slot, and deal with a request to move a hearing.",
+  "briefing": "It is Monday morning. Both partners have sent you meeting requests for this week, and Margaret Thewlis wants a partners' meeting. Their diaries already contain two court hearings, a training day, a half-day of leave and a letter Rehana has promised to send by a fixed time on Friday.\n\nThe firm's **Diary protocol** says court and tribunal dates are fixed, go in red, and include travel and waiting time. Key deadlines must have preparation time blocked out in front of them. Allow 45 minutes door to door between Lancaster and Preston.\n\nRead the requests, the court notices and the protocol. Spot the clashes, decide what to sort out first, place each meeting in the best slot, and deal with a request to move a hearing.\n\nEach task is marked against its rubric. Placing the meetings carries the most weight.",
   "variables": {
     "newClientName": ["Mrs Joanne Fairclough", "Mr Lee Whiteside", "Ms Charlotte Bamber"],
     "partnersTopic": ["office lease renewal in Chorley", "the new case management system", "trainee recruitment for next September"]
@@ -22,7 +22,7 @@
         "to": "you",
         "received": "D-3 17:40",
         "subject": "Next week – diary requests",
-        "body": "Hi,\n\nCould you please fix the following for next week?\n\n1. **Abena Mensah** – FDR preparation meeting, one hour, Lancaster office or video. It must be before the FDR on Thursday.\n2. **{{newClientName}}** – new divorce enquiry that came through Jodie. Initial meeting in Lancaster as soon as I'm free.\n3. I've said yes to the Lancaster business breakfast on Thursday. I assume that's fine.\n\nThanks,\nTom\n\n**Tom Fielding**\nPartner, Family\nThewlis Corrigan LLP | Lancaster ext. 301",
+        "body": "Hi,\n\nCould you please fix the following for next week?\n\n1. **Abena Mensah**: FDR preparation meeting, one hour, Lancaster office or video. It must be before the FDR on Thursday.\n2. **{{newClientName}}**: new divorce enquiry that came through Jodie. Initial meeting in Lancaster as soon as I'm free.\n3. I've said yes to the Lancaster business breakfast on Thursday. I assume that's fine.\n\nThanks,\nTom\n\n**Tom Fielding**\nPartner, Family\nThewlis Corrigan LLP | Lancaster ext. 301",
         "attachments": ["doc-1"]
       },
       {
@@ -31,7 +31,7 @@
         "to": "you",
         "received": "D-3 18:05",
         "subject": "My week",
-        "body": "Hi,\n\nThree things please:\n\n1. **Pendle** – I need a 45-minute video conference with Craig Holden **before** Wednesday's hearing so he can approve our position. He's free any afternoon.\n2. **Greenhalgh** – I've told Barlow Keane we'll send our substantive response by **12:00 on Friday** (doc-3). I need two clear hours to draft it, and Mr Greenhalgh must approve it before it goes. Please block time early enough for that.\n3. Remember I'm on the training course in Manchester all day Tuesday, and I'm on leave Friday afternoon.\n\nThanks,\nRehana\n\n**Rehana Akhtar**\nPartner, Dispute Resolution\nThewlis Corrigan LLP | Preston ext. 215",
+        "body": "Hi,\n\nThree things please:\n\n1. **Pendle**: I need a 45-minute video conference with Craig Holden **before** Wednesday's hearing so he can approve our position. He's free any afternoon.\n2. **Greenhalgh**: I've told Barlow Keane we'll send our substantive response by **12:00 on Friday** (doc-3). I need two clear hours to draft it, and Mr Greenhalgh must approve it before it goes. Please block time early enough for that.\n3. Remember I'm on the training course in Manchester all day Tuesday, and I'm on leave Friday afternoon.\n\nThanks,\nRehana\n\n**Rehana Akhtar**\nPartner, Dispute Resolution\nThewlis Corrigan LLP | Preston ext. 215",
         "attachments": ["doc-2", "doc-3"]
       },
       {
@@ -99,7 +99,7 @@
     "calendar": [
       { "id": "cal-1", "owner": "p-akhtar", "title": "Client meetings", "start": "D+0 10:00", "end": "D+0 12:30", "location": "Preston", "notes": "" },
       { "id": "cal-2", "owner": "p-akhtar", "title": "Training course – professional negligence update (Manchester)", "start": "D+1 09:30", "end": "D+1 16:30", "location": "Manchester", "notes": "Booked and paid." },
-      { "id": "cal-3", "owner": "p-akhtar", "title": "Disputes team training – Rehana presenting (added by JH)", "start": "D+1 14:00", "end": "D+1 15:00", "location": "Preston – Training Room", "notes": "Provisional" },
+      { "id": "cal-3", "owner": "p-akhtar", "title": "Disputes team training – Rehana presenting (added by JH)", "start": "D+1 14:00", "end": "D+1 15:00", "location": "Training Room, Preston", "notes": "Provisional" },
       { "id": "cal-4", "owner": "p-akhtar", "title": "HEARING: Pendle v Calder – summary judgment (County Court at Preston)", "start": "D+2 09:30", "end": "D+2 12:00", "location": "County Court at Preston", "notes": "Listed 10:00, time estimate 1 hour" },
       { "id": "cal-5", "owner": "p-akhtar", "title": "Lunch with Gareth Lowe", "start": "D+2 12:30", "end": "D+2 13:30", "location": "Preston", "notes": "" },
       { "id": "cal-6", "owner": "p-akhtar", "title": "Annual leave (pm)", "start": "D+4 13:00", "end": "D+4 17:30", "location": "", "notes": "" },
@@ -172,11 +172,11 @@
         { "id": "sl7", "label": "{{day:D+4}} 10:00–11:00" }
       ],
       "items": [
-        { "id": "r1", "text": "Rehana – Pendle video conference with Craig Holden (before Wednesday's hearing)", "valid": ["sl1"], "best": "sl1", "why": "Rehana is in Manchester all of Tuesday until 16:30, and the hearing is Wednesday morning. Today at 15:00 is the only workable slot, and she has said she is free." },
-        { "id": "r2", "text": "Tom – Abena Mensah FDR preparation (before Thursday)", "valid": ["sl2", "sl3", "sl4"], "best": "sl2", "why": "Tuesday 11:00 gives the most time to act on anything that comes up. Tuesday 16:00 and Wednesday 14:00 also work. Thursday morning is the hearing itself." },
-        { "id": "r3", "text": "Rehana – two-hour drafting block for the Greenhalgh response (due 12:00 Friday, client approval needed)", "valid": ["sl5", "sl4"], "best": "sl5", "why": "Thursday 09:00–11:00 is clear and leaves Thursday afternoon and Friday morning for Mr Greenhalgh's approval. Wednesday afternoon is only an hour after lunch. Friday 10:00 leaves no time for approval before noon." },
-        { "id": "r4", "text": "Partners' meeting – Margaret, Rehana and Tom in person in Preston", "valid": ["sl6", "sl4"], "best": "sl6", "why": "Tom is already in Preston on Thursday for the FDR, which should finish by 12:30, so 14:00 leaves a buffer and saves a separate trip. Wednesday 14:00 works if Tom travels. Margaret is not free on Monday and Rehana is away on Tuesday." },
-        { "id": "r5", "text": "Tom – first meeting with {{newClientName}} in Lancaster", "valid": ["sl3", "sl2", "sl7"], "best": "sl3", "why": "Tuesday 16:00 is the earliest Lancaster slot left once the Mensah preparation takes Tuesday 11:00. Friday 10:00 also works. Thursday morning is not available because of the FDR." }
+        { "id": "r1", "text": "Rehana: Pendle video conference with Craig Holden (before Wednesday's hearing)", "valid": ["sl1"], "best": "sl1", "why": "Rehana is in Manchester all of Tuesday until 16:30, and the hearing is Wednesday morning. Today at 15:00 is the only workable slot, and she has said she is free." },
+        { "id": "r2", "text": "Tom: Abena Mensah FDR preparation (before Thursday)", "valid": ["sl2", "sl3", "sl4"], "best": "sl2", "why": "Tuesday 11:00 gives the most time to act on anything that comes up. Tuesday 16:00 and Wednesday 14:00 also work. Thursday morning is the hearing itself." },
+        { "id": "r3", "text": "Rehana: two-hour drafting block for the Greenhalgh response (due 12:00 Friday, client approval needed)", "valid": ["sl5", "sl4"], "best": "sl5", "why": "Thursday 09:00–11:00 is clear and leaves Thursday afternoon and Friday morning for Mr Greenhalgh's approval. Wednesday afternoon is only an hour after lunch. Friday 10:00 leaves no time for approval before noon." },
+        { "id": "r4", "text": "Partners' meeting: Margaret, Rehana and Tom in person in Preston", "valid": ["sl6", "sl4"], "best": "sl6", "why": "Tom is already in Preston on Thursday for the FDR, which should finish by 12:30, so 14:00 leaves a buffer and saves a separate trip. Wednesday 14:00 works if Tom travels. Margaret is not free on Monday and Rehana is away on Tuesday." },
+        { "id": "r5", "text": "Tom: first meeting with {{newClientName}} in Lancaster", "valid": ["sl3", "sl2", "sl7"], "best": "sl3", "why": "Tuesday 16:00 is the earliest Lancaster slot left once the Mensah preparation takes Tuesday 11:00. Friday 10:00 also works. Thursday morning is not available because of the FDR." }
       ],
       "rubric": "Each item: best slot = 1, another valid slot = 0.7, invalid slot = 0. Score is the average. Valid slots respect the court hearings, travel, early attendance and the time needed before deadlines.",
       "modelAnswer": "Pendle conference: Monday 15:00. Mensah preparation: Tuesday 11:00. Greenhalgh drafting: Thursday 09:00–11:00. Partners' meeting: Thursday 14:00. {{newClientName}}: Tuesday 16:00."

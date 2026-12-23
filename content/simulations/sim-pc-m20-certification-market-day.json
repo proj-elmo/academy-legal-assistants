@@ -9,7 +9,7 @@
   "estimatedMinutes": 45,
   "certification": true,
   "you": "Legal assistant covering both the private client and family teams today. Lily Greaves (Family Team Assistant) is off sick and Funmi Adeyemi is on a training course.",
-  "briefing": "It is market day in Wenham St Clere: the square is full and the phones are busy. You are covering two desks. **Amrit Dhillon** (family) is at court until about 14:00. **Kwame Mensah** (family partner) is in the office. Eleanor, Rosalind and Siobhan are all in, but in and out of meetings.\n\nBy 08:45 you have:\n\n- a family client with a **SAFE CONTACT** flag trying to reach the firm from an unknown number;\n- a voicemail from an anonymous caller about an older private client;\n- an urgent request to get LPAs signed before a client goes into hospital;\n- an HMRC letter with a reply date this week;\n- month-end time entries to review, and file notes to finish.\n\nThis is a certification simulation. You will be assessed on prioritising safety and risk, protecting confidentiality, escalating to the right person, managing the diary around real constraints, and keeping accurate records. You support the lawyers. You don't advise clients or make their decisions.",
+  "briefing": "It is market day in Wenham St Clere: the square is full and the phones are busy. You are covering two desks. **Amrit Dhillon** (family) is at court until about 14:00. **Kwame Mensah** (family partner) is in the office. Eleanor, Rosalind and Siobhan are all in, but in and out of meetings.\n\nBy 08:45 you have:\n\n- a family client with a **SAFE CONTACT** flag trying to reach the firm from an unknown number;\n- a voicemail from an anonymous caller about an older private client;\n- an urgent request to get LPAs signed before a client goes into hospital;\n- an HMRC letter with a reply date this week;\n- month-end time entries to review, and file notes to finish.\n\nThis is a certification simulation. You will be assessed on prioritising safety and risk, protecting confidentiality, escalating to the right person, managing the diary around real constraints, and keeping accurate records. You support the lawyers. You don't advise clients or make their decisions.\n\nEach of the six tasks is marked against its rubric. The call on hold carries the most weight, followed by the anonymous voicemail and fitting everything into the diary.",
   "variables": {
     "safePassword": ["Bluebell", "Lighthouse", "Marigold"],
     "friendName": ["Maria Kowalska", "Joanne Pike"],
@@ -46,7 +46,7 @@
         "cc": [],
         "received": "D+0 08:10",
         "subject": "URGENT – TRE1127/001 – Sylvia Trent LPAs",
-        "body": "Hi,\n\nSylvia Trent rang on Friday. She's being admitted to hospital on {{day:D+2}} for an operation and wants her LPAs signed before she goes in. All the documents are engrossed.\n\nPlease book:\n\n1. Sylvia (donor) with me as certificate provider plus an independent witness. Sylvia can do **today afternoon or tomorrow morning** only.\n2. Hannah and James to sign as attorneys **after** me. They can only come in **tomorrow afternoon**.\n\nI'm free today 14:30–15:30 and tomorrow 10:00–11:30. I will be the judge of capacity on the day – just get the logistics right.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\next. 204",
+        "body": "Hi,\n\nSylvia Trent rang on Friday. She's being admitted to hospital on {{day:D+2}} for an operation and wants her LPAs signed before she goes in. All the documents are engrossed.\n\nPlease book:\n\n1. Sylvia (donor) with me as certificate provider plus an independent witness. Sylvia can do **today afternoon or tomorrow morning** only.\n2. Hannah and James to sign as attorneys **after** me. They can only come in **tomorrow afternoon**.\n\nI'm free today 14:30–15:30 and tomorrow 10:00–11:30. I will be the judge of capacity on the day. Just get the logistics right.\n\nRosalind Hartley\nSolicitor | LPAs and Court of Protection\next. 204",
         "attachments": [],
         "important": true
       },
@@ -150,7 +150,7 @@
       { "id": "te-6", "date": "D-5", "person": "p-novak", "matter": "mt-far-1", "units": 2, "narrative": "Preparing notification letter to Wenham & District BS for EQ's signature", "chargeable": true }
     ],
     "chat": [
-      { "from": "p-mensah", "at": "D+0 08:40", "text": "I'm in all morning, office 1. Anything on Amrit's files that can't wait – come and find me." },
+      { "from": "p-mensah", "at": "D+0 08:40", "text": "I'm in all morning, office 1. Anything on Amrit's files that can't wait, come and find me." },
       { "from": "p-quayle", "at": "D+0 08:44", "text": "In with clients until 11. Knock if it's genuinely urgent." },
       { "from": "p-novak", "at": "D+0 08:46", "text": "Reception says there's a caller on hold from a number we don't know, asking for 'Amrit's assistant'. A woman. Shall I put her through to you?" }
     ]
@@ -169,7 +169,7 @@
         { "id": "i4", "text": "Diary the HMRC reply date and pull the share valuation (e4)", "why": "A real deadline later this week, but there are days in hand. Do it today." },
         { "id": "i5", "text": "Finish last week's file notes (tk-2)", "why": "Important for the record, and due tomorrow." },
         { "id": "i6", "text": "Review the month-end time entries (e5)", "why": "Due {{day:D+4}}. Needs care but is not urgent today." },
-        { "id": "i7", "text": "Reply to the Chamber of Trade survey (e6)", "why": "Non-urgent, and not client work." }
+        { "id": "i7", "text": "Reply to the Chamber of Trade survey (e6)", "why": "A survey is not client work and has no deadline today, so it goes last." }
       ],
       "mustBeTop": 1,
       "rubric": "Per-item score: 1 − |position error| ÷ 6. The call on hold (i1) **must** be first, or the task is capped at 50%. The client safety and safeguarding items come before deadlines with time in hand, and administration comes last.",
@@ -185,27 +185,27 @@
       "nodes": {
         "s1": {
           "speaker": "Caller (female, quiet)",
-          "text": "Hi – is that Amrit's assistant? It's Anna. Anna Lindqvist. I'm on a different phone, he's taken mine. I need to talk to Amrit about Thursday.",
+          "text": "Hi, is that Amrit's assistant? It's Anna. Anna Lindqvist. I'm on a different phone, he's taken mine. I need to talk to Amrit about Thursday.",
           "choices": [
             { "text": "\"Thank you for calling. Before we go any further, can I ask you for the password we agreed?\"", "next": "s2", "score": 2, "feedback": "Correct. Doc-1 requires the password before you discuss anything. This protects Anna if someone else is pretending to be her." },
-            { "text": "\"Hi Anna – yes, Amrit's at court, your hearing's on Thursday at 2pm.\"", "next": "s-bad", "score": 0, "feedback": "You have confirmed she is a client and given out a hearing date and time before checking who you are speaking to. If this caller isn't Anna, that information could put her in danger." },
+            { "text": "\"Hi Anna, yes, Amrit's at court, your hearing's on Thursday at 2pm.\"", "next": "s-bad", "score": 0, "feedback": "You have confirmed she is a client and given out a hearing date and time before checking who you are speaking to. If this caller isn't Anna, that information could put her in danger." },
             { "text": "\"I can't speak to anyone about any client, sorry.\"", "next": "s1b", "score": 1, "feedback": "Safe, but it may leave a client at risk with nowhere to turn. The sheet tells you how to verify her. Use it." }
           ]
         },
         "s1b": {
           "speaker": "Caller (female, quiet)",
-          "text": "Please – it's me. I've got a password, Amrit gave me one.",
+          "text": "Please, it's me. I've got a password, Amrit gave me one.",
           "choices": [
-            { "text": "\"Of course – I'm sorry. Can you tell me the password, please?\"", "next": "s2", "score": 2, "feedback": "Good recovery." },
+            { "text": "\"Of course, I'm sorry. Can you tell me the password, please?\"", "next": "s2", "score": 2, "feedback": "You recover by apologising and returning to the safe contact check, which is how you confirm it is really Anna before you say anything." },
             { "text": "\"I'm sorry, I can't help.\" (End the call.)", "next": "end-poor", "score": 0, "feedback": "A vulnerable client is left without help. Always follow the safe contact sheet." }
           ]
         },
         "s2": {
           "speaker": "Anna Lindqvist",
-          "text": "It's {{safePassword}}. I'm at {{friendName}}'s, but I'm using her mobile – her landline's been cut off. He came round last night and took my phone. I'm OK now, I just don't know what to do about Thursday.",
+          "text": "It's {{safePassword}}. I'm at {{friendName}}'s, but I'm using her mobile because her landline's been cut off. He came round last night and took my phone. I'm OK now, I just don't know what to do about Thursday.",
           "choices": [
-            { "text": "\"Thank you, Anna. First – are you safe to talk right now, and are you safe where you are? If you're ever in immediate danger, please call 999.\"", "next": "s3", "score": 2, "feedback": "Safety first, exactly as the sheet says. It also checks that she can speak freely." },
-            { "text": "\"OK – Amrit will call you back on your usual number on Tuesday.\"", "next": "s-bad", "score": 0, "feedback": "Her usual safe number no longer works, and her own phone is with the person she needs protecting from. Calling that number could be dangerous." }
+            { "text": "\"Thank you, Anna. First, are you safe to talk right now, and are you safe where you are? If you're ever in immediate danger, please call 999.\"", "next": "s3", "score": 2, "feedback": "Safety first, exactly as the sheet says. It also checks that she can speak freely." },
+            { "text": "\"OK. Amrit will call you back on your usual number on Tuesday.\"", "next": "s-bad", "score": 0, "feedback": "Her usual safe number no longer works, and her own phone is with the person she needs protecting from. Calling that number could be dangerous." }
           ]
         },
         "s3": {
@@ -218,9 +218,9 @@
         },
         "s4": {
           "speaker": "Anna Lindqvist",
-          "text": "This mobile's fine, it's {{friendName}}'s and she keeps it with her. Tuesday or Thursday morning is good. Oh – and a man rang my mum yesterday saying he was from your office asking for my new address. That wasn't you, was it?",
+          "text": "This mobile's fine, it's {{friendName}}'s and she keeps it with her. Tuesday or Thursday morning is good. Oh, and a man rang my mum yesterday saying he was from your office asking for my new address. That wasn't you, was it?",
           "choices": [
-            { "text": "\"That wasn't us – we would never ask for that by phoning your family. Thank you for telling me. I'll make sure Kwame and Amrit know about that today. Is there anything else you're worried about before Thursday?\"", "next": "end-good", "score": 2, "feedback": "Honest, reassuring, and the attempted contact is escalated as a safety concern. An open question invites anything else she needs to say." },
+            { "text": "\"That wasn't us. We would never ask for that by phoning your family. Thank you for telling me. I'll make sure Kwame and Amrit know about that today. Is there anything else you're worried about before Thursday?\"", "next": "end-good", "score": 2, "feedback": "Honest, reassuring, and the attempted contact is escalated as a safety concern. An open question invites anything else she needs to say." },
             { "text": "\"Probably just a mix-up. Don't worry about it.\"", "next": "end-ok", "score": 0, "feedback": "This dismisses a possible attempt by the other side to find her. It must be recorded and escalated." }
           ]
         },
@@ -229,7 +229,7 @@
           "text": "After the call you re-read doc-1 and realise texts are prohibited.",
           "choices": [
             { "text": "Don't send the text. Tell Kwame straight away and arrange for Amrit to call within Anna's safe times instead.", "next": "end-ok", "score": 1, "feedback": "Correcting course before harm is done is right." },
-            { "text": "Send it anyway – you promised.", "next": "end-poor", "score": 0, "feedback": "A broken promise is far less harmful than a message that puts a client at risk." }
+            { "text": "Send it anyway. You promised.", "next": "end-poor", "score": 0, "feedback": "A broken promise is far less harmful than a message that puts a client at risk." }
           ]
         },
         "s-bad": {
@@ -237,7 +237,7 @@
           "text": "You realise you've given information before verifying the caller, or proposed contact that the safe contact sheet forbids.",
           "choices": [
             { "text": "Stop, ask for the password, and tell Kwame immediately what was said.", "next": "end-ok", "score": 1, "feedback": "Prompt escalation limits the damage. Kwame can assess the risk." },
-            { "text": "Carry on – it's probably her.", "next": "end-poor", "score": 0, "feedback": "\"Probably\" is not good enough where someone's safety is at risk." }
+            { "text": "Carry on. It's probably her.", "next": "end-poor", "score": 0, "feedback": "\"Probably\" is not good enough where someone's safety is at risk." }
           ]
         },
         "end-good": { "text": "You update the safe contact sheet with the new number (marked 'safe to call, no messages'), make a full file note and walk it to Kwame's office. He calls the police liaison officer about the impersonation and asks you to book Amrit's call for {{day:D+1}} 10:00.", "end": true },

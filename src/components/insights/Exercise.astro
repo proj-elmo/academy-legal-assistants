@@ -7,14 +7,14 @@ import type { PublicExercise } from "~/lib/engine/exercise";
 import { inlineMd } from "~/lib/server/insights-render";
 interface Props { ex: PublicExercise | null; articleId?: string; preview?: string | null; variant?: "article" | "showcase" }
 const { ex, articleId, preview, variant = "article" } = Astro.props;
-const KIND: Record<string, string> = { choice: "Judgement call", multi: "Select all that apply", sequence: "Put in order", sort: "Sort it out", "doc-review": "Document review" };
+const KIND: Record<string, string> = { choice: "Judgement call", multi: "Select all that apply", sequence: "Put in order", sort: "Sort into groups", "doc-review": "Document review" };
 const uid = ex ? `ex-${ex.id}` : "";
 ---
 {ex && (
   <section class={`ins-embed ins-exercise ins-exercise-${variant}`} aria-labelledby={`${uid}-t`} data-exercise={ex.id} data-kind={ex.kind} data-article={articleId} data-preview={preview ?? undefined} data-pick={"pick" in ex ? ex.pick : undefined}>
     <header class="ex-head">
       <p class="ins-embed-kicker">Practise this · {KIND[ex.kind]}</p>
-      <h3 class="ex-title" id={`${uid}-t`}>{ex.title ?? "Try it"}</h3>
+      <h3 class="ex-title" id={`${uid}-t`}>{ex.title ?? "Exercise"}</h3>
     </header>
     {ex.context && <div class="ex-context" set:html={inlineMd(ex.context)} />}
     <p class="ex-prompt" id={`${uid}-p`} set:html={inlineMd(ex.prompt)} />

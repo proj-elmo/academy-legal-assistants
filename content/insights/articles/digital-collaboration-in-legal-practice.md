@@ -1,8 +1,8 @@
 ---
 {
   "slug": "digital-collaboration-in-legal-practice",
-  "title": "Digital collaboration in a law firm: chat, video and shared workspaces without the mess",
-  "dek": "Legal teams now live in chat channels, video calls and shared workspaces as much as in email. How digital collaboration in a law firm should work: the right channel for the message, a complete file, safe sharing outside the firm and video meetings that keep confidences.",
+  "title": "How should digital collaboration work in a law firm?",
+  "dek": "Legal teams now work in chat channels, video calls and shared workspaces as well as email. How digital collaboration in a law firm should work: choosing the channel, keeping the file complete, sharing safely outside the firm and protecting confidential information in video meetings.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -59,13 +59,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Pick the channel by purpose: chat for quick internal coordination, email or the file for anything that belongs on the matter record, a call for anything complex or sensitive.",
-    "If it matters to the matter, it goes on the file. Decisions made in chat or on a call must be captured in the firm's record system.",
-    "Share outside the firm only by approved methods, with the narrowest access that will do, and take access away when the job is finished.",
-    "Treat a video meeting like a meeting room: approved platform, controlled invitations, a private space and great care with screen sharing.",
-    "Clear, courteous messages and a named owner for every task are what make a scattered team work."
+    "Confirm any instruction or decision made in chat or on a call by an email or file note saved to the matter.",
+    "Share documents outside the firm only through the approved portal or transfer service, view-only and with an expiry date where possible, and revoke access when the work ends.",
+    "In video meetings, check who has joined before discussing anything confidential, and share a single window rather than your whole screen.",
+    "Put the matter, the point and what you need in the first line of every internal message, and give each task a named owner and due date."
   ],
-  "seoTitle": "Digital collaboration in a law firm: a practical guide",
+  "seoTitle": "How should digital collaboration work in a law firm?",
   "seoDescription": "How a law firm team should use chat, video calls and shared workspaces: picking the channel, keeping the file complete, sharing safely, guarding confidences.",
   "sources": [
     {
@@ -104,7 +103,7 @@
   "exercises": [
     {
       "id": "collab-right-channel",
-      "title": "Pick the right channel",
+      "title": "Which channel should each message use?",
       "spec": {
         "kind": "sort",
         "prompt": "Put each message in the channel this guide would use for it.",
@@ -159,7 +158,7 @@
             "bucket": "record"
           }
         ],
-        "explanation": "Quick internal coordination with no lasting significance suits chat (the deed turning up is welcome news, though if it matters to the history of the matter, note it on the file too). Instructions and decisions are part of the matter record, so they go in an email or file note saved to the matter. Bad news is delivered by a call, with a file note afterwards. Large or sensitive documents travel through the firm's secure portal or approved transfer method, never as ordinary email attachments or in chat."
+        "explanation": "Quick internal coordination with no lasting significance suits chat (if the deed's location matters to the history of the matter, note it on the file too). Instructions and decisions are part of the matter record, so they go in an email or file note saved to the matter. Bad news is delivered by a call, with a file note afterwards. Large or sensitive documents are sent through the firm's secure portal or approved transfer method, never as ordinary email attachments or in chat."
       }
     }
   ],
@@ -283,70 +282,70 @@
   ]
 }
 ---
-## Digital collaboration in a law firm: the office moved online
+## What does digital collaboration in a law firm involve?
 
-Legal work was never a solo act. A fee earner, a legal assistant, a trainee, possibly counsel and certainly the client all pile into the same matter. What has changed is the venue. Digital collaboration in a law firm now means team chat, video calls and shared workspaces where three people can edit one document at once, all running alongside email. The tools make teams quicker and make hybrid and remote working possible. They have also invented several new ways for information to wander off and for the matter file to develop holes.
+A matter usually involves several people: a fee earner, a legal assistant, perhaps a trainee or counsel, and the client. Digital collaboration in a law firm now means team chat, video calls and shared workspaces in which several people can edit one document at once, all used alongside email. These tools make teams quicker and make hybrid and remote working possible. They also create new ways for information to reach the wrong people and for gaps to appear in the matter file.
 
-This guide covers how to use those tools properly: the right channel, a complete record, safe sharing and video meetings that do not leak. It sits within our [vendor-neutral tour of the software legal assistants use](/insights/essential-software-for-legal-assistants). For the human side of working at a distance, see [working with remote legal teams across time zones](/insights/working-with-remote-legal-teams-across-time-zones).
+This guide covers how to use those tools properly: choosing the channel, keeping a complete record, sharing safely and running video meetings that protect confidential information. It forms part of our [vendor-neutral guide to the software legal assistants use](/insights/essential-software-for-legal-assistants). For working with colleagues at a distance, see [working with remote legal teams across time zones](/insights/working-with-remote-legal-teams-across-time-zones).
 
-## Choosing the right channel for the message
+## Which channel should you use?
 
-Each tool has a job. Use the wrong one and instructions vanish into a chat thread or a confidential document goes somewhere it should not.
+Each tool has a purpose. Using the wrong one can mean instructions are lost in a chat thread or a confidential document reaches someone it should not.
 
 | Channel | Best for | Not for |
 |---|---|---|
-| Team chat | Quick internal coordination: who is in, "where has this got to?", short questions | Instructions, decisions or anything that must sit on the matter record; anything for clients |
-| Email or a note saved to the matter | Instructions, decisions, updates to clients and other parties, anything you might have to prove later | Rapid back-and-forth on trivia |
+| Team chat | Quick internal coordination: who is in, progress checks, short questions | Instructions, decisions or anything that must be on the matter record; anything for clients |
+| Email or a note saved to the matter | Instructions, decisions, updates to clients and other parties, anything you might need to prove later | Rapid exchanges on minor points |
 | Call or video, then a file note | Complex, urgent or sensitive conversations; bad news | Detailed figures without written confirmation |
 | Shared workspace or co-authoring | Drafting and reviewing documents together inside the firm | Bypassing the firm's document management system and version control |
 | Secure portal or approved transfer | Sending large or sensitive documents to clients and others | Routine messages |
 
-One test covers most situations: **if it matters to the matter, it belongs on the file.** A decision taken in chat or on a call must be captured in an email or file note saved to the matter. Otherwise, six months on, it did not happen.
+One test covers most situations: **if it matters to the matter, it belongs on the file.** A decision made in chat or on a call must be recorded in an email or file note saved to the matter. Otherwise, six months later, there is no evidence it was made. Chat threads are also hard to search for the one message that matters, usually because it reads "ok go ahead".
 
 {{exercise:collab-right-channel}}
 
-## Chat: quick, handy and easy to get wrong
+## Using team chat professionally
 
-Team chat is brilliant for the dozens of tiny coordination messages that fly round a team every day. It is also where people forget they are at work. A few habits keep it professional:
+Team chat suits the many short coordination messages a team exchanges every day. It is also where people most easily forget they are writing at work. These habits keep it professional:
 
-- **It is written communication at work.** Chat messages are stored, they are searchable, and they may need to be disclosed in some circumstances. Write nothing you would mind a client, a supervisor or a court reading. That includes the eye-roll emoji.
-- **Keep client detail to the minimum.** Use matter numbers and short descriptions. Do not paste documents or personal data into chat unless your firm allows it.
-- **Post in the right place.** Team or matter channels for shared information, direct messages for one-to-one coordination. Before you post, check that everyone in the channel should see the message, particularly where an ethical wall is in place.
-- **Move it to the record.** When a chat produces an instruction or decision, confirm it by email or file note on the matter.
-- **Respect availability.** Status indicators and quiet hours exist for a reason. Flag urgent items clearly, and pick up the phone for anything genuinely urgent.
-- **Personal messaging apps are off limits for client work.** Consumer apps sit outside the firm's security, retention and supervision.
+- **Treat it as written communication at work.** Chat messages are stored and searchable, and they may need to be disclosed in some circumstances. Write nothing you would mind a client, a supervisor or a court reading, emojis included.
+- **Keep client detail to a minimum.** Use matter numbers and short descriptions. Do not paste documents or personal data into chat unless your firm allows it.
+- **Post in the right place.** Use team or matter channels for shared information and direct messages for one-to-one coordination. Before posting, check that everyone in the channel should see the message, particularly where an ethical wall is in place.
+- **Move decisions to the record.** When a chat produces an instruction or decision, confirm it by email or file note on the matter.
+- **Respect availability.** Observe status indicators and quiet hours. Mark urgent items clearly, and phone for anything that cannot wait.
+- **Do not use personal messaging apps for client work.** Consumer apps are outside the firm's security controls, and messages sent on them are not retained or supervised by the firm.
 
 ## Shared workspaces and co-authoring
 
-Online workspaces let several people edit a document simultaneously and watch each other's changes appear. Wonderful for internal drafting. Less wonderful for legal version control, where the firm needs to know exactly what was agreed and when, and a document that silently rewrites itself sits awkwardly with that.
+Online workspaces let several people edit a document at the same time and see each other's changes. That helps with internal drafting, but legal work needs strict version control, because the firm must know exactly what was agreed and when. A document that changes continuously without clear versions makes that difficult.
 
 The ground rules:
 
-- **Know where the master lives.** In most firms it is the [document management system](/insights/document-management-in-law-firms). If a document is co-authored elsewhere, the agreed version goes back into the DMS, following the firm's procedure.
+- **Know where the master copy is kept.** In most firms it is the [document management system](/insights/document-management-in-law-firms). If a document is co-authored elsewhere, the agreed version goes back into the DMS, following the firm's procedure.
 - **Label status clearly.** Working drafts, versions sent to the client and agreed versions should be impossible to confuse.
-- **Use comments and track changes on purpose.** Resolve comments before anything leaves the building, and clean metadata under firm procedure.
-- **No parallel copies.** Downloading a copy to edit offline and then emailing it round defeats the point and breeds rival versions.
+- **Use comments and tracked changes deliberately.** Resolve comments before anything leaves the firm, and clean metadata under firm procedure.
+- **Avoid parallel copies.** Downloading a copy to edit offline and then circulating it by email creates competing versions. Most version disputes in firms can be traced back to someone who was only going to make one small change offline.
 
-## Secure document sharing outside the firm
+## How to share documents securely outside the firm
 
-Clients, counsel, experts and the other side's solicitors all need documents. Shared links and guest access make that effortless, which is precisely the problem.
+Clients, counsel, experts and the other side's solicitors all need documents. Shared links and guest access make sharing easy, and that ease is the risk.
 
 ```process
 Use the approved method | Share only through the firm's approved portal, workspace or transfer service, never a personal account.
-Check the recipient | Confirm who should get access and that the address is right.
+Check the recipient | Confirm who should have access and that the address is correct.
 Grant the narrowest access | Only the documents needed, view-only unless editing is required, with an expiry date where possible.
-Check what is visible | Make sure a shared folder holds nothing else: no other documents, internal notes or other clients' material.
+Check what is visible | Make sure a shared folder contains nothing else: no other documents, internal notes or other clients' material.
 Remove access when done | Revoke guest access and links when the work ends or the person's role changes.
 ```
 
-Under UK data protection law, firms must protect personal data with appropriate technical and organisational measures, and solicitors must keep client affairs confidential. A link that hands a stranger access to a client's documents can be a personal data breach. If you share something with the wrong person, report it at once under firm procedure. Do not quietly revoke the link and hope.
+Under UK data protection law, firms must protect personal data with appropriate technical and organisational measures, and solicitors must keep client affairs confidential. A link that gives a stranger access to a client's documents can be a personal data breach. If you share something with the wrong person, report it at once under firm procedure rather than simply revoking the link.
 
 > [!WARNING] Links and attachments from outside
-> Collaboration invitations and shared-document links are a favourite costume for phishing. If an unexpected invitation asks you to sign in, check it independently before you click. See [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals).
+> Collaboration invitations and shared-document links are commonly imitated in phishing. If an unexpected invitation asks you to sign in, verify it independently before clicking. See [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals).
 
-## Video meetings that keep confidences
+## How to keep video meetings confidential
 
-A video meeting deserves the same care as a meeting room, with the added hazard that the meeting room is your spare bedroom. The NCSC publishes guidance on securing online meetings and on configuring video conferencing services. For legal support staff, the practical points are:
+A video meeting needs the same care as a meeting room, with the added risk that you may be joining from home. The NCSC publishes guidance on securing online meetings and on configuring video conferencing services. For legal support staff, the practical points are:
 
 | Before | During | After |
 |---|---|---|
@@ -357,25 +356,25 @@ A video meeting deserves the same care as a meeting room, with the added hazard 
 
 For client meetings in particular, including identity checks and attendance notes, see [preparing for client meetings](/insights/preparing-for-client-meetings).
 
-## Habits that hold a scattered team together
+## Working habits for a distributed team
 
-Software does not collaborate. People do. The teams that work best online share a handful of habits:
+Teams that work well online tend to share these habits:
 
 1. **Clear ownership.** Every task has a named owner and a due date, recorded where the whole team can see it.
-2. **Visible status.** Short updates ("bundle sent to court at 14:10") stop colleagues chasing you.
-3. **Concise, complete messages.** Matter, point and what you need, all in the first line.
-4. **Courtesy.** Tone is easily misread in text, so be warmer and clearer than you would be across a desk.
+2. **Visible status.** Short updates ("bundle sent to court at 14:10") mean colleagues do not need to chase you.
+3. **Concise, complete messages.** State the matter, the point and what you need in the first line.
+4. **Courtesy.** Tone is easily misread in text, so write more warmly and clearly than you might speak across a desk.
 5. **One source of truth.** Documents in the DMS, dates in the central diary, decisions on the file.
-6. **Escalate by the right route.** Urgent issues go by phone, not in a chat message that may sit unread until Monday.
+6. **Escalate by the right route.** Urgent issues go by phone, not in a chat message that may not be read until Monday.
 
-If you work remotely, our guides to [handling confidential information away from the office](/insights/managing-confidential-information-remotely) and [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace) cover the home end of all this.
+If you work remotely, our guides to [handling confidential information away from the office](/insights/managing-confidential-information-remotely) and [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace) cover the home side of these practices.
 
-## A day of digital collaboration, done properly
+## A worked example of digital collaboration
 
-Picture this, purely as a hypothetical. A legal assistant in a hybrid property team opens the team channel first thing, where a colleague wants to know whether a signed contract has arrived. She checks the document management system, replies in chat that it was filed at 08:50, and adds the matter number. Mid-morning the fee earner, on a video call, asks for the contract to go to the lender's solicitors. She confirms the instruction by an email filed to the matter, then sends the documents through the firm's secure portal with view-only access that expires in fourteen days. In the afternoon a client video call goes ahead with the waiting room switched on, and afterwards the fee earner's decisions go into a file note. Nothing important exists only in chat.
+Consider this hypothetical. A legal assistant in a hybrid property team checks the team channel first thing, where a colleague has asked whether a signed contract has arrived. She checks the document management system, replies in chat that it was filed at 08:50, and adds the matter number. Mid-morning the fee earner, on a video call, asks for the contract to be sent to the lender's solicitors. She confirms the instruction in an email filed to the matter, then sends the documents through the firm's secure portal with view-only access that expires in fourteen days. In the afternoon a client video call goes ahead with the waiting room enabled, and afterwards the fee earner's decisions are recorded in a file note. Nothing important exists only in chat.
 
-## Going further
+## Further study
 
-Collaboration tools are covered in the Academy's [curriculum](/curriculum), within the modules on legal technology and on remote and virtual legal assistance. For the full map of the systems legal assistants use day to day, head back to [our legal technology guide](/insights/essential-software-for-legal-assistants).
+Collaboration tools are covered in the Academy's [curriculum](/curriculum), within the modules on legal technology and on remote and virtual legal assistance. For an overview of the systems legal assistants use day to day, see [our legal technology guide](/insights/essential-software-for-legal-assistants).
 
 {{cta:certification}}

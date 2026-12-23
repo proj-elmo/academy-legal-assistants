@@ -23,7 +23,7 @@ const mine = (await all<{ x: number }>("SELECT COALESCE(SUM(amount), 0) AS x FRO
     <div>
       <p class="eyebrow">Optional · pseudonymous</p>
       <h1>Leaderboard</h1>
-      <p>A friendly view of XP among learners who have chosen to take part. It shows pseudonyms only — never names, emails or employers — and has no bearing on assessment or certification.</p>
+      <p>XP totals for learners who have chosen to take part. The leaderboard shows pseudonyms only, never names, email addresses or employers, and has no bearing on assessment or certification.</p>
     </div>
     <nav class="en-tabs" aria-label="Period">
       <a href="/leaderboard" aria-current={scope === "week" ? "page" : undefined}>This week</a>
@@ -47,7 +47,7 @@ const mine = (await all<{ x: number }>("SELECT COALESCE(SUM(amount), 0) AS x FRO
             ))}
           </tbody>
         </table>
-      ) : <p class="muted">No one has XP on the leaderboard {scope === "week" ? "this week" : "yet"}.</p>}
+      ) : <p class="muted">No XP has been recorded on the leaderboard {scope === "week" ? "this week" : "yet"}.</p>}
       {scope === "week" && <p class="small muted" style="margin:1rem 0 0">The weekly board resets each Monday (UK time).</p>}
     </section>
 
@@ -59,13 +59,13 @@ const mine = (await all<{ x: number }>("SELECT COALESCE(SUM(amount), 0) AS x FRO
       </section>
 
       <section class="en-card" aria-labelledby="opt-h">
-        <h2 class="en-h2" id="opt-h" style="font-size:1.2rem">{optedIn ? "Your leaderboard settings" : "Take part"}</h2>
+        <h2 class="en-h2" id="opt-h" style="font-size:1.2rem">{optedIn ? "Your leaderboard settings" : "Join the leaderboard"}</h2>
         <form method="post" action="/api/account/preferences" class="stack">
           <input type="hidden" name="_redirect" value={`/leaderboard${scope === "all" ? "?scope=all" : ""}`} />
           <div class="field" style="margin:0">
             <label for="pseudonym">Pseudonym</label>
             <input id="pseudonym" name="pseudonym" type="text" value={pseudo} minlength="3" maxlength="24" pattern="[A-Za-z0-9_ .\-]{3,24}" required aria-describedby="pseudo-hint" />
-            <p class="hint" id="pseudo-hint">3–24 letters, numbers, spaces, dots or hyphens. Please don't use your real name.</p>
+            <p class="hint" id="pseudo-hint">3–24 letters, numbers, spaces, dots or hyphens. Do not use your real name.</p>
           </div>
           <input type="hidden" name="leaderboard_opt_in" value="1" />
           <button class="btn btn-sm" type="submit">{optedIn ? "Save pseudonym" : "Join the leaderboard"}</button>
@@ -79,7 +79,7 @@ const mine = (await all<{ x: number }>("SELECT COALESCE(SUM(amount), 0) AS x FRO
         )}
       </section>
       <section class="en-card en-card-quiet">
-        <p class="small muted" style="margin:0">XP can only be earned once per lesson, question or activity, and once a day for revision, flashcards and the daily challenge, so the board reflects steady study rather than repetition. You can leave at any time; your XP and progress are unaffected.</p>
+        <p class="small muted" style="margin:0">XP can only be earned once per lesson, question or activity, and once a day for revision, flashcards and the daily challenge, so the board reflects steady study rather than repetition. You can leave at any time. Your XP and progress are not affected.</p>
       </section>
     </aside>
   </div>

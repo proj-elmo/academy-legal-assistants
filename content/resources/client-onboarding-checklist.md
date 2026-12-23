@@ -8,7 +8,7 @@ kind: checklist
 
 # Client onboarding checklist
 
-Onboarding protects the client, the firm and you. The steps below reflect common practice in firms regulated by the SRA, including customer due diligence where the Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 apply. The exact sequence, forms and systems differ between firms; your firm's client and matter acceptance procedure always takes priority.
+Onboarding is where the firm checks for conflicts, verifies identity and manages money laundering risk before it acts. The steps below reflect common practice in firms regulated by the SRA, including customer due diligence where the Money Laundering, Terrorist Financing and Transfer of Funds (Information on the Payer) Regulations 2017 apply. The exact sequence, forms and systems differ between firms; your firm's client and matter acceptance procedure always takes priority.
 
 The fee earner decides whether to accept a client and matter. You gather, record and chase.
 

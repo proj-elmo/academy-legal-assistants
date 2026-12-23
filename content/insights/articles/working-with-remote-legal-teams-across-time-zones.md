@@ -1,8 +1,8 @@
 ---
 {
   "slug": "working-with-remote-legal-teams-across-time-zones",
-  "title": "Working across time zones in a remote legal team: handovers, overlap and UK-time deadlines",
-  "dek": "When the solicitor you support is asleep while you work, or stuck in meetings all day in another office, a remote team working across time zones runs on clean handovers, agreed overlap and deadlines nobody can misread. A practical guide to distributed legal teamwork.",
+  "title": "How to work with a remote legal team across time zones",
+  "dek": "When the solicitor you support is asleep while you work, or in meetings all day in another office, working across time zones in a remote team depends on clear handovers, agreed overlap hours and deadlines nobody can misread. A practical guide for legal support staff.",
   "format": "practical-guide",
   "category": "remote-working",
   "tags": [
@@ -58,13 +58,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Agree working hours, a daily overlap window and how to reach someone urgently before the first piece of work, rather than after the first missed deadline.",
-    "Write every deadline in UK time, with the date and the time zone, and confirm it back. UK clocks change on the last Sunday in March and October; other countries change on different dates or not at all.",
-    "A good handover note lets the next person act without asking a single question: status, next steps, deadlines, open risks and where everything is saved.",
-    "Use each channel for what it is good at: the case management system for the record, email for instructions and confirmations, chat for quick questions, calls for anything nuanced or urgent.",
-    "Supervision still applies when you keep different hours. If something time-critical lands and nobody responsible can be reached, escalate through the agreed route instead of deciding it yourself."
+    "Agree your working hours in UK time, a daily overlap window and a named urgent contact and deputy before you start live work.",
+    "Write every deadline with the date, the time and \"UK time\", and confirm instructions back in the same form.",
+    "In the weeks around each UK clock change, recheck your overlap window, recurring meetings and standing deadlines.",
+    "End each day with a handover note that puts urgent items first and says where every piece of work is saved."
   ],
-  "seoTitle": "Working across time zones in a remote legal team",
+  "seoTitle": "How to work across time zones in a remote legal team",
   "seoDescription": "How remote legal assistants work across time zones with a distributed team: overlap hours, handover notes, channels, UK-time deadlines and clock changes.",
   "sources": [
     {
@@ -283,15 +282,15 @@
   ]
 }
 ---
-## Working across time zones in a remote team: nothing happens by accident
+## What does working across time zones in a remote team require?
 
-In an office, half of teamwork happens without anybody deciding it. You notice the solicitor is off the phone and lean over. You overhear that the client rang. You see the partner's coat has gone and know the 6.42pm "just a quick one" is not coming tonight. In a remote team working across time zones, every one of those moments has to be designed on purpose. The same goes for a team in one time zone where people simply keep different hours.
+Working across time zones in a remote team requires written agreements about hours and overlap, deadlines stated in UK time, complete handover notes and an agreed route for urgent issues. In an office, much coordination happens informally: you see that the solicitor is off the phone, you hear that the client called, you notice that the partner has left for the day. In a remote team across time zones, each of those exchanges has to be arranged deliberately. The same applies to a team in one time zone where people keep different hours.
 
-This guide covers the agreements and habits that make remote legal teams work. It belongs to our series on remote legal support, which starts with [how to set up as a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant). If you are based outside the UK, also read our guide to [supporting UK firms from another country](/insights/supporting-uk-law-firms-from-overseas) for the data protection and legal questions.
+This guide covers the agreements and habits that make remote legal teams work. It forms part of our series on remote legal support, which starts with [how to set up as a legal virtual assistant](/insights/how-to-become-a-legal-virtual-assistant). If you are based outside the UK, also read our guide to [supporting UK firms from another country](/insights/supporting-uk-law-firms-from-overseas) for the data protection and legal questions.
 
-## Start with a working agreement
+## What should a working agreement cover?
 
-Before you touch live work, settle the following with your supervising solicitor or team lead, and get it in writing.
+Before you start live work, agree the following with your supervising solicitor or team lead, and record it in writing.
 
 | Question | Why it matters |
 |---|---|
@@ -302,35 +301,35 @@ Before you touch live work, settle the following with your supervising solicitor
 | Where do instructions and updates go? | Keeps the matter record complete and findable |
 | How will my work be checked? | Supervision needs a rhythm, especially early on |
 
-The SRA's [effective supervision guidance](https://www.sra.org.uk/solicitors/guidance/effective-supervision-guidance/) applies to remote and agile working, including where people keep different hours. Supervision can include asynchronous exchanges by email or messaging, but live support should be there when it is needed. The Law Society's good-practice note on [remote supervision](https://www.lawsociety.org.uk/topics/hr-and-people-management/supervision-good-practice-for-remote-supervision-of-junior-staff-and-trainee-solicitors) says much the same: firms should be clear about which arrangements apply.
+The SRA's [effective supervision guidance](https://www.sra.org.uk/solicitors/guidance/effective-supervision-guidance/) applies to remote and agile working, including where people keep different hours. Supervision can include asynchronous exchanges by email or messaging, but live support should be available when it is needed. The Law Society's good-practice note on [remote supervision](https://www.lawsociety.org.uk/topics/hr-and-people-management/supervision-good-practice-for-remote-supervision-of-junior-staff-and-trainee-solicitors) makes a similar point: firms should be clear about which arrangements apply.
 
-## Time zones without the mistakes
+## How do you avoid time zone errors?
 
 ### Write every deadline in UK time
 
-If you adopt one habit from this page, make it this one. Write every deadline in UK time with the date, the time and the zone: "by 10:00 UK time on Thursday 12 March". Ban "tomorrow morning" and "end of day", which mean entirely different things depending on where you are sitting and how optimistic you feel. When an instruction arrives, confirm it back in the same form.
+The most important habit is to write every deadline in UK time with the date, the time and the zone: "by 10:00 UK time on Thursday 12 March". Avoid phrases such as "tomorrow morning" and "end of day", which mean different things in different locations. When an instruction arrives, confirm it back in the same form.
 
-Court time limits and deadlines in court orders are governed by the Civil Procedure Rules and the terms of the order, applied in England and Wales. Working them out is the fee earner's job. Yours is to record the deadline exactly as given, flag any ambiguity and have the work ready with time in hand. Our guide to [keeping control of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) covers diary systems and reminders in detail.
+Court time limits and deadlines in court orders are governed by the Civil Procedure Rules and the terms of the order, applied in England and Wales. Calculating them is the fee earner's responsibility. Your role is to record the deadline exactly as given, flag any ambiguity and have the work ready in good time. Our guide to [keeping control of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) covers diary systems and reminders in detail.
 
-### Watch the clock changes
+### Allow for clock changes
 
-UK clocks go forward one hour on the last Sunday in March and back one hour on the last Sunday in October, moving between Greenwich Mean Time and British Summer Time ([GOV.UK](https://www.gov.uk/when-do-the-clocks-change)). Plenty of countries change on other dates, and plenty never change at all. So for a few weeks a year, or for half of it, the gap between you and the team may be an hour off what you are used to. This is exactly the sort of thing that causes a missed call on a Monday in late March.
+UK clocks go forward one hour on the last Sunday in March and back one hour on the last Sunday in October, moving between Greenwich Mean Time and British Summer Time ([GOV.UK](https://www.gov.uk/when-do-the-clocks-change)). Many countries change on other dates, and many do not change at all. For some weeks of the year, or for half of it, the difference between you and the team may be an hour different from usual, which is a common cause of missed calls in late March.
 
 In the weeks around each change:
 
 - recheck your overlap window and recurring meetings;
 - recheck any standing deadline written in your local time;
-- remind the team in your handover note if your availability in UK time has moved.
+- tell the team in your handover note if your availability in UK time has changed.
 
 {{exercise:timezones-clock-change}}
 
 ### Bank holidays in England and Wales
 
-Bank holidays in England and Wales differ from those in Scotland and Northern Ireland and from your own country's public holidays. GOV.UK publishes the [official list](https://www.gov.uk/bank-holidays). Put them in your calendar, and give the team plenty of warning about any days you will not be working.
+Bank holidays in England and Wales differ from those in Scotland and Northern Ireland and from your own country's public holidays. GOV.UK publishes the [official list](https://www.gov.uk/bank-holidays). Add them to your calendar, and give the team plenty of notice of any days you will not be working.
 
-## The handover note
+## What should a handover note contain?
 
-When people work at different times, the handover note is where the work actually changes hands. A good one lets the next person act without asking a single question. A bad one generates three emails and a missed morning.
+When people work at different times, the handover note is where responsibility for the work passes from one person to the next. A good one lets the next person act without needing to ask questions. An incomplete one leads to follow-up emails and lost time.
 
 ```document
 Handover: Thursday 12 March, 17:30 UK time (illustrative)
@@ -345,18 +344,18 @@ Not started: correspondence with the other side about format. Waiting for your i
 My next start: Friday 07:00 UK time. Urgent before then: [deputy name] per our agreed route. [6]
 ---
 1: Urgent items go first, with a date, a time and the time zone.
-2: Say what was done and exactly where it is saved, so nobody has to go hunting.
+2: Say what was done and exactly where it is saved, so nobody has to search for it.
 3: Next steps make clear who acts next and what they need to do.
 4: Questions that need a legal decision are flagged for the solicitor, not answered by the assistant.
 5: Saying what you have not done matters as much as saying what you have.
-6: Availability and the urgent route close the loop before you log off.
+6: Availability and the urgent route are confirmed before you log off.
 ```
 
 {{exercise:timezones-handover-order}}
 
-## Remote legal team communication: picking the channel
+## Which channel should a remote legal team use for each task?
 
-Remote teams often come unstuck because everything goes everywhere. Agree which channel does which job.
+Remote teams often have problems because messages are spread across every channel. Agree which channel is used for which purpose.
 
 | Channel | Use it for | Avoid using it for |
 |---|---|---|
@@ -365,23 +364,23 @@ Remote teams often come unstuck because everything goes everywhere. Agree which 
 | Firm chat (for example Teams) | Quick questions during overlap hours; checking someone is free | Instructions that must be kept on the file, unless they are then saved there |
 | Phone or video call | Anything nuanced, sensitive or urgent; resolving confusion | Replacing written confirmation of what was agreed |
 
-Whichever channel you use, instructions and decisions get saved to the matter. Consumer messaging apps have no place in client work; our guide to [keeping client information safe outside the office](/insights/managing-confidential-information-remotely) explains why. For the tools themselves, see our piece on [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice).
+Whichever channel you use, save instructions and decisions to the matter. Consumer messaging apps should not be used for client work; our guide to [keeping client information safe outside the office](/insights/managing-confidential-information-remotely) explains why. For the tools themselves, see our article on [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice).
 
-## Working asynchronously, and doing it well
+## How do you work asynchronously?
 
-Asynchronous working means getting on with things without waiting for a live conversation. It only works if your messages are complete.
+Asynchronous working means progressing work without waiting for a live conversation. It depends on complete, clear messages.
 
 - **Ask complete questions.** Give the context, the options you can see, and what you will do if you hear nothing by a stated time, provided that default is safe.
-- **Batch the non-urgent questions** for the overlap window or the handover note instead of firing them off one at a time.
+- **Group non-urgent questions** for the overlap window or the handover note rather than sending them one at a time.
 - **Keep your work visible.** Up-to-date task statuses let the team see progress without having to ask.
-- **Close loops.** When an instruction is done, say so, and say where the result lives.
+- **Confirm completion.** When an instruction is done, say so, and say where the result is saved.
 
 > [!EXAMPLE] A complete question (illustrative)
 > "On the Sample Co bundle: the court order says the bundle must be paginated, but doesn't say whether the index counts as page 1. The firm's precedent starts numbering after the index. Unless you tell me otherwise by 12:00 UK time, I'll follow the precedent and flag it in the covering note."
 
-## When something urgent lands out of hours
+## What should you do when something urgent arrives out of hours?
 
-Sooner or later something time-critical will turn up while the people who can decide it are unreachable: an email from the court, a client in distress, a message from the other side with a deadline attached.
+At some point, something time-critical will arrive while the people who can decide it are unavailable, such as an email from the court, a distressed client, or a message from the other side with a deadline.
 
 ```process
 Assess what you can see | Is there a deadline, and when is it in UK time? Is anyone at risk?
@@ -391,11 +390,11 @@ Do not decide legal questions | Do not reply on the substance, agree anything or
 Make it unmissable | Put it at the top of your handover and send a direct message as well.
 ```
 
-## Boundaries and wellbeing
+## How do you keep reasonable working hours?
 
-Distributed working has a sneaky way of stretching your day: one more message at 10pm, a call parked in your early morning because it suits the office back in the UK. Some flexibility comes with the territory, but routine overwork breeds mistakes, and mistakes in legal work are expensive. Agree your hours, stick to them, and speak up early if the arrangement is not working.
+Distributed working can gradually extend your day, with late messages and early calls arranged to suit the UK office. Some flexibility is part of the arrangement, but regular overwork leads to mistakes, and mistakes in legal work can be costly. Agree your hours, keep to them, and raise it early if the arrangement is not working.
 
-## Practising the skills
+## Where are these skills taught?
 
 Remote communication, task management and prioritisation are taught in Module 19 of the [ALA Certified Legal Assistant curriculum](/curriculum), alongside diary and deadline management in Module 9. To see how the Academy teaches through realistic scenarios, try the free lesson, [Your First Day at a Law Firm](/first-day).
 

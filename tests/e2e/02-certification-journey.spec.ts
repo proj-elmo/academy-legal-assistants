@@ -43,7 +43,7 @@ test("free registration creates a muted, unverified directory profile", async ()
   const card = page.locator(".prof", { hasText: learner.name }).first();
   await expect(card).toBeVisible();
   await expect(card).toHaveClass(/prof-free/);
-  await expect(card).toContainText(/Unverified/i);
+  await expect(card).toContainText(/Registered/i);
   profilePath = (await card.getAttribute("href")) ?? "";
   expect(profilePath).toMatch(/^\/directory\//);
 });
@@ -82,7 +82,7 @@ test("module assessment: server-marked, answers never sent to the browser", asyn
   expect(paper).not.toContain('"explanation"');
   expect(html.length).toBeGreaterThan(0);
   await answerPaperCorrectly(page);
-  await expect(page.locator("h1")).toContainText("Passed");
+  await expect(page.locator("h1")).toContainText("You passed the Module 1 assessment");
 });
 
 test("final examination → certificate → public verification", async ({ browser }) => {

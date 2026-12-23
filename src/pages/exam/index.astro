@@ -24,7 +24,7 @@ const history = await all<{ id: string; started_at: number; submitted_at: number
 const certSims = p.modules.flatMap((m) => m.sims.filter((x) => x.certification));
 const failedModules = p.modules.filter((m) => !m.assessment.passed);
 const checks = [
-  { ok: st.enrolled, label: "Enrolled in the ALA Certified Legal Assistant programme", detail: st.enrolled ? "" : "Enrol to unlock graded assessment.", href: st.enrolled ? null : "/checkout/enrol" },
+  { ok: st.enrolled, label: "Enrolled in the ALA certification programme", detail: st.enrolled ? "" : "Enrolment is required for graded assessment.", href: st.enrolled ? null : "/checkout/enrol" },
   { ok: p.allAssessmentsPassed, label: `All ${MODULES.length} module assessments passed`, detail: `${p.assessmentsPassed} of ${MODULES.length} passed`, href: null },
   { ok: p.certSimsPassed >= p.certSimsTotal, label: "Every certification simulation passed", detail: `${p.certSimsPassed} of ${p.certSimsTotal} passed (pass mark ${s.assessment.simulationPassPercent}%)`, href: "/simulations" },
   { ok: !e.availableAt, label: "No waiting period applies", detail: e.availableAt ? `Available from ${fmtDateTime(e.availableAt)}` : "", href: null },
@@ -36,10 +36,10 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
   <div class="as-intro">
     <p class="eyebrow">ALA Certified Legal Assistant</p>
     <h1 class="as-h1">Final certification examination</h1>
-    <p class="lede">A single sitting that tests the full programme across every competency. Marked on submission; results are released immediately.</p>
+    <p class="lede">The final examination is taken in a single sitting and covers every competency in the programme. It is marked on submission, and your result is shown immediately.</p>
 
     {error && <div class="notice notice-bad" role="alert">{error}</div>}
-    {st.certificate && <div class="notice notice-ok">You are certified. <a href="/certificate/mine">View your certificate</a>.</div>}
+    {st.certificate && <div class="notice notice-ok">You hold ALA certification. <a href="/certificate/mine">View your certificate</a>.</div>}
 
     <section class="as-section" aria-labelledby="elig-h">
       <h2 class="h3" id="elig-h">Eligibility</h2>
@@ -47,8 +47,8 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
         {checks.map((c) => (
           <li class={c.ok ? "is-ok" : "is-todo"}>
             <span class="as-tick" aria-hidden="true">{c.ok ? "✓" : "•"}</span>
-            <span><strong>{c.label}</strong><span class="sr-only">{c.ok ? " — complete" : " — outstanding"}</span>{c.detail && <span class="small muted"> — {c.detail}</span>}
-              {!c.ok && c.href && <> <a class="small" href={c.href}>Go</a></>}</span>
+            <span><strong>{c.label}</strong><span class="sr-only">{c.ok ? ": complete" : ": outstanding"}</span>{c.detail && <span class="small muted"> · {c.detail}</span>}
+              {!c.ok && c.href && <> <a class="small" href={c.href}>View</a></>}</span>
           </li>
         ))}
       </ul>
@@ -73,16 +73,17 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
         <div role="listitem"><span class="v">{s.assessment.examQuestionCount}</span><span class="l">questions across all modules</span></div>
         <div role="listitem"><span class="v">{minutes} min</span><span class="l">{mult !== 1 ? `includes ×${mult} extra time` : "time allowed"}</span></div>
         <div role="listitem"><span class="v">{s.assessment.examPassPercent}%</span><span class="l">pass mark</span></div>
-        <div role="listitem"><span class="v">{s.assessment.examCooldownDays} days</span><span class="l">wait before a retake</span></div>
+        <div role="listitem"><span class="v">{s.assessment.examCooldownDays} days</span><span class="l">waiting period before a retake</span></div>
       </div>
       <ul class="as-rulelist">
-        <li>The timer starts when you begin and runs on the server. It continues if you close the window. When time runs out, your saved answers are submitted automatically.</li>
-        <li>Answers save automatically as you work. You can move between questions and flag any for review before submitting.</li>
-        <li>Examination questions are confidential. Your result shows your score and a competency report, but not the questions or answers.</li>
-        <li>{s.assessment.examMaxAttempts > 0 ? `You may sit the examination up to ${s.assessment.examMaxAttempts} times.` : "There is no fixed limit on attempts, but a waiting period applies after an unsuccessful attempt."} You have used {e.attempts}.</li>
-        <li>The examination is open to you alone. Do not use other people's help, share questions, or record the paper.</li>
+        <li>Candidates must answer {s.assessment.examQuestionCount} questions drawn from every module and must score {s.assessment.examPassPercent}% or more to pass.</li>
+        <li>The time allowed is {minutes} minutes. The timer starts when you begin and is kept by the server, so it continues if you close the window. When the time allowed ends, your saved answers are submitted automatically.</li>
+        <li>Answers are saved automatically. You may move between questions and flag questions for review before you submit.</li>
+        <li>Examination questions are confidential. The result shows your score and a competency report, but not the questions or answers.</li>
+        <li>{s.assessment.examMaxAttempts > 0 ? `Candidates may sit the examination up to ${s.assessment.examMaxAttempts} times.` : "There is no fixed limit on attempts."} A waiting period of {s.assessment.examCooldownDays} days applies after an unsuccessful attempt. Attempts made: {e.attempts}.</li>
+        <li>Candidates must complete the examination alone, without help from others, and must not share, copy or record any part of the paper.</li>
       </ul>
-      <p class="small muted">Need adjustments? {mult !== 1 ? `Your account has a time allowance of ×${mult}.` : "If you need extra time or other reasonable adjustments, set them up before you start."} <a href="/account">Manage accommodations in your account</a>. Time allowances cannot be changed once an attempt has begun.</p>
+      <p class="small muted">{mult !== 1 ? `Your account has a time allowance of ×${mult}.` : "Extra time and other reasonable adjustments must be arranged before you begin."} <a href="/account#accommodations">Manage your examination arrangements</a>. Time allowances cannot be changed once an attempt has begun.</p>
     </section>
 
     {open ? (
@@ -99,7 +100,7 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
         <button class="btn btn-lg btn-gold" type="submit">Begin the examination <span class="arrow" aria-hidden="true"></span></button>
       </form>
     ) : (
-      <div class="notice notice-warn"><strong>The examination is not yet available to you.</strong> Complete the outstanding items above. {e.availableAt && <>You can sit it again from <strong>{fmtDate(e.availableAt)}</strong>. Use the time to revise your weaker competencies in <a href="/revision">Revision</a>.</>}</div>
+      <div class="notice notice-warn"><strong>The examination is not yet available to you.</strong> Complete the outstanding requirements above. {e.availableAt && <>You may sit it again from <strong>{fmtDate(e.availableAt)}</strong>. Revision recommended: a <a href="/revision">revision session</a> focuses on the competencies where you lost marks.</>}</div>
     )}
 
     {history.length > 0 && (
@@ -112,7 +113,7 @@ const pct = (n: number | null) => (n === null ? "—" : `${Math.round(n * 100)}%
               <tr><td>{fmtDateTime(a.started_at)}</td>
                 <td>{a.status === "in_progress" ? <span class="tag tag-muted">In progress</span> : a.passed ? <span class="tag tag-ok">Passed</span> : <span class="tag tag-bad">Not passed</span>}</td>
                 <td>{pct(a.score)}</td>
-                <td>{a.status === "in_progress" ? <a href={`/assessment/take/${a.id}`}>Continue</a> : <a href={`/learn/assessment/result/${a.id}`}>Report</a>}</td></tr>
+                <td>{a.status === "in_progress" ? <a href={`/assessment/take/${a.id}`}>Continue</a> : <a href={`/learn/assessment/result/${a.id}`}>View results</a>}</td></tr>
             ))}</tbody>
           </table>
         </div>

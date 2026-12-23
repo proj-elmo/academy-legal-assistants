@@ -15,19 +15,18 @@ const cert = st.certificate;
 const url = cert ? verifyUrl(cert.credential_id) : "";
 const badge = cert ? appUrl(`/badge/${cert.credential_id}.svg`) : "";
 const embed = cert
-  ? `<a href="${url}" target="_blank" rel="noopener" title="Verify ${COURSE.designation} credential ${cert.credential_id}"><img src="${badge}" alt="${COURSE.designation} — verify credential ${cert.credential_id}" width="120" height="120"></a>`
+  ? `<a href="${url}" target="_blank" rel="noopener" title="Verify ${COURSE.designation} credential ${cert.credential_id}"><img src="${badge}" alt="${COURSE.designation}: verify credential ${cert.credential_id}" width="120" height="120"></a>`
   : "";
 ---
 <App title="Certificate">
   {!cert ? (
     <section class="cert-empty panel">
-      <p class="eyebrow">Your certificate</p>
-      <h1 class="pe-title">You have not been certified yet</h1>
-      <p>Your certificate, digital badge and public verification page are issued automatically when you pass every mandatory module assessment, the required certification simulations and the final certification examination.</p>
+      <h1 class="pe-title">You have not yet been awarded ALA certification</h1>
+      <p>Your certificate, digital badge and public verification page are issued automatically when you pass every mandatory module assessment, the required certification simulations and the final examination.</p>
       {st.enrolled ? (
-        <div class="btn-row"><a class="btn" href="/learn">Continue your pathway</a><a class="btn btn-outline" href="/exam">Certification requirements</a></div>
+        <div class="btn-row"><a class="btn" href="/learn">Continue studying</a><a class="btn btn-outline" href="/exam">Certification requirements</a></div>
       ) : (
-        <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme</a><a class="btn btn-outline" href="/qualification">About the qualification</a></div>
+        <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol online</a><a class="btn btn-outline" href="/qualification">Explore the certification</a></div>
       )}
     </section>
   ) : (
@@ -59,15 +58,15 @@ const embed = cert
             </div>
           </div>
         </div>
-        <figcaption class="small muted">Preview. The PDF is the formal certificate. The name shown is the name on your account when the certificate was issued — contact support if it needs correcting.</figcaption>
+        <figcaption class="small muted">Preview. The PDF is the formal certificate. The name shown is the name on your account when the certificate was issued. Contact support if it needs correcting.</figcaption>
       </figure>
 
       <div class="grid g-2 cert-tools">
         <section class="panel">
           <h2 class="h3">Badges</h2>
           <div class="cert-badges">
-            <figure><img src={`/badge/${cert.credential_id}.svg`} alt="Your live credential badge" width="120" height="120" /><figcaption class="small">Live badge — shows your current status</figcaption></figure>
-            <figure class={st.activeVerified ? "" : "cert-badge-off"}><img src="/brand/badge-active.svg" alt="Active verification badge" width="120" height="120" /><figcaption class="small">{st.activeVerified ? `Active verification until ${fmtDate(st.verificationValidUntil)}` : <>Active verification — <a href="/membership/manage">available with membership</a></>}</figcaption></figure>
+            <figure><img src={`/badge/${cert.credential_id}.svg`} alt="Your live credential badge" width="120" height="120" /><figcaption class="small">Live badge, showing your current status</figcaption></figure>
+            <figure class={st.activeVerified ? "" : "cert-badge-off"}><img src="/brand/badge-active.svg" alt="Active ALA Certified badge" width="120" height="120" /><figcaption class="small">{st.activeVerified ? `Active ALA Certified until ${fmtDate(st.verificationValidUntil)}` : <>Active ALA Certified status is maintained through membership and annual CPD. <a href="/membership/manage">View membership options</a></>}</figcaption></figure>
           </div>
           <a class="btn btn-outline btn-sm" href={`/badge/${cert.credential_id}.svg`} download={`ALA-badge-${cert.credential_id}.svg`}>Download badge (SVG)</a>
         </section>
@@ -75,7 +74,7 @@ const embed = cert
         <section class="panel">
           <h2 class="h3">Share your credential</h2>
           <a class="btn cert-linkedin" href={linkedInUrl(cert)} target="_blank" rel="noopener">Add to LinkedIn profile</a>
-          <p class="small muted">Opens LinkedIn with the credential name, issuing organisation, date, identifier and verification link filled in.</p>
+          <p class="small muted">Opens LinkedIn with the credential name, issuing organisation, date, credential ID and verification link filled in.</p>
           <label for="share-url">Verification link</label>
           <div class="copy-row"><input id="share-url" type="text" readonly value={url} /><button class="btn btn-outline btn-sm" type="button" data-copy="share-url">Copy</button></div>
           <div class="cert-qr-big"><div set:html={qrSvg(url, 132)} /><p class="small muted">QR code for your verification page. Employers can scan it from your printed certificate or CV.</p></div>
@@ -90,7 +89,7 @@ const embed = cert
         <button class="btn btn-outline btn-sm mt-1" type="button" data-copy="embed-code">Copy embed code</button>
       </section>
 
-      <p class="small muted mt-2">Describe your credential accurately: "ALA Certified Legal Assistant (ACLA)". ALA certification is a private professional credential. It is not a regulated legal qualification and does not confer solicitor status.</p>
+      <p class="small muted mt-2">Describe your credential in full as "ALA Certified Legal Assistant", without post-nominal letters. ALA certification is a private professional credential. It is not a regulated legal qualification and does not confer solicitor status.</p>
     </>
   )}
   <script is:inline>

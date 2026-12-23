@@ -9,7 +9,7 @@
   "estimatedMinutes": 35,
   "certification": false,
   "you": "Legal assistant to Eleanor Quayle (Senior Partner), working on the Farrow estate with Graham Fairbairn (Estates Accounts Manager).",
-  "briefing": "Harold Farrow died on {{date:D-38}}. His widow, **Joan Farrow**, is his sole executor and sole beneficiary. Eleanor is acting for her (FAR1088/001).\n\nJoan came in on Friday with a carrier bag of paperwork. Eleanor has asked you to turn it into a working **schedule of assets and liabilities**, prepare the first institution notification and set up the matter plan so nothing is missed.\n\nYou are not deciding questions of law or tax. Where an asset's treatment depends on documents, such as how a house is held or whether a policy is in trust, the fee earner confirms it. But a good assistant sorts the information so that the fee earner can see the questions at a glance. Work from Eleanor's email, the asset information sheet and the estates procedure note.",
+  "briefing": "Harold Farrow died on {{date:D-38}}. His widow, **Joan Farrow**, is his sole executor and sole beneficiary. Eleanor is acting for her (FAR1088/001).\n\nJoan came in on Friday with a carrier bag of paperwork. Eleanor has asked you to turn it into a working **schedule of assets and liabilities**, prepare the first institution notification and set up the matter plan so nothing is missed.\n\nYou are not deciding questions of law or tax. Where an asset's treatment depends on documents, such as how a house is held or whether a policy is in trust, the fee earner confirms it. But a good assistant sorts the information so that the fee earner can see the questions at a glance. Work from Eleanor's email, the asset information sheet and the estates procedure note.\n\nEach task is marked against its rubric. Building the schedule and the matter plan carry the most weight.",
   "variables": {
     "accountEnding": ["4471", "8823", "1906"],
     "carModel": ["Skoda Octavia", "Honda Jazz", "Ford Focus"],
@@ -24,7 +24,7 @@
         "cc": ["p-fairbairn"],
         "received": "D+0 08:15",
         "subject": "FAR1088/001 – schedule, notifications and plan",
-        "body": "Morning,\n\nThank you for sorting Joan's papers. Today please could you:\n\n1. Classify everything on the asset information sheet (doc-2) into the schedule headings I use – I'll confirm anything doubtful.\n2. Prepare the notification letter to Wenham & District Building Society for Harold's sole account – for my signature.\n3. Put the main stages of the administration in order for the matter plan so Graham and I can diary them.\n\nNote: the house title shows Harold and Joan as joint owners with no restriction on the register, and the life policy schedule says it is written in trust for Joan. I've confirmed both.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201 | e.quayle@quayleashworth.example",
+        "body": "Morning,\n\nThank you for sorting Joan's papers. Today please could you:\n\n1. Classify everything on the asset information sheet (doc-2) into the schedule headings I use. I'll confirm anything doubtful.\n2. Prepare the notification letter to Wenham & District Building Society for Harold's sole account, for my signature.\n3. Put the main stages of the administration in order for the matter plan so Graham and I can diary them.\n\nNote: the house title shows Harold and Joan as joint owners with no restriction on the register, and the life policy schedule says it is written in trust for Joan. I've confirmed both.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201 | e.quayle@quayleashworth.example",
         "attachments": ["doc-2", "doc-3"],
         "important": true
       },
@@ -57,7 +57,7 @@
         "cc": [],
         "received": "D+0 09:05",
         "subject": "RE: FAR1088/001 – schedule",
-        "body": "Hi,\n\nWhen you do the schedule, please list the funeral account and Harold's credit card as liabilities so I can set up the estate ledger correctly. The council tax was in Harold's sole name until his death – that's a liability up to the date of death too.\n\nGraham Fairbairn\nEstates Accounts Manager | ext. 220",
+        "body": "Hi,\n\nWhen you do the schedule, please list the funeral account and Harold's credit card as liabilities so I can set up the estate ledger correctly. The council tax was in Harold's sole name until his death, so that's a liability up to the date of death too.\n\nGraham Fairbairn\nEstates Accounts Manager | ext. 220",
         "attachments": [],
         "important": false
       }
@@ -119,8 +119,8 @@
       { "id": "te-2", "date": "D-3", "person": "p-novak", "matter": "mt-far-1", "units": 4, "narrative": "Preparing asset information sheet from papers provided", "chargeable": true }
     ],
     "chat": [
-      { "from": "p-novak", "at": "D+0 09:12", "text": "I've put the three official death certificates in the matter wallet. Remember to ask institutions to return them – we'll need them for the others." },
-      { "from": "p-adeyemi", "at": "D+0 09:20", "text": "Re Michael's email – don't answer the car question. Joan is the executor, and Eleanor needs to advise her on selling estate assets." }
+      { "from": "p-novak", "at": "D+0 09:12", "text": "I've put the three official death certificates in the matter wallet. Remember to ask institutions to return them. We'll need them for the others." },
+      { "from": "p-adeyemi", "at": "D+0 09:20", "text": "Re Michael's email: don't answer the car question. Joan is the executor, and Eleanor needs to advise her on selling estate assets." }
     ]
   },
   "tasks": [
@@ -130,14 +130,14 @@
       "title": "Building the schedule",
       "weight": 4,
       "instructions": "Classify each item on the asset information sheet (doc-2) under Eleanor's schedule headings. Use Eleanor's confirmations in e1 and Graham's email (e4).",
-      "categories": ["Estate asset (sole name – collected by the executor)", "Passes to Joan by survivorship (joint)", "Outside the estate (trust or scheme rules)", "Liability of the estate"],
+      "categories": ["Estate asset (sole name, collected by the executor)", "Passes to Joan by survivorship (joint)", "Outside the estate (trust or scheme rules)", "Liability of the estate"],
       "items": [
-        { "id": "i1", "text": "Wenham & District BS account ending {{accountEnding}} (Harold sole name)", "category": "Estate asset (sole name – collected by the executor)", "why": "A sole-name account forms part of Harold's estate and is collected by his executor." },
-        { "id": "i2", "text": "Ludbury Bank current account (joint names)", "category": "Passes to Joan by survivorship (joint)", "why": "Joint accounts normally pass to the surviving holder. They may still need including in figures for IHT purposes – the fee earner decides." },
+        { "id": "i1", "text": "Wenham & District BS account ending {{accountEnding}} (Harold sole name)", "category": "Estate asset (sole name, collected by the executor)", "why": "A sole-name account forms part of Harold's estate and is collected by his executor." },
+        { "id": "i2", "text": "Ludbury Bank current account (joint names)", "category": "Passes to Joan by survivorship (joint)", "why": "Joint accounts normally pass to the surviving holder. They may still need including in figures for IHT purposes. The fee earner decides that." },
         { "id": "i3", "text": "Orchard End (registered in joint names, no restriction)", "category": "Passes to Joan by survivorship (joint)", "why": "Eleanor confirmed a joint ownership with no restriction on the register (e1), consistent with a joint tenancy. The house passes to Joan by survivorship, although its value may still be relevant for IHT." },
-        { "id": "i4", "text": "Premium Bonds (Harold sole holder)", "category": "Estate asset (sole name – collected by the executor)", "why": "A sole holding is part of the estate." },
-        { "id": "i5", "text": "Shares in {{utilityShares}} (sole name)", "category": "Estate asset (sole name – collected by the executor)", "why": "Sole-name shares are part of the estate. They will need a date-of-death valuation." },
-        { "id": "i6", "text": "{{carModel}} (registered keeper Harold)", "category": "Estate asset (sole name – collected by the executor)", "why": "Harold's personal possessions, including his car, are part of his estate. Whether it can be sold, and when, is a question for Eleanor to advise Joan on (see chat)." },
+        { "id": "i4", "text": "Premium Bonds (Harold sole holder)", "category": "Estate asset (sole name, collected by the executor)", "why": "A sole holding is part of the estate." },
+        { "id": "i5", "text": "Shares in {{utilityShares}} (sole name)", "category": "Estate asset (sole name, collected by the executor)", "why": "Sole-name shares are part of the estate. They will need a date-of-death valuation." },
+        { "id": "i6", "text": "{{carModel}} (registered keeper Harold)", "category": "Estate asset (sole name, collected by the executor)", "why": "Harold's personal possessions, including his car, are part of his estate. Whether it can be sold, and when, is a question for Eleanor to advise Joan on (see chat)." },
         { "id": "i7", "text": "Corn Valley Assurance life policy (written in trust for Joan)", "category": "Outside the estate (trust or scheme rules)", "why": "Eleanor confirmed the policy is written in trust. Proceeds are paid under the trust, not through the will." },
         { "id": "i8", "text": "Wenham Pensions death benefit (trustees' discretion)", "category": "Outside the estate (trust or scheme rules)", "why": "A discretionary scheme benefit is paid by the scheme trustees under the scheme rules, not under the will. The nomination guides their discretion." },
         { "id": "i9", "text": "Funeral director's account", "category": "Liability of the estate", "why": "Funeral expenses are paid from the estate (e4)." },
@@ -191,10 +191,10 @@
       "weight": 2,
       "instructions": "Graham asks you to diary the key inheritance tax date for the Farrow estate. Eleanor has said she will decide whether any IHT is payable. **Which diary entry correctly reflects the rule in the procedure note (doc-3)?**",
       "options": [
-        { "id": "o1", "text": "\"IHT (if payable) due by the end of the sixth month after the month of Harold's death – interest charged after that. Reminder to EQ six weeks before.\"", "correct": true, "why": "This matches doc-3 and gov.uk guidance. A lead-in reminder gives Eleanor time to act." },
-        { "id": "o2", "text": "\"IHT due 12 months after date of death – no reminder needed.\"", "correct": false, "why": "This confuses the payment date with other time limits. Payment is due by the end of the sixth month after the month of death." },
+        { "id": "o1", "text": "\"IHT (if payable) due by the end of the sixth month after the month of Harold's death; interest charged after that. Reminder to EQ six weeks before.\"", "correct": true, "why": "This matches doc-3 and gov.uk guidance. A lead-in reminder gives Eleanor time to act." },
+        { "id": "o2", "text": "\"IHT due 12 months after date of death. No reminder needed.\"", "correct": false, "why": "This confuses the payment date with other time limits. Payment is due by the end of the sixth month after the month of death." },
         { "id": "o3", "text": "\"IHT due when the grant is issued.\"", "correct": false, "why": "It's the other way round: a payment towards any IHT due is usually needed **before** a grant can be obtained." },
-        { "id": "o4", "text": "\"No diary entry – the estate passes to the widow so there won't be any IHT.\"", "correct": false, "why": "That's a tax judgement for Eleanor, not an assumption for the assistant. Diary the date. If no IHT is due, the entry is simply closed." }
+        { "id": "o4", "text": "\"No diary entry. The estate passes to the widow so there won't be any IHT.\"", "correct": false, "why": "That's a tax judgement for Eleanor, not an assumption for the assistant. Diary the date. If no IHT is due, the entry is simply closed." }
       ],
       "rubric": "One mark for the single correct option.",
       "modelAnswer": "**Option o1.** Diary the statutory payment date with a lead-in reminder to the fee earner, and let Eleanor decide whether tax is actually payable."

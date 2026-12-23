@@ -191,9 +191,9 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   site: {
     announcement: "",
-    heroHeadline: "The professional standard for legal assistants.",
+    heroHeadline: "Professional certification for legal assistants",
     heroSub:
-      "A rigorous, practical certification for people who support solicitors and law firms in England and Wales — learned through interactive lessons and realistic law-firm simulations, and assessed on demonstrated competence.",
+      "Develop the knowledge and practical skills needed to support law firms in England and Wales. You study online at your own pace, pass graded assessments and simulated law firm assignments, and earn the ALA Certified Legal Assistant designation.",
     supportEmail: "support@academyoflegalassistants.com",
     faqExtra: [],
   },

@@ -72,16 +72,15 @@ const pa = parseJson<string[]>(p.practice_areas_json, []);
 const sw = parseJson<string[]>(p.software_json, []);
 const join = (s: string) => parseJson<string[]>(s, []).join(", ");
 const upgradeHref = p.tier === "free" ? "/checkout/enrol" : "/membership/manage";
-const upgradeText = p.tier === "free" ? "Shown once you are ALA certified" : "Shown while Active ALA Certified";
-const tierName = { free: "Free (unverified)", certified: "ALA certified", active: "Active ALA Certified" }[p.tier];
+const upgradeText = p.tier === "free" ? "Shown once you are ALA Certified" : "Shown while Active ALA Certified";
+const tierName = { free: "Registered (free account)", certified: "ALA Certified", active: "Active ALA Certified" }[p.tier];
 const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
 ---
 <App title="Directory profile">
   <div class="pe-head row between">
     <div>
-      <p class="eyebrow">Directory profile</p>
-      <h1 class="pe-title">Edit your profile</h1>
-      <p class="muted mb-0">Your listing level: <span class={`tag pro-tier pro-tier-${p.tier}`}>{tierName}</span></p>
+      <h1 class="pe-title">Edit your directory profile</h1>
+      <p class="muted mb-0">Listing status: <span class={`tag pro-tier pro-tier-${p.tier}`}>{tierName}</span></p>
     </div>
     <div class="btn-row">
       {p.listed && !p.hidden_by_admin ? <a class="btn btn-outline btn-sm" href={`/directory/${p.slug}`} target="_blank">View public profile</a> : <span class="tag tag-muted">Not publicly listed</span>}
@@ -91,12 +90,12 @@ const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
   {p.hidden_by_admin === 1 && <div class="notice notice-warn">Your profile has been hidden from the directory by the Academy. Contact support for details.</div>}
   {p.tier === "free" && (
     <div class="notice pe-upgrade">
-      <p><strong>Free profiles show your name and experience only.</strong> Everything else you enter here is saved and appears automatically once you become an ALA Certified Legal Assistant. <a href="/checkout/enrol">Enrol in the programme</a>.</p>
+      <p><strong>Registered listings show your name and years of experience only.</strong> Everything else you enter here is saved and appears automatically once you are awarded the ALA Certified Legal Assistant designation. <a href="/checkout/enrol">Enrol online</a>.</p>
     </div>
   )}
   {p.tier === "certified" && (
     <div class="notice pe-upgrade">
-      <p><strong>Stand out as Active ALA Certified.</strong> With a membership and annual CPD, add the active badge, your renewal date and priority placement in search. <a href="/membership/manage">See membership</a>.</p>
+      <p><strong>Active ALA Certified listings</strong> show the active badge and your renewal date, and receive priority placement in search results. Active status is maintained through membership and annual CPD. <a href="/membership/manage">View membership options</a>.</p>
     </div>
   )}
   {error && <div class="notice notice-bad" role="alert">{error}</div>}
@@ -132,9 +131,9 @@ const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
         <div class="field"><label for="display_name">Name shown on profile <span class="tag tag-ok">Visible</span></label><input id="display_name" name="display_name" type="text" required maxlength="80" value={p.display_name} /></div>
         <div class="field"><label for="years_experience">Years of experience <span class="tag tag-ok">Visible</span></label><input id="years_experience" name="years_experience" type="number" min="0" max="60" value={p.years_experience} /></div>
       </div>
-      <div class="field"><label for="headline">Headline <Vis on={vis("headline")} href={upgradeHref} text={upgradeText} /></label><input id="headline" name="headline" type="text" maxlength="120" value={p.headline ?? ""} placeholder="e.g. Litigation legal assistant — trial bundles and court filing" /></div>
+      <div class="field"><label for="headline">Headline <Vis on={vis("headline")} href={upgradeHref} text={upgradeText} /></label><input id="headline" name="headline" type="text" maxlength="120" value={p.headline ?? ""} placeholder="e.g. Litigation legal assistant: trial bundles and court filing" /></div>
       <div class="grid g-2">
-        <div class="field"><label for="location">Location <Vis on={vis("location")} href={upgradeHref} text={upgradeText} /></label><input id="location" name="location" type="text" maxlength="80" value={p.location ?? ""} placeholder="Town or city" /><p class="hint">Town or region only — not your address.</p></div>
+        <div class="field"><label for="location">Location <Vis on={vis("location")} href={upgradeHref} text={upgradeText} /></label><input id="location" name="location" type="text" maxlength="80" value={p.location ?? ""} placeholder="Town or city" /><p class="hint">Town or region only, not your address.</p></div>
         <div class="field"><label for="availability">Availability <Vis on={vis("availability")} href={upgradeHref} text={upgradeText} /></label><select id="availability" name="availability"><option value="">Not stated</option>{AVAILABILITY.map((a) => <option selected={a === p.availability}>{a}</option>)}</select></div>
       </div>
       <div class="field"><label for="bio">About you <Vis on={vis("bio")} href={upgradeHref} text={upgradeText} /></label><textarea id="bio" name="bio" rows="5" maxlength="1500">{p.bio ?? ""}</textarea><p class="hint">Up to 1,500 characters. Do not include contact details.</p></div>
@@ -180,7 +179,7 @@ const maxKb = Math.floor(settings.limits.photoMaxBytes / 1000);
 
     <div class="pe-save">
       <button class="btn btn-lg" type="submit">Save profile</button>
-      <span class="small muted">Changes appear in the directory straight away.</span>
+      <span class="small muted">Changes appear in the directory straight away. Visitors are told that profile details are self-declared and that only your certification status is confirmed by the Academy.</span>
     </div>
   </form>
 

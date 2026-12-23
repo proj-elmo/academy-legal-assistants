@@ -1,8 +1,8 @@
 ---
 {
   "slug": "what-does-a-legal-assistant-do",
-  "title": "What does a legal assistant do? Duties, skills and a real working day",
-  "dek": "Past the job title and into the work: what a legal assistant does all day, how it shifts between practice areas, where the role stops, and what a working day in a law firm in England and Wales actually looks like.",
+  "title": "What does a legal assistant do?",
+  "dek": "What a legal assistant does in a law firm in England and Wales: the core duties, how they vary between practice areas, where the role stops, and what a typical working day involves.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -62,12 +62,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A legal assistant keeps matters moving: files, documents, diaries, correspondence and client contact, all under a solicitor's supervision.",
-    "The heart of the job is accuracy, organisation and knowing when to escalate, rather than legal analysis.",
-    "The work varies by practice area: litigation runs on deadlines, conveyancing on process and private client work on tact.",
-    "Legal assistants do not give legal advice or make decisions on a client's case, and knowing exactly where that line sits is part of the skill."
+    "Read the duties in a job description rather than the title, because firms use the title loosely.",
+    "Start each day by checking the diary and inbox for anything due today or moved overnight, and tell the fee earner directly about changes.",
+    "When a client asks what they should do, take a clear message and pass the question to the solicitor promptly.",
+    "Leave the file and diary each evening in a state a colleague could pick up the next morning."
   ],
-  "seoTitle": "What does a legal assistant do? Duties and a real day",
+  "seoTitle": "What does a legal assistant do?",
   "seoDescription": "What a legal assistant does in a law firm in England and Wales: the core duties, how they vary by practice area, where the role stops and a realistic day.",
   "sources": [
     {
@@ -223,33 +223,33 @@
   ]
 }
 ---
-## What does a legal assistant do? The short answer
+## What does a legal assistant do?
 
-A legal assistant supports solicitors and other fee earners so that client matters run accurately, on time and securely. Ask what a legal assistant does on an actual Tuesday and the answer is thoroughly practical: opening and maintaining files, preparing and checking documents, running diaries and deadlines, dealing with correspondence and calls, and keeping the people responsible for a matter in the loop. Firms use the title loosely, so the mix shifts from one office to the next, but the core barely moves. If you are weighing up the career as a whole, begin with our guide to [how to become a legal assistant](/insights/how-to-become-a-legal-assistant).
+A legal assistant supports solicitors and other fee earners so that client matters run accurately, on time and securely. In practice, that means opening and maintaining files, preparing and checking documents, managing diaries and deadlines, handling correspondence and calls, and keeping the people responsible for a matter informed. Firms use the title loosely, so the balance of tasks varies from one firm to another, but the core of the role is consistent. If you are considering the career as a whole, start with our guide to [how to become a legal assistant](/insights/how-to-become-a-legal-assistant).
 
-## The core duties
+## What are a legal assistant's main duties?
 
-Nearly everything a legal assistant does falls into five families.
+Most of a legal assistant's work falls into five areas.
 
-### 1. Matter and file management
+### Matter and file management
 
-Every piece of client work is a matter. Legal assistants often open new matters on the firm's practice management system, set up the file structure, save documents and emails where they belong, and keep the file complete enough for anyone to pick it up cold. When the matter ends, they help close and archive it. File management will never be glamorous, but an incomplete file is exactly how deadlines get missed and documents vanish.
+Every piece of client work is a matter. Legal assistants often open new matters on the firm's practice management system, set up the file structure, save documents and emails in the right place, and keep the file complete enough for a colleague to pick it up without explanation. When the matter ends, they help close and archive it. Incomplete files are a common cause of missed deadlines and lost documents, which is why this work matters.
 
-### 2. Document preparation and checking
+### Document preparation and checking
 
-Legal assistants build documents from precedents and templates, knock drafts into house style, proofread for errors and inconsistencies, compare versions, and assemble bundles and enclosures. They do not decide what a contract should say. They are, however, very often the last line of defence against a wrong date, a misspelt name or page 14 going missing.
+Legal assistants prepare documents from precedents and templates, put drafts into house style, proofread for errors and inconsistencies, compare versions, and assemble bundles and enclosures. They do not decide what a contract should say. They are, however, very often the last line of defence against a wrong date, a misspelt name or page 14 going missing.
 
-### 3. Diary and deadline management
+### Diary and deadline management
 
-A solicitor's diary is crowded and legal deadlines do not do forgiveness. Legal assistants book meetings and hearings, record key dates such as court deadlines and completion dates, send reminders and flag clashes before they bite. For the full treatment, see our guide to [staying on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm).
+Solicitors' diaries are busy, and legal deadlines are often strict. Legal assistants book meetings and hearings, record key dates such as court deadlines and completion dates, send reminders and identify clashes early. For a full treatment, see our guide to [staying on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm).
 
-### 4. Correspondence and client contact
+### Correspondence and client contact
 
-Legal assistants answer the phone, take accurate messages, write file notes, send routine letters and emails, and chase information from clients and third parties. They are frequently the person a client speaks to most, so tone matters: polite, clear and scrupulously careful never to drift into advice.
+Legal assistants answer the phone, take accurate messages, write file notes, send routine letters and emails, and chase information from clients and third parties. They are often the person a client speaks to most, so tone matters. They need to be polite and clear, and careful never to give advice.
 
-### 5. Administration that protects the firm
+### Administration that protects the firm
 
-This covers supporting client onboarding (identity documents, conflict-check requests), recording time, preparing bills or disbursement requests and following the firm's information security rules. A lot of it exists for regulatory reasons, which is why near enough is never good enough.
+This includes supporting client onboarding (identity documents, conflict-check requests), recording time, preparing bills or disbursement requests and following the firm's information security rules. Much of it exists for regulatory reasons, so it has to be done accurately and completely.
 
 | Task family | Example tasks | What goes wrong when it is done badly |
 | --- | --- | --- |
@@ -259,30 +259,30 @@ This covers supporting client onboarding (identity documents, conflict-check req
 | Correspondence | Calls, messages, routine letters, chasers | Confidential information disclosed, delay |
 | Administration | ID documents, time recording, disbursements | Compliance failures, billing disputes |
 
-## How the work changes from one practice area to another
+## How does the work vary between practice areas?
 
-The skills are the same everywhere. The emphasis is not.
+The skills are the same across practice areas, but the emphasis differs.
 
-- **Litigation and dispute resolution:** court forms, bundles, procedural deadlines, dealing with courts and counsel's clerks. Deadline control is the whole game.
-- **Residential conveyancing:** searches, title documents, completion statements, chasing the other side and lenders. Relentlessly process-driven, with fraud risks around bank details.
+- **Litigation and dispute resolution:** court forms, bundles, procedural deadlines, and contact with courts and counsel's clerks. Deadline control is central.
+- **Residential conveyancing:** searches, title documents, completion statements, and chasing the other side and lenders. The work is highly process-driven, with fraud risks around bank details.
 - **Corporate and commercial:** document management on transactions, signing arrangements, Companies House filings and completion bibles.
-- **Private client and family:** wills, lasting powers of attorney, probate paperwork and client contact that calls for a gentle touch.
-- **Employment:** tribunal deadlines, witness statements and correspondence with clients who may be under real strain.
+- **Private client and family:** wills, lasting powers of attorney, probate paperwork and client contact that calls for particular sensitivity.
+- **Employment:** tribunal deadlines, witness statements and correspondence with clients who may be under considerable stress.
 
-Because the skills travel so well between departments, the role makes an excellent starting point. Our article on [the practical skills legal assistants rely on](/insights/essential-practical-skills-for-legal-assistants) takes each one apart in more depth.
+Because the skills transfer well between departments, the role is a good starting point for a legal career. Our article on [the practical skills legal assistants rely on](/insights/essential-practical-skills-for-legal-assistants) covers each one in more depth.
 
-## What a legal assistant does not do
+## What can a legal assistant not do?
 
-A legal assistant does not give legal advice, decide strategy or agree terms on a client's behalf. In England and Wales, the Legal Services Act 2007 reserves certain activities, including the conduct of litigation and rights of audience, to authorised or exempt people. Inside a firm, the solicitor responsible for the matter decides and supervises.
+A legal assistant does not give legal advice, decide strategy or agree terms on a client's behalf. In England and Wales, the Legal Services Act 2007 reserves certain activities, including the conduct of litigation and rights of audience, to authorised or exempt people. Within a firm, the solicitor responsible for the matter makes decisions and supervises the work.
 
-In real life the boundary turns up in perfectly ordinary conversations. "Do you think I'll win?" "Should I sign this?" The professional answer is that you will put the question to the solicitor, then take a clear message and make sure it reaches them promptly.
+In practice, the boundary often arises in ordinary conversations, for example when a client asks "Do you think I'll win?" or "Should I sign this?". The professional response is to explain that you will put the question to the solicitor, take a clear message and make sure it reaches them promptly.
 
 > [!WARNING] Helpful is not the same as advising
 > Saying what a document is ("this is the contract the other side sent") is fine. Telling the client what it means for them, or what they ought to do, is advice. If in doubt, pass it on.
 
-## A typical day
+## What does a typical day look like?
 
-No two days match, but this example from a small litigation team is a fair picture.
+Days vary, but this example from a small litigation team is representative.
 
 ```timeline
 08:45 | Check the diary and inbox | Look for anything due today and anything that has moved overnight.
@@ -294,13 +294,13 @@ No two days match, but this example from a small litigation team is a fair pictu
 16:30 | Housekeeping | Save emails to the matter, update the task list and check tomorrow's diary.
 ```
 
-Ignore the exact times and look at the shape. Find what is urgent first, protect the deadlines, do the concentrated document work while the phone is quiet, and leave the files and diary in a state a colleague could pick up if you were off sick tomorrow.
+The exact times matter less than the pattern. Deal with anything urgent first, protect the deadlines, do concentrated document work when there are fewer interruptions, and leave the files and diary in a state a colleague could pick up if you were absent the next day.
 
 {{exercise:wdla-morning-priorities}}
 
-## How the job grows with experience
+## How does the role develop with experience?
 
-Everything above describes a typical legal assistant in their first year or two. With experience, the same families of work get deeper.
+The duties above describe a typical legal assistant in their first year or two. With experience, the same areas of work become more demanding.
 
 | Stage | Typical scope | Signs you are ready for the next stage |
 | --- | --- | --- |
@@ -308,7 +308,7 @@ Everything above describes a typical legal assistant in their first year or two.
 | Established | Runs the administration on a caseload; manages key dates; drafts routine correspondence | Spots problems before they happen; trusted with clients |
 | Senior or specialist | Owns the team's procedures; trains others; handles complex bundles or completions | Improves processes; helps colleagues develop |
 
-Where it goes from there is the subject of our guide to [progressing as a legal assistant](/insights/legal-assistant-career-progression).
+Our guide to [progressing as a legal assistant](/insights/legal-assistant-career-progression) explains the routes from there.
 
 ## Frequently asked questions
 
@@ -319,20 +319,18 @@ Q: Do legal assistants go to court?
 A: Some do, for instance to deliver documents, attend with a solicitor or help with bundles at a hearing. Speaking in court as an advocate is a reserved activity for authorised people.
 Q: How much of the job is typing?
 A: Less than in traditional secretarial roles, but fast, accurate keyboard and word-processing skills still matter, particularly for formatting and checking documents.
-Q: Do legal assistants deal with clients directly?
-A: Often. Taking calls, sending routine updates and arranging appointments are all common. The line is advice: questions about the client's legal position go to the solicitor.
 ```
 
-## The qualities that make a good legal assistant
+## Which qualities do employers look for?
 
-Underneath the tasks sit a few qualities that employers come back to time after time:
+Employers consistently look for the following qualities:
 
-- **Accuracy:** names, dates, figures and references right first time.
+- **Accuracy:** names, dates, figures and references correct first time.
 - **Organisation:** knowing where everything is and what is due when.
 - **Communication:** clear, professional writing and calm, courteous calls.
-- **Discretion:** treating every scrap of client information as confidential.
-- **Judgement:** knowing when something needs to reach the solicitor now, not after lunch.
+- **Discretion:** treating all client information as confidential.
+- **Judgement:** recognising when something needs to reach the solicitor immediately.
 
-To find out how you would cope with an actual first day, the Academy's [free first-day lesson](/first-day) has you triage an inbox, check a letter and take a call in a fictional firm. If you are comparing this job with its neighbours, our guide to [how legal assistants, legal secretaries and paralegals differ](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) sets it out. The full range of topics covered in structured training is on the Academy's [curriculum page](/curriculum).
+To see how you would handle a first day, the Academy's [free first-day lesson](/first-day) asks you to triage an inbox, check a letter and take a call in a fictional firm. If you are comparing this role with related ones, our guide to [how legal assistants, legal secretaries and paralegals differ](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) sets out the differences. The full range of topics covered in structured training is on the Academy's [curriculum page](/curriculum).
 
 This article is professional education, not legal advice, and describes practice in England and Wales.

@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant in the London disputes team, covering the team's shared mailbox and supporting Conor Brennan on Kittering Foods Ltd v Pellow Packaging Ltd (matter 29931-0005).",
-  "briefing": "{{mailboxOwner}}, who normally runs the disputes team's shared mailbox (**disputes.london@cardewlindqvist.example**), is on leave. The mailbox has filled up over the weekend.\n\nThe team also relies on two pieces of software that need careful handling:\n\n- the **Kittering deadline and disclosure tracker**, a spreadsheet (doc-2) that drives the team's diary reminders\n- the **redaction tool** used to prepare documents for disclosure to Pellow's solicitors, Garside Rowe LLP. The first redacted batch is due to go out on {{date:D+2}} (doc-3).\n\nThe **shared mailbox protocol** (doc-1) explains how emails are filed in the DMS. You will:\n\n1. file the weekend's emails\n2. proofread the tracker for errors\n3. QC the redacted batch\n4. put the redaction workflow in order.\n\nUse the software carefully. A wrong filing, a formula error or a removable redaction can each cause real harm.",
+  "briefing": "{{mailboxOwner}}, who normally runs the disputes team's shared mailbox (**disputes.london@cardewlindqvist.example**), is on leave. The mailbox has filled up over the weekend.\n\nThe team also relies on two pieces of software that need careful handling:\n\n- the **Kittering deadline and disclosure tracker**, a spreadsheet (doc-2) that drives the team's diary reminders\n- the **redaction tool** used to prepare documents for disclosure to Pellow's solicitors, Garside Rowe LLP. The first redacted batch is due to go out on {{date:D+2}} (doc-3).\n\nThe **shared mailbox protocol** (doc-1) explains how emails are filed in the DMS. You will:\n\n1. file the weekend's emails\n2. proofread the tracker for errors\n3. QC the redacted batch\n4. put the redaction workflow in order.\n\nUse the software carefully. A wrong filing, a formula error or a removable redaction can each cause real harm.\n\nEach task is marked against its rubric. Finding the tracker errors and checking the redacted batch carry the most weight.",
   "variables": {
     "mailboxOwner": ["Leah Grant", "Ben Ashworth", "Priya Natarajan"],
     "cmcTime": ["10:00", "10:30", "14:00"]
@@ -189,8 +189,8 @@
         { "id": "r3", "text": "R3: pricing redacted as irrelevant and confidential", "correct": false, "why": "The fee earner has approved this in the review log and it is correctly labelled." },
         { "id": "r4", "text": "R4: bank details in footnote not redacted, contrary to the review log", "correct": true, "why": "The review log says redact. Third-party financial data is about to be disclosed." },
         { "id": "r5", "text": "R5: duplicate in an email chain left unredacted", "correct": true, "why": "Inconsistent redaction of duplicates defeats the redaction. Search for every copy." },
-        { "id": "r6", "text": "R6: redaction boxes labelled with the ground", "correct": false, "why": "Good practice, not an issue." },
-        { "id": "r7", "text": "R7: file names follow KIT numbering", "correct": false, "why": "Correct, not an issue." }
+        { "id": "r6", "text": "R6: redaction boxes labelled with the ground", "correct": false, "why": "Labelling each redaction with its ground is good practice, because it shows the other side and the court why the material was withheld." },
+        { "id": "r7", "text": "R7: file names follow KIT numbering", "correct": false, "why": "The file names follow the KIT numbering, so this is not an issue." }
       ],
       "rubric": "Scored as (correct selections − incorrect selections) ÷ 4, floored at zero.",
       "modelAnswer": "Fix R1, R2, R4 and R5, then re-run QC on the whole batch: text searches for redacted terms, a metadata check and a duplicate search. Report to Conor exactly what was found and fixed before his approval meeting."

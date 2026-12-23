@@ -20,16 +20,15 @@ const totalMin = units.reduce((a, u) => a + (u.estimatedMinutes || 0), 0);
   <div class="wrap">
     <div class="ps-sh ps-sh-row">
       <div>
-        <p class="eyebrow">E · Professional development beyond certification</p>
-        <h2 id="ps-e-h">Not a one-off course. <span class="ps-gold-ink">A professional relationship.</span></h2>
+        <h2 id="ps-e-h">Annual CPD <span class="ps-gold-ink">after certification</span></h2>
       </div>
-      <p class="ps-sh-p">After certification, members keep their Active ALA Certified status by completing {req} CPD units in each annual period. Each unit is a short lesson with a marked assessment, recorded automatically in a downloadable CPD record.</p>
+      <p class="ps-sh-p">Certified members keep Active ALA Certified status by passing {req} CPD units in each certification year, alongside their membership. Each unit is a short lesson with an assessed quiz, and every pass is added to a downloadable CPD record.</p>
     </div>
 
     <div class="ps-cpd-grid">
       <div class="ps-cpd-dash">
         <div class="ps-cpd-hero">
-          <svg class="cpd-ring" viewBox="0 0 148 148" role="img" aria-label={`Demonstration: ${done} of ${req} CPD units passed this period`}>
+          <svg class="cpd-ring" viewBox="0 0 148 148" role="img" aria-label={`Demonstration: ${done} of ${req} CPD units passed this certification year`}>
             <defs><linearGradient id="cpd-gold" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#d9bd73" /><stop offset="1" stop-color="#9a7a2e" /></linearGradient></defs>
             <circle class="track" cx="74" cy="74" r={R} />
             <circle class="val" cx="74" cy="74" r={R} stroke-dasharray={C} stroke-dashoffset={C * (1 - done / req)} data-cpd-ring />

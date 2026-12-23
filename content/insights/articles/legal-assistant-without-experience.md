@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-assistant-without-experience",
-  "title": "Legal assistant with no experience: how to get through the door",
-  "dek": "Most legal assistants started with no law-firm experience at all. The trick is to make yourself a low-risk hire: prove your transferable skills, learn the basics where people can see it, and use the entry roles that get you inside a firm.",
+  "title": "How to become a legal assistant with no experience",
+  "dek": "Many legal assistants started with no law-firm experience. Firms hiring for entry-level roles want evidence of transferable skills, visible preparation and a reason for the move. This guide explains how to provide each, and which entry roles lead to legal assistant work.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -54,14 +54,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Firms hiring someone without legal experience want evidence that you are accurate, organised, discreet and quick to learn.",
-    "Translate your existing experience into legal support tasks with specific examples. A list of adjectives persuades nobody.",
-    "Entry roles such as legal administrator, receptionist, post room or document support are well-trodden routes into legal assistant work.",
-    "Visible learning (legal vocabulary, confidentiality, deadlines) tells an employer you will need less hand-holding.",
-    "Apply selectively, tailor every application and expect some knock-backs. Persistence and accuracy beat volume."
+    "Write six evidence statements from your current or past jobs, each naming a task, how you did it and the result.",
+    "Learn the basic vocabulary and structure of a law firm, and mention specific preparation in your covering letter.",
+    "Apply for administrator, reception, records and temporary roles as well as legal assistant vacancies.",
+    "Keep a log of every application and its outcome, and ask for feedback after interviews."
   ],
-  "seoTitle": "Legal assistant with no experience: how to get hired",
-  "seoDescription": "No law-firm experience? How to become a legal assistant anyway: the transferable skills that count, the entry roles that lead in, and how to look a safe hire.",
+  "seoTitle": "How to become a legal assistant with no experience",
+  "seoDescription": "How to become a legal assistant with no law-firm experience: the transferable skills that count, the entry roles that lead in, and how to prepare applications.",
   "sources": [
     {
       "id": "s1",
@@ -214,28 +213,28 @@
   ]
 }
 ---
-## Why a legal assistant with no experience can still get hired
+## Can you become a legal assistant with no experience?
 
-Plenty of legal assistants arrived from somewhere else entirely: shops, hotels, call centres, GP surgeries. Because the role is not regulated, nothing says you need legal experience first, and the National Careers Service lists working your way up inside a firm as one recognised route into legal work. What you need is one employer prepared to take you on. The way to find that employer is to understand what keeps them awake at night.
+Firms do hire people for legal assistant roles without legal experience, and many legal assistants came from retail, hospitality, call centres, GP surgeries and other non-legal work. Because the role is not regulated, there is no requirement to have legal experience first, and the National Careers Service lists working your way up inside a firm as one recognised route into legal work. To get a first role as a legal assistant with no experience, you need to show an employer that you are a low-risk hire.
 
-This piece deals with that single problem: landing a first role without law-firm experience. For the whole route, including qualifications and progression, read our main guide on [how to become a legal assistant](/insights/how-to-become-a-legal-assistant).
+This article deals with that specific question: getting a first role without law-firm experience. For the full route, including qualifications and progression, read our main guide on [how to become a legal assistant](/insights/how-to-become-a-legal-assistant).
 
-## What the hiring manager is worried about
+## What does a hiring manager need to know?
 
-Any firm interviewing someone with no legal background is quietly asking four questions.
+A firm interviewing someone without a legal background is usually trying to answer four questions.
 
-| The employer's worry | What reassures them |
+| The employer's concern | What reassures them |
 | --- | --- |
 | Will they make costly mistakes? | Evidence of accuracy: an error-free application, examples of checking work |
 | Will they keep client information confidential? | Examples of handling sensitive information; understanding why it matters |
 | How long will it take to train them? | Visible preparation: basic vocabulary, understanding of how firms work |
 | Will they stay? | A clear reason for wanting legal support work, and a sense of where it could lead |
 
-Every line of your application should settle at least one of them.
+Each part of your application should address at least one of these.
 
-## Step 1: translate your experience into legal support tasks
+## Step 1: describe your experience as legal support tasks
 
-The skills a firm needs turn up in all sorts of jobs. The knack is describing them in legal support language, with a concrete example each time.
+The skills a firm needs appear in many other jobs. Describe them in terms of legal support work, with a specific example each time.
 
 - **Diary and deadline control:** booking appointments, running rotas, getting deliveries out on time.
 - **Accurate records:** stock control, payroll, booking systems, customer service case logs.
@@ -244,53 +243,53 @@ The skills a firm needs turn up in all sorts of jobs. The knack is describing th
 - **Document work:** writing reports, formatting presentations, checking invoices against orders.
 - **Following procedures:** compliance checks, health and safety, cash-handling rules.
 
-Turn each into a short evidence statement: what you did, how, and what came of it. Our guide to [demonstrating practical skills to legal employers](/insights/how-to-show-practical-legal-skills-to-employers) goes further, with techniques for CVs, covering letters and work samples.
+Turn each one into a short evidence statement that says what you did, how you did it and what resulted. Our guide to [demonstrating practical skills to legal employers](/insights/how-to-show-practical-legal-skills-to-employers) explains how to use these statements in CVs, covering letters and work samples.
 
 {{exercise:lwe-transferable-evidence}}
 
-## Step 2: learn the basics where people can see it
+## Step 2: learn the basics and show that you have
 
-Nobody expects you to know the law. Showing that you understand how legal work runs, though, takes the edge off the employer's training worry. Concentrate on:
+Employers do not expect you to know the law. Showing that you understand how legal work is organised reduces their concern about training time. Concentrate on:
 
-1. **How a firm is organised:** partners, associates, trainees, fee earners and support teams. Our guide to [the structure of a law firm](/insights/understanding-the-structure-of-a-law-firm) lays it out.
+1. **How a firm is organised:** partners, associates, trainees, fee earners and support teams. Our guide to [the structure of a law firm](/insights/understanding-the-structure-of-a-law-firm) explains it.
 2. **Core vocabulary:** matter, fee earner, precedent, file note, limitation date, exhibit, bundle. Our [plain-English legal terminology guide](/insights/legal-terminology-for-legal-assistants) is a sensible starting point.
-3. **Confidentiality:** why everything about a client, including the fact that they are one, is protected.
-4. **Deadlines:** why a missed date can do real harm, and how firms guard against it.
+3. **Confidentiality:** why everything about a client, including the fact that they are a client, is protected.
+4. **Deadlines:** why a missed date can harm a client, and how firms guard against it.
 
-Then make the learning visible. Mention it in your covering letter ("I have studied how matter files are organised and practised preparing an indexed file") and be ready to talk about it in the interview. Having a go at realistic tasks helps as well. The Academy's [free first-day lesson](/first-day) has you triaging a fee earner's inbox and checking a letter in a fictional firm, which hands you something specific to discuss when the panel asks what you have done to prepare.
+Then make the learning visible. Mention it in your covering letter ("I have studied how matter files are organised and practised preparing an indexed file") and be ready to discuss it at interview. Practising realistic tasks also helps. The Academy's [free first-day lesson](/first-day) asks you to triage a fee earner's inbox and check a letter in a fictional firm, which gives you a specific example to discuss when an interviewer asks how you have prepared.
 
-## Step 3: entry level roles that lead to legal assistant jobs
+## Step 3: which entry-level roles lead to legal assistant jobs?
 
-If every legal assistant advert wants experience you do not have, go in by a side door. People regularly move into legal assistant work from:
+If legal assistant adverts all ask for experience you do not have, apply for related roles inside firms. People regularly move into legal assistant work from:
 
-- **Legal administrator or team administrator** roles, which share a lot of the same tasks.
-- **Reception and front of house**, where you learn the firm's clients, people and systems faster than anyone.
+- **Legal administrator or team administrator** roles, which involve many of the same tasks.
+- **Reception and front of house**, where you learn the firm's clients, people and systems quickly.
 - **Post room, records or document support**, which teach file management and document handling.
 - **Apprenticeships**, which combine a paid role with structured training.
-- **Temporary work through legal recruitment agencies**, which has a habit of turning permanent.
+- **Temporary work through legal recruitment agencies**, which sometimes becomes permanent.
 
-Once you are in, ask about supporting a team, volunteer for jobs that build legal support skills, and tell your manager where you want to end up. Firms promote people they already trust.
+Once you are in a firm, ask about supporting a team, volunteer for tasks that build legal support skills, and tell your manager which role you are aiming for. Firms tend to promote people they already know and trust.
 
 > [!TIP] Small firms can be a good start
 > Smaller firms often expect people to cover several roles. That can mean faster exposure to real matters and more varied experience, though usually with less formal training.
 
 ## Step 4: apply selectively and accurately
 
-When the job is built on accuracy, your application is the first work sample anyone sees.
+In a role that depends on accuracy, your application is the first example of your work an employer sees.
 
 - **Tailor every application** to the firm's practice areas and the wording of the advert.
-- **Proofread twice**, once on paper or out loud if you can. One typo quietly cancels any claim to attention to detail.
-- **Keep the CV tight:** two pages, evidence first, most relevant experience at the top.
-- **Explain the move** in your covering letter in two or three sentences: why legal support, and why this firm.
+- **Proofread twice**, once on paper or aloud if you can. A single typo undermines any claim to attention to detail.
+- **Keep the CV concise:** two pages, evidence first, most relevant experience at the top.
+- **Explain the move** in two or three sentences in your covering letter: why legal support, and why this firm.
 - **Prepare properly for the interview.** Our guide to [the questions legal assistant interviews tend to ask](/insights/legal-assistant-interview-questions) covers the ones you are most likely to meet.
 
-## Handling rejection and building momentum
+## How do you respond to rejections?
 
-Most people starting out collect more rejections than offers. That is normal, and each one tells you something. No interviews usually means the application is the problem: sharpen the evidence, tailor harder, and hunt for errors again. Interviews without offers? Ask politely for feedback. Some firms will give it, and even one sentence can be useful. Practise answering out loud, especially questions about mistakes, confidentiality and prioritisation.
+Most people starting out receive more rejections than offers, and each one tells you something. If you are not getting interviews, the application is usually the problem, so strengthen the evidence, tailor each application more closely and check again for errors. If you are getting interviews but not offers, ask politely for feedback. Some firms will give it, and even a single sentence can help. Practise answering aloud, particularly questions about mistakes, confidentiality and prioritisation.
 
-Keep a simple log of applications: firm, role, date, outcome and anything you learned. It stops things slipping, shows up patterns, and becomes a record of your own persistence, which is a quality employers rate.
+Keep a simple log of applications recording the firm, role, date, outcome and anything you learned. It prevents follow-ups being missed, shows patterns and gives you a record of your persistence, which employers value.
 
-And keep learning while you apply. Every week of preparation gives you something fresh to mention, and a line that begins "since applying, I have..." shows precisely the commitment a nervous employer is hoping for.
+Continue learning while you apply. Each week of preparation gives you something new to mention, and a sentence beginning "since applying, I have..." shows the commitment an employer is looking for.
 
 ## A 30-day plan
 
@@ -304,8 +303,6 @@ Week 4 | Apply | Rewrite your CV around evidence; send tailored applications; pr
 ## Frequently asked questions
 
 ```qa
-Q: Will firms really hire someone with no legal experience?
-A: Many do, particularly for entry-level roles, because the role is not regulated and much of the legal knowledge can be taught. What they want is evidence that you are accurate, organised, discreet and quick to learn.
 Q: Is unpaid work experience worth it?
 A: Short, structured work experience can show you what the work is like and give you something to talk about. Be wary of long unpaid arrangements; paid entry roles such as administrator or receptionist often teach you just as much.
 Q: Should I use a recruitment agency?
@@ -314,8 +311,8 @@ Q: I am changing career in my forties. Is that a problem?
 A: Experience from other fields is often an advantage. Maturity, calm communication and reliability are highly valued in legal support. Describe your experience in terms of legal support tasks and show you have learned the basics.
 ```
 
-## If you want structured preparation
+## Structured preparation
 
-Some career changers like a structured course to give their learning a spine and hand employers something they can check. If that is you, compare the options using our guide to [qualifications for legal assistants](/insights/legal-assistant-qualifications), and find out what any credential actually signifies. The Academy's [ALA Certified Legal Assistant qualification](/qualification) starts from first principles and has no entry requirements; it is a private credential, not a regulated qualification, and employers can verify it publicly.
+Some career changers prefer a structured course that organises their learning and gives employers something they can check. If that suits you, compare the options using our guide to [qualifications for legal assistants](/insights/legal-assistant-qualifications), and find out what any credential actually signifies. The Academy's [ALA Certified Legal Assistant qualification](/qualification) starts from first principles and has no entry requirements. It is a private credential, not a regulated qualification, and employers can verify it publicly.
 
 This article is professional education, not careers advice. It describes England and Wales.

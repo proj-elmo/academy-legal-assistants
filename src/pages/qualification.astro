@@ -2,7 +2,6 @@
 import Base from "~/layouts/Base.astro";
 import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
-import Motif from "~/components/marketing/Motif.astro";
 import "~/styles/marketing.css";
 import { COURSE, COMPETENCIES, MODULES, contentStats, simulations } from "~/lib/content";
 import { getSettings } from "~/lib/server/settings";
@@ -10,10 +9,17 @@ import { fmtMoney } from "~/lib/server/time";
 
 const s = await getSettings();
 const a = s.assessment;
+const p = s.pricing;
+const c = s.cpd;
+const cur = p.currency;
 const stats = await contentStats();
 const certSims = (await simulations()).filter((x) => x.certification).length;
-const fee = fmtMoney(s.pricing.certificationPence, s.pricing.currency);
-const groups = [...new Set(COMPETENCIES.map((c) => c.group))];
+const fee = fmtMoney(p.certificationPence, cur);
+const complete = fmtMoney(p.completePence, cur);
+const monthly = fmtMoney(p.monthlyPence, cur);
+const annual = fmtMoney(p.annualPence, cur);
+const groups = [...new Set(COMPETENCIES.map((x) => x.group))];
+const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 60 ? ` ${min % 60} minutes` : ""}`.replace(/^1 hours/, "1 hour") : `${min} minutes`);
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const jsonld = {
   "@context": "https://schema.org",
@@ -24,82 +30,124 @@ const jsonld = {
   inLanguage: "en-GB",
   educationalCredentialAwarded: COURSE.designation,
   provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
-  offers: { "@type": "Offer", price: (s.pricing.certificationPence / 100).toFixed(2), priceCurrency: s.pricing.currency.toUpperCase(), category: "Paid", url: site + "/pricing" },
+  offers: { "@type": "Offer", price: (p.certificationPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), category: "Paid", url: site + "/pricing" },
   hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${stats.hours}H` },
 };
 ---
 <Base
-  title={`${COURSE.designation} — the qualification`}
-  description={`The ${COURSE.designation} credential: who it is for, what it covers, how it is assessed and what it does and does not mean. Online, self-paced, England and Wales.`}
+  title="ALA certification for legal assistants"
+  description={`How to earn the ${COURSE.designation} designation: who it suits, what it covers, how it is assessed, what successful candidates receive, how it is verified and kept active, and what it costs. Online and self-paced, for ${COURSE.jurisdiction}.`}
   jsonld={jsonld}
 >
   <PageHead
-    eyebrow="The qualification"
     title={COURSE.designation}
     lede={COURSE.summary}
-    crumbs={[["", "Qualification"]]}
+    crumbs={[["", "Certification"]]}
     motif="seal"
   >
     <p class="mk-head-meta">
       <span>Study <strong>online, self-paced</strong></span>
-      <span>Content <strong>about {stats.hours} hours</strong></span>
+      <span>Study time <strong>about {stats.hours} hours</strong></span>
       <span>Fee <strong>{fee}</strong>, one-off</span>
       <span>Jurisdiction <strong>{COURSE.jurisdiction}</strong></span>
     </p>
     <div class="btn-row mt-2">
-      <a class="btn btn-lg" href="/checkout/enrol"><span class="arrow">Enrol</span></a>
-      <a class="btn btn-outline btn-lg" href="/register">Try it free first</a>
+      <a class="btn btn-lg" href="/checkout/enrol"><span class="arrow">Enrol online</span></a>
+      <a class="btn btn-outline btn-lg" href="/first-day">Try a free lesson</a>
     </div>
   </PageHead>
 
-  <section class="section" aria-labelledby="at-h">
+  <section class="section" aria-labelledby="fit-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="at-h">At a glance.</h2>
-        <p>Everything below is set by the programme rules in force today. Assessment parameters are reviewed periodically; if they change, the version in force when you start an attempt applies to that attempt.</p>
+        <h2 id="fit-h">Is the certification right for you?</h2>
+        <p>The answers below use the programme rules in force today. If an assessment rule changes, the version in force when you start an attempt applies to that attempt.</p>
+      </div>
+      <div class="mk-qa">
+        <div>
+          <h3>Who is it for?</h3>
+          <p>Anyone who supports solicitors in {COURSE.jurisdiction}, or intends to: legal assistants, legal secretaries, practice assistants, virtual assistants and legal virtual assistants, administrative professionals moving into law, and professionals outside the UK who support firms here. There are no entry requirements. Candidates who already work in a firm move quickly through material they know.</p>
+          <p>It is not a route to qualifying as a lawyer. The Solicitors Regulation Authority, the Bar Standards Board and CILEx Regulation publish the routes to authorisation.</p>
+        </div>
+        <div>
+          <h3>What does it cover?</h3>
+          <p>{stats.modules} modules in {COURSE.stages.length} stages: the legal profession and how firms work, professional conduct and confidentiality, client communication, onboarding and anti-money laundering checks, documents, files, diaries and billing, the main practice areas, legal technology and data protection, and remote support. The <a href="/curriculum">syllabus</a> lists every module and lesson.</p>
+        </div>
+        <div>
+          <h3>How long does it take?</h3>
+          <p>The programme contains about {stats.hours} hours of lessons and simulations, plus time for revision and assessment. Study is self-paced, with no fixed start date or deadline, so you can fit it around existing work.</p>
+        </div>
+        <div>
+          <h3>How is it assessed?</h3>
+          <p>By a graded assessment in each module, {certSims} certification simulations and a timed final examination. Every assessment is marked on the Academy's servers by fixed rules. <a href="/assessment">Assessment and certification</a> sets out the format, pass marks and retakes.</p>
+        </div>
+        <div>
+          <h3>How much does it cost?</h3>
+          <p>A free account and the free lesson cost nothing. Certification is a one-off {fee}, covering the full programme, every assessment and retakes. ALA Complete, at {complete}, adds the first {p.completeIncludedMonths} months of membership from the day you certify{p.completeInstalments > 1 ? `, and can be paid in ${p.completeInstalments} interest-free monthly instalments` : ""}. Membership after that is {monthly} a month or {annual} a year. See <a href="/pricing">pricing</a>.</p>
+        </div>
+        <div>
+          <h3>What do you receive?</h3>
+          <p>A PDF certificate bearing the {COURSE.designation} designation, your name, date of issue, a unique credential ID and a QR code; a public verification page; a digital badge and a link to add the credential to LinkedIn; and a full directory profile.</p>
+        </div>
+        <div>
+          <h3>How are credentials verified?</h3>
+          <p>An employer or client enters the credential ID at <a href="/verify">verify a certificate</a>, or scans the QR code. The page confirms whether the credential is valid, when it was issued and whether the holder is currently Active ALA Certified.</p>
+        </div>
+        <div>
+          <h3>How do you keep it active?</h3>
+          <p>Certification does not expire. To hold Active ALA Certified status, a certified holder keeps an active <a href="/membership">membership</a> and passes {c.unitsRequired} CPD units in each certification year. Academy CPD is an internal standard, not an externally accredited scheme.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="earn-h">
+    <div class="wrap">
+      <div class="mk-sh">
+        <h2 id="earn-h">How certification is earned</h2>
+        <p>Each stage is earned in a different way. Paying for the programme does not certify anyone: certification is awarded only on the evidence of assessment.</p>
       </div>
       <dl class="mk-dl">
-        <dt>Credential</dt><dd>{COURSE.designation}, with a unique credential ID and a public verification page</dd>
-        <dt>Programme</dt><dd><span class="v">{stats.modules}</span> modules · <span class="v">{stats.lessons}</span> lessons · <span class="v">{stats.simulations}</span> simulations</dd>
-        <dt>Entry requirements</dt><dd>None. The programme starts from first principles. Experienced assistants move faster through material they know.</dd>
-        <dt>Module assessments</dt><dd>{MODULES.length} graded assessments of {a.moduleQuestionCount} questions; pass mark {a.modulePassPercent}%</dd>
-        <dt>Certification simulations</dt><dd>{certSims} practical simulations; pass mark {a.simulationPassPercent}%</dd>
-        <dt>Final examination</dt><dd>{a.examQuestionCount} questions in {a.examMinutes} minutes; pass mark {a.examPassPercent}%</dd>
-        <dt>Validity</dt><dd>Certification does not expire, although it can be suspended or revoked under the <a href="/code-of-conduct">code of conduct</a>. With an optional <a href="/membership">membership</a> and the Academy's annual CPD requirement, you are shown as Active ALA Certified. The CPD programme is an internal Academy standard, not an externally accredited scheme.</dd>
-        <dt>Fee</dt><dd><span class="v">{fee}</span> one-off — full programme, all assessments and certification. See <a href="/pricing">pricing</a>.</dd>
+        <dt>Course enrolment</dt><dd>Payment for the programme. It gives you every lesson, activity and simulation, and access to the graded assessments.</dd>
+        <dt>Course completion</dt><dd>Recorded for a module when you have finished all of its lessons and activities. Completion unlocks the module assessment but does not count towards certification by itself.</dd>
+        <dt>Successful assessment</dt><dd>A pass in a module assessment (pass mark {a.modulePassPercent}%), a certification simulation ({a.simulationPassPercent}%) or the final examination ({a.examPassPercent}%).</dd>
+        <dt>ALA certification</dt><dd>Awarded when a candidate has passed every module assessment, every certification simulation and the final examination. The holder is then ALA Certified and holds the {COURSE.designation} designation. This is a historical record: it does not lapse, although the Academy can suspend or revoke it under the <a href="/code-of-conduct">code of conduct</a>.</dd>
+        <dt>Active ALA Certified status</dt><dd>Shows that a certification is current. It requires an active membership and {c.unitsRequired} CPD units passed within the certification year, which runs for twelve months from the day of certification and then from each renewal date.</dd>
+        <dt>Membership</dt><dd>The optional subscription for certified holders, {monthly} a month or {annual} a year. It maintains the ongoing professional commitment: annual CPD, the active badge and renewal date, and priority placement in the directory.</dd>
+        <dt>CPD</dt><dd>Short written updates, each followed by an assessed quiz of {c.questionCount} questions with a pass mark of {c.passPercent}%. A unit counts once, in the certification year in which you first pass it.</dd>
       </dl>
     </div>
   </section>
 
-  <section class="section bg-paper rule-top" aria-labelledby="route-h">
+  <section class="section" aria-labelledby="route-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="route-h">The route to certification.</h2>
-        <p>Four requirements, taken in order. You can work at your own pace; there is no fixed timetable.</p>
+        <h2 id="route-h">The route to certification</h2>
+        <p>Candidates meet four requirements in order, at their own pace. There is no fixed timetable.</p>
       </div>
       <ol class="mk-steps">
-        <li><h3>Study the programme</h3><p>Work through {stats.lessons} interactive lessons across {stats.modules} modules. Foundations come first; the rest can be taken in the order that suits your work.</p></li>
-        <li><h3>Pass each module assessment</h3><p>Complete a module's lessons to unlock its graded assessment. The pass mark is {a.modulePassPercent}%, with up to {a.moduleDailyAttemptLimit} attempts in any 24 hours.</p></li>
-        <li><h3>Pass the certification simulations</h3><p>Demonstrate competence in {certSims} realistic law-firm scenarios — inbox, diary, documents and tasks — scoring at least {a.simulationPassPercent}%.</p></li>
-        <li><h3>Pass the final examination</h3><p>A timed examination of {a.examQuestionCount} questions across every competency. Pass at {a.examPassPercent}% or above to be certified.</p></li>
+        <li><h3>Study the programme</h3><p>Work through {stats.lessons} interactive lessons across {stats.modules} modules. The foundation modules come first; after that you can take modules in the order that suits your work.</p></li>
+        <li><h3>Pass each module assessment</h3><p>Completing a module's lessons unlocks its graded assessment of {a.moduleQuestionCount} questions. The pass mark is {a.modulePassPercent}%, with up to {a.moduleDailyAttemptLimit} attempts in any 24 hours.</p></li>
+        <li><h3>Pass the certification simulations</h3><p>In each of the {certSims} simulations you work at a fictional firm from an inbox, diary, documents and task list, completing graded tasks such as prioritising, scheduling, proofreading and reconciling. The pass mark is {a.simulationPassPercent}%.</p></li>
+        <li><h3>Pass the final examination</h3><p>{a.examQuestionCount} questions across every competency, in {hm(a.examMinutes)}. Candidates who score {a.examPassPercent}% or more are certified and receive their certificate straight away.</p></li>
       </ol>
-      <p class="mk-aside-note">Full detail, including accommodations and retakes, is set out under <a href="/assessment">assessment and certification</a>.</p>
+      <p class="mk-aside-note">Accommodations, retakes and the competency report are explained under <a href="/assessment">assessment and certification</a>.</p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="comp-h">
+  <section class="section bg-white rule-top" aria-labelledby="comp-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="comp-h">What a certified legal assistant can demonstrate.</h2>
-        <p>The credential is built on a framework of {COMPETENCIES.length} competencies. Each is taught, practised and assessed, and your results are reported against it.</p>
+        <h2 id="comp-h">Competencies assessed</h2>
+        <p>The certification is built on {COMPETENCIES.length} competencies in {groups.length} groups. Each is taught, practised and assessed, and your results are reported against it.</p>
       </div>
       <div class="grid g-2" style="gap:0 clamp(2rem,5vw,4rem)">
         {groups.map((g) => (
           <div>
             <h3 style="font-size:1.05rem;font-family:var(--sans);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gold-ink);margin-top:1.5rem">{g}</h3>
             <ul class="mk-rows" style="margin-bottom:0.5rem">
-              {COMPETENCIES.filter((c) => c.group === g).map((c) => (
-                <li style="grid-template-columns:1fr;padding:0.75rem 0"><span>{c.label}</span></li>
+              {COMPETENCIES.filter((x) => x.group === g).map((x) => (
+                <li style="grid-template-columns:1fr;padding:0.75rem 0"><span>{x.label}</span></li>
               ))}
             </ul>
           </div>
@@ -108,18 +156,18 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="section bg-white rule-top" aria-labelledby="mean-h">
+  <section class="section" aria-labelledby="mean-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="mean-h">What the credential means — and what it does not.</h2>
-        <p>We are precise about this because employers and clients rely on it.</p>
+        <h2 id="mean-h">What the certification means and what it does not</h2>
+        <p>Employers and clients rely on this distinction, so the Academy states it plainly wherever the credential is described.</p>
       </div>
       <div class="mk-scope">
         <div>
           <h3>It shows that the holder</h3>
           <ul>
-            <li>has completed the Academy's programme for legal support work in England and Wales;</li>
-            <li>has passed graded assessments in every module, practical simulations and a timed final examination;</li>
+            <li>has studied the Academy's programme for legal support work in {COURSE.jurisdiction};</li>
+            <li>has passed a graded assessment in every one of the {MODULES.length} modules, the certification simulations and a timed final examination;</li>
             <li>has agreed to the Academy's <a href="/code-of-conduct">code of conduct</a>; and</li>
             <li>can be checked by anyone, at any time, on the public verification page.</li>
           </ul>
@@ -137,16 +185,5 @@ const jsonld = {
     </div>
   </section>
 
-  <section class="section" aria-labelledby="who-h">
-    <div class="wrap split">
-      <div>
-        <h2 id="who-h">Who should take it.</h2>
-        <p>The programme is designed for anyone who supports solicitors in England and Wales: legal assistants, legal secretaries, paralegals, practice assistants, and virtual or remote assistants working for firms. It also suits people moving into legal support from other administrative roles.</p>
-        <p>It is not a route to qualifying as a lawyer. If that is your aim, the Solicitors Regulation Authority, the Bar Standards Board and CILEx Regulation publish the routes to authorisation.</p>
-      </div>
-      <div style="width:100%;max-width:300px;justify-self:center;color:var(--green-900)"><Motif kind="ledger" /></div>
-    </div>
-  </section>
-
-  <ClosingCta title="Begin with the foundations." />
+  <ClosingCta />
 </Base>

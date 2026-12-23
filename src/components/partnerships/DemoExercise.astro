@@ -12,9 +12,9 @@ const comps = d.steps.map((s) => s.competency);
 <section class="ps-demo" id="try" aria-labelledby="ps-demo-h" data-reveal>
   <div class="wrap">
     <div class="ps-sh ps-sh-center">
-      <p class="eyebrow">Try it now · about three minutes</p>
-      <h2 id="ps-demo-h">Spend part of a day at <span class="ps-gold-ink">{d.firm.name}.</span></h2>
-      <p class="ps-sh-p">Three linked moments from the Academy's free lesson. Read the situation, decide what you would do and see how it is marked. Your answers are marked on our server and are not stored.</p>
+      <p class="eyebrow">From the free lesson · about three minutes</p>
+      <h2 id="ps-demo-h">A morning at <span class="ps-gold-ink">{d.firm.name}</span></h2>
+      <p class="ps-sh-p">Three linked moments from the Academy's free lesson. Read each situation, choose a response and see how it is marked. Answers are marked on the Academy's server and are not stored.</p>
     </div>
 
     <div class="ps-ex" data-demo>
@@ -73,7 +73,7 @@ const comps = d.steps.map((s) => s.competency);
         <h3 class="ps-k" id="ps-ci-h">Competency indicator</h3>
         <div class="ps-ex-ring">
           <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="50" /><circle class="val" cx="60" cy="60" r="50" data-ring /></svg>
-          <span class="ps-ex-ring-v"><b data-overall>–</b><small>overall</small></span>
+          <span class="ps-ex-ring-v"><b data-overall>–</b><small>overall</small></span>{/* copy-lint-ignore: placeholder value before any answer, matches demo.ts */}
         </div>
         <ul class="ps-ex-comps" data-comps>
           {comps.map((c, i) => (

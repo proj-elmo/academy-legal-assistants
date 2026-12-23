@@ -1,8 +1,8 @@
 ---
 {
   "slug": "how-to-prepare-a-legal-case-file",
-  "title": "How to prepare a case file that anyone in the team can pick up",
-  "dek": "A working method for building a matter file a covering colleague can make sense of at 8am: opening checks, a folder structure that holds up, naming and indexing, file notes, originals, and the weekly routine that keeps it complete until closure.",
+  "title": "How to prepare a case file in a law firm",
+  "dek": "A method for building a matter file that a covering colleague can understand without a briefing: opening checks, a consistent folder structure, naming and indexing, file notes, originals, and the weekly routine that keeps it complete until closure.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -54,13 +54,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A good file answers three questions fast: what has happened, what happens next, and where the document is.",
-    "Pick one folder structure and naming convention and use it on every matter. Consistency beats cleverness.",
-    "File on the day things arrive, note every substantive call, and log originals separately from copies.",
-    "A short weekly file check finds the gaps long before a hearing, a completion or an audit finds them for you.",
-    "Opening and closing a file are controlled steps with firm procedures behind them; follow them, and ask when unsure."
+    "Name every document date first in year-month-day order, then the document type, the parties or subject and a version number where relevant.",
+    "Write a file note of every substantive call or meeting on the same day, recording who, when, what was said, what was agreed and what happens next.",
+    "Log every original in an originals register and never place one in the general file or the post without following firm procedure.",
+    "Run a weekly file check: file everything outstanding, add missing notes, update the index, compare new dates with the diary and report gaps to the fee earner."
   ],
-  "seoTitle": "How to prepare a case file: a legal assistant's method",
+  "seoTitle": "How to prepare a case file in a law firm",
   "seoDescription": "How to prepare a case file in England and Wales: folder structure, naming, indexes, file notes, originals and the weekly check that keeps every matter in order.",
   "sources": [
     {
@@ -99,7 +98,7 @@
   "exercises": [
     {
       "id": "casefile-sort-documents",
-      "title": "Find it a home",
+      "title": "Which folder does each document belong in?",
       "spec": {
         "kind": "sort",
         "prompt": "A fresh batch of documents has arrived on a civil dispute matter. Sort each one into the folder where it belongs, using the folder structure in this guide.",
@@ -163,12 +162,12 @@
             "bucket": "corr"
           }
         ],
-        "explanation": "Correspondence holds letters and emails in and out, in date order. Court documents hold what was issued, filed or ordered. Evidence holds the underlying documents that prove the facts, such as the client's invoices. Your record of a call is a file note, which is a different animal from correspondence. Client care and compliance material stays separate so it can be found and checked quickly. Plenty of firms use more folders, but the principle holds: every document has one obvious home."
+        "explanation": "Correspondence holds letters and emails in and out, in date order. Court documents hold what was issued, filed or ordered. Evidence holds the underlying documents that prove the facts, such as the client's invoices. Your record of a call is a file note, which is separate from correspondence. Client care and compliance material stays separate so it can be found and checked quickly. Many firms use more folders, but the principle is the same: every document has one obvious place."
       }
     },
     {
       "id": "casefile-weekly-check",
-      "title": "Put the weekly file check in order",
+      "title": "What order should the weekly file check follow?",
       "spec": {
         "kind": "sequence",
         "prompt": "Put the steps of a weekly file check into the order recommended in this guide.",
@@ -312,22 +311,22 @@
   ]
 }
 ---
-## How to prepare a case file: what good looks like
+## How to prepare a case file that others can use
 
-Every firm has one: the file that arrives on your desk when a colleague leaves, held together by optimism and a folder called "Misc". Learning how to prepare a case file properly is how you make sure you never create one. A case file (most firms say "matter file") is the complete record of a piece of work the firm is doing for a client. It is how the firm proves what it was asked to do, what it did, what it advised and when. It is also a working tool: on any given morning, a fee earner, a covering colleague or a supervisor should be able to open it and understand it without ringing you.
+To prepare a case file properly, you need a consistent structure, accurate document names, prompt file notes and a regular check that nothing is missing. A case file (most firms say "matter file") is the complete record of a piece of work the firm is doing for a client. It shows what the firm was asked to do, what it did, what it advised and when. It is also a working tool: a fee earner, a covering colleague or a supervisor should be able to open it on any morning and understand it without contacting you. Anyone who has inherited a disorganised file from a departing colleague knows how much time a poorly kept one costs.
 
-A handy test is whether the file answers three questions in under a minute:
+A useful test is whether the file answers three questions within a minute:
 
 1. **What has happened?** The history is complete and in order.
 2. **What happens next?** Key dates and outstanding actions are visible.
 3. **Where is the document?** Anything can be found by its name or through the index.
 
-What follows is a method that works in any practice area. It sits within our wider guide to [the six core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants). Your firm's own file procedures always come first; read this to understand the thinking behind them.
+The method below works in any practice area. It forms part of our wider guide to [the six core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants). Your firm's own file procedures always take precedence; this guide explains the reasoning behind them.
 
 > [!NOTE] Paper or electronic, the discipline is the same
 > Most firms now keep the working file in a document management system or practice management system, with a physical file only for originals and some court papers. The structure below works for either. For how the systems themselves work, see our guide to [document management in law firms](/insights/document-management-in-law-firms).
 
-## What belongs on the file
+## What belongs on a case file?
 
 A complete file usually contains:
 
@@ -342,11 +341,11 @@ A complete file usually contains:
 | Billing and time | Estimates, bills, disbursements | Financial record; supports costs |
 | Key dates | Deadlines, review dates, limitation date (set by the fee earner) | Protects the client and the firm |
 
-Compliance material in particular may be kept separately, or behind restricted access, under firm policy. Find out where yours lives before you need it.
+Compliance material may be kept separately, or behind restricted access, under firm policy. Find out where your firm keeps it before you need it.
 
-## Opening the file properly
+## Opening the file
 
-File opening is a controlled step, and for good reason. Before any work starts, firms normally require a conflict check, client identification and due diligence, and an engagement letter. You may well prepare these, but the decisions inside them (whether the firm can act, what the risk level is) belong to the fee earner and the firm's compliance team.
+File opening is a controlled step. Before any work starts, firms normally require a conflict check, client identification and due diligence, and an engagement letter. You may prepare these, but the decisions within them (whether the firm can act, and the level of risk) belong to the fee earner and the firm's compliance team.
 
 At opening, a legal assistant typically:
 
@@ -355,11 +354,11 @@ At opening, a legal assistant typically:
 - records the key dates the fee earner has given you;
 - sets up the file index and, where needed, an originals register.
 
-The matter description deserves more care than it usually gets, because searches, conflict checks and reports all lean on it. "Smith dispute" helps nobody. "Smith Ltd v Jones Building Ltd: unpaid invoices claim" tells a stranger exactly what they are looking at.
+The matter description needs care, because searches, conflict checks and reports all rely on it. "Smith dispute" is too vague. "Smith Ltd v Jones Building Ltd: unpaid invoices claim" tells someone new to the matter exactly what it is.
 
-## A folder structure that works
+## Setting up a folder structure
 
-If your firm has a standard structure, use it: consistency across matters beats any particular scheme, however elegant. If you are setting one up from scratch, a simple pattern most people will recognise looks like this:
+If your firm has a standard structure, use it, because consistency across matters matters more than any particular scheme. If you are setting one up yourself, this simple pattern will be familiar to most colleagues:
 
 ```document
 Matter 004512: Smith Ltd v Jones Building Ltd (illustrative)
@@ -377,50 +376,50 @@ Folder structure
 07 Billing and time
 08 Originals register (paper originals held in strongroom) [5]
 ---
-1: Numbered prefixes keep the folders in the same order on every matter, so colleagues know where to look without thinking.
-2: Splitting correspondence by party makes "what did we last say to them?" a ten-second question.
+1: Numbered prefixes keep the folders in the same order on every matter, so colleagues know where to look.
+2: Separating correspondence by party makes it quick to check what was last sent to each.
 3: Keep notes together and dated so the history of every conversation can be read in sequence.
-4: Drafts live apart from final, sent or signed versions, so nobody fires off a superseded draft by accident.
-5: The register records what originals exist, where they are and who has them; the originals themselves stay locked away.
+4: Drafts are kept apart from final, sent or signed versions, so nobody sends a superseded draft by mistake.
+5: The register records what originals exist, where they are and who has them; the originals themselves stay in secure storage.
 ```
 
-On a transaction (a property purchase or a company acquisition, say), "Court documents" becomes "Transaction documents", and you may add folders for searches, enquiries or completion. The rule stays the same: every document has one obvious home.
+On a transaction (a property purchase or a company acquisition, for example), "Court documents" becomes "Transaction documents", and you may add folders for searches, enquiries or completion. The rule remains the same: every document has one obvious place.
 
-## Naming documents so they can be found
+## How to name documents
 
-Names are how documents get found months later, usually by someone who isn't you. A dependable convention starts with the date in year-month-day order so everything sorts chronologically, then the document type, then the parties or subject, then a version number where relevant:
+Names are how documents are found months later, usually by someone else. A reliable convention starts with the date in year-month-day order so documents sort chronologically, followed by the document type, the parties or subject, and a version number where relevant:
 
 - `2026-11-04 Letter to Jones Building solicitors re disclosure`
 - `2026-11-12 Attendance note call with client re witness availability`
 - `2026-11-20 Witness statement J Smith DRAFT v3`
 
-Banish "Letter", "Scan001" and the immortal "Final final". If your firm's document management system profiles documents through fields rather than file names, the same discipline goes into the description field.
+Avoid names such as "Letter", "Scan001" and "Final final". Every firm's DMS contains at least one "Final final v2", and it is rarely the version anyone signed. If your firm's document management system profiles documents through fields rather than file names, apply the same discipline to the description field.
 
 ## Indexing the file
 
-On larger or longer-running matters, keep an index: a running list of key documents with date, description and location. You will bless it when a matter changes hands, when the fee earner has to brief counsel, and when documents have to be pulled together into a court bundle, which courts expect to be indexed and paginated (see the judiciary's guidance on electronic bundles). Updating the index as you file takes seconds. Rebuilding it the night before a deadline takes hours you will not have.
+On larger or longer-running matters, keep an index: a running list of key documents with their date, a description and their location. It is invaluable when a matter changes hands, when the fee earner has to brief counsel, and when documents must be assembled into a court bundle, which courts expect to be indexed and paginated (see the judiciary's guidance on electronic bundles). Updating the index as you file takes seconds, while rebuilding it the night before a deadline takes hours. Those hours are usually the ones counsel's clerk wants the bundle delivered in.
 
-## File notes: the record of what was said
+## How to write a file note
 
-Every substantive phone call, meeting or conversation about the matter should go into a file note or attendance note, promptly and factually. A good note records who, when, how long, what was said, what was agreed and what happens next. It does not editorialise, however tempting the client made it. Write as though a judge, a regulator or a new colleague might read it, because one day someone might.
+Every substantive phone call, meeting or conversation about the matter should be recorded in a file note or attendance note, promptly and factually. A good note records who was involved, when, for how long, what was said, what was agreed and what happens next. It records facts, not opinions. Write as though a judge, a regulator or a new colleague might read it, because eventually someone might.
 
 > [!TIP] The same-day rule
-> Write the note the same day, ideally within the hour. Memory fades fast, and a note made at the time is far more reliable than one pieced together later.
+> Write the note the same day, ideally within the hour. Memory fades quickly, and a note made at the time is far more reliable than one reconstructed later.
 
-Our guide to [getting ready for client meetings](/insights/preparing-for-client-meetings) includes an annotated attendance note.
+Our guide to [preparing for client meetings](/insights/preparing-for-client-meetings) includes an annotated attendance note.
 
-## Originals: handle with extra care
+## Handling originals
 
-Original documents, such as signed deeds, wills, share certificates and some court documents, may be irreplaceable. Firms keep them in secure storage and log them in an originals register: what the document is, where it is held, and every occasion it is taken out or sent away. Never drop an original into the general file or put it in the post without following firm procedure. If you find an original that isn't logged, tell the fee earner.
+Original documents, such as signed deeds, wills, share certificates and some court documents, may be irreplaceable. Firms keep them in secure storage and log them in an originals register: what the document is, where it is held, and every occasion it is removed or sent out. Never place an original in the general file or post it without following firm procedure. If you find an original that has not been logged, tell the fee earner.
 
-## Keeping the case file complete: the weekly check
+## Keeping the case file complete with a weekly check
 
-Files rot quietly. A short, regular check catches the problems while they are still small enough to fix before lunch.
+Gaps in a file build up gradually. A short, regular check finds them while they are still easy to fix.
 
 ```process
 Capture | Move anything unfiled from your inbox, desktop, scanner tray or desk onto the file.
 Complete | Check every substantive call or meeting this week has a file note.
-Make findable | Update the index and fix any names that break the convention.
+Make findable | Update the index and correct any names that break the convention.
 Test against the diary | Read new documents for dates and compare them with the key dates diary; raise anything missing with the fee earner.
 Report | Send the fee earner a short note of gaps, risks and next steps.
 ```
@@ -431,18 +430,18 @@ Report | Send the fee earner a short note of gaps, risks and next steps.
 
 ## Confidentiality and access
 
-Files hold confidential and often personal information. Keep them on firm systems only, respect access restrictions and ethical walls, and never move documents into personal storage or personal email. Under UK data protection law, personal data must be kept securely and not held for longer than needed, and firms set retention periods in their policies. Our guide to [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) explains the professional duty behind these rules.
+Files contain confidential and often personal information. Keep them on firm systems only, respect access restrictions and ethical walls, and never move documents into personal storage or personal email. Under UK data protection law, personal data must be kept securely and not held for longer than needed, and firms set retention periods in their policies. Our guide to [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) explains the professional duty behind these rules.
 
 ## Closing the file
 
-When a matter ends, closure is another controlled step: the final bill and any client money dealt with, originals returned or stored as agreed, the client told the matter is closed, and a retention or review date set under the firm's policy. There is no single prescribed retention period for every closed file; firms decide by matter type and by legal and insurance requirements. Your job is usually to work through the firm's closure checklist and flag anything still outstanding.
+When a matter ends, closure is another controlled step: the final bill and any client money dealt with, originals returned or stored as agreed, the client told the matter is closed, and a retention or review date set under the firm's policy. There is no single prescribed retention period for every closed file; firms decide by matter type and according to legal and insurance requirements. Your role is usually to work through the firm's closure checklist and raise anything still outstanding.
 
-## A worked illustration
+## A worked example
 
-This scenario is hypothetical. A new legal assistant inherits a dispute file from a colleague who has moved on. All the correspondence sits in one undifferentiated folder, several calls have no notes, and two documents are called "Scan". She spends an afternoon rebuilding the file into the standard folders, renames everything to the date-first convention, builds an index, and sends the fee earner a short note: three calls apparently unrecorded (dates listed), and one letter referring to a deadline she can't find in the diary. The fee earner diarises the missing date that day. Nothing in that afternoon called for legal knowledge. All of it called for method.
+This scenario is hypothetical. A new legal assistant takes over a dispute file from a colleague who has left. All the correspondence is in one unsorted folder, several calls have no notes, and two documents are named "Scan". She spends an afternoon reorganising the file into the standard folders, renames everything using the date-first convention, builds an index, and sends the fee earner a short note: three calls apparently unrecorded (dates listed), and one letter referring to a deadline she cannot find in the diary. The fee earner diarises the missing date that day. None of this required legal knowledge, only a consistent method.
 
-## Going further
+## Further guides
 
-Case file skills feed straight into [controlling deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) and into [clear, accurate correspondence](/insights/legal-correspondence-and-professional-communication). If you support a litigation team, our [introduction to litigation support](/insights/introduction-to-litigation-support) shows how files feed into court procedure. To practise triage and filing at a fictional firm with instant feedback, try the Academy's [free first-day lesson](/first-day); the [curriculum](/curriculum) covers matter and file management in full.
+Case file skills support [controlling deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) and [clear, accurate correspondence](/insights/legal-correspondence-and-professional-communication). If you support a litigation team, our [introduction to litigation support](/insights/introduction-to-litigation-support) shows how files feed into court procedure. To practise triage and filing at a fictional firm with immediate feedback, try the Academy's [free first-day lesson](/first-day); the [curriculum](/curriculum) covers matter and file management in full.
 
 {{cta:free-lesson}}

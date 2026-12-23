@@ -38,13 +38,13 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
 }
 const R = 34, C = 2 * Math.PI * R;
 ---
-<App title={`CPD result — ${unit?.title ?? ""}`}>
+<App title={`CPD result: ${unit?.title ?? ""}`}>
   <div class="as-result">
     <p class="breadcrumb"><a href="/cpd">Annual CPD</a> / {unit ? <a href={`/cpd/${unit.id}`}>{unit.title}</a> : row.ref} / Result</p>
     <header class={`as-verdict ${report.passed ? "is-pass" : "is-fail"}`}>
       <div>
         <p class="eyebrow">CPD assessment{unit ? ` · ${cpdCategoryLabel(unit.category)}` : ""}</p>
-        <h1 class="as-h1">{report.passed ? "Unit passed" : "Not passed this time"}</h1>
+        <h1 class="as-h1">{report.passed ? "Unit passed" : "Not passed"}</h1>
         <p class="muted">{unit?.title} · submitted {fmtDateTime(row.submitted_at)}.</p>
       </div>
       <div class="as-score" aria-label={`Score ${pct} percent; pass mark ${report.passMark} percent`}>
@@ -58,26 +58,26 @@ const R = 34, C = 2 * Math.PI * R;
       {report.passed && completion ? (
         <div class="notice notice-ok" data-testid="cpd-recorded">
           <div class="cpd-result-progress">
-            <svg class="cpd-ring cpd-ring-light" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label={`${done} of ${req} CPD units this period`} style="width:84px;height:84px">
+            <svg class="cpd-ring cpd-ring-light" viewBox="0 0 84 84" width="84" height="84" role="img" aria-label={`${done} of ${req} CPD units passed this certification year`} style="width:84px;height:84px">
               <circle class="track" cx="42" cy="42" r={R} style="stroke-width:7" />
               <circle class="val" cx="42" cy="42" r={R} style="stroke:#9A7A2E;stroke-width:7" stroke-dasharray={C} stroke-dashoffset={C * (1 - done / req)} />
               <text class="n" x="42" y="40" style="font-size:22px">{done}/{req}</text>
             </svg>
             <div>
               <p style="margin:0"><strong>Completion recorded {fmtDate(completion.completed_at)}.</strong> {xp?.amount ? `+${xp.amount} XP. ` : ""}
-                {earlierPass ? `You first passed this unit on ${fmtDate(earlierPass.completed_at)}, so this pass is practice and does not count again. Each unit counts once; new units are published each year.` : st.certificate ? (st.requirementMet ? `You have met this period's CPD requirement (${done} of ${req}).` : `${done} of ${req} units this period.`) : "Added to your CPD record."}</p>
+                {earlierPass ? `You first passed this unit on ${fmtDate(earlierPass.completed_at)}, so this pass is for practice and does not count again. Each unit counts once, and new units are published each year.` : st.certificate ? (st.requirementMet ? `You have met the CPD requirement for this certification year (${done} of ${req}).` : `${done} of ${req} units passed this certification year.`) : "Added to your CPD record."}</p>
               {reinstated && <p style="margin:.4rem 0 0"><strong>Your Active ALA Certified status has been reinstated</strong> until {fmtDate(st.verificationValidUntil)}.</p>}
               {st.requirementMet && !reinstated && st.periodEnd && <p style="margin:.4rem 0 0">Your certification renews automatically on {fmtDate(st.periodEnd)} while your membership is active.</p>}
             </div>
           </div>
         </div>
       ) : report.passed ? (
-        <div class="notice notice-ok">Passed.</div>
+        <div class="notice notice-ok">You passed this unit.</div>
       ) : (
-        <div class="notice notice-warn">Correct answers and explanations are shown once you pass, so a retake still tests your understanding. Revisit the sections on the competencies below, then retake the assessment: a new set of questions is drawn each time.</div>
+        <div class="notice notice-warn">Correct answers and explanations are shown once you pass, so a retake still tests your understanding. Revisit the sections covering the competencies below, then retake the assessment. A new set of questions is drawn each time.</div>
       )}
       <div class="btn-row">
-        <a class="btn" href="/cpd">CPD dashboard</a>
+        <a class="btn" href="/cpd">Browse CPD units</a>
         {unit && !report.passed && (
           <form method="post" action="/api/assessment/start" style="display:inline">
             <input type="hidden" name="kind" value="cpd" /><input type="hidden" name="ref" value={unit.id} />

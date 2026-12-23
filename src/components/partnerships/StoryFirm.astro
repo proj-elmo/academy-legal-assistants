@@ -32,23 +32,23 @@ const docs = (sim?.workspace.documents ?? []) as { id: string; title: string; fo
 const tasks = (sim?.tasks ?? []) as { id: string; title: string; kind: string }[];
 const kindLabel: Record<string, string> = { choose: "Decide", branching: "Phone call", select: "Select", compose: "Draft", prioritise: "Prioritise", sequence: "Order", schedule: "Diary", reconcile: "Reconcile", classify: "Classify", fields: "Record", proofread: "Proofread" };
 const points = [
-  ["Supervising solicitor instructions", "Work arrives the way it does in practice: from fee earners, with context, constraints and a deadline."],
-  ["Client correspondence", "Real-world emails from clients, relatives, other firms and the public, each with its own risks."],
-  ["Prioritising competing work", "Several people need things at once. Learners decide what comes first, and why."],
-  ["Reviewing documents", "Matter summaries, file notes, policies and precedents sit in the firm's document system."],
-  ["Confidentiality risks", "Who is asking matters. Learners must recognise a third party before anything is disclosed."],
-  ["Professional decisions", "Graded tasks mark each decision and explain it in a structured debrief."],
+  ["Instructions from a supervising solicitor", "Work arrives from fee earners with context, constraints and a deadline, as it does in practice."],
+  ["Correspondence", "Emails from clients, relatives, other firms and members of the public, each carrying its own risks."],
+  ["Competing priorities", "Several people need something at the same time, and the learner decides what to deal with first."],
+  ["Document review", "Matter summaries, file notes, policies and precedents are held in the firm's document system."],
+  ["Confidentiality", "Learners must establish who is asking before they disclose anything about a client."],
+  ["Graded decisions", "Each task is marked, and each decision is explained in a structured debrief."],
 ];
 ---
 {sim && firm && (
 <section class="ps-story ps-dark ps-firm" aria-labelledby="ps-a-h" data-reveal>
   <div class="wrap ps-firm-grid">
     <div class="ps-firm-copy">
-      <p class="ps-eyebrow">A · Beyond traditional online courses</p>
-      <h2 id="ps-a-h">A law firm to work in, <span class="ps-gold">not a course to sit through.</span></h2>
-      <p class="ps-lede-sm">Learners join fictional firms and do the work a legal assistant really does. {stats.simulations} simulations across {stats.firms} firms, from a twelve-person private client practice to an international commercial firm.</p>
+      <p class="ps-eyebrow">Workplace simulations</p>
+      <h2 id="ps-a-h">Assignments set <span class="ps-gold">in fictional law firms</span></h2>
+      <p class="ps-lede-sm">Learners join a fictional firm and handle the work a legal assistant receives in practice. The programme contains {stats.simulations} simulations across {stats.firms} firms, which range in size from a twelve-person private client practice to an international commercial firm.</p>
       <ol class="ps-firm-points" data-firm-points>
-        {points.map(([t, d], i) => <li style={`--i:${i}`}><span class="n">{String(i + 1).padStart(2, "0")}</span><span><strong>{t}</strong><span>{d}</span></span></li>)}
+        {points.map(([t, d], i) => <li style={`--i:${i}`}><span><strong>{t}</strong><span>{d}</span></span></li>)}
       </ol>
     </div>
 

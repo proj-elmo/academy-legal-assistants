@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant in the Preston office supporting the family, private client and dispute resolution teams.",
-  "briefing": "It is a busy Monday. Within an hour, four things land on your desk:\n\n- an email that says your mailbox password is about to expire\n- an email from an executor client asking for her estate money to go to a new bank account\n- a reply from a stranger saying they have received a client's financial statement **that you sent**\n- a client telling you he wants \"everything you hold about me\"\n\nThe firm's **Information security and data protection procedure** says what to do and who to tell. Priya Shah is the Data Protection Lead and Neil Whitworth is the IT Manager. Under UK GDPR, the firm must report a notifiable personal data breach to the ICO within 72 hours of becoming aware of it, and it must normally answer a subject access request within one month. Those decisions belong to Priya, but they only work if you report promptly and accurately.\n\nRead the inbox and procedure, then deal with each event.",
+  "briefing": "It is a busy Monday. Within an hour, four things land on your desk:\n\n- an email that says your mailbox password is about to expire\n- an email from an executor client asking for her estate money to go to a new bank account\n- a reply from a stranger saying they have received a client's financial statement **that you sent**\n- a client telling you he wants \"everything you hold about me\"\n\nThe firm's **Information security and data protection procedure** says what to do and who to tell. Priya Shah is the Data Protection Lead and Neil Whitworth is the IT Manager. Under UK GDPR, the firm must report a notifiable personal data breach to the ICO within 72 hours of becoming aware of it, and it must normally answer a subject access request within one month. Those decisions belong to Priya, but they only work if you report promptly and accurately.\n\nRead the inbox and procedure, then deal with each event.\n\nEach task is marked against its rubric. The Form E sent to the wrong person and Mr Greenhalgh's request for his data carry the most weight.",
   "variables": {
     "wrongRecipient": ["abena.mensah-hall@inboxmail.example", "a.mensah@inbox-mail.example", "abena.m@inboxmail.example"],
     "fraudAccountEnding": ["4471", "8820", "3015"]
@@ -191,7 +191,7 @@
           "speaker": "Paul Greenhalgh",
           "text": "Fine. And make sure Rehana knows I've asked.",
           "choices": [
-            { "text": "\"I will. I'll let Rehana know as well. Is the email address you used the best one for Priya to reach you?\"", "next": "end-good", "score": 2, "feedback": "Good. You confirm contact details and keep the fee earner informed." },
+            { "text": "\"I will. I'll let Rehana know as well. Is the email address you used the best one for Priya to reach you?\"", "next": "end-good", "score": 2, "feedback": "Good. Confirmed contact details let Priya respond without delay, and Rehana needs to know that her client has made a request." },
             { "text": "\"Rehana doesn't need to know, it's an admin thing.\"", "next": "end-mid", "score": 0, "feedback": "The fee earner should know about a SAR from her client. It may signal dissatisfaction or a possible complaint." }
           ]
         },
@@ -207,14 +207,14 @@
       "title": "Who needs to know?",
       "instructions": "Classify each event by where it must go first, according to the procedure (doc-1).",
       "weight": 2,
-      "categories": ["Data Protection Lead today", "IT Manager now", "Fee earner and cashier before payment", "Normal handling – no incident"],
+      "categories": ["Data Protection Lead today", "IT Manager now", "Fee earner and cashier before payment", "Normal handling (no incident)"],
       "items": [
         { "id": "i1", "text": "Form E sent to the wrong email address", "category": "Data Protection Lead today", "why": "A personal data incident. Priya (and the fee earner) must be told straight away." },
         { "id": "i2", "text": "Mr Greenhalgh's request for all his data", "category": "Data Protection Lead today", "why": "A subject access request. It goes to Priya the same day." },
         { "id": "i3", "text": "The password expiry email, not clicked", "category": "IT Manager now", "why": "A phishing attempt. Report it with the button or to Neil." },
         { "id": "i4", "text": "A colleague says they clicked the link in the password email and typed their password", "category": "IT Manager now", "why": "Possible account compromise. Neil needs a phone call immediately to reset the account and check for access." },
         { "id": "i5", "text": "Susan Barker \"change of bank details\" email", "category": "Fee earner and cashier before payment", "why": "Payment diversion risk. Margaret and Carol must know before the 3pm sign-off. It should also be reported to IT as a suspicious email." },
-        { "id": "i6", "text": "A client emails a scan of her own passport for ID checks, as requested", "category": "Normal handling – no incident", "why": "An expected document from the client. Save it to the matter's compliance folder and handle it securely." }
+        { "id": "i6", "text": "A client emails a scan of her own passport for ID checks, as requested", "category": "Normal handling (no incident)", "why": "An expected document from the client. Save it to the matter's compliance folder and handle it securely." }
       ],
       "rubric": "One mark per item. Score is the proportion correct. The first destination depends on the type of risk: personal data goes to the Data Protection Lead, systems go to IT, and payments go to the fee earner and cashier.",
       "modelAnswer": "Data Protection Lead: Form E misdirection, Greenhalgh SAR. IT Manager: phishing email, colleague who clicked. Fee earner and cashier: Barker bank change. Normal: client's own passport scan."

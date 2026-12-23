@@ -232,7 +232,7 @@ ALA Insights follows the same standards, with these additions:
 - Use key takeaways only when they add something the reader can act on (three to five specific points), and never copy sentences from the body into them. Include a FAQ only when it answers questions the article does not already cover.
 - Use question-style H2s where they match how readers search, as a careers guide does ("Do you need a degree to become a legal secretary?").
 - Preserve the semantic SEO architecture: each article keeps its primary query, intent ownership, cluster, cornerstone links and internal links (see `docs/SEMANTIC_ARCHITECTURE.md`). Use the query naturally in the title or dek, the opening paragraph and one heading. Do not stuff keywords.
-- The voice can draw on long experience of law-firm work: concrete, knowledgeable and occasionally dry. It stays restrained and does not fabricate personal anecdotes or a named author. Articles are by the Academy of Legal Assistants Editorial Team. Hypothetical examples must be framed as such.
+- Insights may be slightly wittier than the rest of the site. The voice draws on long experience of law-firm work: concrete, knowledgeable, with an occasional dry aside where it carries real information. It must still fit the brand. Use none of the §8 patterns: no quip closing every section, no fragments, no colon punchlines. Do not fabricate personal anecdotes or a named author. Articles are by the Academy of Legal Assistants Editorial Team. Frame hypothetical examples as hypothetical.
 - AI-assisted checks are never described publicly as independent human expert review.
 
 ## 14. Institutional partnerships

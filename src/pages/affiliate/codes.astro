@@ -24,13 +24,13 @@ const codeState = (x: CodeRow) => !x.active ? ["Inactive", "tag-muted"] : x.expi
 const openReq = data?.requests.find((r) => r.status === "open");
 const reqLabel: Record<string, string> = { open: "Awaiting review", actioned: "Reviewed", dismissed: "Declined" };
 ---
-<AffiliateShell ctx={c} title="Promotional codes" heading="Promotional codes" lede="Codes give your audience a discount at checkout and credit the enrolment to you, even without a click on your link. The Academy issues every code: you can request one below.">
+<AffiliateShell ctx={c} title="Promotional codes" heading="Promotional codes" lede="A promotional code gives your audience a discount at checkout and credits the enrolment to you, whether or not they followed your link. The Academy issues codes on request.">
   {p && data && (
     <>
       <section class="en-section af-first" aria-labelledby="codes-h">
         <h2 class="h3 af-h2" id="codes-h">Your codes</h2>
         {data.codes.length === 0 ? (
-          <div class="af-empty"><p><strong>No codes issued yet.</strong></p><p class="muted small">Request a code below. Once issued, it appears here with its redemptions.</p></div>
+          <div class="af-empty"><p><strong>No codes issued</strong></p><p class="muted small">Issued codes are listed here with their redemptions.</p></div>
         ) : (
           <ul class="af-codes" data-testid="aff-codes">
             {data.codes.map((x) => {
@@ -58,7 +58,7 @@ const reqLabel: Record<string, string> = { open: "Awaiting review", actioned: "R
           <h2 class="h3" id="req-h">Request a code</h2>
           {openReq ? (
             <div class="notice" data-testid="aff-code-pending">
-              <p>Your request for a {parseJson<{ percent?: number }>(openReq.detail_json, {}).percent ?? "?"}% code, sent {fmtDate(openReq.created_at)}, is awaiting review. We will email you when it has been considered.</p>
+              <p>Your request for a {parseJson<{ percent?: number }>(openReq.detail_json, {}).percent ?? "?"}% code, sent {fmtDate(openReq.created_at)}, is awaiting review. We will email you with the decision.</p>
             </div>
           ) : (
             <form method="post" action="/api/affiliate/code-request" data-af-api>
@@ -97,7 +97,7 @@ const reqLabel: Record<string, string> = { open: "Awaiting review", actioned: "R
             <li>A code used at checkout {s.affiliates.codeTakesPrecedence ? "takes precedence over link referrals" : "counts alongside link referrals"} and credits the enrolment to you.</li>
             <li>Commission is calculated on the amount actually paid, after the discount and excluding VAT.</li>
             <li>Codes are for your own audience. Do not post them on coupon, voucher or cashback sites, and do not use them in paid search.</li>
-            <li>The Academy may limit, change or withdraw a code at any time, for example if it appears where it should not.</li>
+            <li>The Academy may limit, change or withdraw a code at any time, for example if it is published where the guidelines do not allow.</li>
           </ul>
           <a href="/affiliates/guidelines">Advertising guidelines <span class="arrow"></span></a>
         </aside>

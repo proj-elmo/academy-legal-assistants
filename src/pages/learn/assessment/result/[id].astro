@@ -39,14 +39,14 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
   return vals.map((v) => optText(q.options, v));
 }
 ---
-<App title={`${title} — result`}>
+<App title={`Assessment results: ${title}`}>
   <div class="as-result">
-    <p class="breadcrumb">{row.kind === "exam" ? <a href="/exam">Examination</a> : mod ? <a href={`/assessment/${mod.id}`}>Module {mod.number} assessment</a> : <a href="/dashboard">Dashboard</a>} / Result</p>
+    <p class="breadcrumb">{row.kind === "exam" ? <a href="/exam">Examination</a> : mod ? <a href={`/assessment/${mod.id}`}>Module {mod.number} assessment</a> : <a href="/dashboard">Dashboard</a>} / Results</p>
     <header class={`as-verdict ${report.passed ? "is-pass" : "is-fail"}`}>
       <div>
         <p class="eyebrow">{title}</p>
-        <h1 class="as-h1">{report.passed ? (row.kind === "exam" ? "You have passed the certification examination" : "Passed") : "Not passed this time"}</h1>
-        <p class="muted">Submitted {fmtDateTime(row.submitted_at)}{report.timedOut && " — submitted automatically when time ran out"}.</p>
+        <h1 class="as-h1">{report.passed ? (row.kind === "exam" ? "You have passed the certification examination" : row.kind === "module" ? `You passed the Module ${mod?.number} assessment with ${pct}%` : `You passed the annual reassessment with ${pct}%`) : "You did not pass this attempt"}</h1>
+        <p class="muted">Submitted {fmtDateTime(row.submitted_at)}.{report.timedOut && " The paper was submitted automatically when the time allowed ran out."}</p>
       </div>
       <div class="as-score" aria-label={`Score ${pct} percent; pass mark ${report.passMark} percent`}>
         <span class="as-score-v">{pct}<small>%</small></span>
@@ -57,27 +57,27 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
 
     <div class="as-next">
       {row.kind === "exam" && report.passed && (
-        <div class="notice notice-ok"><strong>Congratulations.</strong> Your credential has been issued. <a href="/certificate/mine">View and download your certificate</a>.</div>
+        <div class="notice notice-ok">The Academy has issued your ALA certification. <a href="/certificate/mine">View and download your certificate</a>.</div>
       )}
       {row.kind === "exam" && !report.passed && nextExamAt && (
-        <div class="notice notice-warn">You can retake the examination from <strong>{fmtDate(nextExamAt)}</strong> ({s.assessment.examCooldownDays}-day waiting period). Focus your revision on the competencies below where you scored under {report.passMark}%.</div>
+        <div class="notice notice-warn">You may retake the examination from <strong>{fmtDate(nextExamAt)}</strong>, after a {s.assessment.examCooldownDays}-day waiting period. Revision recommended in the competencies below where you scored under {report.passMark}%.</div>
       )}
       {row.kind === "module" && !report.passed && (
-        <div class="notice notice-warn">Review the explanations below and revise your weaker competencies before trying again. {leftToday > 0 ? `You have ${leftToday} attempt${leftToday === 1 ? "" : "s"} left in the next 24 hours.` : "You have used today's attempts; you can try again tomorrow."}</div>
+        <div class="notice notice-warn">Revision recommended. Read the explanations below and revise the competencies where you lost marks before your next attempt. {leftToday > 0 ? `You have ${leftToday} attempt${leftToday === 1 ? "" : "s"} remaining in the next 24 hours.` : `You have used the ${s.assessment.moduleDailyAttemptLimit} attempts allowed in 24 hours. You can try again tomorrow.`}</div>
       )}
       {row.kind === "module" && report.passed && (
-        <div class="notice notice-ok">This module's assessment is complete. Continue along your <a href="/learn">pathway</a>.</div>
+        <div class="notice notice-ok">Module assessment passed. <a href="/learn">Continue studying</a> on your pathway.</div>
       )}
       <div class="btn-row">
-        {row.kind === "module" && mod && <a class="btn btn-outline" href={`/assessment/${mod.id}`}>{report.passed ? "Assessment page" : "Retake options"}</a>}
-        {row.kind === "exam" && !report.passed && <a class="btn btn-outline" href="/exam">Examination page</a>}
+        {row.kind === "module" && mod && <a class="btn btn-outline" href={`/assessment/${mod.id}`}>{report.passed ? "Back to the assessment" : "Retake the assessment"}</a>}
+        {row.kind === "exam" && !report.passed && <a class="btn btn-outline" href="/exam">Examination requirements</a>}
         <a class="btn btn-ghost" href="/dashboard">Dashboard</a>
       </div>
     </div>
 
     <div class="as-report">
       <section class="panel" aria-labelledby="comp-h">
-        <div class="panel-head"><h2 class="h3" id="comp-h">Competency report</h2><span class="small muted">Line marks the {report.passMark}% pass mark</span></div>
+        <div class="panel-head"><h2 class="h3" id="comp-h">Competency results</h2><span class="small muted">The line marks the {report.passMark}% pass mark</span></div>
         <ul class="as-bars">
           {comps.map((c) => {
             const p = Math.round((c.correct / c.total) * 100);
@@ -94,7 +94,7 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
 
       {report.revision.length > 0 && (
         <section class="panel" aria-labelledby="rev-h">
-          <h2 class="h3" id="rev-h">Recommended revision</h2>
+          <h2 class="h3" id="rev-h">Revision recommended</h2>
           <p class="small muted">Competencies where you scored below the pass mark. Each link opens a focused revision session.</p>
           <ul class="as-revlist">{report.revision.map((r) => <li><a href={`/revision?focus=${encodeURIComponent(r.competency)}`}>Revise: {r.label}</a></li>)}</ul>
         </section>
@@ -120,7 +120,7 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
 
     {report.review && report.review.length > 0 && (
       <section class="as-review" aria-labelledby="review-h">
-        <h2 id="review-h">Question review</h2>
+        <h2 id="review-h">Review your answers</h2>
         <ol class="as-rq-list">
           {report.review.map((q, i) => {
             const given = show(q, q.given);
@@ -131,7 +131,7 @@ function show(q: NonNullable<Report["review"]>[number], vals: string[]): string[
                 <div class="as-rq-stem" set:html={md(q.stem)} />
                 <dl class="as-rq-dl">
                   <dt>Your answer</dt>
-                  <dd>{given.length ? (q.format === "order" ? <ol>{given.map((g) => <li>{g}</li>)}</ol> : <ul>{given.map((g) => <li>{g}</li>)}</ul>) : <em class="muted">Not answered</em>}</dd>
+                  <dd>{given.length ? (q.format === "order" ? <ol>{given.map((g) => <li>{g}</li>)}</ol> : <ul>{given.map((g) => <li>{g}</li>)}</ul>) : <span class="muted">Not answered</span>}</dd>
                   {!q.correct && <><dt>Correct answer</dt><dd>{q.format === "order" ? <ol>{ans.map((g) => <li>{g}</li>)}</ol> : q.format === "fill" ? <span>{ans[0]}{ans.length > 1 && <span class="muted"> (also accepted: {ans.slice(1).join(", ")})</span>}</span> : <ul>{ans.map((g) => <li>{g}</li>)}</ul>}</dd></>}
                 </dl>
                 <div class="as-rq-why"><p class="as-rq-why-h">Explanation</p><div set:html={md(q.explanation)} /></div>

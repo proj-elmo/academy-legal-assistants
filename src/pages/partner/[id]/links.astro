@@ -26,7 +26,7 @@ const active = org.status === "active";
 <OrgShell org={org} role={role} current="links" title="Links & campaigns" isSiteAdmin={user.role === "admin"}>
   <section class="og-sec" aria-labelledby="quick-h">
     <h2 id="quick-h">Your referral code</h2>
-    <p class="og-note">Add <strong>?ref={org.code}</strong> to any Academy page, or use a tracked link below to see which campaign performs best. Links never carry personal data.</p>
+    <p class="og-note">Add <strong>?ref={org.code}</strong> to the address of any Academy page. Tracked links report each campaign separately. Links do not carry personal data.</p>
     <div class="og-url" style="max-width:44rem">
       <label class="sr-only" for="generic-link">General referral link</label>
       <input id="generic-link" type="text" readonly value={generic} data-copy-src />
@@ -65,7 +65,7 @@ const active = org.status === "active";
       <h2 id="links-h">Tracked links</h2>
       <a class="small" href={showArchived ? "?" : "?archived=1"}>{showArchived ? "Hide archived" : "Show archived"}</a>
     </div>
-    {links.length === 0 ? <p class="og-empty">No tracked links yet.</p> : (
+    {links.length === 0 ? <p class="og-empty">No tracked links.</p> : (
       <div class="og-table-wrap">
         <table class="og-table" data-testid="links-table">
           <thead><tr><th scope="col">Link</th><th scope="col">Destination</th><th scope="col">Campaign</th><th scope="col" class="num">Visits</th><th scope="col">Created</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>

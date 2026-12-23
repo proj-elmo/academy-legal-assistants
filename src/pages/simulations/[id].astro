@@ -38,7 +38,7 @@ const boot = view && a ? {
   attemptId: a.id, simId: sim.id, fresh: a.answers_json === "{}", startedAt: a.started_at, now: Date.now(), minutes: sim.estimatedMinutes,
   answers: parseJson<Record<string, unknown>>(a.answers_json, {}),
 } : null;
-const title = mode === "work" ? `${sim.title} — ${firm?.name ?? ""}` : sim.title;
+const title = mode === "work" ? `${sim.title} · ${firm?.name ?? ""}` : sim.title;
 const scorePct = fb ? Math.round(fb.score * 100) : 0;
 ---
 <App title={title} focus={mode === "work"} wide={mode === "work"}>
@@ -67,10 +67,10 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
           <section class="simbrief-sec">
             <h2 class="simbrief-h2">Your assignment</h2>
             <ol class="simbrief-tasks">{sim.tasks.map((t) => <li>{t.title}</li>)}</ol>
-            <p class="small muted">You work in the firm's workspace: read the inbox, diary, files and chat to complete each task. Your answers save automatically. Marking is against a published rubric for each task; the pass mark is {pass}%. Each attempt varies names, dates and details.</p>
+            <p class="small muted">You complete each task in the firm's workspace, using the inbox, diary, matter files and chat. Answers are saved automatically. Each task is marked against a published rubric, and the pass mark is {pass}%. Names, dates and details change with each attempt.</p>
           </section>
           {!acc.unlocked ? (
-            <div class="notice notice-warn"><strong>Locked.</strong> {!acc.enrolled ? <>Enrol in the programme to open simulations. <a href="/checkout/enrol">Enrol</a></> : sim.certification && sim.module === "m20" ? "Pass all module assessments to open this certification simulation." : `Complete at least half of the lessons in Module ${mod?.number} to open this simulation.`}</div>
+            <div class="notice notice-warn"><strong>Locked.</strong> {!acc.enrolled ? <>Simulations are available to enrolled candidates. <a href="/checkout/enrol">Enrol online</a></> : sim.certification && sim.module === "m20" ? "This certification simulation opens when you have passed every module assessment." : `This simulation opens when you have completed at least half of the lessons in Module ${mod?.number}.`}</div>
           ) : (
             <div class="btn-row simbrief-go">
               {open ? (
@@ -83,7 +83,6 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
           )}
         </div>
         <aside class="simbrief-firm">
-          <p class="tp-eyebrow">The firm</p>
           <h2 class="simbrief-h2">{firm?.name}</h2>
           <p class="small muted">{firm?.tagline}</p>
           <p class="small">{firm?.description}</p>
@@ -120,7 +119,7 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
           <button type="button" class="btn btn-sm btn-outline" data-brief-open>Briefing</button>
           <button type="button" class="btn btn-sm btn-outline desk-swap" data-swap aria-pressed="false">Assignment</button>
           <button type="button" class="btn btn-sm desk-submit" data-submit>Submit</button>
-          <a class="btn btn-sm btn-ghost desk-exit" href={`/simulations/${sim.id}`} title="Leave; your answers are saved">Exit</a>
+          <a class="btn btn-sm btn-ghost desk-exit" href={`/simulations/${sim.id}`} title="Leave the workspace. Your answers are saved.">Exit</a>
         </div>
       </header>
       <div class="desk-body">
@@ -139,7 +138,7 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
         <p data-confirm-summary></p>
         <ul data-confirm-list class="small"></ul>
         <p class="small muted">Your work is marked as soon as you submit. You will see a full debrief with model answers.</p>
-        <form method="dialog" class="btn-row"><button class="btn" value="submit">Submit for marking</button><button class="btn btn-outline" value="cancel">Keep working</button></form>
+        <form method="dialog" class="btn-row"><button class="btn" value="submit">Submit for marking</button><button class="btn btn-outline" value="cancel">Return to the workspace</button></form>
       </dialog>
       <div class="sr-only" aria-live="assertive" data-alert></div>
     </div>
@@ -151,7 +150,7 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
       <header class={`as-verdictish db-verdict ${scorePct >= pass ? "is-pass" : "is-fail"}`}>
         <div>
           <p class="eyebrow">{firm?.name} · Debrief</p>
-          <h1 class="simbrief-h">{scorePct >= pass ? "Simulation passed" : "Not passed this time"}</h1>
+          <h1 class="simbrief-h">{scorePct >= pass ? `Assignment completed. You passed with ${scorePct}%` : "You did not pass this attempt"}</h1>
           <p class="muted">{sim.title} · submitted {fmtDateTime(a!.submitted_at)}</p>
         </div>
         <div class="db-big">
@@ -166,7 +165,7 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
           ))}
         </ul>
         <div class="btn-row">
-          <form method="post" action="/api/sim/start"><input type="hidden" name="simId" value={sim.id} /><input type="hidden" name="fresh" value="1" /><button class="btn" type="submit">Try again with a new scenario</button></form>
+          <form method="post" action="/api/sim/start"><input type="hidden" name="simId" value={sim.id} /><input type="hidden" name="fresh" value="1" /><button class="btn" type="submit">Retake with a new scenario</button></form>
           <a class="btn btn-outline" href="/simulations">All simulations</a>
         </div>
       </div>
@@ -174,7 +173,7 @@ const scorePct = fb ? Math.round(fb.score * 100) : 0;
         <h2 class="simbrief-h2">What an experienced legal assistant would have done</h2>
         <div class="prose" set:html={md(fb.debrief)} />
       </section>
-      <h2 class="simbrief-h2 mt-2">Task by task</h2>
+      <h2 class="simbrief-h2 mt-2">Feedback on each task</h2>
       <Debrief fb={fb} firmId={sim.firm} passPercent={pass} />
     </div>
   )}

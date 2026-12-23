@@ -18,9 +18,8 @@ const pips = (n: number) => Math.min(5, n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n 
 <App title="Skills">
   <header class="en-head">
     <div>
-      <p class="eyebrow">Competency map</p>
       <h1>Skills</h1>
-      <p>Your mastery across the sixteen competencies of the programme, from lesson checks, practice, activities, assessments and simulations. Recent answers count most, and harder questions carry more weight.</p>
+      <p>Your mastery of the programme's {ms.length} competencies, based on lesson checks, practice questions, activities, assessments and simulations. Recent answers count most, and harder questions carry more weight.</p>
     </div>
     <div class="row" style="gap:1.5rem">
       <div><span class="en-num">{assessed.length}</span><div class="small muted">of {ms.length} assessed</div></div>
@@ -51,7 +50,7 @@ const pips = (n: number) => Math.min(5, n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n 
               <div class="row-s"><h3>{m.label}</h3><span class="pct">{m.mastery === null ? "—" : `${m.mastery}%`}</span></div>
               <div class={`progress m-${b.cls}`} role="img" aria-label={`${m.label}: ${m.mastery === null ? "not yet assessed" : `${m.mastery}%, ${b.label}`}`}><span style={`width:${m.mastery ?? 0}%`}></span></div>
               <div class="row-s">
-                <span>{b.label}{m.trend > 0.15 ? " · improving" : m.trend < -0.15 ? " · slipping" : ""}</span>
+                <span>{b.label}{m.trend > 0.15 ? " · improving" : m.trend < -0.15 ? " · declining" : ""}</span>
                 <span class="en-pips" title={`${m.evidence} answers`} aria-label={`${m.evidence} answers of evidence`}>{[0, 1, 2, 3, 4].map((i) => <i class={i < pips(m.evidence) ? "on" : ""}></i>)}</span>
               </div>
               <div class="row-s">
@@ -66,6 +65,6 @@ const pips = (n: number) => Math.min(5, n === 0 ? 0 : n < 3 ? 1 : n < 8 ? 2 : n 
   ))}
 
   <section class="en-card en-card-quiet en-section">
-    <p class="small muted" style="margin:0">How mastery is calculated: a recency-weighted accuracy across every question you answer (harder questions count more), blended with activity and simulation scores, and anchored at 50% until there is enough evidence — so one answer can never make a competency 0% or 100%. Examination and revalidation answers are included in mastery but those questions are never shown again.</p>
+    <p class="small muted" style="margin:0">How mastery is calculated: a recency-weighted accuracy across every question you answer (harder questions count more), blended with activity and simulation scores, and anchored at 50% until there is enough evidence, so a single answer cannot make a competency 0% or 100%. Examination and revalidation answers are included in mastery but those questions are never shown again.</p>
   </section>
 </App>

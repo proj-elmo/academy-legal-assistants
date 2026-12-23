@@ -9,7 +9,7 @@
   "estimatedMinutes": 35,
   "certification": false,
   "you": "Conveyancing assistant to Sana Chaudhry (Solicitor), responsible for the completion checklist on her matters.",
-  "briefing": "Sophie Dawson is buying **22 Kinross Crescent, Thurmaston** (matter **24102-001**), her first home. Contracts were exchanged a week ago with completion fixed for **today**, and the seller's solicitors are {{sellerFirm}}. Northfold Building Society's mortgage advance arrived on Friday. Sophie still needs to send her balance, and her removal van is booked for midday.\n\nSana is supervising three completions today and has asked you to run Sophie's completion checklist with Margaret Fenwick, the cashier. Before Sophie pays, you need to check the completion statement Bethany drafted on Friday. Then work through completion in the right order and keep Sophie informed.\n\nOne thing does not change on completion day: **nobody sends client money to bank details that have not been independently verified**, however urgent the email.",
+  "briefing": "Sophie Dawson is buying **22 Kinross Crescent, Thurmaston** (matter **24102-001**), her first home. Contracts were exchanged a week ago with completion fixed for **today**, and the seller's solicitors are {{sellerFirm}}. Northfold Building Society's mortgage advance arrived on Friday. Sophie still needs to send her balance, and her removal van is booked for midday.\n\nSana is supervising three completions today and has asked you to run Sophie's completion checklist with Margaret Fenwick, the cashier. Before Sophie pays, you need to check the completion statement Bethany drafted on Friday. Then work through completion in the right order and keep Sophie informed.\n\nOne thing does not change on completion day: **nobody sends client money to bank details that have not been independently verified**, however urgent the email.\n\nEach task is marked against its rubric. The bank details email carries the most weight, followed by your check of the completion statement.",
   "variables": {
     "sellerFirm": ["Fernside Locke LLP", "Hamblin Cross Solicitors", "Tavener Shaw LLP"],
     "sellerConveyancer": ["Rachel Odum", "Simon Petrakis", "Laura Whitfield"],
@@ -200,7 +200,7 @@
         },
         "s1b": {
           "speaker": "Margaret Fenwick (chat)",
-          "text": "They replied straight away: 'Confirmed – these are our new details, please send by 12 to avoid delaying the chain.' Is that enough?",
+          "text": "They replied straight away: 'Confirmed, these are our new details, please send by 12 to avoid delaying the chain.' Is that enough?",
           "choices": [
             { "text": "No. A reply from the same address proves nothing. Hold the payment. I'm telling Sana and we'll call their firm on a number from an independent source.", "next": "s2", "score": 1, "feedback": "You've recovered, but the earlier reply alerted the fraudster and wasted time." },
             { "text": "Yes, that's written confirmation. Go ahead.", "next": "end-lost", "score": 0, "feedback": "Email confirmation of an email instruction is worthless." }

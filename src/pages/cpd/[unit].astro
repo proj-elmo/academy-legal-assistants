@@ -61,8 +61,8 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
         <li><span class="lm-k">Time</span> About {unit.estimatedMinutes} min</li>
         <li><span class="lm-k">Competencies</span> {unit.competencies.map(competencyLabel).join(", ")}</li>
         <li><span class="lm-k">Includes</span> {[counts.diagrams && `${counts.diagrams} interactive ${counts.diagrams === 1 ? "graphic" : "graphics"}`, counts.activities && `${counts.activities} ${counts.activities === 1 ? "exercise" : "exercises"}`, counts.checks && `${counts.checks} ${counts.checks === 1 ? "check" : "checks"}`, `${qn}-question assessment`].filter(Boolean).join(" · ")}</li>
-        {passedThisPeriod && <li><span class="tag tag-ok">Passed this period · {Math.round(passedThisPeriod.score * 100)}%</span></li>}
-        {countedEarlier && <li><span class="tag tag-outline">Counted in an earlier period · does not count again</span></li>}
+        {passedThisPeriod && <li><span class="tag tag-ok">Passed this certification year · {Math.round(passedThisPeriod.score * 100)}%</span></li>}
+        {countedEarlier && <li><span class="tag tag-outline">Counted in an earlier certification year · does not count again</span></li>}
       </ul>
     </header>
 
@@ -82,7 +82,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
       ) : (
         <section class="panel" aria-labelledby="how-h">
           <h2 class="h4" id="how-h" style="margin:0;font-size:1.35rem">How CPD units work</h2>
-          <p class="small" style="margin:.5rem 0 0">Read and work through the unit, then take a {qn}-question assessment, marked automatically. Pass with {s.cpd.passPercent}% or more and the unit counts towards your annual requirement of {s.cpd.unitsRequired}. Each unit counts once, in the period you first pass it; new units are published each year. You can retake the assessment.</p>
+          <p class="small" style="margin:.5rem 0 0">Work through the unit, then take the {qn}-question assessment. A score of {s.cpd.passPercent}% or more counts the unit towards the annual requirement of {s.cpd.unitsRequired} units. Each unit counts once, in the certification year in which it is first passed, and new units are published each year. The assessment may be retaken.</p>
         </section>
       )}
     </div>
@@ -92,7 +92,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
         <h2 class="h3" id="lock-h">This unit is locked</h2>
         <p>{access.message}</p>
         {access.cta && <a class="btn btn-gold" href={access.cta[0]}>{access.cta[1]} <span class="arrow"></span></a>}
-        <p class="small muted" style="margin-top:1rem"><a href="/cpd">Back to the CPD library</a></p>
+        <p class="small muted" style="margin-top:1rem"><a href="/cpd">Back to CPD units</a></p>
       </section>
     ) : (
       <>
@@ -107,7 +107,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
               <p class="small muted">Official and authoritative sources used in this unit. Rules and figures change, so always check the current version.</p>
               <ul>
                 {unit.sources.map((x) => (
-                  <li><a href={x.url} target="_blank" rel="noopener noreferrer">{x.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">— {x.publisher}{x.accessed ? `, accessed ${x.accessed}` : ""}</span></li>
+                  <li><a href={x.url} target="_blank" rel="noopener noreferrer">{x.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">· {x.publisher}{x.accessed ? `, accessed ${x.accessed}` : ""}</span></li>
                 ))}
               </ul>
             </section>
@@ -116,14 +116,14 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
 
         <section class="panel cpd-assess" id="assessment" aria-labelledby="as-h">
           <span class="eyebrow">Unit assessment</span>
-          <h2 class="h3" id="as-h" style="margin:.2rem 0 0">{passedThisPeriod ? "You have passed this unit this period" : countedEarlier ? "Already counted in an earlier period" : "Take the assessment"}</h2>
+          <h2 class="h3" id="as-h" style="margin:.2rem 0 0">{passedThisPeriod ? "You passed this unit in this certification year" : countedEarlier ? "Already counted in an earlier certification year" : "Take the assessment"}</h2>
           <div class="stat-row">
             <div><strong>{qn}</strong><span>Questions</span></div>
             <div><strong>{s.cpd.passPercent}%</strong><span>Pass mark</span></div>
             <div><strong>Untimed</strong><span>Retakes allowed</span></div>
             {attempts.length > 0 && <div><strong>{Math.round(best * 100)}%</strong><span>Your best</span></div>}
           </div>
-          <p class="small muted">Questions are drawn from the unit's question bank and marked automatically when you submit. You will see your score, a competency breakdown and an explanation for every question.</p>
+          <p class="small muted">Questions are drawn from the unit's question bank and marked when you submit. Your result shows your score, a breakdown by competency and an explanation for each question.</p>
           <form method="post" action="/api/assessment/start">
             <input type="hidden" name="kind" value="cpd" />
             <input type="hidden" name="ref" value={unit.id} />
@@ -131,7 +131,7 @@ const qn = Math.min(s.cpd.questionCount, unit.questions.length);
           </form>
           {attempts.length > 0 && (
             <ul class="small muted" style="margin:1rem 0 0;padding-left:1.1rem">
-              {attempts.map((a) => <li><a href={`/cpd/result/${a.id}`}>{fmtShort(a.submitted_at)}</a> — {Math.round(a.score * 100)}% {a.passed ? "(passed)" : "(not passed)"}</li>)}
+              {attempts.map((a) => <li><a href={`/cpd/result/${a.id}`}>{fmtShort(a.submitted_at)}</a>: {Math.round(a.score * 100)}% {a.passed ? "(passed)" : "(not passed)"}</li>)}
             </ul>
           )}
         </section>

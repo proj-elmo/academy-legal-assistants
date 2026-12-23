@@ -4,19 +4,19 @@ import type { PlatformStats } from "~/lib/server/platform-stats";
 interface Props { stats: PlatformStats }
 const { stats } = Astro.props;
 const items: { t: string; d: string; frag: string; kind: string }[] = [
-  { t: "Something substantial to offer", d: "A complete, assessed programme for legal support professionals, with a credential at the end of it.", frag: `${stats.lessons} lessons · ${stats.simulations} simulations`, kind: "stat" },
-  { t: "No platform to build or run", d: "Hosting, delivery, marking, certificates, verification, payments and learner support are handled by the Academy.", frag: "Onboarding → delivery → assessment → certification", kind: "flow" },
-  { t: "Evidence, not anecdotes", d: "Reporting shows what your audience did: lessons started, enrolments, certifications and CPD completed.", frag: "Reports: enrolments · progress · certifications · CPD", kind: "chip" },
-  { t: "A lasting relationship with your audience", d: "Annual CPD gives certified members a reason to return each year, under a partnership that carries your name.", frag: "Active ALA Certified · renewed annually", kind: "chip" },
-  { t: "Credibility you can check", d: "Every certificate links to a live verification page, so employers can confirm status in seconds.", frag: "/verify/ALA-2026-XXXX-XXXX", kind: "code" },
-  { t: "Honest by design", d: "No invented claims, clear statements about what the credential is and is not, and contact details that are never published.", frag: "Private professional credential · not regulated", kind: "chip" },
+  { t: "A complete assessed programme", d: `${stats.modules} modules with graded module assessments, certification simulations and a final examination, leading to a credential holders can show employers and clients.`, frag: `${stats.lessons} lessons · ${stats.simulations} simulations`, kind: "stat" },
+  { t: "No platform to build or run", d: "The Academy handles hosting, delivery, marking, certificates, verification, payments and learner support.", frag: "Onboarding → delivery → assessment → certification", kind: "flow" },
+  { t: "Reporting on your audience's activity", d: "The partner dashboard reports visits, free lesson starts, registrations and enrolments by campaign. Group licences add progress, certification and CPD participation.", frag: "Reports: enrolments · progress · certifications · CPD", kind: "chip" },
+  { t: "A relationship that continues after certification", d: "Certified members pass CPD units in every certification year to keep Active ALA Certified status, so they return to the programme each year.", frag: "Active ALA Certified · renewed annually", kind: "chip" },
+  { t: "Credentials employers can check", d: "Every certificate links to a public verification page that shows the holder's current status.", frag: "/verify/ALA-2026-XXXX-XXXX", kind: "code" },
+  { t: "Accurate claims", d: "The Academy states plainly what the credential is and is not, publishes no invented claims and never publishes learners' contact details.", frag: "Private professional credential · not regulated", kind: "chip" },
 ];
 ---
 <section class="ps-benefits" aria-labelledby="ps-ben-h" data-reveal>
   <div class="wrap ps-ben-grid">
     <div class="ps-ben-head">
-      <p class="eyebrow">Why partner with the Academy</p>
-      <h2 id="ps-ben-h">Your name on an education your community will value.</h2>
+      <h2 id="ps-ben-h">What partners receive</h2>
+      <p class="ps-ben-bg">The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird &amp; Bird, Herbert Smith Freehills Kramer and K&amp;L Gates. The Academy is independent and is not affiliated with, or endorsed by, any of these firms.</p>
     </div>
     <ol class="ps-ben-list">
       {items.map((b) => (

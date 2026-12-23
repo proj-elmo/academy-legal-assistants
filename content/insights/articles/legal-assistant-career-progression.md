@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-assistant-career-progression",
-  "title": "Legal assistant career progression: where the job can take you",
-  "dek": "Senior legal assistant, paralegal, Chartered Legal Executive, solicitor, or sideways into operations and legal tech. Legal assistant career progression is a crossroads rather than a ladder: the main routes, and what actually helps you move.",
+  "title": "How can a legal assistant progress their career?",
+  "dek": "Legal assistant career progression can mean a senior support role, paralegal work, qualification through CILEX or the SQE, or a move into operations and legal technology. This guide explains each route and the evidence that helps you take it.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -57,14 +57,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Progression in legal support is a crossroads, not a ladder: go deeper, move into substantive legal work, qualify as a lawyer, or move across into operations.",
-    "Becoming a paralegal usually means more substantive legal work under supervision, built on the skills you already use as a legal assistant.",
-    "CILEX qualifications plus qualifying employment can lead to Chartered Legal Executive status; the SRA's SQE route leads to qualification as a solicitor.",
-    "Under the SQE route, qualifying work experience can include paid legal work, which is one reason time in legal support can count for so much.",
-    "Whichever route you pick, a competency record and a development plan make the progression conversation far easier."
+    "Choose one main direction for the next two or three years before you plan any study, because each route asks for different evidence.",
+    "If you are considering the SQE, compare your actual tasks with the SRA's qualifying work experience guidance rather than relying on your job title.",
+    "Before an appraisal, gather examples from your competency record that show the tasks you would like to take on next.",
+    "Check current CILEX and SRA requirements, including apprenticeship funding rules, before committing to a qualification route."
   ],
-  "seoTitle": "Legal assistant career progression: the routes explained",
-  "seoDescription": "Where can a legal assistant career go? Senior and specialist roles, paralegal work, CILEX, the SQE route to solicitor, and the sideways move into operations.",
+  "seoTitle": "How can a legal assistant progress their career?",
+  "seoDescription": "Legal assistant career progression in England and Wales: senior support roles, paralegal work, CILEX, the SQE route to solicitor and moves into operations.",
   "sources": [
     {
       "id": "s1",
@@ -257,82 +256,82 @@
   ]
 }
 ---
-## Legal assistant career progression: four directions, no ladder
+## What are the routes for legal assistant career progression?
 
-The career ladder is a lovely image, right up until you notice that half the interesting people in any firm got where they are sideways. Legal assistant career progression works more like a crossroads. The job is a superb grounding because it shows you how legal work really runs (files, documents, deadlines, clients, supervision), and from there people tend to head in one of four directions:
+Legal assistant career progression usually follows one of four directions. You can deepen your expertise in legal support, move into more substantive legal work as a paralegal, qualify as a lawyer, or move across into the operational side of a firm. The role is a sound grounding for all of them because it shows you how legal work actually runs: files, documents, deadlines, clients and supervision.
 
-1. **Deepen:** become a senior or specialist legal assistant, or run a support team.
-2. **Take on substantive legal work:** step up to paralegal.
-3. **Qualify as a lawyer:** via CILEX to Chartered Legal Executive, or via the SQE to solicitor.
-4. **Go sideways:** into practice management, operations, compliance, knowledge management or legal technology.
+1. **Deepen:** become a senior or specialist legal assistant, or lead a support team.
+2. **Take on substantive legal work:** move into a paralegal role.
+3. **Qualify as a lawyer:** through CILEX to Chartered Legal Executive, or through the SQE to solicitor.
+4. **Move across:** into practice management, operations, compliance, knowledge management or legal technology.
 
-None of these outranks the others. The right one depends on what you enjoy and what you want a working Tuesday to look like in five years. Still at square one? Our guide to [getting your first legal assistant job](/insights/how-to-become-a-legal-assistant) covers the first step.
+No route ranks above the others. The right one depends on the work you enjoy and the kind of role you want in five years. If you are still looking for a first role, our guide to [getting your first legal assistant job](/insights/how-to-become-a-legal-assistant) covers that step.
 
-## Direction 1: go deeper in legal support
+## How do you become a senior legal assistant?
 
-Every team has one: the person who knows how everything is done, trains the new starters, takes the hairiest bundles and completions, and smells a problem a week before it arrives. The title on the door varies (senior legal assistant, team leader, legal support manager). What they share is ownership of quality and process, rather than a list of tasks.
+Most teams have someone who knows how everything is done, trains new starters, handles the most complex bundles and completions, and notices problems early. The title varies from firm to firm (senior legal assistant, team leader, legal support manager), but the role is defined by responsibility for quality and process rather than by a longer list of tasks.
 
-What gets you there:
+The people who reach these roles have usually:
 
-- Becoming the authority on a practice area's procedures and the firm's systems.
-- Fixing a process and being able to show what changed.
-- Training and backing up newer colleagues.
-- A name for reliability and sound judgement.
+- become the reference point for a practice area's procedures and the firm's systems
+- improved a process and can show what changed as a result
+- trained and supported newer colleagues
+- built a record for reliable work and sound judgement.
 
-## Direction 2: become a paralegal
+## How does a legal assistant become a paralegal?
 
-Paralegals generally do more substantive legal work than legal assistants: more complex drafting, research, running parts of a matter and dealing with the other side, all under a solicitor's supervision. Like "legal assistant", "paralegal" is not a protected title in England and Wales, so every firm draws the line in its own place. Our side-by-side look at [legal assistants, legal secretaries and paralegals](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) shows where it usually falls.
+Paralegals generally do more substantive legal work than legal assistants. That includes more complex drafting, research, running parts of a matter and dealing with the other side, all under a solicitor's supervision. "Paralegal", like "legal assistant", is not a protected title in England and Wales, so each firm draws the line in its own place. Our comparison of [legal assistants, legal secretaries and paralegals](/insights/legal-assistant-vs-legal-secretary-vs-paralegal) shows where it usually falls.
 
-The National Careers Service lists ways into paralegal work that include apprenticeships at Level 3 and Level 5, college and university courses, and working your way towards the role. For legal assistants the well-worn path is internal: pick up more substantive tasks, prove you can do them reliably, then ask for the job.
+The National Careers Service lists several ways into paralegal work, including apprenticeships at Level 3 and Level 5, college and university courses, and working towards the role from a related job. For legal assistants the most common route is internal. You take on more substantive tasks, show that you can do them reliably, and then apply for the role.
 
-## Direction 3: qualify as a lawyer
+## How can a legal assistant qualify as a lawyer?
 
 ### Becoming a Chartered Legal Executive through CILEX
 
-CILEX describes a route in which you complete CILEX qualifications (or a graduate route) plus a period of qualifying employment, then apply for Chartered Legal Executive status. Plenty of people study part-time while working in legal support, so the day job supplies the experience the qualification asks for. Chartered Legal Executives are qualified lawyers who can, with the right authorisations, carry out reserved activities in their specialism.
+CILEX describes a route in which you complete CILEX qualifications (or a graduate route) and a period of qualifying employment, then apply for Chartered Legal Executive status. Many people study part-time while working in legal support, so their day-to-day work provides the experience the qualification requires. Chartered Legal Executives are qualified lawyers who can, with the appropriate authorisations, carry out reserved activities in their specialism.
 
 ### Qualifying as a solicitor through the SQE
 
-The SRA sets out what it takes to qualify as a solicitor via the Solicitors Qualifying Examination:
+The SRA sets out the requirements for qualifying as a solicitor through the Solicitors Qualifying Examination:
 
 - a degree or equivalent qualification or experience;
 - passes in SQE1 and SQE2;
 - two years' full-time (or equivalent) qualifying work experience (QWE); and
 - meeting the SRA's character and suitability requirements.
 
-QWE must involve providing legal services and can be gained with up to four organisations, confirmed by a solicitor. That is good news for people already in legal support: depending on what you actually do, experience as a paralegal or in a similar role may count. Read the SRA's QWE guidance closely, because it looks at the nature of the work rather than the job title.
+QWE must involve providing legal services. It can be gained with up to four organisations and must be confirmed by a solicitor. Depending on the work you do, experience as a paralegal or in a similar role may count. The SRA's QWE guidance looks at the nature of the work rather than the job title, so read it closely against your own tasks.
 
 ### Solicitor apprenticeships
 
-The SRA also describes solicitor apprenticeships, where apprentices work and study and take the SQE, and time as an apprentice counts towards qualifying work experience. Funding and eligibility rules have shifted recently, so check the current position before you build a plan around this route.
+The SRA also describes solicitor apprenticeships, in which apprentices combine work and study and take the SQE. Time spent as an apprentice counts towards qualifying work experience. Funding and eligibility rules have changed recently, so check the current position before you plan around this route.
 
-> [!NOTE] This is a long game
-> Qualifying usually means several years of combined work and study. A realistic plan, an employer in your corner and a decent record of your experience make a real difference.
+> [!NOTE] Plan for several years
+> Qualifying usually takes several years of combined work and study. A realistic plan, a supportive employer and a clear record of your experience all make the process more manageable.
 
-## Direction 4: move across into operations and technology
+## Which operations and technology roles suit legal assistants?
 
-Law firms are businesses with serious operational and technical appetites, and people who understand legal work from the files upwards are well placed for:
+Law firms need people who understand legal work in detail to run their operations and systems. Experienced legal assistants are well placed for roles in:
 
-- **Practice management and operations:** running teams, resourcing and processes.
+- **Practice management and operations:** managing teams, resourcing and processes.
 - **Compliance and risk support:** client onboarding, anti-money laundering processes and file reviews.
-- **Legal technology:** running the practice and document management systems, helping with automation and training colleagues. Our [round-up of the systems legal assistants use](/insights/essential-software-for-legal-assistants) is a useful starting point.
-- **Knowledge management:** looking after precedents, guidance and know-how.
+- **Legal technology:** administering practice and document management systems, supporting automation projects and training colleagues. Our [overview of the systems legal assistants use](/insights/essential-software-for-legal-assistants) is a useful starting point.
+- **Knowledge management:** maintaining precedents, guidance and know-how.
 
-How these jobs may evolve is the subject of our analysis of [where legal support roles are heading](/insights/future-of-legal-support-roles).
+Our analysis of [where legal support roles are heading](/insights/future-of-legal-support-roles) considers how these jobs may change.
 
 {{exercise:lacp-route-sort}}
 
-## Asking for the next step
+## How do you ask for a promotion as a legal assistant?
 
-A lot of people wait to be tapped on the shoulder. It rarely happens. Asking, with evidence in hand, works far better. A useful conversation with your supervisor or manager covers:
+Progression rarely happens without a conversation, and that conversation goes better when you bring evidence. A useful discussion with your supervisor or manager covers:
 
 1. **What you want**, in a sentence or two.
-2. **What you can already show**, backed by examples from your competency record.
-3. **What you would like to try next**, whether a type of task or a responsibility.
-4. **What support you need**, whether training, supervision or study time.
-5. **When you will review it** together.
+2. **What you can already show**, with examples from your competency record.
+3. **What you would like to try next**, such as a type of task or a responsibility.
+4. **What support you need**, such as training, supervision or study time.
+5. **When you will review progress** together.
 
-Pick your moment. Appraisal season is obvious, but so is the week after a piece of work has gone well and everyone is in a good mood. If your firm cannot offer the route you want, the same evidence will carry an application elsewhere.
+Appraisals are the obvious occasion, but the weeks after a piece of work has gone well are also a good time to raise it. If your firm cannot offer the route you want, the same evidence will support an application elsewhere.
 
 ## Frequently asked questions
 
@@ -341,25 +340,23 @@ Q: How long should I stay a legal assistant before moving up?
 A: There is no fixed period. It depends on the opportunities in your firm and the evidence you can show. Some people move into paralegal work within a couple of years; others build long, senior careers in legal support.
 Q: Can a legal assistant become a solicitor without a degree?
 A: The SRA's route requires a degree or equivalent qualification or experience, as well as the SQE and qualifying work experience. Solicitor apprenticeships are one route designed for people who want to combine work and study. Check the current SRA guidance on equivalence.
-Q: Does legal assistant experience count as qualifying work experience?
-A: It may, depending on what you actually do. The SRA's rules ask whether the work involves providing legal services and gives you the chance to develop the competences, not what your job is called. Read the SRA's QWE guidance and talk to a solicitor who could confirm your experience.
 Q: Is it worth staying in legal support for the long term?
 A: For many people, yes. Senior and specialist legal support roles carry real responsibility and firms value them highly. Progression does not have to mean qualifying as a lawyer.
 ```
 
-## What helps whichever way you go
+## How do you plan your progression?
 
 ```process
 Pick a direction | Choose one main direction for the next two or three years. You can change your mind later.
-Tell your supervisor | It is easier to progress when the people handing out work know what you are aiming at.
-Write a development plan | Specific goals, the learning you need and how you will show progress.
-Keep a competency record | What you can now do, with examples. It is your evidence at appraisal and interview.
+Tell your supervisor | It is easier to progress when the people allocating work know what you are aiming for.
+Write a development plan | Set specific goals, the learning you need and how you will show progress.
+Keep a competency record | Note what you can now do, with examples. It is your evidence at appraisal and interview.
 Take on stretch work | Ask for tasks one step beyond your current role, then do them well.
-Review regularly | Look at the plan every few months and adjust.
+Review regularly | Look at the plan every few months and adjust it.
 ```
 
-Two of those steps punch above their weight. A [personal development plan](/insights/building-a-professional-development-plan) turns a vague ambition into actual steps, and [a well-kept competency record](/insights/maintaining-a-competency-record) gives you hard evidence when you ask for more responsibility. Our explainer on [continuing professional development](/insights/what-is-continuing-professional-development) shows how ongoing learning fits into a legal career.
+Two of those steps carry most of the weight. A [personal development plan](/insights/building-a-professional-development-plan) turns a general aim into specific actions, and [a well-kept competency record](/insights/maintaining-a-competency-record) gives you evidence when you ask for more responsibility. Our explainer on [continuing professional development](/insights/what-is-continuing-professional-development) shows how ongoing learning fits into a legal career.
 
-If you already hold the ALA Certified Legal Assistant credential, [ALA Membership](/membership) adds a library of CPD units and keeps your credential showing as active when you meet the annual CPD requirement. Membership is an internal Academy standard rather than an externally accredited CPD scheme, and it is entirely optional.
+If you already hold the ALA Certified Legal Assistant designation, [ALA Membership](/membership) adds a library of CPD units and keeps your certification showing as active when you meet the annual CPD requirement. Membership is an internal Academy standard rather than an externally accredited CPD scheme, and it is optional.
 
-A final word of caution: this is professional education rather than careers advice, and it covers England and Wales only. Check the current SRA and CILEX requirements before you commit to anything.
+This article is professional education rather than careers advice, and it covers England and Wales only. Check the current SRA and CILEX requirements before you commit to a route.

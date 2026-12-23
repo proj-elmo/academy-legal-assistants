@@ -29,7 +29,7 @@ if (host && dataEl) {
     const err = el("p", { class: "small", role: "alert", style: "color:var(--bad);margin:.75rem 0 0" });
     const actions = el("div", { class: "en-q-actions" });
     const btn = el("button", { type: "button", class: "btn" }, "Check answer");
-    actions.append(el("span", { class: "en-kbd hide-sm" }, q.options && q.format !== "order" && q.format !== "match" ? "Keys <kbd>1</kbd>–<kbd>9</kbd> select · <kbd>Enter</kbd> checks" : "<kbd>Enter</kbd> checks"), btn);
+    actions.append(el("span", { class: "en-kbd hide-sm" }, q.options && q.format !== "order" && q.format !== "match" ? "Keys <kbd>1</kbd> to <kbd>9</kbd> select · <kbd>Enter</kbd> checks" : "<kbd>Enter</kbd> checks"), btn);
     card.append(err, actions);
     stage.append(card);
     const h = card.querySelector<HTMLElement>(".en-q-stem");
@@ -51,7 +51,7 @@ if (host && dataEl) {
         xp += m.xp ?? 0;
         results.push({ q, correct: m.correct });
         paintSteps();
-        btn.textContent = i + 1 < questions.length ? "Next question" : "See summary";
+        btn.textContent = i + 1 < questions.length ? "Next question" : "View summary";
         state = "next";
       } catch (e) {
         err.textContent = (e as Error).message;
@@ -84,7 +84,7 @@ if (host && dataEl) {
     const total = xp + (s.xp ?? 0);
     const xpNote = s.xp
       ? `Daily revision completed: +${s.xp} XP.`
-      : s.alreadyAwarded ? "You have already earned today's revision XP — extra practice still strengthens your spaced-repetition schedule."
+      : s.alreadyAwarded ? "You have already earned today's revision XP. Further practice still updates your spaced-repetition schedule."
       : `Answer at least ${s.needed} revision questions in a day to earn the daily revision XP (${xpRevision}).`;
     const weakest = byComp[0];
     stage.innerHTML = `<section class="en-card en-summary" tabindex="-1">

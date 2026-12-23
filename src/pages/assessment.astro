@@ -14,21 +14,20 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
 ---
 <Base
   title="Assessment and certification"
-  description={`How the ${COURSE.designation} is assessed: graded module assessments, practical simulations, a ${a.examQuestionCount}-question final examination, accommodations, retakes, competency reports, credential IDs and public verification.`}
+  description={`How candidates for the ${COURSE.designation} designation are assessed: graded module assessments, certification simulations and a ${a.examQuestionCount}-question final examination, with accommodations, retakes, competency reports, credential IDs and public verification.`}
 >
   <PageHead
-    eyebrow="Assessment & certification"
-    title="Certified on evidence, and checkable by anyone."
-    lede="Three kinds of assessment, each marked by fixed rules. Results come with a competency report. Successful candidates receive a credential that any employer can verify in seconds."
-    crumbs={[["/qualification", "Qualification"], ["", "Assessment"]]}
+    title="Assessment and certification"
+    lede={`Candidates for the ${COURSE.designation} designation pass three kinds of assessment, each marked by fixed rules. Every result comes with a competency report, and successful candidates receive a credential that employers can verify online.`}
+    crumbs={[["/qualification", "Certification"], ["", "Assessment"]]}
     motif="seal"
   />
 
   <section class="section" aria-labelledby="parts-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="parts-h">The three assessments.</h2>
-        <p>All marking is deterministic and rule-based: the same answers always receive the same mark. Answers to graded questions are never sent to your browser and are marked on our servers.</p>
+        <h2 id="parts-h">Assessment requirements</h2>
+        <p>Marking is rule-based, so the same answers always receive the same mark. Correct answers to graded questions are never sent to your browser; your answers are marked on the Academy's servers.</p>
       </div>
       <div class="mk-sched-wrap">
         <table class="mk-sched stack-sm">
@@ -41,7 +40,7 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
             </tr>
             <tr>
               <th scope="row">Certification simulations<br /><span class="small muted" style="font-weight:400">{plural(certSims, "simulation")}</span></th>
-              <td>Practical scenarios in a simulated law-firm workspace. Weighted tasks test prioritisation, diary management, proofreading, reconciliation, communication and judgement.</td>
+              <td>Assignments at a fictional law firm, worked from an inbox, diary, documents and task list. Weighted tasks test prioritisation, diary management, proofreading, reconciliation, communication and judgement.</td>
               <td class="num"><span class="amt">{a.simulationPassPercent}%</span></td>
             </tr>
             <tr>
@@ -58,9 +57,8 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
   <section class="section bg-paper rule-top" aria-labelledby="exam-h">
     <div class="wrap split split-top">
       <div>
-        <p class="eyebrow">The final examination</p>
-        <h2 id="exam-h">Taken online, in one sitting.</h2>
-        <p>The examination is taken online at a time that suits you. It is timed from the moment you start, and your answers are saved as you go, so a dropped connection does not lose your work. Once the time allowed has ended, no further answers can be saved.</p>
+        <h2 id="exam-h">The final examination</h2>
+        <p>The examination is taken online, in one sitting, at a time that suits you. It is timed from the moment you start, and your answers are saved as you go, so a dropped connection does not lose your work. Once the time allowed has ended, no further answers can be saved.</p>
         <p>Questions are drawn from a dedicated examination pool and balanced across the {COMPETENCIES.length} competencies, so no single area dominates.</p>
       </div>
       <dl class="mk-dl">
@@ -76,24 +74,24 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
   <section class="section" aria-labelledby="acc-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="acc-h">Accommodations.</h2>
-        <p>We want the examination to measure competence, not circumstance.</p>
+        <h2 id="acc-h">Accommodations</h2>
+        <p>Adjustments are available for candidates who need them.</p>
       </div>
-      <ol class="mk-rows">
-        <li><span class="n">i.</span><h3>Extra time</h3><p>{a.selfDeclaredExtraTime ? "You can declare a need for 25% or 50% extra time yourself, from your account settings, before you start the examination. You do not need to send us evidence." : "Contact us before you start the examination to request extra time."} If you need a different adjustment, contact us and we will consider it individually.</p></li>
-        <li><span class="n">ii.</span><h3>A calmer screen</h3><p>Focus mode hides navigation and other distractions while you study, and can be switched on permanently in your account settings.</p></li>
-        <li><span class="n">iii.</span><h3>Accessible by design</h3><p>Assessments are designed to be operated by keyboard, to work with screen readers and large text sizes, and to respect reduced-motion settings. Tell us through the <a href="/contact">contact form</a> (category: accessibility) if anything gets in your way.</p></li>
-      </ol>
+      <ul class="mk-rows mk-rows-plain">
+        <li><h3>Extra time</h3><p>{a.selfDeclaredExtraTime ? "You can declare a need for 25% or 50% extra time yourself, from your account settings, before you start the examination. You do not need to send us evidence." : "Contact us before you start the examination to request extra time."} If you need a different adjustment, contact us and we will consider it individually.</p></li>
+        <li><h3>Focus mode</h3><p>Focus mode hides navigation and other distractions while you study, and can be switched on permanently in your account settings.</p></li>
+        <li><h3>Accessibility</h3><p>Assessments are designed to be operated by keyboard, to work with screen readers and large text sizes, and to respect reduced-motion settings. Tell us through the <a href="/contact">contact form</a> (category: accessibility) if anything gets in your way.</p></li>
+      </ul>
     </div>
   </section>
 
   <section class="section bg-white rule-top" aria-labelledby="rep-h">
     <div class="wrap split split-top">
       <div>
-        <h2 id="rep-h">The competency report.</h2>
+        <h2 id="rep-h">The competency report</h2>
         <p>After every module assessment and examination you see your overall score and a breakdown by competency, ordered from weakest to strongest. Any competency below the pass mark is flagged for revision, and the platform builds a targeted revision session from it.</p>
         <h3 class="mt-2">Retakes</h3>
-        <p>If you do not pass a module assessment, revise and try again — up to {plural(a.moduleDailyAttemptLimit, "attempt")} in any 24 hours. If you do not pass the final examination, a waiting period of {plural(a.examCooldownDays, "day")} applies before your next attempt, so that you have time to work on the areas your report identifies. Retakes are included in the certification fee.</p>
+        <p>If you do not pass a module assessment, you can revise and try again, with up to {plural(a.moduleDailyAttemptLimit, "attempt")} in any 24 hours. If you do not pass the final examination, a waiting period of {plural(a.examCooldownDays, "day")} applies before your next attempt, so that you have time to work on the areas your report identifies. Retakes are included in the certification fee.</p>
       </div>
       <figure style="margin:0" class="mk-cred" aria-label="Illustrative competency report with sample values">
         <div class="cr-top"><div><small>Competency report</small>Sample result</div></div>
@@ -112,15 +110,15 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
   <section class="section bg-paper rule-top" aria-labelledby="cred-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="cred-h">Your credential.</h2>
-        <p>When you pass the final examination, your certificate is issued immediately.</p>
+        <h2 id="cred-h">What successful candidates receive</h2>
+        <p>When you pass the final examination, the Academy issues your certificate immediately.</p>
       </div>
-      <ol class="mk-rows">
-        <li><span class="n">01</span><h3>Credential ID</h3><p>A unique identifier in the form <code style="font-family:var(--mono)">ALA-YYYY-XXXX-XXXX</code>, printed on your certificate and shown on your directory profile.</p></li>
-        <li><span class="n">02</span><h3>Certificate</h3><p>A downloadable PDF certificate bearing your name, date of issue, credential ID and a QR code that links to its verification page.</p></li>
-        <li><span class="n">03</span><h3>Public verification</h3><p>Anyone can enter a credential ID at <a href="/verify">/verify</a> to confirm whether it is valid and when it was issued — and, if the holder has chosen to show it, their name — and, where applicable, whether the holder's Active Verification is current.</p></li>
-        <li><span class="n">04</span><h3>Digital badge</h3><p>A badge image you can add to your email signature or website, linked to your verification page, and a one-click option to add the credential to your LinkedIn profile.</p></li>
-      </ol>
+      <ul class="mk-rows mk-rows-plain">
+        <li><h3>Credential ID</h3><p>A unique identifier in the form <code style="font-family:var(--mono)">ALA-YYYY-XXXX-XXXX</code>, printed on your certificate and shown on your directory profile.</p></li>
+        <li><h3>Certificate</h3><p>A downloadable PDF certificate bearing your name, date of issue, credential ID and a QR code that links to its verification page.</p></li>
+        <li><h3>Public verification</h3><p>Anyone can enter a credential ID on the <a href="/verify">verification page</a> to confirm whether it is valid, when it was issued and whether the holder is currently Active ALA Certified. The holder's name is shown if they have chosen to show it.</p></li>
+        <li><h3>Digital badge</h3><p>A badge image you can add to your email signature or website, linked to your verification page, and a one-click option to add the credential to your LinkedIn profile.</p></li>
+      </ul>
       <p class="mk-aside-note">The Academy may suspend or revoke a credential under the <a href="/code-of-conduct">code of conduct</a>, for example where it was obtained dishonestly. The verification page always shows the current status.</p>
     </div>
   </section>
@@ -134,5 +132,5 @@ const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 6
     </div>
   </section>
 
-  <ClosingCta title="Ready to be assessed?" text="Enrol for full access to the programme, every graded assessment, the certification simulations and the final examination." primary={["/checkout/enrol", "Enrol"]} secondary={["/qualification", "About the qualification"]} />
+  <ClosingCta title="Enrol for assessment" text="Enrolment gives you the full programme, every graded module assessment, the certification simulations and the final examination, with retakes included." primary={["/checkout/enrol", "Enrol online"]} secondary={["/qualification", "Explore the certification"]} />
 </Base>

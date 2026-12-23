@@ -33,7 +33,7 @@ Astro.response.headers.set("Cache-Control", "private, no-store");
         ) : done || row.status === "unsubscribed" ? (
           <>
             <h1 data-testid="briefing-unsubscribed">You have been unsubscribed</h1>
-            <p>You will no longer receive ALA Briefing. Changed your mind? <a href={`/insights/briefing/preferences?token=${encodeURIComponent(token)}`}>Resubscribe</a>.</p>
+            <p>You will no longer receive ALA Briefing. If you change your mind, you can <a href={`/insights/briefing/preferences?token=${encodeURIComponent(token)}`}>resubscribe</a>.</p>
           </>
         ) : (
           <form method="post">

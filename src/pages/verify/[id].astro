@@ -64,32 +64,32 @@ const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" 
               {state === "missing" && "No credential found"}
               {state === "revoked" && "This certificate has been revoked"}
               {state === "suspended" && "This certificate is currently suspended"}
-              {state === "certified" && `ALA Certified (earned ${earned}) — certification not currently active`}
-              {state === "active" && `Active ALA Certified — valid until ${fmtDate(st!.verificationValidUntil)}`}
+              {state === "certified" && `ALA Certified (earned ${earned}). Not currently Active ALA Certified`}
+              {state === "active" && `Active ALA Certified, valid until ${fmtDate(st!.verificationValidUntil)}`}
             </h1>
           </div>
         </header>
 
         {!cert ? (
           <div class="verify-body">
-            <p>We could not find a certificate with the identifier <strong class="mono">{id}</strong>. Check the identifier for typing errors — it should look like <span class="mono">ALA-2026-XXXX-XXXX</span>.</p>
-            <p class="muted">If a document shows this identifier but it is not found here, it was not issued by the Academy of Legal Assistants. You can report a suspected false certificate through our <a href="/contact">contact page</a>.</p>
-            <a class="btn btn-outline" href="/verify">Try another identifier</a>
+            <p>No certificate has the credential ID <strong class="mono">{id}</strong>. Check it for typing errors. A credential ID looks like <span class="mono">ALA-2026-XXXX-XXXX</span>.</p>
+            <p class="muted">If a document shows this credential ID but it is not found here, the document was not issued by the Academy of Legal Assistants. You can report a suspected false certificate through the <a href="/contact">contact page</a>.</p>
+            <a class="btn btn-outline" href="/verify">Verify another certificate</a>
           </div>
         ) : (
           <div class="verify-body">
             <dl class="verify-facts">
               <div><dt>Holder</dt><dd class="verify-name">{name}{!showName && <span class="small muted"> (name withheld at the holder's request)</span>}</dd></div>
               <div><dt>Credential</dt><dd>{COURSE.designation}</dd></div>
-              <div><dt>Credential identifier</dt><dd class="mono">{cert.credential_id}</dd></div>
+              <div><dt>Credential ID</dt><dd class="mono">{cert.credential_id}</dd></div>
               <div><dt>Date of issue</dt><dd>{fmtDate(cert.issued_at)}</dd></div>
               <div><dt>Certification status</dt><dd>
                 {revoked ? <span class="tag tag-bad">Revoked</span> : suspended ? <span class="tag tag-bad">Suspended</span> : <span class="tag tag-ok">Valid</span>}
               </dd></div>
-              <div><dt>Qualification</dt><dd>
+              <div><dt>Certification earned</dt><dd>
                 {revoked ? <span class="tag tag-bad">Revoked</span> : <><span class="tag tag-ok">Earned</span> <span>{fmtDate(cert.issued_at)}</span></>}
               </dd></div>
-              <div><dt>Active certification</dt><dd data-active-status>
+              <div><dt>Active status</dt><dd data-active-status>
                 {!valid ? <span class="tag tag-muted">Not applicable</span>
                   : active ? <><span class="tag tag-gold">Active ALA Certified</span> <span>valid until <strong>{fmtDate(st!.verificationValidUntil)}</strong></span></>
                   : st?.verificationValidUntil && st.verificationValidUntil <= Date.now() ? <><span class="tag tag-muted">Not currently active</span> <span class="small muted">last active until {fmtDate(st.verificationValidUntil)}</span></>
@@ -98,8 +98,8 @@ const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" 
             </dl>
             {revoked && <p class="notice notice-bad">This certificate was revoked by the Academy and must not be relied upon. The holder is no longer entitled to use the designation.</p>}
             {suspended && <p class="notice notice-warn">The Academy has suspended this holder's account. The certificate should not be relied upon until it is reinstated.</p>}
-            {valid && !active && <p class="small muted">The ALA Certified qualification was earned on the date shown and does not expire. Active ALA Certified status is current only while the holder keeps an active membership and completes the Academy's annual Continuing Professional Development (CPD) requirement.</p>}
-            {valid && active && <p class="small muted">Active ALA Certified status means the holder has an active membership and is keeping up the Academy's annual CPD requirement. The Academy's CPD programme is an internal professional development standard and is not externally accredited.</p>}
+            {valid && !active && <p class="small muted">ALA certification was earned on the date shown and does not expire. Active ALA Certified status applies only during a current certification year, while the holder keeps an active membership and meets the Academy's annual continuing professional development (CPD) requirement.</p>}
+            {valid && active && <p class="small muted">Active ALA Certified status means the holder's certification year is current: they hold an active membership and are meeting the Academy's annual CPD requirement. The Academy's CPD programme is an internal professional development standard and is not externally accredited.</p>}
 
             {valid && history.length > 0 && (
               <section class="verify-history">
@@ -116,7 +116,7 @@ const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" 
                 <p class="mb-0">Permanent verification link:</p>
                 <p class="mono verify-url">{url.replace(/^https?:\/\//, "")}</p>
                 {profileUrl && <p class="mb-0"><a href={profileUrl}>View directory profile</a></p>}
-                <p class="muted mt-1 mb-0">Checked {fmtDate(Date.now())}. This page always shows the live status.</p>
+                <p class="muted mt-1 mb-0">Checked {fmtDate(Date.now())}. This page always shows the current status.</p>
               </div>
             </div>
           </div>

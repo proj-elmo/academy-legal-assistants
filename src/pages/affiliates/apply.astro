@@ -46,13 +46,12 @@ const tiersMax = Math.max(...a.tiers.map((t) => t.percent));
         <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/affiliates">Affiliate programme</a> <span aria-hidden="true">/</span> <span aria-current="page">Apply</span></nav>
         {sent ? (
           <div class="form-card" data-testid="check-email">
-            <p class="eyebrow">Check your inbox</p>
             {sent.status === "sent" ? (
               <>
                 <h1 class="af-form-h">Confirm your email address</h1>
                 <p>We have sent a link to <strong>{sent.email}</strong>. Open it to confirm your address and finish your application. The link works once and expires in 48 hours.</p>
                 <p>Most applications are approved as soon as the address is confirmed. A few are checked by the Academy team first; if yours is, we will email you when it has been reviewed.</p>
-                <p class="small muted">Nothing arrived? Check your spam folder, or <a href="/affiliates/apply">apply again</a> to receive a new link.</p>
+                <p class="small muted">If nothing arrives, check your spam folder or <a href="/affiliates/apply">apply again</a> to receive a new link.</p>
                 <PreviewVerifyLink email={sent.email} />
               </>
             ) : (
@@ -65,16 +64,14 @@ const tiersMax = Math.max(...a.tiers.map((t) => t.percent));
           </div>
         ) : live ? (
           <div class="form-card" data-testid="already-affiliate">
-            <p class="eyebrow">ALA affiliate programme</p>
             <h1 class="af-form-h">You are already an affiliate</h1>
             <p>Your affiliate account is {existing!.status === "active" ? "active" : existing!.status === "pending" ? "being reviewed" : existing!.status}. Your links, reports and commission are in your dashboard.</p>
             <div class="btn-row"><a class="btn" href="/affiliate"><span class="arrow">Go to your affiliate dashboard</span></a></div>
           </div>
         ) : (
           <form method="post" class="form-card af-form" novalidate data-af-apply>
-            <p class="eyebrow">ALA affiliate programme</p>
-            <h1 class="af-form-h">Apply to become an affiliate</h1>
-            <p class="muted">It takes about three minutes. There is no fee and no minimum audience size. We email you a link to confirm your address{user ? "" : " and create your sign-in"}.</p>
+            <h1 class="af-form-h">Apply to the ALA affiliate programme</h1>
+            <p class="muted">The application takes about three minutes. There is no joining fee and no minimum audience size. We email you a link to confirm your address{user ? "" : " and create your sign-in"}.</p>
             <div class="notice notice-bad" role="alert" data-form-error hidden={!error}>{error}</div>
 
             <fieldset class="af-fs">
@@ -151,16 +148,17 @@ const tiersMax = Math.max(...a.tiers.map((t) => t.percent));
           <div><dt>Standard commission</dt><dd>{a.standardPercent}%</dd></div>
           {tiersMax > a.standardPercent && <div><dt>Enhanced tiers</dt><dd>up to {tiersMax}%</dd></div>}
           <div><dt>Attribution window</dt><dd>{a.attributionDays} days</dd></div>
-          <div><dt>Payments</dt><dd>Monthly</dd></div>
+          <div><dt>Holding period</dt><dd>{a.holdDays} days</dd></div>
+          <div><dt>Payments</dt><dd>Monthly, by bank transfer</dd></div>
           <div><dt>Payout threshold</dt><dd>{fmtMoney(a.payoutThresholdPence, cur)}</dd></div>
           <div><dt>Joining fee</dt><dd>None</dd></div>
         </dl>
-        <p class="small muted">Commission is calculated on eligible revenue actually collected, excluding VAT, and is subject to the <a href="/affiliates/terms">programme terms</a>. Earnings are not guaranteed.</p>
+        <p class="small muted">Commission is calculated on eligible revenue actually collected, excluding VAT, and is subject to the <a href="/affiliates/terms">programme terms</a>. Commission is not guaranteed.</p>
         <h3 class="af-side-h3">What happens next</h3>
         <ol class="af-side-steps">
           <li>Confirm your email address from the link we send.</li>
-          <li>Most applications are approved straight away; some are reviewed by the Academy team.</li>
-          <li>Your dashboard gives you referral links, campaign tracking and marketing resources.</li>
+          <li>Most applications are approved straight away. Some are reviewed by the Academy team first.</li>
+          <li>Your affiliate dashboard provides referral links, campaign tracking and marketing resources.</li>
         </ol>
       </aside>
     </div>

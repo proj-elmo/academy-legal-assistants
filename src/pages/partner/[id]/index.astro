@@ -71,7 +71,7 @@ const seatTotals = pools.reduce((acc, p) => ({ seats: acc.seats + p.seats, used:
           <li><span>{label}</span><span class="og-bar" aria-hidden="true"><span style={`width:${(n / max) * 100}%`}></span></span><span class="n">{n}</span></li>
         ))}
       </ol>
-      <p class="og-note" style="margin-top:.75rem">Counts of referred visitors only: the Academy never shares who they are. Visits are counted without cookies; later steps are credited when the visitor accepted analytics cookies, registered from your link, used your code or was signed in.</p>
+      <p class="og-note" style="margin-top:.75rem">These are counts only. The Academy does not identify referred visitors. Visits are counted without cookies. Later steps are credited when the visitor accepted analytics cookies, registered from your link, used your code or was signed in.</p>
     </section>
   )}
 
@@ -91,7 +91,7 @@ const seatTotals = pools.reduce((acc, p) => ({ seats: acc.seats + p.seats, used:
     {groups && prog && (
       <section class="og-sec og-card" aria-labelledby="grp-h">
         <h2 id="grp-h" style="font-size:1.3rem">Group enrolments</h2>
-        {pools.length === 0 ? <p class="small muted">No group licences yet. Group licences are arranged with the Academy under an agreement.</p> : (
+        {pools.length === 0 ? <p class="small muted">No group licences. Group licences are arranged with the Academy under an agreement.</p> : (
           <dl class="gr-facts" style="margin:.5rem 0 1rem">
             <dt>Places claimed</dt><dd>{seatTotals.used} of {seatTotals.seats}</dd>
             <dt>Invitations pending</dt><dd>{prog.invited}</dd>
@@ -107,7 +107,7 @@ const seatTotals = pools.reduce((acc, p) => ({ seats: acc.seats + p.seats, used:
   {reports && (
     <section class="og-sec" aria-labelledby="camp-h">
       <div class="og-sec-h"><h2 id="camp-h">Campaigns</h2>{can(role, "links") && <a class="small" href={`/partner/${org.id}/links`}>Create a tracked link</a>}</div>
-      {campaigns.length === 0 ? <p class="og-empty">No referral visits in this period yet.</p> : (
+      {campaigns.length === 0 ? <p class="og-empty">No referral visits in this period.</p> : (
         <div class="og-table-wrap">
           <table class="og-table">
             <thead><tr><th scope="col">Campaign</th><th scope="col" class="num">Visits</th><th scope="col" class="num">Lesson starts</th><th scope="col" class="num">Registrations</th><th scope="col" class="num">Purchases</th><th scope="col" class="num">Conversion</th><th scope="col" class="num">Revenue</th>{commission && <th scope="col" class="num">Commission</th>}</tr></thead>
@@ -125,7 +125,7 @@ const seatTotals = pools.reduce((acc, p) => ({ seats: acc.seats + p.seats, used:
   {reports && (
     <section class="og-sec" aria-labelledby="act-h">
       <h2 id="act-h">Recent activity</h2>
-      {activity.length === 0 ? <p class="og-empty">Nothing yet. Share your <a href={`/partner/${org.id}/page`}>co-branded page</a> or a tracked link to get started.</p> : (
+      {activity.length === 0 ? <p class="og-empty">No referral activity recorded. Activity from your <a href={`/partner/${org.id}/page`}>co-branded page</a> and tracked links is listed here.</p> : (
         <div class="og-table-wrap">
           <table class="og-table">
             <thead><tr><th scope="col">When</th><th scope="col">What happened</th><th scope="col">Campaign</th><th scope="col">Product</th></tr></thead>

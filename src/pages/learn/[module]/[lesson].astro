@@ -26,12 +26,12 @@ const lessonNo = mod.lessons.indexOf(lesson.id) + 1;
 let locked: null | { reason: string; cta?: [string, string] } = null;
 if (!access.ok) {
   Astro.response.status = 403;
-  if (!access.enrolled) locked = { reason: "This lesson is part of the full ALA Certified Legal Assistant programme. Enrol to unlock every lesson, activity, simulation and graded assessment.", cta: ["/checkout/enrol", "Enrol in the programme"] };
+  if (!access.enrolled) locked = { reason: "This lesson is part of the ALA certification programme. Enrolment gives access to every lesson and simulation, and to the graded module assessments.", cta: ["/checkout/enrol", "Enrol in the programme"] };
   else {
     const p = await pathState(user.id, true);
     locked = p.current
-      ? { reason: "Lessons unlock in order. Complete the earlier lessons in your pathway to open this one.", cta: [lessonUrl(p.current.module.id, p.current.id), `Continue with: ${p.current.title}`] }
-      : { reason: "Lessons unlock in order. Complete the foundation modules first." , cta: ["/learn", "Back to your pathway"] };
+      ? { reason: "Lessons open in sequence. This lesson opens when you have completed the earlier lessons in your pathway.", cta: [lessonUrl(p.current.module.id, p.current.id), `Your next lesson: ${p.current.title}`] }
+      : { reason: "Lessons open in sequence. Complete the Foundations modules first." , cta: ["/learn", "Back to your pathway"] };
   }
 }
 
@@ -105,7 +105,7 @@ lesson.blocks.forEach((b, i) => {
             {lesson.preview && !access.enrolled && <li><span class="tag tag-gold">Free preview</span></li>}
           </ul>
           <div class="resume" data-resume hidden>
-            <p>You were part-way through this lesson.</p>
+            <p>You have already started this lesson.</p>
             <button class="btn btn-sm" type="button" data-resume-go>Continue where you left off</button>
             <button class="btn btn-ghost btn-sm" type="button" data-resume-dismiss>Start from the top</button>
           </div>
@@ -127,10 +127,10 @@ lesson.blocks.forEach((b, i) => {
             {sources.length > 0 && (
               <section class="lesson-sources" aria-labelledby="src-h">
                 <h2 id="src-h">Sources and further reading</h2>
-                <p class="small muted">Official and authoritative sources used in this lesson. Rules and figures change, so always check the current version.</p>
+                <p class="small muted">Official sources used in this lesson. Rules and figures change, so check the current version before relying on a source in practice.</p>
                 <ul>
                   {sources.map((s) => (
-                    <li><a href={s!.url} target="_blank" rel="noopener noreferrer">{s!.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">— {s!.publisher}{s!.accessed ? `, accessed ${s!.accessed}` : ""}</span></li>
+                    <li><a href={s!.url} target="_blank" rel="noopener noreferrer">{s!.title}<span class="sr-only"> (opens in a new tab)</span></a> <span class="muted small">({s!.publisher}{s!.accessed ? `, accessed ${s!.accessed}` : ""})</span></li>
                   ))}
                 </ul>
               </section>
@@ -149,8 +149,8 @@ lesson.blocks.forEach((b, i) => {
                 </>
               ) : (
                 <>
-                  <p>This is a free preview lesson. Enrol to record your progress, earn XP and unlock the full pathway, graded module assessments and law-firm simulations.</p>
-                  <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme <span class="arrow"></span></a><a class="btn btn-outline" href="/learn">See the full pathway</a></div>
+                  <p>This is a free preview lesson. Enrolled candidates have their progress recorded and have access to every lesson, the simulated law firm assignments and the graded module assessments.</p>
+                  <div class="btn-row"><a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme <span class="arrow"></span></a><a class="btn btn-outline" href="/learn">View the full pathway</a></div>
                 </>
               )}
               <div class="celebrate" data-celebrate hidden tabindex="-1" aria-labelledby="cel-h">
@@ -168,7 +168,7 @@ lesson.blocks.forEach((b, i) => {
 
             <nav class="lesson-nav" aria-label="Lesson navigation">
               {nav.prev ? <a class="ln-prev" href={nav.prev.url}><span class="ln-k">Previous</span><span class="ln-t">{nav.prev.title}</span></a> : <span></span>}
-              {nav.next && completed ? <a class="ln-next" href={nav.next.url}><span class="ln-k">Next</span><span class="ln-t">{nav.next.title}</span></a> : nav.next ? <span class="ln-next" aria-disabled="true" title="Complete this lesson to unlock the next one"><span class="ln-k">Next · locked</span><span class="ln-t">{nav.next.title}</span></span> : <a class="ln-next" href={`/learn/${mod.id}`}><span class="ln-k">Back to</span><span class="ln-t">Module overview</span></a>}
+              {nav.next && completed ? <a class="ln-next" href={nav.next.url}><span class="ln-k">Next</span><span class="ln-t">{nav.next.title}</span></a> : nav.next ? <span class="ln-next" aria-disabled="true" title="The next lesson opens when you complete this one"><span class="ln-k">Next · locked</span><span class="ln-t">{nav.next.title}</span></span> : <a class="ln-next" href={`/learn/${mod.id}`}><span class="ln-k">Back to</span><span class="ln-t">Module overview</span></a>}
             </nav>
           </div>
 

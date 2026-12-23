@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Conveyancing assistant to Gareth Whitlock (Licensed Conveyancer, leasehold specialist) in the Leicester office.",
-  "briefing": "Tomas Ferreira is buying **Flat 4, Granary Court, Canal Street, Leicester**, a leasehold flat in a converted Victorian mill beside the canal, with a Northfold Building Society mortgage (matter **24011-001**). Searches were ordered eleven days ago by a colleague. Some results have come back, the seller's solicitors {{sellerFirm}} have replied to part of the pre-contract enquiries, and Tomas is keen to exchange quickly.\n\nGareth wants you to check the searches against the firm's search policy, organise the chasing and get the report on title checklist ready for him. You do not interpret search results or advise the client. Gareth does. You make sure nothing is missing, nothing is out of date and every point needing his judgement reaches him promptly.",
+  "briefing": "Tomas Ferreira is buying **Flat 4, Granary Court, Canal Street, Leicester**, a leasehold flat in a converted Victorian mill beside the canal, with a Northfold Building Society mortgage (matter **24011-001**). Searches were ordered eleven days ago by a colleague. Some results have come back, the seller's solicitors {{sellerFirm}} have replied to part of the pre-contract enquiries, and Tomas is keen to exchange quickly.\n\nGareth wants you to check the searches against the firm's search policy, organise the chasing and get the report on title checklist ready for him. You do not interpret search results or advise the client. Gareth does. You make sure nothing is missing, nothing is out of date and every point needing his judgement reaches him promptly.\n\nEach task is marked against its rubric. Deciding which searches the matter needs carries the most weight.",
   "variables": {
     "sellerFirm": ["Pellow Raine Solicitors", "Ashcombe Fry LLP", "Marlow Okafor Conveyancing"],
     "managingAgent": ["Brookvale Estates", "Canalside Block Management", "Penhallow Property Management"]
@@ -34,7 +34,7 @@
         "cc": [],
         "received": "D-2 14:22",
         "subject": "Results available: Flat 4 Granary Court – environmental and drainage",
-        "body": "Your search results for Flat 4, Granary Court, Canal Street, Leicester are available.\n\n- **Drainage and water search (CON29DW):** complete. Property connected to public foul and surface water sewers; mains water.\n- **Environmental search:** complete. Contaminated land: PASSED. **Flood: FURTHER ACTION** – the property is within 50 metres of a canal and the area has moderate surface water flood risk. A specialist flood report is recommended.\n- **Coal mining search (CON29M):** complete. Property not affected.\n- **Local authority search (LLC1 and CON29):** in progress. The council's current turnaround is about 15 working days; we expect results by {{date:D+5}}.\n\nSearch Desk Customer Services",
+        "body": "Your search results for Flat 4, Granary Court, Canal Street, Leicester are available.\n\n- **Drainage and water search (CON29DW):** complete. Property connected to public foul and surface water sewers; mains water.\n- **Environmental search:** complete. Contaminated land: PASSED. **Flood: FURTHER ACTION.** The property is within 50 metres of a canal and the area has moderate surface water flood risk. A specialist flood report is recommended.\n- **Coal mining search (CON29M):** complete. Property not affected.\n- **Local authority search (LLC1 and CON29):** in progress. The council's current turnaround is about 15 working days; we expect results by {{date:D+5}}.\n\nSearch Desk Customer Services",
         "attachments": ["doc-4"],
         "important": false
       },
@@ -213,7 +213,7 @@
         { "id": "i6", "text": "File-note why the coal search was ordered and that it was not required", "why": "A record matter with no deadline." }
       ],
       "rubric": "Scored per item by distance from the model position. The flood result and the cladding question must be your top two (any order), otherwise the task is capped at 50%.",
-      "modelAnswer": "Flood result to Gareth and order the report. Cladding question to Gareth with the lender's condition. Holding reply to Tomas. Chase the pack. Update the checklist. File note."
+      "modelAnswer": "Send the flood result to Gareth and order the report. Take the cladding question to Gareth with the lender's condition. Then send Tomas a holding reply, chase the outstanding pack, update the checklist and make a file note."
     },
     {
       "id": "t4",
@@ -226,8 +226,8 @@
         { "id": "o2", "text": "Management pack: service charge accounts, planned works and insurance (enquiries 9–11)", "correct": true, "why": "Still awaited from the managing agent (e3, doc-5)." },
         { "id": "o3", "text": "Flood report and Gareth's review of the flood issue", "correct": true, "why": "Not yet ordered. The further action result is unresolved." },
         { "id": "o4", "text": "Evidence on the external wall system to satisfy lender special condition 2 and answer enquiry 14", "correct": true, "why": "The seller believes a form exists but hasn't produced it. Gareth must be satisfied before funds are requested." },
-        { "id": "o5", "text": "Gareth's review of the lease", "correct": false, "why": "Done (doc-6)." },
-        { "id": "o6", "text": "Drainage and water search", "correct": false, "why": "Received and reviewed." },
+        { "id": "o5", "text": "Gareth's review of the lease", "correct": false, "why": "Doc-6 records that Gareth has reviewed the lease, so it is not holding up the report." },
+        { "id": "o6", "text": "Drainage and water search", "correct": false, "why": "The result is in and has been reviewed, so nothing more is needed before the report." },
         { "id": "o7", "text": "Coal mining search", "correct": false, "why": "Not required, and returned clear anyway." },
         { "id": "o8", "text": "Mortgage offer", "correct": false, "why": "Received on {{date:D-4}} (e5)." }
       ],

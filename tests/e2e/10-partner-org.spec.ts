@@ -107,7 +107,7 @@ test("draft page is only visible with its preview token, with a preview bar and 
   expect((await anon.goto(`/partners/${org.draftSlug}`))?.status()).toBe(404);
   expect((await anon.goto(`/partners/${org.draftSlug}?preview=wrong-token`))?.status()).toBe(404);
   expect((await anon.goto(`/partners/${org.draftSlug}?preview=${org.previewToken}`))?.status()).toBe(200);
-  await expect(anon.getByTestId("preview-bar")).toContainText("Preview — not published");
+  await expect(anon.getByTestId("preview-bar")).toContainText("Preview: not published");
   await expect(anon.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
   expect((await anon.goto("/partners/no-such-partner-page"))?.status()).toBe(404);
 });

@@ -34,7 +34,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
   expect(html).not.toMatch(/"key"\s*:/);
 
   await page.getByLabel(/What should we call you/).fill("Sam");
-  await page.getByRole("button", { name: /Begin your first day/ }).click();
+  await page.getByRole("button", { name: /Begin the lesson/ }).click();
 
   // 1. Orientation
   await scene(page, "orientation");
@@ -44,7 +44,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
   await expect(orient.locator('[data-room-card="support"]')).toContainText("Joanna Pell");
   for (const [item, label] of [["o1", "Accounts"], ["o2", "Risk & compliance"], ["o3", "IT & records"]]) {
     await orient.locator(`[data-item="${item}"] [data-choice]`, { hasText: label }).click();
-    await expect(orient.locator(`[data-item="${item}"] [data-fb]`)).toContainText("Right call");
+    await expect(orient.locator(`[data-item="${item}"] [data-fb]`)).toContainText("Correct");
   }
   await expect(page.locator("[data-xp]")).not.toHaveText("0");
   await orient.locator("[data-next]").click();
@@ -60,7 +60,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
   await triage("e1", "alert");
   await triage("e2", "report");
   await triage("e3", "now"); // partly right
-  await expect(inbox.locator("#mail-e3 [data-fb]")).toContainText("Partly right");
+  await expect(inbox.locator("#mail-e3 [data-fb]")).toContainText("Partly correct");
   await page.reload();
   await scene(page, "inbox");
   await expect(inbox.locator("[data-triaged]")).toHaveText("3");
@@ -116,7 +116,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
     }
   }
   await check("q5");
-  await expect(card("q5").locator("[data-fb]")).toContainText("Right call");
+  await expect(card("q5").locator("[data-fb]")).toContainText("Correct");
   await card("q6").getByLabel(/Tell your supervisor straight away/).check();
   await check("q6", true);
   await quiz.locator("[data-next]").click();
@@ -124,7 +124,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
   // Results.
   await scene(page, "results");
   const results = page.locator('[data-scene="results"]');
-  await expect(results.locator("[data-results-greet]")).toHaveText("Well done, Sam.");
+  await expect(results.locator("[data-results-greet]")).toHaveText("Lesson complete, Sam.");
   await expect(results.locator("[data-score]")).toHaveText(/9\d|100/, { timeout: 5000 });
   await expect(results.locator('[data-badge="first-day-done"]')).toHaveClass(/is-earned/);
   await expect(results.locator('[data-badge="first-day-sharp-eye"]')).toHaveClass(/is-earned/);
@@ -161,7 +161,7 @@ test("anonymous visitor completes the free lesson, then registers and keeps thei
   await expect(page.getByTestId("free-lesson-card")).toBeVisible();
   await expect(page.getByTestId("free-lesson-card")).toContainText("XP saved to your account");
   await page.goto("/achievements");
-  await expect(page.getByText("First Day Done").first()).toBeVisible();
+  await expect(page.getByText("First day completed").first()).toBeVisible();
 
   expect(errors).toEqual([]);
 });

@@ -26,11 +26,10 @@ const data = p ? await (async () => {
   return { f30, fAll, bal, rate, terms, recent: recent.slice(0, 5), elig: { ok: elig.ok, reason }, hasPayoutDetails, next: nextPayoutDate(now, s.affiliates.payoutDay) };
 })() : null;
 const base = p ? referralUrl(Astro.url.origin, p.code, "/") : "";
-const firstName = c.partner?.name.split(" ")[0] ?? "";
 const n = (x: number) => x.toLocaleString("en-GB");
 const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits: 1 })}%`;
 ---
-<AffiliateShell ctx={c} title="Affiliate overview" heading={p ? (c.readOnly ? `${p.name} · affiliate overview` : `Welcome back, ${firstName}`) : undefined} lede={p ? "Your referrals, earnings and next payout at a glance. Figures cover the last 30 days unless stated; learners you refer are never identified." : undefined}>
+<AffiliateShell ctx={c} title="Affiliate overview" heading={p ? (c.readOnly ? `${p.name} · affiliate overview` : "Affiliate overview") : undefined} lede={p ? "Figures cover the last 30 days unless stated. Learners you refer are not identified." : undefined}>
   {p && data && (
     <>
       <section class="en-card en-card-dark af-hero" aria-labelledby="af-code-h">
@@ -42,20 +41,20 @@ const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits:
             <input id="af-base" type="text" readonly value={base} />
             <button class="btn btn-gold btn-sm" type="button" data-copy="af-base">Copy link</button>
           </div>
-          <p class="small muted">Share this link, or build one for a specific page below. Always disclose that you may earn commission.</p>
+          <p class="small muted">Wherever you share this link, disclose that you may earn commission.</p>
         </div>
         <dl class="af-facts">
           <div><dt>Current tier</dt><dd data-testid="aff-tier">{data.rate.individual ? "Individual rate" : data.rate.tier.name}</dd></div>
           <div><dt>Commission rate</dt><dd>{pct(data.rate.percent)} of eligible net revenue</dd></div>
           <div><dt>Eligible enrolments, 30 days</dt><dd>{n(data.rate.enrolments30d)}</dd></div>
           {data.rate.next && !data.rate.individual && (
-            <div><dt>Next tier</dt><dd>{data.rate.next.name} at {data.rate.next.minMonthlyEnrolments} · {data.rate.next.minMonthlyEnrolments - data.rate.enrolments30d} to go</dd></div>
+            <div><dt>Next tier</dt><dd>{data.rate.next.name} from {data.rate.next.minMonthlyEnrolments} enrolments · {data.rate.next.minMonthlyEnrolments - data.rate.enrolments30d} more needed</dd></div>
           )}
         </dl>
       </section>
 
       <section class="en-section" aria-labelledby="af-kpi-h">
-        <div class="en-card-head"><h2 class="h3 af-h2" id="af-kpi-h">Referral funnel</h2><a href={ahref(c, "/affiliate/performance")}>Full performance <span class="arrow"></span></a></div>
+        <div class="en-card-head"><h2 class="h3 af-h2" id="af-kpi-h">Referral funnel</h2><a href={ahref(c, "/affiliate/performance")}>Performance report <span class="arrow"></span></a></div>
         <ul class="af-kpis" data-testid="aff-kpis">
           {([
             ["Referral clicks", data.f30.clicks, data.fAll.clicks],
@@ -78,10 +77,10 @@ const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits:
 
       <div class="en-grid en-g-main en-section">
         <section class="en-card" aria-labelledby="af-money-h">
-          <div class="en-card-head"><h2 class="h3" id="af-money-h">Commission</h2><a href={ahref(c, "/affiliate/commissions")}>Ledger <span class="arrow"></span></a></div>
+          <div class="en-card-head"><h2 class="h3" id="af-money-h">Commission</h2><a href={ahref(c, "/affiliate/commissions")}>Commission ledger <span class="arrow"></span></a></div>
           <ul class="af-balances" data-testid="aff-balances">
             <li><span class="af-dot af-dot-pending"></span><span>Pending</span><strong>{fmtMoney(data.bal.pending)}</strong><small>In the {data.terms.holdDays}-day holding period</small></li>
-            <li><span class="af-dot af-dot-approved"></span><span>Approved</span><strong>{fmtMoney(data.bal.approved + data.bal.payable)}</strong><small>{data.bal.payable ? `${fmtMoney(data.bal.payable)} in a payout being prepared` : "Ready for the next payout"}</small></li>
+            <li><span class="af-dot af-dot-approved"></span><span>Approved</span><strong>{fmtMoney(data.bal.approved + data.bal.payable)}</strong><small>{data.bal.payable ? `${fmtMoney(data.bal.payable)} in a payout being prepared` : "Awaiting the next payout"}</small></li>
             <li><span class="af-dot af-dot-paid"></span><span>Paid</span><strong>{fmtMoney(data.bal.paid)}</strong><small>All time</small></li>
           </ul>
           {data.recent.length > 0 ? (
@@ -90,7 +89,7 @@ const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits:
                 <li><span><span class="t">{entryLabel(r.entry_type)} · {productLabel(r.product)}</span><br /><span class="s">{fmtShort(r.occurred_at)} · {statusLabel(r.status)}</span></span><strong class={r.amount_pence < 0 ? "af-neg" : ""}>{fmtMoney(r.amount_pence)}</strong></li>
               ))}
             </ul>
-          ) : <p class="muted small">No commission yet. Your first eligible enrolment will appear here as pending.</p>}
+          ) : <p class="muted small">No commission recorded. Commission on an eligible enrolment is recorded here as pending.</p>}
         </section>
         <section class="en-card af-payout" aria-labelledby="af-payout-h">
           <span class="en-label">Next scheduled payout</span>
@@ -111,7 +110,7 @@ const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits:
       </div>
 
       <section class="en-card en-section" aria-labelledby="af-lb-h" data-link-builder data-base={base}>
-        <div class="en-card-head"><h2 class="h3" id="af-lb-h">Quick link builder</h2><a href={ahref(c, "/affiliate/links")}>All links <span class="arrow"></span></a></div>
+        <div class="en-card-head"><h2 class="h3" id="af-lb-h">Build a referral link</h2><a href={ahref(c, "/affiliate/links")}>All links <span class="arrow"></span></a></div>
         <form class="af-lb" method="post" action="/api/affiliate/links" data-af-api data-af-next={ahref(c, "/affiliate/links")}>
           <div class="field"><label for="lb-dest">Destination</label>
             <select id="lb-dest" name="destination" data-lb-dest>{REFERRAL_DESTINATIONS.map((d) => <option value={d.path}>{d.label}</option>)}</select>
@@ -124,7 +123,7 @@ const pct = (x: number) => `${x.toLocaleString("en-GB", { maximumFractionDigits:
           </div>
           <div class="af-lb-save">
             <button class="btn btn-sm" type="submit" disabled={c.readOnly}>Save as tracked link</button>
-            <p class="small muted">Saved links get their own statistics and QR code.</p>
+            <p class="small muted">A saved link has its own statistics and QR code.</p>
             <p class="af-err small" role="alert" data-af-error></p>
           </div>
         </form>

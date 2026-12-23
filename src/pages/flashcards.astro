@@ -23,7 +23,7 @@ const nNew = q.cards.length - nDue;
     <div>
       <p class="eyebrow">Spaced repetition</p>
       <h1>{deck ? `Module ${deck.number} flashcards` : "Flashcards"}</h1>
-      <p>Recall the answer before you turn the card, then grade yourself honestly. Cards you find hard come back sooner; cards you know well wait longer.</p>
+      <p>Recall the answer before you turn the card, then grade your recall. Cards you find difficult return sooner, and cards you know well are scheduled further apart.</p>
     </div>
     {deck && <a class="btn btn-ghost btn-sm" href="/flashcards">All decks</a>}
   </header>
@@ -38,11 +38,11 @@ const nNew = q.cards.length - nDue;
       {q.cards.length ? (
         <>
           <div class="btn-row" style="margin-top:1.25rem"><button class="btn" type="button" data-start>Start session ({q.cards.length} card{q.cards.length === 1 ? "" : "s"})</button></div>
-          <p class="small muted" style="margin:.9rem 0 0">Keyboard: <kbd>Space</kbd> turns the card, <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy. Review {FLASHCARD_SESSION_MIN} cards in a day for +{XP.flashcardSession} XP (once daily).</p>
+          <p class="small muted" style="margin:.9rem 0 0">Keyboard: <kbd>Space</kbd> turns the card, <kbd>1</kbd> Again · <kbd>2</kbd> Hard · <kbd>3</kbd> Good · <kbd>4</kbd> Easy. Reviewing {FLASHCARD_SESSION_MIN} cards in a day earns {XP.flashcardSession} XP, once a day.</p>
         </>
       ) : (
         <p class="muted" style="margin:1rem 0 0">
-          {moduleIds.length === 0 ? "Flashcard decks unlock with the modules you study." : q.freshTotal && !q.newLeft ? `You have introduced today's ${NEW_CARDS_PER_DAY} new cards. ` : "You are up to date. "}
+          {moduleIds.length === 0 ? "Flashcard decks become available as you study each module." : q.freshTotal && !q.newLeft ? `You have introduced today's ${NEW_CARDS_PER_DAY} new cards. ` : "No cards are due. "}
           {ov.nextDueAt && <>Next card due {fmtDateTime(ov.nextDueAt)}.</>}
         </p>
       )}
@@ -64,8 +64,8 @@ const nNew = q.cards.length - nDue;
             </a>
           ))}
         </div>
-      ) : <p class="muted">No decks are available yet.</p>}
-      {!enrolled && <p class="small muted mt-1">Preview decks are available to every account. <a href="/checkout/enrol">Enrol</a> to unlock flashcards for every module as you progress.</p>}
+      ) : <p class="muted">No decks are available.</p>}
+      {!enrolled && <p class="small muted mt-1">Preview decks are available to every account. <a href="/checkout/enrol">Enrolment</a> gives access to flashcards for every module as you progress.</p>}
       {totalDue > 0 && <p class="small muted">“Learned” means a card's review interval has reached a week or more.</p>}
     </section>
   )}

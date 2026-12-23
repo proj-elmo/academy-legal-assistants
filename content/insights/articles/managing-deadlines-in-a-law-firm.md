@@ -1,8 +1,8 @@
 ---
 {
   "slug": "managing-deadlines-in-a-law-firm",
-  "title": "Managing deadlines in a law firm: record, remind, check, escalate",
-  "dek": "Where legal deadlines come from, why the legal assistant records them and the fee earner decides them, and a diary system that means nothing slips through on a busy Friday. With a Monday-morning triage exercise.",
+  "title": "How to manage deadlines in a law firm",
+  "dek": "Managing deadlines in a law firm means knowing where each date comes from, recording it accurately for the fee earner to confirm, and escalating early when it is at risk. A practical diary system for legal assistants, with a triage exercise.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -55,13 +55,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Deadlines come from statute, procedural rules, court orders, contracts and promises to clients, and each counts time its own way.",
-    "The legal assistant records, reminds and checks; the fee earner decides which rule applies and confirms the date.",
-    "Read every incoming document for dates on the day it lands, and diarise with layered reminders well ahead of the deadline.",
-    "Triage by consequence; the loudest voice in the corridor gets no extra vote. A critical deadline at risk is escalated at once, in writing.",
-    "One central diary, checked daily, beats personal notes and memory every time."
+    "Read every incoming order, letter and contract for dates on the day it arrives, before you file it.",
+    "Record each date in the central diary with its source and leave it as a draft until the fee earner confirms it.",
+    "When a critical deadline is at risk, email the fee earner with the deadline, what you have done and the options, then call if it is due today.",
+    "When covering for a colleague, review every key date on their matters for the period of your cover before doing anything else."
   ],
-  "seoTitle": "Managing deadlines in a law firm: a practical system",
+  "seoTitle": "How to manage deadlines in a law firm",
   "seoDescription": "How legal assistants in England and Wales record, diarise, prioritise and escalate legal deadlines so nothing is missed. With checklists and a triage exercise.",
   "sources": [
     {
@@ -280,18 +279,18 @@
   ]
 }
 ---
-## Managing deadlines in a law firm: where the real risk lives
+## Why does managing deadlines in a law firm need a system?
 
-Ask any risk partner what keeps them awake and it will rarely be a subtle point of law. It will be a date. Managing deadlines in a law firm is the part of the job with the least margin for error: a claim issued after the limitation period may be lost altogether, a step missed under a court order can bring sanctions or get a case struck out, and a contractual notice served late may simply not work. Plenty of those failures involve no legal analysis at all. The date was never diarised, was diarised wrongly, or sat in an inbox that nobody opened until it was too late.
+Managing deadlines in a law firm is the part of legal support with the least margin for error. A claim issued after the limitation period may be lost altogether. A step missed under a court order can lead to sanctions or to a case being struck out. A contractual notice served late may have no effect. Many of these failures involve no legal analysis at all: the date was never diarised, was diarised wrongly, or was in an unread email until it was too late.
 
-Which is why good deadline control is one of the most prized skills in legal support. This guide sets out a practical system for it, and forms part of our wider guide to [the six core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants).
+For that reason, reliable deadline control is one of the most valued skills in legal support. This guide sets out a practical system and forms part of our wider guide to [the six core practical skills for legal assistants](/insights/essential-practical-skills-for-legal-assistants).
 
 > [!KEY] Your role: record, remind, check
-> Deciding what a deadline is (which rule applies, when time starts running, whether it can be extended) is legal judgement and belongs to the fee earner. Your job as a legal assistant is to spot dates, record them accurately, make sure the reminders fire, check the fee earner has confirmed them, and raise the alarm early. This article is professional education, not legal advice.
+> Deciding what a deadline is (which rule applies, when time starts running, whether it can be extended) is legal judgement and belongs to the fee earner. Your job as a legal assistant is to identify dates, record them accurately, make sure the reminders work, check that the fee earner has confirmed them, and raise concerns early. This article is professional education, not legal advice.
 
-## Where deadlines come from
+## Where do legal deadlines come from?
 
-One matter can carry deadlines from several sources at once, each with its own way of counting.
+One matter can have deadlines from several sources at once, and each source counts time in its own way.
 
 | Source | Examples | Who sets the date |
 |---|---|---|
@@ -302,16 +301,16 @@ One matter can carry deadlines from several sources at once, each with its own w
 | Regulatory and filing requirements | Filing deadlines with registries and public bodies | Fee earner or the relevant team |
 | Promises and internal targets | "We'll send the draft by Friday"; firm service standards | Whoever made the promise; still worth diarising |
 
-## Counting time: know the principle, leave the sum to the fee earner
+## Who calculates a deadline?
 
-Different sources count time in different ways, which is precisely why a legal assistant should never calculate a critical deadline alone. Two examples show how easily it goes wrong:
+Different sources count time differently, which is why a legal assistant should never calculate a critical deadline alone. Two examples show how easily errors arise:
 
-- In civil proceedings in England and Wales, CPR rule 2.8 explains how periods are calculated. Periods expressed in days are generally counted as "clear days", which leave out the day the period begins and, where the period ends with an event, the day of that event. For short periods (five days or fewer), Saturdays, Sundays, bank holidays, Christmas Day and Good Friday are left out as well.
-- Contracts usually define their own terms, such as "business day", and where they do, those definitions govern instead of the court rules.
+- In civil proceedings in England and Wales, CPR rule 2.8 explains how periods are calculated. Periods expressed in days are generally counted as "clear days", which exclude the day the period begins and, where the period ends with an event, the day of that event. For short periods (five days or fewer), Saturdays, Sundays, bank holidays, Christmas Day and Good Friday are also excluded.
+- Contracts usually define their own terms, such as "business day", and where they do, those definitions apply instead of the court rules.
 
-Bank holidays move from year to year and differ between the parts of the UK; the official list for England and Wales is on GOV.UK. The Academy's [curriculum](/curriculum) teaches time calculation in depth. Day to day, the rule is short: draft the entry, show your working, and get the fee earner to confirm it.
+Bank holidays change from year to year and differ between the parts of the UK; the official list for England and Wales is on GOV.UK. The Academy's [curriculum](/curriculum) teaches time calculation in depth. In daily practice, draft the entry, show how you reached the date, and ask the fee earner to confirm it.
 
-## A system for recording deadlines
+## How should deadlines be recorded?
 
 ```process
 Spot | Read every incoming document for dates on the day it arrives: orders, letters, contracts, emails. Nothing gets filed unread.
@@ -322,11 +321,11 @@ Monitor | Review the diary daily and weekly; chase the confirmation if it doesn'
 Close the loop | When a step is done, record it and clear or update the reminder, so the diary shows only live deadlines.
 ```
 
-The rule above all the others: **one central diary**. Firms keep key dates in a central system so that anyone covering a matter can see them. Your notebook, your sticky notes and your private calendar are fine for your own to-do list and useless as a safety net. If a date isn't in the central system, then as far as the firm is concerned it does not exist. Our guide to [how practice management systems work](/insights/legal-practice-management-systems) explains how these diaries typically run.
+The most important rule is to use **one central diary**. Firms keep key dates in a central system so that anyone covering a matter can see them. Your notebook, sticky notes and private calendar are fine for your own task list and of no use as a safety net. A date that is not in the central system will not be seen by anyone covering the matter. Our guide to [how practice management systems work](/insights/legal-practice-management-systems) explains how these diaries typically operate.
 
 ### Layered reminders
 
-Every firm sets its own reminder policy, but a common pattern for a critical deadline looks like this.
+Each firm sets its own reminder policy, but a common pattern for a critical deadline is:
 
 ```timeline
 Weeks before | First reminder | Enough time to plan the work and instruct anyone else involved (counsel, experts, the client).
@@ -335,11 +334,11 @@ Two or three working days before | Final reminder | The work should be essential
 On the day | Deadline | Confirm the step has been taken and recorded, before close of business.
 ```
 
-For limitation dates, firms often set reminders months ahead and insist that more than one person is alerted. Follow your firm's policy to the letter.
+For limitation dates, firms often set reminders months ahead and require more than one person to be alerted. Follow your firm's policy exactly.
 
-### What a good diary entry looks like
+### What does a good diary entry look like?
 
-A proper entry is specific enough that a colleague who has never seen the matter could act on it at 8am on a Monday:
+A good entry is specific enough for a colleague who has never seen the matter to act on it first thing on a Monday:
 
 ```document
 Key date entry (illustrative)
@@ -360,9 +359,9 @@ Confirmed by fee earner: AO, 3 December 2026 [6]
 6: The fee earner's confirmation is recorded. Until then, the entry is only a draft.
 ```
 
-## Prioritising when everything is "urgent"
+## How do you prioritise when everything is urgent?
 
-On a busy day every email claims to be the most important thing in the building. Prioritise by consequence instead: what happens if this is late, and can anything still be done about it? A simple four-way triage does the job:
+On a busy day, many emails will be presented as urgent. Prioritise by consequence: what happens if this is late, and can anything still be done about it? A simple four-category triage works well:
 
 | Category | Test | Action |
 |---|---|---|
@@ -371,13 +370,13 @@ On a busy day every email claims to be the most important thing in the building.
 | Due later this week | Has a deadline, but not today | Schedule time for it |
 | No external deadline | Housekeeping, tidying, archiving | Batch for quieter periods |
 
-Two refinements. A document nobody has yet read for dates goes in the first category, because nobody knows what is in it. And when two fee earners both want something "now", don't pick a winner yourself. Tell them both and let them, or their supervisor, decide.
+Two further points apply. A document that nobody has yet read for dates belongs in the first category, because nobody knows what it contains. When two fee earners both want something immediately, do not choose between them yourself. Tell them both and let them, or their supervisor, decide.
 
 {{exercise:deadlines-triage-monday}}
 
-## Escalating a deadline at risk
+## How do you escalate a deadline at risk?
 
-Escalating is no admission of failure. When a deadline is under threat it is the single most useful thing you can do, as long as you do it early enough for someone to act. A good escalation is written, specific and offers a way forward.
+Escalating is not an admission of failure. When a deadline is at risk, early escalation gives someone time to act. A good escalation is written, specific and proposes options.
 
 ```document
 Escalation email (illustrative)
@@ -396,43 +395,43 @@ I'll keep trying Mr Smith and update you at 11:00. [5]
 5: A specific time for the next update, so nobody is left wondering.
 ```
 
-## Managing a solicitor's diary
+## How does deadline control fit with diary management?
 
-Deadline control sits alongside the wider art of diary management: booking meetings and hearings, guarding drafting time before deadlines, untangling clashes and arranging travel. Habits worth having:
+Deadline control is part of wider diary management: booking meetings and hearings, protecting drafting time before deadlines, resolving clashes and arranging travel. Useful habits include:
 
 - Block preparation time in the diary before major deadlines and hearings, as well as the event itself.
-- Check for clashes the moment a court or tribunal lists a hearing, and raise them with the fee earner straight away.
+- Check for clashes as soon as a court or tribunal lists a hearing, and raise them with the fee earner straight away.
 - Confirm meetings in writing, with the matter reference and dial-in details.
-- When covering for an absent colleague, review their key dates before you touch anything else.
+- When covering for an absent colleague, review their key dates before anything else.
 
-For meetings in particular, see our guide to [preparing for client meetings](/insights/preparing-for-client-meetings). If you support teams abroad, time zones add another layer of fun; our guide to [working with legal teams across time zones](/insights/working-with-remote-legal-teams-across-time-zones) covers it.
+For meetings, see our guide to [preparing for client meetings](/insights/preparing-for-client-meetings). If you support teams abroad, time zones add a further complication; our guide to [working with legal teams across time zones](/insights/working-with-remote-legal-teams-across-time-zones) covers it.
 
-## Common deadline traps
+## Which deadline problems recur most often?
 
-The same situations catch people out year after year. Know them, and you become the person who spots the problem while there is still time.
+The same situations cause problems repeatedly. Knowing them helps you identify a risk while there is still time to deal with it.
 
 | Trap | Why it happens | What to do |
 |---|---|---|
 | A document filed unread on a busy day | Volume and interruptions | Read for dates before filing; if you can't, flag it as unread |
 | A deadline with a time as well as a date | Only the date was recorded | Record times exactly as given, such as 16:00 |
-| Holidays and closures | Bank holidays and the Christmas period eat into working time | Check the official bank holiday list; plan the work back from the deadline |
-| Agreed extensions | An extension is agreed by letter but the diary never hears about it | Update the entry, with the new source, as soon as the fee earner confirms |
-| A fee earner on leave | Reminders go to someone sitting on a beach | Make sure the covering fee earner is named on key dates during absences |
+| Holidays and closures | Bank holidays and the Christmas period reduce working time | Check the official bank holiday list; plan the work back from the deadline |
+| Agreed extensions | An extension is agreed by letter but the diary is not updated | Update the entry, with the new source, as soon as the fee earner confirms |
+| A fee earner on leave | Reminders go to someone who is away | Make sure the covering fee earner is named on key dates during absences |
 | Duplicate or conflicting entries | Dates entered twice, or by different people | Keep one entry per deadline, with its source, and delete superseded ones |
 | Promises to clients | "We'll call you on Thursday" is never diarised | Diarise promises as tasks; clients care about them as much as court dates |
 
-When you cover for an absent colleague, start by going through every key date on their matters for the period of your cover, and confirm with the covering fee earner who owns each one.
+When you cover for an absent colleague, start by reviewing every key date on their matters for the period of your cover, and confirm with the covering fee earner who is responsible for each one.
 
-## Habits that stop deadlines being missed
+## Which daily habits prevent missed deadlines?
 
 1. Never file a document unread.
-2. Diarise on the day of receipt. "Later" is how dates go missing.
+2. Diarise on the day of receipt rather than postponing it.
 3. Record the source of every date.
-4. Get every critical entry confirmed by the fee earner.
+4. Have every critical entry confirmed by the fee earner.
 5. Review the diary at the start of every day and the end of every week.
 6. Escalate in writing, early, with options.
-7. Keep the diary clean: close off completed steps so the live deadlines stand out.
+7. Keep the diary up to date by closing off completed steps, so that live deadlines are easy to see.
 
-Deadline control leans on every other skill, and most of all on [keeping a complete, well-organised case file](/insights/how-to-prepare-a-legal-case-file). To practise triaging an inbox against the clock with instant feedback, try the Academy's [free first-day lesson](/first-day).
+Deadline control depends on the other practical skills, particularly [keeping a complete, well-organised case file](/insights/how-to-prepare-a-legal-case-file). To practise triaging an inbox under time pressure with immediate feedback, try the Academy's [free first-day lesson](/first-day).
 
 {{cta:free-lesson}}

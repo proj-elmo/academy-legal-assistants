@@ -108,7 +108,7 @@ function init(root: HTMLElement) {
     if (completed) {
       btn.disabled = true;
       btn.textContent = "Completed";
-      status.textContent = "You have completed this lesson. You can revisit the activities at any time.";
+      status.textContent = "Lesson completed. You can return to the activities at any time.";
       return;
     }
     btn.disabled = left.length > 0;
@@ -123,7 +123,7 @@ function init(root: HTMLElement) {
     const wasNew = !doneSet.has(d.id);
     doneSet.add(d.id);
     if (wasNew) refresh();
-    if (d.achievements?.length) toast(`Achievement unlocked: ${d.achievements.map((a) => a.title).join(", ")}`);
+    if (d.achievements?.length) toast(`Professional achievement: ${d.achievements.map((a) => a.title).join(", ")}`);
   });
 
   btn?.addEventListener("click", async () => {
@@ -134,7 +134,7 @@ function init(root: HTMLElement) {
     if (!r.ok) {
       btn.textContent = "Mark lesson complete";
       btn.disabled = false;
-      if (status) status.textContent = r.error ?? "Could not save. Please try again.";
+      if (status) status.textContent = r.error ?? "Your progress could not be saved. Try again.";
       if (r.missing) {
         for (const id of [...(r.missing.checks ?? []), ...(r.missing.activities ?? [])]) doneSet.delete(id);
         refresh();

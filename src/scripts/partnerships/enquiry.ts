@@ -52,7 +52,7 @@ if (form) {
     const r = await postJson<{ errors?: Record<string, string> }>("/api/partners/enquiry", data);
     submit.disabled = false;
     submit.removeAttribute("aria-busy");
-    if (!r.ok) { if (r.errors && Object.keys(r.errors).length) show(r.errors, r.error); else { errBox.textContent = r.error ?? "Your enquiry could not be sent. Please try again."; errBox.hidden = false; errBox.focus(); } return; }
+    if (!r.ok) { if (r.errors && Object.keys(r.errors).length) show(r.errors, r.error); else { errBox.textContent = r.error ?? "Your enquiry could not be sent. Try again."; errBox.hidden = false; errBox.focus(); } return; }
     form.hidden = true;
     ok.hidden = false;
     ok.focus();

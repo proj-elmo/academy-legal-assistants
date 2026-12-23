@@ -13,9 +13,8 @@ const until = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" 
 ---
 <div class="fd-profiles">
   <div class="fd-profiles-head">
-    <p class="eyebrow">Your directory profile</p>
-    <h2 id={headingId}>Be found by firms that need you.</h2>
-    <p class="muted">A free account gives you a basic profile in the Academy's directory. Certified members get a full profile with a verifiable credential.</p>
+    <h2 id={headingId}>Your profile in the Academy directory</h2>
+    <p class="muted">A free account includes a basic directory profile. Once you are certified, your profile can show your certification status, which firms can verify with the Academy.</p>
   </div>
   <div class="fd-profiles-grid">
     <figure class="fd-prof-fig">
@@ -23,9 +22,9 @@ const until = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" 
       <div class="prof prof-free" aria-label="Example of a basic free profile">
         <span class="avatar" aria-hidden="true" data-fd-initials>{initials}</span>
         <div class="prof-body">
-          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-free">Unverified</span></div>
+          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-free">Registered</span></div>
           <p class="prof-meta">Legal assistant</p>
-          <p class="prof-unverified small">Self-reported details. Not certified by the Academy.</p>
+          <p class="prof-unverified small">Self-declared details. Nothing on this profile has been assessed by the Academy.</p>
         </div>
       </div>
     </figure>
@@ -34,15 +33,15 @@ const until = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric" 
       <div class="prof prof-active fd-prof-sample" aria-label="Illustration of an enhanced certified profile. Not a real profile.">
         <span class="avatar" aria-hidden="true" data-fd-initials>{initials}</span>
         <div class="prof-body">
-          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-active">Active verification</span></div>
+          <div class="prof-title"><h3 data-fd-name>{display}</h3><span class="tag pro-tier pro-tier-active">Active ALA Certified</span></div>
           <p class="prof-headline">ALA Certified Legal Assistant · property and private client support</p>
           <p class="prof-meta">Bristol · open to hybrid roles</p>
           <ul class="prof-chips" aria-label="Practice areas"><li>Residential property</li><li>Wills and probate</li><li>Litigation support</li></ul>
-          <p class="prof-verified small">Verified until {until}</p>
+          <p class="prof-verified small">Active until {until}</p>
         </div>
         <img class="fd-prof-badge" src="/brand/badge-active.svg" alt="" width="64" height="64" loading="lazy" />
       </div>
-      <p class="small muted fd-prof-note">Illustration only. Practice areas, location and verification date are examples. A certified profile shows a credential ID that anyone can check on the public register. Your email and phone number are never published: enquiries reach you through the Academy.</p>
+      <p class="small muted fd-prof-note">Illustration only. The practice areas, location and date are examples. A certified profile shows a credential ID that anyone can check on the Academy's verification page. Your email address and phone number are never published, and enquiries reach you through the Academy.</p>
     </figure>
   </div>
 </div>

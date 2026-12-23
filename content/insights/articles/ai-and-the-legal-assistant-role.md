@@ -1,8 +1,8 @@
 ---
 {
   "slug": "ai-and-the-legal-assistant-role",
-  "title": "AI and the legal assistant role: what really changes, what doesn't, and how to use it without getting burned",
-  "dek": "Will AI replace legal assistants? A clear-eyed look from the support side of the desk at what generative AI can and can't do, which tasks are shifting, where the confidentiality and accuracy traps lie, and the habits that make you more useful to the firm.",
+  "title": "Will AI replace legal assistants?",
+  "dek": "Will AI replace legal assistants? What generative AI can and cannot do in legal support, which tasks are changing, where the confidentiality and accuracy risks lie, and how to use approved tools safely.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -59,13 +59,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Generative AI changes tasks rather than abolishing roles: drafting, summarising and searching get quicker, and checking, judgement and relationships carry more weight.",
-    "Use only AI tools your firm has approved, and never put client or confidential information into a public or unapproved one.",
-    "AI output can be fluent and wrong, invented case citations included. Treat everything it produces as a draft for a human to check against the source.",
-    "Supervision doesn't vanish: the fee earner stays responsible for the work, so be upfront about where AI was used.",
-    "The legal assistants who do well will pair solid practical skills with the judgement to use AI tools properly."
+    "Find out which AI tools your firm has approved and for what purposes. If you do not know whether a tool is approved, treat it as unapproved and ask.",
+    "Keep client names, matter details, documents and personal data out of any tool the firm has not approved for that material.",
+    "Check every name, date, figure, quotation and citation in AI output against the original document or an authoritative source before anything leaves your desk.",
+    "Tell the fee earner when an AI tool contributed to work you hand over, so they can review it with that in mind."
   ],
-  "seoTitle": "Will AI replace legal assistants? An insider's view",
+  "seoTitle": "Will AI replace legal assistants in England and Wales?",
   "seoDescription": "Will AI replace legal assistants? What generative AI changes in legal support, where the confidentiality and accuracy traps are, and how to use it safely.",
   "sources": [
     {
@@ -112,7 +111,7 @@
   "exercises": [
     {
       "id": "ai-appropriate-use",
-      "title": "Fair use of AI, or a trip to the risk team?",
+      "title": "Which uses of AI are acceptable?",
       "spec": {
         "kind": "sort",
         "prompt": "Your firm has approved one AI tool for internal use and has an AI policy. Sort each proposed use using the principles in this guide.",
@@ -293,113 +292,111 @@
   ]
 }
 ---
-## Will AI replace legal assistants? The view from the desk
+## Will AI replace legal assistants?
 
-Every few months a new headline announces the end of legal support as we know it, and every few months the post room still needs someone to work out why the bundle index skips from tab 14 to tab 16. Will AI replace legal assistants? Nobody can forecast the future of an entire profession with certainty, and anyone quoting you precise percentages deserves a raised eyebrow. What we can do is look hard at the work itself: what generative AI does well, what it does badly, what regulators and the courts have said, and what all of that means for your Tuesday.
+Generative AI is changing some legal support tasks, particularly drafting, summarising and searching text, but the evidence so far points to a change in how the work is done rather than the disappearance of the role. Firms still need people who understand legal work, handle confidential material properly, check documents against their sources and know when a problem must go to a fee earner. Nobody can forecast the future of a whole profession with certainty, and precise percentages should be treated with caution. What can be assessed is the work itself: what the tools do well and badly, what regulators and the courts have said, and what that means for a legal assistant's day.
 
-Seen from the desk, the picture is less apocalyptic and a good deal more useful. AI is changing how certain tasks get done. The firm still needs people who understand legal work, can be trusted with confidential material, check things properly and know when to pick up the phone. If anything, demand for those people goes up.
-
-This piece is about you, the individual legal assistant. If you want the industry-wide crystal ball, read our take on [where legal support roles are heading](/insights/future-of-legal-support-roles). For the rest of the kit on your desktop, start with our guide to [the software legal assistants actually use](/insights/essential-software-for-legal-assistants).
+This guide is about the individual legal assistant. For the wider picture across the sector, read our assessment of [where legal support roles are heading](/insights/future-of-legal-support-roles). For the other systems on your desktop, start with our guide to [the software legal assistants use](/insights/essential-software-for-legal-assistants).
 
 > [!NOTE] Professional education, not legal or technical advice
-> Firms take very different approaches to AI, and those approaches are shifting quickly. Your firm's AI policy and your supervisor's instructions beat any general guidance, including ours.
+> Firms take very different approaches to AI, and those approaches are changing quickly. Your firm's AI policy and your supervisor's instructions take precedence over any general guidance, including ours.
 
-## Generative AI in two minutes
+## How does generative AI work?
 
-Generative AI tools run on large language models. You give them an instruction (a "prompt") and they produce text, sometimes images or audio too. They have been trained on enormous quantities of text and work by predicting which words are likely to come next. That is why they sound so polished. It is also why they go wrong: they produce what sounds right, which is a different thing from what is right. They will state false information with total composure, a habit usually called "hallucination", and that includes inventing sources that have never existed.
+Generative AI tools run on large language models. You give them an instruction (a "prompt") and they produce text, and sometimes images or audio. They have been trained on very large quantities of text and work by predicting which words are likely to come next. That is why their output reads fluently, and it is also why they make mistakes: they produce what sounds right, which is not the same as what is right. Anyone who has checked a trainee's confident first draft will recognise the problem. They can state false information confidently, which is usually called "hallucination", and that includes inventing sources that do not exist.
 
-Some tools in law firms are general-purpose chatbots. Others are built for legal work, or sit inside the firm's own systems with contractual and technical protections wrapped around them. For confidentiality purposes, that distinction is everything, as you will see shortly.
+Some tools used in law firms are general-purpose chatbots. Others are built for legal work, or run inside the firm's own systems with contractual and technical protections. For confidentiality, that distinction matters more than any other, as the section on risks explains.
 
-## The tasks AI is already changing
+## Which legal support tasks is AI changing?
 
-The work most affected is anything that involves producing or reshaping text where a human can check the result afterwards:
+The work most affected involves producing or reshaping text where a person can check the result afterwards.
 
 | Task | Where AI may help | What still needs a person |
 |---|---|---|
 | First drafts of routine correspondence | A starting draft in seconds | Accuracy, tone, the right facts from the file, fee earner sign-off |
-| Summaries of long documents | Pulls out key points, drafts a chronology | Checking every point against the source; spotting what actually matters |
-| Reformatting and tidying text | Turns scrappy notes into a structured list or table | Making sure nothing was dropped or quietly altered |
-| Searching large document sets | Finds relevant passages faster | Deciding relevance; confidentiality calls |
-| Transcription and dictation | Converts speech to text | Proofreading, above all names, figures and legal terms |
-| Getting your head round an unfamiliar concept | A quick orientation | Verifying against authoritative sources before you rely on it |
+| Summaries of long documents | Pulls out key points, drafts a chronology | Checking every point against the source and judging what matters |
+| Reformatting and tidying text | Turns rough notes into a structured list or table | Making sure nothing was dropped or altered |
+| Searching large document sets | Finds relevant passages faster | Deciding relevance and making confidentiality decisions |
+| Transcription and dictation | Converts speech to text | Proofreading, especially names, figures and legal terms |
+| Understanding an unfamiliar concept | A quick orientation | Verifying against authoritative sources before you rely on it |
 
-## What AI cannot do for you
+## What AI cannot do for a legal assistant
 
-Some parts of the job sit badly with current tools. Others have to stay with people for professional reasons, however clever the software gets:
+Some parts of the job do not suit current tools, and others must stay with people for professional reasons regardless of how capable the software becomes.
 
-- **Carrying the can.** Solicitors remain accountable for the work done on their matters, AI-assisted or not.
-- **Reading people.** Noticing that a client is distressed, vulnerable or leaving out half the story.
-- **Knowing the file.** What was said on yesterday's call, how the fee earner likes things done, and what is odd about this particular matter.
-- **Escalating.** Spotting that something has gone wrong and making sure the right person hears about it in time.
-- **Being trusted.** Being the person a client, colleague or supervisor can rely on at 6.40pm on a Friday.
-- **Advising.** Legal advice belongs to authorised professionals, whatever tools they use. A legal assistant should not give it, with AI or without.
+- **Accountability.** Solicitors remain accountable for the work done on their matters, whether or not AI was used.
+- **Reading people.** Noticing that a client is distressed or vulnerable, or is leaving out important information.
+- **Knowing the file.** What was said on yesterday's call, how the fee earner likes things done, and what is unusual about a particular matter.
+- **Escalating.** Recognising that something has gone wrong and making sure the right person hears about it in time.
+- **Reliability.** Being the person a client, colleague or supervisor can depend on at 6.40pm on a Friday.
+- **Advising.** Legal advice belongs to authorised professionals, whatever tools they use. A legal assistant should not give it, with or without AI.
 
-## The risks, and why law is less forgiving than most
+## What are the risks of using AI in a law firm?
 
 ### Confidentiality
 
-Solicitors must keep their clients' affairs confidential. Paste client information into a public AI tool and you may be handing it to a third party whose terms let it store, review or use that material, which can breach confidentiality and data protection obligations in one keystroke. The Law Society's guidance on generative AI and the judiciary's own AI guidance both urge caution about putting confidential or private information into public tools.
+Solicitors must keep their clients' affairs confidential. If you paste client information into a public AI tool, you may be giving it to a third party whose terms allow it to store, review or use that material, which can breach both confidentiality and data protection obligations. The Law Society's guidance on generative AI and the judiciary's AI guidance both urge caution about putting confidential or private information into public tools.
 
-> [!WARNING] The one rule to remember
-> Never put client names, matter details, documents or any confidential or personal information into an AI tool your firm has not approved for that purpose. If you don't know whether a tool is approved, assume it isn't, and ask.
+> [!WARNING] The rule to remember
+> Never put client names, matter details, documents or any confidential or personal information into an AI tool your firm has not approved for that purpose. If you do not know whether a tool is approved, assume it is not, and ask.
 
-### Accuracy and phantom sources
+### Accuracy and invented sources
 
-AI tools can produce plausible nonsense, including citations to cases or legislation that simply do not exist. In June 2025 the Divisional Court considered cases in which non-existent authorities had been put before the court, and it stressed that lawyers must check research against authoritative sources. The judiciary's guidance makes the same point: AI output may be inaccurate, incomplete or out of date. For you the rule is blunt. Whatever an AI tool produces is a draft. Check names, dates, figures, quotations and sources against the original, every single time.
+AI tools can produce plausible but false material, including citations to cases or legislation that do not exist. In June 2025 the Divisional Court considered cases in which non-existent authorities had been put before the court, and it stressed that lawyers must check research against authoritative sources. The judiciary's guidance makes the same point: AI output may be inaccurate, incomplete or out of date. For a legal assistant, anything an AI tool produces is a draft. Check names, dates, figures, quotations and sources against the original every time. The error that matters is rarely in the paragraph you read closely; it tends to sit in a date or a party name that looked too ordinary to check.
 
 ### Supervision and transparency
 
-Work produced with AI is still work the fee earner is responsible for. Tell your supervisor when an AI tool played a part in something you hand over, so they can review it with that in mind. Passing off unchecked machine text as your own careful work is the sort of thing that comes back to bite.
+Work produced with AI remains work the fee earner is responsible for. Tell your supervisor when an AI tool contributed to something you hand over, so they can review it accordingly. Presenting unchecked machine output as your own careful work exposes the fee earner, the client and you.
 
 ### Data protection
 
-When AI tools process personal data, UK data protection law applies in full, and the Information Commissioner's Office publishes guidance on AI and data protection. In practice the firm decides which tools may process personal data. Your job is to follow the policy, not to improvise one.
+When AI tools process personal data, UK data protection law applies in full, and the Information Commissioner's Office publishes guidance on AI and data protection. In practice the firm decides which tools may process personal data, and your role is to follow that policy rather than make your own.
 
 ### Bias and tone
 
-AI tools can reproduce biases buried in their training data, and they have a knack for striking the wrong note with clients: chummy, overconfident or tone-deaf. Read the output as sceptically as you would a first draft from someone in their first week.
+AI tools can reproduce biases in their training data, and they often strike the wrong tone with clients, sounding overfamiliar or overconfident. Read their output as critically as you would a first draft from a new colleague.
 
-## What the regulators and the courts have said
+## What have regulators and the courts said about AI?
 
 Several authoritative bodies in England and Wales have published on AI, and they are worth reading in the original:
 
-- **The Law Society** publishes "Generative AI: the essentials", which covers what generative AI is and the opportunities and risks it presents for legal practices.
-- **The Solicitors Regulation Authority** has published a Risk Outlook report on the use of AI in the legal market, looking at opportunities and risks for firms.
-- **The Courts and Tribunals Judiciary** publishes AI guidance for judicial office holders and their support staff, with the emphasis on confidentiality, accuracy and personal responsibility.
+- **The Law Society** publishes "Generative AI: the essentials", which explains what generative AI is and the opportunities and risks it presents for legal practices.
+- **The Solicitors Regulation Authority** has published a Risk Outlook report on the use of AI in the legal market, covering opportunities and risks for firms.
+- **The Courts and Tribunals Judiciary** publishes AI guidance for judicial office holders and their support staff, with emphasis on confidentiality, accuracy and personal responsibility.
 - **The Information Commissioner's Office** publishes guidance on AI and data protection.
 
-Read them side by side and the message barely varies: AI can help, but confidentiality, accuracy and human responsibility are off the negotiating table.
+Their message is consistent. AI can help, but it does not relax the duty of confidentiality, and a person remains responsible for checking anything it produces.
 
-## How to use AI at work without ending up in a judgment
+## How to use AI safely as a legal assistant
 
 ```process
 Check the policy | Find out which tools your firm has approved, for which purposes, and what must never go into them.
-Keep confidential information out | Unless a tool is approved for client data, feed it only non-confidential material, or nothing at all.
+Keep confidential information out | Unless a tool is approved for client data, give it only non-confidential material, or nothing at all.
 Treat output as a draft | Read it critically. Nothing goes to a client, the other side or a court unchecked.
 Verify against the source | Check every fact, figure, date, name and citation against the original document or an authoritative source.
-Be open | Tell the fee earner where AI played a part in work you hand over.
-Record and learn | Note what worked and what went wrong, and pass the useful lessons round the team.
+Be open | Tell the fee earner where AI contributed to work you hand over.
+Record and learn | Note what worked and what went wrong, and share useful lessons with the team.
 ```
 
 {{exercise:ai-appropriate-use}}
 
-## The skills that go up in value
+## Which skills become more valuable?
 
-If AI makes the first draft quicker, the value moves to everything either side of it: understanding the task, giving a clear instruction, and checking what comes back. Those happen to be the skills at the heart of good legal support:
+If AI makes the first draft quicker, more of the value lies in understanding the task, giving a clear instruction and checking what comes back. Those are central legal support skills:
 
-1. **Checking and proofreading.** Spotting the error hiding in fluent, confident prose. Our guide to [proofreading and formatting legal documents](/insights/legal-document-formatting-and-proofreading) sets out the method.
+1. **Checking and proofreading.** Finding the error in fluent, confident prose. Our guide to [proofreading and formatting legal documents](/insights/legal-document-formatting-and-proofreading) sets out a method.
 2. **Knowing the matter.** Context that no general tool has.
-3. **Professional judgement.** What to escalate, when, and to whom. See [how to develop sound professional judgement](/insights/developing-professional-judgement).
-4. **Confidentiality instincts.** Sensing risk before information leaves the building. Brush up on [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
-5. **Client care.** Warmth, reliability and plain English.
-6. **Picking up new tools.** Being comfortable with change, with sound habits underneath.
+3. **Professional judgement.** Deciding what to escalate, when and to whom. See [how to develop sound professional judgement](/insights/developing-professional-judgement).
+4. **Confidentiality instincts.** Recognising risk before information leaves the firm. Our guide to [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) covers the obligations.
+5. **Client care.** Reliability, courtesy and plain English.
+6. **Adopting new tools.** Being comfortable with change while keeping sound habits.
 
-AI has also handed fraudsters better tools: more convincing phishing emails, and imitated voices on the phone. Our guide to [cybersecurity for legal support staff](/insights/cybersecurity-for-legal-support-professionals) covers what to watch for and how to respond.
+AI has also given fraudsters better tools, including more convincing phishing emails and imitated voices on the phone. Our guide to [cybersecurity for legal support staff](/insights/cybersecurity-for-legal-support-professionals) covers what to watch for and how to respond.
 
-## So, will it take your job?
+## Is a legal assistant's job at risk from AI?
 
-The more accurate answer is that AI will take over some tasks, change many more, and raise the bar for everyone in legal support. The legal assistant who can use approved tools well, check rigorously, guard confidential information and exercise judgement looks like a sound bet. Steering clear of AI is no preparation, and neither is trusting it blindly. Build the practical skills and professional habits that make you safe to hand any tool to.
+The more accurate answer is that AI will take over some tasks, change many others and raise expectations of everyone in legal support. A legal assistant who uses approved tools well, checks rigorously, protects confidential information and exercises judgement remains valuable to a firm. Avoiding AI entirely is not a preparation for that, and nor is trusting it without checking.
 
-Staying current is part of your ongoing development, which is why it is worth understanding [what continuing professional development means for legal support staff](/insights/what-is-continuing-professional-development). The Academy's [curriculum](/curriculum) covers legal technology, data protection and professional conduct, and the [ALA Certified Legal Assistant qualification](/qualification), a private professional credential, assesses the judgement that safe use of technology depends on.
+Keeping up with these tools is part of your ongoing development, so it is worth understanding [what continuing professional development means for legal support staff](/insights/what-is-continuing-professional-development). The Academy's [curriculum](/curriculum) covers legal technology, data protection and professional conduct, and the [ALA Certified Legal Assistant qualification](/qualification), a private professional credential, assesses the judgement that safe use of technology depends on.
 
 {{cta:certification}}

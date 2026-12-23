@@ -9,7 +9,7 @@
   "estimatedMinutes": 35,
   "certification": false,
   "you": "Conveyancing assistant to Kwame Osei (Senior Conveyancing Executive), preparing completion figures and bills with Margaret Fenwick (Cashier).",
-  "briefing": "Chiamaka Okonjo is selling **31 Beaumont Avenue** (23881-001) and buying **9 Larkspur Way** (23881-002), both completing on **{{day:D+4}}**. Contracts were exchanged last week. Kwame wants the completion statements, the bills and the client's final figure ready by tomorrow so that Chiamaka can send her balance in good time. Firm policy is that a client's funds must be cleared the working day before completion.\n\nYour tasks: put every money item on the right statement (or neither), check the key figures, review the time recorded on both matters before the bills are produced, and deal with an unexpected request from Chiamaka about who will pay.\n\nYou are not signing anything off. Kwame approves the statements and bills, and Margaret controls client account. Accuracy is still yours: a wrong figure on a completion statement can delay a whole chain.",
+  "briefing": "Chiamaka Okonjo is selling **31 Beaumont Avenue** (23881-001) and buying **9 Larkspur Way** (23881-002), both completing on **{{day:D+4}}**. Contracts were exchanged last week. Kwame wants the completion statements, the bills and the client's final figure ready by tomorrow so that Chiamaka can send her balance in good time. Firm policy is that a client's funds must be cleared the working day before completion.\n\nYour tasks: put every money item on the right statement (or neither), check the key figures, review the time recorded on both matters before the bills are produced, and deal with an unexpected request from Chiamaka about who will pay.\n\nYou are not signing anything off. Kwame approves the statements and bills, and Margaret controls client account. Accuracy is still yours: a wrong figure on a completion statement can delay a whole chain.\n\nEach task is marked against its rubric. Placing the money items, checking the figures and reviewing the time entries carry equal weight; the question about the brother's money carries a little less.",
   "variables": {
     "agentName": ["Beaumont & Hale Estate Agents", "Northgate Homes", "Rowan Street Property"],
     "brotherName": ["Emeka", "Chidi", "Obinna"]
@@ -166,7 +166,7 @@
       "title": "Which statement does each item belong on?",
       "instructions": "Allocate each item in the schedule (doc-3) to the sale statement, the purchase statement, or neither (not handled through our client account). Use doc-6.",
       "weight": 3,
-      "categories": ["Sale completion statement", "Purchase completion statement", "Neither – not paid through our client account"],
+      "categories": ["Sale completion statement", "Purchase completion statement", "Neither (not paid through our client account)"],
       "items": [
         { "id": "i1", "text": "Harbourne Bank redemption (£142,380.55)", "category": "Sale completion statement", "why": "The existing mortgage on the property being sold is paid off from the sale proceeds." },
         { "id": "i2", "text": "Estate agent's commission (£4,536.00)", "category": "Sale completion statement", "why": "Paid from the sale proceeds on the client's signed authority (e3)." },
@@ -174,12 +174,12 @@
         { "id": "i4", "text": "Northfold mortgage advance (£160,000)", "category": "Purchase completion statement", "why": "The new lender's advance funds the purchase." },
         { "id": "i5", "text": "Stamp Duty Land Tax (£11,000)", "category": "Purchase completion statement", "why": "SDLT is the buyer's liability on the purchase." },
         { "id": "i6", "text": "HM Land Registry registration fee", "category": "Purchase completion statement", "why": "Paid on registering the purchase and new mortgage." },
-        { "id": "i7", "text": "Local, drainage and environmental search fees", "category": "Purchase completion statement", "why": "Purchase searches." },
+        { "id": "i7", "text": "Local, drainage and environmental search fees", "category": "Purchase completion statement", "why": "The searches were carried out for the purchase of 9 Larkspur Way, so the cost belongs on the purchase statement." },
         { "id": "i8", "text": "Bankruptcy search against the client", "category": "Purchase completion statement", "why": "A pre-completion search required by the lender on the purchase." },
         { "id": "i9", "text": "Deposit paid on the purchase at exchange (£42,000)", "category": "Purchase completion statement", "why": "Shown as a credit against the purchase price." },
-        { "id": "i10", "text": "Removal company invoice", "category": "Neither – not paid through our client account", "why": "Paid by the client direct to her supplier (doc-6 §4)." },
-        { "id": "i11", "text": "Buildings insurance premium for Larkspur Way", "category": "Neither – not paid through our client account", "why": "Arranged and paid by the client (doc-6 §4)." },
-        { "id": "i12", "text": "Photocopying and postage", "category": "Neither – not paid through our client account", "why": "Included in the fee under the client care letter (e1), so not charged separately." }
+        { "id": "i10", "text": "Removal company invoice", "category": "Neither (not paid through our client account)", "why": "Paid by the client direct to her supplier (doc-6 §4)." },
+        { "id": "i11", "text": "Buildings insurance premium for Larkspur Way", "category": "Neither (not paid through our client account)", "why": "Arranged and paid by the client (doc-6 §4)." },
+        { "id": "i12", "text": "Photocopying and postage", "category": "Neither (not paid through our client account)", "why": "Included in the fee under the client care letter (e1), so not charged separately." }
       ],
       "rubric": "One mark per correct item (12). Score = proportion correct.",
       "modelAnswer": "Sale: redemption, agent's commission, official copies. Purchase: advance, SDLT, HMLR fee, searches, bankruptcy search, deposit. Neither: removals, insurance, photocopying and postage."

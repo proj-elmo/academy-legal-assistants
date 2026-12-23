@@ -277,7 +277,9 @@ export function lintCopy(src: string, opts: LintOptions = {}): LintFinding[] {
     [/\bguarantee[sd]? (a |you a )?(job|employment|role|interview)/gi, "Do not promise employment outcomes."],
   ];
   const negated = (idx: number) => /\b(not|never|no|isn't|nor|without|neither|must not|don't|cannot|prohibit\w*|such as)\b[^.]{0,50}$/i.test(text.slice(Math.max(0, idx - 70), idx));
-  for (const [re, msg] of terms) { let m: RegExpExecArray | null; while ((m = re.exec(text))) { if (/accredited|regulated|paralegal|guarantee/i.test(m[0]) && negated(m.index)) continue; add("terminology", "error", m.index, m[0].length, msg); } }
+  for (const [re, msg] of terms) { let m: RegExpExecArray | null; while ((m = re.exec(text))) { if (/accredited|regulated|paralegal|guarantee/i.test(m[0]) && negated(m.index)) continue;
+      // "regulated qualification" as a defined term is fine; flag only when it is said of the Academy's own credential.
+      if (/accredited|regulated/i.test(m[0]) && !/\b(ALA|Academy|our|this (course|certification|programme|credential))\b[^.]{0,60}$/i.test(text.slice(Math.max(0, m.index - 80), m.index))) continue; add("terminology", "error", m.index, m[0].length, msg); } }
 
   // Duplicate headings within the document.
   { const seen = new Map<string, number>();
@@ -307,7 +309,7 @@ export function repeatedSentences(docs: { name: string; text: string }[], minDoc
   const map = new Map<string, Set<string>>();
   for (const d of docs) for (const { s } of sentences(d.text)) {
     const key = s.toLowerCase().replace(/\s+/g, " ").trim();
-    if (key.split(" ").length < 6 || /[{}<>=]/.test(key)) continue;
+    if (key.split(" ").length < 6 || /[{}<>=]/.test(key) || !/[a-z]{3}/.test(key)) continue;
     if (!map.has(key)) map.set(key, new Set());
     map.get(key)!.add(d.name);
   }

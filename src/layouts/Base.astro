@@ -17,7 +17,7 @@ interface Props {
   ogType?: string;
   ogImage?: string;
 }
-const { title, description = "The professional education, certification and verification body for legal assistants supporting solicitors in England and Wales.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage } = Astro.props;
+const { title, description = "Professional education and certification for legal assistants, legal secretaries and virtual assistants who support law firms in England and Wales. Study online for the ALA Certified Legal Assistant designation.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage } = Astro.props;
 const settings = await getSettings();
 const user = Astro.locals.user;
 const consent = Astro.locals.consent;
@@ -27,9 +27,9 @@ const canon = canonical ?? (site + (Astro.url.pathname.replace(/\/$/, "") || "/"
 const fullTitle = title.includes("Academy of Legal Assistants") ? title : `${title} · Academy of Legal Assistants`;
 const path = Astro.url.pathname;
 const nav = [
-  ["/qualification", "Qualification"],
+  ["/qualification", "Certification"],
   ["/curriculum", "Curriculum"],
-  ["/learning-experience", "How you learn"],
+  ["/learning-experience", "How you study"],
   ["/first-day", "Free lesson"],
   ["/directory", "Directory"],
   ["/membership", "Membership"],
@@ -89,7 +89,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
           ) : (
             <>
               <a class="btn btn-ghost btn-sm hide-sm" href="/login">Sign in</a>
-              <a class="btn btn-sm" href="/register">Start free</a>
+              <a class="btn btn-sm" href="/register">Create account</a>
             </>
           )}
           <button class="btn btn-outline btn-sm menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" data-menu>Menu</button>
@@ -105,16 +105,16 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
         <div class="footer-grid">
           <div>
             <a class="brand" href="/" style="color:#f3ecda"><Emblem size={44} light /><span class="brand-name" style="color:#f3ecda">Academy of Legal Assistants</span></a>
-            <p style="margin-top:1.2rem;max-width:36ch">Education, certification and verification for legal assistants who support solicitors in England and Wales.</p>
+            <p style="margin-top:1.2rem;max-width:36ch">Professional education and certification for legal assistants who support law firms in England and Wales.</p>
             <p class="small" style="color:#8f9a95;max-width:46ch">ALA certification is a private professional credential. It is not a regulated qualification and does not authorise anyone to carry out reserved legal activities or to give legal advice.</p>
           </div>
           <div>
-            <h4>Qualification</h4>
+            <h4>Certification</h4>
             <ul>
-              <li><a href="/qualification">Certified Legal Assistant</a></li>
+              <li><a href="/qualification">ALA certification</a></li>
               <li><a href="/curriculum">Curriculum</a></li>
-              <li><a href="/learning-experience">Learning experience</a></li>
-              <li><a href="/assessment">Assessment &amp; certification</a></li>
+              <li><a href="/learning-experience">How you study</a></li>
+              <li><a href="/assessment">Assessment and certification</a></li>
               <li><a href="/pricing">Pricing</a></li>
             </ul>
           </div>
@@ -122,7 +122,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
             <h4>Profession</h4>
             <ul>
               <li><a href="/directory">Find a legal assistant</a></li>
-              <li><a href="/membership">Active Verification</a></li>
+              <li><a href="/membership">Membership and CPD</a></li>
               <li><a href="/verify">Verify a certificate</a></li>
               <li><a href="/code-of-conduct">Code of conduct</a></li>
               <li><a href="/about">About the Academy</a></li>
@@ -144,7 +144,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
               <li><a href="/terms">Terms</a></li>
               <li><a href="/privacy">Privacy</a></li>
               <li><a href="/cookies">Cookies</a></li>
-              <li><a href="/refunds">Refunds &amp; cancellation</a></li>
+              <li><a href="/refunds">Refunds and cancellation</a></li>
             </ul>
           </div>
         </div>

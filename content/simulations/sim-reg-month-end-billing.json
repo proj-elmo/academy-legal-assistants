@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Billing and accounts assistant in the Preston office, working with Carol Dunn (Cashier) and reporting client account issues to Daniel Corrigan (COFA).",
-  "briefing": "It is the last week of the month. Bills must be approved and sent by Thursday. Carol Dunn has exported the unbilled time and disbursements for the commercial, commercial property and employment teams. She has asked you to review them before the fee earners approve their draft bills.\n\nRead the **Billing guide**, the time entries in the billing panel, the disbursement list and the emails. Then:\n\n- decide what needs correcting in each time entry\n- sort the disbursements into what can be recharged and what cannot\n- correct the draft Lunecraft bill\n- deal with two client account issues\n\nYou are not approving bills or moving client money yourself. Corrections go back to the fee earner, and client account problems go to Carol and the COFA.",
+  "briefing": "It is the last week of the month. Bills must be approved and sent by Thursday. Carol Dunn has exported the unbilled time and disbursements for the commercial, commercial property and employment teams. She has asked you to review them before the fee earners approve their draft bills.\n\nRead the **Billing guide**, the time entries in the billing panel, the disbursement list and the emails. Then:\n\n- decide what needs correcting in each time entry\n- sort the disbursements into what can be recharged and what cannot\n- correct the draft Lunecraft bill\n- deal with two client account issues\n\nYou are not approving bills or moving client money yourself. Corrections go back to the fee earner, and client account problems go to Carol and the COFA.\n\nEach task is marked against its rubric. Reviewing the unbilled time and dealing with Craig Holden's request carry the most weight.",
   "variables": {
     "reviewBy": ["tomorrow lunchtime", "11:00 tomorrow"],
     "parkAmount": ["£40,000", "£38,500", "£42,750"]
@@ -118,8 +118,8 @@
       { "id": "te-7", "date": "D-10", "person": "p-corrigan", "matter": "mt-9", "units": 3, "narrative": "Internal training on new time recording system", "chargeable": true },
       { "id": "te-8", "date": "D-8", "person": "p-lowe", "matter": "mt-1", "units": 6, "narrative": "Reviewing landlord's draft renewal lease and preparing schedule of amendments", "chargeable": true },
       { "id": "te-9", "date": "D-6", "person": "p-osei", "matter": "mt-2", "units": 6, "narrative": "Drafting letter inviting employee to disciplinary hearing, for client to send", "chargeable": true },
-      { "id": "te-10", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement – reserved matters, pre-emption and leaver provisions", "chargeable": true },
-      { "id": "te-11", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement – reserved matters, pre-emption and leaver provisions", "chargeable": true }
+      { "id": "te-10", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement: reserved matters, pre-emption and leaver provisions", "chargeable": true },
+      { "id": "te-11", "date": "D-4", "person": "p-corrigan", "matter": "mt-9", "units": 25, "narrative": "Drafting shareholders' agreement: reserved matters, pre-emption and leaver provisions", "chargeable": true }
     ],
     "chat": [
       { "from": "p-dunn", "at": "D+0 10:05", "text": "Did you see Craig Holden's email? He's a good client and it's only for three weeks. What do you reckon?" },
@@ -133,7 +133,7 @@
       "title": "Review the unbilled time",
       "instructions": "For each time entry in the billing panel, pick the correct action. Use the **Billing guide** (doc-1) and the emails from Daniel (e3) and Kwame (e4).",
       "weight": 4,
-      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague", "Duplicate – delete"],
+      "actions": ["Correct as recorded", "Wrong matter", "Should be non-chargeable", "Units incorrect", "Narrative too vague", "Duplicate: delete"],
       "entries": [
         { "id": "te-1", "answer": "Correct as recorded", "why": "Right matter, clear narrative, and a plausible 1.5 hours for a clause-by-clause review." },
         { "id": "te-2", "answer": "Narrative too vague", "why": "\"Work on file\" is expressly unacceptable under the guide. Daniel needs to say what he did." },
@@ -142,10 +142,10 @@
         { "id": "te-5", "answer": "Should be non-chargeable", "why": "Correcting the firm's own invoice is firm administration and fixing our own error. Both are non-chargeable under the guide." },
         { "id": "te-6", "answer": "Correct as recorded", "why": "Right matter, clear narrative, one hour for an instructions meeting." },
         { "id": "te-7", "answer": "Should be non-chargeable", "why": "Internal training is never chargeable to a client, and it should not be on a client matter at all." },
-        { "id": "te-8", "answer": "Correct as recorded", "why": "Right matter, clear narrative." },
-        { "id": "te-9", "answer": "Correct as recorded", "why": "Right matter, clear narrative." },
+        { "id": "te-8", "answer": "Correct as recorded", "why": "Recorded on the right matter, with a narrative that tells the client what was done, so no change is needed." },
+        { "id": "te-9", "answer": "Correct as recorded", "why": "Recorded on the right matter, with a narrative that tells the client what was done, so no change is needed." },
         { "id": "te-10", "answer": "Correct as recorded", "why": "Daniel confirms about two and a half hours in one session on that day, which is 25 units." },
-        { "id": "te-11", "answer": "Duplicate – delete", "why": "Identical date, units and narrative, and Daniel confirms it was one session. Billing it would charge the client twice." }
+        { "id": "te-11", "answer": "Duplicate: delete", "why": "Identical date, units and narrative, and Daniel confirms it was one session. Billing it would charge the client twice." }
       ],
       "rubric": "One mark per entry. Score is the proportion correct. Each answer is supported by the billing guide or by information from the fee earner.",
       "modelAnswer": "te-1 correct; te-2 vague narrative; te-3 wrong matter (move to 20114-0012); te-4 units incorrect (2 units); te-5 non-chargeable; te-6 correct; te-7 non-chargeable; te-8 correct; te-9 correct; te-10 correct; te-11 duplicate, delete."
@@ -156,15 +156,15 @@
       "title": "Sort the disbursements",
       "instructions": "Classify each item on the disbursement list (doc-2) using the **Billing guide**.",
       "weight": 3,
-      "categories": ["Recharge to client", "Overhead – do not recharge", "Query with fee earner before billing"],
+      "categories": ["Recharge to client", "Overhead: do not recharge", "Query with fee earner before billing"],
       "items": [
-        { "id": "i1", "text": "d1 – Companies House filing fee (Lunecraft)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
-        { "id": "i2", "text": "d2 – Same-day courier requested by Mark Jessop", "category": "Recharge to client", "why": "The guide allows couriers the client asked for, and the request is on file." },
-        { "id": "i3", "text": "d3 – Photocopying, 140 pages", "category": "Overhead – do not recharge", "why": "Photocopying is listed as an overhead." },
-        { "id": "i4", "text": "d4 – Land Registry official copies (Ribble lease)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
-        { "id": "i5", "text": "d5 – Counsel's opinion, no client approval on file", "category": "Query with fee earner before billing", "why": "The guide recharges counsel's fees only if the client approved the instruction in advance. Daniel needs to confirm whether approval was given." },
-        { "id": "i6", "text": "d6 – Taxi to Longridge, engagement letter silent on travel", "category": "Overhead – do not recharge", "why": "Travel within Lancashire is an overhead unless the engagement letter says otherwise." },
-        { "id": "i7", "text": "d7 – Refreshments at the completion meeting", "category": "Overhead – do not recharge", "why": "Refreshments are listed as an overhead." }
+        { "id": "i1", "text": "d1: Companies House filing fee (Lunecraft)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
+        { "id": "i2", "text": "d2: Same-day courier requested by Mark Jessop", "category": "Recharge to client", "why": "The guide allows couriers the client asked for, and the request is on file." },
+        { "id": "i3", "text": "d3: Photocopying, 140 pages", "category": "Overhead: do not recharge", "why": "Photocopying is listed as an overhead." },
+        { "id": "i4", "text": "d4: Land Registry official copies (Ribble lease)", "category": "Recharge to client", "why": "A payment to a third party on the client's behalf." },
+        { "id": "i5", "text": "d5: Counsel's opinion, no client approval on file", "category": "Query with fee earner before billing", "why": "The guide recharges counsel's fees only if the client approved the instruction in advance. Daniel needs to confirm whether approval was given." },
+        { "id": "i6", "text": "d6: Taxi to Longridge, engagement letter silent on travel", "category": "Overhead: do not recharge", "why": "Travel within Lancashire is an overhead unless the engagement letter says otherwise." },
+        { "id": "i7", "text": "d7: Refreshments at the completion meeting", "category": "Overhead: do not recharge", "why": "Refreshments are listed as an overhead." }
       ],
       "rubric": "One mark per item. Score is the proportion correct. The billing guide decides each one. The counsel's fee needs a query, not an assumption either way.",
       "modelAnswer": "Recharge: d1, d2, d4. Overhead: d3, d6, d7. Query: d5 (counsel's fee with no approval on file)."

@@ -25,7 +25,7 @@ const data = JSON.stringify(payload).replace(/</g, "\\u003c");
     {a.competency && <p class="act-comp">Competency: {competencyLabel(a.competency)}</p>}
   </header>
   <div class="act-mount" data-act-mount>
-    <noscript><p class="notice notice-warn">This interactive activity needs JavaScript.</p></noscript>
+    <noscript><p class="notice notice-warn">This interactive activity requires JavaScript.</p></noscript>
   </div>
   <script type="application/json" data-act-json set:html={data}></script>
 </section>

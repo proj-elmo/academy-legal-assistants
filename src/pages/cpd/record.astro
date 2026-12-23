@@ -33,8 +33,8 @@ const minutes = rows.reduce((a, r) => a + r.minutes, 0);
       <dl class="row" style="gap:2rem;flex-wrap:wrap;margin:0">
         <div><dt class="en-label">Units passed</dt><dd style="margin:0">{new Set(rows.map((r) => r.unit)).size} different ({rows.length} passes)</dd></div>
         <div><dt class="en-label">Recorded time</dt><dd style="margin:0">About {Math.round(minutes / 6) / 10} hours</dd></div>
-        <div><dt class="en-label">Current period</dt><dd style="margin:0">{st.periodStart ? `${fmtShort(st.periodStart)} – ${fmtShort(st.periodEnd)} · ${st.cpdCompletedThisPeriod} of ${st.cpdRequired} units` : "—"}</dd></div>
-        <div><dt class="en-label">Status</dt><dd style="margin:0">{st.activeVerified ? `Active ALA Certified until ${fmtDate(st.verificationValidUntil)}` : st.certificate ? "ALA Certified — certification not currently active" : "Not certified"}</dd></div>
+        <div><dt class="en-label">Certification year</dt><dd style="margin:0">{st.periodStart ? `${fmtShort(st.periodStart)} to ${fmtShort(st.periodEnd)} · ${st.cpdCompletedThisPeriod} of ${st.cpdRequired} units` : "None"}</dd></div>
+        <div><dt class="en-label">Status</dt><dd style="margin:0">{st.activeVerified ? `Active ALA Certified until ${fmtDate(st.verificationValidUntil)}` : st.certificate ? "ALA Certified (not currently Active ALA Certified)" : "Not certified"}</dd></div>
       </dl>
     </section>
 
@@ -63,7 +63,7 @@ const minutes = rows.reduce((a, r) => a + r.minutes, 0);
 
     {periods.length > 0 && (
       <section class="panel en-section" aria-labelledby="per-h">
-        <h2 class="h4" id="per-h" style="margin-top:0">Certification periods</h2>
+        <h2 class="h4" id="per-h" style="margin-top:0">Certification years</h2>
         <div class="table-wrap">
           <table class="table">
             <thead><tr><th scope="col">From</th><th scope="col">To</th><th scope="col">Started by</th><th scope="col">Outcome</th><th scope="col" class="num">CPD units</th></tr></thead>
@@ -73,7 +73,7 @@ const minutes = rows.reduce((a, r) => a + r.minutes, 0);
       </section>
     )}
 
-    <p class="cpd-note">This record lists CPD units completed on the Academy of Legal Assistants platform. The Academy's CPD programme is an internal professional development standard; it is not accredited by any regulator or other professional body.</p>
+    <p class="cpd-note">This record lists CPD units completed on the Academy of Legal Assistants platform. The Academy's CPD programme is an internal professional development standard. It is not accredited by any regulator or other professional body.</p>
   </div>
 </App>
 <script>

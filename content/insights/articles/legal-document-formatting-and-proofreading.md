@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-document-formatting-and-proofreading",
-  "title": "Legal proofreading and document formatting: a method that actually catches errors",
-  "dek": "Why legal documents come unstuck on small details, how house style makes mistakes easier to spot, and a multi-pass legal proofreading method that finds what a quick read glides past. With a proofreading exercise to try.",
+  "title": "How to proofread and format legal documents",
+  "dek": "Legal documents usually go wrong on small details. How house style makes errors easier to see, and a legal proofreading method in separate passes that finds what a single read misses, with an exercise to try.",
   "format": "practical-guide",
   "category": "practical-skills",
   "tags": [
@@ -51,12 +51,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Legal documents come unstuck on details: names, dates, figures, defined terms and cross-references.",
-    "House style is a control system. Consistent numbering, definitions and layout make errors stand out.",
-    "Proofread in separate passes for sense, consistency and presentation, and check against the source rather than your memory.",
-    "Run comparisons and clean metadata before anything leaves the firm, and never let a draft go out as final."
+    "Start every document from the current template or precedent in the firm's system, then search it for names left over from the precedent.",
+    "Check each name, date and figure against the source document, one item at a time, rather than reading for sense.",
+    "Run a comparison against the last agreed draft before anything is signed, and pass unexplained differences to the fee earner.",
+    "Keep a personal checklist of the errors you make most often and use it on every final check."
   ],
-  "seoTitle": "Legal proofreading and formatting: a method that works",
+  "seoTitle": "How to proofread and format legal documents",
   "seoDescription": "A legal proofreading method for legal assistants: format to house style, then proofread in passes to catch errors in names, dates, figures and cross-references.",
   "sources": [
     {
@@ -250,17 +250,17 @@
   ]
 }
 ---
-## Why legal proofreading is a different sport
+## Why does legal proofreading need its own method?
 
-In most writing a typo is a blush. In a legal document it can change what the document means or does, which is why legal proofreading is its own discipline and not a quick skim before lunch. A notice with the wrong date may be invalid. A contract that names a party three slightly different ways invites an argument about who is actually bound. A cross-reference that pointed to the right clause until the fourth round of redrafting can leave an obligation floating in mid-air. And a superseded draft sent out as final can commit a client to terms nobody agreed.
+In a legal document, a small error can change what the document means or does, so legal proofreading needs a more systematic method than an ordinary read-through. A notice with the wrong date may be invalid. A contract that names a party in three slightly different ways invites an argument about who is bound. A cross-reference that was correct until the fourth round of redrafting can leave an obligation pointing at the wrong clause. A superseded draft sent out as final can commit a client to terms nobody agreed.
 
-Legal assistants are often the last pair of eyes before a document is signed, sent or filed. This guide covers how to format documents so errors have nowhere to hide, and a proofreading method that catches what a quick read misses. It belongs to our wider guide to [the six core practical skills](/insights/essential-practical-skills-for-legal-assistants).
+Legal assistants are often the last person to check a document before it is signed, sent or filed. This guide explains how to format documents so that errors are easier to see, and a proofreading method that catches what a single read misses. It forms part of our wider guide to [the six core practical skills](/insights/essential-practical-skills-for-legal-assistants).
 
-## House style is a control system
+## Why does house style matter?
 
-Most firms have a house style: rules for fonts, numbering, headings, defined terms, dates, figures and layout. Newcomers tend to file it under pedantry. Its real job is control. When every document is built the same way, anything inconsistent sticks out, and anyone in the firm can pick up a document and find their way around it. Large organisations publish style guides for exactly this reason, and the government's own style guide is a familiar public example.
+Most firms have a house style: rules for fonts, numbering, headings, defined terms, dates, figures and layout. It can look like a matter of preference, but its main purpose is control. When every document is built the same way, inconsistencies stand out, and anyone in the firm can find their way around a document. Large organisations publish style guides for the same reason, and the government's own style guide is a familiar public example.
 
-What legal house style typically covers:
+Legal house style typically covers:
 
 | Element | What consistency looks like | Common slip |
 |---|---|---|
@@ -270,18 +270,18 @@ What legal house style typically covers:
 | Dates | One format throughout (for example, 29 January 2027) | Mixed formats, which are ambiguous in international work |
 | Figures | Consistent, sometimes with words and figures for key sums | Figures and words that don't match |
 | Headers and footers | Document reference, version, page X of Y | A "DRAFT" footer on the signed version, or none on a draft |
-| Styles | Built-in heading and body styles from the template | Manual formatting that wrecks the table of contents |
+| Styles | Built-in heading and body styles from the template | Manual formatting that breaks the table of contents |
 
 > [!TIP] Turn on formatting marks
-> Showing paragraph marks and hidden formatting exposes manual numbering, stray spaces and rogue styles that are invisible on the page.
+> Showing paragraph marks and hidden formatting exposes manual numbering, stray spaces and incorrect styles that are invisible on the page.
 
-## Start from the right template or precedent
+## Which template or precedent should you start from?
 
-Firms keep templates (blank house-style documents) and precedents (approved model documents for common transactions). Always start from the current version in the firm's system. Never start from an old document on a previous matter, however close it looks: that is precisely how another client's name, figures and terms end up in the wrong deal. When you do adapt a precedent, search the finished document for the old names and details before it goes anywhere near a send button.
+Firms keep templates (blank house-style documents) and precedents (approved model documents for common transactions). Always start from the current version in the firm's system. Do not start from an old document on a previous matter, however similar it looks, because that is how another client's name, figures and terms end up in the wrong transaction. When you adapt a precedent, search the finished document for the old names and details before it is sent.
 
 ## A multi-pass legal proofreading method
 
-Here is the uncomfortable truth: your brain reads for meaning and quietly fixes errors as it goes. One read for sense will glide straight over a wrong year or a transposed figure, because the sentence still makes perfect sense. Professional proofreading splits the job into passes, each hunting one kind of problem.
+When you read for meaning, you tend to correct errors without noticing them. A single read for sense can miss a wrong year or a transposed figure, because the sentence still makes sense. Professional proofreading divides the work into separate passes, each looking for one kind of problem.
 
 ```process
 Pass 1: Sense and completeness | Read the whole document for meaning. Does it say what the instructions require? Is anything missing, duplicated or in the wrong place?
@@ -291,48 +291,48 @@ Pass 4: Presentation | Headings, spacing, fonts, page breaks, headers and footer
 Pass 5: Final check | Correct version, correct status (draft or final), metadata cleaned, enclosures or attachments correct.
 ```
 
-A two-line email will not need all five. A contract, a witness statement or a court document will.
+A two-line email does not need all five passes. A contract, a witness statement or a court document does.
 
 ### Techniques that help
 
 - **Check against the source, not your memory.** Have the instruction, order or previous document open beside the draft.
-- **Read figures and dates digit by digit.** Transposition (385 turning into 358) is the most common figure error.
-- **Change the format.** Print it, or look at it at a different zoom or as a PDF. A change of scenery breaks familiarity.
+- **Read figures and dates digit by digit.** Transposition (385 becoming 358) is the most common error in figures.
+- **Change the format.** Print the document, or view it at a different zoom or as a PDF, so that it looks less familiar.
 - **Read aloud, or use a read-aloud tool,** for the sense pass on anything important.
-- **Use search.** Search for each defined term, each party name and any leftover names from a precedent.
-- **Take a break** between drafting and proofreading, even ten minutes. Nobody proofreads their own work well straight after writing it.
+- **Use search.** Search for each defined term, each party name and any names left over from a precedent.
+- **Take a break** between drafting and proofreading, even for ten minutes. Nobody proofreads their own work well straight after writing it.
 
-## The error types to hunt for
+## Which errors should you look for?
 
-Most errors belong to a small number of families. Know them and you know where to look.
+Most errors fall into a small number of types:
 
 1. **Names:** parties, people, companies and properties spelled or styled inconsistently.
-2. **Dates:** the wrong year (a January speciality), the wrong day of the week, dates that don't exist (31 November).
-3. **Figures:** transposed digits, figures and words that disagree, totals that don't add up.
+2. **Dates:** the wrong year (common in January), the wrong day of the week, dates that do not exist (31 November).
+3. **Figures:** transposed digits, figures and words that disagree, totals that do not add up.
 4. **Defined terms:** used before they are defined, defined twice, or used inconsistently.
 5. **Cross-references:** pointing at the wrong clause, or at a clause that has since been deleted.
 6. **Conventions:** salutation and sign-off mismatched, the wrong enclosure count, the wrong signatory.
-7. **Version errors:** a draft sent as final, tracked changes left in, comments on show.
+7. **Version errors:** a draft sent as final, tracked changes left in, comments still visible.
 
 {{exercise:proof-completion-letter}}
 
-## Track changes, comparisons and metadata
+## How do track changes, comparisons and metadata work?
 
-Legal documents go through round after round of negotiation. Three tools keep that process safe.
+Legal documents often go through several rounds of negotiation. Three tools help keep that process safe.
 
-**Track changes** shows each edit in a draft so the other side or the fee earner can see what has moved. Make sure tracking is switched on when it should be, and that every change has been accepted or rejected (by the fee earner, not by you on your own initiative) before a document is finalised.
+**Track changes** shows each edit in a draft so that the other side or the fee earner can see what has changed. Make sure tracking is switched on when it should be, and that every change has been accepted or rejected (by the fee earner, not by you on your own initiative) before a document is finalised.
 
-**Document comparison** (a "redline" or "blackline" in most firms) sets two versions side by side and shows every difference, including the edits somebody made with tracking switched off. Running a comparison between the last agreed draft and the document about to be signed is one of the most valuable checks a legal assistant can make.
+**Document comparison** (a "redline" or "blackline" in most firms) compares two versions and shows every difference, including edits made with tracking switched off. Running a comparison between the last agreed draft and the document about to be signed is one of the most valuable checks a legal assistant can make.
 
-**Metadata** is the information hiding inside a file: author names, comments, earlier text, tracked changes, file paths. Documents leaving the firm should go through the firm's metadata-cleaning process, because a stray internal comment sent to the other side can reveal confidential advice.
+**Metadata** is the information stored inside a file: author names, comments, earlier text, tracked changes, file paths. Documents leaving the firm should go through the firm's metadata-cleaning process, because an internal comment sent to the other side can reveal confidential advice.
 
 Version control inside the firm's system is covered in our guide to [how law firms manage documents](/insights/document-management-in-law-firms).
 
 ## Pagination and bundles
 
-Court and tribunal documents often have to be paginated and assembled into bundles. Courts publish guidance on electronic bundles, covering indexing, pagination that matches the PDF page numbers, and hyperlinked indexes. If bundles land on your desk, follow the specific rules and directions for the court and the case; the fee earner will confirm which apply. Our [introduction to litigation support](/insights/introduction-to-litigation-support) explains where bundles fit into proceedings.
+Court and tribunal documents often have to be paginated and assembled into bundles. Courts publish guidance on electronic bundles, covering indexing, pagination that matches the PDF page numbers and hyperlinked indexes. If you prepare bundles, follow the specific rules and directions for the court and the case; the fee earner will confirm which apply. Our [introduction to litigation support](/insights/introduction-to-litigation-support) explains where bundles fit into proceedings.
 
-## The final check before a document leaves
+## What is the final check before a document leaves the firm?
 
 ```document
 Final document check: illustrative checklist
@@ -349,7 +349,7 @@ Metadata cleaned for external sending [8]
 ---
 1: Version errors are among the most serious. Never work from a copy saved to your desktop.
 2: Any difference you can't explain goes to the fee earner before anything is signed.
-3: Resolving changes is a legal decision. Your job is to make sure none are left hanging.
+3: Resolving changes is a legal decision. Your job is to make sure none are left unresolved.
 4: Automatic numbering only helps if the fields have actually been updated.
 5: A signed document still marked "DRAFT" may cast doubt on its status.
 6: The consistency pass, run one last time on the final version.
@@ -357,8 +357,8 @@ Metadata cleaned for external sending [8]
 8: Stops hidden comments and earlier text reaching the other side.
 ```
 
-## Building the skill
+## How do you improve your proofreading?
 
-Keep a personal checklist built from your own error patterns, because most of us make the same handful of mistakes again and again. Ask the fee earner to show you their corrections, and pay attention to what they always catch. Learn your word processor's numbering, styles, fields and comparison features properly; our guide to [the software legal assistants use every day](/insights/essential-software-for-legal-assistants) shows where they fit. To practise checking a letter under realistic conditions, try the Academy's [free first-day lesson](/first-day). Document preparation is covered in depth in the [curriculum](/curriculum).
+Keep a personal checklist based on your own error patterns, because most people repeat the same few mistakes. Ask the fee earner to show you their corrections, and note what they consistently find. Learn your word processor's numbering, styles, fields and comparison features properly; our guide to [the software legal assistants use every day](/insights/essential-software-for-legal-assistants) shows where they fit. To practise checking a letter under realistic conditions, try the Academy's [free first-day lesson](/first-day). Document preparation is covered in depth in the [curriculum](/curriculum).
 
-Good formatting and proofreading hold up every other piece of written work, [letters and emails](/insights/legal-correspondence-and-professional-communication) above all.
+The same formatting and proofreading methods apply to all written work, particularly [letters and emails](/insights/legal-correspondence-and-professional-communication).

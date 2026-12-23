@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "reviewedOn": "2026-12-16",
   "title": "Your First Day at a Law Firm",
-  "summary": "Spend a working day as a new legal assistant at a fictional firm: find your way around, triage a live inbox, check a letter before it goes out, handle a difficult phone call and finish with a knowledge check and a personal competency report.",
+  "summary": "Work through a day as a new legal assistant at a fictional firm. You find your way around the office, triage a shared inbox, check a client letter before it is sent, handle a phone call from a client's relative and answer a short knowledge check, then receive a competency report.",
   "estimatedMinutes": 12,
   "note": "Wrenfield Marsh LLP, its people, clients and matters are fictional. Any resemblance to a real firm or person is coincidental.",
   "firm": {
@@ -109,8 +109,8 @@
       "clock": "08:45",
       "title": "Your first day",
       "story": [
-        "It is Monday morning in Bristol. You are about to start your first day as a legal assistant at Wrenfield Marsh LLP.",
-        "Over the next twelve minutes or so you will do the work a new legal assistant really does: find your way around the firm, triage a live inbox, check a client letter before it goes out, handle a difficult phone call and finish with a short knowledge check. Every answer is marked as you go, and at the end you receive a personal competency report."
+        "It is Monday morning in Bristol, and you are starting work as a legal assistant at Wrenfield Marsh LLP, a fictional firm.",
+        "In this lesson you find your way around the firm, triage a shared inbox, check a client letter before it is sent, handle a difficult phone call and answer a short knowledge check. Each answer is marked as you go. At the end you receive a competency report that shows how your answers map to the Academy's competency framework, with the modules recommended for further study."
       ]
     },
     {
@@ -119,7 +119,7 @@
       "title": "Find your way around",
       "story": [
         "Bea on reception hands you a visitor pass and points you towards practice support. Joanna Pell, your manager, suggests a quick walk round first.",
-        "Select each area of the floor plan to meet the people there and learn what they do. Knowing who does what is the first skill of any legal assistant: it is how you get the right answer quickly, and how problems reach the right person."
+        "Select each area of the floor plan to meet the people there and learn what they do. Knowing who does what lets you get answers quickly and send problems to the right person."
       ]
     },
     {
@@ -136,7 +136,7 @@
       "title": "Check a letter before it goes",
       "story": [
         "Laura Fenn stops by your desk. “Could you check this before it goes to Mrs Adeyemi at noon? I drafted it in a hurry this morning.”",
-        "Checking documents against the file is one of the most valuable things a legal assistant does. Small errors in names, dates, figures and recipients cause real harm."
+        "Checking a document against the file before it is sent is routine work for a legal assistant. An error in a name, date, figure or recipient can cause a client real harm."
       ]
     },
     {
@@ -379,7 +379,7 @@
             "compliance": 0.5,
             "support": 0.5
           },
-          "explain": "Tell IT straight away so they can lock and wipe the device, then let your manager and the risk team know: a lost device holding client information may be a data incident that has to be assessed quickly."
+          "explain": "Tell IT straight away so they can lock and wipe the device, then tell your manager and the risk team. A lost device holding client information may be a data incident, and it has to be assessed quickly."
         }
       ]
     },
@@ -387,7 +387,7 @@
       "title": "Triage the inbox",
       "weight": 20,
       "xp": 60,
-      "intro": "Six messages are waiting. For each one, decide what to do. You will see straight away whether it is the right call.",
+      "intro": "Six messages are waiting. Decide what to do with each one. Each decision is marked as soon as you make it.",
       "actions": [
         {
           "id": "now",
@@ -401,17 +401,17 @@
         },
         {
           "id": "report",
-          "label": "Report it — do not act on it",
+          "label": "Report it and do not act on it",
           "hint": "Possible fraud or data incident"
         },
         {
           "id": "later",
           "label": "Add to today's task list",
-          "hint": "Needed, not urgent"
+          "hint": "Needed today, not urgent"
         },
         {
           "id": "file",
-          "label": "File it — no action needed",
+          "label": "File it with no action",
           "hint": "For information only"
         }
       ],
@@ -423,7 +423,7 @@
           "fromAddress": "keydates@wrenfieldmarsh.example",
           "time": "07:00",
           "flag": "urgent",
-          "subject": "KEY DATE TODAY: Defence due 4pm — Mensah v Larkfield Developments Ltd",
+          "subject": "KEY DATE TODAY: Defence due 4pm (Mensah v Larkfield Developments Ltd)",
           "body": [
             "Automated reminder.",
             "Matter: 30418-0002 Mensah v Larkfield Developments Ltd",
@@ -435,7 +435,7 @@
             "alert": 1,
             "now": 0.25
           },
-          "explain": "A court deadline that is not marked as done needs the fee earner's attention now, not at lunchtime. Priya decides what is filed and how; your job is to make sure she knows today, and to confirm she has seen it."
+          "explain": "A court deadline that is not marked as done needs the fee earner's attention now, not at lunchtime. Priya decides what is filed and how. Your job is to make sure she knows today, and to confirm that she has seen it."
         },
         {
           "id": "e2",
@@ -480,7 +480,7 @@
           "from": "Kerrigan & Doyle LLP",
           "fromAddress": "paralegal@kerrigan-doyle.example",
           "time": "08:55",
-          "subject": "CONFIDENTIAL: medical report — J. Whitlow",
+          "subject": "CONFIDENTIAL: medical report, J. Whitlow",
           "body": [
             "Please find attached the medical report on our client Mr J. Whitlow, as discussed.",
             "Attachment: Whitlow_medical_report_FINAL.pdf (2.1 MB)",
@@ -490,7 +490,7 @@
             "report": 1,
             "alert": 0.5
           },
-          "explain": "This report is about someone who is not our client and was clearly meant for another firm. Do not open the attachment or forward it. Report it under the firm's data incident procedure. The risk team will tell the sender and arrange for it to be deleted. Telling a fee earner is a reasonable instinct, but the procedure is what protects everyone."
+          "explain": "This report concerns someone who is not the firm's client, and it was clearly meant for another firm. Do not open the attachment or forward it. Report it under the firm's data incident procedure, and the risk team will tell the sender and arrange for it to be deleted. Telling a fee earner is a reasonable instinct, but the procedure is what protects the firm and the person concerned."
         },
         {
           "id": "e5",
@@ -525,7 +525,7 @@
             "file": 1,
             "later": 0.25
           },
-          "explain": "For information only. File it, and do not let it take up space in your head or on your task list."
+          "explain": "This is for information only. File it. It needs no place on your task list."
         }
       ]
     },
@@ -533,7 +533,7 @@
       "title": "Check a letter before it goes",
       "weight": 20,
       "xp": 60,
-      "intro": "Laura has drafted an update to her client and wants a second pair of eyes before it is sent at noon. Compare it with the matter summary, then select every passage that contains an error. Select a passage again to clear it.",
+      "intro": "Laura has drafted an update to her client and wants it checked before it is sent at noon. Compare the letter with the matter summary, then select every passage that contains an error.",
       "matterSheet": [
         [
           "Client",
@@ -545,7 +545,7 @@
         ],
         [
           "Client email",
-          "r.adeyemi.home@inbox.example — do not use work email (client's instruction)"
+          "r.adeyemi.home@inbox.example (client's instruction: do not use her work email)"
         ],
         [
           "Fee earner",
@@ -665,7 +665,7 @@
           "segment": "s1",
           "competency": "conduct",
           "label": "Wrong email address",
-          "explain": "This is the client's work address, which she has asked us not to use. Sending her financial and personal details there could breach her confidentiality. Use r.adeyemi.home@inbox.example."
+          "explain": "This is the client's work address, which she has asked the firm not to use. Sending her financial and personal details there could breach her confidentiality. The correct address is r.adeyemi.home@inbox.example."
         },
         {
           "segment": "s4",
@@ -727,7 +727,7 @@
               "text": "\"I'm sorry to hear she's unwell. I'm not able to discuss anyone's affairs, or confirm whether someone is a client, without their authority. I can take your details and pass a message to the right person today.\"",
               "score": 2,
               "next": "c2",
-              "feedback": "Calm, kind and firm. You have not confirmed that Mrs Ellison is a client, you have not disclosed anything and you have offered a practical next step."
+              "feedback": "This is the right response. You have neither confirmed that Mrs Ellison is a client nor disclosed anything about her, and you have offered the caller a practical next step."
             },
             {
               "id": "c",
@@ -758,7 +758,7 @@
               "text": "Stop. \"I'm sorry, I shouldn't have opened that. I can't share anything about any client. I'll make sure the right person gets your message today.\"",
               "score": 1,
               "next": "c3",
-              "feedback": "A good recovery. Stopping and correcting course is exactly right. Mention the slip to your supervisor so it can be checked."
+              "feedback": "Stopping and correcting course is the right recovery. Tell your supervisor about the slip so that it can be checked."
             }
           ]
         },
@@ -819,7 +819,7 @@
               "text": "Nothing. You did not disclose anything, so there is nothing to report.",
               "score": 0,
               "next": "end",
-              "feedback": "A client who may be seriously ill, a relative asking about her will: the fee earner must know. Recording calls is part of good file management."
+              "feedback": "The fee earner needs to know that a client may be seriously ill and that a relative is asking about her will. Recording calls on the file is part of good file management."
             }
           ]
         }
@@ -829,7 +829,7 @@
       "title": "End-of-day check-in",
       "weight": 25,
       "xp": 60,
-      "intro": "Before you head home, Joanna runs through a few questions. Some have more than one right answer, so read each one carefully.",
+      "intro": "Before you head home, Joanna runs through six questions. Some have more than one correct answer.",
       "items": [
         {
           "id": "q1",
@@ -966,7 +966,7 @@
           "id": "q5",
           "competency": "terminology",
           "format": "order",
-          "prompt": "Put these stages of a typical residential purchase in order, first to last. Use the Move up and Move down buttons.",
+          "prompt": "Put these stages of a typical residential purchase in order, first to last.",
           "items": [
             {
               "id": "p3",

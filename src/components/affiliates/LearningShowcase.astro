@@ -46,7 +46,7 @@ const steps = LESSON.scenes.filter((x) => !["intro", "results"].includes(x.id));
       <div class="af-quiz">
         <p class="af-quiz-q">{q.prompt}</p>
         <ul>{(q.options ?? []).slice(0, 4).map((o) => <li><i></i>{o.text}</li>)}</ul>
-        <div class="af-fb"><span class="af-fb-i">✓</span><span><strong>Marked straight away.</strong> Every answer comes with an explanation of the reasoning and the XP earned.</span></div>
+        <div class="af-fb"><span class="af-fb-i">✓</span><span><strong>Marked immediately.</strong> Each answer comes with an explanation of the reasoning.</span></div>
       </div>
     </div>
     <figcaption><strong>Immediate feedback.</strong> Answers are marked as you go, with the reasoning explained.</figcaption>
@@ -59,7 +59,7 @@ const steps = LESSON.scenes.filter((x) => !["intro", "results"].includes(x.id));
         <div class="af-radar" set:html={radar} />
       </div>
     </div>
-    <figcaption><strong>Competency assessment.</strong> A personal report across seven competencies, with the modules to study next. Sample values shown.</figcaption>
+    <figcaption><strong>Competency report.</strong> A personal report across seven competencies, with the modules to study next. Sample values shown.</figcaption>
   </figure>
 
   <figure class="af-show-d">

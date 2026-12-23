@@ -110,7 +110,7 @@ export function renderQuestion(q: EQ, uid: string): Rendered {
   const feedback = (m: Marked) => {
     mark(m);
     const fb = el("div", { class: `en-feedback ${m.correct ? "ok" : "bad"}`, role: "status", tabindex: "-1" });
-    let html = `<h3>${m.correct ? "Correct" : "Not quite"}</h3>`;
+    let html = `<h3>${m.correct ? "Correct" : "Incorrect"}</h3>`;
     if (!m.correct && m.answerText.length) {
       html += m.answerText.length > 1 || q.format === "order"
         ? `<p><strong>${q.format === "order" ? "Correct order" : "Correct answer"}:</strong></p><${q.format === "order" ? "ol" : "ul"}>${m.answerText.map((a) => `<li>${esc(a)}</li>`).join("")}</${q.format === "order" ? "ol" : "ul"}>`
@@ -128,7 +128,7 @@ export function renderQuestion(q: EQ, uid: string): Rendered {
 export async function post<T = any>(url: string, body: unknown): Promise<T> {
   const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body), credentials: "same-origin" });
   const j: any = await r.json().catch(() => ({ ok: false, error: "Unexpected response" }));
-  if (!r.ok || j.ok === false) throw new Error(j.error || "Something went wrong. Please try again.");
+  if (!r.ok || j.ok === false) throw new Error(j.error || "Your answer could not be checked. Try again.");
   return j as T;
 }
 
@@ -137,7 +137,7 @@ export function announceAchievements(list: { title: string; description: string 
   if (!list?.length) return;
   const a = list[0];
   const t = el("div", { class: "en-toast", role: "status" });
-  t.innerHTML = `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#F6EDD3" stroke="#9A7A2E" stroke-width="2"/><path d="M32 20l3.5 7.5 8 1-6 5.5 1.6 8L32 38l-7.1 4 1.6-8-6-5.5 8-1z" fill="none" stroke="#14261F" stroke-width="2" stroke-linejoin="round"/></svg><div><strong>Achievement unlocked: ${esc(a.title)}</strong><span>${esc(a.description)}${list.length > 1 ? ` (+${list.length - 1} more)` : ""}</span></div>`;
+  t.innerHTML = `<svg width="44" height="44" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="#F6EDD3" stroke="#9A7A2E" stroke-width="2"/><path d="M32 20l3.5 7.5 8 1-6 5.5 1.6 8L32 38l-7.1 4 1.6-8-6-5.5 8-1z" fill="none" stroke="#14261F" stroke-width="2" stroke-linejoin="round"/></svg><div><strong>Professional achievement: ${esc(a.title)}</strong><span>${esc(a.description)}${list.length > 1 ? ` (and ${list.length - 1} more)` : ""}</span></div>`;
   document.body.append(t);
   setTimeout(() => t.remove(), 6500);
 }

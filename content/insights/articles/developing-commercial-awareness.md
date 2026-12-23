@@ -1,8 +1,8 @@
 ---
 {
   "slug": "developing-commercial-awareness",
-  "title": "Commercial awareness for legal support staff: the business of law, from the support desk",
-  "dek": "Forget the training contract interview. For legal assistants and support staff, commercial awareness means knowing how the firm makes its money, what clients really value, and how your everyday work moves both.",
+  "title": "What does commercial awareness mean for legal support staff?",
+  "dek": "Commercial awareness for legal support staff means knowing how the firm earns its income, what clients value, and how everyday work affects both. This guide explains each and how to build the skill.",
   "format": "explainer",
   "category": "professional-development",
   "tags": [
@@ -59,13 +59,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "For support staff, commercial awareness means understanding how the firm earns its income, what clients value and how your work affects both.",
-    "Accurate time recording, prompt billing paperwork and tidy matter administration all hit the firm's finances directly.",
-    "Clients value responsiveness, clarity and reliability at least as much as the legal outcome.",
-    "It grows from curiosity about your own firm and its clients first; the business pages come second.",
-    "Supervisors notice it, and it helps when you are going for progression."
+    "Record your time on the same day and send disbursement paperwork to accounts promptly, because both affect what the firm can bill and when.",
+    "When a client asks for work outside the agreed scope, tell the solicitor before starting so the scope and fee can be confirmed.",
+    "Ask your supervisor how your team charges and what a good month looks like, and look up business clients on Companies House.",
+    "Add one commercial goal to your development plan, such as preparing three draft bills that need no correction by a set date."
   ],
-  "seoTitle": "Commercial awareness for legal support staff",
+  "seoTitle": "What does commercial awareness mean for legal support staff?",
   "seoDescription": "Commercial awareness for legal assistants and support staff: how law firms make money, what clients value, and practical ways to build the skill at your desk.",
   "sources": [
     {
@@ -88,7 +87,7 @@
   "exercises": [
     {
       "id": "dca-commercial-effect",
-      "title": "Where's the money?",
+      "title": "Which actions have a direct commercial effect?",
       "spec": {
         "kind": "multi",
         "prompt": "Which three of these everyday actions have the most direct commercial effect for the firm?",
@@ -121,10 +120,10 @@
         ],
         "feedback": {
           "a": "Yes: on time-based matters, unrecorded time is often work that can never be billed.",
-          "b": "Lovely, no doubt, but no commercial effect worth mentioning.",
+          "b": "It may look better, but it has no commercial effect worth mentioning.",
           "c": "Yes: slow billing of disbursements leaves the firm's money tied up.",
           "d": "Yes: responsiveness is a large part of what clients value, and why they come back.",
-          "e": "Tidy is good. It is not a commercial lever."
+          "e": "Tidiness is good practice, but it does not affect the firm's income."
         },
         "explanation": "Support staff affect income through accurate time recording and billing administration, and affect client value through responsiveness and clarity."
       }
@@ -227,15 +226,15 @@
   ]
 }
 ---
-## Commercial awareness for legal support staff: what it actually means
+## What does commercial awareness mean for legal support staff?
 
-Mention "commercial awareness" in most law firms and people picture a nervous applicant reciting the FTSE 100 at a training contract interview. Commercial awareness for legal support staff is a far more practical animal: **knowing how your firm earns its money, what its clients value, and how the things you do every day affect both.**
+Commercial awareness for legal support staff means **knowing how your firm earns its income, what its clients value, and how your everyday work affects both.** It is more practical than the version tested at training contract interviews, where applicants are expected to discuss markets and deals.
 
-Once you have it, you work differently. You understand why the time sheet matters, why a prompt reply to a client beats a flawless one a week later, and why a small inefficiency repeated across a few hundred matters turns into real money. Supervisors notice, and it helps you up the ladder. In continuing professional development terms (our guide to [what CPD is](/insights/what-is-continuing-professional-development) explains the framework) it is a skill worth planning for on purpose.
+It changes how you work. You understand why accurate time recording matters, why a prompt reply to a client is often worth more than a perfect one a week later, and why a small inefficiency repeated across a few hundred matters becomes a significant cost. Supervisors notice this, and it supports applications for progression. In continuing professional development terms (our guide to [what CPD is](/insights/what-is-continuing-professional-development) explains the framework), it is a skill worth planning for deliberately.
 
-## How law firms make their money
+## How do law firms make money?
 
-A law firm is a business, whatever the partners' framed certificates suggest. Most of its income comes from charging clients for legal work, and how it charges dictates what matters commercially.
+A law firm is a business. Most of its income comes from charging clients for legal work, and the way it charges determines what matters commercially.
 
 | Charging approach | How it works | What matters commercially |
 | --- | --- | --- |
@@ -243,86 +242,86 @@ A law firm is a business, whatever the partners' framed certificates suggest. Mo
 | Fixed fees | An agreed price for defined work, common in conveyancing and some private client work | Efficiency and keeping to the agreed scope |
 | Other arrangements | Some matters use arrangements such as conditional fees, subject to strict rules | Careful records and compliance with the arrangement's terms |
 
-On top of fees, firms pay **disbursements** on clients' behalf (court fees, search fees, counsel's fees and so on) and then recover them. Work done but not yet billed usually goes by the name **work in progress**, and the gap between doing the work and getting paid for it is often called **lock-up**. A firm can be rushed off its feet and still have uncomfortably high lock-up, with a great deal of money stuck somewhere between the time sheet and the bank.
+Firms also pay **disbursements** on clients' behalf (court fees, search fees, counsel's fees and so on) and then recover them. Work done but not yet billed is usually called **work in progress**, and the delay between doing the work and being paid for it is often called **lock-up**. A firm can be very busy and still have high lock-up, with a large amount of money held up between the time record and the bank. Finance teams tend to notice this long before fee earners do, which is why requests to finalise bills often arrive at month end.
 
-Ownership and organisation shape priorities too. Our guide to [how law firms are structured](/insights/understanding-the-structure-of-a-law-firm) walks through partnerships, LLPs and the rest.
+Ownership and organisation also shape a firm's priorities. Our guide to [how law firms are structured](/insights/understanding-the-structure-of-a-law-firm) explains partnerships, LLPs and other structures.
 
-## What clients actually value
+## What do clients value?
 
-Clients come back, and send their friends, for reasons that have surprisingly little to do with the finer points of the law. In practice they tend to value:
+Clients return, and recommend a firm to others, for reasons that often have little to do with points of law. In practice they tend to value:
 
-- **Responsiveness:** replies when promised, and updates before they have to chase.
+- **Responsiveness:** replies when promised, and updates before they need to chase.
 - **Clarity:** plain explanations of what is happening and what happens next.
-- **Reliability:** documents right first time, deadlines met, no nasty surprises.
-- **Being treated as a person:** courtesy and patience, above all when the matter is stressful.
+- **Reliability:** documents correct first time, deadlines met and no unexpected problems.
+- **Courtesy:** patience and consideration, especially when the matter is stressful.
 - **Predictable cost:** knowing what they will pay and why.
 
-Legal support staff have a hand in nearly all of these. You are often the one answering the phone, sending the update and getting the document out of the door on time.
+Legal support staff contribute to nearly all of these, because they often answer the phone, send the update and get the document out on time.
 
-## The commercial levers in your hands
+## How everyday support work affects the firm's finances
 
 ```process
-Record time accurately and promptly | On time-based work, time that never makes it onto the system is often time that cannot be billed. Record it the same day.
-Keep billing paperwork moving | Get disbursement details and billing information to accounts promptly, so money isn't left tied up.
-Get documents right first time | Rework costs time, and on a fixed fee it comes straight out of the firm's pocket.
+Record time accurately and promptly | On time-based work, time that is never recorded often cannot be billed. Record it the same day.
+Keep billing paperwork moving | Send disbursement details and billing information to accounts promptly, so the firm's money is not held up.
+Get documents right first time | Rework costs time, and on a fixed fee the firm absorbs that cost.
 Respond to clients quickly and clearly | Agree updates with the solicitor and send them when you said you would.
-Spot scope creep | If a client asks for work outside what was agreed, tell the solicitor so it can be discussed and priced.
-Suggest improvements | A checklist or template that saves ten minutes a matter adds up fast across a team.
+Recognise scope creep | If a client asks for work outside what was agreed, tell the solicitor so it can be discussed and priced.
+Suggest improvements | A checklist or template that saves ten minutes on each matter makes a real difference across a team.
 ```
 
 {{exercise:dca-commercial-effect}}
 
 ## How to develop commercial awareness
 
-Start with curiosity about your own patch. The wider market can wait.
+Start with your own firm and clients. The wider market can come later.
 
-### Learn your own firm
+### Learn about your firm
 
 - Which practice areas does it have, and who are its typical clients?
 - How does your team charge for its work?
 - What does a good month look like for your team?
 - Who are the firm's competitors, locally or in its sector?
 
-Ask your supervisor. Most are delighted to explain, and simply asking marks you out from the people who never do.
+Ask your supervisor. Most are glad to explain, and asking shows an interest that many colleagues never express. Partners in particular rarely get asked how their team makes money, and many enjoy the question.
 
-### Learn your clients
+### Learn about your clients
 
-If your team acts for businesses, look up a client's public information. Companies House gives free online access to public information about registered companies, such as filed accounts and officers, which tells you a fair amount about who you are dealing with and what keeps them up at night. For individual clients, think about what the matter means to them: a house move, a family upheaval, a dispute that threatens their livelihood.
+If your team acts for businesses, look up a client's public information. Companies House gives free online access to public information about registered companies, such as filed accounts and officers, which tells you a good deal about the client and its concerns. For individual clients, consider what the matter means to them: a house move, a family breakdown, or a dispute that threatens their income.
 
 ### Follow your sector
 
-Read the business and legal press that covers your practice area. Watch for changes that touch your clients: new regulation, market conditions, technology. Then ask yourself what each one might mean for the work landing on your team's desks.
+Read the business and legal press that covers your practice area. Look for changes that affect your clients, such as new regulation, market conditions or technology, and consider what each might mean for your team's work.
 
 ### Make it part of your plan
 
-Put a commercial goal in your [professional development plan](/insights/building-a-professional-development-plan), for example: "By June, understand how our team's matters are priced and billed, and prepare three draft bills that need no correction." Log what you learn in your competency record.
+Put a commercial goal in your [professional development plan](/insights/building-a-professional-development-plan), for example: "By June, understand how our team's matters are priced and billed, and prepare three draft bills that need no correction." Record what you learn in your competency record.
 
 > [!EXAMPLE] A commercially aware response
-> A client asks a legal assistant to "also have a quick look at" a lease for a second property while the firm is handling their first. Instead of cracking on, the assistant tells the solicitor, who confirms the scope and fee with the client before any work starts. The client knows where they stand, the firm gets paid for the work, and nobody opens a bill and has a funny turn.
+> A client asks a legal assistant to "also have a quick look at" a lease for a second property while the firm is handling their first. Instead of starting the work, the assistant tells the solicitor, who confirms the scope and fee with the client before any work begins. The client knows the cost in advance, the firm is paid for the work, and nobody receives an unexpected bill.
 
-## Where commerce stops and professional standards take over
+## Where commercial interests give way to professional standards
 
-Commercial awareness never trumps professional duties. The firm's appetite for efficiency or income cannot come before a client's best interests, confidentiality or honesty; the SRA Principles require solicitors and firms to act in each client's best interests and with integrity. Happily, the two rarely pull in opposite directions. An accurate time record is commercially important and a matter of honesty at once: time is recorded as it was actually spent, never padded. Prompt billing helps the firm and tells clients where they stand on cost. Flagging scope creep protects the client from an unexpected bill as much as it protects the firm's income.
+Commercial awareness never overrides professional duties. The firm's interest in efficiency or income cannot come before a client's best interests, confidentiality or honesty; the SRA Principles require solicitors and firms to act in each client's best interests and with integrity. In practice the two rarely conflict. An accurate time record is both commercially important and a matter of honesty, because time is recorded as it was actually spent and never inflated. Prompt billing helps the firm and tells clients where they stand on cost. Raising scope creep protects the client from an unexpected bill as much as it protects the firm's income.
 
-If commercial pressure ever nudges you towards something that feels unfair to a client, such as recording time that wasn't spent or sitting on a refund, raise it with your supervisor. Our guide to [professional standards in legal administration](/insights/professional-standards-in-legal-administration) sets out the duties involved.
+If commercial pressure ever pushes you towards something that seems unfair to a client, such as recording time that was not spent or delaying a refund, raise it with your supervisor. Our guide to [professional standards in legal administration](/insights/professional-standards-in-legal-administration) sets out the duties involved.
 
 ## Frequently asked questions
 
 ```qa
 Q: Is commercial awareness only relevant in corporate firms?
-A: No. Every firm, from a high street practice to a large commercial outfit, has to earn income, manage costs and keep its clients. The details differ, but the principles apply everywhere, legal aid and in-house teams included.
+A: No. Every firm, from a high street practice to a large commercial firm, has to earn income, manage costs and keep its clients. The details differ, but the principles apply everywhere, including legal aid practices and in-house teams.
 Q: Do I need to read the financial press every day?
-A: It helps if your clients are businesses, but knowing your own firm and its clients comes first. Ten minutes a week on news relevant to your practice area is a habit you will actually keep.
+A: It helps if your clients are businesses, but knowing your own firm and its clients comes first. Ten minutes a week on news relevant to your practice area is a habit most people can keep.
 Q: Will talking about money make me seem mercenary?
-A: Not if you frame it around clients. Understanding cost, efficiency and value is part of serving clients well, and supervisors appreciate people who get it.
+A: Not if you relate it to clients. Understanding cost, efficiency and value is part of serving clients well, and supervisors appreciate colleagues who understand it.
 Q: How do I learn how my team bills?
-A: Ask your supervisor or the accounts team to walk you through a recent bill, including how the time and disbursements were recorded. A single walkthrough is often the moment it all clicks.
+A: Ask your supervisor or the accounts team to take you through a recent bill, including how the time and disbursements were recorded. One walkthrough usually makes the process clear.
 ```
 
-## Showing it off (subtly)
+## How to demonstrate commercial awareness
 
-At appraisals and interviews, commercial awareness shows up as specific examples: a process you made quicker, a billing delay you headed off, a client relationship you helped keep sweet. It also counts when you are angling for a senior, paralegal or operations role; our guide to [legal assistant career progression](/insights/legal-assistant-career-progression) maps out those routes.
+At appraisals and interviews, commercial awareness is shown through specific examples: a process you made quicker, a billing delay you prevented, or a client relationship you helped maintain. It also matters when you apply for a senior, paralegal or operations role; our guide to [legal assistant career progression](/insights/legal-assistant-career-progression) describes those routes.
 
-The Academy's [curriculum](/curriculum) covers legal billing and financial administration, and corporate and commercial work, and ALA Certified Legal Assistants can keep developing through the CPD library in [ALA Membership](/membership).
+The Academy's [curriculum](/curriculum) covers legal billing and financial administration, and corporate and commercial work, and ALA Certified Legal Assistants can continue developing through the CPD library in [ALA Membership](/membership).
 
 This article is professional education, not legal or financial advice. It describes practice in England and Wales.

@@ -342,7 +342,7 @@ function init(boot: Boot, desk: HTMLElement) {
       return true;
     } catch {
       dirty = { ...batch, ...dirty };
-      saveEl.textContent = "Not saved — retrying"; saveEl.classList.add("is-bad");
+      saveEl.textContent = "Not saved. Retrying…"; saveEl.classList.add("is-bad");
       saveTimer = window.setTimeout(() => save(), 5000);
       return false;
     }
@@ -391,7 +391,7 @@ function init(boot: Boot, desk: HTMLElement) {
       b.type = "button"; b.className = "linklike";
       b.textContent = `Task ${r.i + 1}: ${r.title}`;
       b.addEventListener("click", () => { confirmDlg.close(); desk.classList.add("show-tasks"); goTask(r.i); });
-      li.append(b, document.createTextNode(r.st === "part" ? " — partly answered" : " — not answered"));
+      li.append(b, document.createTextNode(r.st === "part" ? " (partly answered)" : " (not answered)"));
       ul.appendChild(li);
     });
     confirmDlg.showModal();
@@ -411,7 +411,7 @@ function init(boot: Boot, desk: HTMLElement) {
       await new Promise((res) => setTimeout(res, 1200 * (k + 1)));
     }
     submitting = false;
-    saveEl.textContent = "Could not submit — try again";
+    saveEl.textContent = "Not submitted. Try again.";
     saveEl.classList.add("is-bad");
   });
 

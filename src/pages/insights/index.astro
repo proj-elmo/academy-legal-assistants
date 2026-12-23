@@ -70,7 +70,7 @@ if (!libraryMode && !empty) {
 
 const canonical = filtered ? `${site}/insights` : state.page > 1 ? `${site}/insights?page=${state.page}` : `${site}/insights`;
 const robots = filtered ? "noindex,follow" : undefined;
-const title = libraryMode ? (filtered ? "Search the ALA Insights library" : `ALA Insights library, page ${state.page}`) : "ALA Insights — perspectives and practical knowledge for legal support professionals";
+const title = libraryMode ? (filtered ? "Search the ALA Insights library" : `ALA Insights library, page ${state.page}`) : "ALA Insights: guides and analysis for legal support professionals";
 const description = "ALA Insights from the Academy of Legal Assistants: career guides, practical legal skills, legal technology, professional development and analysis for legal assistants in England and Wales.";
 const jsonld = libraryMode ? undefined : {
   "@context": "https://schema.org",
@@ -138,7 +138,7 @@ const mag = layout === "magazine";
       <div class="wrap ins-split">
         {latest.length > 0 && (
           <div class="ins-latest">
-            <div class="ins-sec-head"><h2 id="latest-h">Latest</h2><a class="ins-more" href="/insights?sort=newest#library"><span class="arrow">All articles</span></a></div>
+            <div class="ins-sec-head"><h2 id="latest-h">Latest articles</h2><a class="ins-more" href="/insights?sort=newest#library"><span class="arrow">All articles</span></a></div>
             <ol class="ins-latest-list">
               {latest.map((c) => (
                 <li>
@@ -151,7 +151,6 @@ const mag = layout === "magazine";
         )}
         {picks.length > 0 && (
           <aside class="ins-picks" aria-labelledby="picks-h">
-            <p class="ins-sec-kicker">Selected by the editors</p>
             <h2 id="picks-h">Editor's picks</h2>
             <ol>{picks.map((c, i) => <li><span class="ins-pick-n" aria-hidden="true">{i + 1}</span><Story card={c} size="text" level={3} dek={false} /></li>)}</ol>
           </aside>
@@ -164,13 +163,12 @@ const mag = layout === "magazine";
     <section class="ins-showcase" aria-labelledby="show-h">
       <div class="wrap ins-show-grid">
         <div class="ins-show-intro">
-          <p class="ins-sec-kicker">Interactive learning</p>
-          <h2 id="show-h">Don't just read about the work. Try it.</h2>
-          <p>Some Insights articles include short exercises drawn from the Academy's way of teaching: a judgement call, a document to check, a process to put in order. Your answer is marked as soon as you submit it, with an explanation.</p>
+          <h2 id="show-h">Interactive exercises</h2>
+          <p>Some Insights articles include short exercises in the format the Academy uses in its lessons, such as a judgement call, a document to check or a process to put in order. Your answer is marked when you submit it, with an explanation.</p>
           {interactive.length > 0 && (
             <ul class="ins-show-list">{interactive.slice(0, 4).map((c) => <li><a href={c.url}>{c.title}</a>{c.readingMinutes && <span> · {c.readingMinutes} min</span>}</li>)}</ul>
           )}
-          <p class="ins-show-next">Want the full experience? <a href="/first-day">Your First Day at a Law Firm</a> is a free, 12-minute interactive lesson set in a fictional firm — no sign-up needed.</p>
+          <p class="ins-show-next"><a href="/first-day">Your First Day at a Law Firm</a> is a free 12-minute interactive lesson set in a fictional firm. You do not need an account to take it.</p>
           <a class="btn btn-gold" href="/first-day"><span class="arrow">Try the free lesson</span></a>
         </div>
         {showcase && (
@@ -205,7 +203,7 @@ const mag = layout === "magazine";
   {!libraryMode && research.length > 0 && (
     <section class="ins-research" aria-labelledby="res-h">
       <div class="wrap">
-        <div class="ins-sec-head"><div><p class="ins-sec-kicker">Original research</p><h2 id="res-h">Research and reports</h2></div><a class="ins-more" href="/insights?format=research#library"><span class="arrow">All research</span></a></div>
+        <div class="ins-sec-head"><h2 id="res-h">Research and reports</h2><a class="ins-more" href="/insights?format=research#library"><span class="arrow">All research</span></a></div>
         <div class={`ins-research-list${research.length === 1 ? " is-single" : ""}`}>{research.map((c) => <Story card={c} size="md" level={3} />)}</div>
       </div>
     </section>

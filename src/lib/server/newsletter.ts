@@ -156,7 +156,7 @@ export async function generateDigest(actorId: string) {
     "SELECT id, title FROM ins_articles WHERE status IN ('published','update-required') AND format != 'briefing' AND published_at >= ? ORDER BY published_at DESC LIMIT 12", since);
   const date = new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/London", day: "numeric", month: "long", year: "numeric" }).format(new Date());
   const id = await createCampaign({
-    subject: `ALA Briefing — ${date}`,
+    subject: `ALA Briefing, ${date}`,
     preheader: arts.length ? `${arts.length} new article${arts.length === 1 ? "" : "s"} from ALA Insights.` : "News from ALA Insights.",
     intro_md: "",
     article_ids: arts.map((a) => a.id),
@@ -172,7 +172,7 @@ export async function campaignToWebDraft(c: CampaignRow, actorId: string) {
   const body = [
     c.intro_md?.trim() || "",
     arts.length ? "## In this edition" : "",
-    ...arts.map((a) => `- [${a.title.replace(/[[\]]/g, "")}](${articleUrl(a.slug)})${a.dek ? ` — ${a.dek}` : ""}`),
+    ...arts.map((a) => `- [${a.title.replace(/[[\]]/g, "")}](${articleUrl(a.slug)})${a.dek ? `: ${a.dek}` : ""}`),
   ].filter(Boolean).join("\n\n");
   const saved = await saveArticle(null, { title: c.subject.length >= 5 ? c.subject : `ALA Briefing ${c.subject}`, dek: c.preheader ?? null, body_md: body, format: "briefing", status: "draft", revision_note: `Web edition of campaign ${c.id}` }, actorId);
   await run("UPDATE newsletter_campaigns SET web_article_id = ?, updated_at = ? WHERE id = ?", saved.id, Date.now(), c.id);

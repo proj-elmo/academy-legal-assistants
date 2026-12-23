@@ -81,7 +81,7 @@ if (host && dataEl) {
       <p class="en-label">Session complete</p>
       <div class="row" style="align-items:baseline;gap:1rem"><span class="score">${done}</span><span class="muted">cards reviewed</span>${xp ? `<span class="en-xp">+${xp} XP</span>` : ""}</div>
       <ul class="en-list" style="margin-top:1rem">${labels.map((l, g) => `<li><span class="t">${l}</span><span class="s">${tally[g]}</span></li>`).join("")}</ul>
-      <p class="small muted" style="margin-top:1rem">${xp ? `Daily flashcard practice complete (+${xp} XP).` : reviewed >= sessionMin ? "Today's flashcard XP is already banked — reviews still improve your schedule." : `Review ${sessionMin - reviewed} more card${sessionMin - reviewed === 1 ? "" : "s"} today to earn the daily flashcard XP (${xpSession}).`} Cards marked “Again” return tomorrow.</p>
+      <p class="small muted" style="margin-top:1rem">${xp ? `Daily flashcard review complete: ${xp} XP.` : reviewed >= sessionMin ? "You have already earned today's flashcard XP. Further reviews still adjust your schedule." : `Review ${sessionMin - reviewed} more card${sessionMin - reviewed === 1 ? "" : "s"} today to earn the daily flashcard XP (${xpSession}).`} Cards marked “Again” return tomorrow.</p>
       <div class="btn-row" style="margin-top:1.2rem"><a class="btn" href="/flashcards">Back to decks</a><a class="btn btn-outline" href="/revision">Start a revision session</a></div>
     </section>`;
     stage.querySelector<HTMLElement>(".en-summary")?.focus();

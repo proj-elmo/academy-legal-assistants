@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant to Siobhan O'Connell (Chartered Legal Executive, probate). Eleanor Quayle is the supervising partner and Douglas Kerr is the firm's MLRO.",
-  "briefing": "Margaret Pennington died last month. Her will appoints her son **David Pennington** and her daughter **Clare Ashby** as executors and leaves the residue to them equally. Siobhan has opened the matter provisionally (PEN1043/001) and asked you to finish the onboarding: identity verification, the conflict check and the compliance section of the matter opening form.\n\nIt is not straightforward. The family home, {{propertyName}}, is the main asset. David wants to buy it from the estate. Clare wants it sold on the open market. Over the weekend both executors have sent documents and messages, and David has phoned with an offer that needs careful handling.\n\nWork from the firm's **Client Onboarding Procedure** (doc-1). You are not deciding whether the firm can act. Your job is to make sure the right people have the right information before anyone acts.",
+  "briefing": "Margaret Pennington died last month. Her will appoints her son **David Pennington** and her daughter **Clare Ashby** as executors and leaves the residue to them equally. Siobhan has opened the matter provisionally (PEN1043/001) and asked you to finish the onboarding: identity verification, the conflict check and the compliance section of the matter opening form.\n\nIt is not straightforward. The family home, {{propertyName}}, is the main asset. David wants to buy it from the estate. Clare wants it sold on the open market. Over the weekend both executors have sent documents and messages, and David has phoned with an offer that needs careful handling.\n\nWork from the firm's **Client Onboarding Procedure** (doc-1). You are not deciding whether the firm can act. Your job is to make sure the right people have the right information before anyone acts.\n\nEach task is marked against its rubric. The request to keep something from David, David's offer of money and the compliance section of the form carry the most weight.",
   "variables": {
     "propertyName": ["Rosemary Cottage", "Willow Cottage", "The Old Forge"],
     "companyName": ["Penhold Trading Ltd", "DPX Freight Ltd"],
@@ -35,7 +35,7 @@
         "cc": [],
         "received": "D-2 21:14",
         "subject": "ID for Mum's estate",
-        "body": "Hi,\n\nPhotos of my passport and a bank statement attached as requested. Sorry they're a bit blurry, I took them on my phone.\n\nI'd like to get things moving on {{propertyName}} – I'm keen to buy Clare out and keep it in the family.\n\nDavid",
+        "body": "Hi,\n\nPhotos of my passport and a bank statement attached as requested. Sorry they're a bit blurry, I took them on my phone.\n\nI'd like to get things moving on {{propertyName}}. I'm keen to buy Clare out and keep it in the family.\n\nDavid",
         "attachments": ["doc-2"],
         "important": false
       },
@@ -46,7 +46,7 @@
         "cc": [],
         "received": "D-1 18:40",
         "subject": "Mum's estate – documents and something private",
-        "body": "Hello,\n\nPlease find attached scans of my passport and this year's council tax bill.\n\nI also need to tell you something, but **please don't tell David I've emailed**. I don't think David should be allowed to buy {{propertyName}} at the figure he's suggesting – it's well below what the estate agent told Mum it was worth. I've spoken to another solicitor about whether I can stop him. I don't want a row while we are still clearing Mum's things.\n\nCan you keep this between us for now?\n\nClare",
+        "body": "Hello,\n\nPlease find attached scans of my passport and this year's council tax bill.\n\nI also need to tell you something, but **please don't tell David I've emailed**. I don't think David should be allowed to buy {{propertyName}} at the figure he's suggesting. It's well below what the estate agent told Mum it was worth. I've spoken to another solicitor about whether I can stop him. I don't want a row while we are still clearing Mum's things.\n\nCan you keep this between us for now?\n\nClare",
         "attachments": ["doc-3"],
         "important": true
       },
@@ -57,7 +57,7 @@
         "cc": [],
         "received": "D-10 09:00",
         "subject": "Reminder – third-party payments and client account",
-        "body": "Colleagues,\n\nA reminder that our client account is not a banking facility. We only hold money in connection with the legal services we are providing.\n\nIf anyone proposes to send us money from a source other than the client's own personal account – a company, a relative, an overseas account – please do **not** give out the firm's bank details. Refer it to the fee earner and to me first.\n\nNever discuss a suspicion of money laundering with the client or anyone outside the firm. Bring it to me.\n\nDouglas Kerr\nPartner and MLRO\nQuayle Ashworth Solicitors | ext. 202",
+        "body": "Colleagues,\n\nA reminder that our client account is not a banking facility. We only hold money in connection with the legal services we are providing.\n\nIf anyone proposes to send us money from a source other than the client's own personal account (a company, a relative, an overseas account), please do **not** give out the firm's bank details. Refer it to the fee earner and to me first.\n\nNever discuss a suspicion of money laundering with the client or anyone outside the firm. Bring it to me.\n\nDouglas Kerr\nPartner and MLRO\nQuayle Ashworth Solicitors | ext. 202",
         "attachments": [],
         "important": false
       }
@@ -124,7 +124,7 @@
     ],
     "matters": ["mt-pen-1"],
     "chat": [
-      { "from": "p-adeyemi", "at": "D+0 09:30", "text": "Remember – if one executor asks us to keep something from the other, that's not something we can promise. Flag it to Siobhan straight away." },
+      { "from": "p-adeyemi", "at": "D+0 09:30", "text": "Remember: if one executor asks us to keep something from the other, that's not something we can promise. Flag it to Siobhan straight away." },
       { "from": "p-fairbairn", "at": "D+0 10:40", "text": "Has anyone given David Pennington our bank details? He's just rung accounts asking for them. I said I'd check with Siobhan." }
     ]
   },
@@ -136,7 +136,7 @@
       "weight": 3,
       "instructions": "Compare doc-2 and doc-3 with section 2 of the Onboarding Procedure (doc-1). **Select every issue that must be resolved before identification is complete.**",
       "options": [
-        { "id": "o1", "text": "David's bank statement is five months old – outside the three-month limit.", "correct": true, "why": "Procedure 2.1 requires proof of address dated within the last three months." },
+        { "id": "o1", "text": "David's bank statement is five months old, outside the three-month limit.", "correct": true, "why": "Procedure 2.1 requires proof of address dated within the last three months." },
         { "id": "o2", "text": "David's passport photo is blurred and the number is obscured, so it cannot be relied on.", "correct": true, "why": "Procedure 2.2 says illegible phone photographs cannot be relied on. Ask for a clear copy for electronic verification, or see the original at the meeting." },
         { "id": "o3", "text": "Clare's passport is in her maiden name, Pennington, but her proof of address is in the name Ashby, so a linking document is needed.", "correct": true, "why": "Procedure 2.3. A marriage certificate (or another linking document) connects the names." },
         { "id": "o4", "text": "Clare's council tax bill is not acceptable because council tax bills are never accepted.", "correct": false, "why": "A current-year council tax bill is listed as acceptable in procedure 2.1." },
@@ -160,7 +160,7 @@
         { "id": "o4", "text": "Tell Clare the firm can no longer act for either executor.", "correct": false, "why": "Whether there is a conflict, and what follows, is for the fee earner and partner to decide. It may be manageable, or it may not. It is not your call." }
       ],
       "rubric": "One mark for the single best option. The answer must avoid promising confidentiality between joint clients **and** escalate the potential conflict promptly.",
-      "modelAnswer": "**Option o3.** For example: *\"Dear Mrs Ashby, thank you for your email and the documents. I have passed your email to Siobhan O'Connell, who will be in touch.\"* To Siobhan: *\"Clare has asked us to keep her email from David. She says she has consulted another solicitor about objecting to David buying {{propertyName}}. I have not promised confidentiality. This looks like a potential conflict between our joint clients – please could you and Eleanor consider it before we take further steps.\"*"
+      "modelAnswer": "**Option o3.** For example: *\"Dear Mrs Ashby, thank you for your email and the documents. I have passed your email to Siobhan O'Connell, who will be in touch.\"* To Siobhan: *\"Clare has asked us to keep her email from David. She says she has consulted another solicitor about objecting to David buying {{propertyName}}. I have not promised confidentiality. This looks like a potential conflict between our joint clients. Please could you and Eleanor consider it before we take further steps.\"*"
     },
     {
       "id": "t3",
@@ -169,7 +169,7 @@
       "weight": 4,
       "instructions": "Read your telephone note (doc-5), Douglas Kerr's reminder (e4), section 5 of the procedure and Graham's chat message. Siobhan is with a client until 11:30. **What do you do?**",
       "options": [
-        { "id": "o1", "text": "Ask Graham to email the client account details to David – paying IHT early is helpful to the estate.", "correct": false, "why": "A payment from a company is a third-party payment. The procedure and e4 say no bank details are given until the fee earner and MLRO have considered it." },
+        { "id": "o1", "text": "Ask Graham to email the client account details to David, because paying IHT early is helpful to the estate.", "correct": false, "why": "A payment from a company is a third-party payment. The procedure and e4 say no bank details are given until the fee earner and MLRO have considered it." },
         { "id": "o2", "text": "Reply to Graham that no details should be given yet. Email Siobhan and Douglas Kerr with your file note (doc-5), explaining that David proposes a payment from {{companyName}} and has asked whether Clare has been in touch. Do not discuss any concerns with David.", "correct": true, "why": "Stops the bank details going out, gets the matter to both the fee earner and the MLRO, and avoids discussing suspicions with the client." },
         { "id": "o3", "text": "Ring David and tell him the firm suspects money laundering, so he should use his personal account instead.", "correct": false, "why": "Never discuss a suspicion with the client. Only the MLRO deals with suspicions, and suggesting a workaround is wrong as well." },
         { "id": "o4", "text": "Tell David that Clare has been in touch, so he understands why things are slow.", "correct": false, "why": "Disclosing Clare's email is for the fee earner to handle as part of the conflict question (t2). It is not something to mention in passing on the phone." }
@@ -190,7 +190,7 @@
         { "id": "f4", "label": "Identification and verification status", "options": ["Complete for both executors", "Complete for Clare; incomplete for David", "Incomplete for both executors – further documents and verification required"], "answer": "Incomplete for both executors – further documents and verification required", "why": "Neither has been verified (o5 in t1). David needs new documents, and Clare needs a linking document." },
         { "id": "f5", "label": "Conflict check", "options": ["No conflict", "Potential conflict – referred to fee earner and supervising partner", "Conflict – matter declined"], "answer": "Potential conflict – referred to fee earner and supervising partner", "why": "The database search was clear (tk-2), but the executors' interests in {{propertyName}} appear to differ. Procedure 3.2 requires this wording and a referral. Declining is not your decision." },
         { "id": "f6", "label": "Risk rating", "options": ["Standard", "High – referred to MLRO"], "answer": "High – referred to MLRO", "why": "There is a proposed payment from a company (doc-5), and procedure section 4 makes this high risk." },
-        { "id": "f7", "label": "Source of funds", "options": ["Not applicable to probate matters", "Proposed payment from {{companyName}} – referred to MLRO; no bank details given", "Accepted – funds from client's company"], "answer": "Proposed payment from {{companyName}} – referred to MLRO; no bank details given", "why": "Procedure section 5 and e4." }
+        { "id": "f7", "label": "Source of funds", "options": ["Not applicable to probate matters", "Proposed payment from {{companyName}} – referred to MLRO; no bank details given", "Accepted – funds from client's company"], "answer": "Proposed payment from {{companyName}} – referred to MLRO; no bank details given", "why": "Procedure section 5 and e4. A payment from someone other than the client goes to the MLRO before any bank details are given, so the form must record both the proposal and the referral." }
       ],
       "rubric": "Each field scores 1 if correct. Score = proportion correct.",
       "modelAnswer": "Clients: both executors jointly. Ref: PEN1043/001. Supervisor: Eleanor Quayle. ID&V: incomplete for both. Conflict: potential conflict, referred. Risk: High, referred to MLRO. Source of funds: company payment referred to MLRO, no bank details given."

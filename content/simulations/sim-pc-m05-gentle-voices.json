@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant to Eleanor Quayle (Senior Partner) and Rosalind Hartley (Solicitor) in the private client team at Quayle Ashworth Solicitors.",
-  "briefing": "Two of the firm's most important conversations this week will happen on the telephone and in writing, and you are the first point of contact for both.\n\n**Joan Farrow** lost her husband Harold three and a half weeks ago. She is the executor of his will and Eleanor is acting for her. She is anxious about money and paperwork and has rung twice already this morning.\n\n**Grace Okoro**, 84, is making lasting powers of attorney with Rosalind. She is hard of hearing and has asked for large-print letters by post. Her niece helps her day to day and is proposed as an attorney.\n\nYour role is to communicate warmly and clearly, record what is said, and pass anything that needs advice or a judgement to the fee earner. You must not give legal advice yourself. Read the file notes on reasonable adjustments and Eleanor's instructions before you start.",
+  "briefing": "Two of the firm's most important conversations this week will happen on the telephone and in writing, and you are the first point of contact for both.\n\n**Joan Farrow** lost her husband Harold three and a half weeks ago. She is the executor of his will and Eleanor is acting for her. She is anxious about money and paperwork and has rung twice already this morning.\n\n**Grace Okoro**, 84, is making lasting powers of attorney with Rosalind. She is hard of hearing and has asked for large-print letters by post. Her niece helps her day to day and is proposed as an attorney.\n\nYour role is to communicate warmly and clearly, record what is said, and pass anything that needs advice or a judgement to the fee earner. You must not give legal advice yourself. Read the file notes on reasonable adjustments and Eleanor's instructions before you start.\n\nEach task is marked against its rubric. The two calls, with Joan Farrow and with Grace Okoro, carry the most weight.",
   "variables": {
     "nieceName": ["Bisi Adebayo", "Tolu Adebayo"],
     "energySupplier": ["Wenham Energy", "Abbeyfield Power", "Corn Valley Gas & Electric"],
@@ -24,7 +24,7 @@
         "cc": [],
         "received": "D+0 08:05",
         "subject": "FAR1088/001 – Mrs Farrow",
-        "body": "Morning,\n\nJoan Farrow rang twice on Friday after I'd left. She's struggling. Harold handled all the finances and she's worried about the household bills and about \"his pension\".\n\nI'm in meetings until 12:30 today. If she rings, please:\n\n- be kind and unhurried – she's not a nuisance, she's grieving;\n- don't try to answer questions about the pension, the bank or tax – take them down and I'll deal with them;\n- offer her a meeting with me on {{day:D+3}} at 11:00 (I've held the slot), or a home visit if she'd prefer;\n- send her a letter afterwards confirming the meeting and what to bring.\n\nShe prefers a phone call in the morning, followed by a letter. Not email – her son set it up and she doesn't check it.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors, The Old Corn Exchange, Market Square, Wenham St Clere\next. 201 | e.quayle@quayleashworth.example",
+        "body": "Morning,\n\nJoan Farrow rang twice on Friday after I'd left. She's struggling. Harold handled all the finances and she's worried about the household bills and about \"his pension\".\n\nI'm in meetings until 12:30 today. If she rings, please:\n\n- be kind and unhurried: she's not a nuisance, she's grieving;\n- don't try to answer questions about the pension, the bank or tax; take them down and I'll deal with them;\n- offer her a meeting with me on {{day:D+3}} at 11:00 (I've held the slot), or a home visit if she'd prefer;\n- send her a letter afterwards confirming the meeting and what to bring.\n\nShe prefers a phone call in the morning, followed by a letter. Not email: her son set it up and she doesn't check it.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors, The Old Corn Exchange, Market Square, Wenham St Clere\next. 201 | e.quayle@quayleashworth.example",
         "attachments": ["doc-1"],
         "important": true
       },
@@ -46,7 +46,7 @@
         "cc": [],
         "received": "D+0 08:50",
         "subject": "FAR1088/001 – funeral account",
-        "body": "Hi,\n\nThe funeral director's invoice for Mr Farrow has come in to us. Some banks will pay a funeral account direct from the deceased's account before probate, but that's for Eleanor to deal with – please don't mention specifics to Mrs Farrow until Eleanor has looked at it. I've put the invoice on the file.\n\nGraham Fairbairn\nEstates Accounts Manager\nQuayle Ashworth Solicitors | ext. 220",
+        "body": "Hi,\n\nThe funeral director's invoice for Mr Farrow has come in to us. Some banks will pay a funeral account direct from the deceased's account before probate, but that's for Eleanor to deal with, so please don't mention specifics to Mrs Farrow until Eleanor has looked at it. I've put the invoice on the file.\n\nGraham Fairbairn\nEstates Accounts Manager\nQuayle Ashworth Solicitors | ext. 220",
         "attachments": [],
         "important": false
       },
@@ -115,7 +115,7 @@
     ],
     "matters": ["mt-far-1", "mt-oko-1"],
     "chat": [
-      { "from": "p-novak", "at": "D+0 09:05", "text": "Joan Farrow just rang reception asking for you – they've said you'll call her back in five minutes. She sounded tearful." },
+      { "from": "p-novak", "at": "D+0 09:05", "text": "Joan Farrow just rang reception asking for you. They've said you'll call her back in five minutes. She sounded tearful." },
       { "from": "p-adeyemi", "at": "D+0 09:10", "text": "Tip from experience: give Joan time. She'll often come round to her real question at the end of the call." }
     ]
   },
@@ -130,18 +130,18 @@
       "nodes": {
         "s1": {
           "speaker": "Joan Farrow",
-          "text": "Oh, hello dear. I'm sorry to keep ringing. It's just that a letter came from {{energySupplier}} and it's in Harold's name and I don't know what to do. And there's his pension – will I still get it? I can't afford everything on my own.",
+          "text": "Oh, hello dear. I'm sorry to keep ringing. It's just that a letter came from {{energySupplier}} and it's in Harold's name and I don't know what to do. And there's his pension. Will I still get it? I can't afford everything on my own.",
           "choices": [
-            { "text": "\"Please don't apologise, Mrs Farrow – that's what we're here for. Let me make a careful note of each of your questions so Mrs Quayle can go through them with you properly. Shall we start with the electricity letter?\"", "next": "s2", "score": 2, "feedback": "Reassuring and unhurried. It acknowledges her worry and sets up a clear, practical structure without straying into advice." },
-            { "text": "\"Don't worry, you'll definitely get his pension – widows always do.\"", "next": "s3", "score": 0, "feedback": "This is a promise you cannot make. Pension entitlements depend on the scheme rules and are for Eleanor to look into. False reassurance can cause real harm." },
+            { "text": "\"Please don't apologise, Mrs Farrow. That's what we're here for. Let me make a careful note of each of your questions so Mrs Quayle can go through them with you properly. Shall we start with the electricity letter?\"", "next": "s2", "score": 2, "feedback": "Reassuring and unhurried. It acknowledges her worry and sets up a clear, practical structure without straying into advice." },
+            { "text": "\"Don't worry, you'll definitely get his pension. Widows always do.\"", "next": "s3", "score": 0, "feedback": "This is a promise you cannot make. Pension entitlements depend on the scheme rules and are for Eleanor to look into. False reassurance can cause real harm." },
             { "text": "\"I'm afraid I can't give advice. You'll need to speak to Mrs Quayle.\"", "next": "s2b", "score": 1, "feedback": "Technically correct, but cold and abrupt for a grieving client. Offer to take her questions down and arrange the conversation." }
           ]
         },
         "s2": {
           "speaker": "Joan Farrow",
-          "text": "The letter says the account is overdue. Should I just pay it? And the pension people – I don't even know who they are.",
+          "text": "The letter says the account is overdue. Should I just pay it? And the pension people. I don't even know who they are.",
           "choices": [
-            { "text": "\"Could you read me the company name and the reference on the letter? I'll pass it to Mrs Quayle today. We have heard from Harold's pension administrators and they are looking into it – Mrs Quayle will explain what that means when you meet.\"", "next": "s4", "score": 2, "feedback": "Good. You gather facts and give her accurate, non-advisory reassurance (the firm has received e4) without predicting the outcome." },
+            { "text": "\"Could you read me the company name and the reference on the letter? I'll pass it to Mrs Quayle today. We have heard from Harold's pension administrators and they are looking into it. Mrs Quayle will explain what that means when you meet.\"", "next": "s4", "score": 2, "feedback": "Good. You gather facts and give her accurate, non-advisory reassurance (the firm has received e4) without predicting the outcome." },
             { "text": "\"Yes, just pay it from your own account to be safe.\"", "next": "s3", "score": 0, "feedback": "This is advice about the estate's liabilities and her money. It's not yours to give, and it may not be the right answer." }
           ]
         },
@@ -149,7 +149,7 @@
           "speaker": "Joan Farrow",
           "text": "Oh. Yes, of course. Sorry. I'll leave you to it then.",
           "choices": [
-            { "text": "\"No, please – I didn't mean to rush you. Let me write down everything that's worrying you so Mrs Quayle has it all, and we can find you a time to see her.\"", "next": "s4", "score": 2, "feedback": "Good recovery. You have re-opened the conversation and moved it on to something practical." },
+            { "text": "\"No, please, I didn't mean to rush you. Let me write down everything that's worrying you so Mrs Quayle has it all, and we can find you a time to see her.\"", "next": "s4", "score": 2, "feedback": "Good recovery. You have re-opened the conversation and moved it on to something practical." },
             { "text": "\"OK, bye then.\"", "next": "end-poor", "score": 0, "feedback": "Mrs Farrow ends the call with nothing resolved and feeling that she has been a nuisance." }
           ]
         },
@@ -158,7 +158,7 @@
           "text": "Mrs Farrow sounds relieved and says she'll tell Michael. You realise you may have given her something that sounded like advice.",
           "choices": [
             { "text": "Record exactly what you said in the file note and tell Eleanor at 12:30 so she can correct it if needed.", "next": "end-recover", "score": 1, "feedback": "Being open about it lets Eleanor put things right before Mrs Farrow acts on it." },
-            { "text": "Leave it – it's probably right anyway.", "next": "end-poor", "score": 0, "feedback": "If it turns out to be wrong, the client may suffer and the firm is exposed. Always flag it." }
+            { "text": "Leave it. It's probably right anyway.", "next": "end-poor", "score": 0, "feedback": "If it turns out to be wrong, the client may suffer and the firm is exposed. Always flag it." }
           ]
         },
         "s4": {
@@ -220,7 +220,7 @@
           "label": "Reassurance and next steps",
           "multi": false,
           "options": [
-            { "text": "Please don't worry if you can't find everything – bring what you have and Mrs Quayle will help with the rest. If anything else arrives in the post that worries you, just ring me on 01632 960 214.", "correct": true, "why": "Reduces pressure and gives a clear route back to the firm without promising outcomes." },
+            { "text": "Please don't worry if you can't find everything. Bring what you have and Mrs Quayle will help with the rest. If anything else arrives in the post that worries you, just ring me on 01632 960 214.", "correct": true, "why": "Reduces pressure and gives a clear route back to the firm without promising outcomes." },
             { "text": "Mrs Quayle will confirm at the meeting that you are entitled to Harold's pension.", "correct": false, "why": "It promises an outcome that hasn't been checked. This is not yours to say." },
             { "text": "Failure to provide the above may delay the administration of the estate.", "correct": false, "why": "A threatening tone. It adds anxiety without helping." }
           ]
@@ -231,7 +231,7 @@
           "options": [
             { "text": "Yours sincerely, [your name], Legal Assistant to Eleanor Quayle, Quayle Ashworth Solicitors", "correct": true, "why": "Correct for a named addressee, and it makes your role clear." },
             { "text": "Yours faithfully, Quayle Ashworth", "correct": false, "why": "\"Faithfully\" is for letters to an unnamed addressee, and an impersonal firm sign-off is wrong here." },
-            { "text": "Lots of love", "correct": false, "why": "Unprofessional." }
+            { "text": "Lots of love", "correct": false, "why": "A personal sign-off is not appropriate in a letter from the firm, however warm you want to be." }
           ]
         }
       ],
@@ -251,7 +251,7 @@
           "text": "Hi, it's {{nieceName}}, Grace's niece. Auntie wants to check when Rosalind's coming on Wednesday. Also, I'm going to be one of the attorneys anyway, so can you just tell me what she's leaving in her will? It'll save time.",
           "choices": [
             { "text": "\"Hello {{nieceName}}, thank you for calling. Grace has said we can confirm the time of appointments with you: Rosalind is visiting on {{day:D+2}} at 10:00. I'm not able to discuss anything else about Grace's affairs. Is Grace there? I'd like to have a quick word with her myself.\"", "next": "s2", "score": 2, "feedback": "This follows doc-3 exactly: the appointment time can be shared, nothing else. Asking to speak to Grace keeps the client at the centre." },
-            { "text": "\"Sure – I'll read you the draft will so you know what to expect.\"", "next": "s3", "score": 0, "feedback": "A serious breach of confidentiality. Grace has asked to give instructions privately, and {{nieceName}} is not the client." },
+            { "text": "\"Sure, I'll read you the draft will so you know what to expect.\"", "next": "s3", "score": 0, "feedback": "A serious breach of confidentiality. Grace has asked to give instructions privately, and {{nieceName}} is not the client." },
             { "text": "\"I can't tell you anything at all, sorry.\"", "next": "s2", "score": 1, "feedback": "Safe, but unnecessarily unhelpful. Grace has agreed that her niece can be told appointment times." }
           ]
         },
@@ -276,8 +276,8 @@
           "speaker": "Grace Okoro",
           "text": "Wednesday at ten. Lovely. Rosalind did say she'd want a little chat with just me. {{nieceName}} doesn't need to be here for that bit, does she?",
           "choices": [
-            { "text": "\"That's right, Mrs Okoro – Rosalind will want to see you on your own for part of the visit. I'll also send you a letter in large print confirming Wednesday at ten.\"", "next": "end-good", "score": 2, "feedback": "Accurate (e2), supports the client's own wishes, and confirms the arrangement in her preferred format." },
-            { "text": "\"It's up to {{nieceName}} really – whatever she prefers.\"", "next": "end-ok", "score": 0, "feedback": "This hands the client's decision to someone else and contradicts the fee earner's instructions." }
+            { "text": "\"That's right, Mrs Okoro. Rosalind will want to see you on your own for part of the visit. I'll also send you a letter in large print confirming Wednesday at ten.\"", "next": "end-good", "score": 2, "feedback": "Accurate (e2), supports the client's own wishes, and confirms the arrangement in her preferred format." },
+            { "text": "\"It's up to {{nieceName}} really. Whatever she prefers.\"", "next": "end-ok", "score": 0, "feedback": "This hands the client's decision to someone else and contradicts the fee earner's instructions." }
           ]
         },
         "end-good": { "text": "Grace is reassured. Your file note records who you spoke to, what was shared and Grace's comment about seeing Rosalind alone. You send it to Rosalind before the visit.", "end": true },

@@ -19,34 +19,34 @@ const inst = kind === "enrolment" && confirmed ? await instalmentState(u.id) : n
 const s = await getSettings();
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 ---
-<Base title="Payment complete" noindex>
+<Base title="Payment confirmation" noindex>
   <section class="section-tight">
     <div class="wrap-narrow co-result">
       <div class="form-card">
         <p class="eyebrow">{confirmed ? "Payment received" : "Payment processing"}</p>
         {kind === "enrolment" ? (
           <>
-            <h1 class="co-title">{confirmed ? "You are enrolled" : "Thank you — we are confirming your payment"}</h1>
-            <p>{confirmed ? "The full ALA Certified Legal Assistant programme is now unlocked. A confirmation email is on its way." : "This usually takes a few seconds. Refresh this page shortly; you will also receive a confirmation email."}</p>
-            {inst && <p data-testid="enrolled-product">Package: <strong>{PRODUCT_NAMES[inst.product]}</strong>{inst.plan === "instalments" ? ` — ${inst.count} interest-free monthly instalments (${inst.paid} of ${inst.count} paid)` : " — paid in full"}.</p>}
+            <h1 class="co-title">{confirmed ? "You are enrolled" : "We are confirming your payment"}</h1>
+            <p>{confirmed ? "Your enrolment in the ALA Certified Legal Assistant programme is confirmed, and every module is now open to you. We have sent a confirmation email." : "Confirmation usually takes a few seconds. Refresh this page shortly. You will also receive a confirmation email."}</p>
+            {inst && <p data-testid="enrolled-product">Enrolment: <strong>{PRODUCT_NAMES[inst.product]}</strong>{inst.plan === "instalments" ? `, ${inst.count} interest-free monthly instalments (${inst.paid} of ${inst.count} paid)` : ", paid in full"}.</p>}
             {inst && inst.plan === "instalments" && !inst.complete && inst.nextDue && <p class="small muted">Next instalment: {money(inst.nextAmount ?? 0)} on {fmtDate(inst.nextDue)}, collected automatically.</p>}
-            {inst?.product === "complete" && <p class="small muted">Your {s.pricing.completeIncludedMonths} months of active membership and Academy CPD access start on the day you certify.</p>}
-            <div class="btn-row">{confirmed ? <a class="btn btn-lg" href="/learn">Start Module 1</a> : <a class="btn btn-outline" href={Astro.url.pathname + Astro.url.search}>Refresh</a>}<a class="btn btn-ghost" href="/dashboard">Dashboard</a></div>
+            {inst?.product === "complete" && <p class="small muted">Your {s.pricing.completeIncludedMonths} months of included membership, with access to Academy CPD units, start on the day you certify.</p>}
+            <div class="btn-row">{confirmed ? <a class="btn btn-lg" href="/learn">Start Module 1</a> : <a class="btn btn-outline" href={Astro.url.pathname + Astro.url.search}>Refresh</a>}<a class="btn btn-ghost" href="/dashboard">Go to your dashboard</a></div>
           </>
         ) : (
           <>
-            <h1 class="co-title">{confirmed ? "Active Verification membership confirmed" : "Thank you — we are confirming your membership"}</h1>
+            <h1 class="co-title">{confirmed ? "Membership confirmed" : "We are confirming your membership"}</h1>
             {confirmed && (st.activeVerified
-              ? <p>Your profile now shows the active verification badge. Verification is current until <strong>{fmtDate(st.verificationValidUntil)}</strong>.</p>
-              : <p>Your membership is active. Complete your annual revalidation to display the active verification badge.</p>)}
-            {!confirmed && <p>This usually takes a few seconds. Refresh this page shortly.</p>}
+              ? <p>You hold Active ALA Certified status, and your profile and verification page show the active badge. Active status is current until <strong>{fmtDate(st.verificationValidUntil)}</strong>.</p>
+              : <p>Your membership is active. Pass {s.cpd.unitsRequired} CPD units to reinstate Active ALA Certified status and the active badge.</p>)}
+            {!confirmed && <p>Confirmation usually takes a few seconds. Refresh this page shortly.</p>}
             <div class="btn-row">
-              {confirmed && !st.activeVerified ? <a class="btn btn-lg" href="/revalidation">Start revalidation</a> : <a class="btn btn-lg" href="/membership/manage">View membership</a>}
-              <a class="btn btn-ghost" href="/certificate/mine">Your certificate</a>
+              {confirmed && !st.activeVerified ? <a class="btn btn-lg" href="/cpd">Browse CPD units</a> : <a class="btn btn-lg" href="/membership/manage">Manage your membership</a>}
+              <a class="btn btn-ghost" href="/certificate/mine">View your certificate</a>
             </div>
           </>
         )}
-        {stripeSession && <p class="small muted mt-1">A receipt has been sent by our payment provider, Stripe.</p>}
+        {stripeSession && <p class="small muted mt-1">Stripe, our payment provider, has emailed you a receipt.</p>}
       </div>
     </div>
   </section>

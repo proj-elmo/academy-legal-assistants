@@ -25,7 +25,7 @@ export function match(host: Host): KindApi {
         const id = nextId("m-sel");
         const sel = h("select", { id, "aria-describedby": listId },
           h("option", { value: "" }, "Choose…"),
-          rightOrder.map((ri, k) => h("option", { value: String(ri) }, `${LETTERS[k]} — ${trim(pairs[ri].right, 70)}`)),
+          rightOrder.map((ri, k) => h("option", { value: String(ri) }, `${LETTERS[k]}. ${trim(pairs[ri].right, 70)}`)),
         ) as HTMLSelectElement;
         sel.addEventListener("change", () => row.classList.toggle("is-set", sel.value !== ""));
         selects[li] = sel;
@@ -54,7 +54,7 @@ export function match(host: Host): KindApi {
         row.classList.add(ok ? "is-right" : "is-wrong");
         const fb = row.querySelector<HTMLElement>(".m-fb")!;
         fb.hidden = false;
-        fb.textContent = ok ? "Correct." : `Correct match: ${LETTERS[rightOrder.indexOf(i)]} — ${p.right}`;
+        fb.textContent = ok ? "Correct." : `Incorrect. The correct match is ${LETTERS[rightOrder.indexOf(i)]}: ${p.right}`;
       });
     },
     reset: render,

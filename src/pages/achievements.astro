@@ -17,21 +17,20 @@ const cats = [...new Set([...order.filter((c) => all.some((a) => a.category === 
 const earned = all.filter((a) => a.unlockedAt).length;
 const tierLabel = { bronze: "Bronze", silver: "Silver", gold: "Gold" };
 const blurb: Record<string, string> = {
-  Progress: "Working through the programme.",
+  Progress: "Lessons and modules completed.",
   Competency: "Sustained mastery in a competency, backed by a passed module assessment.",
-  Assessment: "Graded module assessments.",
-  Simulation: "Workplace simulations at the case-study firms.",
-  Habit: "Steady, regular practice.",
-  Milestone: "Professional credentials.",
-  CPD: "Annual Continuing Professional Development, which keeps your certification active.",
+  Assessment: "Graded module assessments passed.",
+  Simulation: "Simulated law firm assignments.",
+  Habit: "Regular study over weeks and months.",
+  Milestone: "ALA certification and the final examination.",
+  CPD: "CPD units completed each certification year, which keep your certification active.",
 };
 ---
 <App title="Achievements">
   <header class="en-head">
     <div>
-      <p class="eyebrow">Recognition</p>
       <h1>Achievements</h1>
-      <p>Markers of genuine progress — each is earned once. They are a record of your learning, not part of the certification criteria.</p>
+      <p>Each professional achievement is earned once. Achievements record your study and are not part of the certification requirements.</p>
     </div>
     <div><span class="en-num">{earned}</span> <span class="muted">of {all.length} earned</span></div>
   </header>
@@ -49,7 +48,7 @@ const blurb: Record<string, string> = {
                 <Badge category={a.category} tier={a.tier} icon={a.icon} locked={!a.unlockedAt} secret={hidden} />
                 <div>
                   <h3>{hidden ? "Hidden achievement" : a.title} {fresh.has(a.id) && <span class="tag tag-gold">New</span>}</h3>
-                  <p>{hidden ? "Revealed when you earn it." : a.description}</p>
+                  <p>{hidden ? "Shown when earned." : a.description}</p>
                   {a.progress && !hidden && (
                     <>
                       <div class="progress" role="img" aria-label={`${a.progress.current} of ${a.progress.target} ${a.progress.unit}`}><span style={`width:${Math.round((a.progress.current / Math.max(1, a.progress.target)) * 100)}%`}></span></div>

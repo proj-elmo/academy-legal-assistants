@@ -18,7 +18,7 @@ const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "sho
     <div>
       <p class="eyebrow">{dateLine}</p>
       <h1>Daily challenge</h1>
-      <p>One realistic workplace scenario a day. Read it carefully — you have one attempt, and the explanation follows. Taking part earns +{XP.daily} XP, with +{XP.dailyCorrect} more for the best answer.</p>
+      <p>A workplace scenario from a law firm, with one decision to make. You have one attempt, and the explanation follows your answer. Taking part earns {XP.daily} XP, with a further {XP.dailyCorrect} XP for the best answer.</p>
     </div>
   </header>
 
@@ -26,30 +26,30 @@ const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "sho
     <div>
       {t ? (
         <section class="en-q" aria-labelledby="dc-title">
-          <div class="en-q-meta"><span>{t.competency}</span>{t.result ? <span class={`tag ${t.result.correct ? "tag-ok" : "tag-bad"}`}>{t.result.correct ? "Answered well" : "Answered"}</span> : <span>One attempt</span>}</div>
+          <div class="en-q-meta"><span>{t.competency}</span>{t.result ? <span class={`tag ${t.result.correct ? "tag-ok" : "tag-bad"}`}>{t.result.correct ? "Best answer" : "Answered"}</span> : <span>One attempt</span>}</div>
           <h2 id="dc-title" class="en-h2">{t.title}</h2>
           <p class="en-scenario">{t.scenario}</p>
           {t.result ? (
             <>
               <p class="en-q-stem">{t.question.stem}</p>
               <div class={`en-feedback ${t.result.correct ? "ok" : "bad"}`}>
-                <h3>{t.result.correct ? "You chose the best response" : "Not the best response"}</h3>
-                <p><strong>Best answer:</strong></p>
+                <h3>{t.result.correct ? "Correct. You chose the best response" : "Incorrect. This was not the best response"}</h3>
+                <p><strong>The best response:</strong></p>
                 <ul>{t.result.answerText.map((a) => <li>{a}</li>)}</ul>
                 <p>{t.result.explanation}</p>
               </div>
             </>
           ) : (
-            <div data-q><noscript><p class="notice notice-warn">The daily challenge needs JavaScript.</p></noscript></div>
+            <div data-q><noscript><p class="notice notice-warn">The daily challenge requires JavaScript.</p></noscript></div>
           )}
         </section>
       ) : (
-        <section class="en-card"><p class="muted">There is no challenge scheduled today.</p></section>
+        <section class="en-card"><p class="muted">No challenge is scheduled today.</p></section>
       )}
 
       {s.yesterday && (
         <section class="en-card en-section" aria-labelledby="y-h">
-          <div class="en-card-head"><span class="en-label" id="y-h">Yesterday's challenge</span>{s.yesterday.attempted ? <span class={`tag ${s.yesterday.correct ? "tag-ok" : "tag-muted"}`}>{s.yesterday.correct ? "You answered well" : "You took part"}</span> : <span class="tag tag-muted">Missed</span>}</div>
+          <div class="en-card-head"><span class="en-label" id="y-h">Yesterday's challenge</span>{s.yesterday.attempted ? <span class={`tag ${s.yesterday.correct ? "tag-ok" : "tag-muted"}`}>{s.yesterday.correct ? "Best answer" : "Answered"}</span> : <span class="tag tag-muted">Missed</span>}</div>
           <h3>{s.yesterday.title}</h3>
           <details class="en-more"><summary>Read the scenario and explanation</summary>
             <p class="en-scenario" style="margin-top:.6rem">{s.yesterday.scenario}</p>
@@ -76,7 +76,7 @@ const dayFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "UTC", weekday: "sho
         <div class="en-legend" style="margin-top:.6rem"><span><i style="background:var(--green-700)"></i>Best answer</span><span><i style="background:#c9a38f"></i>Taken</span></div>
       </section>
       <section class="en-card en-card-quiet">
-        <p class="small muted" style="margin:0">Daily scenarios are practice only — they never count towards graded assessments. Missed a day? Any learning activity keeps your streak, and a streak freeze covers a single missed day.</p>
+        <p class="small muted" style="margin:0">Daily scenarios are for practice and do not count towards graded assessments. Any study activity on a given day maintains your streak, and a streak freeze covers a single missed day.</p>
       </section>
     </aside>
   </div>

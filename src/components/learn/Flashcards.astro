@@ -6,7 +6,7 @@ const { cards, moduleId } = Astro.props;
 <section class="fc-block" aria-label="Flashcards">
   <div class="fc-head">
     <span class="fc-kicker">Flashcards</span>
-    <a class="small" href={`/flashcards?module=${moduleId}`}>Review all in the flashcard deck <span class="arrow"></span></a>
+    <a class="small" href={`/flashcards?module=${moduleId}`}>Review the module's flashcard deck <span class="arrow"></span></a>
   </div>
   <ul class="fc-grid">
     {cards.map((c) => (

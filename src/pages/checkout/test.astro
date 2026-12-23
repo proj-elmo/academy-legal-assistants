@@ -28,8 +28,8 @@ const order = await readMockToken(token).catch(() => null);
 const mine = order && order.userId === u.id;
 const instalments = order?.kind === "enrolment" && order.plan === "instalments" && Array.isArray(order.schedule);
 const label = order?.kind === "enrolment"
-  ? `${PRODUCT_NAMES[parseProduct(order.product) ?? "certification"]} — ALA Certified Legal Assistant programme${instalments ? ` (${order.schedule.length} monthly instalments)` : ""}`
-  : `ALA membership (${order?.plan})${order?.startAt ? ` — starts ${fmtDate(order.startAt)}` : ""}`;
+  ? `${PRODUCT_NAMES[parseProduct(order.product) ?? "certification"]}, ALA Certified Legal Assistant programme${instalments ? ` (${order.schedule.length} monthly instalments)` : ""}`
+  : `ALA membership (${order?.plan})${order?.startAt ? `, starting ${fmtDate(order.startAt)}` : ""}`;
 const dueToday = !order ? 0 : instalments ? order.schedule[0] : order.kind === "subscription" && order.startAt ? 0 : order.amount;
 ---
 <Base title="Test checkout" noindex>
@@ -41,8 +41,7 @@ const dueToday = !order ? 0 : instalments ? order.schedule[0] : order.kind === "
         <div class="panel"><h1 class="co-title">Checkout session not found</h1><p>The session has expired or does not belong to you.</p><a class="btn" href="/checkout/enrol">Start again</a></div>
       ) : (
         <form method="post" class="form-card">
-          <p class="eyebrow">Simulated payment</p>
-          <h1 class="co-title">Confirm your order</h1>
+                    <h1 class="co-title">Confirm your order</h1>
           <input type="hidden" name="t" value={token} />
           <dl class="co-lines">
             <div><dt>{label}</dt><dd>{fmtMoney(order.amount, s.pricing.currency)}{order.kind === "subscription" ? (order.plan === "annual" ? " / year" : " / month") : ""}</dd></div>

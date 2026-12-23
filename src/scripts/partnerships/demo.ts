@@ -66,7 +66,7 @@ if (root) {
         opts.forEach((o) => { o.disabled = false; o.removeAttribute("aria-pressed"); });
         b.classList.remove("is-chosen");
         fb.className = "ps-ex-fb is-err";
-        fb.textContent = r.error ?? "Something went wrong. Please try again.";
+        fb.textContent = r.error ?? "The request could not be completed. Try again.";
         return;
       }
       b.classList.add(`is-${r.verdict}`);

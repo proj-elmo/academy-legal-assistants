@@ -1,8 +1,8 @@
 ---
 {
   "slug": "essential-software-for-legal-assistants",
-  "title": "Legal assistant software: the essential guide to the systems you'll use every day",
-  "dek": "The categories of legal assistant software you will meet, what each one is for, how they fit together, and the habits that keep client information safe. A vendor-neutral map of the legal tech stack, written from the support side of the desk.",
+  "title": "What software do legal assistants use?",
+  "dek": "The categories of legal assistant software you will use in a law firm, what each one is for, how they fit together, and the habits that keep client information safe. A vendor-neutral guide to the legal technology a support professional works with.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -61,13 +61,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Most legal support work runs through a handful of system types: email and calendar, word processing, practice management, document management, time recording and collaboration tools.",
-    "Learn the category as well as the product. Vendors differ from firm to firm, but matters, versions, profiles and key dates work the same way everywhere.",
-    "The matter is the organising unit of almost every legal system, so filing and recording against the right one is the habit everything else depends on.",
-    "New tools leave the professional duties untouched: confidentiality, accuracy and supervision apply to every system you log into.",
-    "Stick to firm-approved tools, especially for AI and file sharing, and report anything suspicious at once."
+    "In your first week at a firm, find out which system holds matters, documents, time and key dates, and note the IT help and security reporting routes.",
+    "Check the matter number every time you save a document, file an email or record time.",
+    "Open, edit and send documents from the document management system, and run the firm's metadata clean-up before anything leaves.",
+    "Redact with the PDF software's proper redaction function and test the result by searching for the redacted words.",
+    "Use only firm-approved AI tools and file-sharing services, and keep client information out of anything unapproved."
   ],
-  "seoTitle": "Legal assistant software: the essential guide",
+  "seoTitle": "What software do legal assistants use in a law firm?",
   "seoDescription": "A vendor-neutral guide to legal assistant software: practice and document management, email, Word, PDFs, time recording, security and AI, and how they connect.",
   "sources": [
     {
@@ -314,18 +314,18 @@
   ]
 }
 ---
-## Legal assistant software: why the screen is now half the job
+## Which legal assistant software will you use?
 
-Not so long ago, legal support meant a typewriter, a wall of filing cabinets and a paper diary that only one person could read. Today nearly everything a legal assistant does goes through legal assistant software of one kind or another: the matter is opened in one system, the documents live in a second, time goes into a third, and most of the talking happens by email, video call and shared workspace. Employers increasingly expect new legal assistants to be at home in these systems by the end of the first week.
+Almost everything a legal assistant does now runs through legal assistant software of one kind or another. A matter is opened in one system, its documents are stored in a second, time is recorded in a third, and most communication happens by email, video call and shared workspace. Employers increasingly expect new legal assistants to be working confidently in these systems within their first week.
 
-This guide maps the categories of software you are likely to meet, what each is for, how they hang together, and the habits that keep client information where it belongs. It is resolutely vendor-neutral, because firms use all sorts of products and the concepts carry over from one to the next. For the craft that sits on top of the kit, read our companion piece on [the practical skills every legal assistant needs](/insights/essential-practical-skills-for-legal-assistants).
+This guide sets out the categories of software you are likely to use, what each is for, how they fit together, and the habits that keep client information secure. It is vendor-neutral, because firms use many different products and the concepts transfer between them. For the skills that sit alongside the systems, read our companion guide to [the practical skills every legal assistant needs](/insights/essential-practical-skills-for-legal-assistants).
 
-> [!NOTE] No recommendations, no rankings
-> The Academy does not recommend or rank software vendors, and this guide makes no claims about any product's features, prices or market position. Where we say a category of system "typically" does something, your firm's set-up may well differ.
+> [!NOTE] No recommendations or rankings
+> The Academy does not recommend or rank software vendors, and this guide makes no claims about any product's features, prices or market position. Where we say a category of system "typically" does something, your firm's set-up may differ.
 
-## The legal technology map
+## How are a law firm's systems organised?
 
-Picture a firm's technology as layers wrapped around the matter, the unit of work for one client.
+A firm's technology can be thought of as layers around the matter, the unit of work for one client.
 
 | Layer | Category | What it holds or does | How often a legal assistant uses it |
 |---|---|---|---|
@@ -337,37 +337,37 @@ Picture a firm's technology as layers wrapped around the matter, the unit of wor
 | Specialist | Practice-area tools, legal research, registries and court services | Area-specific tasks | Depends on practice area |
 | Protection | Identity and access, security tools | Logins, multi-factor authentication, encryption, monitoring | Every time you log in |
 
-We take each layer in turn below.
+The sections below take each layer in turn.
 
 ## Practice and case management systems
 
-The practice management system (PMS) is the firm's business record. It typically holds client and contact details, opens and numbers matters, names the responsible fee earner, captures time, produces bills, talks to the accounts system, and often carries key dates and task lists. Some come with workflows that march a matter through standard steps and churn out standard letters along the way. "Case management system" sometimes means the same thing, especially in high-volume practice areas, and sometimes means a workflow layer sitting on top of the PMS.
+The practice management system (PMS) is the firm's business record. It typically holds client and contact details, opens and numbers matters, names the responsible fee earner, records time, produces bills, connects to the accounts system, and often holds key dates and task lists. Some include workflows that take a matter through standard steps and generate standard letters along the way. "Case management system" sometimes means the same thing, especially in high-volume practice areas, and sometimes means a workflow layer on top of the PMS.
 
-For you, the PMS is where you look up a matter number, check who the fee earner is, record time, and enter or check key dates. Rubbish in, rubbish out applies with a vengeance: a duplicated client record or a garbled matter description skews conflict checks, billing and reporting right across the firm.
+For a legal assistant, the PMS is where you look up a matter number, check who the fee earner is, record time, and enter or check key dates. Accuracy matters: a duplicated client record or an unclear matter description affects conflict checks, billing and reporting across the firm.
 
-Our guide to [practice management systems in law firms](/insights/legal-practice-management-systems) goes into the detail.
+Our guide to [practice management systems in law firms](/insights/legal-practice-management-systems) covers the detail.
 
 ## Document management systems
 
-The document management system (DMS) stores the firm's documents and emails, organised by client and matter. Its core features are typically profiles (searchable descriptions of each document), version control (so a draft's history survives and the latest version is obvious), check-in and check-out (so two people don't overwrite each other), email filing, full-text search and access controls, including the ethical walls that stop the wrong people seeing certain matters.
+The document management system (DMS) stores the firm's documents and emails, organised by client and matter. Its core features are typically profiles (searchable descriptions of each document), version control (so a draft's history is kept and the latest version is clear), check-in and check-out (so two people do not overwrite each other's work), email filing, full-text search and access controls, including the ethical walls that prevent the wrong people seeing certain matters.
 
-Version control is the feature to master first. Sending out a superseded draft ranks among the most serious document errors a firm can make, and a DMS used properly makes it far less likely. Our explainer on [how document management works in law firms](/insights/document-management-in-law-firms) covers the rest.
+Learn version control first. Most firms' worst document stories begin with someone sending the draft before last. Sending a superseded draft is among the most serious document errors a firm can make, and a DMS used properly makes it far less likely. Our explainer on [how document management works in law firms](/insights/document-management-in-law-firms) covers the other features.
 
 ## Email, calendar and the fee earner's diary
 
-Email is still the main channel of legal communication, and the calendar is how a fee earner's time gets carved up. Many firms run Microsoft 365 applications such as Outlook for this; others use alternatives, and the skills travel. What employers look for:
+Email remains the main channel of legal communication, and the calendar is how a fee earner's time is organised. Many firms use Microsoft 365 applications such as Outlook; others use alternatives, and the skills transfer. Employers look for:
 
 - filing emails to the right matter promptly, often through a DMS add-in;
-- running shared mailboxes and a fee earner's inbox under delegation, safely;
-- using rules, categories and flags to keep on top of the flood, without auto-deleting anything;
-- managing a fee earner's calendar: invitations, rooms, video links and the inevitable clashes;
-- checking recipients properly, because misdirected email is a common cause of confidentiality breaches.
+- managing shared mailboxes and a fee earner's inbox under delegation, safely;
+- using rules, categories and flags to manage volume, without auto-deleting anything;
+- managing a fee earner's calendar: invitations, rooms, video links and clashes;
+- checking recipients carefully, because misdirected email is a common cause of confidentiality breaches.
 
 For tone and structure, see our guide to [professional legal correspondence](/insights/legal-correspondence-and-professional-communication).
 
 ## Word processing
 
-Legal documents are long, numbered, cross-referenced and fought over through draft after draft, so word processing skill goes a long way past fast typing. The features that earn their keep:
+Legal documents are long, numbered, cross-referenced and negotiated through many drafts, so word processing skill involves much more than typing speed. The most useful features are:
 
 | Feature | Why it matters in legal work |
 |---|---|
@@ -382,28 +382,28 @@ Our guide to [legal document formatting and proofreading](/insights/legal-docume
 
 ## Spreadsheets
 
-Spreadsheets turn up as schedules of documents, completion statements, chronologies, disclosure lists, trackers and calculation sheets. Sorting and filtering, freezing panes, simple formulas, consistent date formats and protected cells will see you through most of it. One caution: any calculation that matters to a client (a sum due, an interest figure) should always be checked by the fee earner, however trustworthy the formula looks.
+Spreadsheets are used for schedules of documents, completion statements, chronologies, disclosure lists, trackers and calculation sheets. Sorting and filtering, freezing panes, simple formulas, consistent date formats and protected cells cover most needs. Any calculation that matters to a client (a sum due, an interest figure) should be checked by the fee earner, however reliable the formula appears.
 
 ## PDF tools, bundles and redaction
 
-PDF software combines documents, paginates and bookmarks bundles, adds page numbers, makes scans text-searchable and redacts. Courts publish guidance on electronic bundles, and the fee earner will confirm which requirements apply to yours.
+PDF software combines documents, paginates and bookmarks bundles, adds page numbers, makes scans text-searchable and redacts. Courts publish guidance on electronic bundles, and the fee earner will confirm which requirements apply.
 
-> [!WARNING] Redaction must be real
-> Drawing a black box over text in a PDF does not necessarily remove the text underneath. Use the software's proper redaction function, apply it, and test the result (search for the redacted words, for instance) before the document leaves the firm. If in doubt, ask.
+> [!WARNING] Redaction must remove the text
+> Drawing a black box over text in a PDF does not necessarily remove the text underneath. Use the software's proper redaction function, apply it, and test the result (for example, by searching for the redacted words) before the document leaves the firm. If in doubt, ask.
 
 ## E-signature, secure sharing and client portals
 
-Electronic signature platforms let documents be signed remotely, with an audit trail. Whether a particular document can be signed electronically, and how, is a legal question for the fee earner, because some documents carry formal requirements. Your part is usually to prepare the document on instruction, put the signature fields in the right places and chase completion.
+Electronic signature platforms allow documents to be signed remotely, with an audit trail. Whether a particular document can be signed electronically, and how, is a legal question for the fee earner, because some documents have formal requirements. Your role is usually to prepare the document on instruction, place the signature fields correctly and chase completion.
 
-Secure file transfer tools and client portals let firms share large or sensitive documents without bolting them onto an email. Use the firm's approved method. A personal file-sharing account is never the answer, however urgent the deal.
+Secure file transfer tools and client portals let firms share large or sensitive documents without attaching them to email. Use the firm's approved method, and never a personal file-sharing account, however urgent the matter. Urgent matters are exactly when shortcuts are most tempting and when a misdirected link does most damage.
 
 ## Collaboration: chat, video and shared workspaces
 
-Teams increasingly work through chat channels, video meetings and shared online workspaces where several people edit the same document. Quick and convenient, yes, but they raise awkward questions. Is that chat message part of the record? Who can see this shared folder? Has someone's guest from outside the firm been handed the keys to rather more than they should? Our guide to [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice) covers the etiquette and the controls.
+Teams increasingly work through chat channels, video meetings and shared online workspaces where several people edit the same document. These tools are convenient, but they raise questions. Is a chat message part of the record? Who can see a shared folder? Has a guest from outside the firm been given access to more than they need? Our guide to [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice) covers the etiquette and the controls.
 
 ## Specialist and practice-area tools
 
-Depending on the practice area, you may also meet:
+Depending on the practice area, you may also use:
 
 - legal research databases (mostly used by fee earners, though assistants may retrieve documents);
 - HM Land Registry services and search providers in property work;
@@ -413,15 +413,15 @@ Depending on the practice area, you may also meet:
 - dictation and transcription software;
 - billing and accounts systems in finance roles.
 
-You will pick these up on the job, and the habits from the core systems apply to every one of them.
+You will learn these at work, and the habits from the core systems apply to all of them.
 
 ## AI tools
 
-Generative AI tools can draft, summarise and search text. Firms are adopting them at very different speeds, and the Law Society and the SRA have both published material on the opportunities and risks. Three principles matter most for a legal assistant: use only the tools your firm has approved, never put client or confidential information into an unapproved tool, and treat every output as a draft for a human to check. Our guide to [how AI is changing the legal assistant role](/insights/ai-and-the-legal-assistant-role) looks at what is shifting and what isn't.
+Generative AI tools can draft, summarise and search text. Firms are adopting them at very different rates, and the Law Society and the SRA have both published material on the opportunities and risks. Three principles matter most for a legal assistant: use only the tools your firm has approved, never put client or confidential information into an unapproved tool, and treat every output as a draft for a person to check. Our guide to [how AI is changing the legal assistant role](/insights/ai-and-the-legal-assistant-role) covers what is changing and what is not.
 
-## How the systems connect: one task, five systems
+## How do the systems connect?
 
-Take a hypothetical and entirely routine task: a sealed court order lands by email.
+Consider a hypothetical routine task: a sealed court order arrives by email.
 
 ```process
 Email | The order arrives in the fee earner's inbox, which you manage under delegation.
@@ -431,23 +431,23 @@ Calendar | You block out preparation time before the first deadline in the fee e
 Collaboration | You post a short note in the team's matter channel that the order is filed and the dates are awaiting confirmation.
 ```
 
-Five systems, and every step depends on the same thing: the right matter. Filing and recording against the correct matter number is the single most important technology habit in a law firm, and a slip there causes grief all round.
+Every step across these five systems depends on the right matter. Filing and recording against the correct matter number is the most important technology habit in a law firm, and an error there causes problems across all of them.
 
 {{exercise:software-which-system}}
 
 ## Security habits for every system
 
-Law firms sit on valuable confidential information and handle client money, which makes them a tempting target for criminals. Under UK data protection law, firms must keep personal data secure with appropriate technical and organisational measures, and what staff actually do is a large part of that. The habits:
+Law firms hold valuable confidential information and handle client money, which makes them an attractive target for criminals. Under UK data protection law, firms must keep personal data secure with appropriate technical and organisational measures, and staff behaviour is a large part of that. The habits:
 
 - Use strong, unique passwords and the firm's multi-factor authentication.
-- Lock your screen every time you step away, even for the kettle.
+- Lock your screen every time you leave your desk.
 - Use only firm-approved systems and devices for client work.
-- Treat unexpected emails, links, attachments and calls with suspicion, above all anything about payments or bank details.
+- Treat unexpected emails, links, attachments and calls with suspicion, especially anything about payments or bank details.
 - Report anything suspicious, or any mistake, to the person named in your firm's procedure straight away.
 
-The NCSC's guidance for small organisations sets a sensible baseline. Our guide to [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals) goes through the threats in detail, and if you work from home, read [keeping confidential information safe when working remotely](/insights/managing-confidential-information-remotely) and [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace).
+The NCSC's guidance for small organisations sets a sensible baseline. Our guide to [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals) covers the threats in detail, and if you work from home, read [keeping confidential information safe when working remotely](/insights/managing-confidential-information-remotely) and [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace).
 
-## The technology skills employers want
+## Which technology skills do employers want?
 
 When a job advert asks for "good IT skills", it usually means:
 
@@ -457,32 +457,32 @@ When a job advert asks for "good IT skills", it usually means:
 4. Reliable time recording and key date entry in a practice management system.
 5. Practical PDF skills: combining, paginating, bookmarking and redacting.
 6. Sound security habits.
-7. The ability to pick up a new system quickly.
+7. The ability to learn a new system quickly.
 
-Number seven matters most, because no two firms are set up alike. For how to evidence all this in an application, see [how to show practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers).
+The last of these matters most, because no two firms are set up in the same way. For how to evidence these skills in an application, see [how to show practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers).
 
-## Common technology mistakes, and how to avoid them
+## Common technology mistakes and how to avoid them
 
-Most technology disasters in legal support involve no technical failure at all. They are ordinary habits meeting powerful tools.
+Most technology errors in legal support involve no technical failure. They come from ordinary habits applied to powerful tools.
 
 | Mistake | What can go wrong | The habit that prevents it |
 |---|---|---|
-| Filing to the wrong matter | A document vanishes from the team's view, or appears to people who should not see it; time is billed to the wrong client | Check the matter number every time you save, file or record time |
+| Filing to the wrong matter | A document disappears from the team's view, or appears to people who should not see it; time is billed to the wrong client | Check the matter number every time you save, file or record time |
 | Working from a desktop copy | Conflicting versions; superseded drafts sent out | Always open, edit and send from the document management system |
-| Trusting autocomplete | Confidential email sent to the wrong person | Read the recipient line slowly before you press send |
+| Trusting autocomplete | Confidential email sent to the wrong person | Read the recipient line carefully before you send |
 | Leaving tracked changes or comments in | Internal advice or negotiating positions revealed to the other side | Run the firm's final checks and metadata clean-up before anything leaves |
-| Fake redaction | Hidden text recoverable by the recipient | Use proper redaction, apply it and test the result |
+| Ineffective redaction | Hidden text recoverable by the recipient | Use proper redaction, apply it and test the result |
 | Unapproved tools | Client data leaves the firm's protections | Use only firm-approved apps, storage and AI tools |
-| Relying on automated reminders alone | A wrongly entered date triggers a reminder too late, or never | Enter dates with their source and have the fee earner confirm them |
-| Not reporting a slip | A small error becomes a serious breach | Report mistakes immediately under firm procedure |
+| Relying on automated reminders alone | A wrongly entered date triggers a reminder too late, or not at all | Enter dates with their source and have the fee earner confirm them |
+| Not reporting a mistake | A small error becomes a serious breach | Report mistakes immediately under firm procedure |
 
-## Technology and your professional duties
+## How technology relates to your professional duties
 
-Software can look neutral, but every system you touch comes with professional obligations attached. Solicitors must keep their clients' affairs confidential and firms must keep personal data secure, so a document shared too widely in a collaboration tool is a confidentiality problem first and an IT ticket second. Fee earners remain responsible for the work on their matters, which means an automatically generated letter or an AI-drafted summary still needs a human to check it. And firms rely on their systems to supervise work and meet deadlines, which only works if the information in them is accurate and complete.
+Every system you use carries professional obligations. Solicitors must keep their clients' affairs confidential and firms must keep personal data secure, so a document shared too widely in a collaboration tool is a confidentiality problem before it is an IT problem. Fee earners remain responsible for the work on their matters, so an automatically generated letter or an AI-drafted summary still needs a person to check it. Firms also rely on their systems to supervise work and meet deadlines, which works only if the information in them is accurate and complete.
 
-Look at it that way and technology skills and professional standards turn out to be the same skill set. The legal assistant who files accurately, checks generated documents and owns up to problems promptly is making the firm's professional obligations work on an ordinary Wednesday. "Good with computers" barely covers it. Our guide to [professional standards in legal administration](/insights/professional-standards-in-legal-administration) explores those obligations more widely.
+Seen this way, technology skills and professional standards are closely linked. A legal assistant who files accurately, checks generated documents and reports problems promptly is helping the firm meet its professional obligations in daily work. Our guide to [professional standards in legal administration](/insights/professional-standards-in-legal-administration) covers those obligations more widely.
 
-## Learning a new firm's systems quickly
+## How to learn a new firm's systems quickly
 
 ```timeline
 Week 1 | Map the systems | Ask which system holds what: matters, documents, time, dates. Note your logins, the IT help route and the security reporting route.
@@ -496,17 +496,13 @@ Ongoing | Keep up | Systems change; read the update notes and take the training 
 
 ```qa
 Q: Do I need to know a specific practice management system to get a job?
-A: Usually not. Firms use many different products and expect to train new starters on their own set-up. What employers value is evidence that you understand the concepts (matters, versions, key dates, time recording) and can learn systems quickly. Mentioning systems you have used helps; claiming expertise you don't have tends to unravel in the first week.
-Q: Which everyday software skills should I improve first?
-A: Word processing with styles, automatic numbering, track changes and comparison, then disciplined email and calendar management. You will use them on every matter, every day, and mistakes in them are the ones clients see.
+A: Usually not. Firms use many different products and expect to train new starters on their own set-up. Employers value evidence that you understand the concepts (matters, versions, key dates, time recording) and can learn systems quickly. Mentioning systems you have used helps; claiming expertise you do not have is quickly exposed.
 Q: Can I use AI tools to help with my work?
-A: Only tools your firm has approved, for the purposes it allows, and never with client or confidential information unless the tool is approved for that. Treat every output as a draft and tell the fee earner where AI was used. See [AI and the legal assistant role](/insights/ai-and-the-legal-assistant-role).
-Q: What should I do if I think I have made a security mistake?
-A: Report it immediately to the person named in your firm's procedure, with details of what happened. Speed matters, and firms may have legal deadlines for reporting some incidents.
+A: Only tools your firm has approved, for the purposes it allows, and never with client or confidential information unless the tool is approved for that. Tell the fee earner where AI was used. See [AI and the legal assistant role](/insights/ai-and-the-legal-assistant-role).
 ```
 
 ## Where to go next
 
-Start with the systems you will live in: [practice management](/insights/legal-practice-management-systems) and [document management](/insights/document-management-in-law-firms). The Academy's [curriculum](/curriculum) includes a full module on legal technology and software and another on data protection and information security, and the [ALA Certified Legal Assistant qualification](/qualification) assesses both as part of a private professional credential. To see technology and practical judgement collide in a realistic working day, try the [free first-day lesson](/first-day).
+Start with the systems you will use most: [practice management](/insights/legal-practice-management-systems) and [document management](/insights/document-management-in-law-firms). The Academy's [curriculum](/curriculum) includes a full module on legal technology and software and another on data protection and information security, and the [ALA Certified Legal Assistant qualification](/qualification) assesses both as part of a private professional credential. To see technology and practical judgement applied in a realistic working day, try the [free first-day lesson](/first-day).
 
 {{cta:free-lesson}}

@@ -11,26 +11,25 @@ const pools = [
 ];
 const poolMax = Math.max(1, ...pools.map((p) => p.v));
 const rows: { key: string; v: number; l: string; d: string }[] = [
-  { key: "modules", v: s.modules, l: "Modules", d: "A structured programme from the legal profession to practice areas" },
-  { key: "lessons", v: s.lessons, l: "Interactive lessons", d: `${fmt(s.activities)} hands-on activities built in` },
+  { key: "modules", v: s.modules, l: "Modules", d: "Covering the legal profession, core practice skills and individual practice areas" },
+  { key: "lessons", v: s.lessons, l: "Interactive lessons", d: `Containing ${fmt(s.activities)} interactive activities` },
   { key: "simulations", v: s.simulations, l: "Workplace simulations", d: `Set in ${s.firms} fictional law firms` },
-  { key: "diagrams", v: s.diagrams, l: "Educational diagrams", d: "Explorable, each with a text alternative" },
+  { key: "diagrams", v: s.diagrams, l: "Diagrams", d: "Explorable, each with a text alternative" },
   { key: "resources", v: s.resources, l: "Professional resources", d: "Checklists, templates and quick references" },
-  { key: "cpd", v: s.cpdUnits, l: "CPD units", d: "An annual development library for certified members" },
+  { key: "cpd", v: s.cpdUnits, l: "CPD units", d: "Annual CPD for certified members" },
 ];
 ---
 <section class="ps-scale" aria-labelledby="ps-scale-h" data-reveal>
   <div class="wrap">
     <div class="ps-scale-head">
-      <p class="eyebrow">Platform scale</p>
-      <h2 id="ps-scale-h">Built in depth, <span class="ps-gold">and counted from what is live today.</span></h2>
-      <p class="ps-note">Every figure on this page is counted from the content learners can use now. None is a target.</p>
+      <h2 id="ps-scale-h">The programme <span class="ps-gold">in figures</span></h2>
+      <p class="ps-note">Every figure on this page is counted from the content published on the platform today. None is a target.</p>
     </div>
     <div class="ps-scale-grid">
       <div class="ps-scale-lead" data-testid="stat-questions">
         <span class="ps-num ps-num-xl" data-count={s.questions}>{fmt(s.questions)}</span>
         <span class="ps-scale-l">Assessment questions</span>
-        <span class="ps-scale-d">Across practice, module assessment and final examination pools, marked on the Academy's servers.</span>
+        <span class="ps-scale-d">Drawn from separate pools for practice, module assessments and the final examination, and marked on the Academy's servers.</span>
         <ul class="ps-pools" aria-label="Questions by pool (a question can sit in more than one pool)">
           {pools.map((p, i) => <li style={`--i:${i}`}><span>{p.l}</span><b>{fmt(p.v)}</b><i style={`--w:${Math.round((p.v / poolMax) * 100)}%`}></i></li>)}
         </ul>

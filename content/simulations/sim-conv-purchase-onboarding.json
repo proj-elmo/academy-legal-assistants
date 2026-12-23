@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Conveyancing assistant in the Leicester residential team, supporting Sana Chaudhry (Solicitor). You prepare onboarding files and matter openings for Sana's review.",
-  "briefing": "It is Monday morning at Quillfield Property Lawyers. Daniel and Abena Mensah have accepted an offer on **14 Harrowden Close, Oadby** through {{agentName}} and returned the firm's instruction forms over the weekend. Matter **24187-001** has been created in *pending* status, which means no work beyond onboarding can be done on it.\n\nSana has asked you to prepare the onboarding file so she can decide whether the matter can be opened. You need to read the inbox and documents, work out what is complete and what is not, fill in the matter opening form accurately, and deal with one email that should not be answered in the way its sender wants.\n\nYou are not deciding whether the firm acts, or whether anything is suspicious enough to report externally. That is for Sana, the COLP and the MLRO. Your job is to notice, record and escalate correctly, and to keep the clients informed without saying anything you should not.",
+  "briefing": "It is Monday morning at Quillfield Property Lawyers. Daniel and Abena Mensah have accepted an offer on **14 Harrowden Close, Oadby** through {{agentName}} and returned the firm's instruction forms over the weekend. Matter **24187-001** has been created in *pending* status, which means no work beyond onboarding can be done on it.\n\nSana has asked you to prepare the onboarding file so she can decide whether the matter can be opened. You need to read the inbox and documents, work out what is complete and what is not, fill in the matter opening form accurately, and deal with one email that should not be answered in the way its sender wants.\n\nYou are not deciding whether the firm acts, or whether anything is suspicious enough to report externally. That is for Sana, the COLP and the MLRO. Your job is to notice, record and escalate correctly, and to keep the clients informed without saying anything you should not.\n\nEach task is marked against its rubric. Identifying what is outstanding and completing the matter opening form carry the most weight.",
   "variables": {
     "agentName": ["Halden & Co Estate Agents", "Castlegate Property Agents", "Merriott Homes"],
     "negotiator": ["Lucy Prentice", "Arjun Bal", "Hollie Grant"],
@@ -24,7 +24,7 @@
         "cc": [],
         "received": "D+0 08:05",
         "subject": "24187-001 Mensah – onboarding file please",
-        "body": "Morning,\n\nThe Mensahs' forms came in over the weekend. Could you put the onboarding file together this morning and complete the matter opening form on the system? Please follow the AML and source of funds policy to the letter – Northfold are the lender and they audit us.\n\nI'm in completions until 12:30. Leave anything that needs my decision in a note on the file and flag it in chat. Don't request the contract pack until I've signed off the opening.\n\nThanks,\nSana\n\n**Sana Chaudhry** | Solicitor | Residential Conveyancing\nQuillfield Property Lawyers LLP | Leicester | ext. 214",
+        "body": "Morning,\n\nThe Mensahs' forms came in over the weekend. Could you put the onboarding file together this morning and complete the matter opening form on the system? Please follow the AML and source of funds policy to the letter. Northfold are the lender and they audit us.\n\nI'm in completions until 12:30. Leave anything that needs my decision in a note on the file and flag it in chat. Don't request the contract pack until I've signed off the opening.\n\nThanks,\nSana\n\n**Sana Chaudhry** | Solicitor | Residential Conveyancing\nQuillfield Property Lawyers LLP | Leicester | ext. 214",
         "attachments": [],
         "important": true
       },
@@ -35,7 +35,7 @@
         "cc": ["Abena Mensah <abena.mensah@fastpost.example>"],
         "received": "D-1 21:47",
         "subject": "Forms and ID for 14 Harrowden Close",
-        "body": "Hi,\n\nPlease find attached our signed client care letter, the questionnaire and photos of our passports and driving licences. We have also done the online ID check from your link.\n\nThe price is £325,000. We have a mortgage offer in principle from Northfold for £292,500. The deposit is £32,500 – £6,500 is our savings and £26,000 is a gift from my mum, Grace Mensah, who is helping us get on the ladder. She will email you directly about sending it.\n\nWe are currently renting in Coventry but my new job is in Leicester so we're keen to move quickly. The seller is moving abroad and wants to complete within about ten weeks.\n\nThanks,\nDaniel Mensah\n07700 900418",
+        "body": "Hi,\n\nPlease find attached our signed client care letter, the questionnaire and photos of our passports and driving licences. We have also done the online ID check from your link.\n\nThe price is £325,000. We have a mortgage offer in principle from Northfold for £292,500. The deposit is £32,500: £6,500 is our savings and £26,000 is a gift from my mum, Grace Mensah, who is helping us get on the ladder. She will email you directly about sending it.\n\nWe are currently renting in Coventry but my new job is in Leicester so we're keen to move quickly. The seller is moving abroad and wants to complete within about ten weeks.\n\nThanks,\nDaniel Mensah\n07700 900418",
         "attachments": ["doc-1", "doc-2"],
         "important": false
       },
@@ -46,7 +46,7 @@
         "cc": [],
         "received": "D-3 16:12",
         "subject": "Memorandum of sale – 14 Harrowden Close, Oadby LE2",
-        "body": "Good afternoon,\n\nPlease find attached the memorandum of sale for the above. Offer of £325,000 accepted (asking price £320,000 – there were three offers). Buyers: Mr Daniel Mensah and Mrs Abena Mensah. Seller: Mr Lewis Okoro.\n\nSeller's solicitors: Quillfield Property Lawyers LLP, Market Harborough office (Kwame Osei).\n\nWe'd be grateful for confirmation of instructions and an idea of timescales.\n\nKind regards,\n{{negotiator}}\nSales Progressor | {{agentName}}",
+        "body": "Good afternoon,\n\nPlease find attached the memorandum of sale for the above. Offer of £325,000 accepted (asking price £320,000; there were three offers). Buyers: Mr Daniel Mensah and Mrs Abena Mensah. Seller: Mr Lewis Okoro.\n\nSeller's solicitors: Quillfield Property Lawyers LLP, Market Harborough office (Kwame Osei).\n\nWe'd be grateful for confirmation of instructions and an idea of timescales.\n\nKind regards,\n{{negotiator}}\nSales Progressor | {{agentName}}",
         "attachments": ["doc-3"],
         "important": false
       },
@@ -68,7 +68,7 @@
         "cc": [],
         "received": "D-7 09:00",
         "subject": "Reminder: gifted deposits and third-party funds",
-        "body": "All,\n\nA reminder after last month's file audit. Where any part of a purchase price comes from a gift, the donor is treated as part of our checks: we need the donor's ID, evidence of the donor's source of funds and a signed gifted deposit declaration **before** we accept money from them. The fee earner must ensure the lender knows about the gift where the lender's instructions require it.\n\nWe do not accept cash. Requests to keep information from a lender, or to route money through people who are not our client or a verified donor, must go to the fee earner and to me on the internal report form. Please do not discuss these concerns with clients or donors – leave that to the fee earner and me.\n\nRavi Sharma\nCompliance Manager and MLRO | ext. 260",
+        "body": "All,\n\nA reminder after last month's file audit. Where any part of a purchase price comes from a gift, the donor is treated as part of our checks: we need the donor's ID, evidence of the donor's source of funds and a signed gifted deposit declaration **before** we accept money from them. The fee earner must ensure the lender knows about the gift where the lender's instructions require it.\n\nWe do not accept cash. Requests to keep information from a lender, or to route money through people who are not our client or a verified donor, must go to the fee earner and to me on the internal report form. Please do not discuss these concerns with clients or donors. Leave that to the fee earner and me.\n\nRavi Sharma\nCompliance Manager and MLRO | ext. 260",
         "attachments": ["doc-6"],
         "important": false
       }
@@ -147,7 +147,7 @@
     "matters": ["mt-mensah-pur"],
     "chat": [
       { "from": "p-taylor", "at": "D+0 08:41", "text": "FYI the Mensah client care letter is signed by both, I've saved it. Didn't get to the ID review on Friday, sorry!" },
-      { "from": "p-osei", "at": "D+0 09:12", "text": "Morning – I've got a new sale in Harborough, Okoro, 14 Harrowden Close. Agent says the buyers are using Leicester? Small world." }
+      { "from": "p-osei", "at": "D+0 09:12", "text": "Morning. I've got a new sale in Harborough, Okoro, 14 Harrowden Close. Agent says the buyers are using Leicester? Small world." }
     ]
   },
   "tasks": [
@@ -232,7 +232,7 @@
         },
         "s3": {
           "speaker": "Daniel Mensah",
-          "text": "Fine. Last thing – the agent said the seller is using a firm in Market Harborough. Is that you lot? Could you ask them what the seller would really accept? He's in a hurry to leave.",
+          "text": "Fine. Last thing: the agent said the seller is using a firm in Market Harborough. Is that you lot? Could you ask them what the seller would really accept? He's in a hurry to leave.",
           "choices": [
             { "text": "I'll check with Sana who is acting for the seller and she'll come back to you. I can't share anything about anyone else's matter.", "next": "end-good", "score": 2, "feedback": "Right. The possible conflict is Sana's and the COLP's to resolve, and information about the seller is confidential." },
             { "text": "Yes, my colleague Kwame has the sale. I'll ask him what the seller's bottom line is.", "next": "end-bad", "score": 0, "feedback": "This would breach the seller's confidentiality and treats the conflict as an opportunity." },

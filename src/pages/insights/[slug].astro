@@ -177,7 +177,7 @@ const jsonld = [
       <aside class="ins-rail" aria-label="Article tools">
         {showToc && <Toc headings={r.headings} label={isGuide ? "In this guide" : "In this article"} />}
         {cornerstone && (
-          <div class="ins-rail-note"><p class="ins-rail-h">Start here</p><a href={cornerstone.url}>{cornerstone.title}</a></div>
+          <div class="ins-rail-note"><p class="ins-rail-h">Main guide on this topic</p><a href={cornerstone.url}>{cornerstone.title}</a></div>
         )}
       </aside>
 
@@ -298,7 +298,7 @@ const jsonld = [
   {related.length > 0 && (
     <section class="ins-related" aria-labelledby="rel-h">
       <div class="wrap">
-        <div class="ins-sec-head"><h2 id="rel-h">Continue reading</h2><a class="ins-more" href="/insights#library"><span class="arrow">The library</span></a></div>
+        <div class="ins-sec-head"><h2 id="rel-h">Related articles</h2><a class="ins-more" href="/insights#library"><span class="arrow">All articles</span></a></div>
         <div class="ins-related-grid" style={`--n:${Math.max(3, related.length)}`}>
           {related.map((c) => <Story card={c} size="md" level={3} label={c.label} />)}
         </div>

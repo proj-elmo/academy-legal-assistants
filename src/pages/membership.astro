@@ -3,6 +3,7 @@ import Base from "~/layouts/Base.astro";
 import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
+import "~/styles/commerce.css";
 import { getSettings } from "~/lib/server/settings";
 import { fmtMoney } from "~/lib/server/time";
 
@@ -16,63 +17,71 @@ const saving = s.pricing.monthlyPence * 12 - s.pricing.annualPence;
 const user = Astro.locals.user;
 ---
 <Base
-  title="ALA Membership — CPD and Active ALA Certified status"
-  description={`ALA Membership for certified legal assistants: the CPD library, Active ALA Certified status, the active badge and priority directory placement. ${monthly} a month or ${annual} a year.`}
+  title="Membership and annual CPD"
+  description={`ALA membership for ALA Certified Legal Assistants. Members pass ${c.unitsRequired} CPD units in each certification year to hold Active ALA Certified status. ${monthly} a month or ${annual} a year.`}
 >
   <PageHead
-    eyebrow="Membership"
-    title="ALA Membership"
-    lede="Certification shows what you knew when you qualified. Membership and annual CPD keep your certification active — and tell employers so, publicly."
+    title="Membership and annual CPD"
+    lede={`ALA certification records that you passed the programme's assessments. Membership is the professional commitment that follows it: members pass ${c.unitsRequired} CPD units in each certification year, and while they do, the Academy shows their certification as active.`}
     crumbs={[["", "Membership"]]}
     motif="arches"
   >
-    <p class="mk-head-meta"><span><strong>{monthly}</strong> a month</span><span>or <strong>{annual}</strong> a year</span><span>For certified holders</span></p>
+    <p class="mk-head-meta"><span><strong>{monthly}</strong> a month</span><span>or <strong>{annual}</strong> a year</span><span>For ALA Certified holders</span></p>
     <div class="btn-row mt-2">
-      {user ? <a class="btn btn-lg" href="/membership/manage"><span class="arrow">Manage membership</span></a> : <a class="btn btn-lg" href="/login?next=/membership/manage"><span class="arrow">Sign in to subscribe</span></a>}
-      <a class="btn btn-outline btn-lg" href="/qualification">Not certified yet?</a>
+      {user ? <a class="btn btn-lg" href="/membership/manage"><span class="arrow">Manage your membership</span></a> : <a class="btn btn-lg" href="/login?next=/membership/manage"><span class="arrow">Sign in to start membership</span></a>}
+      <a class="btn btn-outline btn-lg" href="/qualification">Explore the certification</a>
     </div>
   </PageHead>
 
-  <section class="section" aria-labelledby="adds-h">
+  <section class="section" aria-labelledby="req-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="adds-h">What membership adds.</h2>
-        <p>Available to holders of the ALA Certified Legal Assistant credential. It adds to your certification; it does not replace it.</p>
+        <h2 id="req-h">Requirements for Active ALA Certified status</h2>
+        <p>Membership is open to holders of the ALA Certified Legal Assistant designation. To hold Active ALA Certified status, a member must meet both of the following requirements in each certification year.</p>
       </div>
-      <ol class="mk-rows">
-        <li><span class="n">i.</span><h3>The CPD library</h3><p>Practical Continuing Professional Development units across professional skills, legal administration, practice areas, technology, confidentiality, compliance and professional development. Each takes about half an hour and ends with an automatically marked assessment ({c.questionCount} questions, pass mark {c.passPercent}%).</p></li>
-        <li><span class="n">ii.</span><h3>Active ALA Certified status</h3><p>Pass {c.unitsRequired} different CPD units in each twelve-month certification period and your certification renews automatically. The active gold badge appears on your directory profile and verification page.</p></li>
-        <li><span class="n">iii.</span><h3>Your renewal date, shown publicly</h3><p>Employers can see the date your active certification runs to, on your profile and when they check your credential ID.</p></li>
-        <li><span class="n">iv.</span><h3>Priority directory placement</h3><p>Active ALA Certified profiles appear ahead of others in directory search results.</p></li>
-      </ol>
+      <dl class="mk-dl">
+        <dt>Active membership</dt>
+        <dd>A paid monthly or annual membership, or the months of membership included with ALA Complete. Paid membership renews automatically until you cancel it.</dd>
+        <dt>Annual CPD</dt>
+        <dd>{c.unitsRequired} different CPD units passed before the certification year ends. Each unit is a short written update of about half an hour, followed by an assessed quiz of {c.questionCount} questions with a pass mark of {c.passPercent}%. A unit counts once only, and new units are added each year.</dd>
+        <dt>Certification year</dt>
+        <dd>The first certification year runs for twelve months from the day you certify. When both requirements are met, the next certification year begins on the renewal date.</dd>
+        <dt>CPD topics</dt>
+        <dd>Units are published in seven categories: legal administration, practice areas, compliance, confidentiality, legal technology, professional skills and professional development.</dd>
+      </dl>
     </div>
   </section>
 
-  <section class="section bg-paper rule-top" aria-labelledby="ind-h">
-    <div class="wrap split split-top">
-      <div>
-        <h2 id="ind-h">Three independent facts.</h2>
-        <p>We keep your qualification, your membership and your annual certification period separate, so the public record is always accurate:</p>
-        <ul class="mk-rows" style="margin-top:1.5rem">
-          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Certified</h3><p>You passed the programme. This does not lapse if you never subscribe or later cancel.</p></li>
-          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Subscribed</h3><p>Your membership is active (paid, or included in your first year with ALA Complete).</p></li>
-          <li style="grid-template-columns:1fr 2fr"><h3 style="font-size:1.1rem">Current this year</h3><p>Your annual certification period is current: it renews when you complete the CPD requirement.</p></li>
-        </ul>
-        <p class="mt-1">Active ALA Certified status is shown only when all three are true. If any one stops being true, the active badge is withdrawn and your profile shows your earned qualification alone.</p>
-      </div>
-      <div>
-        <h3>Renewal and lapses</h3>
-        <p>Your first certification period starts on the day you certify and lasts twelve months. Pass {c.unitsRequired} CPD units within it and, with an active membership, the next period starts automatically. We remind you before the end date if units are outstanding. If a period lapses, pass {c.unitsRequired} units within any twelve months, with an active membership, to reinstate it straight away.</p>
-        <p>If a membership payment fails, the badge stays visible for a grace period of {r.pastDueGraceDays} days while the payment is retried. After that it is hidden until payment succeeds.</p>
-        <h3 class="mt-2">Cancelling</h3>
-        <p>You can cancel at any time from your account. Cancellation takes effect at the end of the period you have paid for; the badge remains until then. Your certification is unaffected. See our <a href="/refunds">refunds and cancellation policy</a>.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="price-h">
+  <section class="section bg-paper rule-top" aria-labelledby="status-h">
     <div class="wrap">
-      <h2 id="price-h">Price.</h2>
+      <h2 id="status-h">Earned certification and active certification</h2>
+      <div class="cm-two">
+        <div class="cm-card">
+          <h3>ALA Certified</h3>
+          <p>You become ALA Certified when you pass every module assessment, the certification simulations and the final examination. This is a historical record of what you achieved. It does not lapse, and it remains on your verification page whether or not you become a member.</p>
+        </div>
+        <div class="cm-card">
+          <h3>Active ALA Certified</h3>
+          <p>Active status shows that your certification is current. The Academy displays it only while your membership is active and your certification year is current. If either requirement is not met, the active badge is withdrawn and your profile and verification page show your earned certification alone.</p>
+        </div>
+      </div>
+      <p class="mt-2">While you hold Active ALA Certified status, the active badge and your renewal date appear on your directory profile and on your verification page, so an employer who checks your credential ID can see that your certification is current. Active profiles also appear ahead of others in directory search results.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="renew-h">
+    <div class="wrap mk-cols">
+      <h2 id="renew-h" style="column-span:all">Renewal, lapses and cancellation</h2>
+      <p><strong>Renewal.</strong> If you pass {c.unitsRequired} CPD units within your certification year and your membership is active, the next certification year starts automatically. The Academy emails you before the end date if units are outstanding.</p>
+      <p><strong>Lapsed status.</strong> If a certification year ends without both requirements met, Active status lapses. Your earned certification is unaffected. To reinstate Active status, pass {c.unitsRequired} CPD units within any twelve months while your membership is active. Reinstatement takes effect as soon as the final unit is passed.</p>
+      <p><strong>Failed payments.</strong> If a membership payment fails, the active badge remains visible for {r.pastDueGraceDays} days while the payment is retried. After that it is hidden until the payment succeeds.</p>
+      <p><strong>Cancelling.</strong> You can cancel at any time from your account. Cancellation takes effect at the end of the period you have paid for, and the active badge remains until then. See the <a href="/refunds">refunds and cancellation policy</a>.</p>
+    </div>
+  </section>
+
+  <section class="section bg-paper rule-top" aria-labelledby="price-h">
+    <div class="wrap">
+      <h2 id="price-h">Membership fees</h2>
       <div class="mk-sched-wrap">
         <table class="mk-sched stack-sm" style="max-width:760px">
           <thead><tr><th scope="col">Plan</th><th scope="col">Billing</th><th scope="col" class="num">Price</th></tr></thead>
@@ -82,9 +91,9 @@ const user = Astro.locals.user;
           </tbody>
         </table>
       </div>
-      <p class="mk-aside-note">Payments are taken securely by Stripe. Membership is optional; it is not required to hold your earned qualification. The Academy's CPD programme is an internal professional development standard and is not externally accredited.</p>
+      <p class="mk-aside-note">Payments are processed by Stripe. Membership is optional and is not required to keep your earned certification. Academy CPD is the Academy's internal professional development standard and is not externally accredited. ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor or paralegal status.</p>
     </div>
   </section>
 
-  <ClosingCta eyebrow="For employers" title="Check whether a certification is active." text="Enter a credential ID to see whether the holder is Active ALA Certified and the date it is valid until." primary={["/verify", "Verify a certificate"]} secondary={["/directory", "Search the directory"]} />
+  <ClosingCta eyebrow="For employers" title="Check whether a certification is active" text="Enter a credential ID to see whether the holder is Active ALA Certified and the date their current certification year ends." primary={["/verify", "Verify a certificate"]} secondary={["/directory", "Find a legal assistant"]} />
 </Base>

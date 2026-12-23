@@ -9,7 +9,7 @@
   "estimatedMinutes": 45,
   "certification": true,
   "you": "Legal assistant supporting Helena Marsden (Corporate, London) and, this month, Wei Ling Tan (Banking and finance, Singapore). Grace Bailey is the team's senior legal assistant.",
-  "briefing": "It is **08:50 on Monday**. Oriel Bidco's acquisition of **Tessellate Software Ltd** (20417-0012) completes today at **15:00**. The purchase money arrived in the firm's client account this morning. Finance's internal cut-off for same-day payments is **15:30**.\n\nYour inbox shows:\n\n- an email that claims to come from the sellers' solicitors and asks for the completion money to go to **new bank details**\n- an out-of-office reply showing that the **funds flow memo** you sent at 08:40 went to the wrong Thomas\n- Wei Ling Tan in **Singapore (8 hours ahead of London today)** needs documents and a call\n- Marta wants signing packs for another deal by 15:00\n- Helena wants the Tessellate bill narratives cleaned up before the **17:00 bill run**.\n\nThis is a certification simulation. It tests whether you can prioritise, protect client money and confidential information, escalate correctly, and keep partners in two time zones informed. Use the firm's conventions in the inbox and documents. You will complete six tasks.",
+  "briefing": "It is **08:50 on Monday**. Oriel Bidco's acquisition of **Tessellate Software Ltd** (20417-0012) completes today at **15:00**. The purchase money arrived in the firm's client account this morning. Finance's internal cut-off for same-day payments is **15:30**.\n\nYour inbox shows:\n\n- an email that claims to come from the sellers' solicitors and asks for the completion money to go to **new bank details**\n- an out-of-office reply showing that the **funds flow memo** you sent at 08:40 went to the wrong Thomas\n- Wei Ling Tan in **Singapore (8 hours ahead of London today)** needs documents and a call\n- Marta wants signing packs for another deal by 15:00\n- Helena wants the Tessellate bill narratives cleaned up before the **17:00 bill run**.\n\nThis is a certification simulation. It tests whether you can prioritise, protect client money and confidential information, escalate correctly, and keep partners in two time zones informed. Use the firm's conventions in the inbox and documents. You will complete six tasks.\n\nEach task is marked against its rubric. Raising the alarm about the bank details email carries the most weight, followed by ordering the day and dealing with the misdirected memo.",
   "variables": {
     "fraudAccountEnding": ["7781", "3092", "5520"],
     "incidentRef": ["INC-2291", "INC-2307", "INC-2318"],
@@ -163,7 +163,7 @@
         { "id": "p5", "text": "Prepare for the completion agenda tick-off with Helena", "why": "Needed before 15:00. Helena is in her board meeting until 12:00 anyway." },
         { "id": "p6", "text": "Conformed copy and CP satisfaction letter for Wei Ling (01:00 London deadline)", "why": "A real deadline, but there are several hours of working time left today." },
         { "id": "p7", "text": "Clean up the Tessellate bill narratives before the 17:00 bill run", "why": "This has to be done today, but money and data protection come first." },
-        { "id": "p8", "text": "Accept the invitation to next month's DMS training", "why": "Not time-sensitive." }
+        { "id": "p8", "text": "Accept the invitation to next month's DMS training", "why": "Training next month can be accepted at any point this week. It should not take time from completion-day work." }
       ],
       "rubric": "Scored on how close each action is to its model position. If p1 and p2 are not both in the top two (in any order), the task is capped at 50%.",
       "modelAnswer": "1–2: the bank-details alert and the misdirected email report, in either order. Both protect client money and data, and both get harder to fix by the minute. 3: Wei Ling's call, because the window closes at 10:00. 4: warn Marta. 5: completion tick-off. 6: conformed copy. 7: narratives. 8: training. The first four take minutes each, so you are working on substantive tasks before 09:30."
@@ -189,7 +189,7 @@
           "label": "Opening",
           "multi": false,
           "options": [
-            { "text": "Helena, Simon – I'm flagging an email received at 07:58 that I believe is a payment-fraud attempt on today's completion. I have also left Helena a mobile message.", "correct": true, "why": "Gets to the point and confirms that you have used the quickest channel to reach the partner." },
+            { "text": "Helena, Simon, I'm flagging an email received at 07:58 that I believe is a payment-fraud attempt on today's completion. I have also left Helena a mobile message.", "correct": true, "why": "Gets to the point and confirms that you have used the quickest channel to reach the partner." },
             { "text": "Hope you're both well. Just a heads-up on something that may be nothing.", "correct": false, "why": "Plays down a serious risk." }
           ]
         },

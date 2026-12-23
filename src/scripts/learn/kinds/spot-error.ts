@@ -52,7 +52,7 @@ export function spotError(host: Host): KindApi {
         const cls = s.error ? (on ? "is-found" : "is-missed") : "is-false";
         b.classList.add(cls);
         b.append(h("sup", { class: "se-ref", "aria-hidden": "true" }, String(n)));
-        const label = s.error ? (on ? "Found" : "Missed") : "Not an error";
+        const label = s.error ? (on ? "Error found" : "Error missed") : "Flagged, but not an error";
         notes.append(h("li", { class: cls },
           h("span", { class: "se-label" }, `${n}. ${label}`),
           h("q", {}, s.text),

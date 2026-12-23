@@ -23,7 +23,7 @@ const data = JSON.stringify({ questions: session.questions, xpRevision: XP.revis
       <h1>{session.focus ? competencyLabel(session.focus) : "Revision session"}</h1>
       <p>{session.focus
         ? "Questions from this competency, matched to your current mastery."
-        : "A mix of questions due for spaced review, ones you have found difficult, and your weakest competencies."}</p>
+        : "Questions due for spaced review, questions you have previously answered incorrectly, and questions from your weakest competencies."}</p>
     </div>
     <form method="get" action="/revision" class="en-inline">
       <label class="sr-only" for="focus">Focus on a competency</label>
@@ -37,22 +37,22 @@ const data = JSON.stringify({ questions: session.questions, xpRevision: XP.revis
 
   <div class="row small muted mb-1" style="gap:.5rem 1.25rem">
     <span>{session.questions.length} question{session.questions.length === 1 ? "" : "s"}</span>
-    <span>Practice questions only — graded assessment and examination questions are never used here.</span>
-    <span>{awarded ? "Today's revision XP earned" : `Answer ${Math.max(0, REVISION_MIN_ANSWERS - today.answered)} more today for +${XP.revision} XP`}</span>
+    <span>Practice questions only. Graded assessment and examination questions are never used in revision.</span>
+    <span>{awarded ? "Today's revision XP earned" : `Answer ${Math.max(0, REVISION_MIN_ANSWERS - today.answered)} more today to earn ${XP.revision} XP`}</span>
   </div>
 
   {session.questions.length ? (
     <div data-revision style="max-width:820px">
       <div class="en-steps" data-steps aria-hidden="true"></div>
       <div data-stage aria-live="off">
-        <noscript><p class="notice notice-warn">Revision needs JavaScript for immediate feedback.</p></noscript>
+        <noscript><p class="notice notice-warn">Revision requires JavaScript to show feedback.</p></noscript>
       </div>
     </div>
   ) : (
     <section class="en-card" style="max-width:640px">
-      <h2 class="en-h2">Nothing to revise {session.focus ? "in this competency " : ""}yet</h2>
-      <p class="muted">{session.focus ? "There are no practice questions for this competency in the modules you have studied. Try a mixed session, or continue your pathway." : "Revision draws on the modules you have studied. Complete a lesson to unlock questions."}</p>
-      <div class="btn-row"><a class="btn" href="/learn">Go to pathway</a>{session.focus && <a class="btn btn-outline" href="/revision">Mixed session</a>}</div>
+      <h2 class="en-h2">No questions available {session.focus ? "in this competency " : ""}yet</h2>
+      <p class="muted">{session.focus ? "The modules you have studied contain no practice questions for this competency. Try a mixed session or continue with your next lesson." : "Revision draws on the modules you have studied. Questions become available once you complete a lesson."}</p>
+      <div class="btn-row"><a class="btn" href="/learn">Continue studying</a>{session.focus && <a class="btn btn-outline" href="/revision">Mixed session</a>}</div>
     </section>
   )}
   <script type="application/json" id="revision-data" set:html={data}></script>

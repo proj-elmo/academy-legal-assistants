@@ -45,7 +45,7 @@ export async function postJson<T = any>(url: string, body: unknown): Promise<T &
     if (!r.ok) return { ...(data as object), ok: false, error: (data as any).error ?? `Request failed (${r.status})` } as any;
     return data as any;
   } catch {
-    return { ok: false, error: "Network problem. Your answer was not saved; please try again." } as any;
+    return { ok: false, error: "Connection problem. Your answer was not saved. Try again." } as any;
   }
 }
 

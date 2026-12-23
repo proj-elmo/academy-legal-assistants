@@ -26,7 +26,7 @@ const defaultTier = tiers.find((t) => t.percent === a.standardPercent)?.id ?? ti
 const vatWord = a.vatRatePercent ? `excluding VAT at ${a.vatRatePercent}%` : "";
 ---
 <div class="af-calc" data-af-calc data-config={JSON.stringify(cfg)}>
-  <div class="af-calc-controls" role="group" aria-label="Earnings calculator inputs">
+  <div class="af-calc-controls" role="group" aria-label="Commission calculator inputs">
     <div class="af-range">
       <div class="af-range-top"><label for="calc-visitors">Visitors you refer each month</label><output for="calc-visitors" data-out="visitors">{defaults.visitors.toLocaleString("en-GB")}</output></div>
       <input id="calc-visitors" type="range" min="50" max="5000" step="50" value={defaults.visitors} data-in="visitors" aria-describedby="calc-visitors-h" />
@@ -65,7 +65,7 @@ const vatWord = a.vatRatePercent ? `excluding VAT at ${a.vatRatePercent}%` : "";
   </div>
 
   <div class="af-calc-out" aria-labelledby="calc-out-h">
-    <p class="af-illus" id="calc-out-h">Illustrative — not a guarantee of earnings</p>
+    <p class="af-illus" id="calc-out-h">Illustration only. Not a forecast or a guarantee of earnings</p>
     <dl class="af-calc-figs" aria-live="polite" aria-atomic="true">
       <div><dt>Estimated enrolments a month</dt><dd data-res="enrolments">{fmtCount(e.enrolments)}</dd></div>
       <div class="is-main"><dt>Estimated monthly commission</dt><dd data-res="monthly" data-testid="calc-monthly">{fmtEstimate(e.monthlyPence, cur)}</dd></div>
@@ -77,7 +77,7 @@ const vatWord = a.vatRatePercent ? `excluding VAT at ${a.vatRatePercent}%` : "";
       <p class="af-formula-h">How this is worked out</p>
       <p><span class="af-f">visitors × share who enrol = enrolments</span><span class="af-f">enrolments × average price excluding VAT × rate = commission</span></p>
       <p class="small">Prices used: ALA Certification {fmtMoney(s.pricing.certificationPence, cur)}, ALA Complete {fmtMoney(s.pricing.completePence, cur)}{vatWord ? `, both including VAT; commission is calculated on the price ${vatWord}` : ""}. At the selected rate that is <span data-res="perCert">{fmtMoney(Math.round(e.perCertificationPence), cur)}</span> per ALA Certification and <span data-res="perComplete">{fmtMoney(Math.round(e.perCompletePence), cur)}</span> per ALA Complete.</p>
-      <p class="small">The estimate assumes every enrolment is paid in full and none is refunded, and that no discount applies. Real results depend entirely on your audience and how you promote the Academy. Many affiliates will earn less.</p>
+      <p class="small">The calculation assumes every enrolment is paid in full, none is refunded and no discount applies. Actual commission depends entirely on your audience and how you promote the Academy, and many affiliates receive little or none.</p>
     </div>
   </div>
 </div>

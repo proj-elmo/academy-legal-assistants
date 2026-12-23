@@ -41,7 +41,7 @@ A good message lets the fee earner act without needing to ask you anything. Copy
 
 **What I told the caller:** [For example: "I said Ms Adeyemi is in a meeting until 3pm and will call back today." Record any expectation you set.]
 
-**Urgency:** [Routine / today / urgent — tick one and say why]
+**Urgency:** [Routine / today / urgent: tick one and say why]
 
 **Action taken:** [For example: emailed message to fee earner at 11:42; also told secretary on Teams; diarised chase for 3pm]
 
@@ -60,7 +60,7 @@ A good message lets the fee earner act without needing to ask you anything. Copy
 **Reason for call:** Mr Hughes has received an email "from your firm" asking him to send the deposit to a new account. He wants to know if it is genuine. He has not sent any money.
 **Deadline:** Exchange planned for Thursday.
 **What I told him:** Not to send any money or reply to that email, and that Ms Raman or a colleague would call him back this morning.
-**Urgency:** Urgent — possible payment fraud.
+**Urgency:** Urgent: possible payment fraud.
 **Action taken:** Called Ms Raman's mobile at 11:38 (no answer), told her supervisor Mark Lindqvist in person at 11:40; emailed this message to both.
 **Follow-up:** Check at 12:15 that Mr Hughes has been called.
 

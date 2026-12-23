@@ -218,7 +218,7 @@ a.ins-art:hover > svg, a.ins-art:hover > img { transform: scale(1.025); }
 .ins-lib-head h1, .ins-lib-head h2 { margin: 0; font-size: clamp(1.8rem, 3vw, 2.5rem); }
 .ins-lib-total { margin: 0; font-size: 0.85rem; color: var(--muted); }
 .ins-lib-grid { display: grid; grid-template-columns: 272px minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3.25rem); align-items: start; }
-.ins-filters { position: sticky; top: 5.5rem; background: var(--white); border: 1px solid var(--rule); padding: 1.25rem; font-size: 0.95rem; }
+.ins-filters { position: sticky; top: 5.5rem; max-height: calc(100vh - 6.5rem); overflow-y: auto; overscroll-behavior: contain; background: var(--white); border: 1px solid var(--rule); padding: 1.25rem; font-size: 0.95rem; }
 .ins-filters .field { margin-bottom: 1rem; }
 .ins-filters label, .ins-tagset legend { font-size: 0.72rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin-bottom: 0.4rem; }
 .ins-search-row { display: flex; gap: 0.4rem; }
@@ -262,7 +262,7 @@ a.ins-art:hover > svg, a.ins-art:hover > img { transform: scale(1.025); }
 .ins-page-gap { align-self: center; color: var(--muted); padding: 0 0.2rem; }
 @media (max-width: 900px) {
   .ins-lib-grid { grid-template-columns: 1fr; }
-  .ins-filters { position: static; }
+  .ins-filters { position: static; max-height: none; overflow: visible; }
 }
 @media (max-width: 560px) {
   .ins-row { grid-template-columns: minmax(0, 1fr) 92px; gap: 0.9rem; }

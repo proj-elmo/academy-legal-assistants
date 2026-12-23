@@ -76,395 +76,395 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
   const L = (subject: string, o: Parameters<typeof layout>[0]) => ({ subject, ...layout({ ...o, unsubscribeUrl }) });
   switch (t) {
     case "magic-link":
-      return L("Your sign-in link for the Academy of Legal Assistants", {
-        preheader: "Your secure sign-in link expires in 20 minutes.",
-        heading: d.purpose === "register" ? "Confirm your email address" : "Sign in to the Academy",
+      return L(d.purpose === "register" ? "Verify your email address" : "Your sign-in link for the Academy of Legal Assistants", {
+        preheader: "This link works once and expires in 20 minutes.",
+        heading: d.purpose === "register" ? "Verify your email address" : "Sign in to the Academy",
         paragraphs: [
           `Hello ${e(d.name || "there")},`,
           d.purpose === "register"
-            ? "Thank you for registering with the Academy of Legal Assistants. Confirm your email address to create your account and your free professional directory profile."
-            : "Use the secure link below to sign in. No password is needed.",
-          "This link works once and expires in 20 minutes.",
+            ? "You have registered with the Academy of Legal Assistants. Verify your email address to create your free account and your professional directory profile."
+            : "Use the link below to sign in to your Academy account. You do not need a password.",
+          "The link works once and expires in 20 minutes.",
         ],
-        cta: { label: d.purpose === "register" ? "Confirm and create account" : "Sign in securely", url: String(d.url) },
-        footnote: "If you did not request this email you can ignore it — no account changes have been made.",
+        cta: { label: d.purpose === "register" ? "Verify your email address" : "Sign in", url: String(d.url) },
+        footnote: "If you did not request this email, you can ignore it. No changes have been made to any account.",
       });
     case "welcome":
-      return L("Welcome to the Academy of Legal Assistants", {
-        preheader: "Your account and free directory profile are ready.",
+      return L("Your Academy account has been created", {
+        preheader: "Your free account and directory profile have been created.",
         heading: `Welcome, ${e(d.name)}`,
         paragraphs: [
-          "Your account is ready. Your free professional directory profile has been created — you control whether it is publicly listed from your profile settings.",
-          "Try today's daily challenge, explore the two free sample lessons, and when you are ready, enrol in the ALA Certified Legal Assistant programme.",
+          "Your free account has been created, together with a Registered profile in the professional directory. You decide whether the profile is publicly listed in your profile settings.",
+          "With a free account you can study the two sample lessons and see how the programme is taught and assessed. Enrolment gives access to every module, the certification simulations and the final examination that lead to ALA certification.",
         ],
         cta: { label: "Go to your dashboard", url: appUrl("/dashboard") },
       });
     case "enrolment":
-      return L("Enrolment confirmed — ALA Certified Legal Assistant", {
-        preheader: "Your full programme is now unlocked.",
+      return L("Your enrolment is confirmed", {
+        preheader: "The full ALA certification programme is now available in your account.",
         heading: "Your enrolment is confirmed",
         paragraphs: [
-          `Thank you, ${e(d.name)}. Your payment of ${e(d.amount)} has been received and the full ALA Certified Legal Assistant programme is now unlocked.`,
+          `Thank you, ${e(d.name)}. We have received your payment of ${e(d.amount)}, and the full ALA certification programme is now available in your account.`,
           ...(d.product ? [`You have enrolled in <strong>${e(d.product)}</strong>${d.total && d.total !== d.amount ? ` (total ${e(d.total)})` : ""}.`] : []),
-          ...(d.schedule ? [`Your interest-free instalments: ${e(d.schedule)}. They are collected automatically from the card you used, and stop after the final instalment. If a payment fails you can keep learning, but the final examination and your certificate wait until your payments are up to date.`] : []),
-          ...(d.includedMonths ? [`Your ${e(d.includedMonths)} months of active membership and Academy CPD access start on the day you are certified, not today.`] : []),
-          "The programme comprises twenty modules, interactive lessons, virtual law firm simulations, graded module assessments and a final certification examination. Your progress saves automatically, so you can learn at your own pace.",
-          "A receipt is available from your payment provider. Keep this email for your records.",
+          ...(d.schedule ? [`Your interest-free instalments: ${e(d.schedule)}. They are collected automatically from the card you used and stop after the final instalment. If a payment fails you can continue studying, but the final examination and your certificate are held until your payments are up to date.`] : []),
+          ...(d.includedMonths ? [`Your ${e(d.includedMonths)} months of membership and Academy CPD access begin on the day you are certified, not today.`] : []),
+          "To be awarded ALA certification you must pass each graded module assessment, the required certification simulations and the final examination. Your progress is saved as you go.",
+          "Your payment provider issues the receipt. Keep this email for your records.",
         ],
         cta: { label: "Start Module 1", url: appUrl("/learn") },
       });
     case "course-start":
-      return L("Your first week: how to get the most from the programme", {
-        preheader: "Three habits that help learners finish.",
-        heading: "Getting started well",
+      return L("You have started the ALA certification programme", {
+        preheader: "Your progress is saved and shown on your dashboard.",
+        heading: "You have started the programme",
         paragraphs: [
-          `${e(d.name)}, you have started your first lesson — well done.`,
-          "Three habits help: set a realistic weekly goal on your dashboard, complete the daily challenge to keep your streak, and use the revision session when the competency map highlights a weaker area.",
+          `${e(d.name)}, you have completed your first lesson. Your progress is saved after each activity and shown on your dashboard.`,
+          "You can set a weekly study target on your dashboard. The competency map on your dashboard highlights the areas to revise, and the revision session covers those areas.",
         ],
-        cta: { label: "Continue learning", url: appUrl("/learn") },
+        cta: { label: "Continue studying", url: appUrl("/learn") },
       });
     case "learning-reminder":
-      return L("Pick up where you left off", {
-        preheader: "Your next activity is ready.",
-        heading: "Your next activity is waiting",
-        paragraphs: [`${e(d.name)}, it has been a few days since your last session.`, `Next up: <strong>${e(d.next)}</strong>. A focused 20-minute session is enough to make progress.`],
-        cta: { label: "Resume learning", url: appUrl("/dashboard") },
+      return L("Your next activity in the programme", {
+        preheader: `Next: ${d.next}`,
+        heading: "Your next activity",
+        paragraphs: [`${e(d.name)}, you have not studied for a few days. Your progress is saved.`, `Your next activity is <strong>${e(d.next)}</strong>.`],
+        cta: { label: "Continue studying", url: appUrl("/dashboard") },
       });
     case "course-complete":
-      return L("All lessons complete — you are ready for the final stage", {
-        preheader: "The final certification examination is the last step.",
+      return L("You have completed every lesson in the programme", {
+        preheader: "The remaining certification requirements are listed in your account.",
         heading: "Every lesson complete",
-        paragraphs: [`Congratulations, ${e(d.name)}. You have completed every lesson in the programme.`, "Make sure each module assessment and the required certification simulations are passed, then sit the final certification examination when you are ready."],
+        paragraphs: [`${e(d.name)}, you have completed every lesson in the programme.`, "To be awarded ALA certification you must also pass each module assessment and the required certification simulations, then pass the final examination. You can check which requirements remain on the certification requirements page."],
         cta: { label: "View certification requirements", url: appUrl("/exam") },
       });
     case "assessment-result":
-      return L(`${d.title}: ${d.passed === "yes" ? "passed" : "result available"}`, {
+      return L(`${d.title}: ${d.passed === "yes" ? "you passed" : "your result"}`, {
         preheader: `You scored ${d.score}%.`,
-        heading: d.passed === "yes" ? `You passed ${e(d.title)}` : `Your ${e(d.title)} result`,
+        heading: d.passed === "yes" ? `You passed ${e(d.title)}` : `Your result for ${e(d.title)}`,
         paragraphs: [
-          `You scored <strong>${e(d.score)}%</strong> (pass mark ${e(d.pass)}%).`,
-          d.passed === "yes" ? "Your detailed competency report is available in your dashboard." : `Your competency report highlights where to focus. ${d.retake ? e(d.retake) : ""}`,
+          `You scored <strong>${e(d.score)}%</strong>. The pass mark is ${e(d.pass)}%.`,
+          d.passed === "yes" ? "Your competency report shows your result for each area assessed." : `Your competency report shows the areas to revise before you retake the assessment. ${d.retake ? e(d.retake) : ""}`,
         ],
-        cta: { label: "View your report", url: String(d.url) },
+        cta: { label: "View your results", url: String(d.url) },
       });
     case "certification":
-      return L("Congratulations — you are an ALA Certified Legal Assistant", {
-        preheader: `Credential ${d.credential}`,
-        heading: "You are now an ALA Certified Legal Assistant",
+      return L("Your ALA certificate is ready", {
+        preheader: `Credential ID ${d.credential}`,
+        heading: "You are now ALA Certified",
         paragraphs: [
-          `${e(d.name)}, you have successfully completed every mandatory assessment and the final certification examination.`,
-          `Your credential identifier is <strong>${e(d.credential)}</strong>. Your certificate, digital badge and public verification page are ready, and your directory profile has been upgraded.`,
-          "Certification confirms successful completion of the Academy's programme and assessment. It is not a regulated legal qualification.",
+          `${e(d.name)}, you have passed every certification requirement, including the final examination. The Academy has awarded you the designation ALA Certified Legal Assistant.`,
+          `Your credential ID is <strong>${e(d.credential)}</strong>. Your certificate, digital badge and public verification page are ready, and your directory profile now shows ALA Certified status. Employers and clients can confirm your certification by entering the credential ID on the verification page.`,
+          "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor or paralegal status.",
         ],
         cta: { label: "View your certificate", url: appUrl("/certificate/mine") },
       });
     case "membership":
-      return L("ALA Active Verification confirmed", {
-        preheader: "Your active verification membership is confirmed.",
-        heading: "Your Active Verification membership is confirmed",
+      return L("Your ALA membership is confirmed", {
+        preheader: "Your membership is set up.",
+        heading: "Your membership is confirmed",
         paragraphs: [
           d.startsOn
             ? `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA membership is set up and starts on <strong>${e(d.startsOn)}</strong>, when your included membership ends. Nothing is charged before then.`
-            : `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA Active Verification membership is active.`,
+            : `Thank you, ${e(d.name)}. Your ${e(d.plan)} ALA membership is now active.`,
           d.needsRevalidation === "yes"
-            ? "Complete the CPD units required for your certification period to restore Active ALA Certified status on your profile."
-            : `Your verification is current until <strong>${e(d.validUntil)}</strong>. Your profile now shows the active verification badge.`,
+            ? "To restore Active ALA Certified status, complete the CPD units required for your current certification year."
+            : `You are Active ALA Certified until <strong>${e(d.validUntil)}</strong>. Your directory profile and verification page show the active badge.`,
         ],
-        cta: { label: "View membership", url: appUrl("/membership/manage") },
+        cta: { label: "Manage your membership", url: appUrl("/membership/manage") },
       });
     case "renewal-reminder":
-      return L(`Your ALA certification period ends on ${d.date}`, {
-        preheader: "Complete your annual CPD to renew.",
-        heading: "Your certification period is ending",
-        paragraphs: [`${e(d.name)}, your Active ALA Certified status is current until <strong>${e(d.date)}</strong>.`, "To renew it, keep your membership active and complete the annual CPD units before that date."],
-        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
+      return L(`Your certification year ends on ${d.date}`, {
+        preheader: "Active ALA Certified status renews when the CPD requirement is met.",
+        heading: "Your certification year is ending",
+        paragraphs: [`${e(d.name)}, you are Active ALA Certified until <strong>${e(d.date)}</strong>.`, "To renew your active status for a further certification year, keep your membership current and complete the required CPD units before that date."],
+        cta: { label: "Browse CPD units", url: appUrl("/cpd") },
       });
     case "payment-failed":
-      return L("Action needed: your membership payment failed", {
-        preheader: "Please update your payment method.",
+      return L("Your membership payment did not go through", {
+        preheader: "Update your payment details to keep your membership.",
         heading: "We could not take your membership payment",
-        paragraphs: [`${e(d.name)}, your latest ALA Active Verification payment did not go through.`, "Update your payment details to keep your active verification badge. Your certification itself is not affected."],
+        paragraphs: [`${e(d.name)}, your latest ALA membership payment did not go through.`, "Active ALA Certified status depends on a current membership, so update your payment details to keep it. Your earned ALA certification is not affected."],
         cta: { label: "Update payment details", url: appUrl("/membership/manage") },
       });
     case "cpd-reminder":
-      return L(`CPD due: your certification period ends on ${d.date}`, {
-        preheader: `${d.count} of ${d.required} CPD units completed this period.`,
-        heading: "Keep your certification active",
+      return L(`${d.remaining} CPD ${Number(d.remaining) === 1 ? "unit remains" : "units remain"} this certification year`, {
+        preheader: `${d.count} of ${d.required} CPD units completed. Your certification year ends on ${d.date}.`,
+        heading: "CPD due this certification year",
         paragraphs: [
-          `${e(d.name)}, your current certification period ends on <strong>${e(d.date)}</strong>. You have completed <strong>${e(d.count)} of ${e(d.required)}</strong> CPD units this period, so ${e(d.remaining)} more ${Number(d.remaining) === 1 ? "is" : "are"} needed to renew your Active ALA Certified status.`,
-          "Each unit takes about half an hour and ends with a short, automatically marked assessment. You can retake an assessment if you do not pass first time.",
+          `${e(d.name)}, your current certification year ends on <strong>${e(d.date)}</strong>. You have completed <strong>${e(d.count)} of ${e(d.required)}</strong> CPD units, so ${e(d.remaining)} more ${Number(d.remaining) === 1 ? "is" : "are"} needed to renew your Active ALA Certified status.`,
+          "Each unit takes about half an hour and ends with an assessed quiz. If you do not pass a quiz, you can retake it.",
           ...(d.membership ? [e(d.membership)] : []),
         ],
-        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
-        footnote: "The Academy's CPD programme is an internal professional development standard. It is not externally accredited.",
+        cta: { label: "Browse CPD units", url: appUrl("/cpd") },
+        footnote: "Academy CPD is the Academy's own professional development requirement. It is not externally accredited.",
       });
     case "cpd-renewed":
-      return L("Certification renewed — Active ALA Certified", {
-        preheader: `Active until ${d.date}`,
-        heading: "Your certification has been renewed",
+      return L("Your certification year has been renewed", {
+        preheader: `You are Active ALA Certified until ${d.date}.`,
+        heading: "Your certification year has been renewed",
         paragraphs: [
-          `Well done, ${e(d.name)}. You completed your annual CPD requirement${d.count ? ` (${e(d.count)} units)` : ""} and your membership is active, so your certification has rolled over to a new period.`,
+          `${e(d.name)}, you have met the annual CPD requirement${d.count ? ` (${e(d.count)} units)` : ""} and your membership is current, so a new certification year has begun.`,
           `You are Active ALA Certified until <strong>${e(d.date)}</strong>. Your badge, directory profile and verification page have been updated.`,
         ],
         cta: { label: "View your CPD record", url: appUrl("/cpd") },
       });
     case "cpd-lapsed":
       return L("Your Active ALA Certified status has lapsed", {
-        preheader: "Your earned qualification is not affected.",
-        heading: "Your certification is no longer active",
+        preheader: "You remain ALA Certified. Your active status has ended.",
+        heading: "Your active status has lapsed",
         paragraphs: [
-          `${e(d.name)}, your certification period ended on ${e(d.date)} without being renewed. ${e(d.reason)}`,
-          "Your ALA Certified qualification is permanent and still appears on your verification page as earned, but your badge and directory profile no longer show Active ALA Certified status.",
-          `To reinstate it, keep an active membership and complete ${e(d.required)} CPD units within any twelve-month window. Your certification becomes active again as soon as you do.`,
+          `${e(d.name)}, your certification year ended on ${e(d.date)} without being renewed. ${e(d.reason)}`,
+          "You remain ALA Certified: the certification you earned does not lapse, and your verification page still shows it. Your badge and directory profile no longer show Active ALA Certified status.",
+          `To reinstate active status, hold a current membership and complete ${e(d.required)} CPD units within any twelve-month period. Your status becomes active again as soon as both conditions are met.`,
         ],
-        cta: { label: "Reinstate my certification", url: appUrl("/cpd") },
+        cta: { label: "Browse CPD units", url: appUrl("/cpd") },
       });
     case "cpd-reinstated":
-      return L("Certification reinstated — Active ALA Certified", {
-        preheader: `Active until ${d.date}`,
-        heading: "Your certification is active again",
+      return L("Your Active ALA Certified status has been reinstated", {
+        preheader: `You are Active ALA Certified until ${d.date}.`,
+        heading: "Your active status has been reinstated",
         paragraphs: [
-          `Welcome back, ${e(d.name)}. You have met the CPD requirement and your membership is active, so your Active ALA Certified status has been reinstated.`,
-          `Your new certification period runs until <strong>${e(d.date)}</strong>.`,
+          `${e(d.name)}, you have met the CPD requirement and your membership is current, so your Active ALA Certified status has been reinstated.`,
+          `Your new certification year runs until <strong>${e(d.date)}</strong>.`,
         ],
-        cta: { label: "Open your CPD dashboard", url: appUrl("/cpd") },
+        cta: { label: "View your CPD record", url: appUrl("/cpd") },
       });
     case "verification-expired":
       return L("Your Active ALA Certified status has lapsed", {
-        preheader: "Your earned qualification remains valid.",
-        heading: "Your certification is no longer active",
-        paragraphs: [`${e(d.name)}, your Active ALA Certified badge is no longer displayed. ${e(d.reason)}`, "Your ALA Certified qualification itself is permanent and continues to appear on your profile as earned."],
-        cta: { label: "Reinstate my certification", url: appUrl("/cpd") },
+        preheader: "You remain ALA Certified. Your active status has ended.",
+        heading: "Your active status has lapsed",
+        paragraphs: [`${e(d.name)}, your profile no longer shows the Active ALA Certified badge. ${e(d.reason)}`, "You remain ALA Certified. The certification you earned does not lapse and continues to appear on your profile and verification page."],
+        cta: { label: "Browse CPD units", url: appUrl("/cpd") },
       });
     case "enquiry-received":
-      return L("New professional enquiry via the Academy directory", {
-        preheader: `${d.from} would like to contact you.`,
+      return L("You have a new enquiry through the Academy directory", {
+        preheader: `${d.from} has sent you an enquiry.`,
         heading: "You have a new enquiry",
         paragraphs: [
           `<strong>${e(d.from)}</strong>${d.org ? ` of ${e(d.org)}` : ""} has contacted you through your Academy directory profile.`,
-          `<em>Requirement:</em> ${e(d.requirement)}`,
-          "Your contact details have not been shared. Read the full message and choose whether to reply from your enquiries inbox.",
+          `<strong>Requirement:</strong> ${e(d.requirement)}`,
+          "Your contact details have not been shared. You can read the full message in your enquiries inbox and decide whether to reply.",
         ],
-        cta: { label: "Read and respond", url: appUrl("/inbox") },
+        cta: { label: "Read the enquiry", url: appUrl("/inbox") },
       });
     case "enquiry-confirmation":
       return L("Your enquiry has been sent", {
-        preheader: `Your message to ${d.to} has been delivered.`,
-        heading: "Thank you — your enquiry has been delivered",
-        paragraphs: [`Your enquiry has been passed to <strong>${e(d.to)}</strong> through the Academy of Legal Assistants directory.`, "If they choose to respond, you will receive their reply by email. The Academy does not take part in or guarantee any engagement between you."],
+        preheader: `Your enquiry to ${d.to} has been delivered.`,
+        heading: "Your enquiry has been delivered",
+        paragraphs: [`Your enquiry has been passed to <strong>${e(d.to)}</strong> through the Academy of Legal Assistants directory.`, "If they reply, you will receive their reply by email. The Academy is not a party to, and does not guarantee, any engagement between you."],
       });
     case "enquiry-reply":
       return L(`${d.from} has replied to your enquiry`, {
-        preheader: "A reply from the Academy directory.",
+        preheader: "A reply to your directory enquiry.",
         heading: `A reply from ${e(d.from)}`,
-        paragraphs: [`<strong>${e(d.from)}</strong> has replied to your enquiry:`, `<span style="white-space:pre-wrap">${e(d.message)}</span>`, d.contact ? `They have shared these contact details: <strong>${e(d.contact)}</strong>` : "Reply to this email address is not monitored; if they have not shared contact details you can send a further enquiry through their profile."],
-        footnote: "Information on professional profiles other than Academy certification is self-reported. Carry out your own checks before engaging anyone.",
+        paragraphs: [`<strong>${e(d.from)}</strong> has replied to your enquiry:`, `<span style="white-space:pre-wrap">${e(d.message)}</span>`, d.contact ? `They have shared these contact details: <strong>${e(d.contact)}</strong>` : "This email address does not accept replies. If they have not shared contact details, you can send a further enquiry through their profile."],
+        footnote: "Apart from ALA certification status, the information on directory profiles is self-declared and has not been checked by the Academy. Make your own checks before engaging anyone.",
       });
     case "subscription-cancelled":
-      return L("Your ALA Active Verification membership has been cancelled", {
-        preheader: "Your certification is unaffected.",
-        heading: "Membership cancelled",
-        paragraphs: [`${e(d.name)}, your Active Verification membership has been cancelled${d.until ? ` and will end on ${e(d.until)}` : ""}.`, "Your ALA certification remains valid permanently. You can rejoin at any time."],
-        cta: { label: "Manage membership", url: appUrl("/membership/manage") },
+      return L("Your ALA membership has been cancelled", {
+        preheader: "You remain ALA Certified.",
+        heading: "Your membership has been cancelled",
+        paragraphs: [`${e(d.name)}, your ALA membership has been cancelled${d.until ? ` and will end on ${e(d.until)}` : ""}.`, "You remain ALA Certified, because the certification you earned does not lapse. Active ALA Certified status requires a current membership, so it ends when your membership ends. You can rejoin at any time."],
+        cta: { label: "Manage your membership", url: appUrl("/membership/manage") },
       });
     case "admin-alert":
-      return L(`[ALA alert] ${d.title}`, { preheader: String(d.title), heading: String(d.title), paragraphs: [e(d.message)], cta: { label: "Open admin", url: appUrl("/admin") } });
+      return L(`[ALA alert] ${d.title}`, { preheader: String(d.title), heading: String(d.title), paragraphs: [e(d.message)], cta: { label: "Open the admin dashboard", url: appUrl("/admin") } });
     case "support-received":
-      return L("We have received your message", {
+      return L(`We have received your message (reference ${d.ref})`, {
         preheader: "Reference " + d.ref,
-        heading: "Thank you for contacting the Academy",
-        paragraphs: [`We have received your ${e(d.category)} request (reference <strong>${e(d.ref)}</strong>).`, d.category === "data-request" ? "Statutory data protection requests are answered within one month as required by UK GDPR." : "We aim to reply within three working days."],
+        heading: "We have received your message",
+        paragraphs: [`We have received your ${e(d.category)} request. Your reference is <strong>${e(d.ref)}</strong>.`, d.category === "data-request" ? "We answer data protection requests within one month, as UK GDPR requires." : "We aim to reply within three working days."],
       });
     case "instalment-receipt":
-      return L(d.final ? "Final instalment received — ALA Complete paid in full" : `Instalment ${d.n} of ${d.of} received`, {
+      return L(d.final ? "Your final instalment has been received" : `Instalment ${d.n} of ${d.of} received`, {
         preheader: d.final ? "Your instalment plan is complete. Nothing further will be charged." : `Payment of ${d.amount} received.`,
         heading: d.final ? "Your instalment plan is complete" : `Instalment ${e(d.n)} of ${e(d.of)} received`,
         paragraphs: [
           `Thank you, ${e(d.name)}. We have received your instalment of <strong>${e(d.amount)}</strong> (${e(d.n)} of ${e(d.of)}, total ${e(d.total)}).`,
           d.final
-            ? "You have now paid in full. The instalment plan has ended and nothing further will be charged for your enrolment."
+            ? "You have now paid in full. Your instalment plan has ended and nothing further will be charged for your enrolment."
             : `Remaining balance: <strong>${e(d.remaining)}</strong>. Your next instalment is due on <strong>${e(d.next)}</strong> and will be collected automatically.`,
-          "A receipt is available from your payment provider. Instalments are interest-free and carry no fees.",
+          "Your payment provider issues the receipt. Instalments are interest-free and carry no fees.",
         ],
-        cta: { label: "Continue learning", url: appUrl("/learn") },
+        cta: { label: "Continue studying", url: appUrl("/learn") },
       });
     case "instalment-failed":
-      return L("Action needed: your instalment payment did not go through", {
-        preheader: "Update your payment details to keep your certification on track.",
+      return L("Your instalment payment did not go through", {
+        preheader: "Update your payment details. You can continue studying in the meantime.",
         heading: "We could not take your instalment",
         paragraphs: [
           `${e(d.name)}, instalment ${e(d.n)} of ${e(d.of)} (${e(d.amount)}) for your enrolment did not go through.`,
-          "You can carry on learning as normal. The final certification examination and your certificate are available once your instalments are up to date.",
-          "Please check or update your card details. We may try the payment again automatically. If you are having difficulty paying, contact us and we will talk through the options with you.",
+          "You can continue studying as normal. The final examination and your certificate become available once your instalments are up to date.",
+          "Check or update your card details. We may retry the payment automatically. If you are having difficulty paying, contact us to discuss the options.",
         ],
-        cta: { label: "Review payment details", url: appUrl("/membership/manage") },
+        cta: { label: "Update payment details", url: appUrl("/membership/manage") },
         footnote: "No late fees or interest are charged on instalments.",
       });
     case "included-ending":
       return L(`Your included membership ends on ${d.date}`, {
-        preheader: "Set up continuing membership to stay Active ALA Certified.",
+        preheader: "A current membership is needed to remain Active ALA Certified.",
         heading: "Your included membership is ending",
         paragraphs: [
-          `${e(d.name)}, the membership included with ALA Complete ends on <strong>${e(d.date)}</strong> (${e(d.days)} days from now).`,
-          `To keep Active ALA Certified status after that date you need an active membership (${e(d.monthly)} a month or ${e(d.annual)} a year) and to complete the annual Academy CPD requirement. If you set it up now, it starts when your included period ends and nothing is charged before then.`,
-          "If you do not continue, your earned ALA certification remains yours permanently; only the current Active status, its badge and CPD access end.",
+          `${e(d.name)}, the membership included with ALA Complete ends on <strong>${e(d.date)}</strong>, ${e(d.days)} days from now.`,
+          `To remain Active ALA Certified after that date you need a current membership (${e(d.monthly)} a month or ${e(d.annual)} a year) and must meet the annual Academy CPD requirement. If you set up membership now, it starts when your included membership ends and nothing is charged before then.`,
+          "If you do not continue, you remain ALA Certified. Active ALA Certified status, the active badge and access to Academy CPD units end with your included membership.",
         ],
-        cta: { label: "Set up continuing membership", url: appUrl("/membership/manage") },
+        cta: { label: "Set up your membership", url: appUrl("/membership/manage") },
       });
     case "followup-recap":
-      return L("Your first day at a law firm: your results and what to do next", {
-        preheader: "A recap of your free lesson and three practical next steps.",
+      return L("Your results from the free lesson", {
+        preheader: "Your free lesson results and how ALA certification is assessed.",
         heading: "Your free lesson results",
         paragraphs: [
-          `${e(d.name)}, thank you for completing <em>Your First Day at a Law Firm</em>.${d.score ? ` You scored <strong>${e(d.score)}%</strong>` : ""}${d.xp ? `${d.score ? " and earned" : " You earned"} <strong>${e(d.xp)} XP</strong>` : ""}${d.score || d.xp ? "." : ""}`,
-          "Three useful next steps: revisit your competency report to see which areas were strongest; try today's daily challenge on your dashboard; and read how the full programme is structured — twenty modules, each with interactive lessons, law-firm simulations and a graded assessment.",
+          `${e(d.name)}, you completed the free lesson <strong>Your First Day at a Law Firm</strong>.${d.score ? ` You scored <strong>${e(d.score)}%</strong>` : ""}${d.xp ? `${d.score ? " and earned" : " You earned"} <strong>${e(d.xp)} XP</strong>` : ""}${d.score || d.xp ? "." : ""}`,
+          "Your competency report shows how you answered in each area the lesson covered. The full programme is taught in the same way, with lessons and practical exercises in each module, and is assessed through graded module assessments, certification simulations and a final examination.",
         ],
-        cta: { label: "See your results and dashboard", url: appUrl("/dashboard") },
+        cta: { label: "View your results", url: appUrl("/dashboard") },
       });
     case "followup-certification":
       return L("What ALA certification involves", {
-        preheader: "Modules, simulations, assessments and the final examination — explained.",
-        heading: "What certification involves",
+        preheader: "The modules, assessments and examination required for ALA certification.",
+        heading: "What ALA certification involves",
         paragraphs: [
-          `${e(d.name)}, here is what the ALA Certified Legal Assistant programme asks of you.`,
-          "You work through twenty modules at your own pace. Each has interactive lessons, practical exercises and a graded module assessment. Certification simulations put you in a virtual law firm with realistic emails and documents. When every module assessment and simulation is passed, you sit the final certification examination.",
-          "Pass, and you receive a certificate, a unique credential ID with a public verification page, and an upgraded directory profile. ALA certification is a private professional credential. It is not a regulated legal qualification.",
+          `${e(d.name)}, this is what the ALA certification programme requires.`,
+          "You study the modules at your own pace. Each module has lessons, practical exercises and a graded module assessment. The certification simulations ask you to handle assignments in a simulated law firm, working from fictional client emails and documents. When you have passed every module assessment and the required simulations, you sit the final examination.",
+          `Candidates who pass every requirement are awarded the designation ALA Certified Legal Assistant, with a certificate and a credential ID that employers can check on the Academy's verification page. ALA certification costs ${e(d.certification)}. It is a private professional credential and is not a regulated qualification.`,
         ],
-        cta: { label: "Read about the qualification", url: appUrl("/qualification") },
+        cta: { label: "Explore the certification", url: appUrl("/qualification") },
       });
     case "followup-complete":
-      return L("ALA Complete: certification plus your first year of membership", {
-        preheader: `Pay ${d.complete} upfront or in ${d.instalments} interest-free monthly instalments.`,
-        heading: "Certification and your first year, together",
+      return L("ALA Complete: certification with membership included", {
+        preheader: `ALA Complete costs ${d.complete}, payable upfront or in instalments where offered.`,
+        heading: "Certification with membership included",
         paragraphs: [
-          `${e(d.name)}, ALA Complete (${e(d.complete)}) includes the full certification programme and ${e(d.months)} months of active membership and Academy CPD access, starting on the day you certify. ALA Certification on its own is ${e(d.certification)}.`,
-          d.instalments && Number(d.instalments) > 1 ? `You can pay for ALA Complete upfront or in ${e(d.instalments)} interest-free monthly instalments of about ${e(d.instalment)}, totalling exactly ${e(d.complete)}. There are no fees.` : "",
-          `Keeping Active ALA Certified status requires an active membership and ${e(d.cpdUnits)} Academy CPD units in each annual certification period. Academy CPD is an internal professional development standard and is not externally accredited.`,
+          `${e(d.name)}, ALA Complete (${e(d.complete)}) includes the full certification programme and ${e(d.months)} months of membership and Academy CPD access, beginning on the day you are certified. ALA certification on its own costs ${e(d.certification)}.`,
+          d.instalments && Number(d.instalments) > 1 ? `You can pay for ALA Complete upfront or in ${e(d.instalments)} interest-free monthly instalments of about ${e(d.instalment)}, totalling ${e(d.complete)}. There are no fees.` : "",
+          `To remain Active ALA Certified, a certified holder needs a current membership and must pass ${e(d.cpdUnits)} Academy CPD units in each certification year. Academy CPD is the Academy's own professional development requirement and is not externally accredited.`,
         ].filter(Boolean),
-        cta: { label: "Compare options", url: appUrl("/pricing") },
+        cta: { label: "View pricing options", url: appUrl("/pricing") },
       });
     // ---------------------------------------------------------------- affiliates and partners
     case "affiliate-verify":
-      return L("Confirm your email to join the ALA affiliate programme", {
-        preheader: "One step left: confirm your email address.",
-        heading: "Confirm your email address",
+      return L("Verify your email address to complete your affiliate application", {
+        preheader: "Verify your email address to complete your application.",
+        heading: "Verify your email address",
         paragraphs: [
           `Hello ${e(d.name || "there")},`,
-          "Thank you for applying to the Academy of Legal Assistants affiliate programme. Confirm your email address to finish your application and open your affiliate dashboard.",
-          "Most applications are approved straight away. A few are checked by the Academy team first; if yours is, we will email you when it has been reviewed.",
-          "This link works once and expires in 48 hours.",
+          "We have received your application to the Academy of Legal Assistants affiliate programme. Verify your email address to complete it and open your affiliate dashboard.",
+          "Most applications are approved on verification. Some are reviewed by the Academy first, and if yours is, we will email you with the decision.",
+          "The link works once and expires in 48 hours.",
         ],
-        cta: { label: "Confirm and continue", url: String(d.url) },
-        footnote: "If you did not apply, ignore this email and no account will be created.",
+        cta: { label: "Verify your email address", url: String(d.url) },
+        footnote: "If you did not apply, ignore this email. No account will be created.",
       });
     case "affiliate-pending":
       return L("Your affiliate application is being reviewed", {
-        preheader: "We will email you when it has been reviewed.",
-        heading: "Your application is with us",
-        paragraphs: [`${e(d.name)}, your email address is confirmed and your application is now with the Academy team for a short review. We will email you as soon as a decision is made.`],
+        preheader: "We will email you with the decision.",
+        heading: "Your application is being reviewed",
+        paragraphs: [`${e(d.name)}, your email address is verified and the Academy is reviewing your application. We will email you with the decision.`],
       });
     case "affiliate-approved":
-      return L("You are now an ALA affiliate", {
+      return L("Your affiliate application has been approved", {
         preheader: `Your referral code is ${d.code}.`,
-        heading: "Welcome to the affiliate programme",
+        heading: "Your affiliate account is active",
         paragraphs: [
           `${e(d.name)}, your affiliate account is active. Your referral code is <strong>${e(d.code)}</strong>.`,
-          "From your dashboard you can create referral links to the free lesson and other pages, generate QR codes, download promotional materials and follow your referrals and commission.",
-          "Please read the advertising guidelines before you start: say clearly that you are an affiliate, and never describe ALA certification as regulated, accredited or as a route to guaranteed work.",
+          "In your dashboard you can create referral links and QR codes, download promotional materials and see your referrals and commission.",
+          "Read the advertising guidelines before you publish anything. You must disclose that you are an affiliate, and you must not describe ALA certification as regulated or accredited, or as leading to guaranteed work.",
         ],
         cta: { label: "Open your affiliate dashboard", url: String(d.url) },
       });
     case "partner-activated":
       return L(`Your ${d.name} partner account is active`, {
-        preheader: "Your partnership dashboard is ready.",
+        preheader: "Your partner dashboard is ready.",
         heading: "Your partner account is active",
         paragraphs: [
-          `The ${e(d.name)} partnership account with the Academy of Legal Assistants is now active.`,
-          "Your dashboard shows referral links, campaigns, your co-branded page (once published), group enrolments where agreed, and performance and commission reports.",
+          `The ${e(d.name)} partner account with the Academy of Legal Assistants is now active.`,
+          "The partner dashboard shows your referral links and campaigns, your co-branded page once it is published, group enrolments where these are part of your agreement, and reports on referrals and commission.",
         ],
         cta: { label: "Open the partner dashboard", url: String(d.url) },
       });
     case "partner-suspended":
       return L("Your account has been suspended", {
-        preheader: "Referral tracking and commission are paused.",
-        heading: "Account suspended",
+        preheader: "Referral tracking and commission approval are paused.",
+        heading: "Your account has been suspended",
         paragraphs: [
           `${e(d.name)}, your affiliate or partner account with the Academy of Legal Assistants has been suspended. While it is suspended, new referrals are not tracked and commission is not approved.`,
           ...(d.reason ? [`Reason: ${e(d.reason)}`] : []),
-          "If you think this is a mistake, reply through the contact page and the team will review it.",
+          "If you believe this is an error, contact us through the contact page and we will review the decision.",
         ],
       });
     case "partner-invite":
       return L(`You have been invited to the ${d.org} partner account`, {
-        preheader: "Accept the invitation to access the partnership dashboard.",
+        preheader: "Accept the invitation to use the partner dashboard.",
         heading: `Join ${e(d.org)} on the Academy`,
         paragraphs: [
           `Hello ${e(d.name || "there")},`,
-          `You have been invited to the <strong>${e(d.org)}</strong> partnership account with the Academy of Legal Assistants, with the <strong>${e(d.role)}</strong> role.`,
-          "The link below signs you in (creating an account if you do not have one) and adds you to the team. It expires in 14 days.",
+          `You have been invited to the <strong>${e(d.org)}</strong> partner account with the Academy of Legal Assistants, with the <strong>${e(d.role)}</strong> role.`,
+          "The link below signs you in, creating an account if you do not have one, and adds you to the team. It expires in 14 days.",
         ],
         cta: { label: "Accept the invitation", url: String(d.url) },
       });
     case "affiliate-first-referral":
-      return L("Your first referral has arrived", {
+      return L("Your first referral has been recorded", {
         preheader: "Someone has followed one of your referral links.",
         heading: "Your first referral",
-        paragraphs: [`${e(d.name)}, someone has just followed one of your referral links. You can follow what happens next — free lesson, registration and enrolment — in your dashboard.`],
+        paragraphs: [`${e(d.name)}, someone has followed one of your referral links. Your performance report shows whether referred visitors go on to start the free lesson, register or enrol.`],
         cta: { label: "View your performance", url: String(d.url) },
       });
     case "affiliate-first-enrolment":
       return L("Your first referred enrolment", {
-        preheader: "Commission has been recorded and is in its holding period.",
+        preheader: "Commission has been recorded as pending.",
         heading: "Your first referred enrolment",
         paragraphs: [
-          `${e(d.name)}, a learner you referred has enrolled. Commission has been recorded as pending.`,
-          "Pending commission is held for the holding period (to allow for refunds and payment settlement) and is then approved automatically. Approved commission is paid monthly once you reach the payout threshold.",
+          `${e(d.name)}, a learner you referred has enrolled, and the commission has been recorded as pending.`,
+          "Pending commission is held for the holding period, which allows for refunds and payment settlement, and is then approved automatically. Approved commission is paid in the monthly payout once your approved balance reaches the payout threshold.",
         ],
-        cta: { label: "View commission", url: String(d.url) },
+        cta: { label: "View your commission", url: String(d.url) },
       });
     case "commission-approved":
-      return L("Commission approved", {
+      return L(`${d.amount} of commission has been approved`, {
         preheader: `${d.amount} of commission has been approved.`,
         heading: "Commission approved",
-        paragraphs: [`${e(d.name)}, ${e(d.amount)} of commission has completed its holding period and is now approved. It will be included in the next monthly payout once your approved balance reaches the payout threshold.`],
+        paragraphs: [`${e(d.name)}, ${e(d.amount)} of commission has completed its holding period and has been approved. It will be included in the next monthly payout once your approved balance reaches the payout threshold.`],
         cta: { label: "View your balance", url: String(d.url) },
       });
     case "partner-monthly-summary":
       return L(`Your referral summary for ${d.period}`, {
         preheader: `${d.clicks} clicks, ${d.enrolments} enrolments, ${d.commission} commission.`,
-        heading: `${e(d.period)} summary`,
+        heading: `Referral summary for ${e(d.period)}`,
         paragraphs: [
-          `${e(d.name)}, here is how your referrals performed in ${e(d.period)}.`,
+          `${e(d.name)}, these are your referral figures for ${e(d.period)}.`,
           `<strong>${e(d.clicks)}</strong> referral clicks · <strong>${e(d.lessons)}</strong> free lesson starts · <strong>${e(d.registrations)}</strong> registrations · <strong>${e(d.enrolments)}</strong> enrolments.`,
           `Commission recorded: <strong>${e(d.commission)}</strong>. Approved balance: <strong>${e(d.approved)}</strong>.`,
         ],
-        cta: { label: "See full reports", url: String(d.url) },
+        cta: { label: "View your reports", url: String(d.url) },
       });
     case "payout-statement":
       return L(`Payout statement for ${d.period}`, {
-        preheader: `${d.amount} is being prepared for payment.`,
-        heading: "Your payout is being prepared",
-        paragraphs: [`${e(d.name)}, a payout of <strong>${e(d.amount)}</strong> for ${e(d.period)} has been approved and will be paid to the account details you provided. A statement is available in your dashboard.`],
+        preheader: `A payout of ${d.amount} has been approved.`,
+        heading: "Your payout has been approved",
+        paragraphs: [`${e(d.name)}, a payout of <strong>${e(d.amount)}</strong> for ${e(d.period)} has been approved and will be paid to the account details you provided. The statement is available in your dashboard.`],
         cta: { label: "Download your statement", url: String(d.url) },
       });
     case "payout-paid":
       return L("Your payout has been sent", {
         preheader: `${d.amount} has been paid.`,
-        heading: "Payout sent",
+        heading: "Your payout has been sent",
         paragraphs: [`${e(d.name)}, your payout of <strong>${e(d.amount)}</strong> for ${e(d.period)} has been sent (reference ${e(d.reference)}). Bank transfers usually arrive within one to three working days.`],
         cta: { label: "View payment history", url: String(d.url) },
       });
     case "partner-resources":
-      return L("New promotional resources are available", {
-        preheader: "Fresh materials for your audience.",
+      return L("New promotional resources have been added", {
+        preheader: "New items in your resource library.",
         heading: "New promotional resources",
-        paragraphs: [`${e(d.name)}, new materials have been added to your resource library: ${e(d.items)}.`],
+        paragraphs: [`${e(d.name)}, these items have been added to your resource library: ${e(d.items)}.`],
         cta: { label: "Open the resource library", url: String(d.url) },
       });
     case "partner-terms-changed":
-      return L("A change to your commercial terms", {
-        preheader: "Please review the updated terms.",
-        heading: "Your terms have changed",
+      return L("Your commercial terms have changed", {
+        preheader: `The change applies from ${d.effective}.`,
+        heading: "Your commercial terms have changed",
         paragraphs: [
           `${e(d.name)}, the commercial terms of your account have been updated: ${e(d.summary)}.`,
           `The change applies from ${e(d.effective)}. Commission already recorded is not affected.`,
@@ -472,34 +472,34 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         cta: { label: "Review your terms", url: String(d.url) },
       });
     case "partner-enquiry-ack":
-      return L("Thank you for your partnership enquiry", {
-        preheader: "We have received your enquiry and will be in touch.",
+      return L("We have received your partnership enquiry", {
+        preheader: "A member of the Academy team will reply to your enquiry.",
         heading: "We have received your enquiry",
         paragraphs: [
           `Hello ${e(d.name)},`,
-          `Thank you for your interest in partnering with the Academy of Legal Assistants on behalf of ${e(d.org)}. Your enquiry has been recorded and a member of the team will reply to discuss how a partnership could work for your organisation.`,
-          "In the meantime, you are welcome to try the free interactive lesson, which shows how the Academy's learning works.",
+          `Thank you for your partnership enquiry on behalf of ${e(d.org)}. A member of the Academy team will reply to discuss the arrangements that could suit your organisation.`,
+          "If you would like to see how the programme is taught and assessed before then, the free lesson is open to anyone.",
         ],
-        cta: { label: "Try the free lesson", url: appUrl("/first-day") },
+        cta: { label: "Try a free lesson", url: appUrl("/first-day") },
       });
     case "partner-enquiry-admin":
       return L(`New partnership enquiry: ${d.org}`, {
         preheader: `${d.type} · ${d.size}`,
         heading: "New partnership enquiry",
         paragraphs: [`<strong>${e(d.org)}</strong> (${e(d.type)}, audience ${e(d.size)}, ${e(d.coverage)}).`, `Interested in: ${e(d.models)}.`, `Contact: ${e(d.contact)}, ${e(d.title)}.`],
-        cta: { label: "Review in the admin", url: String(d.url) },
+        cta: { label: "Review in the admin dashboard", url: String(d.url) },
       });
     case "newsletter-confirm":
       return L("Confirm your ALA Briefing subscription", {
-        preheader: "One click to confirm: nothing is sent until you do.",
+        preheader: "Nothing is sent until you confirm.",
         heading: "Confirm your subscription",
         paragraphs: [
-          "Thank you for signing up to ALA Briefing, the editorial newsletter of the Academy of Legal Assistants.",
-          "Please confirm that you would like to receive it. Until you do, we will not send you the briefing.",
+          "You have signed up to ALA Briefing, the editorial newsletter of the Academy of Legal Assistants.",
+          "Confirm that you would like to receive it. We will not send the briefing until you do.",
           "This link expires in 7 days.",
         ],
         cta: { label: "Confirm my subscription", url: String(d.url) },
-        footnote: `If you did not sign up, ignore this email and you will not be subscribed. You can <a href="${e(d.manage)}" style="color:${C.muted}">manage or cancel</a> at any time.`,
+        footnote: `If you did not sign up, ignore this email and you will not be subscribed. You can <a href="${e(d.manage)}" style="color:${C.muted}">manage or cancel</a> your subscription at any time.`,
       });
     case "newsletter-campaign": {
       // body_html is built by newsletter.ts from escaped text and inline-safe Markdown; paragraphs are separated by blank lines.
@@ -518,19 +518,19 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [
           "Hello,",
           `<strong>${e(d.org)}</strong> has arranged a place for you on <strong>${e(d.product)}</strong> with the Academy of Legal Assistants. There is nothing to pay.`,
-          "The link below signs you in (creating a free account if you do not have one) and lets you claim your place. You choose whether to share your course progress and certification status with the organisation; nothing is shared unless you agree.",
+          "The link below signs you in, creating a free account if you do not have one, and lets you claim your place. You choose whether to share your course progress and certification status with the organisation. Nothing is shared unless you agree.",
           `The link is personal to this email address and expires on ${e(d.expires)}.`,
         ],
         cta: { label: "Claim your place", url: String(d.url) },
-        footnote: "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor status. If you were not expecting this email you can ignore it.",
+        footnote: "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor status. If you were not expecting this email, you can ignore it.",
       });
     case "checkout-recovery":
-      return L("Your enrolment is waiting", {
+      return L("Your enrolment was not completed", {
         preheader: "You started enrolling but did not finish. No payment was taken.",
-        heading: "You did not finish enrolling",
+        heading: "Your enrolment was not completed",
         paragraphs: [
           `${e(d.name)}, you started enrolling in <strong>${e(d.product)}</strong> but did not complete the payment, so nothing was charged.`,
-          "If something went wrong or you have a question about the programme, the instalment option or anything else, reply through our contact page and we will help. Otherwise you can pick up where you left off.",
+          "If something went wrong, or you have a question about the programme or the payment options, contact us through the contact page. You can also return to checkout to complete your enrolment.",
         ],
         cta: { label: "Return to checkout", url: String(d.url || appUrl("/checkout/enrol")) },
       });

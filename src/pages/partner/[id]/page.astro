@@ -19,7 +19,7 @@ const STATUS: Record<string, [string, string]> = {
 };
 ---
 <OrgShell org={org} role={role} current="page" title="Co-branded page" isSiteAdmin={user.role === "admin"}>
-  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.5rem">Your co-branded page is prepared and published by the Academy team, who check wording, prices and branding before it goes live. To request a change, contact your Academy contact. Visits to the page are credited to your account automatically.</p>
+  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.5rem">Your co-branded page is prepared and published by the Academy team, who check wording, prices and branding before it goes live. To request a change, contact the Academy team. Visits to the page are credited to your account automatically.</p>
   <section class="og-sec og-card" aria-labelledby="brand-h">
     <h2 id="brand-h" style="font-size:1.3rem">Branding</h2>
     <CoBrand orgName={org.name} logo={brandLogo} size="sm" />
@@ -27,7 +27,7 @@ const STATUS: Record<string, [string, string]> = {
   </section>
 
   {rows.length === 0 ? (
-    <p class="og-empty">No co-branded page has been set up yet. Ask the Academy team if you would like one.</p>
+    <p class="og-empty">No co-branded page has been set up. Contact the Academy team to request one.</p>
   ) : rows.map((r) => {
     const c = pageConfig(r);
     const publicUrl = appUrl(`/partners/${r.slug}`);

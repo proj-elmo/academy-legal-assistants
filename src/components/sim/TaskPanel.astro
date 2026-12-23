@@ -143,7 +143,7 @@ const total = tasks.reduce((a, t) => a + (t.weight || 1), 0);
             <p class="tp-to"><span>To</span> {t.to}</p>
             {t.parts.map((p: any, pi: number) => (
               <fieldset class="tp-part" data-part={pi}>
-                <legend>{p.label} <span class="muted small">{p.multi ? "— choose all that should be included" : "— choose one"}</span></legend>
+                <legend>{p.label} <span class="muted small">{p.multi ? "(choose all that should be included)" : "(choose one)"}</span></legend>
                 {p.options.map((o: any) => (
                   <label class="tp-opt"><input type={p.multi ? "checkbox" : "radio"} name={`t-${t.id}-p${pi}`} value={o.i} /><span set:html={mdInline(o.text)} /></label>
                 ))}

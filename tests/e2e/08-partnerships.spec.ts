@@ -36,10 +36,10 @@ test("partnerships page: sections, real figures, server-marked demo, no answer k
   page.on("pageerror", (e) => errors.push(String(e)));
   await page.goto("/partnerships");
 
-  await expect(page.getByRole("heading", { level: 1, name: /A new standard in professional legal education/ })).toBeVisible();
-  await expect(page.getByRole("link", { name: /Explore partnership opportunities/ })).toHaveAttribute("href", "#models");
-  await expect(page.getByRole("link", { name: "Experience the platform" })).toHaveAttribute("href", "/first-day");
-  for (const h of [/Your audience\.\s*Our learning infrastructure/, /Seven ways to work together/, /Let's build the next generation/, /A credential that can be/, /Not a one-off course/]) {
+  await expect(page.getByRole("heading", { level: 1, name: /Offer your audience ALA certification/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /View partnership arrangements/ })).toHaveAttribute("href", "#models");
+  await expect(page.getByRole("link", { name: "Try the free lesson" }).first()).toHaveAttribute("href", "/first-day");
+  for (const h of [/How educational delivery\s*is managed/, /^Partnership arrangements$/, /Discuss a partnership\s*with the Academy/, /A credential employers/, /Annual CPD\s*after certification/]) {
     await expect(page.getByRole("heading", { name: h })).toBeVisible();
   }
   await expect(page.getByText(/not a regulated qualification, it is not government-recognised or externally accredited/)).toBeVisible();

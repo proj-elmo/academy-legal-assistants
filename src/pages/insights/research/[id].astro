@@ -22,7 +22,7 @@ const partner = (Astro.url.searchParams.get("p") ?? "").replace(/[^A-Za-z0-9_-]/
       <h1>{p.title}</h1>
       {p.summary && <p class="lede">{p.summary}</p>}
       {done ? (
-        <div class="notice notice-ok" role="status" data-testid="survey-thanks"><p><strong>Thank you.</strong> Your anonymous response has been recorded. Results are published only in aggregate, once enough people have taken part.</p></div>
+        <div class="notice notice-ok" role="status" data-testid="survey-thanks"><p>Thank you for taking part. Your anonymous response has been recorded. Results are published in aggregate only, once enough people have responded.</p></div>
       ) : !open || !survey ? (
         <div class="notice"><p>This survey is not collecting responses at the moment.{p.closes_at && p.closes_at < Date.now() ? ` It closed on ${fmtDate(p.closes_at)}.` : ""}</p></div>
       ) : (
@@ -47,12 +47,12 @@ const partner = (Astro.url.searchParams.get("p") ?? "").replace(/[^A-Za-z0-9_-]/
           ))}
           <div class="field">
             <label class="check"><input type="checkbox" name="consent" value="1" required /> I am taking part voluntarily and agree that my anonymous answers may be used, in aggregate only, in Academy of Legal Assistants research.</label>
-            <p class="hint">We do not ask for your name or email. A one-way hash of your connection is kept briefly to prevent repeated submissions. See our <a href="/privacy">privacy notice</a>.</p>
+            <p class="hint">We do not ask for your name or email address. A one-way hash of your connection is kept briefly to prevent repeated submissions. See our <a href="/privacy">privacy notice</a>.</p>
           </div>
           <button class="btn" type="submit">Submit my answers</button>
         </form>
       )}
-      {p.methodology && <details class="survey-method"><summary>How this research works</summary><p>{p.methodology}</p></details>}
+      {p.methodology && <details class="survey-method"><summary>Methodology</summary><p>{p.methodology}</p></details>}
     </div>
   </section>
 </Base>

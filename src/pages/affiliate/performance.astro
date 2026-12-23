@@ -42,7 +42,7 @@ const compare = data ? [
 ] as [string, number, number, (x: number) => string][] : [];
 const bucketName = { day: "Daily", week: "Weekly", month: "Monthly" }[bucket];
 ---
-<AffiliateShell ctx={c} title="Performance" heading="Performance" lede="How your referrals move from first click to enrolment. Everything here is aggregated: the Academy never shows you who your referrals are.">
+<AffiliateShell ctx={c} title="Performance" heading="Performance" lede="Aggregated referral activity for the period selected. Individual referred learners are not identified.">
   {p && data && (
     <>
       <div class="af-filters">
@@ -105,7 +105,7 @@ const bucketName = { day: "Daily", week: "Weekly", month: "Monthly" }[bucket];
 
       <div class="en-grid en-g-2 en-section">
         <section class="en-card" aria-labelledby="funnel-h">
-          <h2 class="h3" id="funnel-h">Funnel</h2>
+          <h2 class="h3" id="funnel-h">Referral funnel</h2>
           <ol class="af-funnel" data-testid="aff-funnel">
             {funnelSteps.map(([l, v], i) => (
               <li>
@@ -126,7 +126,7 @@ const bucketName = { day: "Daily", week: "Weekly", month: "Monthly" }[bucket];
             <div><dt>Average commission per purchase</dt><dd>{data.f.purchases ? money(Math.round(data.f.commissionPence / data.f.purchases)) : "—"}</dd></div>
             {data.inst && data.inst.plans > 0 && <div><dt>Instalment plans completed</dt><dd>{data.inst.completed ?? 0} of {data.inst.plans}{data.inst.inProgress ? ` · ${data.inst.inProgress} in progress` : ""}</dd></div>}
           </dl>
-          <p class="small muted">Revenue counts payments collected in the period, including later instalments; refunded amounts are deducted.</p>
+          <p class="small muted">Revenue is the total of payments collected in the period, including later instalments, less refunds.</p>
         </section>
       </div>
 

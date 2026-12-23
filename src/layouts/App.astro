@@ -64,7 +64,7 @@ const df = focus || user.distraction_free === 1;
         {user.role === "admin" && <><div class="side-label">Operations</div><a href="/admin">Admin</a></>}
       </nav>
       <div class="side-foot">
-        {status.enrolled ? <span class="tag tag-gold">Enrolled</span> : <a class="btn btn-gold btn-sm" href="/checkout/enrol">Enrol now</a>}
+        {status.enrolled ? <span class="tag tag-gold">Enrolled</span> : <a class="btn btn-gold btn-sm" href="/checkout/enrol">Enrol online</a>}
         <form method="post" action="/api/auth/logout"><button class="linklike small" type="submit">Sign out</button></form>
       </div>
     </aside>
@@ -73,7 +73,7 @@ const df = focus || user.distraction_free === 1;
         <button class="btn btn-ghost btn-sm side-toggle" type="button" data-side>Menu</button>
         <span class="app-title">{title}</span>
         <div class="row" style="gap:.5rem">
-          <button class="btn btn-ghost btn-sm" type="button" data-focus aria-pressed={df ? "true" : "false"} title="Hide navigation and distractions">{df ? "Exit focus" : "Focus mode"}</button>
+          <button class="btn btn-ghost btn-sm" type="button" data-focus aria-pressed={df ? "true" : "false"} title="Hide the navigation while you study">{df ? "Exit focus" : "Focus mode"}</button>
           <span class="small muted hide-sm">{user.name}</span>
         </div>
       </header>

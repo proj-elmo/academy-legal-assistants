@@ -35,7 +35,7 @@ if (c.readOnly && p) csvQ.set("p", p.id);
 const csvHref = `/affiliate/statement.csv${csvQ.toString() ? "?" + csvQ : ""}`;
 const months = recentMonths(12, now);
 ---
-<AffiliateShell ctx={c} title="Commissions" heading="Commissions" lede={`Every commission is held for ${s.affiliates.holdDays} days to allow for refunds, then approved and paid in the next monthly payout once your approved balance reaches the threshold. Refunds and chargebacks appear as negative adjustments; history is never rewritten.`}>
+<AffiliateShell ctx={c} title="Commissions" heading="Commissions" lede={`Commission is held for ${s.affiliates.holdDays} days to allow for refunds, then approved. Approved commission is paid in the next monthly payout once your approved balance reaches the payout threshold. Refunds and chargebacks are recorded as negative adjustments, and earlier entries are not altered.`}>
   {p && data && (
     <>
       <section class="af-first" aria-labelledby="bal-h">
@@ -48,7 +48,7 @@ const months = recentMonths(12, now);
           {data.bal.disputed !== 0 && <li><span class="af-kpi-l"><span class="af-dot af-dot-hold"></span>On hold</span><span class="af-kpi-v">{fmtMoney(data.bal.disputed)}</span><span class="af-kpi-s">Payment disputed</span></li>}
         </ul>
         <div class={`af-elig-bar ${data.elig.ok ? "is-ok" : ""}`} data-testid="aff-payout-elig">
-          <div><strong>Next payout run: {fmtDate(nextPayoutDate(now, s.affiliates.payoutDay))}</strong><span>{data.elig.ok ? "You are eligible: your approved balance will be included." : data.elig.reason}</span></div>
+          <div><strong>Next payout run: {fmtDate(nextPayoutDate(now, s.affiliates.payoutDay))}</strong><span>{data.elig.ok ? "Your approved balance will be included in this payout." : data.elig.reason}</span></div>
           {!data.hasPayoutDetails && !c.readOnly && <a class="btn btn-outline btn-sm" href="/affiliate/settings#payout">Add payout details</a>}
         </div>
       </section>
@@ -83,7 +83,7 @@ const months = recentMonths(12, now);
           </form>
         </details>
         {data.rows.length === 0 ? (
-          <div class="af-empty"><p><strong>No ledger entries in this period.</strong></p><p class="muted small">Commission appears here as pending as soon as a referred payment is collected.</p></div>
+          <div class="af-empty"><p><strong>No ledger entries in this period</strong></p><p class="muted small">Commission is recorded here as pending when a referred payment is collected.</p></div>
         ) : (
           <div class="table-wrap">
             <table class="table af-table af-stack" data-testid="aff-ledger">
@@ -112,7 +112,7 @@ const months = recentMonths(12, now);
 
       <section class="en-section" aria-labelledby="payouts-h">
         <h2 class="h3 af-h2" id="payouts-h">Payout history</h2>
-        {data.payouts.length === 0 ? <p class="muted small">No payouts yet. Your first payout is prepared on the first payout run after your approved balance reaches {fmtMoney(data.terms.payoutThresholdPence)}.</p> : (
+        {data.payouts.length === 0 ? <p class="muted small">No payouts. A payout is prepared at the first payout run after your approved balance reaches {fmtMoney(data.terms.payoutThresholdPence)}.</p> : (
           <div class="table-wrap">
             <table class="table af-table af-stack" data-testid="aff-payouts">
               <caption class="sr-only">Payouts</caption>

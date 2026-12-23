@@ -23,11 +23,11 @@ let consent = false;
 if (Astro.request.method === "POST" && wellFormed) {
   const b = await readBody(Astro.request).catch(() => ({} as Record<string, any>));
   consent = b.share === "on";
-  if (!(await rateLimit(`claim:${user.id}`, 10, 3600))) error = "Too many attempts. Please wait a while and try again.";
+  if (!(await rateLimit(`claim:${user.id}`, 10, 3600))) error = "Too many attempts. Try again later.";
   else {
     const r = await claimSeat(seatId, token, user, consent);
     if (r.ok) {
-      flash(Astro, "Your place is confirmed. Welcome to the programme.", "ok");
+      flash(Astro, "Your place is confirmed. You can begin the programme from your dashboard.", "ok");
       return Astro.redirect("/dashboard?welcome=1", 303);
     }
     error = r.error;
@@ -70,7 +70,7 @@ const canClaim = !!found && found.seat.status === "invited" && expiresAt >= Date
         </>
       )}
       {!canClaim && <div class="btn-row"><a class="btn btn-outline" href="/dashboard">Go to your dashboard</a><a class="btn btn-ghost" href="/redeem">I have an access code</a></div>}
-      <p class="small muted" style="margin-top:1.5rem">A group place is optional and is not connected with any job, recruitment or employment decision. ALA certification is a private professional credential, not a regulated qualification.</p>
+      <p class="small muted" style="margin-top:1.5rem">A group place is optional and is not connected with any job, recruitment or employment decision. ALA certification is a private professional credential. It is not a regulated qualification.</p>
     </div>
   </div>
 </Base>

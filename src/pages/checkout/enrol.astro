@@ -11,7 +11,7 @@ import {
 } from "~/lib/server/payments";
 import { clean, rateLimit } from "~/lib/server/security";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
-import { COURSE } from "~/lib/content";
+import { COURSE, MODULES } from "~/lib/content";
 
 /**
  * Enrolment checkout: choose ALA Certification or ALA Complete (recommended), and for Complete
@@ -42,9 +42,9 @@ if (Astro.request.method === "POST" && !st.enrolled) {
   if (code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
   else if (b.action === "pay") {
     if (code && !(await validateDiscount(code, product))) error = "That discount code is not valid. Remove it or try another.";
-    else if (!terms) error = "Please accept the terms to continue.";
-    else if (!digital) error = "Please confirm the digital content acknowledgement to continue.";
-    else if (wantsInstalments && !instalmentAck) error = "Please confirm that you understand the instalment schedule.";
+    else if (!terms) error = "Accept the terms to continue.";
+    else if (!digital) error = "Confirm the digital content acknowledgement to continue.";
+    else if (wantsInstalments && !instalmentAck) error = "Confirm that you understand the instalment schedule.";
     else if (!(await rateLimit(`checkout:${u.id}`, 30, 3600))) error = "Too many checkout attempts. Please wait a few minutes and try again.";
     else {
       try {
@@ -71,16 +71,17 @@ const dates = scheduleDates(Date.now(), s.pricing.completeInstalments);
 const completeQ = options[1].q;
 const instQ = options.find((o) => o.key === "complete-instalments")?.q;
 const months = s.pricing.completeIncludedMonths;
+const moduleCount = MODULES.length;
 ---
-<Base title="Enrol — checkout" noindex>
+<Base title="Enrolment checkout" noindex>
   <section class="section-tight">
     <div class="wrap co-wrap">
       <p class="breadcrumb"><a href="/pricing">Pricing</a> / Checkout</p>
       <h1 class="co-title">Enrol in the {COURSE.designation} programme</h1>
       {st.enrolled ? (
         <div class="panel">
-          <p class="notice notice-ok">You are already enrolled. Your full programme is unlocked.</p>
-          <a class="btn" href="/learn">Go to your pathway</a>
+          <p class="notice notice-ok">You are already enrolled in the programme.</p>
+          <a class="btn" href="/learn">Continue studying</a>
         </div>
       ) : (
         <form method="post" class="co-grid" novalidate data-checkout>
@@ -88,13 +89,13 @@ const months = s.pricing.completeIncludedMonths;
             {error && <div class="notice notice-bad" role="alert">{error}</div>}
 
             <fieldset class="cm-choice">
-              <legend class="h3">1. Choose your package</legend>
+              <legend class="h3">Choose your enrolment</legend>
               <label class="cm-opt cm-opt-rec" data-opt="complete">
                 <input type="radio" name="product" value="complete" checked={product === "complete"} />
                 <span class="cm-opt-body">
                   <span class="cm-opt-top"><strong>{PRODUCT_NAMES.complete}</strong><span class="cm-badge">Recommended</span></span>
                   <span class="cm-opt-price">{money(completeQ.total)}{canInstal && instQ && <span class="muted"> or {instQ.schedule.length} × about {money(instQ.schedule[instQ.schedule.length - 1])}</span>}</span>
-                  <span class="small muted">Certification plus {months} months of active membership and Academy CPD access, starting on the day you certify.</span>
+                  <span class="small muted">ALA Certification plus {months} months of membership, including Academy CPD units, starting on the day you certify.</span>
                 </span>
               </label>
               <label class="cm-opt" data-opt="certification">
@@ -102,14 +103,14 @@ const months = s.pricing.completeIncludedMonths;
                 <span class="cm-opt-body">
                   <span class="cm-opt-top"><strong>{PRODUCT_NAMES.certification}</strong></span>
                   <span class="cm-opt-price">{money(options[0].q.total)} <span class="muted">one payment</span></span>
-                  <span class="small muted">The full programme, assessments, final examination and certificate. Membership can be added after you certify ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year).</span>
+                  <span class="small muted">The full programme, its graded assessments, the final examination and the certificate. Membership can be added after certification ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year).</span>
                 </span>
               </label>
             </fieldset>
 
             {canInstal && (
               <fieldset class="cm-choice" data-plan-group hidden={product !== "complete"}>
-                <legend class="h3">2. How would you like to pay for ALA Complete?</legend>
+                <legend class="h3">How would you like to pay for ALA Complete?</legend>
                 <label class="cm-opt cm-opt-sm">
                   <input type="radio" name="plan" value="upfront" checked={plan === "upfront"} />
                   <span class="cm-opt-body"><strong>Pay in full today</strong><span class="small muted">{money(completeQ.total)} in one payment.</span></span>
@@ -139,7 +140,7 @@ const months = s.pricing.completeIncludedMonths;
                 <ul class="small cm-facts">
                   <li>Total payable: <strong>{money(instQ.total)}</strong>, the same as paying upfront. No interest and no fees.</li>
                   <li>Payments are taken automatically from the card you use today, one month apart. Nothing further is charged after the final instalment.</li>
-                  <li>If a payment fails we will email you and may retry it. You can keep learning, but the final examination and your certificate are available only once your instalments are up to date.</li>
+                  <li>If a payment fails, we email you and may retry it. You can continue studying, but the final examination and your certificate are available only once your instalments are up to date.</li>
                   <li>Your {months} months of included membership start when you certify, whichever way you pay.</li>
                 </ul>
                 <div class="field"><label class="check"><input type="checkbox" name="instalment_ack" checked={instalmentAck} /> <span>I understand that I am agreeing to {instQ.schedule.length} monthly payments totalling {money(instQ.total)}, collected automatically from my card.</span></label></div>
@@ -149,10 +150,10 @@ const months = s.pricing.completeIncludedMonths;
             <div class="field"><label class="check"><input type="checkbox" name="digital" checked={digital} required /> <span>I ask for immediate access to the programme's digital content. I understand that I normally have 14 days to cancel, and that once I begin using the content (for example by starting a paid lesson or assessment) I lose that right to cancel.</span></label></div>
             <button class="btn btn-gold btn-lg co-pay" type="submit" name="action" value="pay">
               {options.map((o) => (
-                <span data-show-for={o.key} hidden={o.key !== selected}>{o.q.total === 0 ? "Enrol now" : o.q.plan === "instalments" ? `Continue to secure payment — ${money(o.q.schedule[0])} today` : `Continue to secure payment — ${money(o.q.total)}`}</span>
+                <span data-show-for={o.key} hidden={o.key !== selected}>{o.q.total === 0 ? "Complete enrolment" : o.q.plan === "instalments" ? `Continue to payment (${money(o.q.schedule[0])} today)` : `Continue to payment (${money(o.q.total)})`}</span>
               ))}
             </button>
-            <p class="small muted mt-1">Payments are processed securely by Stripe. The Academy never sees or stores your card details.</p>
+            <p class="small muted mt-1">Payments are processed by Stripe. The Academy never sees or stores your card details.</p>
           </div>
 
           <aside class="panel co-summary" aria-label="Order summary" aria-live="polite">
@@ -172,13 +173,13 @@ const months = s.pricing.completeIncludedMonths;
                   )}
                 </dl>
                 {o.q.product === "complete" ? (
-                  <p class="small muted">Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination, plus {months} months of active membership and Academy CPD access from the day you certify. After that, membership continues only if you choose to renew.</p>
+                  <p class="small muted">Includes all {moduleCount} modules, the simulated law firm assignments, the graded module assessments and the final examination, plus {months} months of membership with access to Academy CPD units from the day you certify. Membership then continues only if you choose to renew it.</p>
                 ) : (
-                  <p class="small muted">One-off payment. No subscription. Includes all twenty modules, interactive lessons, law-firm simulations, module assessments and the final certification examination. Membership is optional and can be added after you certify.</p>
+                  <p class="small muted">One payment, with no subscription. Includes all {moduleCount} modules, the simulated law firm assignments, the graded module assessments and the final examination. Membership is optional and can be added after certification.</p>
                 )}
               </div>
             ))}
-            <p class="small muted">Your earned certification is permanent. Active ALA Certified status additionally needs an active membership and {s.cpd.unitsRequired} Academy CPD units each year. <a href="/pricing#active">How this works</a>.</p>
+            <p class="small muted">Earned certification does not lapse. Active ALA Certified status also requires an active membership and {s.cpd.unitsRequired} Academy CPD units passed in each certification year. <a href="/pricing#active">How active certification works</a>.</p>
           </aside>
         </form>
       )}

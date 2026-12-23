@@ -18,12 +18,12 @@ const s = await getSettings();
 let error = "";
 if (Astro.request.method === "POST") {
   const b = await readBody(Astro.request);
-  if (!(await rateLimit(`membership:${u.id}`, 20, 3600))) error = "Too many requests. Please wait a few minutes.";
+  if (!(await rateLimit(`membership:${u.id}`, 20, 3600))) error = "Too many requests. Try again in a few minutes.";
   else if (b.action === "start") {
     try {
       return Astro.redirect(await createMembershipCheckout(u, b.plan === "annual" ? "annual" : "monthly", Astro.locals.visitor), 303);
     } catch (e) {
-      error = e instanceof Error && /Active Verification|already/.test(e.message) ? e.message : "We could not start the checkout. Please try again.";
+      error = e instanceof Error && /Active Verification|already/.test(e.message) ? e.message : "We could not start the checkout. Try again.";
     }
   } else if (b.action === "cancel") {
     try {
@@ -32,13 +32,13 @@ if (Astro.request.method === "POST") {
       return Astro.redirect("/membership/manage", 303);
     } catch (e) {
       console.error("cancel failed", e);
-      error = "We could not cancel your membership. Please try again or contact support.";
+      error = "We could not cancel your membership. Try again, or contact us.";
     }
   } else if (b.action === "portal") {
     try {
       return Astro.redirect(await billingPortalUrl(u), 303);
     } catch {
-      error = "The billing portal is unavailable right now. Please try again shortly.";
+      error = "The billing portal is unavailable at the moment. Try again shortly.";
     }
   }
 }
@@ -58,9 +58,8 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
 ---
 <App title="Membership">
   <div class="pe-head">
-    <p class="eyebrow">Membership</p>
     <h1 class="pe-title">Your membership</h1>
-    <p class="muted mb-0">Your ALA certification, once earned, is permanent. <strong>Active ALA Certified</strong> status shows employers it is current: it needs an active membership and {s.cpd.unitsRequired} Academy CPD units in each annual certification period. Academy CPD is an internal professional development standard, not externally accredited CPD.</p>
+    <p class="muted mb-0">Earned ALA certification does not lapse. <strong>Active ALA Certified</strong> status shows employers that it is current, and requires an active membership and {s.cpd.unitsRequired} Academy CPD units passed in each certification year. Academy CPD is the Academy's internal professional development standard and is not externally accredited.</p>
   </div>
   {error && <div class="notice notice-bad" role="alert">{error}</div>}
 
@@ -88,16 +87,16 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
       {inst?.product === "complete" ? (
         <p data-testid="included-pending">Your ALA Complete package includes <strong>{s.pricing.completeIncludedMonths} months of active membership and Academy CPD access</strong>. It starts automatically on the day you pass the final certification examination.</p>
       ) : (
-        <p>Membership is for ALA Certified Legal Assistants. Complete the programme and pass the final certification examination first; you can then add membership from this page ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year).</p>
+        <p>Membership is for ALA Certified Legal Assistants. Once you have passed the final examination and certified, you can start membership from this page ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year).</p>
       )}
-      <div class="btn-row">{st.enrolled ? <a class="btn" href="/learn">Continue your pathway</a> : <a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme</a>}<a class="btn btn-outline" href="/pricing#active">How membership works</a></div>
+      <div class="btn-row">{st.enrolled ? <a class="btn" href="/learn">Continue studying</a> : <a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme</a>}<a class="btn btn-outline" href="/pricing#active">How membership works</a></div>
     </section>
   ) : (
     <>
       <section class="grid g-3 mem-stats">
         <div class="stat"><div class="v mem-v">{st.activeVerified ? "Active" : "Not active"}</div><div class="l">Active ALA Certified status</div></div>
         <div class="stat"><div class="v mem-v">{membershipLabel}</div><div class="l">Membership{sub ? ` · ${planLabel(sub.plan)}` : ""}</div></div>
-        <div class="stat"><div class="v mem-v">{st.periodEnd ? fmtDate(st.periodEnd) : "—"}</div><div class="l">Certification period ends</div></div>
+        <div class="stat"><div class="v mem-v">{st.periodEnd ? fmtDate(st.periodEnd) : "—"}</div><div class="l">Certification year ends</div></div>
       </section>
 
       {includedActive && (
@@ -116,7 +115,7 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
         <section class="panel mt-2">
           <div class="panel-head"><h2 class="h3">{sub!.status === "trialing" ? "Continuing membership" : "Current plan"}</h2><span class="tag tag-gold">{planLabel(sub!.plan)}</span></div>
           {sub!.cancel_at_period_end ? (
-            <p>Your membership is set to end on <strong>{fmtDate(sub!.current_period_end)}</strong>. Your Active status can continue until then; your earned certification remains valid permanently.</p>
+            <p>Your membership is set to end on <strong>{fmtDate(sub!.current_period_end)}</strong>. Active status can continue until then. Your earned certification does not lapse.</p>
           ) : sub!.status === "trialing" ? (
             <p>Your {planLabel(sub!.plan).toLowerCase()} membership starts on <strong>{fmtDate(sub!.current_period_end)}</strong> and then renews automatically until you cancel. You can cancel before then and nothing will be charged.</p>
           ) : (
@@ -135,7 +134,7 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
       ) : (
         <section class="panel mt-2" data-testid="membership-plans">
           <h2 class="h3">{includedActive ? "Set up continuing membership" : sub || includedEnded ? "Restart membership" : "Start membership"}</h2>
-          <p class="muted">{includedActive ? `Starts on ${fmtDate(inc!.current_period_end)}, when your included period ends. Nothing is charged before then.` : "Membership starts immediately when you pay."} Cancel at any time. Your certification is permanent whether or not you are a member.</p>
+          <p class="muted">{includedActive ? `Starts on ${fmtDate(inc!.current_period_end)}, when your included period ends. Nothing is charged before then.` : "Membership starts as soon as you pay."} You can cancel at any time. Your earned certification does not depend on membership.</p>
           <div class="grid g-2 mem-plans">
             <form method="post" class="mem-plan">
               <h3>Monthly</h3>
@@ -158,14 +157,14 @@ const membershipLabel = includedActive && !cont ? "Included" : sub ? statusText[
       <section class="panel mt-2">
         <div class="panel-head"><h2 class="h3">Annual CPD requirement</h2>{st.requirementMet ? <span class="tag tag-gold">Met</span> : null}</div>
         {st.periodEnd ? (
-          <p>You have completed <strong>{Math.min(st.cpdCompletedThisPeriod, st.cpdRequired)} of {st.cpdRequired}</strong> Academy CPD units in your current certification period, which ends on <strong>{fmtDate(st.periodEnd)}</strong>.{st.subscriptionActive ? "" : " CPD units are available while your membership is active."}</p>
+          <p>You have passed <strong>{Math.min(st.cpdCompletedThisPeriod, st.cpdRequired)} of {st.cpdRequired}</strong> Academy CPD units in your current certification year, which ends on <strong>{fmtDate(st.periodEnd)}</strong>.{st.subscriptionActive ? "" : " CPD units are available while your membership is active."}</p>
         ) : (
-          <p class="muted">Your annual certification period starts when you are certified.</p>
+          <p class="muted">Your first certification year starts on the day you certify.</p>
         )}
-        <a class="btn btn-outline" href="/cpd">Go to your CPD dashboard</a>
+        <a class="btn btn-outline" href="/cpd">Browse CPD units</a>
         {history.length > 0 && (
           <>
-            <h3 class="h4 mt-2">Certification periods</h3>
+            <h3 class="h4 mt-2">Certification years</h3>
             <ul class="mem-history">{history.map((h) => <li>{fmtDate(h.starts_at)} – {fmtDate(h.ends_at)}: {h.outcome === "renewed" ? "renewed" : h.outcome === "lapsed" ? "lapsed" : "current"}{h.reason === "reinstated" ? " (reinstated)" : ""} · {h.cpd_completed} CPD unit{h.cpd_completed === 1 ? "" : "s"}</li>)}</ul>
           </>
         )}

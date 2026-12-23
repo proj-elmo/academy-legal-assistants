@@ -120,7 +120,7 @@ export function badgeSvg(kind: "certified" | "active", opts: { credential?: stri
     const r1 = 112, r2 = i % 4 === 0 ? 104 : 108;
     return `<line x1="${(120 + r1 * Math.cos(a)).toFixed(1)}" y1="${(120 + r1 * Math.sin(a)).toFixed(1)}" x2="${(120 + r2 * Math.cos(a)).toFixed(1)}" y2="${(120 + r2 * Math.sin(a)).toFixed(1)}" stroke="${ring}" stroke-width="1.2"/>`;
   }).join("");
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Academy of Legal Assistants — ${label.toLowerCase()} badge">
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Academy of Legal Assistants ${label.toLowerCase()} badge">
 ${BADGE_FONT_STYLE}<defs><path id="arcTop" d="M 38 120 A 82 82 0 0 1 202 120"/><path id="arcBot" d="M 46 128 A 74 74 0 0 0 194 128"/></defs>
 <circle cx="120" cy="120" r="118" fill="${field}" stroke="${ring}" stroke-width="3"/>${ticks}
 <circle cx="120" cy="120" r="98" fill="none" stroke="${ring}" stroke-width="1"/>
@@ -176,7 +176,7 @@ function fitSize(font: PDFFont, text: string, max: number, maxWidth: number) {
 
 export async function certificatePdf(cert: { credential_id: string; holder_name: string; issued_at: number }): Promise<Uint8Array> {
   const pdf = await PDFDocument.create();
-  pdf.setTitle(`ALA Certified Legal Assistant — ${cert.holder_name}`);
+  pdf.setTitle(`ALA Certified Legal Assistant: ${cert.holder_name}`);
   pdf.setAuthor("Academy of Legal Assistants");
   pdf.setSubject(`Credential ${cert.credential_id}`);
   pdf.setCreator("Academy of Legal Assistants");

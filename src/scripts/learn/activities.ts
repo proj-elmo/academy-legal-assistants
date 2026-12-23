@@ -68,7 +68,7 @@ function mountActivity(section: HTMLElement, mount: HTMLElement, a: any, factory
     submitted = true;
     stopTimer();
     const band = score >= 0.999 ? "full" : score >= 0.7 ? "pass" : "low";
-    const verdict = band === "full" ? "Excellent: every item is right." : band === "pass" ? "Good work. Review the items marked below." : "Worth another look. Read the explanations, then try again.";
+    const verdict = band === "full" ? "Every item is correct. Read the explanations to see how each point applies in practice." : band === "pass" ? "Most items are correct. Read the explanation for each item marked below." : "Revision recommended. Read the explanation for each item, then try again.";
     result.className = `act-result act-${band}`;
     result.replaceChildren(
       h("div", { class: "act-score" },
@@ -158,8 +158,8 @@ function mountActivity(section: HTMLElement, mount: HTMLElement, a: any, factory
     timerEl = h("span", { class: "act-timer", role: "timer", "aria-live": "off" });
     const untimedBox = h("input", { type: "checkbox", id: `${a.id}-untimed` }) as HTMLInputElement;
     const start = h("div", { class: "act-start" },
-      h("p", {}, `This is a timed challenge: you have ${Math.round(limit / 6) / 10} minutes once you start. Time pressure mirrors a busy morning in practice, but the score is what counts.`),
-      h("label", { class: "check", for: `${a.id}-untimed` }, untimedBox, h("span", {}, "Turn off the time limit (for accessibility or if you prefer to work untimed)")),
+      h("p", {}, `This is a timed exercise. You have ${Math.round(limit / 6) / 10} minutes once you start. The time limit reflects the pace of a busy department, but only your score is recorded.`),
+      h("label", { class: "check", for: `${a.id}-untimed` }, untimedBox, h("span", {}, "Turn off the time limit (for accessibility reasons, or if you prefer to work without one)")),
       h("button", {
         class: "btn btn-sm", type: "button",
         onclick: () => {
@@ -169,7 +169,7 @@ function mountActivity(section: HTMLElement, mount: HTMLElement, a: any, factory
           if (!untimed) { actions.prepend(timerEl!); startTimer(); }
           (body.querySelector<HTMLElement>("button, select, input") ?? body).focus();
         },
-      }, "Start the challenge"),
+      }, "Start the exercise"),
     );
     const wrap = h("div", { hidden: true }, body, actions, result);
     mount.replaceChildren(start, wrap);

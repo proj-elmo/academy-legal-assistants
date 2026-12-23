@@ -34,7 +34,7 @@ export function initChecks(root: ParentNode) {
       submit.textContent = "Check answer";
       if (!r.ok) {
         submit.disabled = false;
-        fb.replaceChildren(h("p", { class: "cq-msg cq-err" }, r.error ?? "Something went wrong."));
+        fb.replaceChildren(h("p", { class: "cq-msg cq-err" }, r.error ?? "Your answer could not be checked. Try again."));
         return;
       }
       const answer = new Set(r.answer);
@@ -49,10 +49,10 @@ export function initChecks(root: ParentNode) {
       });
       form.classList.add(r.correct ? "is-correct" : "is-incorrect");
       fb.replaceChildren(
-        h("p", { class: "cq-verdict" }, r.correct ? "Correct." : "Not quite.", r.xp ? h("span", { class: "xp-chip" }, `+${r.xp} XP`) : null),
+        h("p", { class: "cq-verdict" }, r.correct ? "Correct." : "Incorrect.", r.xp ? h("span", { class: "xp-chip" }, `+${r.xp} XP`) : null),
         h("p", { class: "cq-expl" }, r.explanation),
       );
-      announce(`${r.correct ? "Correct" : "Not quite"}. ${r.explanation}`);
+      announce(`${r.correct ? "Correct" : "Incorrect"}. ${r.explanation}`);
       submit.hidden = true;
       retry.hidden = false;
       form.querySelector("[data-cq-prev]")?.remove();

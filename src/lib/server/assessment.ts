@@ -63,13 +63,13 @@ async function seenIds(userId: string, contexts: string[]): Promise<Set<string>>
 export async function moduleAssessmentEligibility(userId: string, moduleId: string) {
   const s = await getSettings();
   const st = await getMemberStatus(userId);
-  if (!st.enrolled) return { ok: false, reason: "Enrol in the programme to take graded assessments." };
+  if (!st.enrolled) return { ok: false, reason: "Graded module assessments are available to enrolled candidates." };
   const p = await pathState(userId, true);
   const m = p.modules.find((x) => x.id === moduleId);
   if (!m) return { ok: false, reason: "Unknown module." };
-  if (!m.assessment.unlocked) return { ok: false, reason: "Complete every lesson in this module to unlock its assessment." };
+  if (!m.assessment.unlocked) return { ok: false, reason: "The assessment opens when you have completed every lesson in this module." };
   const today = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM assessments WHERE user_id = ? AND kind = 'module' AND ref = ? AND started_at > ?", userId, moduleId, Date.now() - 86_400_000))?.n ?? 0;
-  if (today >= s.assessment.moduleDailyAttemptLimit) return { ok: false, reason: `You can attempt this assessment ${s.assessment.moduleDailyAttemptLimit} times in 24 hours. Use the revision session to prepare, then try again tomorrow.` };
+  if (today >= s.assessment.moduleDailyAttemptLimit) return { ok: false, reason: `Candidates may attempt this assessment ${s.assessment.moduleDailyAttemptLimit} times in any 24 hours. You can use a revision session to prepare before your next attempt.` };
   return { ok: true as const };
 }
 
@@ -77,12 +77,12 @@ export async function examEligibility(userId: string) {
   const s = await getSettings();
   const st = await getMemberStatus(userId);
   const reasons: string[] = [];
-  if (!st.enrolled) reasons.push("Enrol in the ALA Certified Legal Assistant programme.");
+  if (!st.enrolled) reasons.push("Enrol in the ALA certification programme.");
   const p = await pathState(userId, st.enrolled);
-  if (!p.allAssessmentsPassed) reasons.push(`Pass all ${MODULES.length} graded module assessments (${p.assessmentsPassed} passed so far).`);
+  if (!p.allAssessmentsPassed) reasons.push(`Pass all ${MODULES.length} graded module assessments (${p.assessmentsPassed} passed).`);
   if (p.certSimsPassed < p.certSimsTotal) reasons.push(`Pass every certification simulation (${p.certSimsPassed} of ${p.certSimsTotal} passed).`);
-  if (st.certificate) reasons.push("You are already certified.");
-  if (!st.certificate && st.enrolled && (await import("./payments").then((m) => m.instalmentArrears(userId)))) reasons.push("Bring your instalment payments up to date. You can keep learning in the meantime.");
+  if (st.certificate) reasons.push("You already hold ALA certification.");
+  if (!st.certificate && st.enrolled && (await import("./payments").then((m) => m.instalmentArrears(userId)))) reasons.push("Bring your instalment payments up to date. You can continue studying in the meantime.");
   const exams = await all<{ started_at: number; submitted_at: number | null; passed: number | null; status: string }>("SELECT started_at, submitted_at, passed, status FROM assessments WHERE user_id = ? AND kind = 'exam' ORDER BY started_at DESC", userId);
   const lastFail = exams.find((e) => e.status === "submitted" && !e.passed);
   let availableAt: number | null = null;
@@ -92,10 +92,10 @@ export async function examEligibility(userId: string) {
     : null;
   if (lastFail?.submitted_at && !waived) {
     const at = lastFail.submitted_at + s.assessment.examCooldownDays * 86_400_000;
-    if (at > Date.now()) { availableAt = at; reasons.push("A waiting period applies after an unsuccessful attempt so you can revise your weaker competencies."); }
+    if (at > Date.now()) { availableAt = at; reasons.push("A waiting period applies after an unsuccessful attempt, so that you can revise the competencies where you lost marks."); }
   }
   const submitted = exams.filter((e) => e.status === "submitted").length;
-  if (s.assessment.examMaxAttempts > 0 && submitted >= s.assessment.examMaxAttempts) reasons.push("You have used the maximum number of examination attempts. Please contact support.");
+  if (s.assessment.examMaxAttempts > 0 && submitted >= s.assessment.examMaxAttempts) reasons.push("You have used the maximum number of examination attempts. Contact the Academy to discuss your options.");
   return { ok: reasons.length === 0, reasons, availableAt, attempts: submitted, path: p };
 }
 
@@ -122,7 +122,7 @@ export async function startAssessment(userId: string, kind: AssessmentKind, ref:
     questions = stratifiedDraw(qs.filter((q) => q.pools?.[0] === "assessment"), s.assessment.moduleQuestionCount, rnd, seen);
     if (questions.length < s.assessment.moduleQuestionCount)
       questions.push(...stratifiedDraw(qs.filter((q) => q.pools?.[0] === "practice" && !questions.includes(q)), s.assessment.moduleQuestionCount - questions.length, rnd, seen));
-    title = `Module ${m.number} assessment — ${m.title}`;
+    title = `Module ${m.number} assessment: ${m.title}`;
   } else if (kind === "exam") {
     const seen = await seenIds(userId, ["exam"]);
     const per = Math.floor(s.assessment.examQuestionCount / MODULES.length);
@@ -153,7 +153,7 @@ export async function startAssessment(userId: string, kind: AssessmentKind, ref:
     if (!unit) throw new Error("Unknown CPD unit");
     const pool = unit.questions.filter((q) => !off.has(q.id)).map((q) => ({ ...q, pools: ["assessment" as const] }));
     questions = shuffle(stratifiedDraw(pool, s.cpd.questionCount, rnd, await seenIds(userId, ["cpd"])), rnd);
-    title = `CPD assessment — ${unit.title}`;
+    title = `CPD assessment: ${unit.title}`;
   }
   if (!questions.length) throw new Error("No questions available for this assessment.");
   const paper: Paper = { items: questions.map((q) => present(q, rnd)), minutes, title };
@@ -284,7 +284,7 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
     const title = row.kind === "module" ? `Module ${moduleById(row.ref ?? "")?.number} assessment` : "Final certification examination";
     await sendEmail("assessment-result", u.email, {
       title, score: Math.round(score * 100), pass: passMark, passed: passed ? "yes" : "no", url: appUrl(`/learn/assessment/result/${id}`),
-      retake: row.kind === "exam" && !passed ? `You can retake the examination after ${s.assessment.examCooldownDays} days.` : row.kind === "module" && !passed ? "You can retake the assessment once you have revised." : "",
+      retake: row.kind === "exam" && !passed ? `You can retake the examination after ${s.assessment.examCooldownDays} days.` : row.kind === "module" && !passed ? "Revision recommended. You can retake the assessment when you are ready." : "",
     }, userId);
   }
   await evaluateAchievements(userId);

@@ -114,7 +114,7 @@ test("four units meet the requirement; the period end renews the certification",
   await page.goto("/cpd");
   await expect(page.locator(".cpd-timeline")).toContainText("Renewed through annual CPD");
   await page.goto(`/verify/${credential}`);
-  await expect(page.locator("h1")).toContainText("Active ALA Certified — valid until");
+  await expect(page.locator("h1")).toContainText("Active ALA Certified, valid until");
   expect(await (await page.request.get(`/badge/${credential}.svg`)).text()).toContain("ACTIVE ALA CERTIFIED");
 });
 
@@ -132,7 +132,7 @@ test("an unmet period lapses: badge and verification fall back to the earned qua
   await page.goto("/cpd");
   await expect(page.getByTestId("cpd-state")).toContainText("Lapsed");
   await page.goto(`/verify/${credential}`);
-  await expect(page.locator("h1")).toContainText(/ALA Certified \(earned \d{4}\) — certification not currently active/);
+  await expect(page.locator("h1")).toContainText(/ALA Certified \(earned \d{4}\)\. Not currently Active ALA Certified/);
   await expect(page.locator(".verify-history")).toContainText("Lapsed");
   const badge = await (await page.request.get(`/badge/${credential}.svg`)).text();
   expect(badge).toContain("CERTIFIED LEGAL ASSISTANT");

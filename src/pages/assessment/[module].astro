@@ -30,22 +30,24 @@ const error = Astro.url.searchParams.get("error");
     <p class="lede">{m.summary}</p>
 
     {error && <div class="notice notice-bad" role="alert">{error}</div>}
-    {passed && <div class="notice notice-ok">You have passed this assessment (best score {Math.round(best * 100)}%). You may retake it to improve your mastery record.</div>}
+    {passed && <div class="notice notice-ok">You have passed this assessment with a best score of {Math.round(best * 100)}%. You may retake it to improve your mastery record.</div>}
 
     <div class="as-rules" role="list">
       <div role="listitem"><span class="v">{s.assessment.moduleQuestionCount}</span><span class="l">questions</span></div>
       <div role="listitem"><span class="v">{s.assessment.modulePassPercent}%</span><span class="l">pass mark</span></div>
-      <div role="listitem"><span class="v">Untimed</span><span class="l">work at your own pace</span></div>
-      <div role="listitem"><span class="v">{Math.max(0, s.assessment.moduleDailyAttemptLimit - usedToday)} of {s.assessment.moduleDailyAttemptLimit}</span><span class="l">attempts left in 24 hours</span></div>
+      <div role="listitem"><span class="v">None</span><span class="l">time limit</span></div>
+      <div role="listitem"><span class="v">{Math.max(0, s.assessment.moduleDailyAttemptLimit - usedToday)} of {s.assessment.moduleDailyAttemptLimit}</span><span class="l">attempts remaining in 24 hours</span></div>
     </div>
 
     <div class="panel as-howto">
-      <h2 class="h3">How this assessment works</h2>
+      <h2 class="h3">Assessment rules</h2>
       <ul>
-        <li>Questions are drawn from the module's assessment bank, spread across its competencies. Each attempt is a different paper.</li>
-        <li>Answers are saved as you go. You can leave and resume this attempt later from this page.</li>
-        <li>Questions are marked when you submit. You will then see every question with the correct answer and an explanation.</li>
-        <li>Formats include single and multiple choice, true or false, ordering, matching and short typed answers.</li>
+        <li>Each paper contains {s.assessment.moduleQuestionCount} questions drawn from the module's assessment bank, covering each of its competencies. Each attempt is a different paper.</li>
+        <li>Candidates must score {s.assessment.modulePassPercent}% or more to pass.</li>
+        <li>The assessment has no time limit. Answers are saved as you go, and an attempt may be resumed later from this page.</li>
+        <li>Candidates may start up to {s.assessment.moduleDailyAttemptLimit} attempts in any 24 hours.</li>
+        <li>The paper is marked when you submit it. You will then see each question with the correct answer and an explanation.</li>
+        <li>Question formats include single and multiple choice, true or false, ordering, matching and short typed answers.</li>
       </ul>
     </div>
 
@@ -61,8 +63,8 @@ const error = Astro.url.searchParams.get("error");
         <button class="btn btn-lg" type="submit">Start the assessment <span class="arrow" aria-hidden="true"></span></button>
       </form>
     ) : (
-      <div class="notice notice-warn as-locked"><strong>Not available yet.</strong> {"reason" in elig ? elig.reason : ""}
-        <div class="btn-row mt-1"><a class="btn btn-outline btn-sm" href="/learn">Go to the pathway</a><a class="btn btn-ghost btn-sm" href={`/revision?focus=${m.competencies[0] ?? ""}`}>Revise this module's competencies</a></div>
+      <div class="notice notice-warn as-locked"><strong>Not yet available.</strong> {"reason" in elig ? elig.reason : ""}
+        <div class="btn-row mt-1"><a class="btn btn-outline btn-sm" href="/learn">Continue studying</a><a class="btn btn-ghost btn-sm" href={`/revision?focus=${m.competencies[0] ?? ""}`}>Revise this module's competencies</a></div>
       </div>
     )}
 

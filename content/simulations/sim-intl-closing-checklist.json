@@ -9,7 +9,7 @@
   "estimatedMinutes": 35,
   "certification": false,
   "you": "Legal assistant in the London corporate team, running the closing checklist for Helena Marsden on Oriel Bidco Ltd's acquisition of Tessellate Software Ltd (matter 20417-0012).",
-  "briefing": "The share purchase agreement (SPA) for Oriel Bidco Ltd's acquisition of **Tessellate Software Ltd** was signed two weeks ago. Completion is conditional on a list of **conditions precedent (CPs)** and is planned for **{{date:D+4}}**.\n\nYou own the **CP tracker** (doc-1) and the signing logistics. Several emails arrived over the weekend and first thing this morning. Some CPs have moved and some have not, and the buyer has suggested waiving one. Bidco's directors are in London and New York (New York is 5 hours behind London this week). The sellers' virtual data room on {{dataRoom}} closes at completion.\n\nUsing the inbox, the **signing protocol** (doc-2) and the calendar, you will:\n\n1. update each CP's status\n2. put today's actions in order\n3. draft the chaser to the sellers' counsel\n4. check the signing and completion arrangements\n5. schedule the board meeting, the signing and the calls.",
+  "briefing": "The share purchase agreement (SPA) for Oriel Bidco Ltd's acquisition of **Tessellate Software Ltd** was signed two weeks ago. Completion is conditional on a list of **conditions precedent (CPs)** and is planned for **{{date:D+4}}**.\n\nYou own the **CP tracker** (doc-1) and the signing logistics. Several emails arrived over the weekend and first thing this morning. Some CPs have moved and some have not, and the buyer has suggested waiving one. Bidco's directors are in London and New York (New York is 5 hours behind London this week). The sellers' virtual data room on {{dataRoom}} closes at completion.\n\nUsing the inbox, the **signing protocol** (doc-2) and the calendar, you will:\n\n1. update each CP's status\n2. put today's actions in order\n3. draft the chaser to the sellers' counsel\n4. check the signing and completion arrangements\n5. schedule the board meeting, the signing and the calls.\n\nEach task is marked against its rubric. Updating the CP tracker carries the most weight.",
   "variables": {
     "dataRoom": ["Kestrel VDR", "Arcwell VDR"],
     "witnessName": ["Ellen Park", "Joseph Mwangi", "Ruth Calloway"]
@@ -178,7 +178,7 @@
           "multi": false,
           "options": [
             { "text": "Project Tessera – outstanding completion deliverables (CP5) – completion {{date:D+4}} [CL ref 20417-0012]", "correct": true, "why": "Gives the project, what is outstanding, the timing and our reference." },
-            { "text": "URGENT!!! resignations", "correct": false, "why": "Unprofessional and vague." },
+            { "text": "URGENT!!! resignations", "correct": false, "why": "Capitals and exclamation marks read as panic, and the subject gives no matter, CP or deadline for the recipient to act on." },
             { "text": "Quick question", "correct": false, "why": "Says nothing about the subject or the urgency." }
           ]
         },
@@ -220,10 +220,10 @@
       "instructions": "Using the signing protocol (doc-2), select **every** statement that correctly describes how you will run Bidco's signing and completion.",
       "weight": 3,
       "options": [
-        { "id": "o1", "text": "Claire receives the full final agreed loan note instrument together with its signature page.", "correct": true, "why": "Protocol para 1." },
+        { "id": "o1", "text": "Claire receives the full final agreed loan note instrument together with its signature page.", "correct": true, "why": "Protocol para 1. A signatory must see the whole agreed document, not a signature page on its own, so that they know what they are signing." },
         { "id": "o2", "text": "Claire can sign the deed alone, provided a witness who is physically present attests her signature.", "correct": true, "why": "Companies Act 2006 s.44 allows one director to sign in the presence of a witness who attests the signature. Protocol paras 2–3." },
         { "id": "o3", "text": "{{witnessName}} can watch Claire sign over Teams from home and add their signature later.", "correct": false, "why": "The protocol requires the witness to be physically present." },
-        { "id": "o4", "text": "The Bidco board meeting must approve the completion documents before Claire signs.", "correct": true, "why": "Protocol para 6." },
+        { "id": "o4", "text": "The Bidco board meeting must approve the completion documents before Claire signs.", "correct": true, "why": "Protocol para 6. The board must approve the completion documents before anyone signs them on the company's behalf." },
         { "id": "o5", "text": "If Claire has a signature page from last week's draft, she can use it because the changes since were minor.", "correct": false, "why": "Signature pages must be from the final agreed version (para 1)." },
         { "id": "o6", "text": "Once Claire has signed, you date the deed and send it to the sellers' counsel straight away.", "correct": false, "why": "Signed pages are held to order. Only Helena authorises dating and release (para 5)." },
         { "id": "o7", "text": "After completion, you diary the Companies House notification of Tessellate's director changes, which is due within 14 days.", "correct": true, "why": "Protocol para 7. The Companies Act 2006 requires a company to notify the registrar of a change of directors within 14 days." }

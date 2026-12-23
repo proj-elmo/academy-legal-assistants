@@ -77,18 +77,18 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
     <div>
       <p class="eyebrow">{dateLine}</p>
       <h1>{greet}, {firstName}</h1>
-      <p>{enrolled ? `${path.completed} of ${path.totalLessons} lessons complete · ${level.title}` : "Explore the programme, try a preview lesson and set up your directory profile."}</p>
+      <p>{status.certificate ? "You hold ALA certification. Your CPD and membership status are shown below." : enrolled ? `Progress towards ALA certification: ${path.completed} of ${path.totalLessons} lessons complete and ${path.assessmentsPassed} of ${path.modules.length} module assessments passed.` : "Try a preview lesson or set up your free directory profile. Enrolment gives access to the full certification programme."}</p>
     </div>
   </header>
 
   {welcome && (
     <section class="en-card en-welcome mb-2" aria-labelledby="welcome-h">
       <h2 id="welcome-h" class="en-h2">Welcome to the Academy</h2>
-      <p class="muted">Your account is ready. A few things that help from day one:</p>
+      <p class="muted">Your account is ready. Before you begin:</p>
       <ol>
-        <li>{enrolled ? <>Start with <a href={resumeUrl ?? "/learn"}>Module 1</a>. Lessons unlock in order through the foundations.</> : <>Try a <a href={previews[0] ? lessonHref(previews[0].id) : "/learn"}>preview lesson</a> to see how the programme works.</>}</li>
-        <li>Set a realistic <a href="#goal">weekly goal</a> — most people choose three or four days.</li>
-        <li>Create your <a href="/profile/edit">directory profile</a> so firms can find you. You control what is published.</li>
+        <li>{enrolled ? <>Start with <a href={resumeUrl ?? "/learn"}>Module 1</a>. Lessons in the foundation modules open in order.</> : <>Try a <a href={previews[0] ? lessonHref(previews[0].id) : "/learn"}>preview lesson</a> to see how lessons and activities work.</>}</li>
+        <li>Set a <a href="#goal">weekly goal</a> for the number of days you plan to study.</li>
+        <li>Create your <a href="/profile/edit">directory profile</a> so that firms can find you. You choose what is published.</li>
       </ol>
     </section>
   )}
@@ -98,27 +98,25 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
       <section class="en-card en-card-dark en-resume" aria-labelledby="resume-h">
         {resumeMeta && resumeUrl ? (
           <>
-            <p class="en-label">{u.resume_url ? "Pick up where you left off" : "Next on your pathway"}</p>
+            <p class="en-label">{u.resume_url ? "Continue studying" : "Your next lesson"}</p>
             <h2 id="resume-h">{resumeMeta.title}</h2>
             <p class="muted">{resumeModule ? `Module ${resumeModule.number}: ${resumeModule.title}` : ""} · about {resumeMeta.estimatedMinutes} min</p>
             <div class="progress" aria-hidden="true"><span style={`width:${pct}%`}></span></div>
-            <p class="small muted" style="margin:.4rem 0 0">Programme {pct}% complete</p>
-            <div class="btn-row"><a class="btn btn-gold" href={resumeUrl}>Continue <span class="arrow"></span></a><a class="btn btn-outline" style="--fg:#fbf7ec;--bd:rgb(255 255 255 / 30%)" href="/learn">View pathway</a></div>
+            <p class="small muted" style="margin:.4rem 0 0">Lessons {pct}% complete</p>
+            <div class="btn-row"><a class="btn btn-gold" href={resumeUrl}>Continue studying <span class="arrow"></span></a><a class="btn btn-outline" style="--fg:#fbf7ec;--bd:rgb(255 255 255 / 30%)" href="/learn">View pathway</a></div>
           </>
         ) : (
           <>
-            <p class="en-label">Pathway</p>
-            <h2 id="resume-h">{path.completed === path.totalLessons ? "Every lesson complete" : "Your pathway"}</h2>
-            <p class="muted">{path.completed === path.totalLessons ? "Focus on assessments, simulations and revision as you prepare for the examination." : "Open the pathway to choose your next lesson."}</p>
+                        <h2 id="resume-h">{path.completed === path.totalLessons ? "All lessons complete" : "Your pathway"}</h2>
+            <p class="muted">{path.completed === path.totalLessons ? "Complete any outstanding assessments and certification simulations, then prepare for the final examination." : "Open the pathway to choose your next lesson."}</p>
             <div class="btn-row"><a class="btn btn-gold" href="/learn">Open pathway</a></div>
           </>
         )}
       </section>
     ) : (
       <section class="en-card en-card-dark en-resume" aria-labelledby="resume-h">
-        <p class="en-label">Start free</p>
-        <h2 id="resume-h">Try a preview lesson</h2>
-        <p class="muted">Preview lessons are open to every account. Enrol when you are ready to unlock all modules, simulations, graded assessments and the certification examination.</p>
+                <h2 id="resume-h">Try a preview lesson</h2>
+        <p class="muted">Preview lessons are open to every free account. Enrolment gives access to every module, the simulated law firm assignments, the graded module assessments and the final examination.</p>
         <ul class="en-list" style="margin-top:.8rem;position:relative;z-index:1">
           {previews.map((l) => <li style="border-color:rgb(255 255 255 / 12%)"><a style="color:#f1e2b7" href={lessonHref(l.id)}>{l.title}</a><span class="small muted">{l.estimatedMinutes} min</span></li>)}
         </ul>
@@ -141,7 +139,7 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
         </div>
       </div>
       <p class="small" style="margin:1rem 0 0;border-top:1px solid var(--rule);padding-top:.8rem">This week <strong>+{weekXp.toLocaleString("en-GB")} XP</strong> · {u.leaderboard_opt_in ? <a href="/leaderboard">leaderboard</a> : <a href="/leaderboard">leaderboard (optional)</a>}</p>
-      <details class="en-more"><summary>How XP works</summary><p>XP is earned once per lesson, check, activity, assessment and simulation — revisiting content does not add more. Revision, flashcards and the daily challenge each award XP once a day. XP tracks effort; your competency mastery and assessments are what count towards certification.</p></details>
+      <details class="en-more"><summary>How XP works</summary><p>You earn XP once for each lesson, check, activity, assessment and simulation you complete. Revisiting them does not add more. Revision, flashcards and the daily challenge each award XP once a day. XP records study activity only. Certification depends on your assessment results, not on XP.</p></details>{/* copy-lint-ignore: factual list of XP sources */}
     </section>
   </div>
 
@@ -161,33 +159,33 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
         {status.certificate ? (
           <><span class="state">ALA Certified Legal Assistant</span><p>Credential {status.certificate.credential_id} · issued {fmtDate(status.certificate.issued_at)}</p><a class="cta" href="/certificate/mine">View certificate</a></>
         ) : enrolled ? (
-          <><span class="state">Enrolled · in progress</span><p>{path.assessmentsPassed} of {path.modules.length} module assessments passed.</p><a class="cta" href="/exam">Certification requirements</a></>
+          <><span class="state">Enrolled · studying</span><p>{path.assessmentsPassed} of {path.modules.length} module assessments passed.</p><a class="cta" href="/exam">Certification requirements</a></>
         ) : (
-          <><span class="state">Not enrolled</span><p>Enrol to work towards the certification.</p><a class="cta" href="/checkout/enrol">Enrol now</a></>
+          <><span class="state">Not enrolled</span><p>Enrol to study towards ALA certification.</p><a class="cta" href="/checkout/enrol">Enrol online</a></>
         )}
       </div>
       <div class={pastDue ? "is-warn" : status.subscriptionActive ? "is-on" : ""}>
         <span class="en-label">Membership</span>
         {status.subscriptionActive && sub ? (
-          <><span class="state">{pastDue ? "Payment overdue" : sub.cancel_at_period_end ? "Ends at period end" : "Active"}</span>
-            <p>{pastDue ? "Update your payment details to keep your badge visible." : sub.current_period_end ? `${sub.cancel_at_period_end ? "Ends" : "Renews"} ${fmtDate(sub.current_period_end)} · ${sub.plan}` : sub.plan}</p>
+          <><span class="state">{pastDue ? "Payment overdue" : sub.cancel_at_period_end ? "Cancelled" : "Active"}</span>
+            <p>{pastDue ? "Update your payment details to keep your membership and active status." : sub.current_period_end ? `${sub.cancel_at_period_end ? "Ends" : "Renews"} ${fmtDate(sub.current_period_end)} · ${sub.plan}` : sub.plan}</p>
             <a class="cta" href="/membership/manage">Manage membership</a></>
         ) : (
-          <><span class="state">Not subscribed</span><p>{status.certificate ? "Membership gives you the CPD library and, with annual CPD, Active ALA Certified status." : "For certified members: the CPD library and Active ALA Certified status."}</p><a class="cta" href="/membership">About membership</a></>
+          <><span class="state">Not subscribed</span><p>{status.certificate ? "Membership, with the required CPD units each certification year, maintains Active ALA Certified status." : "Available once you are ALA Certified. Membership and annual CPD maintain active certification."}</p><a class="cta" href="/membership">About membership</a></>
         )}
       </div>
       <div class={status.activeVerified ? (status.requirementMet ? "is-gold" : "is-on") : status.certificate ? "is-warn" : ""} data-testid="dash-cpd">
         <span class="en-label">Annual CPD</span>
         {status.activeVerified ? (
           <><span class="state">{status.requirementMet ? "Requirement met" : `Due by ${fmtDate(status.periodEnd)}`}</span>
-            <p>{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this period · Active ALA Certified until {fmtDate(status.periodEnd)}.</p>
+            <p>{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this certification year · Active ALA Certified until {fmtDate(status.periodEnd)}.</p>
             <a class="cta" href="/cpd">{status.requirementMet ? "CPD dashboard" : "Continue CPD"}</a></>
         ) : status.certificate && status.lapsed ? (
-          <><span class="state">Lapsed — reinstate</span><p>Your qualification stands, but your certification is not currently active. Complete {status.cpdRequired} CPD units with an active membership to reinstate it.</p><a class="cta" href="/cpd">Reinstate</a></>
+          <><span class="state">Not currently active</span><p>You remain ALA Certified, but your certification is not currently active. Complete {status.cpdRequired} CPD units with an active membership to reinstate Active ALA Certified status.</p><a class="cta" href="/cpd">Reinstate</a></>
         ) : status.certificate ? (
-          <><span class="state">Membership needed</span><p>CPD units and Active ALA Certified status need an active membership.</p><a class="cta" href="/cpd">About CPD</a></>
+          <><span class="state">Membership required</span><p>CPD units and Active ALA Certified status require an active membership.</p><a class="cta" href="/cpd">About CPD</a></>
         ) : (
-          <><span class="state">Starts at certification</span><p>Once certified, {status.cpdRequired} CPD units a year keep your certification active.</p><a class="cta" href="/cpd">See the CPD library</a></>
+          <><span class="state">Starts at certification</span><p>After certification, {status.cpdRequired} CPD units each certification year keep your certification active.</p><a class="cta" href="/cpd">Browse CPD units</a></>
         )}
       </div>
     </div>
@@ -195,15 +193,15 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
 
   <div class="en-grid en-g-3 en-section">
     <section class="en-card" aria-labelledby="streak-h">
-      <div class="en-card-head"><span class="en-label" id="streak-h">Streak</span><span class="small muted">Best {streak.longest}</span></div>
+      <div class="en-card-head"><span class="en-label" id="streak-h">Study streak</span><span class="small muted">Best {streak.longest}</span></div>
       <div class="en-streak">
         <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8c7 10 17 16 17 28a17 17 0 0 1-34 0c0-8 5-12 8-17 2 6 5 8 5 8 0-8 0-13 4-19z" fill={streak.current ? "#F6EDD3" : "#F1EEE7"} stroke={streak.current ? "#9A7A2E" : "#C9C2B3"} stroke-width="2.5" stroke-linejoin="round"/></svg>
         <div><span class="en-num">{streak.current}</span> <span class="muted">day{streak.current === 1 ? "" : "s"}</span>
-          <p class="small muted" style="margin:.15rem 0 0">{streak.today ? "Today counted." : streak.current ? "Learn today to keep it going." : "Any learning today starts a streak."}</p>
+          <p class="small muted" style="margin:.15rem 0 0">{streak.today ? "Today recorded." : streak.current ? "Study today to continue your streak." : "Study today to start a streak."}</p>
         </div>
       </div>
       <p class="small" style="margin:.8rem 0 0">Streak freezes held: <strong>{u.streak_freezes}</strong> of 2</p>
-      <details class="en-more"><summary>How freezes work</summary><p>You earn a freeze for every seven consecutive days (up to two). If you miss a single day, a freeze is used automatically the next time you learn, so your streak continues. Missing two or more days in a row resets the streak — your XP, progress and achievements are never affected.</p></details>
+      <details class="en-more"><summary>How freezes work</summary><p>You earn a freeze for every seven consecutive days (up to two). If you miss a single day, a freeze is used automatically the next time you learn, so your streak continues. Missing two or more days in a row resets the streak. Your XP, progress and achievements are not affected.</p></details>
     </section>
 
     <section class="en-card" id="goal" aria-labelledby="goal-h">
@@ -216,7 +214,7 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
           <text class="sm" x="42" y="56">DAYS</text>
         </svg>
         <div>
-          <p class="small" style="margin:0">{streak.activeThisWeek >= goal ? "Goal met this week. Well done." : `${goal - streak.activeThisWeek} more learning day${goal - streak.activeThisWeek === 1 ? "" : "s"} to meet your goal.`}</p>
+          <p class="small" style="margin:0">{streak.activeThisWeek >= goal ? "Weekly goal met." : `${goal - streak.activeThisWeek} more study day${goal - streak.activeThisWeek === 1 ? "" : "s"} to meet your goal.`}</p>
           <form method="post" action="/api/account/preferences">
             <input type="hidden" name="_redirect" value="/dashboard#goal" />
             <label class="sr-only" for="goal-days">Weekly goal (days)</label>
@@ -234,8 +232,8 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
       {todayDaily ? (
         <>
           <h3>{todayDaily.item.title}</h3>
-          <p class="small muted">{competencyLabel(todayDaily.item.competency)} · one scenario, one decision, about two minutes.</p>
-          <a class={dailyDone ? "btn btn-outline btn-sm" : "btn btn-sm"} href="/daily">{dailyDone ? "Review today's answer" : "Take today's challenge"}</a>
+          <p class="small muted">{competencyLabel(todayDaily.item.competency)} · one scenario and one decision</p>
+          <a class={dailyDone ? "btn btn-outline btn-sm" : "btn btn-sm"} href="/daily">{dailyDone ? "Review your answer" : "Take today's challenge"}</a>
         </>
       ) : <p class="muted">No challenge is scheduled today.</p>}
     </section>
@@ -243,19 +241,19 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
 
   <div class="en-grid en-g-2 en-section">
     <section class="en-card" aria-labelledby="rec-h">
-      <div class="en-card-head"><h2 class="en-h2" id="rec-h" style="margin:0">Recommended next</h2></div>
+      <div class="en-card-head"><h2 class="en-h2" id="rec-h" style="margin:0">Revision recommended</h2></div>
       <ul class="en-list">
         {due.questions > 0 && <li><span><span class="t">Revision session</span><br /><span class="s">{due.questions} question{due.questions === 1 ? "" : "s"} due for spaced review</span></span><a class="btn btn-sm" href="/revision">Revise</a></li>}
         {due.flashcards > 0 && <li><span><span class="t">Flashcards</span><br /><span class="s">{due.flashcards} card{due.flashcards === 1 ? "" : "s"} due</span></span><a class="btn btn-outline btn-sm" href="/flashcards">Review</a></li>}
         {rec.weak.map((w) => (
-          <li><span><span class="t">Strengthen {w.short.toLowerCase()}</span><br /><span class="s">{w.mastery}% mastery{w.lessons[0] ? <> · revisit <a href={lessonHref(w.lessons[0].id)}>{w.lessons[0].title}</a></> : ""}</span></span><a class="btn btn-outline btn-sm" href={`/revision?focus=${w.id}`}>Focus</a></li>
+          <li><span><span class="t">{w.label}</span><br /><span class="s">{w.mastery}% mastery{w.lessons[0] ? <> · revisit <a href={lessonHref(w.lessons[0].id)}>{w.lessons[0].title}</a></> : ""}</span></span><a class="btn btn-outline btn-sm" href={`/revision?focus=${w.id}`}>Focus</a></li>
         ))}
-        {!due.questions && !due.flashcards && !rec.weak.length && <li><span class="s">{enrolled ? "Nothing pressing. Continue your pathway, or take a mixed revision session." : "Complete a preview lesson to receive personalised recommendations."}</span><a class="btn btn-outline btn-sm" href={enrolled ? "/revision" : previews[0] ? lessonHref(previews[0].id) : "/learn"}>{enrolled ? "Revise" : "Start"}</a></li>}
+        {!due.questions && !due.flashcards && !rec.weak.length && <li><span class="s">{enrolled ? "No revision is due. Continue with your next lesson or take a mixed revision session." : "Complete a preview lesson to receive revision recommendations."}</span><a class="btn btn-outline btn-sm" href={enrolled ? "/revision" : previews[0] ? lessonHref(previews[0].id) : "/learn"}>{enrolled ? "Revise" : "Start"}</a></li>}
       </ul>
     </section>
 
     <section class="en-card" aria-labelledby="mastery-h">
-      <div class="en-card-head"><h2 class="en-h2" id="mastery-h" style="margin:0">Competencies to watch</h2><a href="/skills">Skills map</a></div>
+      <div class="en-card-head"><h2 class="en-h2" id="mastery-h" style="margin:0">Competency progress</h2><a href="/skills">Skills map</a></div>
       {mastery.length ? (
         <div>
           {mastery.map((m) => {
@@ -268,33 +266,33 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
               </div>
             );
           })}
-          {unassessed > 0 && <p class="small muted" style="margin:1rem 0 0">{unassessed} competenc{unassessed === 1 ? "y has" : "ies have"} no evidence yet.</p>}
+          {unassessed > 0 && <p class="small muted" style="margin:1rem 0 0">{unassessed} competenc{unassessed === 1 ? "y is" : "ies are"} not yet assessed.</p>}
         </div>
-      ) : <p class="muted">Mastery appears after you answer lesson checks and practice questions. Each competency starts at “not yet assessed”.</p>}
+      ) : <p class="muted">Mastery is shown once you have answered lesson checks and practice questions in a competency.</p>}
     </section>
   </div>
 
   <div class="en-grid en-g-2 en-section">
     <section class="en-card" aria-labelledby="up-h">
-      <div class="en-card-head"><h2 class="en-h2" id="up-h" style="margin:0">Upcoming</h2></div>
+      <div class="en-card-head"><h2 class="en-h2" id="up-h" style="margin:0">{enrolled ? "Your next assessments" : "Getting started"}</h2></div>
       {enrolled ? (
         <ul class="en-list">
           {readyAssessments.slice(0, 3).map((m) => (
-            <li><span><span class="t">Module {m.number} assessment</span><br /><span class="s">{m.assessment.attempts ? `Best so far ${Math.round((m.assessment.best ?? 0) * 100)}%` : "All lessons complete — ready when you are"}</span></span><a class="btn btn-sm" href={`/assessment/${m.id}`}>Prepare</a></li>
+            <li><span><span class="t">Module {m.number} assessment</span><br /><span class="s">{m.assessment.attempts ? `Best so far ${Math.round((m.assessment.best ?? 0) * 100)}%` : "All lessons complete. The assessment is open."}</span></span><a class="btn btn-sm" href={`/assessment/${m.id}`}>View assessment</a></li>
           ))}
           {!readyAssessments.length && path.current && (
             <li><span><span class="t">Module {path.current.module.number} assessment</span><br /><span class="s">Unlocks after {path.current.module.lessons.length - path.current.module.completedLessons} more lesson{path.current.module.lessons.length - path.current.module.completedLessons === 1 ? "" : "s"}</span></span><span class="tag tag-muted">Locked</span></li>
           )}
           {status.certificate ? (
-            <li><span><span class="t">Annual CPD</span><br /><span class="s">{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this period{status.periodEnd ? ` · ${status.lapsed ? "lapsed" : `due by ${fmtDate(status.periodEnd)}`}` : ""}</span></span><a class="btn btn-outline btn-sm" href="/cpd">CPD</a></li>
+            <li><span><span class="t">Annual CPD</span><br /><span class="s">{status.cpdCompletedThisPeriod} of {status.cpdRequired} units this certification year{status.periodEnd ? ` · ${status.lapsed ? "lapsed" : `due by ${fmtDate(status.periodEnd)}`}` : ""}</span></span><a class="btn btn-outline btn-sm" href="/cpd">CPD</a></li>
           ) : exam && (
-            <li><span><span class="t">Final examination</span><br /><span class="s">{exam.ok ? "You meet every requirement." : exam.reasons[0]}</span></span>{exam.ok ? <a class="btn btn-gold btn-sm" href="/exam">Go to examination</a> : <a class="btn btn-outline btn-sm" href="/exam">Requirements</a>}</li>
+            <li><span><span class="t">Final examination</span><br /><span class="s">{exam.ok ? "You meet every requirement for the examination." : exam.reasons[0]}</span></span>{exam.ok ? <a class="btn btn-gold btn-sm" href="/exam">Go to examination</a> : <a class="btn btn-outline btn-sm" href="/exam">Requirements</a>}</li>
           )}
         </ul>
       ) : (
         <ul class="en-list">
-          <li><span><span class="t">Directory profile</span><br /><span class="s">{profile?.listed ? "Your free listing is live. Add detail to stand out." : profile ? "Your profile is not listed yet. Choose what to publish and switch on listing." : "Create a free profile so firms can find you."}</span></span><a class="btn btn-sm" href="/profile/edit">{profile?.listed ? "Edit" : "Set up"}</a></li>
-          <li><span><span class="t">Certification</span><br /><span class="s">Graded module assessments and a final examination lead to the ALA Certified Legal Assistant credential.</span></span><a class="btn btn-outline btn-sm" href="/checkout/enrol">Enrol</a></li>
+          <li><span><span class="t">Directory profile</span><br /><span class="s">{profile?.listed ? "Your free listing is published. Add your experience, practice areas and software." : profile ? "Your profile is not yet listed. Choose what to publish, then turn on listing." : "Create a free profile so that firms can find you."}</span></span><a class="btn btn-sm" href="/profile/edit">{profile?.listed ? "Edit" : "Set up"}</a></li>
+          <li><span><span class="t">Certification</span><br /><span class="s">Graded module assessments, certification simulations and a final examination lead to the ALA Certified Legal Assistant designation.</span></span><a class="btn btn-outline btn-sm" href="/checkout/enrol">Enrol</a></li>
         </ul>
       )}
       {enrolled && !profile?.listed && <p class="small muted" style="margin:1rem 0 0">Your <a href="/profile/edit">directory profile</a> is not listed yet.</p>}
@@ -311,7 +309,7 @@ const pastDue = sub?.status === "past_due" && status.subscriptionActive;
             </div>
           ))}
         </div>
-      ) : <p class="muted">Your first achievement arrives when you complete a lesson.</p>}
+      ) : <p class="muted">Achievements are recorded as you complete lessons, assessments and simulations.</p>}
     </section>
   </div>
 </App>

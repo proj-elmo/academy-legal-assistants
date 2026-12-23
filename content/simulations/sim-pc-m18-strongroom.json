@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Legal assistant in the private client team, with responsibility this month for the strongroom and the Strongroom Register. You support Eleanor Quayle and Rosalind Hartley.",
-  "briefing": "Quayle Ashworth holds several thousand original wills, LPAs and deeds in the basement strongroom of the Old Corn Exchange. Some go back fifty years. An original will is often irreplaceable, and losing one can cause serious problems for the family when the client dies. Client information, including medical reports and financial details, is personal data, and some of it is special category data.\n\nThis morning four things land on your desk: a relative at reception asking to take a client's will away; a request from HMCTS for an original will; an email from a council social worker; and a message from Tom, who thinks he has sent an email to the wrong person.\n\nWork from the **Strongroom and Original Documents Procedure** (doc-1) and the **Data Breach Procedure** (doc-2). In each case, ask yourself who the client is, who has authority, and who needs to know.",
+  "briefing": "Quayle Ashworth holds several thousand original wills, LPAs and deeds in the basement strongroom of the Old Corn Exchange. Some go back fifty years. An original will is often irreplaceable, and losing one can cause serious problems for the family when the client dies. Client information, including medical reports and financial details, is personal data, and some of it is special category data.\n\nThis morning four things land on your desk: a relative at reception asking to take a client's will away; a request from HMCTS for an original will; an email from a council social worker; and a message from Tom, who thinks he has sent an email to the wrong person.\n\nWork from the **Strongroom and Original Documents Procedure** (doc-1) and the **Data Breach Procedure** (doc-2). In each case, ask yourself who the client is, who has authority, and who needs to know.\n\nEach task is marked against its rubric. The daughter at reception, sending the original will to HMCTS and Tom's misdirected email carry the most weight.",
   "variables": {
     "daughterName": ["Karen Hughes-Bell", "Karen Bell"],
     "socialWorker": ["Liam Doherty", "Ayesha Rahman", "Gemma Price"],
@@ -24,7 +24,7 @@
         "cc": [],
         "received": "D+0 09:10",
         "subject": "Visitor for strongroom – Hughes",
-        "body": "Hi,\n\n{{daughterName}} is in reception. She has a handwritten note which she says is signed by her father, Owen Hughes, saying: *\"Please give my will to my daughter. O. Hughes.\"* She says he's not well enough to come in and she needs to take it today. She's quite insistent.\n\nShe's in the waiting area – can you come up?\n\nReception",
+        "body": "Hi,\n\n{{daughterName}} is in reception. She has a handwritten note which she says is signed by her father, Owen Hughes, saying: *\"Please give my will to my daughter. O. Hughes.\"* She says he's not well enough to come in and she needs to take it today. She's quite insistent.\n\nShe's in the waiting area. Can you come up?\n\nReception",
         "attachments": [],
         "important": true
       },
@@ -35,7 +35,7 @@
         "cc": [],
         "received": "D+0 08:30",
         "subject": "FAR1088/001 – original will to HMCTS",
-        "body": "Hi,\n\nI submitted Joan Farrow's probate application online on Friday. HMCTS has now asked us to send Harold's original will, quoting the application reference shown on the cover sheet (doc-4). My written authority to remove it from the strongroom is attached.\n\nPlease follow the procedure in doc-1 to the letter – this is the only original.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201",
+        "body": "Hi,\n\nI submitted Joan Farrow's probate application online on Friday. HMCTS has now asked us to send Harold's original will, quoting the application reference shown on the cover sheet (doc-4). My written authority to remove it from the strongroom is attached.\n\nPlease follow the procedure in doc-1 to the letter. This is the only original.\n\nThanks,\n\nEleanor Quayle\nSenior Partner\nQuayle Ashworth Solicitors\next. 201",
         "attachments": ["doc-3", "doc-4"],
         "important": false
       },
@@ -125,7 +125,7 @@
     ],
     "matters": ["mt-far-1", "mt-hug-1", "mt-cas-1"],
     "chat": [
-      { "from": "p-adeyemi", "at": "D+0 09:12", "text": "If that's the Hughes daughter in reception again – she rang last week asking about the will too. Eleanor knows." },
+      { "from": "p-adeyemi", "at": "D+0 09:12", "text": "If that's the Hughes daughter in reception again, she rang last week asking about the will too. Eleanor knows." },
       { "from": "p-shah", "at": "D+0 10:05", "text": "Reminder to everyone: if something goes to the wrong person, ring me first. No need to panic, but don't fix it yourself." }
     ]
   },
@@ -191,7 +191,7 @@
         { "id": "o3", "text": "Delete the sent email from Tom's mailbox so there is no record.", "correct": false, "why": "Deleting records is prohibited (doc-2, paragraph 3) and would hide what happened." },
         { "id": "o4", "text": "Note that a medical capacity report is health data, which makes the breach more serious and makes quick reporting important.", "correct": true, "why": "Health information is special category data. This affects Nadia's assessment of the risk and whether the ICO must be notified." },
         { "id": "o5", "text": "Tell Tom to wait until the end of the week to see if the recipient replies before reporting it.", "correct": false, "why": "Where a report to the ICO is required, it must be made within 72 hours where feasible. Waiting wastes that time. Report now." },
-        { "id": "o6", "text": "Accept that the decision on reporting to the ICO and telling Mr Castellano's representatives is for Nadia, not for you or Tom.", "correct": true, "why": "Doc-2, paragraph 4." },
+        { "id": "o6", "text": "Accept that the decision on reporting to the ICO and telling Mr Castellano's representatives is for Nadia, not for you or Tom.", "correct": true, "why": "Doc-2, paragraph 4. Nadia, as Data Protection Lead, decides whether the breach is reported to the ICO and whether the individual is told. Your part is to report promptly and accurately." },
         { "id": "o7", "text": "Suggest switching off email address autocomplete or slowing down before sending sensitive attachments in future.", "correct": true, "why": "A sensible lesson to record in the breach log. The cause matters for prevention." }
       ],
       "rubric": "Score = (correct picks − wrong picks) ÷ 5 correct options, floored at zero.",

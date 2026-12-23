@@ -17,7 +17,7 @@ export async function postJson<T = Record<string, unknown>>(url: string, body: u
     if (!r.ok) return { ...data, ok: false, error: (data.error as string) ?? `Request failed (${r.status})` } as T & { ok: boolean; error?: string };
     return data as T & { ok: boolean; error?: string };
   } catch {
-    return { ok: false, error: "Network problem. Please try again." } as T & { ok: boolean; error?: string };
+    return { ok: false, error: "Connection problem. Try again." } as T & { ok: boolean; error?: string };
   }
 }
 

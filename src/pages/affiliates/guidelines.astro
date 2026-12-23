@@ -24,12 +24,12 @@ const sections: [string, string][] = [
 // Each example is checked by the same rules that review affiliate copy, so the categories shown here
 // are exactly the ones the platform flags.
 const examples = [
-  "Get a guaranteed job as a legal assistant",
+  "Get a guaranteed job as a legal assistant", // copy-lint-ignore: quoted example of a prohibited claim
   "Guaranteed income once you are certified",
   "Guaranteed promotion within a year",
-  "ALA certification is accredited by the SRA",
+  "ALA certification is accredited by the SRA", // copy-lint-ignore: quoted example of a prohibited claim
   "An SRA-approved course",
-  "A regulated qualification for legal assistants",
+  "A regulated qualification for legal assistants", // copy-lint-ignore: quoted example of a prohibited claim
   "Qualify as a paralegal in weeks",
   "Equivalent to a degree in law",
   "Endorsed by the Law Society",
@@ -49,7 +49,7 @@ const palette = [
   <PageHead
     eyebrow="Affiliate programme"
     title="Advertising and brand guidelines"
-    lede="How to recommend the Academy honestly and well. These guidelines form part of the affiliate programme terms."
+    lede="How affiliates must disclose the relationship, describe the Academy and use its brand. These guidelines form part of the affiliate programme terms."
     crumbs={[["/affiliates", "Affiliate programme"], ["", "Guidelines"]]}
     motif="folio"
   />
@@ -63,7 +63,7 @@ const palette = [
       <article class="mk-legal">
         <section id="principles">
           <h2>Principles</h2>
-          <p>The Academy is a professional education body. People who follow your recommendation are making a decision about their career, often with their own money. Promote the Academy the way you would want a colleague to recommend a course to you:</p>
+          <p>The Academy is a professional education provider. People who follow your recommendation are making a decision about their career, often with their own money. Promote the Academy the way you would want a colleague to recommend a course to you:</p>
           <ul>
             <li><strong>Be open</strong> that you may earn commission.</li>
             <li><strong>Be accurate</strong> about what the programme is and is not.</li>
@@ -76,15 +76,15 @@ const palette = [
           <h2>Disclosure</h2>
           <p>UK advertising rules require marketing to be obviously identifiable as marketing. The Advertising Standards Authority and the Competition and Markets Authority both expect affiliate links and codes to be clearly disclosed. Your disclosure must be:</p>
           <ul>
-            <li><strong>Upfront</strong> — visible before someone clicks or reads on, not hidden in a bio, footer or after a “see more” cut;</li>
-            <li><strong>Clear</strong> — plain words such as “Ad” or “affiliate link”, not “sp”, “collab” or an emoji;</li>
-            <li><strong>On every placement</strong> — each post, story frame, video, email or page that carries your link or code.</li>
+            <li><strong>Upfront</strong>: visible before someone clicks or reads on, not hidden in a bio, footer or after a “see more” cut;</li>
+            <li><strong>Clear</strong>: plain words such as “Ad” or “affiliate link”, not “sp”, “collab” or an emoji;</li>
+            <li><strong>On every placement</strong>: each post, story frame, video, email or page that carries your link or code.</li>
           </ul>
           <h3>Wording you can use</h3>
-          <p class="af-quote"><small>Social post or short video</small>#Ad — affiliate link. I earn commission if you enrol through it, at no extra cost to you.</p>
+          <p class="af-quote"><small>Social post or short video</small>#Ad (affiliate link). I earn commission if you enrol through it, at no extra cost to you.</p>
           <p class="af-quote"><small>Article or newsletter</small>This article contains affiliate links to the Academy of Legal Assistants. If you enrol through them I may earn a commission. It does not change the price you pay or what I think of the course.</p>
           <p class="af-quote"><small>Video or podcast (said aloud and shown on screen)</small>This is an ad: I'm an affiliate of the Academy of Legal Assistants and earn commission on enrolments through my link.</p>
-          <p class="af-quote"><small>Promotional code</small>Ad — use my affiliate code at checkout. I earn commission on enrolments that use it.</p>
+          <p class="af-quote"><small>Promotional code</small>Ad: use my affiliate code at checkout. I earn commission on enrolments that use it.</p>
         </section>
 
         <section id="describing">
@@ -93,7 +93,7 @@ const palette = [
           <ul>
             <li>“ALA Certified Legal Assistant is a private professional credential from the Academy of Legal Assistants.”</li>
             <li>“An online programme for legal assistants supporting solicitors in England and Wales, with interactive lessons, law-firm simulations and a final exam.”</li>
-            <li>“You can try a free interactive lesson — a first day at a fictional law firm — with no sign-up.”</li>
+            <li>“You can try a free interactive lesson, set on a first day at a fictional law firm, without creating an account.”</li>
             <li>“ALA Certification costs {fmtMoney(s.pricing.certificationPence, cur)}” (always check the <a href="/pricing">current price</a> before publishing).</li>
           </ul>
           <p>Always make clear, where relevant, that the credential is <strong>not a regulated qualification</strong> and does not authorise anyone to give legal advice or carry out reserved legal activities.</p>
@@ -113,7 +113,7 @@ const palette = [
               </tbody>
             </table>
           </div>
-          <p>Also never invent statistics, testimonials, reviews, pass rates, salary figures or success stories, or present your own estimate of anyone's earnings — including your own affiliate earnings — as typical.</p>
+          <p>Also never invent statistics, testimonials, reviews, pass rates, salary figures or success stories, or present any estimate of earnings (including your own affiliate earnings) as typical.</p>
         </section>
 
         <section id="dodont">
@@ -124,7 +124,7 @@ const palette = [
               <ul>
                 <li>Link to the free lesson so people can judge the teaching for themselves.</li>
                 <li>Share your own honest experience of the lessons and simulations.</li>
-                <li>Say who the programme suits — and who it does not.</li>
+                <li>Say who the programme suits and who it does not.</li>
                 <li>Use the current prices and the official resources in your dashboard.</li>
                 <li>Tag campaigns so you can see what works.</li>
               </ul>
@@ -146,7 +146,7 @@ const palette = [
           <h2>Methods we do not allow</h2>
           <ul>
             <li><strong>Brand bidding</strong>: paid search or social ads on the Academy's names, domain or misspellings.</li>
-            <li><strong>Cookie stuffing</strong>: any referral without a deliberate click — hidden frames, pop-unders, auto-redirects, extensions.</li>
+            <li><strong>Cookie stuffing</strong>: any referral made without a deliberate click, such as through hidden frames, pop-unders, automatic redirects or browser extensions.</li>
             <li>Coupon, voucher and cashback sites, unless agreed in writing.</li>
             <li>Unsolicited email or messages, and bought or scraped lists.</li>
             <li>Lookalike domains, profiles or pages that could be mistaken for the Academy.</li>

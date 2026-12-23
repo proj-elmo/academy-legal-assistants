@@ -1,8 +1,8 @@
 ---
 {
   "slug": "maintaining-a-competency-record",
-  "title": "Keeping a competency record: the paper trail that wins appraisals",
-  "dek": "A competency record turns ordinary days at your desk into evidence for appraisals, applications and promotion. What to log, how to reflect without waffling, and how to keep the client's name out of it.",
+  "title": "How to keep a competency record in legal support",
+  "dek": "A competency record turns your day-to-day work into evidence for appraisals, applications and promotion. What to record, how to write a useful reflection, and how to keep client details out of it.",
   "format": "practical-guide",
   "category": "professional-development",
   "tags": [
@@ -52,14 +52,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A competency record looks backwards: what you did, what you learned and how your work changed as a result.",
-    "Short, regular entries beat the annual panic. Ten minutes a fortnight is plenty.",
-    "Reflection is what gives an entry value. Write down the effect on how you work, along with the activity itself.",
-    "Never record client names or identifying details. Describe the task and the skill, never the client.",
-    "Tie entries to competencies and your development plan, and the record becomes evidence at appraisal and interview."
+    "Set a fortnightly ten-minute reminder to write up the notes you made during the previous two weeks.",
+    "End every entry with one sentence on what you now do differently.",
+    "Describe the type of work, such as a residential purchase, and never the client, the matter reference or identifying details.",
+    "Before an appraisal, read your entries against your development plan and list the competencies with few or no entries."
   ],
   "seoTitle": "How to keep a competency record in legal support",
-  "seoDescription": "How legal support staff keep a competency record worth reading: what to log, how to reflect, a sample entry, and how to keep client details out of it.",
+  "seoDescription": "How legal support staff keep a useful competency record: what to log, how to reflect, a sample entry structure, and how to keep client details out of it.",
   "sources": [
     {
       "id": "s1",
@@ -221,33 +220,33 @@
   ]
 }
 ---
-## A competency record looks back so your plan can look forward
+## What is a competency record?
 
-Appraisal season. Your manager asks what you have achieved this year and your mind goes perfectly, serenely blank. A competency record is the cure. Where a development plan says where you are heading, the record shows where you have been: the tasks you have taken on, what you learned and how your work changed. Between them they hold up any sensible programme of continuing professional development, which our guide to [what CPD means in practice](/insights/what-is-continuing-professional-development) covers in full.
+A competency record is a running note of the tasks you have taken on, what you learned and how your work changed as a result. A development plan sets out where you are heading; a competency record shows what you have already done. Together they support any sensible programme of continuing professional development, which our guide to [what CPD means in practice](/insights/what-is-continuing-professional-development) covers in full.
 
-Regulated professionals are expected to keep this kind of record. The SRA, for example, asks solicitors to record their reflective practice and to think about how they can evidence that they are maintaining their competence. Legal assistants are under no such requirement, but the habit pays off in exactly the same places: appraisals, applications, and the day you ask for more responsibility.
+Regulated professionals are expected to keep this kind of record. The SRA, for example, asks solicitors to record their reflective practice and to consider how they can evidence that they are maintaining their competence. Legal assistants have no such requirement, but the record is useful in the same situations: appraisals, job applications and requests for more responsibility.
 
-## Why bother keeping one
+## Why keep a competency record?
 
-- **Appraisals get easier.** You arrive with specific examples instead of a vague recollection of being busy.
-- **Applications get stronger.** Entries convert straight into CV lines and interview answers; see our guide to [proving your practical skills to employers](/insights/how-to-show-practical-legal-skills-to-employers).
-- **You learn more.** Writing down what changed in your practice fixes the lesson in place.
-- **Progress becomes visible**, to you and to the people who decide who gets promoted.
+- **Appraisals are easier.** You arrive with specific examples rather than a general recollection of a busy year.
+- **Applications are stronger.** Entries convert directly into CV lines and interview answers; see our guide to [proving your practical skills to employers](/insights/how-to-show-practical-legal-skills-to-employers).
+- **You learn more.** Writing down what changed in your practice helps you retain the lesson.
+- **Progress is visible**, to you and to the people who decide on promotion.
 
-## What to put in your competency record
+## What should you put in your competency record?
 
-Not everything. Nobody needs an entry for "photocopied". Record the moments that show or build competence:
+You do not need to record routine tasks, and nobody needs an entry for photocopying. Record the occasions that show or build competence:
 
 - a task you did for the first time, or did unaided for the first time;
 - a mistake or near miss, and what you changed afterwards;
-- feedback you were given, and what you did with it;
-- formal learning, and how you put it to use;
+- feedback you received, and what you did with it;
+- formal learning, and how you applied it;
 - a process you improved;
 - a situation that called for judgement, such as an escalation or a confidentiality question.
 
-## The anatomy of a useful entry
+## How should an entry be structured?
 
-A good entry is short, usually five or six lines, and keeps the same shape every time.
+A useful entry is short, usually five or six lines, and follows the same structure each time.
 
 | Field | What to write |
 | --- | --- |
@@ -262,24 +261,24 @@ A good entry is short, usually five or six lines, and keeps the same shape every
 > [!KEY] Reflection is the point
 > "Attended a course on proofreading" is a log entry. "After the course I now proofread against the source document line by line, and my last five drafts needed no corrections" is evidence of competence.
 
-## Keeping client confidentiality out of your record
+## How do you keep client information out of your record?
 
-The record is yours. The information in it may not be. Client affairs are confidential, and the SRA's guidance is clear that the duty covers former clients as well as current ones. Personal data about clients is protected by data protection law as well.
+The record belongs to you, but the information in it may not. Client affairs are confidential, and the SRA's guidance is clear that the duty covers former clients as well as current ones. Personal data about clients is also protected by data protection law.
 
-So build confidentiality into every entry:
+Build confidentiality into every entry:
 
-- **No client names**, matter references or details that would identify a client or anyone else.
+- **Do not include client names**, matter references or details that would identify a client or anyone else.
 - **Describe the type of work**, not the matter: "a residential purchase", "a building dispute", "an employment tribunal claim".
-- **Copy nothing** from client files into your record, not even a juicy extract.
+- **Do not copy anything** from client files into your record, even a short extract.
 - **Keep the record where your firm allows**, ideally on firm systems if it contains anything work-related, and follow the firm's policies on personal notes.
 
-Our guide to [client confidentiality in a law firm](/insights/client-confidentiality-in-legal-practice) explains how even small details can give a client away.
+Our guide to [client confidentiality in a law firm](/insights/client-confidentiality-in-legal-practice) explains how even small details can identify a client.
 
 {{exercise:mcr-entry-review}}
 
-## Making it a habit
+## How do you make it a habit?
 
-Records die when they become a chore. Keep it light:
+A record that becomes a burden is soon abandoned, so keep the routine light:
 
 ```process
 Set a fortnightly reminder | Ten minutes every two weeks is enough for most people.
@@ -289,15 +288,15 @@ Tag each entry to a competency | So you can see coverage and gaps at a glance.
 Review quarterly | Read back through your entries alongside your development plan.
 ```
 
-## Using the record
+## How do you use the record at appraisal?
 
-When review time comes round, read the record next to your [professional development plan](/insights/building-a-professional-development-plan). Which entries show progress against each goal? Which competencies have barely any entries, hinting at a gap or a lack of opportunity? Take that analysis to your supervisor and the conversation stops being about impressions.
+Before a review, read the record alongside your [professional development plan](/insights/building-a-professional-development-plan). Identify the entries that show progress against each goal, and the competencies with few or no entries, which may indicate a gap or a lack of opportunity. Discussing that analysis with your supervisor grounds the conversation in evidence rather than impressions.
 
-Applying for a new job? Pick the three or four strongest entries for each competency the employer asks about and turn them into evidence statements.
+When you apply for a new role, choose the three or four strongest entries for each competency the employer asks about and turn them into evidence statements.
 
-## Choosing a format
+## Which format should you use?
 
-The best format is the one you will actually keep going. The usual candidates:
+The best format is the one you will keep up. The usual options are:
 
 | Format | Strengths | Watch out for |
 | --- | --- | --- |
@@ -306,27 +305,25 @@ The best format is the one you will actually keep going. The usual candidates:
 | Your firm's appraisal or learning system | Visible to your manager; no duplication | May not suit personal reflection; you may lose access if you leave |
 | A CPD scheme's built-in record | Records formal learning automatically | Usually records activities, not your reflection on them |
 
-Whatever you choose, keep personal reflections free of client information, and hold on to a copy of your own non-confidential notes so the record still works if you move firms, provided your firm's policies allow it.
+Whichever you choose, keep personal reflections free of client information. Keep a copy of your own non-confidential notes so that the record remains useful if you move firms, provided your firm's policies allow it.
 
-## What a year of entries can show
+## What can a year of entries show?
 
-Picture reading back through twenty-five short entries in December. Patterns jump out that you would never spot from one day to the next: the competencies you have built fastest, the tasks you now handle without asking, the situations that still make you hesitate. That is what turns an appraisal into a real conversation, and it is the raw material for next year's plan. It also shows whether your development is heading where you want to go. If you are aiming at paralegal work and every entry is about photocopying and room bookings, raise it with your supervisor.
+Reading back through a year of short entries shows patterns that are hard to see day to day: the competencies you have developed fastest, the tasks you now handle without asking, and the situations in which you still hesitate. That makes for a more useful appraisal and gives you the starting point for next year's plan. It also shows whether your development is heading in the direction you want. If you are aiming for paralegal work and most entries describe photocopying and room bookings, raise it with your supervisor.
 
 ## Frequently asked questions
 
 ```qa
-Q: How often should I add entries?
-A: Little and often. A few short entries a month beats a long catch-up once a year.
 Q: Should I record mistakes?
-A: Yes, minus the client details. What you changed after a mistake is some of the most persuasive evidence of professional judgement you can produce.
+A: Yes, without the client details. What you changed after a mistake is some of the most persuasive evidence of professional judgement you can produce.
 Q: Can my manager see my competency record?
 A: Only if you share it or keep it on a system they can reach. Many people share selected entries at appraisal.
 Q: Is a competency record the same as a CPD record?
-A: They overlap. A CPD record usually lists learning activities; a competency record focuses on what you can now do and the evidence for it. Plenty of people keep one record that does both jobs.
+A: They overlap. A CPD record usually lists learning activities; a competency record focuses on what you can now do and the evidence for it. Many people keep one record that does both.
 ```
 
-## Records within a CPD scheme
+## How do competency records work within a CPD scheme?
 
-Some credentials and professional bodies ask members to complete and record CPD to keep an active status. For ALA Certified Legal Assistants, the Academy's CPD units completed through [ALA Membership](/membership) are recorded automatically. Many members keep their own reflective record alongside it anyway, because the reflection is where the value is. The Academy's CPD programme is an internal standard, not an externally accredited scheme.
+Some credentials and professional bodies require members to complete and record CPD to keep an active status. For ALA Certified Legal Assistants, the Academy's CPD units completed through [ALA Membership](/membership) are recorded automatically. Many members also keep their own reflective record, because the reflection is where most of the value lies. The Academy's CPD programme is an internal standard, not an externally accredited scheme.
 
 This article is professional education, not legal advice. It describes practice in England and Wales.

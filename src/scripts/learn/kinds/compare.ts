@@ -46,7 +46,7 @@ export function compare(host: Host): KindApi {
         else if (r.changed) tr.classList.add("is-missed");
         else if (on) tr.classList.add("is-false");
         if (r.changed || on) {
-          const label = r.changed ? (on ? "Spotted" : "Missed change") : "No change in meaning";
+          const label = r.changed ? (on ? "Change identified" : "Change missed") : "No change in meaning";
           tr.after(h("tr", { class: "cmp-why" }, h("td", { colspan: "3" }, h("strong", {}, `${label}. `), r.changed ? r.why ?? "" : "This clause reads the same in both versions.")));
         }
       });

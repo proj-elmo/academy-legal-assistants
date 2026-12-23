@@ -45,7 +45,7 @@ If you are unsure whether something is a complaint, treat it as one and tell you
 
 - Argue, defend or explain away the problem.
 - Blame a colleague, the court or the other side.
-- Admit fault or say "that shouldn't have happened" — you may not have the full picture.
+- Admit fault or say "that shouldn't have happened". You may not have the full picture.
 - Promise refunds, fee reductions or outcomes.
 - Discourage the client from complaining or suggest it will harm their matter.
 - Try to resolve it quietly yourself.

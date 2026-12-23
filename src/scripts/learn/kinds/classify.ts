@@ -52,7 +52,7 @@ export function classify(host: Host): KindApi {
         g.fs.classList.add(ok ? "is-right" : "is-wrong");
         const fb = g.fs.querySelector<HTMLElement>(".c-fb")!;
         fb.hidden = false;
-        fb.replaceChildren(h("strong", {}, ok ? "Correct. " : `Belongs in: ${it.category}. `), it.why ?? "");
+        fb.replaceChildren(h("strong", {}, ok ? "Correct. " : `Incorrect. This belongs in ${it.category}. `), it.why ?? "");
       });
     },
     reset: render,

@@ -43,21 +43,20 @@ const person = certified
       },
     }
   : undefined;
-const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Unverified" } as const;
+const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Registered" } as const;
 const desc = p
   ? p.tier === "free"
-    ? `${p.name} — legal assistant profile in the Academy of Legal Assistants directory.`
+    ? `${p.name}: registered member profile in the Academy of Legal Assistants directory.`
     : `${p.name}${p.headline ? `, ${p.headline}` : ""}. ${tierLabel[p.tier]} legal assistant${p.location ? ` in ${p.location}` : ""}.`
   : "Profile not found.";
 ---
-<Base title={p ? `${p.name} — legal assistant` : "Profile not found"} description={desc} noindex={!p || p.tier === "free"} jsonld={person}>
+<Base title={p ? `${p.name}, legal assistant` : "Profile not found"} description={desc} noindex={!p || p.tier === "free"} jsonld={person}>
   {!p ? (
     <section class="section">
       <div class="wrap-narrow">
-        <p class="eyebrow">Directory</p>
         <h1>Profile not available</h1>
         <p class="lede">This profile does not exist, or its owner has chosen not to be listed.</p>
-        <a class="btn" href="/directory">Search the directory</a>
+        <a class="btn" href="/directory">Find a legal assistant</a>
       </div>
     </section>
   ) : (
@@ -83,10 +82,10 @@ const desc = p
                 <span>
                   <strong>{COURSE.designation}</strong>
                   <span class="small">Credential {p.credentialId}</span>
-                  {p.tier === "active" && p.verifiedUntil && <span class="small">Active ALA Certified — valid until {fmtDate(p.verifiedUntil)}</span>}
-                  {p.tier === "certified" && <span class="small">ALA Certified (earned {p.credentialId!.slice(4, 8)}) — certification not currently active</span>}
+                  {p.tier === "active" && p.verifiedUntil && <span class="small">Active ALA Certified until {fmtDate(p.verifiedUntil)}</span>}
+                  {p.tier === "certified" && <span class="small">ALA Certified (earned {p.credentialId!.slice(4, 8)}). Not currently Active ALA Certified</span>}
                   {lastReval && <span class="small">Certification last renewed {fmtDate(lastReval)}</span>}
-                  <span class="small pro-cred-link">Check verification →</span>
+                  <span class="small pro-cred-link">Verify this certificate</span>
                 </span>
               </a>
             )}
@@ -100,7 +99,7 @@ const desc = p
           <div class="pro-main">
             {p.tier === "free" && (
               <div class="notice notice-warn pro-unverified-note">
-                <p><strong>Unverified profile.</strong> This member has not completed ALA certification. Their name and stated experience are self-reported and have not been checked by the Academy.</p>
+                <p><strong>Registered member.</strong> This member holds a free account and has not achieved ALA certification. Their name and stated experience are self-declared and have not been checked by the Academy.</p>
               </div>
             )}
             {p.bio && <section class="pro-sec"><h2>About</h2><p class="pro-bio">{p.bio}</p></section>}
@@ -125,7 +124,7 @@ const desc = p
               ) : null,
             )}
             {certified && (
-              <p class="small muted pro-disclaimer">Certification and verification status are confirmed by the Academy. Other details on this profile are provided by the member. ALA certification is a private professional credential; it is not a regulated legal qualification and does not authorise reserved legal activities.</p>
+              <p class="small muted pro-disclaimer">Certification status is confirmed by the Academy: ALA certification shows that this member passed the Academy's module assessments, certification simulations and final examination. Other details on this profile, including experience, employment, practice areas, software, qualifications and languages, are self-declared by the member and have not been checked. ALA certification is a private professional credential. It is not a regulated legal qualification and does not authorise reserved legal activities.</p>
             )}
           </div>
 
@@ -178,7 +177,7 @@ const desc = p
               var d = document.createElement("div");
               d.className = "notice notice-ok"; d.setAttribute("role", "status"); d.setAttribute("data-testid", "enquiry-sent");
               d.textContent = j.message; f.replaceWith(d); d.focus && d.setAttribute("tabindex", "-1"); d.focus();
-            } else { err.textContent = j.error || "Something went wrong."; err.hidden = false; btn.disabled = false; err.scrollIntoView({ block: "center" }); }
+            } else { err.textContent = j.error || "The enquiry could not be sent. Please try again."; err.hidden = false; btn.disabled = false; err.scrollIntoView({ block: "center" }); }
           })
           .catch(function () { err.textContent = "Network error. Please try again."; err.hidden = false; btn.disabled = false; });
       });

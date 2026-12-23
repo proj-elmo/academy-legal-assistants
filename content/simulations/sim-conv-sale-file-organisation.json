@@ -9,7 +9,7 @@
   "estimatedMinutes": 30,
   "certification": false,
   "you": "Conveyancing assistant covering Kwame Osei's caseload while his usual assistant, Bethany Taylor, is on annual leave.",
-  "briefing": "Rosalind Gallagher is selling **7 Wycliffe Road, Knighton** (matter **23950-001**). The buyer's solicitors, {{buyerFirm}}, want to exchange contracts soon. Bethany went on leave on Friday and left around fifteen documents in the matter's *Unfiled* folder, some with names that don't follow the firm's convention.\n\nKwame needs the file in order today so that he can send the buyer's solicitors the current Property Information Form (TA6) and prepare the contract for Rosalind to sign. Your job is to sort the file, identify which versions are current, and raise anything Kwame must decide.\n\nThe firm's convention is **Document type - Short description - vN**. The document management system adds the save date, so dates, 'final' and 'copy' should never appear in a file name. Folders run 01 to 06 (see the matter's folder list in doc-1).",
+  "briefing": "Rosalind Gallagher is selling **7 Wycliffe Road, Knighton** (matter **23950-001**). The buyer's solicitors, {{buyerFirm}}, want to exchange contracts soon. Bethany went on leave on Friday and left around fifteen documents in the matter's *Unfiled* folder, some with names that don't follow the firm's convention.\n\nKwame needs the file in order today so that he can send the buyer's solicitors the current Property Information Form (TA6) and prepare the contract for Rosalind to sign. Your job is to sort the file, identify which versions are current, and raise anything Kwame must decide.\n\nThe firm's convention is **Document type - Short description - vN**. The document management system adds the save date, so dates, 'final' and 'copy' should never appear in a file name. Folders run 01 to 06 (see the matter's folder list in doc-1).\n\nEach task is marked against its rubric. Filing the unfiled documents carries the most weight; the four questions on file names, versions and the mortgage offer carry equal, smaller weights.",
   "variables": {
     "buyerFirm": ["Corran & Pike Solicitors", "Ellery Marsh Solicitors", "Thornbury Lane Conveyancing"],
     "buyerLawyer": ["Hannah Corrie", "Matthew Obi", "Priya Lakhani"]
@@ -56,7 +56,7 @@
         "cc": [],
         "received": "D-6 18:20",
         "subject": "Shed and moving date",
-        "body": "Hi Bethany,\n\nFurther to our chat – I've now decided I'd rather leave the shed and let the buyers deal with it, as my brother can't help me move it after all. Could you change that in the paperwork? Also the shed was taken down on the TA6 as \"to be removed\" – does that need changing too?\n\nThanks,\nRos",
+        "body": "Hi Bethany,\n\nFurther to our chat, I've now decided I'd rather leave the shed and let the buyers deal with it, as my brother can't help me move it after all. Could you change that in the paperwork? Also the shed was taken down on the TA6 as \"to be removed\". Does that need changing too?\n\nThanks,\nRos",
         "attachments": [],
         "important": false
       },
@@ -187,7 +187,7 @@
       "title": "File the Unfiled documents",
       "instructions": "Using the firm's folder structure (doc-1), put each document from the Unfiled folder in the correct place.",
       "weight": 3,
-      "categories": ["01 Client care and ID", "02 Title and property information", "03 Contract and transfer", "04 Enquiries and replies", "05 Correspondence", "06 Completion and accounts", "Not this matter – move and report"],
+      "categories": ["01 Client care and ID", "02 Title and property information", "03 Contract and transfer", "04 Enquiries and replies", "05 Correspondence", "06 Completion and accounts", "Not this matter: move and report"],
       "items": [
         { "id": "i1", "text": "Official copies of the register and title plan for 7 Wycliffe Road", "category": "02 Title and property information", "why": "Title documents belong in folder 02." },
         { "id": "i2", "text": "TA6 Property Information Form signed v2 (doc-3)", "category": "02 Title and property information", "why": "Property information forms are filed with title." },
@@ -199,7 +199,7 @@
         { "id": "i8", "text": "Harbourne Bank redemption statement (Scan_0045, doc-8)", "category": "06 Completion and accounts", "why": "Redemption figures are needed for the completion statement." },
         { "id": "i9", "text": "Estate agent's commission invoice", "category": "06 Completion and accounts", "why": "It is paid from sale proceeds on the client's authority, so it is a completion item." },
         { "id": "i10", "text": "Rosalind's email about the shed and moving date (e4)", "category": "05 Correspondence", "why": "Client correspondence that isn't an enquiry, form or accounts document goes in folder 05." },
-        { "id": "i11", "text": "Northfold mortgage offer for Peter and Linda Whitcombe (doc-9)", "category": "Not this matter – move and report", "why": "Another client's document. Move it to 23702-002, tell Kwame and Ewa, and follow the data incident procedure because it went outside the firm (e3)." }
+        { "id": "i11", "text": "Northfold mortgage offer for Peter and Linda Whitcombe (doc-9)", "category": "Not this matter: move and report", "why": "Another client's document. Move it to 23702-002, tell Kwame and Ewa, and follow the data incident procedure because it went outside the firm (e3)." }
       ],
       "rubric": "One mark per correctly placed item (11). Score = proportion correct. The Whitcombe offer must not be filed in any Gallagher folder.",
       "modelAnswer": "01: client care and ID. 02: official copies, TA6 v2, FENSA certificate. 03: contract v3, TR1. 04: enquiries and replies. 05: client's shed email. 06: redemption statement, agent's invoice. Whitcombe offer: not this matter, so move it and report."
@@ -211,14 +211,14 @@
       "instructions": "The firm's convention is **Document type - Short description - vN**, with no dates, 'final' or 'copy' in the name. Select **every** file name below that needs renaming.",
       "weight": 2,
       "options": [
-        { "id": "o1", "text": "TA6 - Property Information Form signed - v2", "correct": false, "why": "Follows the convention." },
+        { "id": "o1", "text": "TA6 - Property Information Form signed - v2", "correct": false, "why": "Document type, short description and version number, with no date, 'final' or 'copy', so it follows the convention." },
         { "id": "o2", "text": "TA6 FINAL FINAL", "correct": true, "why": "'Final' is banned because it misleads. This was in fact the superseded first version." },
         { "id": "o3", "text": "Scan_0045", "correct": true, "why": "A scanner's default name says nothing about the document. It should be 'Redemption statement - Harbourne Bank - v1'." },
-        { "id": "o4", "text": "Contract - Draft with buyer amendments agreed - v3", "correct": false, "why": "Follows the convention." },
+        { "id": "o4", "text": "Contract - Draft with buyer amendments agreed - v3", "correct": false, "why": "Document type, short description and version number, with no date, 'final' or 'copy', so it follows the convention." },
         { "id": "o5", "text": "Enquiries - Replies to buyer additional enquiries", "correct": true, "why": "The version number is missing." },
-        { "id": "o6", "text": "EPC - Energy Performance Certificate - v1", "correct": false, "why": "Follows the convention." },
+        { "id": "o6", "text": "EPC - Energy Performance Certificate - v1", "correct": false, "why": "Document type, short description and version number, with no date, 'final' or 'copy', so it follows the convention." },
         { "id": "o7", "text": "Contract v4 draft (Beth)", "correct": true, "why": "A personal name in brackets and the wrong order. Kwame also needs to decide whether this draft should exist at all." },
-        { "id": "o8", "text": "TR1 - Draft transfer - v1", "correct": false, "why": "Follows the convention." },
+        { "id": "o8", "text": "TR1 - Draft transfer - v1", "correct": false, "why": "Document type, short description and version number, with no date, 'final' or 'copy', so it follows the convention." },
         { "id": "o9", "text": "Contract - Draft for buyer approval - v1 - Copy", "correct": true, "why": "'Copy' suffixes create duplicates and confuse version control. Delete the duplicate or rename it." }
       ],
       "rubric": "Five names break the convention. Score = (correct picks − wrong picks) ÷ 5, floored at 0.",

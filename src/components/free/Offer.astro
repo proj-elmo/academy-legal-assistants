@@ -29,22 +29,21 @@ const href = (product: string, plan: string) => `/checkout/enrol?product=${produ
 ---
 <div class="fd-offer" data-offer>
   <div class="fd-offer-head">
-    <p class="eyebrow">Continue to certification</p>
-    <h2 id={headingId}>Take the full programme.</h2>
-    <p class="muted">Today was one working day. The full programme covers {stats.modules} modules and {stats.lessons} lessons, with {stats.simulations} law-firm simulations, graded assessments and a final examination.</p>
+    <h2 id={headingId}>Enrol in the full programme</h2>
+    <p class="muted">This lesson covered one working day. The full programme has {stats.modules} modules and {stats.lessons} lessons, with {stats.simulations} simulated law firm assignments, graded module assessments and a final examination.</p>
   </div>
   <div class="fd-plans">
     <article class="fd-plan" aria-labelledby={`${headingId}-cert`}>
-      <p class="fd-plan-kicker">Certification</p>
+      <p class="fd-plan-kicker">One payment</p>
       <h3 id={`${headingId}-cert`}>ALA Certification</h3>
       <p class="fd-price"><span class="v">{cert}</span> <small>one payment</small></p>
       <ul>
-        <li>The full programme: {stats.lessons} lessons, about {stats.hours} hours</li>
-        <li>Every simulation, graded assessment and competency report</li>
+        <li>The full programme: {stats.lessons} lessons, about {stats.hours} hours of study</li>
+        <li>Graded module assessments and certification simulations, each with a competency report</li>
         <li>The final examination, with retakes</li>
-        <li>Certificate, credential ID, verification page and certified directory profile</li>
+        <li>Certificate, credential ID, public verification page and certified directory profile</li>
       </ul>
-      <a class="btn btn-outline" href={href("certification", "upfront")} data-plan-link="certification">Choose ALA Certification</a>
+      <a class="btn btn-outline" href={href("certification", "upfront")} data-plan-link="certification">Enrol in ALA Certification</a>
     </article>
     <article class="fd-plan fd-plan-rec" aria-labelledby={`${headingId}-complete`}>
       <p class="fd-plan-ribbon">Recommended</p>
@@ -53,9 +52,9 @@ const href = (product: string, plan: string) => `/checkout/enrol?product=${produ
       <p class="fd-price" data-price-display><span class="v" data-price-v>{complete}</span> <small data-price-note>one payment</small></p>
       <ul>
         <li><strong>Everything in ALA Certification</strong></li>
-        <li>The first {months} months of active membership, starting when you certify</li>
-        <li>{months} months of access to the CPD library, so you can keep your certification active</li>
-        <li>Active status shown on your directory profile while your membership is current</li>
+        <li>The first {months} months of membership, starting on the day you certify</li>
+        <li>Access to Academy CPD units during those months, so you can renew your certification</li>
+        <li>Active ALA Certified status on your directory profile while your membership is current</li>
       </ul>
       {n > 1 ? (
         <fieldset class="fd-payplan">
@@ -64,10 +63,10 @@ const href = (product: string, plan: string) => `/checkout/enrol?product=${produ
           <label class="fd-pay"><input type="radio" name={`${headingId}-plan`} value="instalments" data-pay data-price={firstPay} data-note={`today, then ${n - 1} × ${restPay}`} /> <span><strong>{n} interest-free instalments</strong><small>{instalmentLine}. {complete} in total.</small></span></label>
         </fieldset>
       ) : null}
-      <a class="btn btn-gold" href={href("complete", "upfront")} data-plan-link="complete" data-base={href("complete", "")}><span class="arrow">Choose ALA Complete</span></a>
+      <a class="btn btn-gold" href={href("complete", "upfront")} data-plan-link="complete" data-base={href("complete", "")}><span class="arrow">Enrol in ALA Complete</span></a>
     </article>
   </div>
-  <p class="small muted fd-offer-small">After the included period, membership is {monthly} a month or {annual} a year and is optional. ALA certification is a private professional credential. It is not a regulated qualification and does not authorise anyone to carry out reserved legal activities or give legal advice. CPD here means the Academy's own professional development requirements, which are not externally accredited. <a href="/pricing">Compare every option</a>.</p>
+  <p class="small muted fd-offer-small">After the included period, membership is {monthly} a month or {annual} a year and is optional. ALA certification is a private professional credential. It is not a regulated qualification and does not authorise anyone to carry out reserved legal activities or give legal advice. Academy CPD is the Academy's internal professional development standard and is not externally accredited. <a href="/pricing">Compare all options</a>.</p>
 </div>
 <script>
   document.querySelectorAll<HTMLElement>("[data-offer]").forEach((offer) => {

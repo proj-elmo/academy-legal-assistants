@@ -21,10 +21,10 @@ const seatTag: Record<string, string> = { invited: "tag-gold", claimed: "tag-ok"
 const SEAT_ROWS = 300;
 ---
 <OrgShell org={org} role={role} current="groups" title="Group enrolments" isSiteAdmin={user.role === "admin"}>
-  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.75rem">Group places are arranged with the Academy under an agreement. Learners claim a place by invitation or with an access code; each person can hold one place per licence. Group enrolment is optional and separate from any recruitment or employment arrangement.</p>
+  <p class="og-note" style="margin-top:-.5rem;margin-bottom:1.75rem">Group places are arranged with the Academy under an agreement. Learners claim a place by invitation or with an access code, and each person can hold one place per licence. Group enrolment is optional and separate from any recruitment or employment arrangement.</p>
 
   {details.length === 0 && (
-    <div class="og-empty" data-testid="no-pools">No group licences yet. To arrange places for your members, staff or students, contact the Academy team.</div>
+    <div class="og-empty" data-testid="no-pools">No group licences. To arrange places for your members, staff or students, contact the Academy team.</div>
   )}
 
   {details.map(({ pool, seats, codes, progress }) => {
@@ -115,7 +115,7 @@ const SEAT_ROWS = 300;
                 <div class="field">
                   <label for={`csv-${pool.id}`}>Or upload a CSV file</label>
                   <input id={`csv-${pool.id}`} name="csv" type="file" accept=".csv,text/csv,text/plain" />
-                  <p class="hint">Any column containing email addresses is read; other columns are ignored and not stored.</p>
+                  <p class="hint">Any column containing email addresses is read. Other columns are ignored and not stored.</p>
                 </div>
                 <button class="btn" type="submit">Send invitations</button>
               </form>
@@ -134,7 +134,7 @@ const SEAT_ROWS = 300;
                   <input id={`exp-${pool.id}`} name="expires" type="date" min={new Date(now + 86_400_000).toISOString().slice(0, 10)} max={pool.expires_at ? new Date(pool.expires_at).toISOString().slice(0, 10) : undefined} />
                 </div>
                 <button class="btn btn-outline" type="submit" disabled={u.available < 1}>Generate code</button>
-                <p class="hint" style="margin:0">Share the code with the redeem page: <strong>/redeem</strong>.</p>
+                <p class="hint" style="margin:0">Learners enter the code at <strong>/redeem</strong>.</p>
               </form>
             </div>
           </div>
@@ -171,7 +171,7 @@ const SEAT_ROWS = 300;
         )}
 
         <h3 style="margin-top:2rem">Places</h3>
-        {seats.length === 0 ? <p class="og-empty">No places taken yet.</p> : (
+        {seats.length === 0 ? <p class="og-empty">No places claimed.</p> : (
           <>
             <div class="og-table-wrap">
               <table class="og-table" data-testid="seats-table">

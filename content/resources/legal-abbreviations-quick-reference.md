@@ -84,7 +84,7 @@ Abbreviations save time but cause errors when guessed. If you meet one not liste
 | AML | Anti-money laundering |
 | CDD / EDD | Customer due diligence / enhanced due diligence |
 | PEP | Politically exposed person |
-| SAR | Suspicious activity report (to the National Crime Agency); also used for subject access request — check context |
+| SAR | Suspicious activity report (to the National Crime Agency); also used for subject access request (check the context) |
 | UK GDPR | UK General Data Protection Regulation |
 | DPA 2018 | Data Protection Act 2018 |
 | DPO | Data protection officer |

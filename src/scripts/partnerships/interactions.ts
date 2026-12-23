@@ -35,7 +35,7 @@ if (seq) {
     const r = await postJson<{ score: number; inPlace: number; total: number; feedback: string }>("/api/partners/demo", { kind: "sequence", order });
     checkBtn.disabled = false;
     out.hidden = false;
-    if (!r.ok) { out.className = "ps-result is-err"; out.textContent = r.error ?? "Please try again."; return; }
+    if (!r.ok) { out.className = "ps-result is-err"; out.textContent = r.error ?? "The request could not be completed. Try again."; return; }
     seq.dataset.locked = "1";
     number();
     const band = r.score >= 0.999 ? "correct" : r.score >= 0.6 ? "partial" : "incorrect";
@@ -89,7 +89,7 @@ if (doc) {
     const r = await postJson<{ score: number; hits: number; wrong: number; total: number; found: { segment: string; label: string; explain: string }[] }>("/api/partners/demo", { kind: "document", selected: selected().map((s) => s.dataset.seg) });
     btn.disabled = false;
     out.hidden = false;
-    if (!r.ok) { out.className = "ps-result is-err"; out.textContent = r.error ?? "Please try again."; return; }
+    if (!r.ok) { out.className = "ps-result is-err"; out.textContent = r.error ?? "The request could not be completed. Try again."; return; }
     doc.dataset.locked = "1";
     const hit = new Set(r.found.map((f) => f.segment));
     segs.forEach((s) => {

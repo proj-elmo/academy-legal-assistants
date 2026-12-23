@@ -40,14 +40,14 @@ const fmtLabel: Record<string, string> = {
         <span class="paper-save small" data-save role="status" aria-live="polite">All answers saved</span>
         <div class="paper-timer" data-timer aria-describedby="timer-label">
           <span id="timer-label" class="sr-only">Time remaining</span>
-          {paper.deadline ? <span class="paper-clock" data-clock>--:--</span> : <span class="paper-clock is-untimed">Untimed</span>}
+          {paper.deadline ? <span class="paper-clock" data-clock>--:--</span> : <span class="paper-clock is-untimed">No time limit</span>}
         </div>
         <button class="btn btn-sm btn-outline paper-navtoggle" type="button" data-navtoggle aria-expanded="false" aria-controls="paper-nav">Questions</button>
         <button class="btn btn-sm" type="button" data-review>Review and submit</button>
       </div>
     </header>
     <div class="sr-only" aria-live="assertive" data-alert></div>
-    <noscript><div class="notice notice-warn">This assessment needs JavaScript to save your answers.</div></noscript>
+    <noscript><div class="notice notice-warn">This assessment requires JavaScript to save your answers.</div></noscript>
 
     <div class="paper-body">
       <nav class="paper-nav" id="paper-nav" aria-label="Question navigator">
@@ -143,10 +143,10 @@ const fmtLabel: Record<string, string> = {
         <h2 id="dlg-h" class="h3">Submit your answers?</h2>
         <p data-dlg-summary></p>
         <div data-dlg-lists></div>
-        <p class="small muted">Once submitted you cannot change your answers.</p>
+        <p class="small muted">Answers cannot be changed after submission.</p>
         <div class="btn-row">
           <button class="btn" value="submit" data-confirm>Submit for marking</button>
-          <button class="btn btn-outline" value="cancel">Keep working</button>
+          <button class="btn btn-outline" value="cancel">Return to the paper</button>
         </div>
       </form>
     </dialog>

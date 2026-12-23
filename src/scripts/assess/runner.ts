@@ -190,7 +190,7 @@ function init(boot: Boot, root: HTMLElement) {
       throw new Error(j.error || "Save failed");
     } catch {
       dirty = { ...batch, ...dirty };
-      saveEl.textContent = "Not saved — retrying";
+      saveEl.textContent = "Not saved. Retrying…";
       saveEl.classList.add("is-bad");
       window.clearTimeout(saveTimer);
       saveTimer = window.setTimeout(() => save(), 5000);
@@ -271,7 +271,7 @@ function init(boot: Boot, root: HTMLElement) {
       } catch { /* retry */ }
       await new Promise((res) => setTimeout(res, 1500 * (attempt + 1)));
     }
-    $("[data-overlay-text]").textContent = "We could not reach the server. Your saved answers are safe; reload the page to try again.";
+    $("[data-overlay-text]").textContent = "The server could not be reached. Your saved answers are kept. Reload the page to try again.";
     submitting = false;
   }
 

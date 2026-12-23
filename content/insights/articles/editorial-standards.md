@@ -1,8 +1,8 @@
 ---
 {
   "slug": "editorial-standards",
-  "title": "ALA Insights editorial standards",
-  "dek": "How ALA Insights is written, checked, corrected and kept up to date, how we keep our editorial work separate from the Academy's commercial interests, and how to tell us when we have got something wrong.",
+  "title": "How we write and check ALA Insights",
+  "dek": "The editorial standards for ALA Insights: how articles are written, checked, corrected and kept up to date, how we keep our editorial work separate from the Academy's commercial interests, and how to tell us when we have got something wrong.",
   "format": "article",
   "category": "academy-news",
   "tags": ["editorial-policy"],
@@ -28,7 +28,7 @@
     "Commercial links to the Academy's own programmes are clearly presented, and any sponsored or partner content is labelled as such at the top of the article.",
     "We correct errors promptly and add a dated note when we make a substantive change. Report an error through our contact page."
   ],
-  "seoTitle": "ALA Insights Editorial Standards",
+  "seoTitle": "How we write and check ALA Insights",
   "seoDescription": "How ALA Insights is written, sourced, checked, corrected and reviewed, how commercial and sponsored content is disclosed, and how to report an error.",
   "sources": [
     { "id": "s1", "title": "Recognising ads: advertisement features", "publisher": "Advertising Standards Authority / CAP", "url": "https://www.asa.org.uk/advice-online/recognising-ads-advertisement-features.html", "accessed": "2026-12-17", "note": "Advertisement features (advertorials) must be clearly identifiable as marketing." },

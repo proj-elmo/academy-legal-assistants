@@ -34,7 +34,7 @@ const visible = data?.links.filter((l) => showArchived || !l.archived) ?? [];
 const archivedCount = data?.links.filter((l) => l.archived).length ?? 0;
 const qrq = c.q ? `?p=${c.partner?.id}` : "";
 ---
-<AffiliateShell ctx={c} title="Referral links" heading="Referral links" lede="Create a tracked link for each place you share the Academy. Every link records clicks and the referral funnel separately, and has its own QR code for print and slides.">
+<AffiliateShell ctx={c} title="Referral links" heading="Referral links" lede="Each tracked link reports its own clicks, registrations and purchases, and has its own QR code.">
   {p && data && (
     <>
       <section class="en-card" aria-labelledby="new-link-h">
@@ -45,7 +45,7 @@ const qrq = c.q ? `?p=${c.partner?.id}` : "";
           </div>
           <div class="field"><label for="nl-camp">Campaign identifier</label>
             <input id="nl-camp" name="campaign" type="text" maxlength="40" placeholder="e.g. newsletter-march" autocomplete="off" aria-describedby="nl-camp-h" />
-            <p class="hint" id="nl-camp-h">Lowercase letters, digits and dashes. Use one per channel to compare them.</p>
+            <p class="hint" id="nl-camp-h">Lowercase letters, digits and dashes. Use a different identifier for each channel to compare them.</p>
           </div>
           <div class="field"><label for="nl-label">Label <span class="muted small">(only you see this)</span></label>
             <input id="nl-label" name="label" type="text" maxlength="80" placeholder="e.g. Blog sidebar" autocomplete="off" />
@@ -63,7 +63,7 @@ const qrq = c.q ? `?p=${c.partner?.id}` : "";
           {archivedCount > 0 && <a href={ahref(c, "/affiliate/links", showArchived ? {} : { archived: "1" })}>{showArchived ? "Hide archived" : `Show archived (${archivedCount})`}</a>}
         </div>
         {visible.length === 0 ? (
-          <div class="af-empty"><p><strong>No tracked links yet.</strong></p><p class="muted small">Your plain referral link always works. Create tracked links to see which places bring visitors who go on to enrol.</p></div>
+          <div class="af-empty"><p><strong>No tracked links</strong></p><p class="muted small">Your referral link on the overview page works without one. Tracked links report figures separately for each place you share them.</p></div>
         ) : (
           <ul class="af-links" data-testid="aff-links">
             {visible.map((l) => {
@@ -112,7 +112,7 @@ const qrq = c.q ? `?p=${c.partner?.id}` : "";
       </section>
 
       <section class="en-section" aria-labelledby="camp-h">
-        <div class="en-card-head"><h2 class="h3 af-h2" id="camp-h">By campaign, last 90 days</h2><a href={ahref(c, "/affiliate/performance", { range: "90" })}>Performance <span class="arrow"></span></a></div>
+        <div class="en-card-head"><h2 class="h3 af-h2" id="camp-h">Campaigns in the last 90 days</h2><a href={ahref(c, "/affiliate/performance", { range: "90" })}>Performance <span class="arrow"></span></a></div>
         {data.campaigns.length === 0 ? <p class="muted small">No campaign activity in the last 90 days.</p> : (
           <div class="table-wrap">
             <table class="table af-table" data-testid="aff-campaigns">

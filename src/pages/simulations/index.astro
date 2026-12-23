@@ -31,9 +31,8 @@ const diff = ["", "Foundation", "Intermediate", "Advanced"];
   <div class="simlib">
     <header class="simlib-head">
       <div>
-        <p class="eyebrow">Virtual law firm</p>
-        <h1>Simulations</h1>
-        <p class="lede">Work a real day inside six fictional firms: an inbox, a diary, matter files, time records and colleagues who need things from you. Every task is marked against a published rubric, with a full debrief afterwards.</p>
+        <h1>Simulated law firm assignments</h1>
+        <p class="lede">Each simulation places you in one of {firms.length} fictional firms, with an inbox, a diary, matter files, time records and colleagues who need work from you. Each task is marked against a published rubric, and you receive a full debrief afterwards.</p>
       </div>
       <dl class="simlib-stats">
         <div><dt>Completed</dt><dd>{done} <span>of {all.length}</span></dd></div>
@@ -41,8 +40,8 @@ const diff = ["", "Foundation", "Intermediate", "Advanced"];
         <div><dt>Certification</dt><dd>{p.certSimsPassed} <span>of {p.certSimsTotal}</span></dd></div>
       </dl>
     </header>
-    {!st.enrolled && <div class="notice notice-warn">Simulations open as you progress through the enrolled programme. <a href="/checkout/enrol">Enrol</a> to unlock them.</div>}
-    <p class="small muted">Pass mark {s.assessment.simulationPassPercent}%. Practice simulations unlock once you have completed half of their module's lessons; certification simulations (marked <span class="tag tag-gold">Certification</span>) must all be passed before the final examination.</p>
+    {!st.enrolled && <div class="notice notice-warn">Simulations are part of the enrolled programme and open as you progress through it. <a href="/checkout/enrol">Enrol online</a> for access.</div>}
+    <p class="small muted">The pass mark for each simulation is {s.assessment.simulationPassPercent}%. Practice simulations open when you have completed half of the lessons in their module. Candidates must pass every certification simulation (marked <span class="tag tag-gold">Certification</span>) before sitting the final examination.</p>
 
     <nav class="simlib-filter" aria-label="Filter by firm">
       <a href="/simulations" aria-current={!filter ? "page" : undefined}>All firms</a>
@@ -82,7 +81,7 @@ const diff = ["", "Foundation", "Intermediate", "Advanced"];
                         <h4><a href={`/simulations/${x.id}`}>{x.title}</a></h4>
                         <p class="small">{x.summary}</p>
                         <div class="simcard-foot">
-                          {locked ? <span class="simcard-lock">Locked · {x.certification && x.module === "m20" ? "Unlocks after all module assessments" : "Unlocks at half the module's lessons"}</span>
+                          {locked ? <span class="simcard-lock">Locked · {x.certification && x.module === "m20" ? "Opens after all module assessments" : "Opens halfway through the module"}</span>
                             : ps?.best == null ? <span class="small muted">Not attempted</span>
                             : <span class={`tag ${ps.passed ? "tag-ok" : "tag-muted"}`}>Best {Math.round(ps.best * 100)}%{ps.passed ? " · passed" : ""}</span>}
                         </div>

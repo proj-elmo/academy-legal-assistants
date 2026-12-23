@@ -27,27 +27,26 @@ const stages = [
 ];
 const pathway = MODULES.slice(0, 4).map((m) => `Module ${m.number}: ${m.title}`);
 const tabs = [
-  { id: "land", t: "Co-branded landing page", d: "Each partner has its own page at /partners/<name>: your organisation's name and introduction alongside the Academy, the free lesson as the first step and any member offer you have agreed. Attribution is automatic." },
-  { id: "dash", t: "Partner dashboard", d: "Visits, free lesson starts, enrolments and certifications from your links and campaigns, with commission reporting for revenue-sharing partners. Your team members get roles: owner, admin, marketer, analyst or group manager." },
-  { id: "group", t: "Group learning", d: "Invite a cohort, allocate licences or issue access codes, assign a pathway and follow aggregate progress, certification and CPD participation. Individual learner data is shown only where there is a lawful basis and, where required, the learner's consent." },
-  { id: "kit", t: "Campaign resources", d: "Co-branded graphics, newsletter copy, email templates, social posts, landing pages, tracked campaign links and QR codes, prepared so your team can launch without design work." },
+  { id: "land", t: "Co-branded landing page", d: "A partner can have its own page at /partners/<name>, with the organisation's name and introduction beside the Academy's, the free lesson as the first step and any member offer that has been agreed. The partner's logo appears once the Academy has approved it. Visits and enrolments from the page are attributed to the partner automatically." },
+  { id: "dash", t: "Partner dashboard", d: "Visits, free lesson starts and completions, registrations and enrolments from your links and campaigns, with commission and payout statements for revenue-sharing partners. Team members are given one of five roles: owner, admin, marketer, analyst or group manager." },
+  { id: "group", t: "Group learning", d: "Invite a cohort, allocate licence places or issue access codes, then follow aggregate progress, certification and CPD participation. Individual learner data is shown only where there is a lawful basis and, where required, the learner's consent." },
+  { id: "kit", t: "Campaign material", d: "The Academy supplies campaign material for partners to use, such as newsletter copy, email text, social graphics and tracked campaign links carrying the partner's referral code." },
 ];
 ---
 <section class="ps-show" aria-labelledby="ps-show-h" data-reveal>
   <div class="wrap">
     <div class="ps-sh ps-sh-row">
       <div>
-        <p class="eyebrow">The partner experience</p>
-        <h2 id="ps-show-h">Everything your team needs, <span class="ps-gold-ink">in one place.</span></h2>
+        <h2 id="ps-show-h">Reporting and promotion <span class="ps-gold-ink">for partner teams</span></h2>
       </div>
-      <p class="ps-sh-p">Partners work in the same platform their learners use. Below, a demonstration organisation, “{ORG}”, shows what that looks like.</p>
+      <p class="ps-sh-p">Partner teams work in the same platform as their learners. The previews below use a demonstration organisation, “{ORG}”.</p>
     </div>
 
     <div class="ps-show-grid" data-tabs-root>
       <div class="ps-show-tabs" role="tablist" aria-label="Partner experience" aria-orientation="vertical">
         {tabs.map((t, i) => (
           <button type="button" role="tab" id={`st-${t.id}`} aria-controls={`sp-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? undefined : "-1"}>
-            <span class="n">{String(i + 1).padStart(2, "0")}</span><span class="t">{t.t}</span><span class="d">{t.d}</span>
+            <span class="t">{t.t}</span><span class="d">{t.d}</span>
           </button>
         ))}
       </div>
@@ -61,9 +60,9 @@ const tabs = [
             <div class="sl-hero">
               <div>
                 <p class="sl-k">For the {ORG} community</p>
-                <p class="sl-h">Professional education for legal support professionals.</p>
-                <p class="sl-p">Our partner, the Academy of Legal Assistants, offers our community an interactive programme leading to the ALA Certified Legal Assistant credential.</p>
-                <span class="sl-btns"><span class="sl-btn">Start with the free lesson</span><span class="sl-btn o">See the programme</span></span>
+                <p class="sl-h">Professional certification for legal assistants</p>
+                <p class="sl-p">Our partner, the Academy of Legal Assistants, offers our community an assessed online programme leading to the ALA Certified Legal Assistant designation.</p>
+                <span class="sl-btns"><span class="sl-btn">Try a free lesson</span><span class="sl-btn o">View the syllabus</span></span>
               </div>
               <div class="sl-offer"><span class="sl-k">Member benefit</span><p>Agreed member terms on enrolment</p><span class="sl-code">Applied automatically from this page</span></div>
             </div>
@@ -79,8 +78,8 @@ const tabs = [
             <div class="sd-kpis">
               <div><span>Visits from your links</span><b>4,820</b></div>
               <div><span>Free lesson starts</span><b>612</b></div>
+              <div><span>Registrations</span><b>241</b></div>
               <div><span>Enrolments</span><b>116</b></div>
-              <div><span>Certifications</span><b>23</b></div>
             </div>
             <figure class="sd-chart">
               <figcaption>Enrolments per week</figcaption>
@@ -118,7 +117,7 @@ const tabs = [
                   <li style="--w:85%"><span>Enrolled</span><b>34</b></li>
                   <li style="--w:24%"><span>Certified</span><b>8</b></li>
                 </ul>
-                <span class="sg-k">Assigned pathway</span>
+                <span class="sg-k">Modules in progress</span>
                 <ol class="sg-path">{pathway.map((p) => <li>{p}</li>)}</ol>
               </div>
               <div>
@@ -137,11 +136,11 @@ const tabs = [
           <div class="sk">
             <div class="sk-social">
               <span class="sk-l">Social graphic · 1:1</span>
-              <div class="sk-sq"><span class="sk-sq-k">{ORG} × ALA</span><span class="sk-sq-h">Spend your first day at a law firm.</span><span class="sk-sq-s">Free · 12 minutes · no sign-up</span><span class="sk-sq-e"><Emblem size={26} light /></span></div>
+              <div class="sk-sq"><span class="sk-sq-k">{ORG} × ALA</span><span class="sk-sq-h">Spend your first day at a law firm.</span><span class="sk-sq-s">Free · 12 minutes · no account needed</span><span class="sk-sq-e"><Emblem size={26} light /></span></div>
             </div>
             <div class="sk-news">
               <span class="sk-l">Newsletter block</span>
-              <div class="sk-paper"><p class="sk-ph">A new route into legal support work</p><p>Our partner the Academy of Legal Assistants offers an interactive programme built around the realities of practice…</p><span class="sl-btn">Read more</span></div>
+              <div class="sk-paper"><p class="sk-ph">Certification for legal assistants</p><p>Our partner the Academy of Legal Assistants offers an assessed programme for legal assistants supporting firms in England and Wales…</p><span class="sl-btn">Read more</span></div>
               <span class="sk-l">Email template</span>
               <div class="sk-paper sk-mail"><span>Subject: Your professional development, with {ORG}</span><span class="sk-line"></span><span class="sk-line s"></span></div>
             </div>

@@ -1,8 +1,8 @@
 ---
 {
   "slug": "managing-confidential-information-remotely",
-  "title": "Confidentiality when working from home: a law firm survival guide",
-  "dek": "At home there is no locked door, no confidential waste bin and no colleague to notice the open file. For anyone in a law firm, confidentiality when working from home comes down to habits: the ones that replace the office's protections, and what to do in the first minutes after something goes wrong.",
+  "title": "How to keep client information confidential when working from home",
+  "dek": "At home there is no secure entry, confidential waste bin or colleague to notice an open file. For law firm staff, confidentiality when working from home depends on habits that replace the office's protections, and on reporting quickly when something goes wrong.",
   "format": "practical-guide",
   "category": "remote-working",
   "tags": [
@@ -55,13 +55,12 @@
     "United Kingdom"
   ],
   "takeaways": [
-    "Remote confidentiality rests on four things you control: where you work, the devices and accounts you use, how you share and dispose of information, and how fast you report problems.",
-    "Stick to the firm's approved systems. Personal email, personal cloud storage and consumer messaging apps are a classic way for client information to slip out of the firm's control.",
-    "Assume every call and video meeting can be overheard or recorded. Check who can hear you and what is on screen before you start.",
-    "If something goes wrong, tell the person named in your firm's procedure immediately. The firm decides whether to report to the ICO, and the clock may already be ticking.",
-    "Most remote confidentiality failures are mundane: a misaddressed email, a shared screen, a printout in the home recycling. Habits stop them better than technology alone."
+    "Before every call or screen share, check who can hear you, what is behind you and which documents are open.",
+    "If an approved tool is not working, tell IT and your supervisor rather than using personal email, storage or messaging apps.",
+    "Agree with your household that nobody else uses your work device and that work papers stay in your workspace.",
+    "Save the name and out-of-hours contact details of the person who handles breaches in your firm, so you can report without delay."
   ],
-  "seoTitle": "Confidentiality working from home: law firm guide",
+  "seoTitle": "How to keep client information confidential at home",
   "seoDescription": "How legal assistants keep client information safe at home: workspace, devices, calls, approved channels, paper, and what to do when a breach happens.",
   "sources": [
     {
@@ -320,13 +319,13 @@
   ]
 }
 ---
-## Confidentiality when working from home: what changes for law firm staff
+## How does confidentiality change when working from home for a law firm?
 
-Nothing about the duty changes when you swap the office for the back bedroom. Confidentiality when working from home for a law firm is exactly as strict as it was at your desk in the office. Paragraph 6.3 of the SRA Code of Conduct for Solicitors requires solicitors to keep the affairs of current and former clients confidential, and firms pass that duty on to everyone who works for them. A great deal of client material is also covered by legal professional privilege, and nearly all of it contains personal data protected by the UK GDPR. For the duties themselves in full, read our guide to [the duty of confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
+The duty does not change. Confidentiality when working from home for a law firm is exactly as strict as it is in the office. Paragraph 6.3 of the SRA Code of Conduct for Solicitors requires solicitors to keep the affairs of current and former clients confidential, and firms extend that duty to everyone who works for them. Much client material is also covered by legal professional privilege, and nearly all of it contains personal data protected by the UK GDPR. For the duties themselves, read our guide to [the duty of confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice).
 
-What does change is the scenery. An office protects client information without anyone thinking about it: a door you need a pass for, the locked confidential waste bin, managed printers, an IT team down the corridor, and colleagues who will tell you that you have left a file open on the meeting room table. At home, all of that is you. This guide covers the habits that matter most, and the reaction that matters most when something goes wrong. It is part of our series on remote legal work, which begins with [the route into legal virtual assistance](/insights/how-to-become-a-legal-virtual-assistant).
+What changes is the environment. An office protects client information in ways people rarely notice: secure entry, a locked confidential waste bin, managed printers, an IT team on site, and colleagues who will tell you that you have left a file open in a meeting room. At home, you provide those protections yourself. This guide covers the most important habits and what to do first when something goes wrong. It is part of our series on remote legal work, which begins with [the route into legal virtual assistance](/insights/how-to-become-a-legal-virtual-assistant).
 
-## The four things you control
+## Which risks do you control at home?
 
 | Area | The risk | The habit |
 |---|---|---|
@@ -335,61 +334,61 @@ What does change is the scenery. An office protects client information without a
 | Sharing and storing | Client information escaping through personal email, personal cloud storage, USB sticks or messaging apps | The firm's approved systems only; nothing forwarded to personal accounts; no local copies unless the firm's policy permits |
 | Paper and disposal | Printouts lost, read by someone else, or put out with the recycling | Print only when you must; store it securely; dispose of it as the firm says, for example cross-cut shredding or taking it back to the office |
 
-The ICO's guidance on [working from home](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/working-from-home/) has checklists covering many of these points, and the National Cyber Security Centre's [advice on home working](https://www.ncsc.gov.uk/guidance/home-working) deals with devices, accounts and removable media. For the physical side of things, see our guide to [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace).
+The ICO's guidance on [working from home](https://ico.org.uk/for-organisations/uk-gdpr-guidance-and-resources/security/working-from-home/) includes checklists covering many of these points, and the National Cyber Security Centre's [advice on home working](https://www.ncsc.gov.uk/guidance/home-working) deals with devices, accounts and removable media. For the physical set-up, see our guide to [setting up a remote legal workspace](/insights/building-a-remote-legal-workspace).
 
-## Calls and video meetings
+## How do you keep calls and video meetings confidential?
 
-This is where remote confidentiality leaks most often, because you cannot see the leak.
+Calls and video meetings are the most common source of remote confidentiality breaches, because the person speaking rarely notices the disclosure.
 
 ### Before the call
 
-- Work out who else is in the house and whether they can hear you. Shut the door. Headphones stop the other party being overheard, but your half of the conversation still carries.
-- Use a plain or blurred background. Wall planners, whiteboards and papers on a shelf can be perfectly readable on a video call.
-- Close any documents and messages you are not planning to share, and switch off notifications before you share your screen.
-- Make sure you have the right meeting link and know who is meant to be there.
+- Check who else is at home and whether they can hear you, and close the door. Headphones stop the other party being overheard, but your side of the conversation can still be heard.
+- Use a plain or blurred background. Wall planners, whiteboards and papers on a shelf can be readable on a video call.
+- Close any documents and messages you do not intend to share, and switch off notifications before you share your screen.
+- Make sure you have the right meeting link and know who is expected to attend.
 
 ### During the call
 
 - If someone joins unexpectedly, confirm who they are before the matter is discussed.
-- No recording unless the firm's policy allows it and everyone has been told.
-- If someone wanders into the room, stop talking.
+- Do not record unless the firm's policy allows it and everyone has been told.
+- If someone comes into the room, stop talking.
 
 ### Smart speakers and voice assistants
 
-Plenty of homes have a device listening for its wake word. Follow your firm's policy. If the policy is silent, the cautious course is to keep those devices out of the room where you take client calls.
+Many homes have a device that listens for its wake word. Follow your firm's policy. If the policy does not address it, the cautious course is to keep those devices out of the room where you take client calls.
 
-> [!TIP] The two-second check
-> Before every call or screen share, glance at what is behind you and what is on your screen. Two seconds, and the most common video-call disclosures never happen.
+> [!TIP] Check before every call
+> Before every call or screen share, look at what is behind you and what is on your screen. This brief check prevents the most common video-call disclosures.
 
-## Approved channels, and nothing else
+## Why should you use only approved channels?
 
-Firms choose their systems so that client information is secure, recorded on the matter file and recoverable. Do the work anywhere else and you lose all three in one go. The usual culprits:
+Firms choose their systems so that client information is secure, recorded on the matter file and recoverable. Working anywhere else loses all three protections. The most common examples are:
 
 - forwarding an attachment to your personal email so you can print it or read it on another device;
-- saving a document to a personal cloud drive "just for today";
-- firing off a quick update to a fee earner on a consumer messaging app because the firm's tool is crawling;
+- saving a document to a personal cloud drive temporarily;
+- sending a quick update to a fee earner on a consumer messaging app because the firm's tool is slow;
 - photographing a document on your own phone.
 
-Every one of these takes information out of the firm's control and off the audit trail. If the approved tools are misbehaving, tell the firm's IT contact and your supervisor, then wait or use another approved route. The broader principles of working together securely are in our guide to [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice), and threats like phishing are covered in [our cybersecurity guide for support staff](/insights/cybersecurity-for-legal-support-professionals).
+Each of these takes information out of the firm's control and off the audit trail. If the approved tools are not working, tell the firm's IT contact and your supervisor, then wait or use another approved route. The broader principles of working together securely are in our guide to [digital collaboration in legal practice](/insights/digital-collaboration-in-legal-practice), and threats such as phishing are covered in [our cybersecurity guide for support staff](/insights/cybersecurity-for-legal-support-professionals).
 
-## Family, visitors and shared spaces
+## How do you manage family, visitors and shared spaces?
 
-Nobody is asking you to treat your family as a security threat. You do need boundaries that the whole household understands.
+You do not need to treat your household as a security risk, but you do need boundaries that everyone at home understands.
 
-- Nobody else uses your work device, not even for a minute.
-- Work papers stay in your workspace and are locked away when you finish for the day.
-- Everyone at home knows you cannot talk about your work or let them see your screen.
-- If you live with someone who works for another firm, or who might have a link to one of your matters, be especially careful and raise any concern with your supervisor.
+- Nobody else uses your work device, even briefly.
+- Work papers stay in your workspace and are locked away when you finish work.
+- Everyone at home knows that you cannot discuss your work or let them see your screen.
+- If you live with someone who works for another firm, or who might have a connection to one of your matters, take particular care and raise any concern with your supervisor.
 
-In a co-working space the same principles apply, with more strangers: a privacy screen, no calls in open areas, nothing left lying on the desk.
+In a co-working space the same principles apply, with more people around: use a privacy screen, take no calls in open areas and leave nothing on the desk.
 
 {{exercise:remote-end-of-day-review}}
 
-## When something goes wrong
+## What should you do when something goes wrong?
 
-Every firm has mistakes. What turns a mistake into a full-blown incident is nearly always delay or concealment.
+Mistakes happen in every firm. A mistake usually becomes a serious incident because of delay or concealment.
 
-A personal data breach is broader than most people think. The ICO's guide to [personal data breaches](https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/) explains that it covers accidental as well as deliberate incidents, including sending personal data to the wrong recipient and losing a device. Where a breach must be reported to the ICO, the organisation must do so within 72 hours of becoming aware of it. The firm takes that decision, but it cannot start the clock-watching until you tell it.
+A personal data breach is broader than many people assume. The ICO's guide to [personal data breaches](https://ico.org.uk/for-organisations/report-a-breach/personal-data-breach/personal-data-breaches-a-guide/) explains that it covers accidental as well as deliberate incidents, including sending personal data to the wrong recipient and losing a device. Where a breach must be reported to the ICO, the organisation must do so within 72 hours of becoming aware of it. The firm makes that decision, but it can only act once you have told it.
 
 ```process
 Stop and contain what you safely can | For example, don't forward the message any further, and disconnect a device you think has been compromised. Don't delete evidence.
@@ -402,21 +401,21 @@ Record and learn | Write it up for the file if asked, and agree any change to ho
 {{exercise:remote-misdirected-email}}
 
 > [!KEY] Reporting is part of the job
-> Firms worry far more about the incident they hear about late than the one reported straight away. Quick, accurate reporting is evidence of professionalism. Nobody sensible treats it as a confession.
+> Firms are far more concerned about an incident they hear about late than one reported straight away. Prompt, accurate reporting is evidence of professionalism.
 
-## A Monday morning self-check
+## A weekly self-check
 
 At the start of each week, ask yourself:
 
-1. Is my device up to date, locked when I walk away, and used by nobody but me?
-2. Is any client information sitting anywhere other than the firm's systems?
+1. Is my device up to date, locked when I leave it, and used by nobody else?
+2. Is any client information held anywhere other than the firm's systems?
 3. Is there paper that needs to go back to the office or be securely destroyed?
-4. Do I know exactly who to call, and how, if something goes wrong out of hours?
+4. Do I know exactly who to contact, and how, if something goes wrong out of hours?
 
-If any answer is "not sure", fix it now, before an incident tests it for you.
+If you are unsure of any answer, resolve it now rather than during an incident.
 
-## Making the habits stick
+## Where are these habits taught?
 
-Confidentiality and information security are taught in depth in Modules 4 and 18 of the [ALA Certified Legal Assistant curriculum](/curriculum), including how to recognise and escalate a breach. To try the Academy's scenario-based approach first, the free lesson [Your First Day at a Law Firm](/first-day) includes confidentiality decisions of exactly this kind.
+Confidentiality and information security are taught in depth in Modules 4 and 18 of the [ALA Certified Legal Assistant curriculum](/curriculum), including how to recognise and escalate a breach. To try the Academy's scenario-based approach first, the free lesson [Your First Day at a Law Firm](/first-day) includes confidentiality decisions of this kind.
 
 {{cta:free-lesson}}

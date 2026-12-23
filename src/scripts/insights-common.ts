@@ -55,11 +55,11 @@ export function initBriefingForms(root: ParentNode = document) {
           form.classList.add("is-done");
           form.querySelector<HTMLInputElement>("input[type=email]")!.value = "";
         } else {
-          status.textContent = j.error ?? "Something went wrong. Please try again.";
+          status.textContent = j.error ?? "The request could not be completed. Try again.";
           status.classList.add("is-bad");
         }
       } catch {
-        status.textContent = "We could not reach the server. Please try again.";
+        status.textContent = "The server could not be reached. Try again.";
         status.classList.add("is-bad");
       } finally {
         if (btn) btn.disabled = false;

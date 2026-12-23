@@ -1,8 +1,8 @@
 ---
 {
   "slug": "how-to-show-practical-legal-skills-to-employers",
-  "title": "How to show legal skills to employers without saying \"attention to detail\"",
-  "dek": "Law firms hire on evidence, not adjectives. How to show legal skills to employers: turning accuracy, organisation, discretion and judgement into proof on your CV, in your covering letter, in work samples and in skills tests.",
+  "title": "How to show practical legal skills to employers",
+  "dek": "Law firms hire on evidence rather than adjectives. How to show legal skills to employers by turning accuracy, organisation, discretion and judgement into evidence on your CV, in your covering letter, in work samples and in skills tests.",
   "format": "career-guide",
   "category": "careers",
   "tags": [
@@ -59,13 +59,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "\"Excellent attention to detail\" is wallpaper. A specific example with a result is what gets noticed.",
-    "Your application is a work sample in its own right: a clean, well-structured CV proves the core skill before anyone reads a word of it.",
-    "Never put real client information in a work sample. Build your own from scratch.",
-    "Evidence an employer can check, such as references, assessed results or a verifiable credential, makes you a lower-risk hire.",
-    "Match your evidence to what the firm actually needs, in the language of its advert and practice area."
+    "Rewrite each CV responsibility as what you did, how you did it and what resulted, and delete generic claims such as \"excellent attention to detail\".",
+    "Build any work sample from scratch with invented names, and offer it rather than attaching it unless the advert asks.",
+    "Prepare two examples for each main skill employers test: accuracy, organisation, written communication, discretion and judgement.",
+    "Describe every course or credential by its proper name and status, and give employers a way to verify it, such as a reference or a credential ID."
   ],
-  "seoTitle": "How to show legal skills to employers: CVs and samples",
+  "seoTitle": "How to show practical legal skills to employers",
   "seoDescription": "How to show legal skills to employers: turn accuracy, organisation, discretion and judgement into evidence with sharper CV lines, safe work samples and tests.",
   "sources": [
     {
@@ -80,7 +79,7 @@
   "exercises": [
     {
       "id": "hss-cv-review",
-      "title": "Red-pen this CV extract",
+      "title": "Which lines weaken this CV extract?",
       "spec": {
         "kind": "doc-review",
         "prompt": "Pick out the lines that weaken this legal assistant CV extract.",
@@ -120,14 +119,14 @@
           "l6"
         ],
         "notes": {
-          "l2": "A generic claim with a spelling mistake in it. Of all the places to have a typo, this is the worst.",
+          "l2": "A generic claim containing a spelling mistake, in the very line that claims attention to detail.",
           "l4": "Never use real client or customer documents, even partly redacted. Write your own sample.",
-          "l6": "Says nothing. State what you did and what came of it.",
+          "l6": "This says nothing specific. State what you did and what resulted.",
           "l1": "Strong: specific, and shows both diary control and communication.",
           "l3": "Strong: a result you could measure.",
           "l5": "Strong: shows escalation within an agreed procedure."
         },
-        "explanation": "Specific lines with results persuade. Generic claims, typos and any hint of carelessness with other people's information sink an application."
+        "explanation": "Specific lines with results are persuasive. Generic claims, typos and any sign of carelessness with other people's information will undermine an application."
       }
     }
   ],
@@ -222,115 +221,115 @@
   "factCheck": []
 }
 ---
-## How to show legal skills to employers: stop claiming, start proving
+## How to show legal skills to employers with evidence
 
-Open any pile of legal assistant applications and count the "excellent attention to detail". Then count the "strong communication skills". The people doing the hiring have read those phrases so many times that their eyes slide straight over them. If you want to know how to show legal skills to employers, the short answer is evidence: a specific example, a result someone could measure, a document without a single slip, a record that can be checked.
+To show legal skills to employers, replace claims with evidence: a specific example, a measurable result, an error-free document and a record that can be checked. Recruiters for legal assistant roles read "excellent attention to detail" and "strong communication skills" in almost every application, and those phrases carry little weight. The claim is also most often made in the application that contains a typo.
 
-Firms are wary employers, and with reason. One wrong date, one email to the wrong recipient or one missed deadline can hurt a client and land the firm in trouble. Your application has one job: make hiring you look like a low-risk decision. This guide shows how. For the bigger picture of getting into the work, start with [our guide to becoming a legal assistant](/insights/how-to-become-a-legal-assistant).
+Law firms are cautious employers, with good reason. One wrong date, one email to the wrong recipient or one missed deadline can harm a client and create problems for the firm. Your application needs to show that hiring you is a low-risk decision. This guide explains how. For the wider picture of entering legal support, start with [our guide to becoming a legal assistant](/insights/how-to-become-a-legal-assistant).
 
-## The skills firms want proof of
+## Which skills do firms want evidence of?
 
-| Skill | What proof looks like |
+| Skill | What evidence looks like |
 | --- | --- |
-| Accuracy | An application without a single error; examples of mistakes you caught; results from checking work |
-| Organisation | Running diaries, files or workloads, with a concrete outcome |
-| Written communication | Clear, tight documents; a covering letter that reads well |
-| Discretion | Times you handled confidential information, and why you handled it that way |
-| Judgement and escalation | Times you knew to refer something up, and did it promptly |
+| Accuracy | An application without errors; examples of mistakes you caught; results from checking work |
+| Organisation | Managing diaries, files or workloads, with a concrete outcome |
+| Written communication | Clear, concise documents; a well-written covering letter |
+| Discretion | Occasions when you handled confidential information, and why you handled it as you did |
+| Judgement and escalation | Occasions when you recognised something should be referred, and did so promptly |
 | Systems and IT | The specific software you have used and what you used it for |
 
-## CV lines that actually persuade
+## How to write CV lines that persuade
 
-Rewrite every responsibility as a piece of evidence: **what you did, how you did it and what happened as a result.**
+Rewrite every responsibility as evidence: **what you did, how you did it and what resulted.**
 
 - Weak: "Responsible for diary management."
-- Strong: "Ran the diaries of three directors, sorting out clashes on the day they arose and confirming every change in writing."
+- Strong: "Managed the diaries of three directors, resolving clashes on the day they arose and confirming every change in writing."
 
 - Weak: "Good with confidential information."
 - Strong: "Handled staff absence and medical records in a restricted HR folder and shared them only with named members of the HR team."
 
 - Weak: "Attention to detail."
-- Strong: "Matched supplier invoices to purchase orders, caught duplicate invoices and recovered the overpayments."
+- Strong: "Matched supplier invoices to purchase orders, identified duplicate invoices and recovered the overpayments."
 
-The strong versions never say "detail". They do not need to.
+The strong versions show attention to detail without claiming it.
 
-Some house rules:
+Some practical rules:
 
-- Two pages is normally plenty. Lead with whatever is most relevant.
-- Borrow the language of the advert where you honestly can.
-- Be consistent with dates, fonts and bullet styles. To a legal eye, inconsistency is just another error.
-- Proofread twice, once out loud, and then hand it to the most pedantic person you know.
+- Two pages is normally enough. Put the most relevant material first.
+- Use the language of the advert where it honestly describes your experience.
+- Be consistent with dates, fonts and bullet styles, because a legal employer will treat inconsistency as an error.
+- Proofread twice, once aloud, and then ask a careful reader to check it. Legal recruiters tend to read CVs the way they read contracts, looking for the inconsistency first.
 
 {{exercise:hss-cv-review}}
 
-## The covering letter is your first piece of legal correspondence
+## Writing the covering letter
 
-Make no mistake, a covering letter for a legal assistant job is a correspondence test with your name on it. One page, addressed to a named person where you can find one, and built like this:
+A covering letter for a legal assistant role is also a test of your correspondence. Keep it to one page, address it to a named person where you can find one, and structure it like this:
 
-1. **Why this role at this firm**, in two or three sentences that prove you have looked at what they do.
-2. **Two or three pieces of evidence** that line up with what the advert asks for.
-3. **What you have done to get ready** for legal support work, such as learning the vocabulary, the principles of confidentiality or how deadlines are managed.
-4. **A courteous sign-off.**
+1. **Why this role at this firm**, in two or three sentences that show you have researched what the firm does.
+2. **Two or three pieces of evidence** that match what the advert asks for.
+3. **What you have done to prepare** for legal support work, such as learning the vocabulary, the principles of confidentiality or how deadlines are managed.
+4. **A courteous close.**
 
-Most of the principles carry over from legal correspondence generally, which our guide to [writing professionally in a law firm](/insights/legal-correspondence-and-professional-communication) explains.
+Most of the principles of legal correspondence apply, and our guide to [writing professionally in a law firm](/insights/legal-correspondence-and-professional-communication) explains them.
 
-## Work samples, without the own goal
+## How to prepare work samples safely
 
-A short work sample can lift you out of the pile, especially if you are coming into law from another sector. Good options:
+A short work sample can strengthen an application, especially if you are moving into law from another sector. Good options include:
 
-- a letter or email drafted from instructions you invented, formatted consistently;
+- a letter or email drafted from instructions you have invented, formatted consistently;
 - an index for an imaginary matter file, showing how you would organise the documents;
-- a one-page checklist or procedure you designed to stop errors happening.
+- a one-page checklist or procedure you designed to prevent errors.
 
 > [!WARNING] Never use real client or customer information
-> Do not use documents from a current or former employer, redacted or not. Client affairs are confidential, and the SRA's guidance makes clear that the duty extends to former clients. Turning up with real material shows a firm precisely the wrong instinct. Build your samples from scratch with invented names.
+> Do not use documents from a current or former employer, whether or not they are redacted. Client affairs are confidential, and the SRA's guidance makes clear that the duty extends to former clients. Presenting real material shows a firm exactly the wrong instinct. Build your samples from scratch with invented names.
 
-Offer samples rather than attaching them uninvited, unless the advert asks for them. "I have prepared a short sample letter and file index and would be happy to share them" does the job nicely.
+Offer samples rather than attaching them unprompted, unless the advert asks for them. "I have prepared a short sample letter and file index and would be happy to share them" is enough.
 
-## Practical skills tests
+## Preparing for practical skills tests
 
-Plenty of firms test you directly. Be ready for:
+Many firms test candidates directly. Be prepared for:
 
-- **Proofreading tests:** go slowly, check every name, date, figure and cross-reference, and compare against any source document you are given.
-- **Inbox or task prioritisation:** sort by consequence and deadline, and be ready to explain why.
-- **Short drafting tasks:** a clear, polite email from a few lines of instructions.
+- **Proofreading tests:** work slowly, check every name, date, figure and cross-reference, and compare against any source document provided.
+- **Inbox or task prioritisation:** sort by consequence and deadline, and be ready to explain your reasoning.
+- **Short drafting tasks:** a clear, polite email written from a few lines of instructions.
 - **Typing or audio typing:** for some secretarial roles.
 
-Practise against the clock. The Academy's [free first-day lesson](/first-day) includes an inbox triage and a letter check, and the [learning experience page](/learning-experience) shows the kind of simulated law-firm tasks used in assessment.
+Practise under time pressure. The Academy's [free first-day lesson](/first-day) includes an inbox triage and a letter check, and the [learning experience page](/learning-experience) shows the kind of simulated law firm tasks used in assessment.
 
-## Evidence an employer can check
+## Evidence an employer can verify
 
-Some evidence carries more weight because nobody has to take your word for it:
+Some evidence carries more weight because the employer does not have to take your word for it:
 
-- **References** from people who have actually seen your work.
+- **References** from people who have seen your work.
 - **Assessed results** from training, where the assessment tested practical tasks rather than memory alone.
-- **Credentials with public verification**, which a firm can confirm without taking a certificate on trust.
+- **Credentials with public verification**, which a firm can confirm without relying on a paper certificate.
 
-The Academy's credential, for instance, has a [public verification page](/verify) where an employer can enter a credential ID. Whatever training you have done, describe it precisely: give it its proper name and never inflate its status. A private certification is not a regulated qualification, and saying so plainly earns trust rather than costing you points. Our explainer on [describing professional certification accurately](/insights/understanding-professional-certification) shows how.
+The Academy's credential, for example, has a [public verification page](/verify) where an employer can enter a credential ID. Whatever training you have completed, describe it precisely: use its proper name and never overstate its status. A private certification is not a regulated qualification, and saying so plainly builds trust. Our explainer on [describing professional certification accurately](/insights/understanding-professional-certification) shows how.
 
-## What turns up when they search for you
+## What employers find when they search for you
 
-Some employers look you up before interview. Make sure what they find backs up your application:
+Some employers look candidates up before interview. Make sure what they find supports your application:
 
-- **Professional networking profiles** should match your CV on dates and job titles and use the same evidence-led descriptions.
-- **Directory profiles**, if you have one, should describe your experience accurately and never mention clients. The Academy's [directory of legal assistants](/directory) shows certification status confirmed by the Academy, while other profile details are self-reported, and enquiries route through the platform so members' contact details are never published.
-- **Personal social media** should never mention clients or matters, even in passing. Firms notice, and they remember.
+- **Professional networking profiles** should match your CV on dates and job titles and use the same evidence-based descriptions.
+- **Directory profiles**, if you have one, should describe your experience accurately and never mention clients. The Academy's [directory of legal assistants](/directory) shows certification status confirmed by the Academy, while other profile details are self-declared, and enquiries are routed through the platform so members' contact details are never published.
+- **Personal social media** should never mention clients or matters, even in passing. Firms notice such posts.
 
 ## Frequently asked questions
 
 ```qa
 Q: How many examples should I prepare?
-A: Aim for two for each of the main skills: accuracy, organisation, written communication, discretion and judgement. Many examples will stretch to cover several questions.
+A: Aim for two for each of the main skills: accuracy, organisation, written communication, discretion and judgement. Many examples can be adapted to several questions.
 Q: What if my evidence comes from outside work?
-A: That is fine if it is relevant. Volunteering, keeping a club's membership records or wrangling a household's complicated paperwork can all show organisation and care. Be specific about what you did.
+A: That is fine if it is relevant. Volunteering, keeping a club's membership records or managing a household's complicated paperwork can all show organisation and care. Be specific about what you did.
 Q: Should I mention courses I have not finished?
 A: Yes, accurately: name the course, the provider and when you expect to complete it. Never imply you hold a credential you have not yet been awarded.
 Q: Is a skills section on my CV worth having?
-A: A short list of systems and tools you can use is helpful. Skip the long list of generic virtues and put the evidence in your experience section instead.
+A: A short list of systems and tools you can use is helpful. Leave out generic personal qualities and put the evidence in your experience section instead.
 ```
 
-## Collect evidence as you go
+## Collecting evidence as you work
 
-The painless way to have evidence ready for your next application is to gather it all the time. A simple [competency record](/insights/maintaining-a-competency-record), noting what you did, what you learned and how it turned out, converts into CV lines and interview answers with almost no extra effort. When the interview comes, our guide to [the questions legal assistant interviewers ask](/insights/legal-assistant-interview-questions) shows how to use the same examples out loud.
+The simplest way to have evidence ready for your next application is to collect it continuously. A [competency record](/insights/maintaining-a-competency-record) noting what you did, what you learned and the outcome converts easily into CV lines and interview answers. When you reach interview, our guide to [the questions legal assistant interviewers ask](/insights/legal-assistant-interview-questions) shows how to use the same examples in your answers.
 
 This article is professional education, not careers advice, and describes England and Wales.

@@ -25,9 +25,8 @@ const q = (o: Record<string, string>) => "/inbox?" + new URLSearchParams({ ...(f
 <App title="Enquiries" wide>
   <div class="pe-head row between">
     <div>
-      <p class="eyebrow">Directory enquiries</p>
       <h1 class="pe-title">Enquiries{unread > 0 && <span class="tag tag-gold inbox-count">{unread} new</span>}</h1>
-      <p class="muted mb-0">Messages sent to you through your directory profile. Reply here: your reply is emailed to the sender by the Academy, and your own email address is not shared unless you choose to include contact details.</p>
+      <p class="muted mb-0">Messages sent to you through your directory profile. The Academy emails your reply to the sender. Your email address is not shared unless you choose to include contact details.</p>
     </div>
   </div>
   {!profile?.listed && <div class="notice notice-warn"><p>Your profile is not publicly listed, so you will not receive new enquiries. <a href="/profile/edit">List your profile</a>.</p></div>}
@@ -40,7 +39,7 @@ const q = (o: Record<string, string>) => "/inbox?" + new URLSearchParams({ ...(f
 
   <div class={`inbox ${selected ? "has-selected" : ""}`}>
     <ul class="inbox-list" role="list" aria-label="Enquiries">
-      {items.length === 0 && <li class="inbox-empty muted">{filter === "spam" ? "No spam. Messages that look like spam are filtered here automatically." : "No enquiries yet. When someone contacts you through your profile, their message appears here and we email you."}</li>}
+      {items.length === 0 && <li class="inbox-empty muted">{filter === "spam" ? "Messages that appear to be spam are moved here automatically. There are none at present." : "You have no enquiries. When someone contacts you through your profile, their message appears here and we notify you by email."}</li>}
       {items.map((e) => (
         <li>
           <a class={`inbox-item ${e.status === "new" ? "is-new" : ""} ${selected?.id === e.id ? "is-selected" : ""}`} href={q({ id: e.id })} aria-current={selected?.id === e.id ? "true" : undefined}>
@@ -64,7 +63,7 @@ const q = (o: Record<string, string>) => "/inbox?" + new URLSearchParams({ ...(f
             <p class="small muted mb-0">{selected.requirement} · received {fmtDateTime(selected.created_at)} · <span class="tag tag-muted">{statusLabel[selected.status]}</span></p>
           </header>
           <div class="inbox-msg">{selected.message}</div>
-          <p class="small muted">The sender's email address is kept private by the Academy. Reply below and we will deliver your response.</p>
+          <p class="small muted">The Academy keeps the sender's email address private and delivers your reply.</p>
 
           {selected.response_text && (
             <div class="inbox-reply-sent">
@@ -83,8 +82,8 @@ const q = (o: Record<string, string>) => "/inbox?" + new URLSearchParams({ ...(f
                 <label class="check"><input type="checkbox" name="share" data-share /> <span>Include contact details in my reply</span></label>
                 <div class="inbox-contact" data-share-box hidden>
                   <label for="contact">Contact details to share</label>
-                  <input id="contact" name="contact" type="text" maxlength="200" placeholder="e.g. your email address or phone number" />
-                  <p class="hint">Only shared with this sender, in this reply.</p>
+                  <input id="contact" name="contact" type="text" maxlength="200" placeholder="For example, your email address or phone number" />
+                  <p class="hint">Shared only with this sender, in this reply.</p>
                 </div>
               </div>
               <button class="btn" type="submit">Send reply</button>

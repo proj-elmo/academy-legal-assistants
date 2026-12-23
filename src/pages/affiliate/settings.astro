@@ -11,7 +11,7 @@ const pd = p ? parseJson<{ holder?: string; bank?: string; accountLast4?: string
 const hasPayout = !!pd && p?.payout_method !== "none";
 const ro = c.readOnly;
 ---
-<AffiliateShell ctx={c} title="Affiliate settings" heading="Settings" lede="Your payout reference, profile and email preferences.">
+<AffiliateShell ctx={c} title="Affiliate settings" heading="Settings">
   {p && (
     <div class="af-settings">
       <section class="en-card" id="payout" aria-labelledby="pay-h">

@@ -22,7 +22,8 @@ describe("copy lint", () => {
   });
   it("respects negation in certification claims", () => {
     expect(rules("ALA certification is not a regulated qualification.")).not.toContain("terminology");
-    expect(rules("Earn an accredited qualification today.")).toContain("terminology");
+    expect(rules("Earn our accredited qualification today.")).toContain("terminology");
+    expect(rules("A regulated qualification appears on the Ofqual register.")).not.toContain("terminology");
     expect(rules("Become a Certified Legal Assistant.")).toContain("terminology");
     expect(rules("Become an ALA Certified Legal Assistant.")).not.toContain("terminology");
   });

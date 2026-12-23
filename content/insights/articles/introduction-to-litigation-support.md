@@ -1,8 +1,8 @@
 ---
 {
   "slug": "introduction-to-litigation-support",
-  "title": "Litigation support: an insider's introduction for legal assistants",
-  "dek": "Civil litigation runs on rules, deadlines and paper, which is why good litigation support is worth its weight in lever-arch files. What the work involves at each stage of a civil claim in England and Wales, and where the edges of the role sit.",
+  "title": "What does litigation support involve for a legal assistant?",
+  "dek": "Civil litigation depends on procedural rules, fixed deadlines and large volumes of documents, which is why accurate litigation support matters. What the work involves at each stage of a civil claim in England and Wales, and where the limits of the role lie.",
   "format": "explainer",
   "category": "legal-workplace",
   "tags": [
@@ -71,13 +71,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Civil litigation in England and Wales runs on the Civil Procedure Rules, whose overriding objective is to deal with cases justly and at proportionate cost.",
-    "A typical claim moves through pre-action conduct, issue and service, the defendant's response, allocation and case management, disclosure and evidence, trial, then judgment, costs and enforcement. It can settle at any point.",
-    "Litigation support means deadlines, documents and court administration: diarising dates, preparing court forms and bundles, handling disclosure documents and dealing with courts, counsel and experts.",
-    "The conduct of litigation is a reserved legal activity. Support staff may carry out delegated tasks for and on behalf of an authorised individual who keeps direction, control and responsibility, and must never act on their own initiative.",
-    "Missed litigation deadlines can have serious consequences. Record them exactly, check them with the fee earner and leave yourself time to spare."
+    "Find out which track your matter is on, because it determines the timetable and the documents the court will expect.",
+    "Record every deadline exactly as the fee earner gives it, confirm it with them and set reminders well in advance.",
+    "Diarise every date in a court order as soon as it arrives and circulate the timetable to the team, counsel and client.",
+    "Pass any offer, request for more time or question about the merits to the fee earner at once, and never take a step in proceedings on your own initiative."
   ],
-  "seoTitle": "Litigation support explained for legal assistants",
+  "seoTitle": "What does litigation support involve?",
   "seoDescription": "What litigation support involves at each stage of a civil claim in England and Wales: the CPR basics, deadlines, court forms, bundles and disclosure work.",
   "sources": [
     {
@@ -172,11 +171,11 @@
   "exercises": [
     {
       "id": "litigation-stages-order",
-      "title": "The stages of a civil claim",
+      "title": "What order do the stages of a civil claim follow?",
       "spec": {
         "kind": "sequence",
         "prompt": "Put these stages of a typical defended civil claim in England and Wales into their usual order.",
-        "context": "A simplified, bird's-eye sequence. Real cases can settle or veer off course at any point.",
+        "context": "A simplified overview. Real cases can settle or depart from this sequence at any point.",
         "items": [
           {
             "id": "pre-action",
@@ -348,25 +347,25 @@
   ]
 }
 ---
-## What litigation support actually involves
+## What does litigation support involve?
 
-Litigation and dispute resolution teams act for people and organisations who are in a fight, or about to be. A good deal of that work ends without anyone seeing a courtroom, through negotiation, mediation or some other form of alternative dispute resolution (ADR). When a dispute does reach court, it is governed by detailed procedural rules and fixed deadlines, and it produces paper on an industrial scale.
+Litigation support is the work that keeps a dispute accurate, organised and on time: diary control, court forms and filing, correspondence, document management, bundles, and liaison with the court, with barristers (counsel) and their clerks, and with experts. Litigation and dispute resolution teams act for people and organisations in disputes, or facing them. Much of that work ends without a court hearing, through negotiation, mediation or another form of alternative dispute resolution (ADR). When a dispute does reach court, it is governed by detailed procedural rules and fixed deadlines, and it produces large volumes of documents.
 
-Litigation support is what keeps all of that accurate, organised and on time: diary control, court forms and filing, correspondence, document management, bundles, and liaison with the court, with barristers (counsel) and their clerks, and with experts. Anyone who has paginated a trial bundle at midnight knows it is demanding work. Good litigation support staff are prized for exactly that reason.
+The work is demanding, particularly in the days before a trial, and good litigation support staff are valued for that reason. Anyone who has paginated a trial bundle late at night knows that the last-minute document always arrives after the index has been finalised.
 
-This is a high-level map of a civil claim in England and Wales and the support tasks at each stage. It is professional education, not a procedural manual, so always follow the rules, the court's orders and the instructions on the matter in front of you. For where litigation teams fit in the wider firm, see our guide to [how a law firm is structured](/insights/understanding-the-structure-of-a-law-firm).
+This guide gives a high-level outline of a civil claim in England and Wales and the support tasks at each stage. It is professional education, not a procedural manual, so always follow the rules, the court's orders and the instructions on the matter in front of you. For where litigation teams fit in the wider firm, see our guide to [how a law firm is structured](/insights/understanding-the-structure-of-a-law-firm).
 
-## The rulebook: the Civil Procedure Rules
+## Which rules govern civil litigation?
 
-Civil litigation in the County Court, the High Court and the Court of Appeal (Civil Division) is governed by the **Civil Procedure Rules** (CPR) and their practice directions, published by the Ministry of Justice. Part 1 sets out the **overriding objective**: enabling the court to deal with cases justly and at proportionate cost. The parties must help the court further that objective, which goes a long way to explaining why judges take missed deadlines and non-compliance so personally.
+Civil litigation in the County Court, the High Court and the Court of Appeal (Civil Division) is governed by the **Civil Procedure Rules** (CPR) and their practice directions, published by the Ministry of Justice. Part 1 sets out the **overriding objective**: enabling the court to deal with cases justly and at proportionate cost. The parties must help the court to further that objective, which is one reason judges treat missed deadlines and non-compliance seriously.
 
-Before anyone issues anything, the [Practice Direction on Pre-Action Conduct and Protocols](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/pd_pre-action_conduct) expects the parties to swap enough information to understand each other's case, to consider ADR and to try to settle without going to court. Specific pre-action protocols cover particular types of claim, such as debt claims, personal injury and professional negligence.
+Before proceedings are issued, the [Practice Direction on Pre-Action Conduct and Protocols](https://www.justice.gov.uk/courts/procedure-rules/civil/rules/pd_pre-action_conduct) expects the parties to exchange enough information to understand each other's case, to consider ADR and to try to settle without going to court. Specific pre-action protocols cover particular types of claim, such as debt claims, personal injury and professional negligence.
 
-Sitting alongside all this, the **Limitation Act 1980** sets time limits for bringing many kinds of claim. Pre-action correspondence does not pause those limits, however polite it is, which is why limitation dates sit near the top of any litigation file's list of dates that must not be missed.
+The **Limitation Act 1980** also sets time limits for bringing many kinds of claim. Pre-action correspondence does not stop those limits running, which is why limitation dates are among the most important dates on any litigation file.
 
-## The stages of a civil claim
+## What are the stages of a civil claim?
 
-The timeline below is simplified. Plenty of claims settle early, and the steps vary with the type and value of the claim.
+The timeline below is simplified. Many claims settle early, and the steps vary with the type and value of the claim.
 
 ```timeline
 Before proceedings | Pre-action conduct | Letter of claim, response, exchange of key documents, consideration of ADR.
@@ -382,15 +381,15 @@ After trial | Judgment, costs and enforcement | The court gives judgment and dea
 
 ### Allocation to a track
 
-Once a defended claim reaches case management, the court allocates it to one of four tracks under CPR Part 26: the **small claims track**, the **fast track**, the **intermediate track** and the **multi-track**. Which one depends mainly on the value and complexity of the claim, and the track decides how much procedure applies and how costs are handled. Nobody expects you to recite the thresholds, but you should know which track your matter is on, because it drives the timetable and the documents the court will want.
+Once a defended claim reaches case management, the court allocates it to one of four tracks under CPR Part 26: the **small claims track**, the **fast track**, the **intermediate track** and the **multi-track**. The choice depends mainly on the value and complexity of the claim, and the track determines how much procedure applies and how costs are handled. You do not need to know the thresholds by heart, but you should know which track your matter is on, because it determines the timetable and the documents the court will expect.
 
 ### Response times
 
-The rules set default times for the defendant to respond. Broadly, a defendant has 14 days after service of the particulars of claim to file an acknowledgment of service or a defence; if they acknowledge service, the time for filing a defence is generally 28 days after service of the particulars of claim (CPR Parts 10 and 15). Those periods can move by agreement within limits, by court order, or under rules for particular kinds of claim, and calculating every deadline is the fee earner's responsibility. They do show why a litigation diary is kept with something close to religious devotion.
+The rules set default times for the defendant to respond. Broadly, a defendant has 14 days after service of the particulars of claim to file an acknowledgment of service or a defence; if they acknowledge service, the time for filing a defence is generally 28 days after service of the particulars of claim (CPR Parts 10 and 15). Those periods can change by agreement within limits, by court order, or under rules for particular kinds of claim, and calculating every deadline is the fee earner's responsibility. They show why the litigation diary must be kept with great care. Litigation teams tend to check a date twice and trust neither check until the fee earner has confirmed it.
 
 {{exercise:litigation-stages-order}}
 
-## A litigation legal assistant's work, stage by stage
+## What does a litigation legal assistant do at each stage?
 
 | Stage | Typical support tasks |
 |---|---|
@@ -398,32 +397,32 @@ The rules set default times for the defendant to respond. Broadly, a defendant h
 | Issue and service | Preparing court forms for checking; arranging payment of court fees; filing through the court's systems; preparing documents for service and recording how and when service took place |
 | Response | Diarising response deadlines; monitoring for the other side's documents; alerting the fee earner immediately when anything arrives |
 | Allocation and directions | Preparing directions questionnaires for the fee earner; diarising every date in the court's order; circulating the timetable to the team, counsel and client |
-| Disclosure | Collecting, de-duplicating and organising documents; preparing draft lists of documents; managing review platforms; flagging documents that may be privileged for the fee earner to decide |
+| Disclosure | Collecting, de-duplicating and organising documents; preparing draft lists of documents; managing review platforms; identifying documents that may be privileged for the fee earner to decide |
 | Witness and expert evidence | Arranging meetings; formatting draft statements; managing exhibits; liaising with experts on instructions and deadlines |
 | Trial | Preparing trial bundles in the required format; liaising with counsel's clerks and the court; arranging logistics; attending to assist if required |
 | After trial | Drafting orders for approval; diarising payment and appeal dates; preparing enforcement paperwork for checking |
 
-Two skills run through every row of that table: precise document work and an unforgiving approach to the diary. Our guides to [building a well-organised case file](/insights/how-to-prepare-a-legal-case-file) and [keeping on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) go into both in detail.
+Two skills apply at every stage: precise document work and rigorous diary management. Our guides to [building a well-organised case file](/insights/how-to-prepare-a-legal-case-file) and [keeping on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) cover both in detail.
 
 > [!WARNING] Deadlines are not reminders
-> Missing a deadline in litigation can lead to sanctions, costs consequences or a claim being struck out. Record every deadline exactly as the fee earner gives it, confirm it, set reminders well in advance and tell the fee earner immediately if anything threatens it.
+> Missing a deadline in litigation can lead to sanctions, costs consequences or a claim being struck out. Record every deadline exactly as the fee earner gives it, confirm it, set reminders well in advance and tell the fee earner immediately if anything puts it at risk.
 
-## The boundaries of the role
+## What are the limits of the litigation support role?
 
 The **conduct of litigation** is one of the six reserved legal activities listed in section 12 of the Legal Services Act 2007. Only people who are authorised or exempt may carry it on, such as solicitors and appropriately authorised chartered legal executives.
 
-In 2026 the Court of Appeal clarified how that applies to unauthorised staff. In CILEX and others v Mazur and others [2026] EWCA Civ 369, it held that an unauthorised person may carry out tasks within the conduct of litigation **for and on behalf of** an authorised individual, who is the person carrying on the litigation and who keeps direction, control and responsibility for it, provided there is proper supervision. The SRA keeps an information page on [conducting litigation](https://www.sra.org.uk/home/hot-topics/conducting-litigation/).
+In 2026 the Court of Appeal clarified how that applies to unauthorised staff. In CILEX and others v Mazur and others [2026] EWCA Civ 369, it held that an unauthorised person may carry out tasks within the conduct of litigation **for and on behalf of** an authorised individual, who is the person carrying on the litigation and who keeps direction, control and responsibility for it, provided there is proper supervision. The SRA maintains an information page on [conducting litigation](https://www.sra.org.uk/home/hot-topics/conducting-litigation/).
 
-On the ground, that means:
+In practice, that means:
 
-- take your instructions from the authorised person responsible for the matter, and stay inside your firm's delegation and supervision policy;
-- never take a step in proceedings off your own bat;
-- do not advise clients or agree anything with the other side, however reasonable the request sounds;
+- take your instructions from the authorised person responsible for the matter, and work within your firm's delegation and supervision policy;
+- never take a step in proceedings on your own initiative;
+- do not advise clients or agree anything with the other side, however reasonable the request appears;
 - pass anything substantive (an offer, a request for more time, a question about the merits) to the fee earner at once.
 
-How delegation works from day to day is covered in our piece on [how solicitors and support teams divide the work](/insights/how-solicitors-and-legal-support-teams-work-together).
+How delegation works day to day is covered in our guide to [how solicitors and support teams divide the work](/insights/how-solicitors-and-legal-support-teams-work-together).
 
-## Tools of the trade
+## Which systems do litigation teams use?
 
 Most litigation teams work with:
 
@@ -435,15 +434,15 @@ Most litigation teams work with:
 
 For the systems that hold the matter information itself, see our overview of [practice management systems](/insights/legal-practice-management-systems).
 
-## Beyond civil claims
+## Other contentious work
 
-Depending on the firm, litigation teams also take on other contentious work: employment tribunal claims, insolvency proceedings, arbitration, judicial review, and specialist fields such as construction or intellectual property. Each comes with its own rulebook, but the core support skills of accuracy, organisation and deadline discipline travel well.
+Depending on the firm, litigation teams also handle other contentious work: employment tribunal claims, insolvency proceedings, arbitration, judicial review, and specialist fields such as construction or intellectual property. Each has its own rules, but the core support skills, particularly accuracy and deadline discipline, apply throughout.
 
 > [!NOTE] Compare with corporate work
-> Corporate legal support keeps a different rhythm: deals with negotiated timetables rather than court rules. Our [introduction to supporting corporate lawyers](/insights/introduction-to-corporate-legal-support) explains the contrast.
+> Corporate legal support follows a different pattern, with deals running to negotiated timetables rather than court rules. Our [introduction to supporting corporate lawyers](/insights/introduction-to-corporate-legal-support) explains the contrast.
 
 ## Learning more about litigation support
 
-Civil litigation and dispute resolution are covered in Module 11 of the [ALA Certified Legal Assistant curriculum](/curriculum), from pre-action conduct through to enforcement, with diary and deadline management in Module 9 and document preparation in Module 7.
+Civil litigation and dispute resolution are covered in Module 11 of the [ALA Certified Legal Assistant curriculum](/curriculum), including every stage of a claim from pre-action conduct to enforcement, with diary and deadline management in Module 9 and document preparation in Module 7.
 
 {{cta:certification}}

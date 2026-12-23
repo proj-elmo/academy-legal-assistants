@@ -24,7 +24,7 @@ async function verificationLink(page: Page, email: string): Promise<string> {
 test("the affiliate page shows programme terms and prices from settings", async ({ page }) => {
   await distinctIp(page);
   await page.goto("/affiliates");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText("Help develop the next generation of legal professionals");
+  await expect(page.getByRole("heading", { level: 1 })).toContainText("The ALA affiliate programme");
   await expect(page.locator("main, body").first()).toContainText("ALA affiliate programme", { ignoreCase: true });
 
   // Read the live settings through the page's own data (the calculator is configured from settings).
@@ -39,7 +39,7 @@ test("the affiliate page shows programme terms and prices from settings", async 
   await expect(page.getByTestId("af-keys")).toContainText(/\d+ days/);
   await expect(page.getByTestId("af-keys")).toContainText("Monthly");
   await expect(page.getByTestId("af-renewal")).toContainText(/renewal/i);
-  await expect(page.getByText("Illustrative — not a guarantee of earnings")).toBeVisible();
+  await expect(page.getByText("Illustration only. Not a forecast or a guarantee of earnings")).toBeVisible();
   await expect(page.getByRole("link", { name: "Become an ALA affiliate" }).first()).toHaveAttribute("href", "/affiliates/apply");
 
   // Calculator: more visitors means more commission; the figures follow the inputs.
@@ -60,7 +60,7 @@ test("the affiliate page shows programme terms and prices from settings", async 
   await expect(monthly).not.toHaveText(mid ?? "");
 
   await page.goto("/affiliates/terms");
-  await expect(page.getByTestId("draft-notice")).toContainText("Draft — subject to legal review");
+  await expect(page.getByTestId("draft-notice")).toContainText("Draft: subject to legal review");
   await page.goto("/affiliates/guidelines");
   await expect(page.getByTestId("claim-categories")).toContainText("Guaranteed employment");
 });

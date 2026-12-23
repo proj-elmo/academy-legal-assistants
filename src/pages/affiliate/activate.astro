@@ -37,33 +37,29 @@ if (status) code = (mine ?? (pid ? await getPartner(pid) : null))?.code ?? "";
       {status === "active" ? (
         <div class="form-card af-act-card" data-testid="affiliate-status" data-status="active">
           <img src="/brand/emblem.svg" alt="" width="56" height="56" />
-          <p class="eyebrow">ALA affiliate programme</p>
           <h1 class="af-form-h">Your affiliate account is active</h1>
-          <p>Thank you, {user.name.split(" ")[0]}. Your email address is confirmed and your account is ready. Your dashboard has your referral links, campaign tracking, marketing resources and commission.</p>
+          <p>Thank you, {user.name.split(" ")[0]}. Your email address is verified and your affiliate account is active. Your dashboard holds your referral links and codes, campaign reports, promotional resources and commission records.</p>
           {code && <p class="af-act-code">Your referral code <b>{code}</b></p>}
           <div class="btn-row mt-1"><a class="btn btn-lg" href="/affiliate"><span class="arrow">Go to your affiliate dashboard</span></a></div>
-          <p class="small muted mt-1">Before you promote the Academy, please read the <a href="/affiliates/guidelines">advertising and brand guidelines</a>. Every promotion must disclose the affiliate relationship.</p>
+          <p class="small muted mt-1">Read the <a href="/affiliates/guidelines">advertising and brand guidelines</a> before you promote the Academy. Every promotion must disclose the affiliate relationship.</p>
         </div>
       ) : status === "pending" ? (
         <div class="form-card af-act-card" data-testid="affiliate-status" data-status="pending">
           <img src="/brand/emblem.svg" alt="" width="56" height="56" />
-          <p class="eyebrow">ALA affiliate programme</p>
-          <h1 class="af-form-h">Your application is under review</h1>
-          <p>Thank you, {user.name.split(" ")[0]}. Your email address is confirmed. Your application is now with the Academy team for a short review, and we will email you as soon as a decision is made.</p>
-          <p>In the meantime you can read the <a href="/affiliates/terms">programme terms</a> and the <a href="/affiliates/guidelines">advertising and brand guidelines</a>, or <a href="/first-day">try the free lesson</a> you would be recommending.</p>
+          <h1 class="af-form-h">Your application is being reviewed</h1>
+          <p>Thank you, {user.name.split(" ")[0]}. Your email address is verified and your application is with the Academy for review. We will email you with the decision.</p>
+          <p>The <a href="/affiliates/terms">programme terms</a> and the <a href="/affiliates/guidelines">advertising and brand guidelines</a> are available now, and you can <a href="/first-day">try the free lesson</a> that referral links lead to.</p>
           <div class="btn-row mt-1"><a class="btn btn-outline" href="/affiliate">View your affiliate account</a></div>
         </div>
       ) : status ? (
         <div class="form-card af-act-card" data-testid="affiliate-status" data-status={status}>
-          <p class="eyebrow">ALA affiliate programme</p>
-          <h1 class="af-form-h">{status === "suspended" ? "Your affiliate account is suspended" : status === "unverified" ? "Please confirm your email address" : "Your affiliate account is not active"}</h1>
-          <p>{status === "unverified" ? "Open the most recent link we emailed you to confirm your address. Links expire after 48 hours; you can apply again to receive a new one." : "If you think this is a mistake, please contact us and quote the email address you applied with."}</p>
+          <h1 class="af-form-h">{status === "suspended" ? "Your affiliate account is suspended" : status === "unverified" ? "Verify your email address" : "Your affiliate account is not active"}</h1>
+          <p>{status === "unverified" ? "Open the most recent verification link we emailed you. Links expire after 48 hours. If yours has expired, apply again to receive a new one." : "If you believe this is an error, contact us and quote the email address you applied with."}</p>
           <div class="btn-row mt-1">{status === "unverified" ? <a class="btn" href="/affiliates/apply">Request a new link</a> : <a class="btn" href="/contact">Contact the Academy</a>}</div>
         </div>
       ) : (
         <div class="form-card af-act-card" data-testid="affiliate-status" data-status="error">
-          <p class="eyebrow">ALA affiliate programme</p>
-          <h1 class="af-form-h">We could not confirm this link</h1>
+          <h1 class="af-form-h">This verification link could not be used</h1>
           <div class="notice notice-bad" role="alert"><p>{error || "This verification link is not valid. Request a new one from the affiliate page."}</p></div>
           <p>Links work once and expire after 48 hours. Make sure you are signed in with the email address you applied with{user.email ? <> (you are signed in as <strong>{user.email}</strong>)</> : null}.</p>
           <div class="btn-row mt-1">

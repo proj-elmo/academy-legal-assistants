@@ -29,15 +29,15 @@ let headline = "Annual CPD keeps your certification active";
 let sub = access.message;
 if (st.certificate) {
   if (st.cpdState === "lapsed") {
-    tone = "lapsed"; stateLabel = "Lapsed — reinstate";
+    tone = "lapsed"; stateLabel = "Lapsed";
     headline = "Your certification is not currently active";
     sub = st.subscriptionActive
-      ? `Pass ${req} CPD units within any twelve-month period and your Active ALA Certified status is reinstated straight away. Units you first passed in the last twelve months count; each unit counts once.`
-      : "Renew your membership and pass the required CPD units to reinstate your Active ALA Certified status. Your earned qualification is not affected.";
+      ? `Pass ${req} CPD units within any twelve months and your Active ALA Certified status is reinstated immediately. Units you first passed in the last twelve months count, and each unit counts once.`
+      : "Renew your membership and pass the required CPD units to reinstate Active ALA Certified status. Your earned certification is not affected.";
   } else if (st.cpdState === "renewal-pending") {
     tone = "met"; stateLabel = "Renewing";
-    headline = "Requirement met — renewing your certification";
-    sub = "Your period has ended with the requirement met. Your next twelve-month period starts automatically.";
+    headline = "Your certification is being renewed";
+    sub = "Your certification year has ended with the requirement met. The next certification year starts automatically.";
   } else if (!st.subscriptionActive) {
     tone = "lapsed"; stateLabel = "Membership needed";
     headline = "Active status needs an active membership";
@@ -45,11 +45,11 @@ if (st.certificate) {
   } else if (st.requirementMet) {
     tone = "met"; stateLabel = "Requirement met";
     headline = `Active ALA Certified · requirement met`;
-    sub = `You have passed the ${req} units needed this period. Your certification renews automatically on ${fmtDate(st.periodEnd)} while your membership is active. Further units are welcome and recorded in your CPD log.`;
+    sub = `You have passed the ${req} units required this certification year. Your certification renews automatically on ${fmtDate(st.periodEnd)} while your membership is active. Any further units you pass are added to your CPD record.`;
   } else {
     tone = left !== null && left <= 30 ? "due" : "active"; stateLabel = `Due by ${fmtShort(st.periodEnd)}`;
-    headline = `Active ALA Certified · ${req - done} ${req - done === 1 ? "unit" : "units"} to go`;
-    sub = `Pass ${req} different CPD units before ${fmtDate(st.periodEnd)} to renew your certification for another year.`;
+    headline = `Active ALA Certified · ${req - done} ${req - done === 1 ? "unit" : "units"} remaining`;
+    sub = `Pass ${req} different CPD units before ${fmtDate(st.periodEnd)} to renew your certification for a further certification year.`;
   }
 }
 const R = 62, C = 2 * Math.PI * R;
@@ -62,25 +62,24 @@ const why = (comps: string[]) => {
   const w = d.weakest.find((m) => comps.includes(m.id));
   return w ? `Builds on ${w.label.toLowerCase()}` : "";
 };
-const reasonLabel: Record<string, string> = { certified: "First period from certification", renewed: "Renewed through annual CPD", reinstated: "Reinstated" };
-const outcomeLabel: Record<string, string> = { current: "Current period", renewed: "Requirement met · renewed", lapsed: "Lapsed" };
+const reasonLabel: Record<string, string> = { certified: "First certification year", renewed: "Renewed through annual CPD", reinstated: "Reinstated" };
+const outcomeLabel: Record<string, string> = { current: "Current year", renewed: "Requirement met · renewed", lapsed: "Lapsed" };
 const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 0 1 8 0v2" fill="none" stroke="currentColor" stroke-width="1.6"/><rect x="2.5" y="7" width="11" height="8" rx="1.5" fill="currentColor"/></svg>`;
 ---
 <App title="Annual CPD">
   <header class="en-head">
     <div>
-      <p class="eyebrow">Continuing Professional Development</p>
       <h1>Your annual CPD</h1>
-      <p>Each certification period you pass {req} different Academy CPD units to keep your Active ALA Certified status. Every unit is a focused, practical update with an automatically marked assessment.</p>
+      <p>Members must pass {req} different Academy CPD units in each certification year to keep Active ALA Certified status. Each unit is a short practical update followed by an assessed quiz, marked on submission.</p>
     </div>
     <div class="btn-row">
-      <a class="btn btn-outline btn-sm" href="/cpd/record">CPD record</a>
+      <a class="btn btn-outline btn-sm" href="/cpd/record">View your CPD record</a>
     </div>
   </header>
 
   <section class="en-card en-card-dark en-section" aria-labelledby="cpd-status-h" data-cpd-status={st.cpdState} data-cpd-done={String(st.cpdCompletedThisPeriod)}>
     <div class="cpd-hero">
-      <svg class={`cpd-ring ${st.requirementMet ? "is-met" : ""}`} viewBox="0 0 148 148" role="img" aria-label={st.certificate ? `${done} of ${req} CPD units passed this period` : "CPD not yet started"}>
+      <svg class={`cpd-ring ${st.requirementMet ? "is-met" : ""}`} viewBox="0 0 148 148" role="img" aria-label={st.certificate ? `${done} of ${req} CPD units passed this certification year` : "CPD not yet started"}>
         <defs><linearGradient id="cpd-gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b5933f" /><stop offset="1" stop-color="#e2c77f" /></linearGradient></defs>
         <circle class="track" cx="74" cy="74" r={R} />
         <circle class="val" cx="74" cy="74" r={R} stroke-dasharray={C} stroke-dashoffset={C * (1 - ringPct)} data-ring />
@@ -97,7 +96,7 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
         <p class="muted">{sub}</p>
         {st.certificate && <ol class="cpd-steps" style={`--n:${req}`} aria-hidden="true">{Array.from({ length: req }, (_, i) => <li class={i < done ? "is-done" : ""}></li>)}</ol>}
         <div class="btn-row">
-          {access.ok && d.recommended[0] && !st.requirementMet && <a class="btn btn-gold btn-sm" href={`/cpd/${d.recommended[0].id}`}>Start next unit <span class="arrow"></span></a>}
+          {access.ok && d.recommended[0] && !st.requirementMet && <a class="btn btn-gold btn-sm" href={`/cpd/${d.recommended[0].id}`}>Start the next unit <span class="arrow"></span></a>}
           {!access.ok && access.cta && <a class="btn btn-gold btn-sm" href={access.cta[0]}>{access.cta[1]} <span class="arrow"></span></a>}
           {st.certificate && !st.subscriptionActive && access.reason !== "no-membership" && <a class="btn btn-outline btn-sm" href="/membership/manage">Manage membership</a>}
         </div>
@@ -105,8 +104,8 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
       <dl class="cpd-facts cpd-hero-side">
         <div><dt>Certification</dt><dd>{st.certificate ? `Earned ${fmtShort(st.certificate.issued_at)}` : "Not yet"}</dd></div>
         <div><dt>Active status</dt><dd>{st.activeVerified ? "Active ALA Certified" : st.certificate ? "Not currently active" : "—"}</dd></div>
-        <div><dt>Current period</dt><dd>{st.periodStart ? `${fmtShort(st.periodStart)} – ${fmtShort(st.periodEnd)}` : "—"}</dd></div>
-        <div><dt>{st.cpdState === "lapsed" ? "Period ended" : "Renewal date"}</dt><dd>{st.periodEnd ? <>{fmtDate(st.periodEnd)}{left !== null && left > 0 && <span class="muted"> · {left} {left === 1 ? "day" : "days"}</span>}</> : "—"}</dd></div>
+        <div><dt>Certification year</dt><dd>{st.periodStart ? `${fmtShort(st.periodStart)} – ${fmtShort(st.periodEnd)}` : "—"}</dd></div>
+        <div><dt>{st.cpdState === "lapsed" ? "Year ended" : "Renewal date"}</dt><dd>{st.periodEnd ? <>{fmtDate(st.periodEnd)}{left !== null && left > 0 && <span class="muted"> · {left} {left === 1 ? "day" : "days"}</span>}</> : "—"}</dd></div>
         <div><dt>Membership</dt><dd>{st.subscriptionActive ? (st.subscription?.plan === "included" ? `Included until ${fmtShort(st.subscription.current_period_end)}` : "Active") : "Not active"}</dd></div>
       </dl>
     </div>
@@ -116,7 +115,7 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
 
   {access.ok && d.recommended.length > 0 && (
     <section class="en-section cpd-rec" aria-labelledby="rec-h">
-      <div class="en-card-head"><h2 class="h3" id="rec-h" style="margin:0">Recommended next</h2><span class="small muted">Chosen from your weakest competencies and categories you have not covered this period</span></div>
+      <div class="en-card-head"><h2 class="h3" id="rec-h" style="margin:0">Recommended units</h2><span class="small muted">Chosen from your weakest competencies and the categories you have not covered this certification year</span></div>
       <ul class="cpd-units">
         {d.recommended.map((x) => (
           <li><a class="cpd-unit" href={`/cpd/${x.id}`}>
@@ -130,13 +129,13 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
   )}
 
   <section class="en-section" aria-labelledby="lib-h" data-cpd-library>
-    <div class="en-card-head"><h2 class="h3" id="lib-h" style="margin:0">CPD library</h2><span class="small muted">{d.units.length} units available · {d.distinctPassed} passed</span></div>
+    <div class="en-card-head"><h2 class="h3" id="lib-h" style="margin:0">All CPD units</h2><span class="small muted">{d.units.length} units available · {d.distinctPassed} passed</span></div>
     <div class="cpd-filter" role="search">
       <div class="field"><label for="cpd-q">Search units</label><input id="cpd-q" type="search" placeholder="e.g. anti-money laundering, attendance notes" autocomplete="off" data-cpd-q /></div>
       <div class="field narrow"><label for="cpd-show">Show</label>
         <select id="cpd-show" data-cpd-show>
           <option value="all">All units</option>
-          <option value="todo">Not passed this period</option>
+          <option value="todo">Not passed this year</option>
           <option value="done">Passed</option>
         </select>
       </div>
@@ -161,13 +160,13 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
             const search = `${x.title} ${x.summary} ${x.competencies.map(competencyLabel).join(" ")} ${c.label}`.toLowerCase();
             return (
               <li data-unit={x.id} data-cat={c.id} data-search={search} data-state={thisPeriod ? "done" : passed ? "earlier" : "todo"}>
-                <a class={`cpd-unit ${thisPeriod ? "is-done" : ""} ${access.ok ? "" : "is-locked"}`} href={`/cpd/${x.id}`} aria-label={`${x.title}${thisPeriod ? " (passed this period)" : passed ? " (already counted in an earlier period; does not count again)" : ""}${access.ok ? "" : " (locked)"}`}>
+                <a class={`cpd-unit ${thisPeriod ? "is-done" : ""} ${access.ok ? "" : "is-locked"}`} href={`/cpd/${x.id}`} aria-label={`${x.title}${thisPeriod ? " (passed this certification year)" : passed ? " (counted in an earlier certification year, so it does not count again)" : ""}${access.ok ? "" : " (locked)"}`}>
                   <span class="cpd-unit-top"><span>{x.estimatedMinutes} min · {x.questionCount >= d.settings.questionCount ? `${d.settings.questionCount}-question assessment` : "assessment"}</span>{!access.ok && <span class="cpd-lock"><Fragment set:html={lock} />Locked</span>}</span>
                   <span><h4>{x.title}</h4><p>{x.summary}</p></span>
                   <span class="cpd-unit-foot">
                     <span>{x.competencies.slice(0, 2).map(competencyLabel).join(" · ")}</span>
                     {thisPeriod ? <span class="tag tag-ok">Passed {Math.round((p?.best ?? 0) * 100)}%</span>
-                      : passed ? <span class="tag tag-outline" title="Each unit counts once. New units are published each year.">Counted in an earlier period</span>
+                      : passed ? <span class="tag tag-outline" title="Each unit counts once. New units are published each year.">Counted in an earlier year</span>
                       : p?.attempts ? <span class="tag tag-muted">Attempted</span> : null}
                   </span>
                 </a>
@@ -177,13 +176,13 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
         </ul>
       </section>
     ))}
-    {d.units.length === 0 && <p class="cpd-empty">The CPD library is being prepared. Units will appear here as they are published.</p>}
+    {d.units.length === 0 && <p class="cpd-empty">No CPD units have been published yet.</p>}
     <p class="cpd-empty" hidden data-cpd-none>No units match your search.</p>
   </section>
 
   <div class="en-grid en-g-2 en-section">
     <section class="en-card" aria-labelledby="done-h">
-      <div class="en-card-head"><h2 class="h3" id="done-h" style="margin:0">Completed units</h2><a href="/cpd/record">Full record</a></div>
+      <div class="en-card-head"><h2 class="h3" id="done-h" style="margin:0">Units passed</h2><a href="/cpd/record">Full record</a></div>
       {d.completions.length ? (
         <div class="table-wrap">
           <table class="table">
@@ -204,17 +203,17 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
     </section>
 
     <section class="en-card" aria-labelledby="hist-h">
-      <div class="en-card-head"><h2 class="h3" id="hist-h" style="margin:0">Certification periods</h2></div>
+      <div class="en-card-head"><h2 class="h3" id="hist-h" style="margin:0">Certification years</h2></div>
       {d.periods.length ? (
         <ol class="cpd-timeline">
           {d.periods.map((p) => (
             <li class={`is-${p.outcome ?? "current"}`}>
               <span class="t">{fmtDate(p.starts_at)} – {fmtDate(p.ends_at)}</span><br />
-              <span class="s">{reasonLabel[p.reason ?? ""] ?? "Certification period"} · {p.outcome === "current" ? `${st.periodStart === p.starts_at ? st.cpdCompletedThisPeriod : p.cpd_completed} of ${req} units` : `${outcomeLabel[p.outcome ?? ""] ?? ""}${p.outcome !== "current" ? ` (${p.cpd_completed} units)` : ""}`}</span>
+              <span class="s">{reasonLabel[p.reason ?? ""] ?? "Certification year"} · {p.outcome === "current" ? `${st.periodStart === p.starts_at ? st.cpdCompletedThisPeriod : p.cpd_completed} of ${req} units` : `${outcomeLabel[p.outcome ?? ""] ?? ""}${p.outcome !== "current" ? ` (${p.cpd_completed} units)` : ""}`}</span>
             </li>
           ))}
         </ol>
-      ) : <p class="muted">Your first twelve-month certification period starts on the day you certify.</p>}
+      ) : <p class="muted">Your first certification year starts on the day you certify.</p>}
     </section>
   </div>
 
@@ -233,7 +232,7 @@ const lock = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 7V5a4 4 0 
     </ul>
   </section>
 
-  <p class="cpd-note en-section">The Academy's CPD programme is an internal professional development standard that supports the ALA certification. It is not accredited by, and does not count towards the CPD scheme of, any regulator or other professional body. Units are written for legal assistants who support solicitors; they are not legal advice.</p>
+  <p class="cpd-note en-section">The Academy's CPD programme is an internal professional development standard that supports the ALA certification. It is not accredited by, and does not count towards the CPD scheme of, any regulator or other professional body. Units are written for legal assistants who support solicitors and do not constitute legal advice.</p>
 </App>
 
 <script>

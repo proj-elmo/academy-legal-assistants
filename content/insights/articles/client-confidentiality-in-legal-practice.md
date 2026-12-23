@@ -1,8 +1,8 @@
 ---
 {
   "slug": "client-confidentiality-in-legal-practice",
-  "title": "Client confidentiality in a law firm: the rule support staff break without noticing",
-  "dek": "Client confidentiality in a law firm covers far more than most new starters assume. What the duty includes, how it differs from privilege and data protection, and the ordinary Thursday-afternoon moments when legal support staff let things slip.",
+  "title": "What does client confidentiality in a law firm mean for support staff?",
+  "dek": "Client confidentiality in a law firm covers more than most new starters assume. What the duty includes, how it differs from privilege and data protection, and the everyday situations in which legal support staff disclose information by mistake.",
   "format": "interactive",
   "category": "professional-development",
   "tags": [
@@ -57,13 +57,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "The duty covers everything about a client's affairs, starting with the fact that they are a client at all, and it outlives the matter.",
-    "Disclosure needs the client's consent or a legal basis, and deciding which applies is the solicitor's call, never yours.",
-    "Confidentiality, legal professional privilege and data protection overlap, but each protects information in its own way.",
-    "Support staff rarely leak on purpose. The usual culprits are autocomplete, chatty relatives on the phone, the train home and social media.",
-    "If you think something has gone astray, report it straight away so the firm can assess and contain it."
+    "Never confirm to a caller, even a relative, that someone is a client. Take a message and pass it to the fee earner.",
+    "Before sending any email, check the recipient, the attachment and everything further down the thread.",
+    "Refer every request to disclose information to the solicitor running the matter, who decides whether consent or a legal basis applies.",
+    "Report a suspected breach to your supervisor at once, even if you think it is minor, because the firm may have 72 hours to notify the ICO."
   ],
-  "seoTitle": "Client confidentiality in a law firm: a guide for staff",
+  "seoTitle": "What does client confidentiality in a law firm cover?",
   "seoDescription": "Client confidentiality in a law firm, explained for legal support staff in England and Wales: what the duty covers, privilege and GDPR, and everyday slips.",
   "sources": [
     {
@@ -94,7 +93,7 @@
   "exercises": [
     {
       "id": "ccl-spot-disclosure",
-      "title": "Spot the confidentiality slips",
+      "title": "Which lines describe a confidentiality breach?",
       "spec": {
         "kind": "doc-review",
         "prompt": "Here is a legal assistant's account of an ordinary afternoon. Select every line that describes a breach or a serious confidentiality risk.",
@@ -136,17 +135,17 @@
         "notes": {
           "l1": "A son is a third party. Without the client's authority you confirm nothing, and that includes the existence of an appointment.",
           "l3": "Matters stay out of public places. Plenty of details besides a surname will identify a client to the person in the next seat.",
-          "l5": "Desk photos give away client names and matters with depressing regularity. Check the background, or simply do not post the workplace.",
+          "l5": "Desk photos regularly reveal client names and matters. Check the background, or do not post photos of the workplace.",
           "l2": "Good practice.",
           "l4": "Good practice.",
-          "l6": "Good practice: the misdirected email is one of the most common breaches there is."
+          "l6": "Good practice: the misdirected email is one of the most common breaches."
         },
-        "explanation": "Most breaches are accidental and entirely ordinary. The defence is habit: verify callers, keep work talk in the office, check recipients and think twice before posting anything."
+        "explanation": "Most breaches are accidental and happen during ordinary work. The protection is habit: verify callers, keep work conversations in the office, check recipients and think before posting anything."
       }
     },
     {
       "id": "ccl-caller-response",
-      "title": "The very plausible caller",
+      "title": "How should you answer a caller who knows the client's details?",
       "spec": {
         "kind": "choice",
         "prompt": "A caller says she is from a client's bank and needs to confirm the completion date for a mortgage. She has the client's name and address exactly right. What do you do?",
@@ -171,9 +170,9 @@
         "answer": "b",
         "feedback": {
           "a": "Knowing a client's details proves neither who she is nor that she is entitled to anything. Impersonation is a well-known fraud technique.",
-          "b": "Correct. Polite, non-committal, passed to the fee earner, and any reply goes through verified channels.",
+          "b": "Correct. The response is polite and non-committal, the message goes to the fee earner, and any reply goes through verified channels.",
           "c": "The instinct to say nothing is right, but the call deserves courtesy and a message passed on. It may be perfectly genuine.",
-          "d": "Sending documents to someone you have not verified is a serious breach risk and a gift to fraudsters."
+          "d": "Sending documents to someone you have not verified is a serious breach risk and exactly what fraudsters hope for."
         },
         "explanation": "Knowing things about a client is not the same as having authority. Third-party requests go to the fee earner, who can verify the caller and decide what may be shared."
       }
@@ -283,40 +282,40 @@
   ]
 }
 ---
-## Client confidentiality in a law firm starts before you open a file
+## Client confidentiality in a law firm starts with the fact of the retainer
 
-Picture the reception desk on a Monday morning. Someone rings to ask whether Mrs Hughes is "one of yours". The honest-sounding answer is the wrong one. Client confidentiality in a law firm begins with the fact that a person is a client at all, and every legal support professional is tested on it daily, usually by somebody perfectly pleasant.
+Client confidentiality in a law firm begins with the fact that a person is a client at all. If someone rings reception to ask whether Mrs Hughes is "one of yours", the correct answer is that you cannot discuss who the firm acts for. Every legal support professional faces requests like this regularly, usually from callers who sound entirely reasonable.
 
-Clients hand over their money worries, their health, their families, their businesses and their fights, on the footing that none of it travels. A firm that leaks cannot trade for long.
+Clients give a firm information about their finances, health, families, businesses and disputes on the understanding that it will go no further. A firm that cannot keep that information confidential will not keep its clients.
 
-What follows is the working version of the duty for support staff in England and Wales. For the full regulatory picture, see our wider guide to [the professional standards that apply to legal administration](/insights/professional-standards-in-legal-administration).
+This guide sets out how the duty works in practice for support staff in England and Wales. For the full regulatory picture, see our wider guide to [the professional standards that apply to legal administration](/insights/professional-standards-in-legal-administration).
 
-## What the duty of confidentiality actually covers
+## What does the duty of confidentiality cover?
 
-The SRA's codes require solicitors and firms to keep the affairs of current and former clients confidential unless disclosure is required or permitted by law, or the client consents. The SRA's guidance is clear that this bites on firms as a whole, which means it bites on everyone in the building, support staff included.
+The SRA's codes require solicitors and firms to keep the affairs of current and former clients confidential unless disclosure is required or permitted by law, or the client consents. The SRA's guidance makes clear that this applies to firms as a whole, which means it applies to everyone who works in them, support staff included.
 
-"The affairs of clients" is a generous phrase. In practice it takes in:
+"The affairs of clients" is a wide phrase. In practice it includes:
 
-- **the fact that someone is a client** in the first place;
+- **the fact that someone is a client**;
 - what kind of matter they have;
-- what they have told the firm and the documents they have handed over;
-- dates, appointments and how things are progressing;
-- money, and personal details about them and anyone else involved.
+- what they have told the firm and the documents they have provided;
+- dates, appointments and the progress of the matter;
+- financial information, and personal details about them and anyone else involved.
 
-None of this expires when the file closes. The client whose conveyance completed five years ago is owed exactly the same discretion today.
+The duty continues after the file closes. A client whose conveyance completed five years ago is owed the same discretion today.
 
 > [!KEY] Assume everything is confidential
-> The working rule that keeps support staff out of trouble: treat everything about a client, including whether they are one, as confidential unless the responsible solicitor tells you otherwise.
+> The working rule for support staff: treat everything about a client, including whether they are one, as confidential unless the responsible solicitor tells you otherwise.
 
-## When disclosure is allowed, and whose call it is
+## When disclosure is allowed, and who decides
 
-Information can go out where the client consents or where the law requires or permits it. Think of the client asking you to send papers to their accountant, or a court order, or certain statutory reporting duties.
+Information can be disclosed where the client consents or where the law requires or permits it. Examples include a client asking you to send papers to their accountant, a court order, and certain statutory reporting duties.
 
-Deciding whether one of those exceptions applies belongs to the solicitor running the matter. Your part is smaller and more important than it sounds: spot the request, say nothing yourself, and pass it up quickly.
+Deciding whether one of those exceptions applies is for the solicitor running the matter. Your role is to recognise the request, say nothing yourself, and pass it on promptly.
 
 ## Confidentiality, privilege and data protection compared
 
-Three ideas sit on top of each other here, and new starters mix them up with great regularity.
+These three concepts overlap, and new starters often confuse them.
 
 | | Duty of confidentiality | Legal professional privilege | Data protection |
 | --- | --- | --- | --- |
@@ -325,69 +324,69 @@ Three ideas sit on top of each other here, and new starters mix them up with gre
 | Who it is about | Clients, current and former | The client, whose privilege it is | Anyone whose personal data is processed: clients, opponents, witnesses, staff |
 | Key point for support staff | Never disclose without authority | Do not do anything that might waive it, such as forwarding privileged advice to third parties | Handle personal data securely and only for proper purposes |
 
-The practical upshot is unwelcome. One careless email can breach confidentiality, put privilege at risk and count as a personal data breach in a single click.
+In practice, one careless email can breach confidentiality, put privilege at risk and amount to a personal data breach at the same time.
 
-## Breach of client confidentiality: how it usually happens
+## How does a breach of client confidentiality usually happen?
 
-Hardly anybody leaks on purpose. The damage is done on busy, unremarkable days by people who were trying to be helpful.
+Deliberate leaks are rare. Most breaches happen on busy, ordinary days, often when someone is trying to be helpful.
 
 ```process
-Misdirected email | Autocomplete offers the wrong Sarah, or the right email goes out with the wrong attachment.
-Callers who are not the client | Relatives, friends, employers, journalists and impersonators who know just enough to sound convincing.
-Conversations in public | Work talk on trains, in cafés and in lifts, where the details identify a client even without a name.
-Screens and paper | Unlocked screens, papers forgotten on the printer, files taken home and left on the kitchen table.
-Social media | Photos of desks and monitors, or a coy post about "a fascinating case today".
-Over-sharing with colleagues | Chatting about matters with people who have no need to know, or who sit on the other side of an information barrier.
+Misdirected email | Autocomplete selects the wrong recipient, or the right email goes out with the wrong attachment.
+Callers who are not the client | Relatives, friends, employers, journalists and impersonators who know enough to sound convincing.
+Conversations in public | Work conversations on trains, in cafés and in lifts, where the details identify a client even without a name.
+Screens and paper | Screens left open, papers left on the printer, files taken home and left on the kitchen table.
+Social media | Photos of desks and monitors, or a post hinting at "a fascinating case today".
+Over-sharing with colleagues | Discussing matters with people who have no need to know, or who sit on the other side of an information barrier.
 ```
 
 ### Telephone callers
 
-The phone is where most people get caught. A husband, mother or grown-up son is a third party, and without the client's authority you confirm nothing, including that the person is a client. Be warm about it: "I'm sorry, I can't discuss anyone's affairs, but if you leave your details I'll make sure the message is passed on." Then pass it to the fee earner. A caller who knows the client's date of birth has done some homework, nothing more. Impersonation is a known fraud technique.
+Telephone calls cause the most difficulty. A husband, mother or adult son is a third party, and without the client's authority you confirm nothing, including whether the person is a client. Decline courteously: "I'm sorry, I can't discuss anyone's affairs, but if you leave your details I'll make sure the message is passed on." Then pass it to the fee earner. A caller who knows the client's date of birth has done some research, and that is all it shows. The most persuasive callers are often the most polite, which is one reason experienced receptionists are courteous to everyone and confirm nothing to anyone. Impersonation is a known fraud technique.
 
 ### Email
 
-Before you press send, check three things: who it is going to, what is attached and what is lurking further down the thread. Autocomplete, reply-all and forwarding a forty-message chain with someone else's settlement figures at the bottom are the classic traps. Our guide to [writing professional legal correspondence](/insights/legal-correspondence-and-professional-communication) has a fuller set of pre-send checks.
+Before you send, check who the email is going to, what is attached and what appears further down the thread. Autocomplete, reply-all and forwarding a long chain with another client's settlement figures at the bottom are the common errors. Autocomplete in particular sends a surprising number of emails to the wrong person. Our guide to [writing professional legal correspondence](/insights/legal-correspondence-and-professional-communication) has a fuller set of checks before sending.
 
 {{exercise:ccl-spot-disclosure}}
 
-## Habits that keep you out of the incident log
+## Habits that prevent breaches
 
-- **Verify before you disclose:** who is asking, and has the solicitor said yes?
-- **Need to know:** inside the firm, share only with people who need it for their work.
-- **Clear desk, locked screen:** every time you get up, even for the kettle.
-- **Work talk stays at work.** The lift has ears.
-- **Pause before sending:** recipient, attachment, thread.
-- **Think before you post:** no workspace photos, no hints about matters.
+- **Verify before you disclose.** Confirm who is asking, and whether the solicitor has agreed.
+- **Need to know.** Inside the firm, share information only with people who need it for their work.
+- **Clear desk, locked screen.** Lock the screen every time you leave the desk.
+- **Keep work conversations at work.** Lifts and trains are public places.
+- **Check before sending.** Recipient, attachment, thread.
+- **Think before you post.** No workspace photos and no hints about matters.
 
-None of this changes when you leave the office. If you work from home or elsewhere, read up on [keeping client information confidential when working remotely](/insights/managing-confidential-information-remotely), and our piece on [the cyber threats aimed at law firm staff](/insights/cybersecurity-for-legal-support-professionals) covers the phishing and payment fraud that targets people in your seat.
+The same habits apply outside the office. If you work from home or elsewhere, read our guide to [keeping client information confidential when working remotely](/insights/managing-confidential-information-remotely). Our guide to [the cyber threats aimed at law firm staff](/insights/cybersecurity-for-legal-support-professionals) covers the phishing and payment fraud that targets support staff.
 
 {{exercise:ccl-caller-response}}
 
-## If you think information has got out
+## What to do if you think information has been disclosed
 
-Tell your supervisor, or whoever your firm's procedure names, straight away, even if you suspect it is nothing. The firm may need to contain the disclosure, work out whether it is a personal data breach, and decide whether the client, the ICO or the SRA must be told. The ICO's guidance says notifiable personal data breaches must be reported without undue delay and, where feasible, within 72 hours of the organisation becoming aware, which is why the internal report cannot wait until after lunch.
+Tell your supervisor, or whoever your firm's procedure names, immediately, even if you think it may be nothing. The firm may need to contain the disclosure, assess whether it is a personal data breach, and decide whether the client, the ICO or the SRA must be told. The ICO's guidance says notifiable personal data breaches must be reported without undue delay and, where feasible, within 72 hours of the organisation becoming aware, which is why the internal report cannot wait.
 
-Do not sit on it and do not try to fix it quietly. Owning up promptly is what professionals do, and a cover-up is treated far more seriously than the original slip. Our guide to [building sound professional judgement](/insights/developing-professional-judgement) talks through how to handle moments like this without panicking.
+Do not keep it to yourself or try to resolve it quietly. A prompt report is the professional response, and concealment is treated far more seriously than the original mistake. Our guide to [building sound professional judgement](/insights/developing-professional-judgement) explains how to handle situations like this calmly.
 
 ## Confidentiality inside the firm
 
-The duty does not stop at the front door. Colleagues should see client information only where their work needs it. Some firms run information barriers, often called ethical walls, to keep teams apart where the firm acts for clients whose interests might conflict, or where a team holds especially sensitive material. If you are told a wall is up, treat it as solid: no chat about the matter, no browsing its files, nothing passed across. And if you stumble on something you should not have seen, tell your supervisor.
+The duty also applies within the firm. Colleagues should see client information only where their work requires it. Some firms operate information barriers, often called ethical walls, to separate teams where the firm acts for clients whose interests might conflict, or where a team holds particularly sensitive material. If you are told a barrier is in place, observe it fully: do not discuss the matter, open its files or pass anything across. If you come across information you should not have seen, tell your supervisor.
 
 ## Frequently asked questions
 
 ```qa
 Q: Can I tell my family which clients my firm acts for?
-A: You can tell people where you work. You cannot tell them who the firm's clients are or anything about their matters. Famous clients are owed confidentiality too, perhaps more than most.
+A: You can tell people where you work. You cannot tell them who the firm's clients are or anything about their matters. Well-known clients are owed the same confidentiality as anyone else.
 Q: What if a client says it is fine to talk to their relative?
-A: Tell the solicitor. The firm needs to confirm the client's instructions about who may be told what, and note them on the file. Until that happens, say nothing.
+A: Tell the solicitor. The firm needs to confirm the client's instructions about who may be told what, and record them on the file. Until then, say nothing.
 Q: Does confidentiality apply to information that is already public?
-A: Tread carefully. Even where some of it is public, confirming it, adding to it or linking it to the firm can still be a breach. Leave that judgement to the solicitor.
+A: Be careful. Even where some information is public, confirming it, adding to it or connecting it to the firm can still be a breach. That judgement is for the solicitor.
 Q: Is every personal data breach reported to the ICO?
-A: No. The firm assesses whether the breach is likely to result in a risk to people's rights and freedoms, and if so it must be reported. That assessment can only happen if every suspected breach is reported internally at once.
+A: No. The firm assesses whether the breach is likely to result in a risk to people's rights and freedoms, and if so it must be reported. That assessment depends on every suspected breach being reported internally straight away.
 ```
 
-## Practise before it is real
+## Practise before it happens
 
-Saying no politely is easier once you have rehearsed it. The Academy's [free first-day lesson](/first-day) includes a branching phone call where you decide what can and cannot be said, and confidentiality runs right through the professional conduct module of the [ALA Certified Legal Assistant qualification](/qualification).
+Declining a request politely is easier once you have practised it. The Academy's [free first-day lesson](/first-day) includes a branching phone call in which you decide what can and cannot be said, and confidentiality runs through the professional conduct module of the [ALA Certified Legal Assistant qualification](/qualification).
 
 This article is professional education, not legal advice. It describes England and Wales.

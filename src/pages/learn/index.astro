@@ -23,11 +23,11 @@ const modState = (m: PM) =>
   m.completedLessons === m.lessons.length && m.lessons.length > 0 ? "done"
   : m.lessons.some((l) => l.state === "current") ? "active"
   : m.unlocked ? "open" : "locked";
-const stateLabel: Record<string, string> = { done: "Completed", active: "In progress", open: "Unlocked", locked: "Locked" };
+const stateLabel: Record<string, string> = { done: "Module complete", active: "In progress", open: "Available", locked: "Locked" };
 const assessLabel = (m: PM) =>
   m.assessment.passed ? { t: `Assessment passed${m.assessment.best !== null ? ` · ${Math.round(m.assessment.best * 100)}%` : ""}`, c: "tag-ok" }
-  : m.assessment.unlocked ? { t: m.assessment.attempts ? `Assessment · best ${Math.round((m.assessment.best ?? 0) * 100)}%` : "Assessment ready", c: "tag-gold" }
-  : { t: "Assessment after all lessons", c: "tag-muted" };
+  : m.assessment.unlocked ? { t: m.assessment.attempts ? `Assessment · best ${Math.round((m.assessment.best ?? 0) * 100)}%` : "Assessment open", c: "tag-gold" }
+  : { t: "Assessment opens after all lessons", c: "tag-muted" };
 const previews = (m: PM) => m.lessons.filter((l) => l.preview);
 const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
 ---
@@ -37,7 +37,7 @@ const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
       <div>
         <span class="eyebrow">{COURSE.designation}</span>
         <h1>Your learning pathway</h1>
-        <p class="lede">{COURSE.stages.length} stages and {path.modules.length} modules, from the foundations of legal practice to integrated, exam-ready professional work.</p>
+        <p class="lede">The ALA certification programme has {COURSE.stages.length} stages and {path.modules.length} modules. Certification requires a pass in every graded module assessment, every certification simulation and the final examination.</p>
       </div>
       <div class="path-stats">
         <div class="stat"><div class="v">{path.completed}<small> / {path.totalLessons}</small></div><div class="l">Lessons completed</div></div>
@@ -55,7 +55,7 @@ const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
       <section class="path-enrol" aria-labelledby="enrol-h">
         <div>
           <h2 id="enrol-h">Start with the free preview lessons</h2>
-          <p>The first lesson of most modules is open to you now. Enrol to unlock the full pathway, graded module assessments, law-firm simulations and the final certification examination.</p>
+          <p>The first lesson of most modules is open to you now. Enrolment gives access to every lesson, the graded module assessments, the simulated law firm assignments and the final certification examination.</p>
         </div>
         <a class="btn btn-gold" href="/checkout/enrol">Enrol in the programme <span class="arrow"></span></a>
       </section>
@@ -64,17 +64,17 @@ const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
     {enrolled && path.current && (
       <a class="path-continue" href={lessonUrl(path.current.module.id, path.current.id)} style="text-decoration:none;color:inherit">
         <div>
-          <div class="k">Continue · Module {path.current.module.number}</div>
+          <div class="k">Your next lesson · Module {path.current.module.number}</div>
           <div class="t">{path.current.title}</div>
           <div class="small muted">About {path.current.minutes} minutes</div>
         </div>
-        <span class="btn">Resume <span class="arrow"></span></span>
+        <span class="btn">Continue studying <span class="arrow"></span></span>
       </a>
     )}
 
     <div class="path-note">
       <span class="path-note-k" aria-hidden="true">§</span>
-      <p><strong>How the pathway unlocks.</strong> {foundationNames.join(", ")} form the <em>Foundations</em> and are taken in order. Completing every Foundations lesson unlocks all remaining modules, which you can study in the order that suits your work. Within each module, lessons open one after another, and the graded module assessment unlocks once every lesson is complete. Practice simulations open halfway through a module.</p>
+      <p><strong>How modules open.</strong> {foundationNames.join(", ")} form the Foundations stage and are studied in order. When you have completed every Foundations lesson, the remaining modules open and you can study them in any order. Within each module, lessons open in sequence, and the graded module assessment opens when every lesson is complete. Practice simulations open when you are halfway through a module.</p>
     </div>
 
     {COURSE.stages.map((stage, si) => {
@@ -92,7 +92,7 @@ const minutes = (m: PM) => m.lessons.reduce((a, l) => a + l.minutes, 0);
               <h2 id={`st-${stage.id}`}><span class="sr-only">Stage {si + 1}: </span>{stage.title}</h2>
               <p>{mods.length} {mods.length === 1 ? "module" : "modules"} · {done} of {total} lessons complete</p>
             </div>
-            {stageDone ? <span class="tag tag-ok">Stage complete</span> : stageLocked && enrolled ? <span class="tag tag-muted">Unlocks after Foundations</span> : <span></span>}
+            {stageDone ? <span class="tag tag-ok">Stage complete</span> : stageLocked && enrolled ? <span class="tag tag-muted">Opens after Foundations</span> : <span></span>}
           </header>
           <ol class="stage-modules">
             {mods.map((m) => {

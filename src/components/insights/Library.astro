@@ -19,10 +19,7 @@ const cats = facets.categories.filter((c) => c.count > 0 || c.id === state.categ
 <section class="ins-library" id="library" aria-labelledby="lib-h" data-library>
   <div class="wrap">
     <div class="ins-sec-head ins-lib-head">
-      <div>
-        <p class="ins-sec-kicker">The library</p>
-        <H id="lib-h">{headingLevel === 1 ? "Search ALA Insights" : "Every article, searchable"}</H>
-      </div>
+      <H id="lib-h">{headingLevel === 1 ? "Search ALA Insights" : "All articles"}</H>
       <p class="ins-lib-total">{facets.total} published {facets.total === 1 ? "article" : "articles"}</p>
     </div>
     <div class="ins-lib-grid">

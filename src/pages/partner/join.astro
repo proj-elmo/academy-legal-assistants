@@ -23,10 +23,9 @@ Astro.response.status = 400;
 ---
 <App title="Partner invitation">
   <div class="gr-card" style="margin-top:1rem">
-    <p class="eyebrow">Partner invitation</p>
-    <h1>We could not accept this invitation</h1>
+    <h1>This invitation could not be accepted</h1>
     <div class="notice notice-bad" role="alert" data-testid="join-error">{error}</div>
-    <p class="small muted">You are signed in as {u.email}. Invitations expire after 14 days and work once. Ask an owner or administrator of the organisation to send a new invitation if needed.</p>
+    <p class="small muted">You are signed in as {u.email}. Invitations expire after 14 days and work once. If you need a new invitation, ask an owner or administrator of the organisation to send one.</p>
     <a class="btn btn-outline" href="/partner">Your partner accounts</a>
   </div>
 </App>

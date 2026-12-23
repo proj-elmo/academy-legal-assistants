@@ -67,8 +67,8 @@ const docBlocks = ["meta", "salutation", "heading", "p1", "p2", "p3", "p4", "p5"
 const nextLabels: Record<string, string> = { orientation: "Head to your desk", inbox: "Continue to the letter", document: "Continue to the afternoon", call: "Continue to the check-in", quiz: "See how your day went" };
 ---
 <Base
-  title="Your First Day at a Law Firm — a free interactive lesson for legal assistants"
-  description="A free, interactive 12-minute lesson. Spend a day as a legal assistant at a fictional law firm: triage an inbox, check a letter, handle a phone call and get a personal competency report. No sign-up needed."
+  title="Free lesson: Your First Day at a Law Firm"
+  description={`A free interactive lesson of about ${LESSON.estimatedMinutes} minutes for legal assistants. At a fictional law firm you triage an inbox, check a client letter, handle a phone call and answer a knowledge check, then receive a competency report. No registration needed.`}
   jsonld={jsonld}
   bodyClass="fd-body"
 >
@@ -94,7 +94,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
     <section class="fd-scene fd-intro" data-scene="intro" aria-labelledby="h-intro">
       <div class="wrap fd-intro-grid">
         <div class="fd-intro-copy">
-          <p class="eyebrow">Free interactive lesson · about {L.estimatedMinutes} minutes · no sign-up</p>
+          <p class="eyebrow">Free interactive lesson · about {L.estimatedMinutes} minutes · no registration</p>
           <h1 id="h-intro" tabindex="-1">Your First Day <em>at a Law Firm</em></h1>
           {sceneById("intro").story.map((p, i) => <p class={i === 0 ? "lede" : ""}>{p}</p>)}
           <form class="fd-intro-form" data-begin-form>
@@ -104,10 +104,10 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
               <p class="hint">Used only to personalise this lesson. It stays on this device.</p>
             </div>
             <div class="btn-row">
-              <button class="btn btn-gold btn-lg" type="submit" data-begin><span class="arrow" data-begin-label>Begin your first day</span></button>
+              <button class="btn btn-gold btn-lg" type="submit" data-begin><span class="arrow" data-begin-label>Begin the lesson</span></button>
               <button class="btn btn-ghost" type="button" data-restart hidden>Start again</button>
             </div>
-            <p class="small muted fd-intro-assure">No account, email or payment details needed. Your progress is saved in this browser.</p>
+            <p class="small muted fd-intro-assure">No account, email address or payment details are needed. Your progress is saved in this browser.</p>
           </form>
         </div>
         <div class="fd-pass-wrap" aria-hidden="true">
@@ -133,7 +133,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
           {steps.slice(0, 5).map((s, i) => (
             <li style={`--i:${i}`}><span class="t">{s.clock}</span><span class="n">{s.title}</span><span class="d">{["Interactive floor plan", "Simulated email inbox", "Document review", "Branching phone call", "Knowledge check"][i]}</span></li>
           ))}
-          <li style="--i:5"><span class="t">{sceneById("results").clock}</span><span class="n">Your competency report</span><span class="d">XP, achievements and next steps</span></li>
+          <li style="--i:5"><span class="t">{sceneById("results").clock}</span><span class="n">Your competency report</span><span class="d">Score, competency profile and recommended modules</span></li>
         </ol>
         <p class="small muted">{L.note}</p>
       </div>
@@ -155,8 +155,8 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
           <aside class="fd-room" data-room-panel aria-live="polite">
             <div class="fd-room-empty" data-room-empty>
               <p class="fd-kicker">Floor plan</p>
-              <p class="fd-room-h">Select an area to meet the team.</p>
-              <p class="muted small">Start with your own team, practice support, marked with the pulsing pin.</p>
+              <p class="fd-room-h">Select an area to meet the team</p>
+              <p class="muted small">Start with practice support, your own team, marked with the pin.</p>
             </div>
             {L.rooms.map((r) => (
               <div class="fd-room-card" data-room-card={r.id} hidden>
@@ -185,7 +185,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
             <li style="--i:2"><span class="k">Partner</span><span>The partner responsible for the team</span></li>
             <li style="--i:3"><span class="k">Compliance roles</span><span>COLP, COFA or MLRO, depending on the issue</span></li>
           </ol>
-          <p class="small muted">Some concerns go straight to a named role. Suspected money laundering goes to the MLRO, and data incidents follow the firm's incident procedure.</p>
+          <p class="small muted">Some concerns go directly to a named role. Suspected money laundering is reported to the MLRO, and data incidents follow the firm's incident procedure.</p>
         </div>
 
         <div class="fd-ex" data-ex="orientation">
@@ -391,7 +391,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
       <div class="fd-results-hero">
         <div class="wrap">
           <p class="eyebrow">{H.results.eyebrow} · Day complete</p>
-          <h2 id="h-results" tabindex="-1"><span data-results-greet>Well done.</span> Here is how your first day went.</h2>
+          <h2 id="h-results" tabindex="-1"><span data-results-greet>Lesson complete.</span> Here is your competency report.</h2>
           <div class="fd-stats">
             <div class="fd-stat fd-stat-ring">
               <svg viewBox="0 0 120 120" class="fd-ring" aria-hidden="true"><circle class="trk" cx="60" cy="60" r="52" /><circle class="val" cx="60" cy="60" r="52" data-ring /></svg>
@@ -399,7 +399,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
               <p class="l">Overall score</p>
             </div>
             <div class="fd-stat"><p class="v"><span data-xp-total>0</span><small> XP</small></p><p class="l">Experience points earned (of {L.maxXp})</p></div>
-            <div class="fd-stat"><p class="v"><span data-badge-count>0</span><small> of {badges.length}</small></p><p class="l">Achievements unlocked</p></div>
+            <div class="fd-stat"><p class="v"><span data-badge-count>0</span><small> of {badges.length}</small></p><p class="l">Achievements earned</p></div>
           </div>
         </div>
       </div>
@@ -444,33 +444,33 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
             <div class="row"><span>End-of-day check-in</span><span class="bar"></span></div>
           </div>
           <div class="fd-full-cta">
-            <p class="fd-kicker">Your full assessment report</p>
-            <h3>Save your progress and see every answer explained.</h3>
-            <p>Create a free account to keep your XP and achievements, open your full report with a breakdown of every exercise and recommended modules, and set up your basic directory profile.</p>
+            <p class="fd-kicker">Your full report</p>
+            <h3>Create a free account to save your results</h3>
             <ul class="fd-ticks">
-              <li>Keep the <span data-xp-total-2>0</span> XP and achievements you earned today</li>
-              <li>Full results: each exercise, each answer and why</li>
-              <li>A basic professional profile in the Academy directory</li>
+              <li>Keep the <span data-xp-total-2>0</span> XP and the achievements you earned in this lesson</li>
+              <li>Open the full report, with a score for each exercise and an explanation of every answer</li>
+              <li>See the modules recommended for your lowest-scoring competencies</li>
+              <li>List a basic profile in the Academy directory</li>
             </ul>
             <div class="btn-row">
               <a class="btn btn-gold btn-lg" href="/register?next=/first-day/results" data-register><span class="arrow">Create a free account</span></a>
-              <a class="btn btn-ghost" href="/login?next=/first-day/results">I already have an account</a>
+              <a class="btn btn-ghost" href="/login?next=/first-day/results">Sign in</a>
             </div>
-            <p class="small muted">Free. No payment details. Your progress from this browser is attached to your account when you sign in.</p>
+            <p class="small muted">No payment details are needed. The results saved in this browser are added to your account when you sign in.</p>
           </div>
         </div>
         <div class="fd-full fd-full-in" data-full-user hidden>
           <div class="fd-full-cta">
             <p class="fd-kicker">Saved to your account</p>
-            <h3>Your full assessment report is ready.</h3>
-            <p>Your XP and achievements have been added to your account. Open the full report for a breakdown of every exercise and the modules we recommend next.</p>
+            <h3>Your full report is ready</h3>
+            <p>Your XP and achievements have been added to your account. The full report gives a score for each exercise, an explanation of every answer and the modules recommended for further study.</p>
             <div class="btn-row"><a class="btn btn-gold btn-lg" href="/first-day/results"><span class="arrow">Open your full report</span></a><a class="btn btn-ghost" href="/profile/edit">Set up your directory profile</a></div>
           </div>
         </div>
 
         <section class="fd-sec" aria-labelledby="fd-prof-h"><ProfilePreview /></section>
         <section class="fd-sec" aria-labelledby="fd-offer-h"><Offer /></section>
-        <p class="center fd-again"><button type="button" class="linklike small" data-restart>Start the lesson again</button></p>
+        <p class="center fd-again"><button type="button" class="linklike small" data-restart>Start the lesson again</button></p>{/* copy-lint-ignore: "center" is a CSS class name */}
       </div>
     </section>
   </div>

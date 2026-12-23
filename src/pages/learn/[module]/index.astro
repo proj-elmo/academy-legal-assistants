@@ -21,7 +21,7 @@ const settings = await getSettings();
 const stage = stageOf(mod.id);
 const frac = pm.lessons.length ? pm.completedLessons / pm.lessons.length : 0;
 const minutes = pm.lessons.reduce((a, l) => a + l.minutes, 0);
-const stateText: Record<string, string> = { completed: "Completed", current: "Up next", available: "Available", locked: "Locked" };
+const stateText: Record<string, string> = { completed: "Completed", current: "Next", available: "Available", locked: "Locked" };
 const canOpen = (l: (typeof pm.lessons)[number]) => l.state !== "locked" || l.preview;
 const isFoundation = COURSE.foundationModules.includes(mod.id);
 ---
@@ -46,10 +46,10 @@ const isFoundation = COURSE.foundationModules.includes(mod.id);
   </header>
 
   {!enrolled && (
-    <div class="notice notice-warn"><p>You are viewing this module as a guest learner. Preview lessons are open to you; <a href="/checkout/enrol">enrol in the programme</a> to unlock every lesson, the graded assessment and simulations.</p></div>
+    <div class="notice notice-warn"><p>Preview lessons in this module are open to you. <a href="/checkout/enrol">Enrol in the programme</a> for access to every lesson, the simulations and the graded module assessment.</p></div>
   )}
   {enrolled && !pm.unlocked && (
-    <div class="notice"><p>{isFoundation ? "Foundations modules are taken in order. Complete the previous module to open this one." : "This module unlocks when you have completed every lesson in the Foundations stage."}</p></div>
+    <div class="notice"><p>{isFoundation ? "Foundations modules are studied in order. This module opens when you have completed the previous one." : "This module opens when you have completed every lesson in the Foundations stage."}</p></div>
   )}
 
   <div class="mod-grid">
@@ -81,7 +81,7 @@ const isFoundation = COURSE.foundationModules.includes(mod.id);
       {mod.sources.length > 0 && (
         <section class="mod-section" aria-labelledby="src-h">
           <h2 id="src-h">Sources</h2>
-          <p class="small muted">Lessons in this module draw on these official and authoritative sources. Always check the current version.</p>
+          <p class="small muted">Lessons in this module draw on the following official sources. Check the current version before relying on a source in practice.</p>
           <ul class="src-list">
             {mod.sources.map((s) => (
               <li><a href={s.url} target="_blank" rel="noopener noreferrer">{s.title}<span class="sr-only"> (opens in a new tab)</span></a><br /><span class="small muted">{s.publisher}{s.accessed ? ` · accessed ${s.accessed}` : ""}</span></li>
@@ -95,13 +95,13 @@ const isFoundation = COURSE.foundationModules.includes(mod.id);
       <div class="panel">
         <h3>Module assessment</h3>
         {pm.assessment.passed ? (
-          <p class="small">Passed{pm.assessment.best !== null ? ` with ${Math.round(pm.assessment.best * 100)}%` : ""}. You can retake it to improve your score.</p>
+          <p class="small">Passed{pm.assessment.best !== null ? ` with ${Math.round(pm.assessment.best * 100)}%` : ""}. You may retake the assessment to improve your score.</p>
         ) : pm.assessment.unlocked ? (
-          <p class="small">{pm.assessment.attempts ? `Best so far ${Math.round((pm.assessment.best ?? 0) * 100)}%. ` : ""}A graded assessment of {settings.assessment.moduleQuestionCount} questions. The pass mark is {settings.assessment.modulePassPercent}%.</p>
+          <p class="small">{pm.assessment.attempts ? `Best score ${Math.round((pm.assessment.best ?? 0) * 100)}%. ` : ""}The graded module assessment has {settings.assessment.moduleQuestionCount} questions and a pass mark of {settings.assessment.modulePassPercent}%.</p>
         ) : (
-          <p class="small muted">Unlocks when every lesson in this module is complete. The pass mark is {settings.assessment.modulePassPercent}%.</p>
+          <p class="small muted">Opens when every lesson in this module is complete. The pass mark is {settings.assessment.modulePassPercent}%.</p>
         )}
-        {pm.assessment.unlocked ? <a class="btn btn-sm btn-gold" href={`/assessment/${mod.id}`}>{pm.assessment.passed ? "Retake assessment" : pm.assessment.attempts ? "Try again" : "Start assessment"}</a> : <span class="tag tag-muted">Locked</span>}
+        {pm.assessment.unlocked ? <a class="btn btn-sm btn-gold" href={`/assessment/${mod.id}`}>{pm.assessment.passed ? "Retake the assessment" : pm.assessment.attempts ? "Retake the assessment" : "Go to the assessment"}</a> : <span class="tag tag-muted">Locked</span>}
       </div>
 
       <div class="panel">
@@ -122,7 +122,7 @@ const isFoundation = COURSE.foundationModules.includes(mod.id);
                   {s.passed ? <span class="tag tag-ok">Passed · {Math.round((s.best ?? 0) * 100)}%</span>
                     : s.best !== null ? <span class="tag tag-gold">Best {Math.round(s.best * 100)}%</span>
                     : s.unlocked ? <span class="tag">Open</span>
-                    : <span class="tag tag-muted">{s.certification && mod.id === "m20" ? "Unlocks after all assessments" : "Unlocks halfway through the module"}</span>}
+                    : <span class="tag tag-muted">{s.certification && mod.id === "m20" ? "Opens after all module assessments" : "Opens halfway through the module"}</span>}
                 </span>
               </li>
             ))}

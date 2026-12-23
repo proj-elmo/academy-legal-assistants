@@ -43,7 +43,7 @@ if (Astro.request.method === "POST") {
           <>
             <h1 class="co-title" data-testid="unsubscribed">You have been unsubscribed</h1>
             <p>{done === "reminders" ? "You will no longer receive learning reminders." : done === "marketing" ? "You will no longer receive Academy news." : "You will no longer receive learning reminders or Academy news."} Essential messages about your account, payments, certificate and enquiries will still be sent.</p>
-            <p class="small muted">Changed your mind? Update your choices in your <a href="/account">account settings</a>.</p>
+            <p class="small muted">You can change these choices in your <a href="/account">account settings</a>.</p>
           </>
         ) : (
           <form method="post">

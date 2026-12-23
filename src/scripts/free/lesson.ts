@@ -230,7 +230,7 @@ function init(boot: Boot, root: HTMLElement) {
   }));
 
   // ------------------------------------------------------------ shared feedback rendering
-  const VERDICT: Record<Verdict, string> = { correct: "Right call", partial: "Partly right", incorrect: "Not quite" };
+  const VERDICT: Record<Verdict, string> = { correct: "Correct", partial: "Partly correct", incorrect: "Incorrect" };
   const ICON: Record<Verdict, string> = { correct: "✓", partial: "◐", incorrect: "✕" };
   function fbBox(el: HTMLElement, v: Verdict, xp: number, body: (Node | string)[], animate: boolean) {
     el.hidden = false;
@@ -635,7 +635,7 @@ function init(boot: Boot, root: HTMLElement) {
     resultsPainted = true;
     const s = summary;
     const n = firstName();
-    $("[data-results-greet]").textContent = n ? `Well done, ${n}.` : "Well done.";
+    $("[data-results-greet]").textContent = n ? `Lesson complete, ${n}.` : "Lesson complete.";
     const ring = $<SVGCircleElement>("[data-ring]");
     const C = 2 * Math.PI * 52;
     ring.style.strokeDasharray = String(C);

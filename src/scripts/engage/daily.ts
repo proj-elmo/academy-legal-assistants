@@ -28,9 +28,9 @@ if (host && dataEl) {
         actions.innerHTML = "";
         const note = el("p", { class: "small muted", style: "margin:0" });
         note.innerHTML = m.already
-          ? "You had already answered today's challenge — your first answer stands."
-          : `${m.xp ? `<span class="en-xp">+${m.xp} XP</span> ` : ""}${m.streak ? `Streak: ${m.streak} day${m.streak === 1 ? "" : "s"}. ` : ""}Come back tomorrow for the next scenario.`;
-        actions.append(note, Object.assign(el("a", { class: "btn btn-outline btn-sm", href: "/revision" }), { textContent: "Keep practising" }));
+          ? "You had already answered today's challenge. Your first answer stands."
+          : `${m.xp ? `<span class="en-xp">+${m.xp} XP</span> ` : ""}${m.streak ? `Study streak: ${m.streak} day${m.streak === 1 ? "" : "s"}. ` : ""}Come back tomorrow for the next scenario.`;
+        actions.append(note, Object.assign(el("a", { class: "btn btn-outline btn-sm", href: "/revision" }), { textContent: "Start a revision session" }));
         announceAchievements(m.unlocked);
         document.querySelector("[data-today-dot]")?.classList.add(m.correct ? "correct" : "incorrect");
       } catch (e) {

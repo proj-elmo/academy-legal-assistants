@@ -71,7 +71,7 @@ export function emailCompose(host: Host): KindApi {
           else if (o.correct) { label.classList.add("is-missed"); partOk = false; }
           if (el.checked || o.correct) {
             why.hidden = false;
-            why.textContent = `${o.correct ? (el.checked ? "Good choice. " : "Better choice. ") : "Not the best choice. "}${o.why ?? ""}`;
+            why.textContent = `${o.correct ? (el.checked ? "Correct choice. " : "The better choice. ") : "Not the best choice. "}${o.why ?? ""}`;
           }
         });
         g.fs.classList.add(partOk ? "is-right" : "is-wrong");

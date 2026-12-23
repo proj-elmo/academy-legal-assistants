@@ -8,6 +8,7 @@ import ProgressPeek from "~/components/marketing/ProgressPeek.astro";
 import "~/styles/marketing.css";
 import { contentStats, simulations, FIRMS } from "~/lib/content";
 import { XP } from "~/lib/server/learning";
+import { LESSON } from "~/lib/server/free-lesson";
 
 const stats = await contentStats();
 const sims = await simulations();
@@ -22,26 +23,24 @@ const xpRows: [string, number][] = [
 ];
 ---
 <Base
-  title="How you learn — interactive lessons and law-firm simulations"
-  description="Interactive lessons, worked examples, diagrams, practice activities and realistic law-firm simulations. Try a sample exercise and see the simulation workspace."
+  title="How you study: interactive lessons and law firm simulations"
+  description="How the ALA certification programme is taught: structured lessons with worked examples and practice activities, simulated law firm assignments and adaptive revision. Try a sample exercise and see the simulation workspace."
 >
   <PageHead
-    eyebrow="Learning experience"
-    title="Learn by doing the work, not by reading about it."
-    lede="Short, structured lessons with something to do every few minutes; simulations that put you at a desk in a fictional firm; and revision that adapts to what you have got wrong."
-    crumbs={[["", "How you learn"]]}
+    title="How you study"
+    lede="Lessons are short and structured, with a practice task every few minutes. Simulations place you at a desk in a fictional law firm, and revision brings back the questions you answered wrongly."
+    crumbs={[["", "How you study"]]}
     motif="document"
   />
 
   <section class="section" aria-labelledby="anat-h">
     <div class="wrap mk-anat">
       <div>
-        <p class="eyebrow">Inside a lesson</p>
-        <h2 id="anat-h">Every lesson follows the same disciplined shape.</h2>
-        <p>Lessons take around 20 to 30 minutes. Explanation is kept tight and broken up with worked examples drawn from everyday law-firm situations, diagrams you can explore, quick knowledge checks and at least one practice activity.</p>
+        <h2 id="anat-h">Inside a lesson</h2>
+        <p>Lessons take around 20 to 30 minutes, and every one follows the same structure. Explanation is kept short and broken up with worked examples drawn from everyday law-firm situations, diagrams you can explore, quick knowledge checks and at least one practice activity.</p>
         <p>Callouts flag good practice, common errors, things that must be escalated to a supervising solicitor, and where practice varies between firms.</p>
         <dl class="mk-dl mt-2">
-          <dt>Interactive activities</dt><dd><span class="v">{stats.activities}</span> across the programme — matching, sequencing, prioritising, classifying, spotting errors, comparing drafts, filling blanks, branching scenarios and composing emails</dd>
+          <dt>Interactive activities</dt><dd><span class="v">{stats.activities}</span> across the programme, including matching, sequencing, prioritising, classifying, spotting errors, comparing drafts, filling blanks, branching scenarios and composing emails</dd>
           <dt>Diagrams</dt><dd><span class="v">{stats.diagrams}</span> flows, hierarchies, timelines and matrices</dd>
           <dt>Flashcards</dt><dd><span class="v">{stats.flashcards}</span> key terms and procedures</dd>
           <dt>Resources</dt><dd><span class="v">{stats.resources}</span> checklists, templates and quick-reference guides</dd>
@@ -62,10 +61,10 @@ const xpRows: [string, number][] = [
   <section class="section bg-paper rule-top" aria-labelledby="try-h" id="try">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="try-h">Try it now.</h2>
-        <p>These three exercises are taken from free preview lessons and are marked in your browser by the same scoring rules the platform uses. Nothing you enter here is sent to us.</p>
-        <p>For the complete experience, spend a working day at a fictional firm: triage an inbox, check a letter, handle a phone call and finish with a personal competency report. It takes about 12 minutes.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="/first-day"><span class="arrow">Try the free lesson — no sign-up</span></a></div>
+        <h2 id="try-h">Try a sample exercise</h2>
+        <p>These exercises are taken from free preview lessons and are marked in your browser by the same scoring rules the platform uses. Nothing you enter here is sent to us.</p>
+        <p>The free lesson, {LESSON.title}, takes about {LESSON.estimatedMinutes} minutes and needs no account. You spend a working day at a fictional firm, triaging an inbox, checking a letter and handling a phone call, and receive a competency report at the end.</p>
+        <div class="btn-row"><a class="btn btn-gold" href="/first-day"><span class="arrow">Try a free lesson</span></a></div>
       </div>
       <div class="mk-try">
         <SampleExercises />
@@ -85,8 +84,8 @@ const xpRows: [string, number][] = [
   <section class="section" aria-labelledby="sim-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="sim-h">Simulations: a working day at a fictional firm.</h2>
-        <p>The programme includes {stats.simulations} simulations set in {FIRMS.length} fictional firms, from a regional full-service practice and a private client firm to a litigation boutique and an international commercial firm. You work from an inbox, diary, documents, matter list and team chat, and complete graded tasks: prioritising, scheduling, proofreading, reconciling, choosing how to respond and drafting from structured options. {certSims} of them are certification simulations that must be passed to certify.</p>
+        <h2 id="sim-h">Law firm simulations</h2>
+        <p>The programme includes {stats.simulations} simulations set in {FIRMS.length} fictional firms, including a regional full-service practice, a private client firm, a litigation boutique and an international commercial firm. You work from an inbox, diary, documents, matter list and team chat, and complete graded tasks: prioritising, scheduling, proofreading, reconciling, choosing how to respond and drafting from structured options. {certSims} of them are certification simulations that must be passed to certify.</p>
       </div>
       <WorkspacePeek />
     </div>
@@ -95,8 +94,8 @@ const xpRows: [string, number][] = [
   <section class="section bg-white rule-top" aria-labelledby="prog-h">
     <div class="wrap">
       <div class="mk-sh">
-        <h2 id="prog-h">Progress you can see, without gimmicks.</h2>
-        <p>Experience points, levels, streaks and achievements reward steady practice. They are awarded once per piece of work, so revisiting content cannot inflate them — and they never count towards certification, which depends only on assessed results.</p>
+        <h2 id="prog-h">Tracking your progress</h2>
+        <p>Experience points, levels, study streaks and achievements record steady practice. They are awarded once for each piece of work, so revisiting content cannot inflate them. They do not count towards certification, which depends only on assessed results.</p>
       </div>
       <ProgressPeek />
       <div class="split split-top mt-2" style="margin-top:clamp(2.5rem,5vw,4rem)">
@@ -109,13 +108,13 @@ const xpRows: [string, number][] = [
           </table>
         </div>
         <div>
-          <h3>Revision that adapts</h3>
-          <p>Questions you get wrong and flashcards you find hard come back on a spaced-repetition schedule. A daily challenge — drawn from a bank of {stats.dailyItems} short scenarios — keeps judgement sharp, and personalised revision sessions focus on your weakest competencies.</p>
+          <h3>Adaptive revision</h3>
+          <p>Questions you get wrong and flashcards you find hard come back on a spaced-repetition schedule. A daily challenge, drawn from a bank of {stats.dailyItems} short scenarios, gives you regular practice in judgement, and personalised revision sessions focus on your weakest competencies.</p>
           <p>Streak freezes, earned after each seven-day run, protect a streak from a single missed day. You set your own weekly goal.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <ClosingCta title="Open a preview lesson today." text="Create a free account to try preview lessons from across the programme. When you are ready to be assessed, enrol for full access, graded assessments and certification." />
+  <ClosingCta />
 </Base>

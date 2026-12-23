@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-practice-management-systems",
-  "title": "The legal practice management system: what it does and how legal assistants use it",
-  "dek": "The legal practice management system is the business spine of a law firm: clients, matters, time, bills and key dates. A vendor-neutral guide to what it typically does, how it relates to case and document management, and the data habits that keep it honest.",
+  "title": "What is a legal practice management system?",
+  "dek": "A legal practice management system holds a law firm's business record: clients, matters, time, bills and key dates. A vendor-neutral guide to what it typically does, how it relates to case and document management, and the data habits that keep it accurate.",
   "format": "technology-guide",
   "category": "legal-technology",
   "tags": [
@@ -58,13 +58,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "A practice management system is the firm's business record: who the client is, what each matter is, who owns it, time, bills and often key dates.",
-    "Case management usually means workflow layered on that record, especially in high-volume work; document management holds the documents themselves.",
-    "Clean data is everyone's job. Duplicate clients and vague matter descriptions quietly wreck conflict checks, billing and reporting.",
-    "Record time promptly with clear narratives, and enter key dates with their source for the fee earner to confirm.",
-    "Systems guide the work but cannot supply judgement: an automatic reminder is only as good as the date someone typed in."
+    "Search for an existing client record before creating a new one, and name the parties and subject in every matter description.",
+    "Record your time on the same day, against the right matter, with a narrative a client could read on a bill.",
+    "Enter each key date with its source and leave it unconfirmed until the fee earner has checked it.",
+    "Read every document produced by a workflow before it goes to the fee earner, checking each merged field.",
+    "In your first weeks at a firm, find out who may open matters and how date confirmation is recorded."
   ],
-  "seoTitle": "Legal practice management systems: a plain guide",
+  "seoTitle": "What is a legal practice management system?",
   "seoDescription": "What a legal practice management system does, how it differs from case and document management, and how legal assistants use it for matters, time and dates.",
   "sources": [
     {
@@ -265,16 +265,16 @@
   ]
 }
 ---
-## What a legal practice management system actually is
+## What does a legal practice management system do?
 
-At any given moment a law firm needs to know who its clients are, what it is doing for them, who is in charge, how much time has gone in, what has been billed and what is due next. Ask anyone in accounts what happens when it does not know, and pour them a drink first. A legal practice management system (PMS) is the software that holds that business record.
+A legal practice management system (PMS) is the software that holds a law firm's business record. At any point the firm needs to know who its clients are, what it is doing for them, who is responsible, how much time has been spent, what has been billed and what is due next. The PMS records all of that.
 
-For a legal assistant, the PMS is usually the first thing you open in the morning and the last thing you close at night. It is where you look up matter numbers, record your time, check which fee earner owns a file and, quite often, enter key dates and tasks. This guide covers what these systems typically do, how they sit alongside the other systems in the building, and the habits that keep them trustworthy. It forms part of our [plain-English guide to the software legal assistants use](/insights/essential-software-for-legal-assistants).
+For a legal assistant, the PMS is usually the first system you open in the morning and the last you close. You use it to look up matter numbers, record time, check which fee earner is responsible for a file and, often, enter key dates and tasks. This guide covers what these systems typically do, how they relate to the firm's other systems, and the habits that keep the data reliable. It forms part of our [plain-English guide to the software legal assistants use](/insights/essential-software-for-legal-assistants).
 
 > [!NOTE] Vendor-neutral
-> Plenty of products serve UK law firms, and their features and terminology vary. This article describes what systems in the category generally do. It does not describe or compare any particular product.
+> Many products serve UK law firms, and their features and terminology vary. This article describes what systems in the category generally do. It does not describe or compare any particular product.
 
-## What a PMS typically does
+## What are the main functions of a PMS?
 
 | Function | What it covers | Where you come in |
 |---|---|---|
@@ -288,89 +288,89 @@ For a legal assistant, the PMS is usually the first thing you open in the mornin
 | Reporting | Matter lists, aged debt, key date reports, supervision reports | Running reports for the fee earner or the team |
 | Archiving | Closing matters and setting retention or review dates | Working through the closure steps under firm policy |
 
-Not every firm uses every function, and some split them across several systems, with a separate package for accounts or time recording, say.
+Not every firm uses every function, and some split them across several systems, for example with a separate package for accounts or time recording.
 
-## Practice management, case management and document management
+## How does practice management differ from case and document management?
 
-The labels overlap and firms throw them about loosely. A workable way to keep them apart:
+The labels overlap and firms use them loosely. A practical way to distinguish them:
 
 - **Practice management** is the business record: clients, matters, time, money and dates.
-- **Case management** usually means workflow, steering each matter through standard steps with tasks, prompts and standard documents. You see it most in high-volume work such as residential conveyancing, personal injury and debt recovery. Some products roll case management and practice management into one system.
+- **Case management** usually means workflow, guiding each matter through standard steps with tasks, prompts and standard documents. It is most common in high-volume work such as residential conveyancing, personal injury and debt recovery. Some products combine case management and practice management in one system.
 - **Document management** holds the documents and emails themselves, with versions and security. Our guide to [how law firms manage documents](/insights/document-management-in-law-firms) covers that side.
 
-The three are normally integrated. Open a matter in the PMS and a matching workspace appears in the document management system; generate a letter from a workflow and it saves itself to the right matter.
+The three are normally integrated. Opening a matter in the PMS creates a matching workspace in the document management system, and a letter generated from a workflow is saved to the right matter automatically.
 
-## A day in the system
+## How does a legal assistant use the PMS during the day?
 
-Here is an illustrative day for a legal assistant in a litigation team, told through the PMS.
+The following illustrative day is for a legal assistant in a litigation team.
 
 ```timeline
 08:45 | Review key dates | Go through today's and this week's key dates and tasks for both fee earners you support, and flag anything unconfirmed.
 09:30 | Open a matter | Enter the opening details for a new matter from the fee earner's instructions, once the conflict check has cleared.
 11:00 | Generate a letter | Run a workflow to produce a standard client care letter, then check every merged field before it reaches the fee earner.
-14:00 | Enter key dates | Draft key date entries from a fresh court order, citing the paragraph, for the fee earner to confirm.
+14:00 | Enter key dates | Draft key date entries from a new court order, citing the paragraph, for the fee earner to confirm.
 16:30 | Run a report | Pull a list of matters with no activity in 60 days for the supervising partner's file review.
-17:15 | Record time | Get the day's time in, with clear narratives, before you put your coat on.
+17:15 | Record time | Record the day's time, with clear narratives, before you finish.
 ```
 
-## Matter opening: small errors, long shadows
+## Why does accurate matter opening matter?
 
-Everyone in the firm uses a matter record, often for years. A slip at opening travels a very long way:
+Everyone in the firm relies on a matter record, often for years, so an error at opening has lasting effects:
 
-- **Duplicate client records** split a client's history, can make conflict checks miss connections, and muddle billing and data protection requests. Always search for an existing client before you create a new one.
+- **Duplicate client records** split a client's history, can cause conflict checks to miss connections, and complicate billing and data protection requests. Always search for an existing client before you create a new one.
 - **Vague matter descriptions** ("Dispute", "Advice", "Misc") make searches and conflict checks unreliable. Name the parties and the subject.
-- **The wrong fee earner or supervisor** sends reminders and reports to someone who has never heard of the matter.
-- **Missing other-party details** weaken every conflict search that follows.
+- **The wrong fee earner or supervisor** means reminders and reports go to someone who is not working on the matter.
+- **Missing other-party details** weaken every later conflict search.
 
-Opening a matter also depends on the compliance steps (conflict check, identity verification and engagement) being done under firm procedure. The PMS may record those steps; it does not take the decisions in them. For the wider opening process, see [putting together a legal case file](/insights/how-to-prepare-a-legal-case-file).
+Opening a matter also depends on the compliance steps (conflict check, identity verification and engagement) being completed under firm procedure. The PMS may record those steps, but it does not make the decisions in them. For the wider opening process, see [putting together a legal case file](/insights/how-to-prepare-a-legal-case-file).
 
 {{exercise:pms-matter-record-review}}
 
-## Time recording in a legal practice management system
+## How is time recorded in a legal practice management system?
 
-Most firms record time in units (commonly six minutes, a tenth of an hour) against each matter. Even if nobody bills your own time, accurate recording tells the firm what work really costs and who is carrying the load, and you may be entering time for fee earners as well.
+Most firms record time in units (commonly six minutes, a tenth of an hour) against each matter. Even if your own time is not billed, accurate recording shows the firm what work actually costs and who is doing it, and you may also enter time for fee earners.
 
 A good time entry is:
 
-- **Prompt:** recorded the same day, ideally as you go. Time reconstructed on a Friday afternoon is fiction with decimals.
+- **Prompt:** recorded the same day, ideally as you work. Time reconstructed on a Friday afternoon from memory is largely guesswork.
 - **Specific:** "Drafting letter to other side re disclosure timetable", not "work on file".
-- **Professional:** clients may see narratives on bills, and courts may see them in costs disputes. Nothing flippant, and nothing critical of the client.
+- **Professional:** clients may see narratives on bills, and courts may see them in costs disputes. Avoid anything flippant or critical of the client.
 - **On the right matter:** time posted to the wrong matter can end up on the wrong client's bill.
 
 Whether time is chargeable is for the fee earner and firm policy to decide.
 
-## Key dates, tasks and workflows
+## How should key dates, tasks and workflows be handled?
 
-Most systems can hold key dates with automatic reminders. That is enormously useful, and it brings a risk: people start trusting the reminder instead of the date. A reminder is only ever as good as the date someone typed in. Enter each date with its source, leave it marked unconfirmed until the fee earner has checked it, and never mark a date as confirmed on the strength of your own calculation. Our guide to [running deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) lays out a complete system.
+Most systems can hold key dates with automatic reminders. This is very useful, but it carries a risk that people rely on the reminder rather than checking the date. A reminder can only be as accurate as the date entered. Enter each date with its source, leave it marked unconfirmed until the fee earner has checked it, and never mark a date as confirmed on the basis of your own calculation. Our guide to [running deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) sets out a complete system.
 
-Workflows and document assembly save hours, but they can also produce errors that look very sure of themselves: a merged field pulling an old address, a standard paragraph that does not fit the matter. Read every generated document before it goes anywhere.
+Workflows and document assembly save considerable time, but they can produce errors that are easy to overlook, such as a merged field pulling in an old address or a standard paragraph that does not suit the matter. Read every generated document before it is sent.
 
-## Reporting and supervision
+## How is the PMS used for supervision?
 
-Firms must have effective systems for supervising client matters, and the PMS is often at the heart of them. Supervisors rely on reports covering key dates, dormant matters, unbilled time and aged debt. When you run one, check the filters and date ranges, and explain anything odd rather than quietly tidying it out of sight.
+Firms must have effective systems for supervising client matters, and the PMS is often central to them. Supervisors rely on reports covering key dates, dormant matters, unbilled time and aged debt. When you run a report, check the filters and date ranges, and explain anything unusual rather than removing it.
 
-## Security and data protection
+## What security and data protection rules apply?
 
-A PMS holds personal data about clients and other people, so the UK GDPR security principle applies: personal data must be processed securely. In day-to-day terms:
+A PMS holds personal data about clients and other people, so the UK GDPR security principle applies: personal data must be processed securely. In practice:
 
-- open only the matters your work requires, even if the system would let you browse further;
+- open only the matters your work requires, even if the system would let you see more;
 - respect information barriers and restricted matters;
 - keep client details accurate, and pass any request from an individual about their data to the person named in firm procedure;
 - never send client lists or reports to a personal device or personal email.
 
-Retention is a data protection issue too. Personal data should not be kept longer than needed, which is why the closure and archiving steps matter.
+Retention is also a data protection issue. Personal data should not be kept longer than necessary, which is why the closure and archiving steps matter.
 
-## Getting to grips with a new PMS
+## What should you learn about a new PMS?
 
-Every system is different, but the questions you need answered are always the same. In your first weeks at a firm, find out:
+Systems differ, but the questions you need answered are the same. In your first weeks at a firm, find out:
 
 1. How matters are numbered and described, and who is allowed to open them.
 2. How to search properly for existing clients and parties.
 3. How time is recorded and what narrative style the firm expects.
-4. Where key dates live, how reminders work and how confirmation is recorded.
+4. Where key dates are held, how reminders work and how confirmation is recorded.
 5. Which workflows and templates your team uses.
 6. Who to ask: the system administrator, IT and the finance team.
 
-The Academy's [curriculum](/curriculum) covers practice management alongside matter management, billing and deadline control. To see how the PMS fits with everything else on your screen, go back to the [legal technology guide](/insights/essential-software-for-legal-assistants); for the documents themselves, read [document management in law firms](/insights/document-management-in-law-firms).
+The Academy's [curriculum](/curriculum) covers practice management alongside matter management, billing and deadline control. To see how the PMS fits with the other systems you use, return to the [legal technology guide](/insights/essential-software-for-legal-assistants); for the documents themselves, read [document management in law firms](/insights/document-management-in-law-firms).
 
 {{cta:certification}}

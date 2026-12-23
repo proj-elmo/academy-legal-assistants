@@ -41,7 +41,7 @@ export const DEFAULT_PAGE: PartnerPageConfig = {
   orgName: "",
   eyebrow: "In partnership",
   headline: "Professional development for legal assistants",
-  intro: "Members and readers can try the Academy's free interactive lesson, then work towards ALA certification with realistic law-firm simulations and automatically marked assessments.",
+  intro: "Members and readers can try the Academy's free lesson, then study towards ALA certification, which is assessed through graded module assessments, certification simulations set in a fictional law firm and a final examination.",
   offer: "",
   products: ["certification", "complete"],
   promoCode: null,

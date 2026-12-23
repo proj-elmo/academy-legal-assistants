@@ -14,12 +14,12 @@ let values = { name: "", email: "", years: "", listed: true, marketing: false };
 if (Astro.request.method === "POST") {
   const b = await readBody(Astro.request);
   values = { name: clean(b.name, 80), email: clean(b.email, 200).toLowerCase(), years: clean(b.years, 3), listed: b.listed === "on", marketing: b.marketing === "on" };
-  if (b.website) error = "Please try again."; // honeypot
-  else if (!values.name || values.name.length < 2) error = "Please enter your full name.";
-  else if (!isValidEmail(values.email)) error = "Please enter a valid email address.";
-  else if (b.terms !== "on") error = "Please accept the terms and privacy notice to continue.";
-  else if (!(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "We could not verify you are human. Please try again.";
-  else if (!(await limitByIp(Astro.request, "register", 8, 3600)) || !(await rateLimit("reg:" + values.email, 4, 3600))) error = "Too many attempts. Please wait a while and try again.";
+  if (b.website) error = "Something went wrong. Try again."; // honeypot
+  else if (!values.name || values.name.length < 2) error = "Enter your full name.";
+  else if (!isValidEmail(values.email)) error = "Enter a valid email address.";
+  else if (b.terms !== "on") error = "You must accept the terms and privacy notice to continue.";
+  else if (!(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "The security check did not complete. Try again.";
+  else if (!(await limitByIp(Astro.request, "register", 8, 3600)) || !(await rateLimit("reg:" + values.email, 4, 3600))) error = "Too many attempts. Try again later.";
   else {
     await issueMagicLink({ email: values.email, purpose: "register", redirect: next, meta: { name: values.name, years: Number(values.years) || 0, listed: values.listed, marketing: values.marketing, ref: Astro.url.searchParams.get("ref") ?? undefined, refCampaign: Astro.url.searchParams.get("c") ?? undefined } });
     sentTo = values.email;
@@ -27,33 +27,31 @@ if (Astro.request.method === "POST") {
 }
 import PreviewSignInLink from "~/components/PreviewSignInLink.astro";
 ---
-<Base title="Create your free account" description="Create a free Academy of Legal Assistants account to try preview lessons and appear in the professional directory.">
+<Base title="Create a free account" description="Create a free Academy of Legal Assistants account to save your free lesson results, study preview lessons from the programme and list a basic profile in the directory.">
   <section class="section-tight">
     <div class="wrap-narrow" style="max-width:560px">
       {sentTo ? (
         <div class="form-card" data-testid="check-email">
-          <p class="eyebrow">Check your inbox</p>
-          <h1 style="font-size:2rem">We have emailed you a sign-in link</h1>
-          <p>We sent a secure link to <strong>{sentTo}</strong>. It works once and expires in 20 minutes. Your account is created when you open it.</p>
-          <p class="small muted">Nothing arrived? Check your spam folder, or <a href="/register">try again</a>.</p>
+          <h1 style="font-size:2rem">Check your email</h1>
+          <p>We have sent a sign-in link to <strong>{sentTo}</strong>. It works once and expires in 20 minutes. Your account is created when you open it.</p>
+          <p class="small muted">If it has not arrived, check your spam folder or <a href="/register">request another link</a>.</p>
           <PreviewSignInLink email={sentTo} />
         </div>
       ) : (
         <form method="post" class="form-card" novalidate>
-          <p class="eyebrow">Free account</p>
-          <h1 style="font-size:2rem">Create your account</h1>
-          <p class="muted">No password needed. We email you a secure sign-in link. A free account lets you try the preview lessons and list a basic profile in the directory.</p>
+          <h1 style="font-size:2rem">Create a free account</h1>
+          <p class="muted">A free account saves your free lesson results, opens preview lessons from across the programme and lets you list a basic directory profile. You sign in with a link sent by email, so there is no password to set.</p>
           {error && <div class="notice notice-bad" role="alert">{error}</div>}
           <div class="field"><label for="name">Full name</label><input id="name" name="name" type="text" autocomplete="name" required value={values.name} /></div>
           <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required value={values.email} /></div>
           <div class="field"><label for="years">Years of experience as a legal assistant</label><input id="years" name="years" type="number" min="0" max="60" inputmode="numeric" value={values.years} /><p class="hint">Enter 0 if you are new to legal support.</p></div>
           <div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off" /></div>
-          <div class="field"><label class="check"><input type="checkbox" name="listed" checked={values.listed} /> List my basic profile (name and experience) in the public directory. You can change this at any time.</label></div>
-          <div class="field"><label class="check"><input type="checkbox" name="marketing" checked={values.marketing} aria-describedby="marketing-hint" /> <span>Optional: email me about Academy courses and offers, including a few follow-up emails about the free lesson and, if I start enrolling but do not finish, one reminder.</span></label><p class="hint" id="marketing-hint">Leave unticked if you would rather not. You will still receive essential emails about your account. You can unsubscribe at any time from any email or your account settings.</p></div>
+          <div class="field"><label class="check"><input type="checkbox" name="listed" checked={values.listed} /> List my basic profile (name and experience) in the public directory. You can change this later.</label></div>
+          <div class="field"><label class="check"><input type="checkbox" name="marketing" checked={values.marketing} aria-describedby="marketing-hint" /> <span>Email me about Academy courses and offers, including a few follow-up emails about the free lesson and one reminder if I begin enrolling and do not finish (optional).</span></label><p class="hint" id="marketing-hint">Essential emails about your account are sent either way. You can unsubscribe from any email or in your account settings.</p></div>
           <div class="field"><label class="check"><input type="checkbox" name="terms" required /> I accept the <a href="/terms" target="_blank">terms</a> and have read the <a href="/privacy" target="_blank">privacy notice</a>.</label></div>
           <Turnstile />
           <button class="btn btn-lg" type="submit" style="width:100%">Email me a sign-in link</button>
-          <p class="small muted center mt-1">Already registered? <a href="/login">Sign in</a></p>
+          <p class="small muted center mt-1">Already registered? <a href="/login">Sign in</a></p>{/* copy-lint-ignore: "center" is a CSS class name */}
         </form>
       )}
     </div>

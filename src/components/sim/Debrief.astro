@@ -37,7 +37,7 @@ const mark = (ok: boolean) => (ok ? "✓" : "✗");
         {(t.kind === "prioritise" || t.kind === "sequence") && (
           <div class="db-cols">
             <div><h4>Your order</h4>{(r.order ?? []).length ? <ol>{(r.order as string[]).map((id) => { const mi = t.items.findIndex((x: any) => x.id === id); return <li><span set:html={mdInline(t.items[mi]?.text ?? id)} /> <span class="db-pos small muted">(model position {mi + 1})</span></li>; })}</ol> : <p class="muted">Not answered.</p>}</div>
-            <div><h4>Model order</h4><ol>{t.items.map((it: any) => <li><span set:html={mdInline(it.text)} />{it.why && <span class="db-why" set:html={mdInline(it.why)} />}</li>)}</ol>{t.mustBeTop ? <p class="small muted">The first {t.mustBeTop} must be in the top {t.mustBeTop} positions for more than 50%.</p> : null}</div>
+            <div><h4>Model order</h4><ol>{t.items.map((it: any) => <li><span set:html={mdInline(it.text)} />{it.why && <span class="db-why" set:html={mdInline(it.why)} />}</li>)}</ol>{t.mustBeTop ? <p class="small muted">To score more than 50%, the first {t.mustBeTop} items must be in the top {t.mustBeTop} positions.</p> : null}</div>
           </div>
         )}
 
@@ -70,7 +70,7 @@ const mark = (ok: boolean) => (ok ? "✓" : "✗");
               return (
                 <li class={`${g.error ? "is-error" : ""} ${sel ? "is-picked" : ""}`}>
                   <span set:html={mdInline(g.text)} />
-                  {g.error && <span class="db-why"><strong>Error{sel ? " — found" : " — missed"}.</strong> Should read: <em set:html={mdInline(g.error.fix)} />. <span set:html={mdInline(g.error.why)} /></span>}
+                  {g.error && <span class="db-why"><strong>{sel ? "Error found." : "Error missed."}</strong> It should read: <strong set:html={mdInline(g.error.fix)} />. <span set:html={mdInline(g.error.why)} /></span>}
                   {!g.error && sel && <span class="db-why"><strong>Flagged, but this line is correct.</strong></span>}
                 </li>
               );
@@ -117,7 +117,7 @@ const mark = (ok: boolean) => (ok ? "✓" : "✗");
             {branchPath(t, r.path ?? []).map((s) => (
               <>
                 <li class="tp-msg is-them"><span class="tp-speaker">{s.speaker}</span><span set:html={mdInline(s.text)} /></li>
-                {s.choice && <li class="tp-msg is-me"><span class="tp-speaker">You</span><span set:html={mdInline(s.choice)} />{s.feedback && <span class="db-why"><strong>{s.score ? `+${s.score}` : "0"}</strong> — <span set:html={mdInline(s.feedback)} /></span>}</li>}
+                {s.choice && <li class="tp-msg is-me"><span class="tp-speaker">You</span><span set:html={mdInline(s.choice)} />{s.feedback && <span class="db-why"><strong>{s.score ? `+${s.score} points.` : "No points."}</strong> <span set:html={mdInline(s.feedback)} /></span>}</li>}
               </>
             ))}
             {!(r.path ?? []).length && <li class="muted">You did not start this conversation.</li>}

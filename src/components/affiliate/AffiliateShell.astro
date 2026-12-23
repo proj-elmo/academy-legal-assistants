@@ -27,33 +27,33 @@ const p = ctx.partner;
 const state = !p ? "none" : p.status;
 const states: Record<string, { tone: string; label: string; h: string; body: string; cta?: [string, string]; alt?: [string, string] }> = {
   none: {
-    tone: "locked", label: "No affiliate account", h: "Recommend the Academy and earn commission",
-    body: "Your account is not part of the affiliate programme yet. Affiliates earn commission on eligible enrolments from people they refer, with their own links, campaign tracking, promotional resources and monthly payouts.",
-    cta: ["/affiliates/apply", "Apply to join"], alt: ["/affiliates", "About the programme"],
+    tone: "locked", label: "No affiliate account", h: "You do not have an affiliate account",
+    body: "Affiliates receive commission on eligible enrolments by people they refer, paid monthly once the approved balance reaches the payout threshold. The commission rates, attribution window, holding period and payment terms are set out on the programme page.",
+    cta: ["/affiliates/apply", "Apply to join"], alt: ["/affiliates", "Read about the programme"],
   },
   unverified: {
-    tone: "due", label: "Confirm your email", h: "Confirm your email address to continue",
-    body: "We sent a confirmation link to the email address on your application. Open it on this device to verify the address; your application is then reviewed or approved straight away.",
-    alt: ["/affiliates", "About the programme"],
+    tone: "due", label: "Email not verified", h: "Verify your email address",
+    body: "We sent a verification link to the email address on your application. Open it on this device. Your application is then either approved or passed to the Academy for review.",
+    alt: ["/affiliates", "Read about the programme"],
   },
   pending: {
     tone: "due", label: "Pending review", h: "Your application is being reviewed",
-    body: `Thank you for applying${p ? `, ${p.name.split(" ")[0]}` : ""}. A member of the Academy team reviews every application that needs a closer look, usually within a few working days. We will email ${p?.contact_email ?? "you"} as soon as there is a decision.`,
+    body: `Thank you for applying${p ? `, ${p.name.split(" ")[0]}` : ""}. Your application is being reviewed by the Academy, usually within a few working days. We will email ${p?.contact_email ?? "you"} with the decision.`,
     alt: ["/affiliates/guidelines", "Read the advertising guidelines"],
   },
   suspended: {
     tone: "lapsed", label: "Suspended", h: "Your affiliate account is suspended",
-    body: "While the account is suspended, your links still take visitors to the Academy but new referrals do not earn commission and payouts are on hold.",
+    body: "While the account is suspended, your links still lead to the Academy, but new referrals do not earn commission and payouts are on hold.",
     cta: ["/contact", "Contact the Academy"],
   },
   rejected: {
     tone: "lapsed", label: "Not approved", h: "Your application was not approved",
-    body: "We were not able to approve this application. If your circumstances change, you are welcome to contact us.",
+    body: "The Academy has not approved this application. If your circumstances change, you can contact us.",
     cta: ["/contact", "Contact the Academy"],
   },
   closed: {
     tone: "locked", label: "Closed", h: "This affiliate account is closed",
-    body: "The account no longer earns commission. Statements for past payouts remain available on request.",
+    body: "The account no longer earns commission. Statements for past payouts are available on request.",
     cta: ["/contact", "Contact the Academy"],
   },
 };
@@ -91,7 +91,6 @@ const st = state === "active" ? null : states[state] ?? states.closed;
         {(heading || lede) && (
           <header class="en-head af-head">
             <div>
-              <p class="eyebrow">Affiliate programme</p>
               {heading && <h1>{heading}</h1>}
               {lede && <p>{lede}</p>}
             </div>

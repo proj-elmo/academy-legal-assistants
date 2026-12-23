@@ -64,7 +64,7 @@ const handler: APIRoute = async ({ locals, url }) => {
     accent: branded ? "#2F5D7C" : null,
     eyebrow: "In partnership",
     headline: `Professional development for ${name} members`,
-    intro: `${name} members can try the Academy's free interactive lesson, then work towards ALA certification with realistic law-firm simulations and automatically marked assessments.`,
+    intro: `${name} members can try the Academy's free interactive lesson, then study towards ALA certification: graded module assessments, certification simulations set in fictional law firms and a final examination.`,
     offer: promo ? `Members receive 10% off with the code below.` : "",
     promoCode,
     campaign: "members",

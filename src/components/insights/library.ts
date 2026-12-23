@@ -45,7 +45,7 @@ export function resultsHtml(opts: { cards: Card[]; total: number; pages: number;
   const filtered = !!(state.q || state.category || state.tags.length || state.format || state.series);
   const head = `<div class="ins-results-head"><p class="ins-count" data-lib-count>${total === 0 ? "No articles" : `${total} ${total === 1 ? "article" : "articles"}`}${filtered ? " match" : ""}${total > 0 ? `<span class="ins-count-sort"> · ${esc(sortLabel)}${pages > 1 ? ` · page ${Math.min(state.page, pages)} of ${pages}` : ""}</span>` : ""}</p>${chipsHtml(state, names)}</div>`;
   if (!cards.length) {
-    return `${head}<div class="ins-empty"><p class="ins-empty-title">${filtered ? "Nothing matches those filters yet." : "No articles here yet."}</p><p>${filtered ? `Try fewer filters or a different search term, or <a href="/insights#library" data-lib-link>browse the whole library</a>.` : "New articles appear here as they are published."}</p></div>`;
+    return `${head}<div class="ins-empty"><p class="ins-empty-title">${filtered ? "No articles match these filters." : "No articles here yet."}</p><p>${filtered ? `Try fewer filters or a different search term, or <a href="/insights#library" data-lib-link>browse the whole library</a>.` : "New articles appear here as they are published."}</p></div>`;
   }
   return `${head}<div class="ins-rows">${cards.map((c) => rowHtml(c)).join("")}</div>${paginationHtml(state, pages)}`;
 }

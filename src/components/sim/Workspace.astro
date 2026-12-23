@@ -251,14 +251,14 @@ const fullPanes = new Set(["calendar", "tasks", "billing", "chat"]);
           <p class="ws-crumb small muted ws-mono">{m.ref}</p>
           <h2 class="ws-arth">{m.title}</h2>
           <dl class="ws-dl">
-            <dt>Client</dt><dd>{c?.name}{c?.contact && <span class="muted"> — {c.contact}</span>}{c?.email && <span class="ws-block small muted">{c.email}</span>}</dd>
+            <dt>Client</dt><dd>{c?.name}{c?.contact && <span class="muted"> · {c.contact}</span>}{c?.email && <span class="ws-block small muted">{c.email}</span>}</dd>
             <dt>Practice area</dt><dd>{m.practiceArea}</dd>
             <dt>Fee earner</dt><dd>{R.person(m.feeEarner).name}</dd>
             <dt>Status</dt><dd>{m.status}</dd>
             {m.openedLabel && <><dt>Opened</dt><dd>{m.openedLabel}</dd></>}
           </dl>
           {c?.notes && <p class="small"><strong>Client notes:</strong> {c.notes}</p>}
-          {mt.length > 0 && <><h3 class="ws-sub">Open tasks</h3><ul class="small">{mt.map((t) => <li>{t.title} — due {t.dueLabel ?? t.due}</li>)}</ul></>}
+          {mt.length > 0 && <><h3 class="ws-sub">Open tasks</h3><ul class="small">{mt.map((t) => <li>{t.title}, due {t.dueLabel ?? t.due}</li>)}</ul></>}
         </article>
       );
     })}

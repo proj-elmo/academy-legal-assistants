@@ -18,7 +18,6 @@ const statusTag: Record<string, string> = { active: "tag-ok", pending: "tag-gold
 <App title="Partner accounts" wide>
   <header class="og-head">
     <div>
-      <p class="eyebrow">Partnerships</p>
       <h1>Your partner accounts</h1>
     </div>
   </header>
@@ -53,7 +52,7 @@ const statusTag: Record<string, string> = { active: "tag-ok", pending: "tag-gold
   {seats.length > 0 && (
     <section class="og-sec" style="margin-top:2.5rem" aria-labelledby="my-seats-h">
       <h2 id="my-seats-h">Your group places</h2>
-      <p class="og-note">Places on the programme arranged by an organisation. You control whether your individual progress is shared; the organisation always sees anonymous totals.</p>
+      <p class="og-note">Places on the programme arranged for you by an organisation. You decide whether your individual progress is shared. The organisation always sees anonymous totals.</p>
       <ul class="og-orgs">
         {seats.map((s) => (
           <li>

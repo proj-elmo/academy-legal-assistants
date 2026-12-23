@@ -15,9 +15,8 @@ const failed = Astro.url.searchParams.get("briefing_error")?.slice(0, 200) ?? ""
 <section class={`ins-briefing ins-briefing-${variant}`} aria-labelledby={hid} id={id}>
   <div class="ins-briefing-inner">
     <div class="ins-briefing-intro">
-      <p class="ins-briefing-mark" aria-hidden="true">ALA Briefing</p>
-      <h2 id={hid}>{variant === "page" ? "Subscribe" : heading === "ALA Briefing" ? "The briefing for legal support professionals." : heading}</h2>
-      <p>Periodic, considered email from the Academy's editorial team: new Insights articles, practical guidance and new learning resources. No daily noise, no third-party advertising.</p>
+      <h2 id={hid}>{variant === "page" ? "Subscribe to ALA Briefing" : heading}</h2>
+      <p>An occasional email from the Academy's editorial team with new ALA Insights articles, practical guidance for legal support work and new Academy learning resources, on the topics you choose. It contains no third-party advertising.</p>
     </div>
     <form class="ins-briefing-form" method="post" action="/api/newsletter/subscribe" data-briefing-form novalidate>
       <input type="hidden" name="source" value={source} />

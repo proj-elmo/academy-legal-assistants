@@ -1,8 +1,8 @@
 ---
 {
   "slug": "professional-standards-in-legal-administration",
-  "title": "Professional standards for legal assistants: what the SRA framework means for support staff",
-  "dek": "Legal assistants are not regulated as individuals, but every one of them works inside a regulated firm. How the SRA's standards reach the support desk, the duties that shape the working day, and what to do when something goes wrong.",
+  "title": "What professional standards apply to legal assistants?",
+  "dek": "Legal assistants are not regulated as individuals, but they work inside regulated firms. How the SRA's professional standards apply to legal assistants and other support staff, the duties that shape daily work, and what to do when something goes wrong.",
   "format": "explainer",
   "category": "professional-development",
   "tags": [
@@ -66,13 +66,13 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Legal assistants are not individually regulated, but their firms are, and the SRA's standards shape how support staff are expected to work.",
-    "The SRA Principles, including honesty, integrity and acting in each client's best interests, describe the behaviour expected of everyone in a regulated firm.",
-    "Firms must make sure staff are competent and supervised, and the SRA can restrict a non-solicitor's future employment in regulated firms through a section 43 order.",
-    "Daily work turns on confidentiality, data protection, conflicts, anti-money laundering procedures, accurate records and staying within the limits of the role.",
-    "When something goes wrong, tell your supervisor promptly. Quiet fixes turn mistakes into conduct problems."
+    "Find out who your firm's COLP, COFA, MLRO and data protection lead are before you need them.",
+    "Report any mistake to your supervisor straight away and do not alter, delete or backdate anything on the file.",
+    "Flag any possible connection you notice during a conflict check, even if you are unsure it matters.",
+    "Tell your supervisor if you are given work beyond your training, because firms must make sure staff are competent and supervised.",
+    "Pass any sign of client dissatisfaction to the solicitor or the complaints process on the same day."
   ],
-  "seoTitle": "Professional standards for legal assistants (SRA context)",
+  "seoTitle": "What professional standards apply to legal assistants?",
   "seoDescription": "How professional standards apply to legal assistants in England and Wales: the SRA framework, everyday duties, escalation and what to do when it goes wrong.",
   "sources": [
     {
@@ -368,15 +368,15 @@
   ]
 }
 ---
-## Professional standards for legal assistants in a regulated firm
+## Which professional standards apply to legal assistants?
 
-The odd thing about professional standards for legal assistants is that nobody regulates you personally, and yet they govern almost everything you do. Legal assistants, legal secretaries and most paralegals are not regulated as individuals in England and Wales. There is no register to sign, no practising certificate to renew. Yet they spend every working day inside regulated firms, next to regulated solicitors, handling information and money that the law guards jealously. Those standards reach everything from what you say in the lift to how you write a file note.
+The professional standards that apply to legal assistants come through the firms they work for. Legal assistants, legal secretaries and most paralegals are not regulated as individuals in England and Wales: there is no register to join and no practising certificate to renew. They do, however, work inside regulated firms, alongside regulated solicitors, handling information and money that the law closely protects. Through the firm, the Solicitors Regulation Authority's standards shape most of their work, including what they say about clients outside the office and how they write a file note.
 
-This guide explains how those standards reach support staff, the duties that matter most day to day, and what to do when something goes wrong. It opens our professional standards series; for more depth, read [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) and [developing professional judgement](/insights/developing-professional-judgement).
+This guide explains how those standards apply to support staff, the duties that matter most day to day, and what to do when something goes wrong. It is the first article in our professional standards series; for more detail, read [client confidentiality in legal practice](/insights/client-confidentiality-in-legal-practice) and [developing professional judgement](/insights/developing-professional-judgement).
 
-## How the SRA's standards reach support staff
+## How do the SRA's standards apply to support staff?
 
-The Solicitors Regulation Authority regulates solicitors and the firms they work in through the SRA Standards and Regulations. Three parts of that framework matter most here.
+The SRA regulates solicitors and the firms they work in through the SRA Standards and Regulations. Three parts of that framework are most relevant to support staff.
 
 ### The SRA Principles
 
@@ -389,22 +389,22 @@ The SRA Principles set out the fundamental behaviour expected of solicitors and 
 - in a way that encourages equality, diversity and inclusion; and
 - in the best interests of each client.
 
-The Principles are addressed to solicitors and firms. A firm, though, can only live up to them if everyone in the building does too. A legal assistant who is dishonest with a client, or careless with their interests, can put the firm in breach just as surely as a partner can.
+The Principles are addressed to solicitors and firms. A firm can only meet them, however, if everyone who works there does too. A legal assistant who is dishonest with a client, or careless with their interests, can put the firm in breach as much as a partner can.
 
 ### The Code of Conduct for Firms
 
-The SRA's Code of Conduct for Firms puts duties on the firm itself. Among them, firms must make sure their managers and employees are competent to do their jobs, and must have an effective system for supervising client matters. The SRA's supervision guidance is blunt that arrangements which exist only on paper are not enough; they have to work. The Code also requires firms to keep the affairs of current and former clients confidential.
+The SRA's Code of Conduct for Firms places duties on the firm itself. Among them, firms must make sure their managers and employees are competent to do their jobs, and must have an effective system for supervising client matters. The SRA's supervision guidance makes clear that arrangements which exist only on paper are not enough; they must work in practice. The Code also requires firms to keep the affairs of current and former clients confidential.
 
-Translated to the support desk: you should be trained for what you do, supervised by someone responsible for the matter, and comfortable asking questions. If you are handed something beyond your competence, saying so is part of meeting the standard. It is not a confession of failure.
+For support staff, this means you should be trained for the work you do, supervised by someone responsible for the matter, and able to ask questions. If you are given work beyond your competence, saying so is part of meeting the standard.
 
 ### Consequences for individuals
 
-Support staff may not be individually regulated, but the SRA is not powerless over them. Under section 43 of the Solicitors Act 1974, the SRA (or the Solicitors Disciplinary Tribunal) can make an order preventing a non-solicitor who has, for example, been convicted of a relevant offence or been involved in serious misconduct in a legal practice from working in an SRA-regulated firm without the SRA's prior permission. The SRA publishes these decisions, so misconduct can follow someone from firm to firm for years.
+Although support staff are not individually regulated, the SRA has powers in relation to them. Under section 43 of the Solicitors Act 1974, the SRA (or the Solicitors Disciplinary Tribunal) can make an order preventing a non-solicitor from working in an SRA-regulated firm without the SRA's prior permission. Such an order can be made where, for example, the person has been convicted of a relevant offence or been involved in serious misconduct in a legal practice. The SRA publishes these decisions, so they can affect a person's employment for years.
 
 > [!KEY] The practical summary
 > You are not personally regulated, but you are expected to behave as if the firm's regulatory duties were your own, because the firm can only meet them through you.
 
-## The duties that shape the working day
+## Which duties shape the working day?
 
 ```process
 Confidentiality | Everything about a client's affairs, including the fact that they are a client, is confidential.
@@ -418,33 +418,33 @@ Escalation | Raise concerns and mistakes promptly with the right person.
 
 ### Confidentiality
 
-This is the duty support staff bump into most often. The SRA's guidance explains that firms must keep the affairs of current and former clients confidential unless disclosure is required or permitted by law or the client consents. On the ground, that means the conversation on the train, the caller who claims to be the client's husband, the email sent to the wrong Sarah and the tempting social media post. Our dedicated guide to [keeping client affairs confidential](/insights/client-confidentiality-in-legal-practice) covers the duty, how it differs from legal privilege, and the usual traps.
+Support staff encounter this duty more than any other. The SRA's guidance explains that firms must keep the affairs of current and former clients confidential unless disclosure is required or permitted by law or the client consents. In practice, it covers conversations in public places, callers who claim to be a client's relative, emails sent to the wrong recipient and social media posts. Our guide to [keeping client affairs confidential](/insights/client-confidentiality-in-legal-practice) covers the duty, how it differs from legal privilege, and the most common risks.
 
 ### Data protection
 
-Law firms process large amounts of personal data, much of it sensitive. Under UK GDPR and the Data Protection Act 2018, personal data must be processed lawfully, kept secure and used only for proper purposes. When a personal data breach happens, the ICO's guidance explains that, if it is likely to result in a risk to people's rights and freedoms, the organisation must report it to the ICO without undue delay and, where feasible, within 72 hours of becoming aware of it. That clock is why breaches must be reported internally at once: the firm needs the time to assess them. If you work away from the office, our guide to [managing confidential information remotely](/insights/managing-confidential-information-remotely) covers the practical controls, and [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals) explains the threats.
+Law firms process large amounts of personal data, much of it sensitive. Under UK GDPR and the Data Protection Act 2018, personal data must be processed lawfully, kept secure and used only for proper purposes. The ICO's guidance explains that if a personal data breach is likely to result in a risk to people's rights and freedoms, the organisation must report it to the ICO without undue delay and, where feasible, within 72 hours of becoming aware of it. That time limit is why breaches must be reported internally at once, so the firm has time to assess them. If you work away from the office, our guide to [managing confidential information remotely](/insights/managing-confidential-information-remotely) covers the practical controls, and [cybersecurity for legal support professionals](/insights/cybersecurity-for-legal-support-professionals) explains the threats.
 
 ### Conflicts of interest
 
-A firm generally cannot act for two clients whose interests conflict, or where its own interests conflict with a client's. Support staff are often involved in conflict checks at file opening. Your part is to follow the procedure carefully and flag anything that looks like a connection, even if you are not sure it matters. The partner would far rather hear about the surname match now than from the other side later.
+A firm generally cannot act for two clients whose interests conflict, or where its own interests conflict with a client's. Support staff are often involved in conflict checks when a file is opened. Your part is to follow the procedure carefully and flag anything that looks like a connection, even if you are unsure whether it matters. A possible match is far easier to deal with at file opening than later in the matter.
 
 ### Anti-money laundering and fraud
 
-Many legal services fall within the scope of the Money Laundering Regulations 2017. Firms in scope must have policies and procedures, appoint officers such as a money laundering reporting officer (MLRO), and train relevant staff; the SRA has published a thematic review on that training. Support staff often collect identity documents and see payment information, which puts them in the front row for warning signs. Suspicions go to the MLRO, and you must not tip off the person concerned. Payment diversion fraud, where criminals impersonate clients or firms to redirect money, is a close cousin: changes to bank details are always verified through the firm's procedure, however urgent the email sounds.
+Many legal services fall within the scope of the Money Laundering Regulations 2017. Firms in scope must have policies and procedures, appoint officers such as a money laundering reporting officer (MLRO), and train relevant staff; the SRA has published a thematic review on that training. Support staff often collect identity documents and see payment information, so they are well placed to notice warning signs. Suspicions go to the MLRO, and you must not alert the person concerned. Payment diversion fraud, in which criminals impersonate clients or firms to redirect money, is a related risk: changes to bank details must always be verified through the firm's procedure, however urgent the request appears.
 
 ### Honesty and accurate records
 
-File notes, attendance notes, time records and correspondence must be accurate and contemporaneous. Never alter, backdate or "tidy up" a record to make something look better. Doing so turns an ordinary error into a question of honesty, and those are treated very differently.
+File notes, attendance notes, time records and correspondence must be accurate and contemporaneous. Never alter, backdate or rewrite a record to make something look better. Doing so turns an ordinary error into a question of honesty, which is treated far more seriously.
 
 ### The limits of the role
 
-Legal support professionals support solicitors. They do not give legal advice or carry on reserved legal activities, which the Legal Services Act 2007 limits to authorised or exempt people. The line is easiest to see in client conversations: explaining a process or what a document is for is helpful; telling a client what they should do about their legal position is advice, and it belongs with the solicitor.
+Legal support professionals support solicitors. They do not give legal advice or carry on reserved legal activities, which the Legal Services Act 2007 limits to authorised or exempt people. The boundary is clearest in client conversations: explaining a process or what a document is for is helpful; telling a client what they should do about their legal position is advice, and it belongs with the solicitor.
 
 {{exercise:psla-which-duty}}
 
-## Who to go to
+## Who should you go to with a concern?
 
-Most firms have named people with compliance responsibilities. The acronyms you will hear include:
+Most firms have named people with compliance responsibilities. The roles you are likely to hear about include:
 
 | Role | Typical responsibility |
 | --- | --- |
@@ -454,44 +454,42 @@ Most firms have named people with compliance responsibilities. The acronyms you 
 | MLRO (Money Laundering Reporting Officer) | Receiving internal suspicion reports |
 | Data protection lead or DPO | Data protection questions and breaches |
 
-If you cannot work out where a concern belongs, tell your supervisor. What matters is that it reaches someone quickly.
+If you are unsure where a concern belongs, tell your supervisor. The priority is that it reaches someone quickly.
 
-## When something goes wrong
+## What should you do when something goes wrong?
 
-Everyone makes mistakes, partners very much included. The professional standard is honesty and speed, and perfection is not on the list.
+Everyone makes mistakes, including senior lawyers. The professional standard is to report them honestly and promptly.
 
 1. **Report it straight away** to your supervisor or whoever your firm's procedure names.
 2. **Do not fix it quietly** or delete anything. The firm may have duties to assess and, in some cases, report the problem.
 3. **Help contain it** as directed.
 4. **Record what happened** accurately.
-5. **Learn from it**, and if a process let the error through, suggest an improvement.
+5. **Learn from it**, and if a process allowed the error, suggest an improvement.
 
-In serious cases firms have their own reporting duties to the SRA, explained in the SRA's guidance on reporting and notification obligations. Prompt internal reporting gives the firm its best chance of meeting them and protecting clients.
+In serious cases firms have their own reporting duties to the SRA, explained in the SRA's guidance on reporting and notification obligations. Prompt internal reporting gives the firm the best chance of meeting them and protecting clients.
 
 {{exercise:psla-mistake-response}}
 
-## Client care and service standards
+## What client care standards apply?
 
-Professional standards also describe how clients should be treated, which is where support staff make their mark most visibly. The SRA's codes include requirements about giving clients information about their matter, costs and complaints, and about treating them fairly. Clients notice:
+Professional standards also describe how clients should be treated, and this is where support staff have the most visible effect. The SRA's codes include requirements about giving clients information about their matter, costs and complaints, and about treating them fairly. In practice, that means:
 
-- **Courtesy and patience**, particularly with clients who are anxious, grieving or in the middle of a dispute.
-- **Promises kept.** If you say someone will call back today, make sure they do, or update the client before the day is out.
-- **Plain language** when explaining processes, without wandering into advice.
-- **Complaints recognised.** If a client sounds dissatisfied, do not argue and do not let it slide. Record it and pass it promptly to the solicitor or the firm's complaints process. Firms have obligations about how complaints are handled, and an early, calm response often settles things.
+- **Courtesy and patience**, particularly with clients who are anxious, bereaved or involved in a dispute.
+- **Keeping promises.** If you say someone will call back today, make sure they do, or update the client before the end of the working day.
+- **Plain language** when explaining processes, without giving advice.
+- **Recognising complaints.** If a client sounds dissatisfied, do not argue and do not ignore it. Record it and pass it promptly to the solicitor or the firm's complaints process. Firms have obligations about how complaints are handled, and an early, calm response often resolves the issue.
 
-## Equality, respect and the working environment
+## How does equality and respect apply at work?
 
-The SRA Principles include acting in a way that encourages equality, diversity and inclusion. Day to day, that means treating clients, colleagues and everyone else fairly, respectfully and without discrimination. It includes making reasonable adjustments for clients and colleagues who need them, for example offering information in an accessible format or allowing extra time for a meeting. If you see behaviour that worries you, aimed at a client or a colleague, raise it through the firm's procedures.
+The SRA Principles include acting in a way that encourages equality, diversity and inclusion. In daily work, that means treating clients, colleagues and others fairly, respectfully and without discrimination. It includes making reasonable adjustments for clients and colleagues who need them, for example offering information in an accessible format or allowing extra time for a meeting. If you see behaviour towards a client or colleague that concerns you, raise it through the firm's procedures.
 
-## Social media and life outside work
+## Do professional standards apply on social media?
 
-Professional standards do not clock off at 5.30. Comments about clients, cases, opponents, judges or your own firm on social media can breach confidentiality, damage trust in the firm and, in serious cases, become a conduct matter. The rules are short: never mention clients or matters, never post pictures of your desk or screens, and remember that "anonymous" details have a way of identifying people.
+Professional standards continue to apply outside working hours. Comments about clients, cases, opponents, judges or your own firm on social media can breach confidentiality, damage trust in the firm and, in serious cases, become a conduct matter. Never mention clients or matters, never post pictures of your desk or screens, and remember that apparently anonymous details can still identify people.
 
 ## Frequently asked questions
 
 ```qa
-Q: Can the SRA take action against a legal assistant?
-A: Legal assistants are not individually regulated, but the SRA can make a section 43 order restricting a non-solicitor's employment in regulated firms in certain circumstances, such as relevant criminal convictions or serious misconduct in a legal practice. Firms can also be held responsible for their staff's conduct.
 Q: Do I have to follow the SRA Code of Conduct?
 A: The codes are addressed to solicitors and firms, not to support staff directly. Your firm can only comply through the people who work there, though, so your employer will expect you to work in line with them, and many of its policies reflect them.
 Q: What should I do if a solicitor asks me to do something I think is wrong?
@@ -500,10 +498,10 @@ Q: Is it a breach to discuss a matter with a colleague?
 A: Not if the colleague needs to know for their work. Discussing matters with colleagues who are not involved, or who sit on the other side of an information barrier, can be.
 ```
 
-## Putting professional standards into practice
+## How do you apply professional standards in practice?
 
-Knowing the rules gets you to the starting line. Applying them to a situation you have never met before takes judgement, which grows with experience, reflection and decent supervision. Our guide to [building professional judgement](/insights/developing-professional-judgement) sets out a practical method, and [how solicitors and legal support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together) explains the working relationships that make supervision function.
+Knowing the rules is the first step. Applying them to an unfamiliar situation takes judgement, which develops with experience and good supervision. Our guide to [building professional judgement](/insights/developing-professional-judgement) sets out a practical method, and [how solicitors and legal support teams work together](/insights/how-solicitors-and-legal-support-teams-work-together) explains the working relationships that make supervision effective.
 
-Professional conduct and confidentiality, onboarding and compliance, and data protection are each full modules in the Academy's programme; see the [ALA Certified Legal Assistant qualification](/qualification) for the competencies it assesses. ALA credential holders also sign up to the Academy's own [code of conduct](/code-of-conduct), which commits them, among other things, to confidentiality and to never holding themselves out as solicitors. For a short, practical scenario first, the [free first-day lesson](/first-day) includes deciding how a concern should travel through a firm.
+The Academy's programme includes full modules on professional conduct and confidentiality, on onboarding and compliance, and on data protection; see the [ALA Certified Legal Assistant qualification](/qualification) for the competencies it assesses. ALA credential holders also agree to the Academy's own [code of conduct](/code-of-conduct), which commits them, among other things, to confidentiality and to never holding themselves out as solicitors. For a short, practical scenario first, the [free first-day lesson](/first-day) includes deciding how a concern should be raised within a firm.
 
 This article is professional education, not legal or regulatory advice. It describes England and Wales; regulatory requirements change, so check the SRA and ICO's current guidance.

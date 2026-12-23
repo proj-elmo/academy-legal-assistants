@@ -1,8 +1,8 @@
 ---
 {
   "slug": "legal-terminology-for-legal-assistants",
-  "title": "Legal terminology for legal assistants: the words that change what you do next",
-  "dek": "A working vocabulary for legal support in England and Wales, sorted by what each term means for your next move rather than alphabetically: parties, disputes, transactions, correspondence markings and the shorthand of the office.",
+  "title": "Which legal terms do legal assistants need to know?",
+  "dek": "The legal terminology legal assistants use in England and Wales, grouped by what each term means for the next step in your work: people and roles, disputes, transactions, correspondence markings and office abbreviations.",
   "format": "explainer",
   "category": "practical-skills",
   "tags": [
@@ -53,13 +53,12 @@
     "England and Wales"
   ],
   "takeaways": [
-    "Learn terms by what they make you do. Some words change how a document is filed, who may see it or when something falls due.",
-    "\"Without prejudice\" and \"subject to contract\" are markings with real consequences. Never add or remove them without the fee earner's instruction.",
-    "\"Service\" and \"filing\" are separate steps with separate dates. Muddling them is a classic diary error.",
-    "Modern civil procedure in England and Wales uses plain terms (claimant, without notice) where older documents use Latin or older words.",
-    "Keep your own glossary for the practice area you support, and ask when unsure. Fee earners prefer a question to a guess."
+    "Ask the fee earner before adding or removing a without prejudice or subject to contract marking.",
+    "Diarise filing and service as separate steps with separate dates, as the fee earner instructs.",
+    "Note any word that means different things in different departments, such as disclosure and completion, with both meanings.",
+    "Keep a personal glossary for your practice area with the term, a plain-English meaning and what it means for your work."
   ],
-  "seoTitle": "Legal terminology for legal assistants (England and Wales)",
+  "seoTitle": "Which legal terms do legal assistants need to know?",
   "seoDescription": "The legal terminology legal assistants in England and Wales use daily, grouped by what it means for your work: parties, disputes, deals and correspondence.",
   "sources": [
     {
@@ -317,16 +316,16 @@
   ]
 }
 ---
-## Why legal terminology is a practical skill
+## Which legal terminology matters most for a legal assistant?
 
-Legal terminology has a reputation as a moat dug to keep outsiders out. For a legal assistant it is something far more mundane: the information you need to do the job right. You cannot file a document properly, diarise a date or take an accurate message if the words in front of you might as well be in Old Norse.
+The legal terminology that matters most is the set of terms that change what you should do next: how a document is filed, who may see it, or when something falls due. You cannot file a document properly, diarise a date or take an accurate message without understanding the words in front of you.
 
-The good news is that nobody expects you to swallow a law dictionary. You need to recognise the terms that change what you should do next, and to know when to ask. This guide groups the core vocabulary of legal support in England and Wales by exactly that test. It forms part of our wider guide to [the practical skills legal assistants need](/insights/essential-practical-skills-for-legal-assistants).
+You do not need to learn a law dictionary. You need to recognise the terms that affect your next action and to know when to ask. This guide groups the core vocabulary of legal support in England and Wales on that basis. It forms part of our wider guide to [the practical skills legal assistants need](/insights/essential-practical-skills-for-legal-assistants).
 
 > [!NOTE] Terms vary by jurisdiction and firm
 > The terms below are as used in England and Wales. Scotland and Northern Ireland have their own legal systems and vocabulary. Every firm also has its own internal shorthand, so keep a note of yours.
 
-## People and roles
+## Which terms describe people and roles?
 
 | Term | Meaning | Why it matters to you |
 |---|---|---|
@@ -341,7 +340,7 @@ For how these people fit together, see [the structure of a law firm](/insights/u
 
 ## Legal terminology for disputes and court work
 
-Civil disputes in England and Wales are governed by the Civil Procedure Rules (CPR). The CPR swapped a lot of older terms for plainer ones, so the old words still surface in older documents and in the mouths of longer-serving partners.
+Civil disputes in England and Wales are governed by the Civil Procedure Rules (CPR). The CPR replaced many older terms with plainer ones, but the older words still appear in older documents and are still used by some longer-serving lawyers.
 
 | Term | Meaning | Why it matters to you |
 |---|---|---|
@@ -352,31 +351,31 @@ Civil disputes in England and Wales are governed by the Civil Procedure Rules (C
 | Directions / order | The court's instructions on how the case will proceed, usually with dates | Read it for dates the day it arrives; diarise them for the fee earner to check |
 | Disclosure | Identifying documents and making them available to the other party | A large, document-heavy exercise where legal assistants often help |
 | Witness statement | A witness's written evidence, verified by a statement of truth | Strict format and deadlines |
-| Bundle | An indexed, paginated set of documents for a hearing | Court guidance sets the requirements; accuracy is everything |
+| Bundle | An indexed, paginated set of documents for a hearing | Court guidance sets the requirements; accuracy is essential |
 | Without notice | An application made without telling the other party first (older term: ex parte) | Usually urgent; escalate immediately |
 | Limitation period | The time limit for starting a claim, mostly set by statute | Set by the fee earner; missing it can end a claim. For example, the Limitation Act 1980 sets six years for many simple contract claims |
 
-### Service and filing: two different steps
+### What is the difference between service and filing?
 
-**Filing** means delivering a document to the court. **Service** means delivering it to another party in a way the rules recognise. They are separate steps, often with separate deadlines, and the rules on when a document counts as served are technical. Never assume that because something has been filed it has been served, or the other way round. Diarise each step as the fee earner instructs. Our guide to [keeping on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) explains how to record them.
+**Filing** means delivering a document to the court. **Service** means delivering it to another party in a way the rules recognise. They are separate steps, often with separate deadlines, and the rules on when a document counts as served are technical. Do not assume that a document that has been filed has also been served, or the reverse. Diarise each step as the fee earner instructs. Our guide to [keeping on top of deadlines in a law firm](/insights/managing-deadlines-in-a-law-firm) explains how to record them.
 
-## Transactions
+## Which terms are used in transactions?
 
 | Term | Meaning | Why it matters to you |
 |---|---|---|
 | Heads of terms | A summary of the main agreed points before the full documents are drafted | Usually not meant to be legally binding (apart from specific clauses); check the marking |
-| Due diligence | Investigating a business or property before a deal | Produces mountains of documents to organise and track |
+| Due diligence | Investigating a business or property before a deal | Produces large volumes of documents to organise and track |
 | Exchange (of contracts) | In conveyancing, the point at which the parties become legally bound | A critical moment; funds, documents and authority must all be in place |
-| Completion | The point at which the transaction takes effect: ownership passes, money is paid | A fixed date, and usually a day of frantic coordination |
+| Completion | The point at which the transaction takes effect: ownership passes, money is paid | A fixed date, and usually a day of close coordination |
 | Searches | Enquiries of local authorities and others about a property | Ordered and tracked by support staff in many firms |
 | Disclosure letter | In a corporate deal, the seller's letter qualifying the warranties | Same word as litigation "disclosure", entirely different meaning |
 | Engrossment | The final, clean version prepared for signature | Version control matters: never engross from the wrong draft |
 
-Context decides meaning. "Disclosure" and "completion" mean different things in different departments, which is exactly why a glossary for your own area earns its keep. For deals, see our [introduction to corporate legal support](/insights/introduction-to-corporate-legal-support); for disputes, the [introduction to litigation support](/insights/introduction-to-litigation-support).
+Context determines meaning. "Disclosure" and "completion" mean different things in different departments, which is why a glossary for your own area is useful. For transactions, see our [introduction to corporate legal support](/insights/introduction-to-corporate-legal-support); for disputes, the [introduction to litigation support](/insights/introduction-to-litigation-support).
 
-## Correspondence markings that change handling
+## Which correspondence markings change how a document is handled?
 
-A few words at the top of a letter or email carry real legal weight. Recognise them, handle them correctly, and never add or remove one without the fee earner's instruction.
+A few words at the top of a letter or email have legal significance. Recognise them, handle them correctly, and never add or remove one without the fee earner's instruction.
 
 ```document
 Common correspondence markings (illustrative)
@@ -396,7 +395,7 @@ PRIVATE AND CONFIDENTIAL [5]
 
 {{exercise:terms-without-prejudice}}
 
-## The shorthand of the office
+## Which abbreviations are common in a law firm?
 
 | Abbreviation | Meaning |
 |---|---|
@@ -410,20 +409,20 @@ PRIVATE AND CONFIDENTIAL [5]
 | ADR | Alternative dispute resolution, such as mediation |
 | HMLR | HM Land Registry |
 
-A handful of Latin phrases cling on in everyday practice: inter alia (among other things), pro bono (free of charge, for the public good) and bona fide (genuine). Use plain English in your own drafting wherever you can. If the fee earner wants Latin, they will put it in themselves.
+A few Latin phrases remain in everyday practice: inter alia (among other things), pro bono (free of charge, for the public good) and bona fide (genuine). Use plain English in your own drafting wherever you can. If the fee earner wants Latin, they will put it in themselves.
 
 {{exercise:terms-sort-by-context}}
 
-## Explaining terms to clients
+## Can you explain legal terms to clients?
 
-Clients often ask what a word means, and telling them is fine: "a defence is the other side's formal written response to the claim". Telling them what it means for their case is advice, and that is for the solicitor. Plain English guidance, the government's own included, recommends explaining a legal term in plain language wherever it has to be used. See [our guide to legal correspondence and professional communication](/insights/legal-correspondence-and-professional-communication) for more on tone and where the line sits.
+Clients often ask what a word means, and you can tell them: "a defence is the other side's formal written response to the claim". Telling them what it means for their case is advice, and that is for the solicitor. Plain English guidance, including the government's own, recommends explaining a legal term in plain language wherever it has to be used. See [our guide to legal correspondence and professional communication](/insights/legal-correspondence-and-professional-communication) for more on tone and where the boundary sits.
 
-## How to build your vocabulary fast
+## How do you build your legal vocabulary?
 
 1. **Keep a personal glossary** for the practice area you support: the term, a plain-English meaning and what it means for your work.
-2. **Read the documents you file.** Five minutes skimming an order or a contract teaches more than an hour with a dictionary.
-3. **Ask, then write the answer down.** Fee earners would much rather field a question than unpick a guess.
+2. **Read the documents you file.** Five minutes reading an order or a contract teaches you more than an hour with a dictionary.
+3. **Ask, then write the answer down.** Fee earners would much rather answer a question than unpick a guess.
 4. **Watch for words with two meanings** in different contexts, and note both.
-5. **Practise in context.** The Academy's [free first-day lesson](/first-day) uses real-world terms in a simulated working day, and the [ALA curriculum](/curriculum) includes a full module on legal terminology and concepts.
+5. **Practise in context.** The Academy's [free first-day lesson](/first-day) uses everyday legal terms in a simulated working day, and the [ALA curriculum](/curriculum) includes a full module on legal terminology and concepts.
 
 {{cta:free-lesson}}

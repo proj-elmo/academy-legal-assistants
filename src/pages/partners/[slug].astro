@@ -81,13 +81,13 @@ const canInstal = instalmentsOffered(p, "complete") && instQ.plan === "instalmen
 const months = p.completeIncludedMonths;
 const products = (c?.products ?? []).map((id) => id === "certification"
   ? {
-      id, name: PRODUCT_NAMES.certification, price: money(certQ.total), note: "One payment. The certification you earn is permanent.",
-      points: [`The full programme: ${stats.lessons} lessons, about ${stats.hours} hours`, `${stats.simulations} law-firm simulations and graded assessments`, "Final examination, certificate and public verification"],
+      id, name: PRODUCT_NAMES.certification, price: money(certQ.total), note: "Paid in one payment. Certification, once earned, does not expire.",
+      points: [`The full programme: ${stats.lessons} lessons, about ${stats.hours} hours`, `${stats.simulations} law-firm simulations and graded assessments`, "A final examination, then a certificate and public verification page when you pass"],
     }
   : {
       id, name: PRODUCT_NAMES.complete, price: money(completeQ.total),
       note: canInstal ? `One payment, or ${instQ.schedule.length} interest-free monthly instalments.` : "One payment.",
-      points: ["Everything in ALA Certification", `${months === 12 ? "The first year" : `The first ${months} months`} of membership from certification`, "Academy CPD library to keep your certification active"],
+      points: ["Everything in ALA Certification", `${months === 12 ? "The first year" : `The first ${months} months`} of membership from certification`, "CPD units to maintain Active ALA Certified status"],
     });
 
 const scenes = LESSON.scenes.filter((x) => x.id !== "intro" && x.id !== "results");
@@ -111,7 +111,7 @@ const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
     <>
       {page.preview && (
         <div class="pt-preview" role="status" data-testid="preview-bar">
-          <div class="wrap"><strong>Preview — not published.</strong> <span>Status: {page.row.status}. This page is hidden from search engines and only visible with the preview link.{!page.branded && " Partner branding is not yet approved, so the Academy's identity is shown."}</span></div>
+          <div class="wrap"><strong>Preview: not published.</strong> <span>Status: {page.row.status}. This page is hidden from search engines and only visible with the preview link.{!page.branded && " Partner branding is not yet approved, so the Academy's identity is shown."}</span></div>
         </div>
       )}
       <div class="pt-land" style={accentStyle} data-branded={page.branded ? "1" : "0"}>
@@ -150,7 +150,7 @@ const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
             <div class="wrap">
               <div class="mk-sh">
                 <h2 id="pt-prod-h">Work towards ALA certification</h2>
-                <p>Start with the free lesson. When you are ready, enrol in the programme that suits you. Prices are the Academy's standard prices{promo ? ", before your code is applied at checkout" : ""}.</p>
+                <p>You can start with the free lesson and enrol when you are ready. Prices are the Academy's standard prices{promo ? ", before your code is applied at checkout" : ""}.</p>
               </div>
               <div class="pt-products">
                 {products.map((x) => (
@@ -175,7 +175,7 @@ const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
                 <p class="eyebrow">Free interactive lesson</p>
                 <h2 id="pt-demo-h">{LESSON.title}</h2>
                 <p>{LESSON.summary}</p>
-                <p class="small muted">About {LESSON.estimatedMinutes} minutes · no registration or card needed to start.</p>
+                <p class="small muted">About {LESSON.estimatedMinutes} minutes · no account or payment card needed.</p>
                 <a class="btn btn-gold" href={withRef("/first-day")} data-testid="cta-demo"><span class="arrow">Start the free lesson</span></a>
               </div>
               <ol class="pt-day" aria-label="What happens in the lesson">
@@ -201,7 +201,7 @@ const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
             <h2 id="pt-about-h" class="sr-only">About this partnership</h2>
             <p>This page is provided by the Academy of Legal Assistants for {c.orgName}. The Academy is responsible for the programme, assessment and certification. {c.orgName} may receive a commission or fee when someone enrols through this page; it does not change the price you pay.</p>
             <p class="small muted">ALA certification is a private professional credential. It is not a regulated qualification, does not confer solicitor status and does not authorise anyone to carry out reserved legal activities or give legal advice.</p>
-            <div class="btn-row"><a class="btn btn-ghost btn-sm" href={withRef("/register")}>Create a free account</a><a class="btn btn-ghost btn-sm" href={withRef("/qualification")}>About the qualification</a></div>
+            <div class="btn-row"><a class="btn btn-ghost btn-sm" href={withRef("/register")}>Create a free account</a><a class="btn btn-ghost btn-sm" href={withRef("/qualification")}>Explore the certification</a></div>
           </div></div>
         </section>
       </div>

@@ -130,10 +130,10 @@ export function initExercises(scope: ParentNode = document) {
       try {
         const r = await fetch("/api/insights/exercise", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ id, response: response(root), preview: root.dataset.preview, path: location.pathname }) });
         const j = (await r.json()) as { ok: boolean; result?: MarkResult; error?: string };
-        if (!r.ok || !j.result) { out.textContent = j.error ?? "This exercise could not be checked. Please try again."; return; }
+        if (!r.ok || !j.result) { out.textContent = j.error ?? "This exercise could not be checked. Try again."; return; }
         paint(root, j.result);
       } catch {
-        out.textContent = "We could not reach the server. Please try again.";
+        out.textContent = "The server could not be reached. Try again.";
       } finally {
         btn.disabled = false;
       }
