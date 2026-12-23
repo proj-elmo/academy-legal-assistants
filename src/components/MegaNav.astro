@@ -10,7 +10,7 @@ interface Props { path: string; signedIn?: boolean }
 const { path, signedIn = false } = Astro.props;
 
 type Item = { href: string; label: string; desc: string };
-type Group = { id: string; label: string; heading: string; items: Item[]; feature?: "lesson" | "directory" | "insights" };
+type Group = { id: string; label: string; heading: string; items: Item[]; feature?: "lesson" | "directory"; compact?: boolean };
 
 const groups: Group[] = [
   {
@@ -33,12 +33,10 @@ const groups: Group[] = [
     ],
   },
   {
-    id: "insights", label: "Insights", heading: "Guidance and the Academy", feature: "insights",
+    id: "about", label: "About", heading: "About the Academy", compact: true,
     items: [
-      { href: "/insights", label: "ALA Insights", desc: "Practical articles on legal support work and careers." },
       { href: "/about", label: "About the Academy", desc: "Who developed the programme and how it is run." },
       { href: "/faq", label: "FAQ", desc: "Studying, assessment, fees, membership and credentials." },
-      { href: "/contact", label: "Contact", desc: "Questions about the programme, billing or your account." },
     ],
   },
 ];
@@ -46,8 +44,9 @@ const isCurrent = (href: string) => path === href || path.startsWith(href + "/")
 const groupCurrent = (g: Group) => g.items.some((i) => isCurrent(i.href));
 ---
 <nav class="nav mm" id="site-nav" aria-label="Main">
-  {groups.map((g) => (
-    <details class="mm-group" data-mm>
+  {groups.map((g) => (<Fragment>
+    {g.id === "about" && <a class="mm-direct" href="/insights" aria-current={isCurrent("/insights") ? "page" : undefined}>Insights</a>}
+    <details class={g.compact ? "mm-group mm-compact" : "mm-group"} data-mm>
       <summary class="mm-trigger" aria-current={groupCurrent(g) ? "true" : undefined}>{g.label}<svg class="mm-caret" viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
       <div class="mm-panel" id={`mm-${g.id}`}>
         <div class="mm-inner">
@@ -85,18 +84,11 @@ const groupCurrent = (g: Group) => g.items.some((i) => isCurrent(i.href));
               <a class="mm-feature-link" href="/directory">Browse the full directory</a>
             </form>
           )}
-          {g.feature === "insights" && (
-            <div class="mm-feature">
-              <p class="mm-feature-k">ALA Briefing</p>
-              <p class="mm-feature-h">New articles by email</p>
-              <p class="mm-feature-p">Practical guidance on the topics you choose. No third-party advertising.</p>
-              <a class="btn btn-outline btn-sm" href="/insights#briefing">Subscribe to the briefing</a>
-            </div>
-          )}
         </div>
       </div>
     </details>
-  ))}
+  </Fragment>))}
+  <a class="mm-direct" href="/contact" aria-current={isCurrent("/contact") ? "page" : undefined}>Contact</a>
   <a class="mm-direct" href="/pricing" aria-current={isCurrent("/pricing") ? "page" : undefined}>Pricing</a>
   <a class="mm-direct mm-free" href="/first-day" aria-current={isCurrent("/first-day") ? "page" : undefined}>Free lesson</a>
   {!signedIn && <a class="mm-direct mm-signin" href="/login">Sign in</a>}

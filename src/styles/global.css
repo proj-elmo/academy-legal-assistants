@@ -188,7 +188,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .mm-group { position: static; }
 .mm-trigger { display: inline-flex; align-items: center; gap: 0.4rem; cursor: pointer; list-style: none; user-select: none; }
 .mm-trigger::-webkit-details-marker { display: none; }
-.mm-caret { transition: transform 0.15s ease; opacity: 0.7; }
+.mm-caret { flex: none; width: 10px; height: 6px; transition: transform 0.15s ease; opacity: 0.7; }
 .mm-group[open] .mm-caret { transform: rotate(180deg); }
 .mm-free { color: var(--gold-ink) !important; font-weight: 600 !important; }
 .mm-signin { display: none; }
@@ -207,6 +207,12 @@ textarea { min-height: 7rem; resize: vertical; }
 .nav .mm-feature .btn { color: var(--white); padding: 0.55rem 1rem; }
 .nav .mm-feature .btn-outline { color: var(--green-900); }
 .nav .mm-feature-link { padding: 0.35rem 0; font-size: 0.9rem; color: var(--green-900); text-decoration: underline; text-underline-offset: 0.2em; }
+@media (min-width: 981px) {
+  .mm-compact { position: relative; }
+  .mm-compact .mm-panel { left: 0; right: auto; top: calc(100% + 1.05rem); width: 20rem; border: 1px solid var(--rule); }
+  .mm-compact .mm-inner { width: auto; display: block; padding: 1rem 1.25rem 1.1rem; }
+  .mm-compact .mm-links ul { grid-template-columns: 1fr; }
+}
 .mm-verify { display: flex; gap: 0.4rem; width: 100%; }
 .mm-verify input, .mm-verify select { flex: 1; min-width: 0; font: inherit; font-size: 0.9rem; padding: 0.5rem 0.6rem; border: 1px solid var(--rule-strong); border-radius: var(--r); background: var(--white); }
 @media (min-width: 981px) and (max-width: 1180px) {
