@@ -1,0 +1,103 @@
+---
+import { PRACTICE_AREAS } from "~/lib/server/directory";
+/**
+ * Main site navigation. Links are grouped by what the visitor wants to do, with the two
+ * highest-intent destinations (fees and the free lesson) kept as direct links.
+ * Built on <details>, so every menu opens and closes without JavaScript; the script in
+ * Base.astro adds one-open-at-a-time, Escape, outside click and hover on fine pointers.
+ */
+interface Props { path: string; signedIn?: boolean }
+const { path, signedIn = false } = Astro.props;
+
+type Item = { href: string; label: string; desc: string };
+type Group = { id: string; label: string; heading: string; items: Item[]; feature?: "lesson" | "directory" | "insights" };
+
+const groups: Group[] = [
+  {
+    id: "certification", label: "Certification", heading: "The ALA Certified Legal Assistant programme", feature: "lesson",
+    items: [
+      { href: "/qualification", label: "ALA certification", desc: "What the designation is, who it is for and how it is earned." },
+      { href: "/curriculum", label: "Curriculum", desc: "Every module and lesson, from the legal profession to practice areas." },
+      { href: "/learning-experience", label: "How you study", desc: "Interactive lessons and simulated law firm assignments." },
+      { href: "/assessment", label: "Assessment", desc: "Module assessments, certification simulations and the final examination." },
+      { href: "/membership", label: "Membership and CPD", desc: "Keep your certification active with annual CPD." },
+    ],
+  },
+  {
+    id: "employers", label: "For employers", heading: "For law firms and organisations", feature: "directory",
+    items: [
+      { href: "/directory", label: "Find a legal assistant", desc: "Search the directory and contact members through the Academy." },
+      { href: "/verify", label: "Verify a certificate", desc: "Check a Credential ID and its current status." },
+      { href: "/partnerships", label: "Partnerships", desc: "Offer ALA certification to your members, staff or students." },
+      { href: "/affiliates", label: "Affiliate programme", desc: "Earn commission by referring learners to the Academy." },
+    ],
+  },
+  {
+    id: "insights", label: "Insights", heading: "Guidance and the Academy", feature: "insights",
+    items: [
+      { href: "/insights", label: "ALA Insights", desc: "Practical articles on legal support work and careers." },
+      { href: "/about", label: "About the Academy", desc: "Who developed the programme and how it is run." },
+      { href: "/faq", label: "FAQ", desc: "Studying, assessment, fees, membership and credentials." },
+      { href: "/contact", label: "Contact", desc: "Questions about the programme, billing or your account." },
+    ],
+  },
+];
+const isCurrent = (href: string) => path === href || path.startsWith(href + "/");
+const groupCurrent = (g: Group) => g.items.some((i) => isCurrent(i.href));
+---
+<nav class="nav mm" id="site-nav" aria-label="Main">
+  {groups.map((g) => (
+    <details class="mm-group" data-mm>
+      <summary class="mm-trigger" aria-current={groupCurrent(g) ? "true" : undefined}>{g.label}<svg class="mm-caret" viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
+      <div class="mm-panel" id={`mm-${g.id}`}>
+        <div class="mm-inner">
+          <div class="mm-links">
+            <p class="mm-heading">{g.heading}</p>
+            <ul>
+              {g.items.map((i) => (
+                <li><a href={i.href} aria-current={isCurrent(i.href) ? "page" : undefined}><span class="mm-label">{i.label}</span><span class="mm-desc">{i.desc}</span></a></li>
+              ))}
+            </ul>
+          </div>
+          {g.feature === "lesson" && (
+            <div class="mm-feature">
+              <p class="mm-feature-k">Start here</p>
+              <p class="mm-feature-h">Try a free lesson</p>
+              <p class="mm-feature-p">Your First Day at a Law Firm takes about 12 minutes. You do not need an account, and you receive a competency report at the end.</p>
+              <a class="btn btn-sm" href="/first-day">Try a free lesson</a>
+              <a class="mm-feature-link" href="/pricing">Fees and enrolment options</a>
+            </div>
+          )}
+          {g.feature === "directory" && (
+            <form class="mm-feature" method="get" action="/directory" role="search">
+              <p class="mm-feature-k">Directory</p>
+              <p class="mm-feature-h" id="mm-find-h">Find a certified legal assistant</p>
+              <p class="mm-feature-p">Search ALA Certified members by practice area and contact them through the Academy.</p>
+              <input type="hidden" name="tier" value="certified" />
+              <label class="sr-only" for="mm-find-area">Practice area</label>
+              <div class="mm-verify">
+                <select id="mm-find-area" name="area">
+                  <option value="">Any practice area</option>
+                  {PRACTICE_AREAS.map((a) => <option>{a}</option>)}
+                </select>
+                <button class="btn btn-sm" type="submit">Search</button>
+              </div>
+              <a class="mm-feature-link" href="/directory">Browse the full directory</a>
+            </form>
+          )}
+          {g.feature === "insights" && (
+            <div class="mm-feature">
+              <p class="mm-feature-k">ALA Briefing</p>
+              <p class="mm-feature-h">New articles by email</p>
+              <p class="mm-feature-p">Practical guidance on the topics you choose. No third-party advertising.</p>
+              <a class="btn btn-outline btn-sm" href="/insights#briefing">Subscribe to the briefing</a>
+            </div>
+          )}
+        </div>
+      </div>
+    </details>
+  ))}
+  <a class="mm-direct" href="/pricing" aria-current={isCurrent("/pricing") ? "page" : undefined}>Pricing</a>
+  <a class="mm-direct mm-free" href="/first-day" aria-current={isCurrent("/first-day") ? "page" : undefined}>Free lesson</a>
+  {!signedIn && <a class="mm-direct mm-signin" href="/login">Sign in</a>}
+</nav>

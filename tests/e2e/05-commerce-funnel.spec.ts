@@ -125,7 +125,7 @@ test("pricing shows settings prices, the recommended package and the instalment 
   await expect(admin.getByTestId("price-complete")).toContainText("£199.00");
   await expect(admin.getByTestId("price-certification")).toContainText("£149.00");
   await expect(admin.getByTestId("tier-complete").getByTestId("recommended-badge")).toHaveText("Recommended");
-  await expect(admin.locator("a[href='/first-day']").first()).toBeVisible();
+  await expect(admin.locator("#main a[href='/first-day']").first()).toBeVisible();
   await admin.getByTestId("tier-complete").getByText("3 monthly instalments").click();
   await expect(admin.getByTestId("cta-complete")).toHaveAttribute("href", /plan=instalments/);
   await expect(admin.getByTestId("tier-complete")).toContainText("£66.34"); // 199.00 → 66.34 + 66.33 + 66.33

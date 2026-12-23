@@ -1,6 +1,7 @@
 ---
 import "~/styles/global.css";
 import Emblem from "~/components/Emblem.astro";
+import MegaNav from "~/components/MegaNav.astro";
 import { getSettings } from "~/lib/server/settings";
 import { takeFlash } from "~/lib/web/http";
 
@@ -26,16 +27,6 @@ const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const canon = canonical ?? (site + (Astro.url.pathname.replace(/\/$/, "") || "/"));
 const fullTitle = title.includes("Academy of Legal Assistants") ? title : `${title} · Academy of Legal Assistants`;
 const path = Astro.url.pathname;
-const nav = [
-  ["/qualification", "Certification"],
-  ["/curriculum", "Curriculum"],
-  ["/learning-experience", "How you study"],
-  ["/first-day", "Free lesson"],
-  ["/directory", "Directory"],
-  ["/membership", "Membership"],
-  ["/pricing", "Pricing"],
-  ["/insights", "Insights"],
-];
 const org = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
@@ -68,7 +59,6 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <meta name="twitter:card" content="summary_large_image" />
   {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <slot name="head" />
-  <style is:global>@media (min-width: 981px) and (max-width: 1360px) { .nav a.nav-learn { display: none; } } @media (min-width: 981px) and (max-width: 1240px) { .nav a.nav-free { display: none; } } @media (min-width: 981px) { .nav a { white-space: nowrap; } } @media (min-width: 981px) and (max-width: 1500px) { .nav { gap: 0; } .nav a { padding-inline: 0.55rem; } } @media (min-width: 981px) and (max-width: 1110px) { .nav-cta .hide-sm { display: none; } .site-header .brand { flex: none; } } @media (min-width: 981px) and (max-width: 1060px) { .site-header .wrap { gap: 0.75rem; } .nav a { font-size: 0.86rem; padding-inline: 0.42rem; } }</style>
 </head>
 <body class={bodyClass}>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -80,9 +70,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
           <Emblem size={40} />
           <span class="brand-name">Academy of Legal Assistants<small>England &amp; Wales</small></span>
         </a>
-        <nav class="nav" id="site-nav" aria-label="Main">
-          {nav.map(([href, label]) => <a href={href} class={href === "/first-day" ? "nav-free" : href === "/learning-experience" ? "nav-learn" : undefined} aria-current={path.startsWith(href) ? "page" : undefined}>{label}</a>)}
-        </nav>
+        <MegaNav path={path} signedIn={!!user} />
         <div class="nav-cta">
           {user ? (
             <a class="btn btn-sm" href="/dashboard">Dashboard</a>
@@ -167,6 +155,18 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
     (function () {
       var b = document.querySelector("[data-menu]"), n = document.getElementById("site-nav");
       if (b && n) b.addEventListener("click", function () { var o = n.classList.toggle("open"); b.setAttribute("aria-expanded", String(o)); });
+      var mm = Array.prototype.slice.call(document.querySelectorAll("[data-mm]"));
+      var closeAll = function (except) { mm.forEach(function (d) { if (d !== except) d.open = false; }); };
+      var desk = window.matchMedia("(min-width: 981px) and (hover: hover) and (pointer: fine)");
+      mm.forEach(function (d) {
+        var t = null, s = d.querySelector("summary");
+        d.addEventListener("toggle", function () { if (d.open) closeAll(d); });
+        d.addEventListener("mouseenter", function () { if (!desk.matches) return; clearTimeout(t); t = setTimeout(function () { d.open = true; }, 120); });
+        d.addEventListener("mouseleave", function () { if (!desk.matches) return; clearTimeout(t); t = setTimeout(function () { if (!d.contains(document.activeElement) || document.activeElement === s) d.open = false; }, 220); });
+      });
+      document.addEventListener("keydown", function (e) { if (e.key !== "Escape") return; var o = mm.filter(function (d) { return d.open; })[0]; if (o) { o.open = false; o.querySelector("summary").focus(); } });
+      document.addEventListener("click", function (e) { if (!e.target.closest || !e.target.closest("[data-mm]")) closeAll(null); });
+      document.addEventListener("focusin", function (e) { mm.forEach(function (d) { if (d.open && !d.contains(e.target)) d.open = false; }); });
       var c = document.querySelector("[data-consent]");
       document.querySelectorAll("[data-consent-choice]").forEach(function (btn) {
         btn.addEventListener("click", function () {
