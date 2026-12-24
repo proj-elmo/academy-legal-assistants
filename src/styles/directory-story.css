@@ -40,7 +40,7 @@
 .dd-sel::after { content: ""; position: absolute; right: 0.7em; top: 50%; width: 0.4em; height: 0.4em; border-right: 1.5px solid var(--muted); border-bottom: 1.5px solid var(--muted); transform: translateY(-70%) rotate(45deg); }
 .dd-btn { display: inline-flex; align-items: center; justify-content: center; background: var(--green-900); color: #fff; font-weight: 600; font-size: 0.86em; padding: 0.6em 1.1em; border-radius: 3px; transition: background 0.3s, transform 0.3s var(--ease), box-shadow 0.3s; }
 
-.dd-filters { background: var(--paper); border-right: 1px solid var(--rule); padding: 1.1em 1em; display: grid; align-content: start; gap: 0.8em; }
+.dd-filters { background: var(--paper); border-right: 1px solid var(--rule); padding: 1.1em 1em; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 0.8em; min-width: 0; }
 .dd-h { font-size: 1.05em; color: var(--green-900); }
 .dd-radio { display: flex; align-items: center; gap: 0.45em; font-size: 0.84em; color: var(--ink-2); margin-top: 0.2em; }
 .dd-radio i { width: 0.85em; height: 0.85em; border-radius: 50%; border: 1px solid var(--rule-strong); background: var(--white); flex: none; }
@@ -151,7 +151,7 @@
 @media (max-width: 760px) {
   .dd-win { font-size: 13px; }
   .dd-app { grid-template-columns: 1fr; min-height: 0; }
-  .dd-filters { border-right: 0; border-bottom: 1px solid var(--rule); grid-template-columns: 1fr auto; align-items: end; }
+  .dd-filters { border-right: 0; border-bottom: 1px solid var(--rule); grid-template-columns: minmax(0, 1fr) auto; align-items: end; }
   .dd-filters .dd-h { grid-column: 1 / -1; }
   .dd-hide-sm, .dd-filters > .dd-field:first-of-type { display: none; }
   .dd-detail { border-left: 0; border-top: 1px solid var(--rule); }
