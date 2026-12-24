@@ -18,11 +18,13 @@ import { XP } from "~/lib/server/learning";
 import { LESSON } from "~/lib/server/free-lesson";
 import { platformStats } from "~/lib/server/platform-stats";
 import { revisionSchedule, sampleLesson } from "~/components/learning-experience/lesson.server";
+import { sampleDashboard } from "~/components/learning-experience/dashboard.server";
 
 const stats = await contentStats();
 const pstats = await platformStats();
 const certSims = pstats.certificationSimulations;
 const lesson = await sampleLesson();
+const dash = await sampleDashboard();
 const schedule = revisionSchedule(5);
 const fmt = (n: number) => n.toLocaleString("en-GB");
 const xpRows: [string, number][] = [
@@ -57,6 +59,7 @@ const dayLabel = (d: number) => (d === 0 ? "Today" : d === 1 ? "Tomorrow" : `Day
 >
   <Hero
     lesson={lesson}
+    dash={dash}
     title="How you study"
     lede="Lessons are short and structured, with a practice task every few minutes. Simulations place you at a desk in a fictional law firm, and revision brings back the questions you answered wrongly."
   />

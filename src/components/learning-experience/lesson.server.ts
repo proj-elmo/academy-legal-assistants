@@ -1,11 +1,9 @@
 /**
  * Server-only data for /learning-experience: one real free preview lesson, broken into the parts a
  * learner works through, and the revision schedule produced by the platform's own SRS engine.
- *
- * Only free preview (practice) content is used. The knowledge check shown in the hero animation is a
- * lesson check from a preview lesson, not a question from any assessment or examination pool.
+ * Only free preview content is used.
  */
-import { COMPETENCIES, getLesson, moduleById } from "~/lib/content";
+import { COMPETENCIES, COURSE, getLesson, moduleById } from "~/lib/content";
 import type { Block } from "~/lib/content/types";
 import { srsNext, type SrsState } from "~/lib/engine/srs";
 
@@ -46,30 +44,20 @@ export async function sampleLesson() {
   const l = await getLesson(SAMPLE_LESSON);
   if (!l?.preview) return null; // only ever free preview content
   const mod = moduleById(l.module);
-  const parts = l.blocks.map(partOf);
-  const blocks = l.blocks;
-  const find = <T extends Block["type"]>(t: T, pred?: (b: Extract<Block, { type: T }>) => boolean) =>
-    blocks.find((b): b is Extract<Block, { type: T }> => b.type === t && (!pred || pred(b as Extract<Block, { type: T }>)));
-  const diagram = find("diagram");
-  const check = find("check");
-  const caution = find("callout", (b) => b.variant === "caution") ?? find("callout");
-  const cards = find("flashcards");
-  const card = mod?.flashcards?.find((f) => cards?.cards.includes(f.id) && f.front.length < 40);
+  const stage = COURSE.stages.find((s) => s.modules.includes(l.module));
   const comp = COMPETENCIES.find((c) => c.id === l.competency);
-  if (!diagram || !check || !caution || !cards || !card) return null;
-  const q = check.question as { stem: string; options: { id: string; text: string }[]; answer: string[]; explanation?: string };
+  const count = (t: Block["type"]) => l.blocks.filter((b) => b.type === t).length;
   return {
     id: l.id,
     title: l.title,
+    summary: l.summary,
     minutes: l.estimatedMinutes,
-    module: mod ? { number: mod.number, title: mod.title } : null,
+    module: mod ? { id: mod.id, number: mod.number, title: mod.title, lessons: mod.lessons.length } : null,
+    number: mod ? mod.lessons.indexOf(l.id) + 1 : 1,
+    stage: stage?.title ?? null,
     competency: comp?.label ?? l.competency,
-    parts,
-    diagram: { title: diagram.title, nodes: diagram.nodes.slice(0, 6).map((n) => n.label) },
-    caution: { title: caution.title ?? "", text: clip(plain(caution.md), 150) },
-    check: { stem: plain(q.stem), options: q.options.map((o) => ({ text: plain(o.text), picked: q.answer.includes(o.id) })), explanation: clip(plain(q.explanation ?? ""), 230) },
-    card: { front: card.front, back: card.back },
-    cardCount: cards.cards.length,
+    includes: { activities: count("activity"), checks: count("check"), diagrams: count("diagram") },
+    parts: l.blocks.map(partOf),
   };
 }
 export type SampleLesson = NonNullable<Awaited<ReturnType<typeof sampleLesson>>>;

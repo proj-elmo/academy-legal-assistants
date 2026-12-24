@@ -1,28 +1,41 @@
 ---
 /**
- * Hero for /learning-experience: the page heading over an animated mock-up of a real free preview
- * lesson being studied (outline, diagram, callout, knowledge check and feedback, flashcard, lesson
- * complete). It reuses the partnerships hero stage (.hs, data-hs) and its script, with seven steps.
- * Without JavaScript, or with reduced motion, the composition is shown in its finished state.
+ * Hero for /learning-experience: the page heading over an animated sample of the learner dashboard
+ * (src/pages/dashboard.astro in the App shell), with the same cards, labels and level names. A
+ * fictional learner opens the dashboard, completes the daily challenge, sees revision fall due, then
+ * continues into a free preview lesson and returns with the lesson complete.
+ *
+ * It reuses the partnerships hero stage (.hs, data-hs) and its script for the steps, pause button and
+ * off-screen stop; scripts/learning-experience/dashboard.ts counts the figures (data-tw) between steps.
+ * Without JavaScript, or with reduced motion, the dashboard is shown in its final state.
  */
-import { XP } from "~/lib/server/learning";
+import Emblem from "~/components/Emblem.astro";
+import Badge from "~/components/engage/Badge.astro";
 import type { SampleLesson } from "./lesson.server";
-interface Props { lesson: SampleLesson | null; title: string; lede: string }
-const { lesson: l, title, lede } = Astro.props;
+import type { SampleDashboard } from "./dashboard.server";
+interface Props { lesson: SampleLesson | null; dash: SampleDashboard | null; title: string; lede: string }
+const { lesson: l, dash: d, title, lede } = Astro.props;
 
-// The step at which each outline entry is ticked: the step of the first anchor block at or after it.
-const ANCHOR: Record<string, number> = { diagram: 1, callout: 2, check: 5, flashcards: 6, summary: 7 };
-const steps = (l?.parts ?? []).map((p, i, all) => {
-  for (let j = i; j < all.length; j++) if (ANCHOR[all[j].kind]) {
-    if (all[j].kind === "callout" && all.slice(0, j).some((x) => x.kind === "callout")) continue;
-    return ANCHOR[all[j].kind];
-  }
-  return 7;
-});
-// The hero lists the parts a learner sees as sections, without the plain explanation blocks.
-const outline = (l?.parts ?? []).map((p, i) => ({ ...p, at: steps[i] })).filter((p, i) => p.kind !== "text" || i === 0);
-const pAt = (s: number) => `${Math.round((outline.filter((o) => o.at <= s).length / Math.max(1, outline.length)) * 100)}%`;
-const progVars = [1, 2, 3, 4, 5, 6, 7].map((s) => `--p${s}:${pAt(s)}`).join(";");
+const n = (v: number) => v.toLocaleString("en-GB");
+// A figure that changes between steps: [step, value] pairs, read by the hero script. The markup holds the final value.
+const tw = (...pairs: [number, number][]) => JSON.stringify(pairs);
+const plural = (v: number, one: string, many: string) => (v === 1 ? one : many);
+
+const nav = ["Dashboard", "Pathway", "Revision", "Flashcards", "Daily challenge", "Simulations", "Achievements", "Skills", "Leaderboard"];
+const pro = ["Certificate", "CPD", "Directory profile", "Enquiries", "Membership", "Account"];
+const outline = (l?.parts ?? []).filter((p, i) => p.kind !== "text" || i === 0);
+const inc = l ? [
+  l.includes.activities && `${l.includes.activities} ${plural(l.includes.activities, "activity", "activities")}`,
+  l.includes.checks && `${l.includes.checks} ${plural(l.includes.checks, "check", "checks")}`,
+  l.includes.diagrams && `${l.includes.diagrams} ${plural(l.includes.diagrams, "diagram", "diagrams")}`,
+].filter(Boolean).join(" · ") : "";
+const vars = d ? [
+  `--c:${d.ring.c}`,
+  `--lv2:${d.ring.level[0]}`, `--lv3:${d.ring.level[1]}`, `--lv7:${d.ring.level[2]}`,
+  `--g2:${d.ring.goal[0]}`, `--g3:${d.ring.goal[1]}`,
+  `--pg2:${d.pct[0]}%`, `--pg7:${d.pct[1]}%`,
+].join(";") : "";
+const days = ["M", "T", "W", "T", "F", "S", "S"];
 ---
 <section class="ps-hero le-hero" aria-labelledby="le-hero-h">
   <div class="ps-hero-glow" aria-hidden="true"></div>
@@ -38,74 +51,158 @@ const progVars = [1, 2, 3, 4, 5, 6, 7].map((s) => `--p${s}:${pAt(s)}`).join(";")
     </div>
   </div>
 
-  {l && (
+  {d && l && (
     <div class="wrap ps-hero-stage-wrap">
       <figure class="ps-stage-fig">
-        <div class="hs le-hs" data-hs data-hs-steps="7" data-hs-hold="3" aria-hidden="true" style={progVars}>
-          <!-- Lesson outline and progress -->
-          <div class="hs-win le-w-lesson">
-            <div class="hs-bar"><span class="hs-dots"><i></i><i></i><i></i></span><span class="hs-firm">{l.module ? `Module ${l.module.number} · ${l.module.title}` : "Lesson"}</span><span class="hs-clock">{l.minutes} min</span></div>
-            <div class="le-lesson-head">
-              <span class="hs-k">Free preview lesson</span>
-              <strong>{l.title}</strong>
-              <span class="le-prog"><i></i></span>
+        <div class="hs ld-hs" data-hs data-hs-steps="7" data-hs-hold="6" data-ld aria-hidden="true" style={vars}>
+          <div class="ld-app">
+            <!-- Learner navigation (App.astro) -->
+            <div class="ld-side">
+              <span class="ld-brand"><Emblem size={26} light /><span>Academy of<br />Legal Assistants</span></span>
+              <ul class="ld-nav">
+                {nav.map((x) => (
+                  <li class={`ld-nav-${x.split(" ")[0].toLowerCase()}`}>{x}{x === "Revision" && <b class="ld-count">{d.due.questions}</b>}</li>
+                ))}
+                <li class="ld-side-label">Professional</li>
+                {pro.map((x) => <li>{x}</li>)}
+              </ul>
+              <span class="ld-tag ld-tag-gold ld-side-foot">Enrolled</span>
             </div>
-            <ol class="le-out">
-              {outline.map((o) => (
-                <li class={`at-${o.at}`}><span class="le-tick"></span><span><span class="le-out-k">{o.label}</span>{o.title}</span></li>
-              ))}
-            </ol>
-          </div>
 
-          <!-- 1 · Diagram -->
-          <div class="hs-win le-w-diag">
-            <div class="hs-doc-head"><span class="hs-k">Diagram · select each stage</span><strong>{l.diagram.title}</strong></div>
-            <ol class="le-flow">
-              {l.diagram.nodes.map((n, i) => <li style={`--i:${i}`}><span>{i + 1}</span>{n}</li>)}
-            </ol>
-          </div>
+            <div class="ld-main">
+              <div class="ld-top"><span class="ld-menu">Menu</span><span class="ld-title"><span class="ld-title-d">Dashboard</span><span class="ld-title-l">{l.title}</span></span><span class="ld-btn ld-btn-ghost">Focus mode</span><span class="ld-user">{d.name}</span></div>
 
-          <!-- 2 · Callout -->
-          <div class="hs-win le-w-callout">
-            <span class="hs-k">Callout · Caution</span>
-            <strong>{l.caution.title}</strong>
-            <p>{l.caution.text}</p>
-          </div>
+              <div class="ld-body">
+                <div class="ld-head ld-in" style="--i:0">
+                  <div>
+                    <span class="ld-eyebrow">{d.dateLine}</span>
+                    <strong class="ld-h1">Good morning, {d.first}</strong>
+                    <p>Progress towards ALA certification: <span data-tw={tw([0, d.done[0]], [7, d.done[1]])}>{d.done[1]}</span> of {d.total} lessons complete and {d.assessments.passed} of {d.assessments.of} module assessments passed.</p>
+                  </div>
+                  <div class="ld-toast">
+                    <span class="ld-seal">✓</span>
+                    <span><span class="ld-label">Lesson complete</span><b>+{d.xpLesson} XP</b><small>{l.title}</small></span>
+                  </div>
+                </div>
 
-          <!-- 3–5 · Knowledge check, answer, feedback -->
-          <div class="hs-win hs-q le-w-check">
-            <div class="hs-q-head"><span class="hs-k">Knowledge check</span><span class="hs-call">Practice · not graded</span></div>
-            <p class="hs-q-stem">{l.check.stem}</p>
-            <ol class="hs-opts">
-              {l.check.options.map((o) => <li class={o.picked ? "hs-pick" : ""}>{o.text}</li>)}
-            </ol>
-            <div class="hs-fb"><span class="hs-tick">✓</span><span><strong>Correct.</strong> {l.check.explanation}</span></div>
-          </div>
+                <div class="ld-grid ld-g-main">
+                  <div class="ld-card ld-dark ld-resume ld-in" style="--i:1">
+                    <span class="ld-label">Continue studying</span>
+                    <span class="ld-sw" data-sw="7"><strong class="ld-h2 ld-a">{l.title}</strong><strong class="ld-h2 ld-b">{d.next.title}</strong></span>
+                    <p class="ld-mut">Module {d.module.number}: {d.module.title} · about <span class="ld-sw" data-sw="7"><span class="ld-a">{d.resume.minutes}</span><span class="ld-b">{d.next.minutes}</span></span> min</p>
+                    <span class="ld-progress"><i class="ld-pg"></i></span>
+                    <p class="ld-s ld-mut">Lessons <span data-tw={tw([0, 0], [2, d.pct[0]], [7, d.pct[1]])}>{d.pct[1]}</span>% complete</p>
+                    <span class="ld-btns"><span class="ld-btn ld-btn-gold ld-go">Continue studying →<i class="ld-cursor"></i></span><span class="ld-btn ld-btn-line">View pathway</span></span>
+                  </div>
 
-          <!-- 6 · Flashcard -->
-          <div class="hs-win le-w-card">
-            <div class="le-card-in">
-              <div class="le-face le-front"><span class="hs-k">Flashcard</span><strong>{l.card.front}</strong><small>Key term{l.module ? ` · Module ${l.module.number}` : ""}</small></div>
-              <div class="le-face le-back"><span class="hs-k">{l.card.front}</span><p>{l.card.back}</p></div>
+                  <div class="ld-card ld-level ld-in" style="--i:2">
+                    <span class="ld-card-head"><span class="ld-label">Level</span><span class="ld-link">Achievements</span></span>
+                    <span class="ld-level-row">
+                      <svg class="ld-ring" viewBox="0 0 84 84"><circle class="track" cx="42" cy="42" r="34" /><circle class="val ld-lv" cx="42" cy="42" r="34" /><text x="42" y="38">{d.level.id}</text><text class="sm" x="42" y="56">LEVEL</text></svg>
+                      <span>
+                        <span class="ld-level-t">{d.level.title}</span>
+                        <span class="ld-s ld-mut"><span data-tw={tw([0, d.xp[0]], [3, d.xp[1]], [7, d.xp[2]])}>{n(d.xp[2])}</span> XP{d.level.next && <> · <span data-tw={tw([0, d.toNext[0]], [3, d.toNext[1]], [7, d.toNext[2]])}>{n(d.toNext[2])}</span> to {d.level.next}</>}</span>
+                      </span>
+                    </span>
+                    <span class="ld-s ld-week-xp">This week <b>+<span data-tw={tw([0, d.weekXp[0]], [3, d.weekXp[1]], [7, d.weekXp[2]])}>{n(d.weekXp[2])}</span> XP</b> · leaderboard (optional)</span>
+                  </div>
+                </div>
+
+                <div class="ld-grid ld-g-3 ld-g-habits">
+                  <div class="ld-card ld-in" style="--i:3">
+                    <span class="ld-card-head"><span class="ld-label">Study streak</span><span class="ld-s ld-mut">Best {d.longest}</span></span>
+                    <span class="ld-streak">
+                      <svg class="ld-flame" viewBox="0 0 64 64"><path d="M32 8c7 10 17 16 17 28a17 17 0 0 1-34 0c0-8 5-12 8-17 2 6 5 8 5 8 0-8 0-13 4-19z" fill="#F6EDD3" stroke="#9A7A2E" stroke-width="2.5" stroke-linejoin="round" /></svg>
+                      <span><span class="ld-num" data-tw={tw([0, d.streak[0]], [3, d.streak[1]])}>{d.streak[1]}</span> <span class="ld-mut">days</span>
+                        <span class="ld-sw ld-s ld-mut" data-sw="3"><span class="ld-a">Study today to continue your streak.</span><span class="ld-b">Today recorded.</span></span>
+                      </span>
+                    </span>
+                    <span class="ld-s ld-freeze">Streak freezes held: <b>{d.freezes}</b> of 2</span>
+                  </div>
+
+                  <div class="ld-card ld-in" style="--i:4">
+                    <span class="ld-card-head"><span class="ld-label">Weekly goal</span><span class="ld-s ld-mut">Mon–Sun</span></span>
+                    <span class="ld-goal">
+                      <svg class="ld-ring" viewBox="0 0 84 84"><circle class="track" cx="42" cy="42" r="34" /><circle class="val val-green ld-gl" cx="42" cy="42" r="34" /><text x="42" y="38"><tspan data-tw={tw([0, d.active[0]], [3, d.active[1]])}>{d.active[1]}</tspan>/{d.goal}</text><text class="sm" x="42" y="56">DAYS</text></svg>
+                      <span class="ld-sw ld-s ld-goal-t" data-sw="3"><span class="ld-a">{d.goal - d.active[0]} more study {plural(d.goal - d.active[0], "day", "days")} to meet your goal.</span><span class="ld-b">{d.goal - d.active[1]} more study {plural(d.goal - d.active[1], "day", "days")} to meet your goal.</span></span>
+                    </span>
+                    <span class="ld-week">{days.map((x, i) => <span class={i < 2 ? "on" : i === 2 ? "today" : ""}><i></i>{x}</span>)}</span>
+                  </div>
+
+                  <div class="ld-card ld-daily ld-in" style="--i:5">
+                    <span class="ld-card-head"><span class="ld-label">Daily challenge</span><span class="ld-sw" data-sw="3"><span class="ld-a ld-tag ld-tag-gold">New</span><span class="ld-b ld-tag ld-tag-ok">Done today</span></span></span>
+                    {d.daily && <strong class="ld-h3">{d.daily.title}</strong>}
+                    {d.daily && <span class="ld-s ld-mut">{d.daily.competency} · one scenario and one decision</span>}
+                    <span class="ld-sw" data-sw="3"><span class="ld-a ld-btn ld-btn-dark">Take today's challenge</span><span class="ld-b ld-btn ld-btn-line">Review your answer</span></span>
+                  </div>
+                </div>
+
+                <div class="ld-grid ld-g-3">
+                  <div class="ld-card ld-in" style="--i:6">
+                    <strong class="ld-h3 ld-card-h">Revision recommended</strong>
+                    <ul class="ld-list ld-rev">
+                      <li class="ld-due"><span><span class="t">Revision session</span><span class="s">{d.due.questions} questions due for spaced review</span></span><span class="ld-btn ld-btn-dark">Revise</span></li>
+                      <li class="ld-due"><span><span class="t">Flashcards</span><span class="s">{d.due.cards} cards due</span></span><span class="ld-btn ld-btn-line">Review</span></li>
+                      <li class="ld-weak"><span><span class="t">{d.weak.label}</span><span class="s">{d.weak.mastery}% mastery{d.weak.lesson && <> · revisit {d.weak.lesson}</>}</span></span><span class="ld-btn ld-btn-line">Focus</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="ld-card ld-next ld-in" style="--i:7">
+                    <strong class="ld-h3 ld-card-h">Your next assessments</strong>
+                    <ul class="ld-list">
+                      <li><span><span class="t">Module {d.module.number} assessment</span><span class="s">Unlocks after <span data-tw={tw([0, d.module.left[0]], [7, d.module.left[1]])}>{d.module.left[1]}</span> more lessons</span></span><span class="ld-tag">Locked</span></li>
+                      <li><span><span class="t">Final examination</span><span class="s">Pass all {d.assessments.of} graded module assessments ({d.assessments.passed} passed).</span></span><span class="ld-btn ld-btn-line">Requirements</span></li>
+                    </ul>
+                  </div>
+
+                  <div class="ld-card ld-ach ld-in" style="--i:8">
+                    <span class="ld-card-head"><strong class="ld-h3">Recent achievements</strong><span class="ld-link">All</span></span>
+                    <ul class="ld-ach-row">
+                      {d.achievements.map((a) => (
+                        <li><span class="ld-badge"><Badge category={a.def.category} tier="gold" icon={a.def.icon} size={44} /></span><span><strong>{a.def.title}</strong><small>{a.on}</small></span></li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              </div>
+
+              <!-- The lesson the learner continues into (pages/learn/[module]/[lesson].astro) -->
+              <div class="ld-lesson">
+                <span class="ld-read"><i></i></span>
+                <div class="ld-lesson-in">
+                  <div class="ld-lesson-head">
+                    <span class="ld-crumb">Pathway / Module {d.module.number}: {d.module.title}</span>
+                    {l.stage && <span class="ld-eyebrow">{l.stage} · Lesson {l.number} of {l.module?.lessons ?? d.module.left[0]}</span>}
+                    <strong class="ld-h1">{l.title}</strong>
+                    <p class="ld-summary">{l.summary}</p>
+                    <span class="ld-meta"><span><b>Time</b> About {l.minutes} min</span><span><b>Competency</b> {l.competency}</span>{inc && <span><b>Includes</b> {inc}</span>}<span class="ld-tag ld-tag-gold">Free preview</span></span>
+                  </div>
+                  <div class="ld-lesson-grid">
+                    <ol class="ld-out">
+                      {outline.map((o, i) => (
+                        <li style={`--i:${i}`}><span class="ld-tick"></span><span><span class="ld-out-k">{o.label}</span>{o.title}</span></li>
+                      ))}
+                    </ol>
+                    <div class="ld-finish">
+                      <strong class="ld-h3">Finish this lesson</strong>
+                      <span class="ld-s ld-mut">Every check and activity in the lesson is complete.</span>
+                      <span class="ld-btn ld-btn-gold ld-complete">Mark lesson complete<i class="ld-cursor"></i></span>
+                    </div>
+                  </div>
+                </div>
+              </div>
             </div>
-          </div>
-
-          <!-- 7 · Lesson complete -->
-          <div class="hs-win le-w-done">
-            <span class="hs-k">Lesson complete</span>
-            <p class="le-done-xp"><b class="hs-v" data-at="7" data-from="0" data-to={String(XP.lesson)} data-unit=" XP">{XP.lesson} XP</b></p>
-            <div class="hs-bars">
-              <div><span>{l.competency}</span><b class="hs-v" data-at="7" data-from="48" data-to="56">56%</b><i style="--a:48%;--b:56%"></i></div>
-            </div>
-            <p class="le-done-l">{l.cardCount} flashcards added to your revision</p>
           </div>
         </div>
         <figcaption class="ps-stage-cap">
-          <span>Illustration of the free preview lesson “{l.title}”, which takes about {l.minutes} minutes. The text is taken from the lesson; the competency figures are illustrative.</span>
+          <span>Illustration of the learner dashboard. The learner and every figure shown are sample values for illustration; the lesson, module, level and achievement names are those used on the platform.</span>
           <button type="button" class="ps-pause" data-hs-pause aria-pressed="false" hidden>Pause animation</button>
         </figcaption>
       </figure>
-      <p class="sr-only">The animation shows a learner working through the lesson “{l.title}”: the lesson outline ticking off each part, an explorable diagram of {l.diagram.title.toLowerCase()}, a caution callout, a knowledge check answered and explained, a flashcard turned over, and the lesson completed with experience points, a competency score and flashcards added to revision.</p>
+      <p class="sr-only">The animation shows a sample learner dashboard. The Dashboard page opens, lesson progress and the level ring fill, the daily challenge is completed so the study streak and weekly goal each go up by a day and {d.xpDaily} experience points are added, questions and flashcards fall due for revision, and the learner continues into the lesson “{l.title}”, works through its parts and returns to the dashboard with the lesson complete, {d.xpLesson} more experience points and the next lesson, “{d.next.title}”, ready to continue.</p>
     </div>
   )}
 </section>
+<script>
+  import "~/scripts/learning-experience/dashboard";
+</script>
