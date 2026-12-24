@@ -38,7 +38,7 @@ writeFileSync(root + "wrangler.preview-app.json", JSON.stringify({
   vars: {
     ENVIRONMENT: "preview", APP_URL: "", EMAIL_PROVIDER: "log",
     EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>",
-    PAYMENTS_MODE: "mock", ADMIN_EMAILS: process.env.ADMIN_EMAILS || "admin@example.com", TURNSTILE_SITE_KEY: "",
+    PAYMENTS_MODE: process.env.PREVIEW_PAYMENTS_MODE === "stripe" ? "stripe" : "mock", ADMIN_EMAILS: process.env.ADMIN_EMAILS || "admin@example.com", TURNSTILE_SITE_KEY: "",
   },
 }, null, 1));
 console.log("Wrote .cloudflare/wrangler.preview-static.json and .cloudflare/wrangler.preview-app.json");

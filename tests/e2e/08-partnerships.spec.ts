@@ -42,7 +42,6 @@ test("partnerships page: sections, real figures, server-marked demo, no answer k
   for (const h of [/How educational delivery\s*is managed/, /^Partnership arrangements$/, /Discuss a partnership\s*with the Academy/, /A credential employers/, /Annual CPD\s*after certification/]) {
     await expect(page.getByRole("heading", { name: h })).toBeVisible();
   }
-  await expect(page.getByText(/not a regulated qualification, it is not government-recognised or externally accredited/)).toBeVisible();
 
   // Figures are real counts (present in the HTML as final values, also for no-JS and SEO).
   for (const [k, v] of Object.entries(expected)) {

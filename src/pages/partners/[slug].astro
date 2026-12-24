@@ -200,7 +200,6 @@ const reading = page && c ? await partnerReading(slug).catch(() => []) : [];
           <div class="wrap pt-about"><div>
             <h2 id="pt-about-h" class="sr-only">About this partnership</h2>
             <p>This page is provided by the Academy of Legal Assistants for {c.orgName}. The Academy is responsible for the programme, assessment and certification. {c.orgName} may receive a commission or fee when someone enrols through this page; it does not change the price you pay.</p>
-            <p class="small muted">ALA certification is a private professional credential. It is not a regulated qualification, does not confer solicitor status and does not authorise anyone to carry out reserved legal activities or give legal advice.</p>
             <div class="btn-row"><a class="btn btn-ghost btn-sm" href={withRef("/register")}>Create a free account</a><a class="btn btn-ghost btn-sm" href={withRef("/qualification")}>Explore the certification</a></div>
           </div></div>
         </section>

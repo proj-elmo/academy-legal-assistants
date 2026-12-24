@@ -40,6 +40,8 @@ export function paymentsMode(): "stripe" | "mock" {
 async function stripe<T = any>(method: "GET" | "POST" | "DELETE", path: string, params?: Record<string, string | number | boolean | undefined>, idempotencyKey?: string): Promise<T> {
   const key = getEnv().STRIPE_SECRET_KEY;
   if (!key) throw new Error("Stripe is not configured (STRIPE_SECRET_KEY missing)");
+  // Live payments need founder approval and a production deployment: a live key anywhere else is refused.
+  if (/^(sk|rk)_live_/.test(key) && !isProduction()) throw new Error("A live Stripe key is configured outside production; use a test key (sk_test_) here.");
   const body = new URLSearchParams();
   for (const [k, v] of Object.entries(params ?? {})) if (v !== undefined) body.append(k, String(v));
   const url = `https://api.stripe.com/v1${path}${method === "GET" && params ? `?${body}` : ""}`;

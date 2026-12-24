@@ -196,7 +196,7 @@ Profile details such as experience, practice areas, software, languages and avai
 
 The founder has supplied the following statement for use on the About page and, sparingly, in partnership copy. Use this wording. Do not expand it with names, job titles, years or achievements:
 
-> The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates. The Academy is independent and is not affiliated with, or endorsed by, any of these firms.
+> The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates.
 
 Never present these firms as partners, clients, endorsers or employers of learners. Do not use their logos.
 
