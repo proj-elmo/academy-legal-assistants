@@ -219,3 +219,43 @@ export async function csvResponse(name: string, header: string[], rows: (string 
     headers: { "content-type": "text/csv; charset=utf-8", "content-disposition": `attachment; filename="${name}-${new Date().toISOString().slice(0, 10)}.csv"`, "cache-control": "no-store" },
   });
 }
+
+/**
+ * Set the publication date of live articles (admin only, audited). Used to give a back
+ * catalogue a publishing schedule. `revisedAt`, when given, records the date of the last
+ * substantive revision so that the page shows "Updated" alongside a back-dated publication.
+ */
+export async function setPublicationDates(
+  items: { slug: string; date: string; revisedAt?: string }[],
+  actor: Actor,
+): Promise<{ slug: string; ok: boolean; from?: string | null; to?: string; error?: string }[]> {
+  if (!actor.userId || actor.agentId) throw new InsightError("Only an administrator can change publication dates.", 403);
+  const day = (s: string | undefined, label: string) => {
+    if (!s || !/^\d{4}-\d{2}-\d{2}$/.test(s)) throw new Error(`${label} must be YYYY-MM-DD.`);
+    const [y, m, d] = s.split("-").map(Number);
+    const t = Date.UTC(y, m - 1, d, 9, 0, 0);
+    if (new Date(t).getUTCDate() !== d || y < 2000) throw new Error(`${label} is not a valid date.`);
+    if (t > Date.now()) throw new Error(`${label} is in the future; schedule the article instead.`);
+    return t;
+  };
+  const out: { slug: string; ok: boolean; from?: string | null; to?: string; error?: string }[] = [];
+  for (const it of items.slice(0, 200)) {
+    try {
+      const a = await first<{ id: string; status: string; published_at: number | null; substantive_update_at: number | null }>(
+        "SELECT id, status, published_at, substantive_update_at FROM ins_articles WHERE slug = ?", String(it.slug ?? ""));
+      if (!a) throw new Error("No article with that slug.");
+      if (!LIVE_STATUSES.includes(a.status as InsightStatus)) throw new Error(`Article is ${a.status}, not live.`);
+      const t = day(it.date, "date");
+      const rev = it.revisedAt ? day(it.revisedAt, "revisedAt") : null;
+      if (rev !== null && rev < t) throw new Error("revisedAt is before the publication date.");
+      const sub = rev !== null ? Math.max(rev, a.substantive_update_at ?? 0) : a.substantive_update_at && a.substantive_update_at > t ? a.substantive_update_at : null;
+      await run("UPDATE ins_articles SET published_at = ?, substantive_update_at = ?, updated_at = ? WHERE id = ?", t, sub, Date.now(), a.id);
+      const from = a.published_at ? new Date(a.published_at).toISOString().slice(0, 10) : null;
+      await audit(actor.userId, "insights.article_published_at_changed", a.id, { from, to: it.date, revisedAt: it.revisedAt ?? null });
+      out.push({ slug: it.slug, ok: true, from, to: it.date });
+    } catch (e) {
+      out.push({ slug: String(it.slug), ok: false, error: e instanceof Error ? e.message : "Failed" });
+    }
+  }
+  return out;
+}

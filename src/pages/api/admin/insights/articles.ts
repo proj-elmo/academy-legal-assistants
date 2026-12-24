@@ -112,6 +112,13 @@ export const POST: APIRoute = async (ctx) => {
       b._back = "/admin/insights/articles";
       return backTo(ctx, b, blocked.length ? `${out.length - blocked.length} published; ${blocked.length} blocked: ${blocked.map((o) => `${o.slug} (${(o.failing ?? []).join("; ").slice(0, 160)})`).join(" · ").slice(0, 900)}` : `${out.length} article(s) published together.`, blocked.length ? "bad" : undefined);
     }
+    if (b.action === "set-published-dates") {
+      // Re-date live articles (admin only, audited). JSON: { items: [{ slug, date: "YYYY-MM-DD", revisedAt? }] }.
+      const items = Array.isArray(b.items) ? (b.items as { slug: string; date: string; revisedAt?: string }[]) : [];
+      if (!items.length) throw new Invalid("Send `items`: [{ slug, date }].");
+      const { setPublicationDates } = await import("~/lib/server/insights-api");
+      return new Response(JSON.stringify({ ok: true, data: await setPublicationDates(items, adminActor(me)) }), { headers: { "content-type": "application/json" } });
+    }
     if (b.action === "import-live") {
       // Update a published article from its content file (admin only; checks re-run, reverted on a blocking failure).
       const file = String(b.file ?? "");
