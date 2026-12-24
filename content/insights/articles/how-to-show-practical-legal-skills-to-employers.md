@@ -312,7 +312,7 @@ The Academy's credential, for example, has a [public verification page](/verify)
 Some employers look candidates up before interview. Make sure what they find supports your application:
 
 - **Professional networking profiles** should match your CV on dates and job titles and use the same evidence-based descriptions.
-- **Directory profiles**, if you have one, should describe your experience accurately and never mention clients. The Academy's [directory of legal assistants](/directory) shows certification status confirmed by the Academy, while other profile details are self-declared, and enquiries are routed through the platform so members' contact details are never published.
+- **Directory profiles**, if you have one, should describe your experience accurately and never mention clients. The Academy's [directory of legal assistants](/directory) shows certification status confirmed by the Academy, while other profile details are self-declared.
 - **Personal social media** should never mention clients or matters, even in passing. Firms notice such posts.
 
 ## Frequently asked questions

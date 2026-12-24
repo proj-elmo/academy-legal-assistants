@@ -215,7 +215,7 @@ export function ctaFor(product: string, s: Settings): Cta | null {
     case "cpd":
       return { product, eyebrow: "CPD for certified legal assistants", title: "The annual CPD requirement", text: `Members complete ${s.cpd.unitsRequired} CPD units from the library in each certification year to keep Active ALA Certified status.`, href: "/membership", label: "How CPD works", note: `Included with ALA Membership: ${money(s.pricing.monthlyPence)} a month or ${money(s.pricing.annualPence)} a year.` };
     case "directory":
-      return { product, eyebrow: "Professional directory", title: "Find a legal assistant", text: "Search legal assistants who support solicitors in England and Wales. You contact them through the Academy, and their personal contact details are never published.", href: "/directory", label: "Search the directory" };
+      return { product, eyebrow: "Professional directory", title: "Find a legal assistant", text: "Search legal assistants who support solicitors in England and Wales. You contact them through the Academy.", href: "/directory", label: "Search the directory" };
   }
   return null;
 }

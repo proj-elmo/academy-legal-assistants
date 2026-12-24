@@ -489,7 +489,7 @@ Firms considering remote support are cautious, with good reason. They are persua
 - **Show what you can do.** Our guide to [demonstrating practical legal skills to employers](/insights/how-to-show-practical-legal-skills-to-employers) explains how to present work samples, scenarios you have handled and your approach to accuracy without breaching anyone's confidentiality.
 - **Keep a record.** A [competency record](/insights/maintaining-a-competency-record) lets you point to specific skills, training and experience when a firm asks.
 - **Consider structured learning.** Remote and virtual legal assistance is one of the subjects in the [ALA Certified Legal Assistant qualification](/qualification), alongside data protection and information security, professional conduct and the main practice areas. It is a private professional credential: it is not regulated or externally accredited and does not confer solicitor or any other protected status. Our article on [how to judge professional certification](/insights/understanding-professional-certification) explains how to assess credentials of this kind.
-- **Be findable.** Certified members can appear in the Academy's [directory of legal assistants](/directory), which firms can search by practice area, software and availability. Enquiries come through the platform, so your email address and phone number are never published.
+- **Be findable.** Certified members can appear in the Academy's [directory of legal assistants](/directory), which firms can search by practice area, software and availability. Enquiries reach you through the platform.
 
 Be wary of anyone promising guaranteed work or particular earnings. Demand varies with the market, your experience and the practice areas you cover.
 
