@@ -129,7 +129,7 @@ ${BADGE_FONT_STYLE}<defs><path id="arcTop" d="M 38 120 A 82 82 0 0 1 202 120"/><
 <text font-family="${BADGE_FONT}" font-size="9.5" font-weight="700" letter-spacing="2.4" fill="${ring === "#14261F" && !active ? "#9A7A2E" : ink}"><textPath href="#arcBot" startOffset="50%" text-anchor="middle">${label}</textPath></text>
 <g transform="translate(120 100) scale(0.85)" fill="none" stroke="${ink}" stroke-width="2.2" stroke-linecap="square">
 <path d="M-26 22 V-4 A26 26 0 0 1 26 -4 V22"/><path d="M-15 22 V-2 A15 15 0 0 1 15 -2 V22"/><line x1="-34" y1="22" x2="34" y2="22"/><line x1="-30" y1="28" x2="30" y2="28"/></g>
-<text x="120" y="143" text-anchor="middle" font-family="${BADGE_FONT}" font-size="14" fill="${ink}" letter-spacing="2">ACLA</text>
+<text x="120" y="143" text-anchor="middle" font-family="${BADGE_FONT}" font-size="14" fill="${ink}" letter-spacing="2">ALA</text>
 ${active && opts.validUntil
   ? `<text x="120" y="157" text-anchor="middle" font-family="${BADGE_FONT}" font-size="6.5" fill="${ink}" letter-spacing="1.2">ACTIVE UNTIL</text><text x="120" y="167" text-anchor="middle" font-family="${BADGE_FONT}" font-size="7.5" font-weight="700" fill="${ink}" letter-spacing="0.8">${opts.validUntil.toUpperCase()}</text>`
   : opts.year ? `<text x="120" y="160" text-anchor="middle" font-family="${BADGE_FONT}" font-size="7.5" fill="${ink}" letter-spacing="1.5">EARNED ${opts.year}</text>` : ""}
@@ -208,7 +208,7 @@ export async function certificatePdf(cert: { credential_id: string; holder_name:
   page.drawLine({ start: { x: W / 2 - 170, y: H - 284 }, end: { x: W / 2 + 170, y: H - 284 }, thickness: 0.6, color: GOLD });
   centred(page, "has successfully completed the programme and assessments of the", H - 312, serif, 14, MUTED);
   centred(page, "ALA Certified Legal Assistant", H - 350, serif, 30, NAVY);
-  centred(page, "and is entitled to use the designation ALA Certified Legal Assistant (ACLA)", H - 378, serifItalic, 13, MUTED);
+  centred(page, "and is entitled to use the designation ALA Certified Legal Assistant", H - 378, serifItalic, 13, MUTED);
 
   // Footer: issue date, credential, QR
   const fy = 92;
