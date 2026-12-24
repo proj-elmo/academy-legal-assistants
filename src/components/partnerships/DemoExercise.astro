@@ -6,15 +6,23 @@
  */
 import Emblem from "~/components/Emblem.astro";
 import { publicDemo } from "./demo.server";
+interface Props {
+  /** Section id, used as an in-page anchor. */
+  id?: string;
+}
+const { id = "try" } = Astro.props;
 const d = publicDemo();
 const comps = d.steps.map((s) => s.competency);
 ---
-<section class="ps-demo" id="try" aria-labelledby="ps-demo-h" data-reveal>
+<section class="ps-demo" id={id} aria-labelledby="ps-demo-h" data-reveal>
   <div class="wrap">
     <div class="ps-sh ps-sh-center">
-      <p class="eyebrow">From the free lesson · about three minutes</p>
-      <h2 id="ps-demo-h">A morning at <span class="ps-gold-ink">{d.firm.name}</span></h2>
-      <p class="ps-sh-p">Three linked moments from the Academy's free lesson. Read each situation, choose a response and see how it is marked. Answers are marked on the Academy's server and are not stored.</p>
+      {/* Pages that reuse this section supply their own heading (id="ps-demo-h") through the "head" slot. */}
+      <slot name="head">
+        <p class="eyebrow">From the free lesson · about three minutes</p>
+        <h2 id="ps-demo-h">A morning at <span class="ps-gold-ink">{d.firm.name}</span></h2>
+        <p class="ps-sh-p">Three linked moments from the Academy's free lesson. Read each situation, choose a response and see how it is marked. Answers are marked on the Academy's server and are not stored.</p>
+      </slot>
     </div>
 
     <div class="ps-ex" data-demo>

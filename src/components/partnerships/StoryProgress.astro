@@ -52,10 +52,13 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
 <section class="ps-story ps-progress" aria-labelledby="ps-c-h" data-reveal data-prog>
   <div class="wrap">
     <div class="ps-sh ps-sh-row">
-      <div>
-        <h2 id="ps-c-h">Progress reported <span class="ps-gold-ink">by competency</span></h2>
-      </div>
-      <p class="ps-sh-p">Every answer, activity and simulation task is mapped to the Academy's framework of {stats.competencies} competencies. Learners can see their strongest areas, the module recommended next and the requirements still outstanding for certification.</p>
+      {/* Pages that reuse this section supply their own heading (id="ps-c-h") through the "head" slot. */}
+      <slot name="head">
+        <div>
+          <h2 id="ps-c-h">Progress reported <span class="ps-gold-ink">by competency</span></h2>
+        </div>
+        <p class="ps-sh-p">Every answer, activity and simulation task is mapped to the Academy's framework of {stats.competencies} competencies. Learners can see their strongest areas, the module recommended next and the requirements still outstanding for certification.</p>
+      </slot>
     </div>
 
     <div class="ps-prog">
@@ -107,7 +110,7 @@ const pct = (v: number) => `${Math.round(v * 100)}%`;
         </ol>
       </div>
     </div>
-    <p class="ps-fine">Demonstration data for one fictional learner. Experience points, streaks and achievements reward steady practice; certification depends only on assessed results.</p>
+    <slot name="fine"><p class="ps-fine">Demonstration data for one fictional learner. Experience points, streaks and achievements reward steady practice; certification depends only on assessed results.</p></slot>
   </div>
   <script type="application/json" data-prog-json set:html={JSON.stringify(data).replace(/</g, "\\u003c")} />
 </section>

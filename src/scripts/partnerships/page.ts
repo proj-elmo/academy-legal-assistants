@@ -37,17 +37,20 @@ document.querySelectorAll<HTMLElement>("[data-count]").forEach((n) => {
 const hs = document.querySelector<HTMLElement>("[data-hs]");
 const pauseBtn = document.querySelector<HTMLButtonElement>("[data-hs-pause]");
 if (hs && !still) {
-  const STEPS = 8;
+  // Other pages reuse the sequence with their own composition: data-hs-steps sets the number of
+  // steps, data-hs-hold the step that lingers longest, and data-at on a value the step it changes at.
+  const STEPS = Number(hs.dataset.hsSteps) || 8;
+  const HOLD = Number(hs.dataset.hsHold) || 3;
   let step = 0, timer = 0, paused = false, visible = true;
   const values = [...hs.querySelectorAll<HTMLElement>(".hs-v")];
   const apply = () => {
     for (let i = 1; i <= STEPS; i++) hs.classList.toggle(`s${i}`, step >= i);
     values.forEach((v) => {
-      const show = (v.closest(".hs-comp") && step >= 6) || (v.closest(".hs-cred") && step >= 8);
-      v.textContent = `${show ? v.dataset.to : v.dataset.from}%`;
+      const show = v.dataset.at ? step >= Number(v.dataset.at) : (v.closest(".hs-comp") && step >= 6) || (v.closest(".hs-cred") && step >= 8);
+      v.textContent = `${show ? v.dataset.to : v.dataset.from}${v.dataset.unit ?? "%"}`;
     });
   };
-  const delay = () => (step === 0 ? 900 : step === STEPS ? 4200 : step === 3 ? 2200 : 1500);
+  const delay = () => (step === 0 ? 900 : step === STEPS ? 4200 : step === HOLD ? 2200 : 1500);
   const tick = () => {
     if (paused || !visible) return;
     step = step >= STEPS ? 0 : step + 1;

@@ -1,18 +1,30 @@
 ---
 import Base from "~/layouts/Base.astro";
-import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
-import SampleExercises from "~/components/marketing/SampleExercises.astro";
-import WorkspacePeek from "~/components/marketing/WorkspacePeek.astro";
 import ProgressPeek from "~/components/marketing/ProgressPeek.astro";
+import Hero from "~/components/learning-experience/Hero.astro";
+import StoryInteraction from "~/components/partnerships/StoryInteraction.astro";
+import DemoExercise from "~/components/partnerships/DemoExercise.astro";
+import StoryFirm from "~/components/partnerships/StoryFirm.astro";
+import StoryProgress from "~/components/partnerships/StoryProgress.astro";
 import "~/styles/marketing.css";
-import { contentStats, simulations, FIRMS } from "~/lib/content";
+import "~/styles/learn.css";
+import "~/styles/free.css";
+import "~/styles/pro.css";
+import "~/styles/partnerships.css";
+import "~/styles/learning-experience.css";
+import { contentStats, FIRMS } from "~/lib/content";
 import { XP } from "~/lib/server/learning";
 import { LESSON } from "~/lib/server/free-lesson";
+import { platformStats } from "~/lib/server/platform-stats";
+import { revisionSchedule, sampleLesson } from "~/components/learning-experience/lesson.server";
 
 const stats = await contentStats();
-const sims = await simulations();
-const certSims = sims.filter((s) => s.certification).length;
+const pstats = await platformStats();
+const certSims = pstats.certificationSimulations;
+const lesson = await sampleLesson();
+const schedule = revisionSchedule(5);
+const fmt = (n: number) => n.toLocaleString("en-GB");
 const xpRows: [string, number][] = [
   ["Completing a lesson", XP.lesson],
   ["Completing an interactive activity", XP.activity],
@@ -21,95 +33,154 @@ const xpRows: [string, number][] = [
   ["A daily challenge", XP.daily],
   ["A personalised revision session", XP.revision],
 ];
+const xpMax = Math.max(1, ...xpRows.map(([, v]) => v));
+const figures: { v: number; l: string; d: string }[] = [
+  { v: stats.activities, l: "Interactive activities", d: "Matching, sequencing, prioritising, classifying, spotting errors, comparing drafts, filling blanks, branching scenarios and composing emails" },
+  { v: stats.diagrams, l: "Diagrams", d: "Flows, hierarchies, timelines and matrices" },
+  { v: stats.flashcards, l: "Flashcards", d: "Key terms and procedures" },
+  { v: stats.resources, l: "Resources", d: "Checklists, templates and quick-reference guides" },
+];
+const firmPoints: [string, string][] = [
+  ["Instructions from a supervising solicitor", "Work reaches you from fee earners with context, constraints and a deadline, as it does in practice."],
+  ["Correspondence", "Emails arrive from clients, relatives, other firms and members of the public, and each carries its own risks."],
+  ["Competing priorities", "Several people want something at the same time, and you decide what to deal with first."],
+  ["Document review", "Matter summaries, file notes, policies and precedents are held in the firm's document system."],
+  ["Confidentiality", "You establish who is asking before you disclose anything about a client."],
+  ["Graded decisions", "Each task is marked, and a structured debrief explains each decision."],
+];
+const dayLabel = (d: number) => (d === 0 ? "Today" : d === 1 ? "Tomorrow" : `Day ${d}`);
 ---
 <Base
   title="How you study: interactive lessons and law firm simulations"
   description="How the ALA certification programme is taught: structured lessons with worked examples and practice activities, simulated law firm assignments and adaptive revision. Try a sample exercise and see the simulation workspace."
+  bodyClass="ps-body le-body"
 >
-  <PageHead
+  <Hero
+    lesson={lesson}
     title="How you study"
     lede="Lessons are short and structured, with a practice task every few minutes. Simulations place you at a desk in a fictional law firm, and revision brings back the questions you answered wrongly."
-    crumbs={[["", "How you study"]]}
-    motif="document"
   />
 
-  <section class="section" aria-labelledby="anat-h">
-    <div class="wrap mk-anat">
-      <div>
-        <h2 id="anat-h">Inside a lesson</h2>
-        <p>Lessons take around 20 to 30 minutes, and every one follows the same structure. Explanation is kept short and broken up with worked examples drawn from everyday law-firm situations, diagrams you can explore, quick knowledge checks and at least one practice activity.</p>
+  <section class="le-anat" aria-labelledby="anat-h" data-reveal>
+    <div class="wrap le-anat-grid">
+      <div class="le-anat-copy">
+        <div class="ps-sh">
+          <h2 id="anat-h">Inside a lesson</h2>
+          <p class="ps-sh-p">Lessons take around 20 to 30 minutes, and every one follows the same structure. Explanation is kept short and broken up with worked examples drawn from everyday law-firm situations, diagrams you can explore, quick knowledge checks and at least one practice activity.</p>
+        </div>
         <p>Callouts flag good practice, common errors, things that must be escalated to a supervising solicitor, and where practice varies between firms.</p>
-        <dl class="mk-dl mt-2">
-          <dt>Interactive activities</dt><dd><span class="v">{stats.activities}</span> across the programme, including matching, sequencing, prioritising, classifying, spotting errors, comparing drafts, filling blanks, branching scenarios and composing emails</dd>
-          <dt>Diagrams</dt><dd><span class="v">{stats.diagrams}</span> flows, hierarchies, timelines and matrices</dd>
-          <dt>Flashcards</dt><dd><span class="v">{stats.flashcards}</span> key terms and procedures</dd>
-          <dt>Resources</dt><dd><span class="v">{stats.resources}</span> checklists, templates and quick-reference guides</dd>
+        <dl class="le-figs">
+          {figures.map((f, i) => (
+            <div style={`--i:${i}`}>
+              <dt>{f.l}</dt>
+              <dd><span class="ps-num" data-count={f.v}>{fmt(f.v)}</span><span class="le-figs-d">{f.d}</span></dd>
+            </div>
+          ))}
         </dl>
+        <p class="ps-fine">Counted from the {fmt(stats.lessons)} lessons published on the platform today.</p>
       </div>
-      <div class="mk-anat-doc" aria-hidden="true">
-        <div class="blk k"><b>Introduction</b><div class="line"></div><div class="line s"></div></div>
-        <div class="blk g"><b>Worked example</b><div class="line"></div><div class="line"></div><div class="line s"></div></div>
-        <div class="blk"><b>Diagram</b><div class="line s"></div></div>
-        <div class="blk k"><b>Knowledge check</b><div class="line"></div></div>
-        <div class="blk g"><b>Callout · Escalate</b><div class="line s"></div></div>
-        <div class="blk k"><b>Practice activity</b><div class="line"></div><div class="line s"></div></div>
-        <div class="blk"><b>Summary &amp; flashcards</b><div class="line s"></div></div>
-      </div>
+
+      {lesson && (
+        <figure class="le-spine">
+          <div class="le-spine-head">
+            <span class="ps-k">{lesson.module ? `Module ${lesson.module.number} · free preview lesson` : "Free preview lesson"}</span>
+            <strong>{lesson.title}</strong>
+            <span class="le-spine-m">{lesson.parts.length} parts · about {lesson.minutes} minutes</span>
+          </div>
+          <ol>
+            {lesson.parts.map((p, i) => (
+              <li class={`le-k-${p.kind}`} style={`--i:${i}`}>
+                <span class="le-dot" aria-hidden="true"></span>
+                <span class="le-spine-k">{p.label}</span>
+                <span class="le-spine-t">{p.title}</span>
+              </li>
+            ))}
+          </ol>
+          <figcaption>The parts of “{lesson.title}” in the order you study them.</figcaption>
+        </figure>
+      )}
     </div>
   </section>
 
-  <section class="section bg-paper rule-top" aria-labelledby="try-h" id="try">
-    <div class="wrap">
-      <div class="mk-sh">
-        <h2 id="try-h">Try a sample exercise</h2>
-        <p>These exercises are taken from free preview lessons and are marked in your browser by the same scoring rules the platform uses. Nothing you enter here is sent to us.</p>
-        <p>The free lesson, {LESSON.title}, takes about {LESSON.estimatedMinutes} minutes and needs no account. You spend a working day at a fictional firm, triaging an inbox, checking a letter and handling a phone call, and receive a competency report at the end.</p>
-        <div class="btn-row"><a class="btn btn-gold" href="/first-day"><span class="arrow">Try a free lesson</span></a></div>
+  <div id="try" class="le-anchor">
+    <StoryInteraction stats={pstats}>
+      <Fragment slot="head">
+        <h2 id="ps-b-h">Try a sample exercise</h2>
+        <p class="ps-sh-p">These exercises come from free preview lessons. Explore the diagram, put the stages of a purchase in order, or check a draft letter against the matter summary. Your answers are marked on the Academy's server by the same rules the course uses, and nothing you enter is stored.</p>
+      </Fragment>
+      <div class="le-adds" data-reveal>
+        <h3 class="ps-k">What the full programme adds</h3>
+        <ul>
+          <li>Instant, explained feedback on every check and activity</li>
+          <li>Mistakes return later in spaced-repetition revision</li>
+          <li>Results feed your competency profile</li>
+          <li>Graded module assessments are marked on our servers, and their answers are never shown in your browser</li>
+        </ul>
       </div>
-      <div class="mk-try">
-        <SampleExercises />
-        <aside aria-label="About these exercises">
-          <h3>What the full programme adds</h3>
-          <ul>
-            <li>Instant, explained feedback on every check and activity</li>
-            <li>Mistakes return later in spaced-repetition revision</li>
-            <li>Results feed your competency profile</li>
-            <li>Graded module assessments are marked on our servers, not in your browser</li>
-          </ul>
-        </aside>
-      </div>
-    </div>
-  </section>
+    </StoryInteraction>
+  </div>
 
-  <section class="section" aria-labelledby="sim-h">
-    <div class="wrap">
-      <div class="mk-sh">
-        <h2 id="sim-h">Law firm simulations</h2>
-        <p>The programme includes {stats.simulations} simulations set in {FIRMS.length} fictional firms, including a regional full-service practice, a private client firm, a litigation boutique and an international commercial firm. You work from an inbox, diary, documents, matter list and team chat, and complete graded tasks: prioritising, scheduling, proofreading, reconciling, choosing how to respond and drafting from structured options. {certSims} of them are certification simulations that must be passed to certify.</p>
-      </div>
-      <WorkspacePeek />
-    </div>
-  </section>
+  <DemoExercise id="free-lesson">
+    <Fragment slot="head">
+      <p class="eyebrow">From the free lesson · about three minutes</p>
+      <h2 id="ps-demo-h">Three decisions from <span class="ps-gold-ink">the free lesson</span></h2>
+      <p class="ps-sh-p">The free lesson, {LESSON.title}, takes about {LESSON.estimatedMinutes} minutes and needs no account. You spend a working day at a fictional firm, triaging an inbox, checking a letter and handling a phone call, and receive a competency report at the end. Here are three linked moments from it: read each situation, choose a response and see how it is marked.</p>
+    </Fragment>
+  </DemoExercise>
 
-  <section class="section bg-white rule-top" aria-labelledby="prog-h">
-    <div class="wrap">
-      <div class="mk-sh">
-        <h2 id="prog-h">Tracking your progress</h2>
-        <p>Experience points, levels, study streaks and achievements record steady practice. They are awarded once for each piece of work, so revisiting content cannot inflate them. They do not count towards certification, which depends only on assessed results.</p>
+  <StoryFirm stats={pstats} points={firmPoints}>
+    <Fragment slot="head">
+      <h2 id="ps-a-h">Law firm simulations</h2>
+      <p class="ps-lede-sm">The programme includes {stats.simulations} simulations set in {FIRMS.length} fictional firms, including a regional full-service practice, a private client firm, a litigation boutique and an international commercial firm. You work from an inbox, diary, documents, matter list and team chat, and complete graded tasks: prioritising, scheduling, proofreading, reconciling, choosing how to respond and drafting from structured options.</p>
+      <p class="ps-lede-sm">{certSims} of them are certification simulations that must be passed to certify.</p>
+    </Fragment>
+  </StoryFirm>
+
+  <StoryProgress stats={pstats}>
+    <Fragment slot="head">
+      <div>
+        <h2 id="ps-c-h">Tracking your progress</h2>
       </div>
-      <ProgressPeek />
-      <div class="split split-top mt-2" style="margin-top:clamp(2.5rem,5vw,4rem)">
+      <p class="ps-sh-p">Every answer, activity and simulation task is mapped to {pstats.competencies} competencies, so you can see your strongest areas and the module recommended next. Use the week buttons to see how one profile develops.</p>
+    </Fragment>
+    <p slot="fine" class="ps-fine">Demonstration data for one fictional learner.</p>
+  </StoryProgress>
+
+  <section class="le-xp" aria-labelledby="xp-h" data-reveal>
+    <div class="wrap">
+      <div class="ps-sh ps-sh-row">
+        <div><h2 id="xp-h">Experience points and adaptive revision</h2></div>
+        <p class="ps-sh-p">Experience points, levels, study streaks and achievements record steady practice. They are awarded once for each piece of work, so revisiting content cannot inflate them. They do not count towards certification, which depends only on assessed results.</p>
+      </div>
+      <div class="le-peek"><ProgressPeek /></div>
+      <div class="le-xp-grid">
         <div>
           <h3>How experience points are earned</h3>
-          <table class="mk-sched">
-            <tbody>
-              {xpRows.map(([l, v]) => <tr><th scope="row" style="width:auto;font-weight:500">{l}</th><td class="num">{v} XP</td></tr>)}
-            </tbody>
-          </table>
+          <ul class="le-xp-bars">
+            {xpRows.map(([l, v], i) => (
+              <li style={`--i:${i};--w:${Math.round((v / xpMax) * 100)}%`}>
+                <span class="l">{l}</span>
+                <b><span class="ps-num" data-count={v}>{v}</span> XP</b>
+                <i aria-hidden="true"></i>
+              </li>
+            ))}
+          </ul>
         </div>
         <div>
           <h3>Adaptive revision</h3>
           <p>Questions you get wrong and flashcards you find hard come back on a spaced-repetition schedule. A daily challenge, drawn from a bank of {stats.dailyItems} short scenarios, gives you regular practice in judgement, and personalised revision sessions focus on your weakest competencies.</p>
+          <figure class="le-srs">
+            <ol>
+              {schedule.map((s, i) => (
+                <li style={`--i:${i}`} class={i === 0 ? "is-miss" : ""}>
+                  <span class="le-srs-dot" aria-hidden="true"></span>
+                  <b>{dayLabel(s.day)}</b>
+                  <span>{i === 0 ? "Answered wrongly" : `Review ${i}`}</span>
+                </li>
+              ))}
+            </ol>
+            <figcaption>When one question answered wrongly comes back, if you answer it correctly at each review. The intervals are calculated by the platform's revision scheduler, and each review moves the next one further away.</figcaption>
+          </figure>
           <p>Streak freezes, earned after each seven-day run, protect a streak from a single missed day. You set your own weekly goal.</p>
         </div>
       </div>
@@ -117,4 +188,9 @@ const xpRows: [string, number][] = [
   </section>
 
   <ClosingCta />
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/partnerships/demo";
+    import "~/scripts/partnerships/interactions";
+  </script>
 </Base>

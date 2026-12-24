@@ -6,8 +6,12 @@
  */
 import { firmById, moduleById, simulationById } from "~/lib/content";
 import type { PlatformStats } from "~/lib/server/platform-stats";
-interface Props { stats: PlatformStats }
-const { stats } = Astro.props;
+interface Props {
+  stats: PlatformStats;
+  /** Replaces the six descriptive points beside the workspace (title, description). */
+  points?: [string, string][];
+}
+const { stats, points: pointsProp } = Astro.props;
 
 const sim = await simulationById("sim-pc-m04-who-is-asking");
 const firm = sim ? firmById(sim.firm) : null;
@@ -31,7 +35,7 @@ const label = (e: Mail): [string, string] => LABEL[e.from] ?? (/will/i.test(e.su
 const docs = (sim?.workspace.documents ?? []) as { id: string; title: string; folder: string }[];
 const tasks = (sim?.tasks ?? []) as { id: string; title: string; kind: string }[];
 const kindLabel: Record<string, string> = { choose: "Decide", branching: "Phone call", select: "Select", compose: "Draft", prioritise: "Prioritise", sequence: "Order", schedule: "Diary", reconcile: "Reconcile", classify: "Classify", fields: "Record", proofread: "Proofread" };
-const points = [
+const points: [string, string][] = pointsProp ?? [
   ["Instructions from a supervising solicitor", "Work arrives from fee earners with context, constraints and a deadline, as it does in practice."],
   ["Correspondence", "Emails from clients, relatives, other firms and members of the public, each carrying its own risks."],
   ["Competing priorities", "Several people need something at the same time, and the learner decides what to deal with first."],
@@ -44,9 +48,12 @@ const points = [
 <section class="ps-story ps-dark ps-firm" aria-labelledby="ps-a-h" data-reveal>
   <div class="wrap ps-firm-grid">
     <div class="ps-firm-copy">
-      <p class="ps-eyebrow">Workplace simulations</p>
-      <h2 id="ps-a-h">Assignments set <span class="ps-gold">in fictional law firms</span></h2>
-      <p class="ps-lede-sm">Learners join a fictional firm and handle the work a legal assistant receives in practice. The programme contains {stats.simulations} simulations across {stats.firms} firms, which range in size from a twelve-person private client practice to an international commercial firm.</p>
+      {/* Pages that reuse this section supply their own heading (id="ps-a-h") through the "head" slot. */}
+      <slot name="head">
+        <p class="ps-eyebrow">Workplace simulations</p>
+        <h2 id="ps-a-h">Assignments set <span class="ps-gold">in fictional law firms</span></h2>
+        <p class="ps-lede-sm">Learners join a fictional firm and handle the work a legal assistant receives in practice. The programme contains {stats.simulations} simulations across {stats.firms} firms, which range in size from a twelve-person private client practice to an international commercial firm.</p>
+      </slot>
       <ol class="ps-firm-points" data-firm-points>
         {points.map(([t, d], i) => <li style={`--i:${i}`}><span><strong>{t}</strong><span>{d}</span></span></li>)}
       </ol>

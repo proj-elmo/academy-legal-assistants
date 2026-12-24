@@ -1,0 +1,111 @@
+---
+/**
+ * Hero for /learning-experience: the page heading over an animated mock-up of a real free preview
+ * lesson being studied (outline, diagram, callout, knowledge check and feedback, flashcard, lesson
+ * complete). It reuses the partnerships hero stage (.hs, data-hs) and its script, with seven steps.
+ * Without JavaScript, or with reduced motion, the composition is shown in its finished state.
+ */
+import { XP } from "~/lib/server/learning";
+import type { SampleLesson } from "./lesson.server";
+interface Props { lesson: SampleLesson | null; title: string; lede: string }
+const { lesson: l, title, lede } = Astro.props;
+
+// The step at which each outline entry is ticked: the step of the first anchor block at or after it.
+const ANCHOR: Record<string, number> = { diagram: 1, callout: 2, check: 5, flashcards: 6, summary: 7 };
+const steps = (l?.parts ?? []).map((p, i, all) => {
+  for (let j = i; j < all.length; j++) if (ANCHOR[all[j].kind]) {
+    if (all[j].kind === "callout" && all.slice(0, j).some((x) => x.kind === "callout")) continue;
+    return ANCHOR[all[j].kind];
+  }
+  return 7;
+});
+// The hero lists the parts a learner sees as sections, without the plain explanation blocks.
+const outline = (l?.parts ?? []).map((p, i) => ({ ...p, at: steps[i] })).filter((p, i) => p.kind !== "text" || i === 0);
+const pAt = (s: number) => `${Math.round((outline.filter((o) => o.at <= s).length / Math.max(1, outline.length)) * 100)}%`;
+const progVars = [1, 2, 3, 4, 5, 6, 7].map((s) => `--p${s}:${pAt(s)}`).join(";");
+---
+<section class="ps-hero le-hero" aria-labelledby="le-hero-h">
+  <div class="ps-hero-glow" aria-hidden="true"></div>
+  <div class="wrap ps-hero-copy">
+    <nav class="breadcrumb le-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">How you study</span></nav>
+    <h1 id="le-hero-h">{title}</h1>
+    <div class="ps-hero-sub">
+      <p class="ps-lede">{lede}</p>
+      <div class="btn-row ps-hero-ctas">
+        <a class="btn btn-gold btn-lg" href="/first-day"><span class="arrow">Try a free lesson</span></a>
+        <a class="btn btn-outline btn-lg" href="#try">Try a sample exercise</a>
+      </div>
+    </div>
+  </div>
+
+  {l && (
+    <div class="wrap ps-hero-stage-wrap">
+      <figure class="ps-stage-fig">
+        <div class="hs le-hs" data-hs data-hs-steps="7" data-hs-hold="3" aria-hidden="true" style={progVars}>
+          <!-- Lesson outline and progress -->
+          <div class="hs-win le-w-lesson">
+            <div class="hs-bar"><span class="hs-dots"><i></i><i></i><i></i></span><span class="hs-firm">{l.module ? `Module ${l.module.number} · ${l.module.title}` : "Lesson"}</span><span class="hs-clock">{l.minutes} min</span></div>
+            <div class="le-lesson-head">
+              <span class="hs-k">Free preview lesson</span>
+              <strong>{l.title}</strong>
+              <span class="le-prog"><i></i></span>
+            </div>
+            <ol class="le-out">
+              {outline.map((o) => (
+                <li class={`at-${o.at}`}><span class="le-tick"></span><span><span class="le-out-k">{o.label}</span>{o.title}</span></li>
+              ))}
+            </ol>
+          </div>
+
+          <!-- 1 · Diagram -->
+          <div class="hs-win le-w-diag">
+            <div class="hs-doc-head"><span class="hs-k">Diagram · select each stage</span><strong>{l.diagram.title}</strong></div>
+            <ol class="le-flow">
+              {l.diagram.nodes.map((n, i) => <li style={`--i:${i}`}><span>{i + 1}</span>{n}</li>)}
+            </ol>
+          </div>
+
+          <!-- 2 · Callout -->
+          <div class="hs-win le-w-callout">
+            <span class="hs-k">Callout · Caution</span>
+            <strong>{l.caution.title}</strong>
+            <p>{l.caution.text}</p>
+          </div>
+
+          <!-- 3–5 · Knowledge check, answer, feedback -->
+          <div class="hs-win hs-q le-w-check">
+            <div class="hs-q-head"><span class="hs-k">Knowledge check</span><span class="hs-call">Practice · not graded</span></div>
+            <p class="hs-q-stem">{l.check.stem}</p>
+            <ol class="hs-opts">
+              {l.check.options.map((o) => <li class={o.picked ? "hs-pick" : ""}>{o.text}</li>)}
+            </ol>
+            <div class="hs-fb"><span class="hs-tick">✓</span><span><strong>Correct.</strong> {l.check.explanation}</span></div>
+          </div>
+
+          <!-- 6 · Flashcard -->
+          <div class="hs-win le-w-card">
+            <div class="le-card-in">
+              <div class="le-face le-front"><span class="hs-k">Flashcard</span><strong>{l.card.front}</strong><small>Key term{l.module ? ` · Module ${l.module.number}` : ""}</small></div>
+              <div class="le-face le-back"><span class="hs-k">{l.card.front}</span><p>{l.card.back}</p></div>
+            </div>
+          </div>
+
+          <!-- 7 · Lesson complete -->
+          <div class="hs-win le-w-done">
+            <span class="hs-k">Lesson complete</span>
+            <p class="le-done-xp"><b class="hs-v" data-at="7" data-from="0" data-to={String(XP.lesson)} data-unit=" XP">{XP.lesson} XP</b></p>
+            <div class="hs-bars">
+              <div><span>{l.competency}</span><b class="hs-v" data-at="7" data-from="48" data-to="56">56%</b><i style="--a:48%;--b:56%"></i></div>
+            </div>
+            <p class="le-done-l">{l.cardCount} flashcards added to your revision</p>
+          </div>
+        </div>
+        <figcaption class="ps-stage-cap">
+          <span>Illustration of the free preview lesson “{l.title}”, which takes about {l.minutes} minutes. The text is taken from the lesson; the competency figures are illustrative.</span>
+          <button type="button" class="ps-pause" data-hs-pause aria-pressed="false" hidden>Pause animation</button>
+        </figcaption>
+      </figure>
+      <p class="sr-only">The animation shows a learner working through the lesson “{l.title}”: the lesson outline ticking off each part, an explorable diagram of {l.diagram.title.toLowerCase()}, a caution callout, a knowledge check answered and explained, a flashcard turned over, and the lesson completed with experience points, a competency score and flashcards added to revision.</p>
+    </div>
+  )}
+</section>

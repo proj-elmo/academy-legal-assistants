@@ -26,8 +26,11 @@ const max = Math.max(1, ...kinds.map((k) => k.count));
 <section class="ps-story ps-interact" aria-labelledby="ps-b-h" data-reveal>
   <div class="wrap">
     <div class="ps-sh">
-      <h2 id="ps-b-h">Interactive activities <span class="ps-gold-ink">within the lessons</span></h2>
-      <p class="ps-sh-p">Lessons include branching scenarios, explorable diagrams, document checks, ordering and classification tasks, and judgement questions with feedback that explains the answer. Three are reproduced here and marked exactly as they are in the course.</p>
+      {/* Pages that reuse this section supply their own heading (id="ps-b-h") through the "head" slot. */}
+      <slot name="head">
+        <h2 id="ps-b-h">Interactive activities <span class="ps-gold-ink">within the lessons</span></h2>
+        <p class="ps-sh-p">Lessons include branching scenarios, explorable diagrams, document checks, ordering and classification tasks, and judgement questions with feedback that explains the answer. Three are reproduced here and marked exactly as they are in the course.</p>
+      </slot>
     </div>
     <div class="ps-int-grid">
       <aside class="ps-int-kinds" aria-labelledby="ps-kinds-h">
@@ -103,5 +106,6 @@ const max = Math.max(1, ...kinds.map((k) => k.count));
         </div>
       </div>
     </div>
+    <slot />
   </div>
 </section>
