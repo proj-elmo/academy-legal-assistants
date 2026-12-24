@@ -3,6 +3,10 @@ import Base from "~/layouts/Base.astro";
 import Motif from "~/components/marketing/Motif.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
+import "~/styles/pro.css";
+import "~/styles/partnerships.css";
+import "~/styles/directory-story.css";
+import DirectoryDemo from "~/components/directory-story/DirectoryDemo.astro";
 import { COURSE, MODULES, contentStats, simulations } from "~/lib/content";
 import { getSettings } from "~/lib/server/settings";
 import { LESSON } from "~/lib/server/free-lesson";
@@ -158,15 +162,31 @@ const figures = [
     </div>
   </section>
 
+  <section class="ps-hero ds-hero ds-home" aria-labelledby="match-h">
+    <div class="ps-hero-glow" aria-hidden="true"></div>
+    <div class="wrap ps-hero-copy">
+      <p class="ps-eyebrow">The ALA directory · for law firms</p>
+      <h2 id="match-h" class="ps-hero-h">Helping law firms get matched with <em>support talent</em></h2>
+      <div class="ps-hero-sub">
+        <p class="ps-lede">Law firms in England and Wales use the Academy's directory to find legal assistants by practice area, software, location and availability, and contact them through the platform. A certified listing shows what the legal assistant has been assessed on, with a credential ID the firm can check with the Academy.</p>
+        <div class="btn-row ps-hero-ctas">
+          <a class="btn btn-gold btn-lg" href="/directory"><span class="arrow">Find a legal assistant</span></a>
+          <a class="btn btn-outline btn-lg" href="/get-matched">How listing works for legal assistants</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap ds-hero-stage">
+      <DirectoryDemo id="home-dd" start={2} dark />
+    </div>
+  </section>
+
   <section class="section" aria-labelledby="firms-h">
     <div class="wrap split">
       <div>
-        <h2 id="firms-h">For law firms and employers</h2>
+        <h2 id="firms-h">Check a credential before you hire</h2>
         <p>Every certificate carries a unique credential ID. Enter the ID on the verification page, or scan the QR code on the certificate, to see whether the credential is valid, when it was issued and whether the holder is currently Active ALA Certified.</p>
-        <p>The directory lists legal support professionals by location, practice area and availability. Certification status is confirmed by the Academy; other profile details are self-declared. Enquiries and job opportunities are sent through the platform.</p>
         <div class="btn-row mt-1">
           <a class="btn" href="/verify">Verify a certificate</a>
-          <a class="btn btn-outline" href="/directory">Find a legal assistant</a>
         </div>
       </div>
       <figure class="mk-cred" style="margin:0">
@@ -187,4 +207,8 @@ const figures = [
   </section>
 
   <ClosingCta />
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/directory-story";
+  </script>
 </Base>
