@@ -1,0 +1,88 @@
+---
+/**
+ * What a firm sees at each listing status. The field list and the ticks come from the tier
+ * entitlements in settings, so the comparison follows any change made in the admin settings.
+ * The specimen card switches between statuses (buttons, or automatically once on first view
+ * when motion is allowed). Without JavaScript it shows the Active ALA Certified card.
+ */
+import { COURSE } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { fmtShort } from "~/lib/server/time";
+import { SCENARIOS, TIER_LABEL, tierFields } from "./data";
+
+const settings = await getSettings();
+const rows = tierFields(settings);
+const ent = settings.entitlements;
+const p = SCENARIOS[0]!.before[0]!;
+const until = fmtShort(Date.now() + 240 * 86_400_000);
+const tiers = ["free", "certified", "active"] as const;
+const on = (k: string) => (ent.active ?? []).includes(k);
+const json = JSON.stringify({ free: ent.free ?? [], certified: ent.certified ?? [], active: ent.active ?? [] }).replace(/</g, "\\u003c");
+const notes = {
+  free: "A free account. The listing shows a name and stated experience, and nothing on it has been assessed.",
+  certified: `The member has passed the ${COURSE.designation} assessments. The profile links to a verification page where the Academy confirms the credential.`,
+  active: "Certified, with a current certification year maintained through membership and annual CPD. The profile shows the date active status runs until.",
+} as const;
+const mark = (v: boolean) => (v ? "Shown" : "Not shown");
+---
+<div class="dt" data-tiers>
+  <script type="application/json" data-tiers-json set:html={json} />
+  <div class="dt-stage">
+    <div class="dt-switch" role="group" aria-label="Show the profile at each status">
+      {tiers.map((t) => <button type="button" data-tier={t} aria-pressed={t === "active" ? "true" : "false"}>{TIER_LABEL[t]}</button>)}
+    </div>
+    <figure class="dt-fig">
+      <div class="dt-card" data-tier-card="active" aria-hidden="true">
+        <div class="dt-top">
+          <span class="avatar avatar-lg dt-photo" data-feat="photo" hidden={!on("photo")}>{p.initials}</span>
+          <span class="avatar avatar-lg dt-photo-none">{p.initials}</span>
+          <span class="dt-id">
+            {tiers.map((t) => <span class={`tag pro-tier pro-tier-${t}`} data-tier-tag={t} hidden={t !== "active"}>{TIER_LABEL[t]}</span>)}
+            <strong>{p.name}</strong>
+            <span class="dt-h" data-feat="headline" hidden={!on("headline")}>{p.headline}</span>
+            <span class="dt-m"><span>{p.years} years experience</span><span data-feat="location" hidden={!on("location")}> · {p.location}</span><span data-feat="availability" hidden={!on("availability")}> · {p.availability}</span></span>
+          </span>
+          <span class="dt-cred" data-feat="certification" hidden={!on("certification")}>
+            <img src="/brand/badge-active.svg" alt="" width="56" height="56" loading="lazy" data-feat="activeBadge" hidden={!on("activeBadge")} />
+            <img class="dt-cred-c" src="/brand/badge-certified.svg" alt="" width="56" height="56" loading="lazy" />
+            <span><b>Credential</b><span class="dd-mono">ALA-2026-XXXX-XXXX</span><span data-feat="activeBadge" hidden={!on("activeBadge")}>Active until {until}</span><span class="dt-cred-link">Verify this certificate</span></span>
+          </span>
+        </div>
+        <div class="dt-body">
+          <span class="dt-sec" data-feat="bio" hidden={!on("bio")}><span class="dt-k">About</span><span class="dt-lines"><i></i><i></i><i class="s"></i></span></span>
+          <span class="dt-sec" data-feat="employment" hidden={!on("employment")}><span class="dt-k">Employment history</span><span class="dt-emp"><b>Legal assistant</b> · residential property team · 2019 to present</span></span>
+          <span class="dt-sec" data-feat="practiceAreas" hidden={!on("practiceAreas")}><span class="dt-k">Practice areas</span><span class="dd-chips">{(p.areas ?? []).map((a) => <i>{a}</i>)}</span></span>
+          <span class="dt-sec" data-feat="software" hidden={!on("software")}><span class="dt-k">Software</span><span class="dd-chips">{(p.software ?? []).map((a) => <i>{a}</i>)}</span></span>
+          <span class="dt-sec" data-feat="languages" hidden={!on("languages")}><span class="dt-k">Languages</span><span class="dd-chips"><i>English</i><i>Arabic</i></span></span>
+          <span class="dt-free-note" data-tier-only="free" hidden>Registered member. This member holds a free account and has not achieved ALA certification. Their name and stated experience are self-declared.</span>
+        </div>
+        <span class="dd-btn dt-enq" data-feat="enquiry" hidden={!on("enquiry")}>Send enquiry</span>
+      </div>
+      <figcaption>
+        {tiers.map((t) => <span data-tier-note={t} hidden={t !== "active"}><strong>{TIER_LABEL[t]}.</strong> {notes[t]}</span>)}
+        <span class="dt-illus">Illustrative profile of a fictional member.</span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <div class="dt-table-wrap">
+    <table class="dt-table">
+      <caption>Profile fields firms can see at each status</caption>
+      <thead><tr><th scope="col">Field</th>{tiers.map((t) => <th scope="col">{TIER_LABEL[t]}</th>)}</tr></thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr>
+            <th scope="row">{r.label}</th>
+            {tiers.map((t) => <td class={r[t] ? "is-on" : "is-off"}><span aria-hidden="true">{r[t] ? "✓" : "–"}</span><span class="sr-only">{mark(r[t])}</span></td>)}
+          </tr>
+        ))}
+        <tr>
+          <th scope="row">Position in search results</th>
+          <td>After certified profiles</td>
+          <td>After Active profiles</td>
+          <td>First</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

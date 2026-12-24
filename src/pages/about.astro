@@ -3,7 +3,11 @@ import Base from "~/layouts/Base.astro";
 import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import Motif from "~/components/marketing/Motif.astro";
+import DirectoryWhy from "~/components/directory-story/DirectoryWhy.astro";
 import "~/styles/marketing.css";
+import "~/styles/pro.css";
+import "~/styles/partnerships.css";
+import "~/styles/directory-story.css";
 import { COURSE } from "~/lib/content";
 ---
 <Base title="About the Academy" description={`The Academy of Legal Assistants provides professional education and the ${COURSE.designation} certification for people who support solicitors and law firms in England and Wales.`}>
@@ -62,6 +66,8 @@ import { COURSE } from "~/lib/content";
     </div>
   </section>
 
+  <DirectoryWhy />
+
   <section class="section-tight rule-top" aria-labelledby="acc-h">
     <div class="wrap">
       <h2 id="acc-h" style="font-size:1.4rem">A note on accuracy</h2>
@@ -70,4 +76,8 @@ import { COURSE } from "~/lib/content";
   </section>
 
   <ClosingCta />
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/directory-story";
+  </script>
 </Base>

@@ -1,0 +1,125 @@
+---
+/**
+ * Animated illustration of the directory: an unfiltered search, a practice area filter, a
+ * profile with its credential ID, and an enquiry passed on through the Academy. The search
+ * behaves as the real directory does: results are ordered Active ALA Certified, then ALA
+ * Certified, then Registered, and practice area filters match certified profiles only.
+ *
+ * The people are fictional; the firms are the Academy's own fictional simulation firms. Without
+ * JavaScript, or with reduced motion, the composition is shown in its finished state, and the
+ * step buttons still move between states. Each loop moves on to the next practice area.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { COURSE } from "~/lib/content";
+import { appUrl } from "~/lib/server/env";
+import { fmtShort } from "~/lib/server/time";
+import { SCENARIOS, TIER_LABEL, type DemoPerson } from "./data";
+
+interface Props { id: string; start?: number; dark?: boolean }
+const { id, start = 0, dark = false } = Astro.props;
+const order = SCENARIOS.map((_, i) => SCENARIOS[(i + start) % SCENARIOS.length]!);
+const sc = order[0]!;
+const host = appUrl("/").replace(/^https?:\/\//, "").replace(/\/$/, "");
+const until = fmtShort(Date.now() + 240 * 86_400_000);
+const specimenId = "ALA-2026-XXXX-XXXX";
+const chosen = sc.before[sc.match[0]!]!;
+const first = (n: string) => n.split(" ")[0];
+const meta = (p: DemoPerson) => [p.years > 0 ? `${p.years} years experience` : "New to legal support", p.location, p.availability].filter(Boolean).join(" · ");
+const urlArea = (a: string) => encodeURIComponent(a).replace(/%20/g, "+");
+const steps = ["Search", "Practice area", "Profile", "Enquiry", "Delivered"];
+const json = JSON.stringify({
+  until,
+  people: order.map((s) => ({ ...s, meta: s.before.map(meta), url: urlArea(s.area) })),
+}).replace(/</g, "\\u003c");
+---
+<figure class={`dd-fig${dark ? " dd-fig-dark" : ""}`} aria-labelledby={`${id}-cap`}>
+  <div class="dd" id={id} data-ds data-ds-steps={steps.length} data-ds-hold="3" data-dd>
+    <script type="application/json" data-dd-json set:html={json} />
+    <div class="ps-browser dd-win" aria-hidden="true">
+      <div class="ps-url"><span class="hs-dots"><i></i><i></i><i></i></span><span class="u">{host}/directory<span class="dd-url-q">?area=<span data-f="url">{urlArea(sc.area)}</span></span></span><span class="ps-demo-tag">Illustrative profiles</span></div>
+      <div class="dd-app">
+        <div class="dd-filters">
+          <span class="dd-h">Find a legal assistant</span>
+          <span class="dd-field"><span class="dd-l">Name or keyword</span><span class="dd-in"></span></span>
+          <span class="dd-field dd-hide-sm"><span class="dd-l">Location</span><span class="dd-in"></span></span>
+          <span class="dd-field dd-hide-sm"><span class="dd-l">Status</span><span class="dd-radio"><i class="on"></i>Everyone</span><span class="dd-radio"><i></i>ALA Certified</span><span class="dd-radio"><i></i>Active ALA Certified</span></span>
+          <span class="dd-field dd-area"><span class="dd-l">Practice area</span><span class="dd-in dd-sel"><span class="dd-sel-any">Any practice area</span><span class="dd-sel-v" data-f="area">{sc.area}</span></span></span>
+          <span class="dd-field dd-hide-sm"><span class="dd-l">Software</span><span class="dd-in dd-sel"><span>Any software</span></span></span>
+          <span class="dd-field dd-hide-sm"><span class="dd-l">Availability</span><span class="dd-in dd-sel"><span>Any availability</span></span></span>
+          <span class="dd-btn">Search</span>
+        </div>
+
+        <div class="dd-results">
+          <div class="dd-sum">
+            <span class="dd-count"><span class="dd-c-all"><b>{sc.before.length}</b> professionals listed</span><span class="dd-c-match"><b>{sc.match.length}</b> professionals match your search</span></span>
+            <span class="dd-legend"><span><i class="pro-dot pro-dot-active"></i>Active</span><span><i class="pro-dot pro-dot-certified"></i>Certified</span><span><i class="pro-dot pro-dot-free"></i>Registered</span></span>
+          </div>
+          <ol class="dd-list">
+            {sc.before.map((p, i) => (
+              <li class={`dd-row dd-t-${p.tier}${sc.match.includes(i) ? " is-match" : ""}${i === sc.match[0] ? " is-pick" : ""}`} data-row={i}>
+                <span class="avatar" data-r="initials">{p.initials}</span>
+                <span class="dd-row-b">
+                  <span class="dd-row-t"><strong data-r="name">{p.name}</strong><span class={`tag pro-tier pro-tier-${p.tier}`} data-r="tier">{TIER_LABEL[p.tier]}</span></span>
+                  <span class="dd-row-h" data-r="headline">{p.headline ?? ""}</span>
+                  <span class="dd-row-m" data-r="meta">{meta(p)}</span>
+                  <span class="dd-row-u" data-r="note">{p.tier === "free" ? "Self-declared details. Nothing on this profile has been assessed." : ""}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div class="dd-detail">
+          <div class="dd-empty">Select a profile to view it</div>
+          <div class="dd-prof">
+            <div class="dd-prof-top">
+              <span class="avatar avatar-lg" data-p="initials">{chosen.initials}</span>
+              <span class="dd-prof-id">
+                <span class="tag pro-tier pro-tier-active" data-p="tier">{TIER_LABEL[chosen.tier]}</span>
+                <strong data-p="name">{chosen.name}</strong>
+                <span class="dd-prof-h" data-p="headline">{chosen.headline}</span>
+                <span class="dd-prof-m" data-p="meta">{meta(chosen)}</span>
+              </span>
+            </div>
+            <span class="dd-chips" data-p="chips">{[...(chosen.areas ?? []), ...(chosen.software ?? [])].map((c) => <i>{c}</i>)}</span>
+            <span class="dd-cred">
+              <img src="/brand/badge-active.svg" alt="" width="44" height="44" loading="lazy" />
+              <span>
+                <b>{COURSE.designation}</b>
+                <span>Credential <span class="dd-mono">{specimenId}</span></span>
+                <span>Active ALA Certified until <span data-f="until">{until}</span></span>
+                <span class="dd-cred-link">Verify this certificate</span>
+              </span>
+            </span>
+          </div>
+          <div class="dd-enq">
+            <span class="dd-enq-h">Contact <span data-p="first">{first(chosen.name)}</span></span>
+            <span class="dd-ef dd-ef-1"><span class="dd-l">Your name</span><span class="dd-in" data-e="sender">{sc.sender.name}</span></span>
+            <span class="dd-ef dd-ef-2"><span class="dd-l">Organisation</span><span class="dd-in" data-e="firm">{sc.sender.firm}</span></span>
+            <span class="dd-ef dd-ef-3"><span class="dd-l">Enquiry about</span><span class="dd-in dd-sel" data-e="requirement">{sc.requirement}</span></span>
+            <span class="dd-ef dd-ef-4"><span class="dd-l">Message</span><span class="dd-in dd-msg" data-e="message">{sc.message}</span></span>
+            <span class="dd-btn dd-send">Send enquiry</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="dd-relay">
+        <span class="dd-node"><span class="dd-node-k">Law firm</span><strong data-e="firm">{sc.sender.firm}</strong><span>Sends the enquiry from the profile</span></span>
+        <span class="dd-wire"><i></i></span>
+        <span class="dd-node dd-node-ala"><span class="dd-node-mark"><Emblem size={26} /></span><span class="dd-node-k">Academy of Legal Assistants</span><span>Passes the message on and emails a notification</span></span>
+        <span class="dd-wire"><i></i></span>
+        <span class="dd-node"><span class="dd-node-k">Legal assistant</span><strong data-p="name">{chosen.name}</strong><span>Reads it in the enquiries inbox and replies</span></span>
+      </div>
+    </div>
+  </div>
+  <figcaption class="dd-cap">
+    <span id={`${id}-cap`}>Illustration of a directory search. The legal assistants are fictional, and the law firms are fictional firms from the Academy's simulations. The credential ID is a placeholder.</span>
+    <span class="dd-ctrl">
+      <span class="dd-steps" role="group" aria-label="Show a stage of the illustration">
+        {steps.map((s, i) => <button type="button" class="dd-step" data-ds-go={i + 1} aria-pressed={i === steps.length - 1 ? "true" : "false"}><b>{i + 1}</b>{s}</button>)}
+      </span>
+      <button type="button" class="ps-pause" data-ds-pause aria-pressed="false" hidden>Pause animation</button>
+    </span>
+  </figcaption>
+  <p class="sr-only">The illustration shows a firm searching the directory. The unfiltered results list Active ALA Certified profiles first, then ALA Certified, then a Registered profile. Choosing a practice area narrows the results to certified profiles that list it. The firm opens a profile showing the member's practice areas, software and credential ID with a link to verify it, completes the enquiry form and sends it. The Academy passes the message to the legal assistant, who reads it in their enquiries inbox.</p>
+</figure>

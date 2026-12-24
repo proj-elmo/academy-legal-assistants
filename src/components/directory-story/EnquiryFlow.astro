@@ -1,0 +1,116 @@
+---
+/**
+ * How an enquiry reaches a legal assistant, as a step sequence that follows the real flow in
+ * src/lib/server/enquiries.ts: the profile form, the platform's screening, the notification
+ * email (template "enquiry-received"), the enquiries inbox and the reply relayed by email
+ * (template "enquiry-reply"). The step list is always readable text; the mock-ups beside it
+ * are illustrations with a fictional sender and member.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { getSettings } from "~/lib/server/settings";
+import { FILTERS, SCENARIOS } from "./data";
+
+const settings = await getSettings();
+const perDay = settings.limits.enquiriesPerProfilePerDay;
+const sc = SCENARIOS[0]!;
+const member = sc.before[sc.match[0]!]!;
+const first = (n: string) => n.split(" ")[0];
+const steps: { t: string; d: string }[] = [
+  { t: "A firm sends an enquiry from your profile", d: `The form on your profile asks for the sender's name, an email address for your reply, what the enquiry is about and a message of at least 20 characters. Organisation is optional. The enquiry types are ${FILTERS.requirements.map((r) => r.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " and $1")}.` },
+  { t: "The Academy screens it", d: `Messages with several links, markup or common spam terms go to your spam folder without a notification. The same sender cannot contact you more than twice in a day, and you receive at most ${perDay} enquiries a day.` },
+  { t: "You are notified by email", d: "The Academy emails you the sender's name, organisation and enquiry type, and the firm receives confirmation that its enquiry was delivered. The full message waits in your enquiries inbox." },
+  { t: "You read it in your enquiries inbox", d: "Reply, decline or mark the message as spam. Declining does not notify the sender, and you can restore a declined message later." },
+  { t: "Your reply reaches the firm by email", d: "The Academy emails your reply to the sender. You choose whether to include contact details, such as a phone number or email address, and they go only to that sender in that reply." },
+];
+---
+<div class="ef" data-ds data-ds-steps={steps.length} data-ds-from="1" data-ds-still="1" data-ds-ms="4200">
+  <ol class="ef-steps">
+    {steps.map((s, i) => (
+      <li>
+        <button type="button" data-ds-go={i + 1} aria-pressed={i === 0 ? "true" : "false"}>
+          <span class="ef-n" aria-hidden="true">{i + 1}</span>
+          <span class="ef-t">{s.t}</span>
+          <span class="ef-bar" aria-hidden="true"><i></i></span>
+        </button>
+        <p class="ef-d">{s.d}</p>
+      </li>
+    ))}
+  </ol>
+
+  <div class="ef-stage" aria-hidden="true">
+    <!-- 1 · The enquiry form on the profile -->
+    <div class="ef-panel ef-p1">
+      <div class="ef-card">
+        <span class="ef-card-h">Contact {first(member.name)}</span>
+        <span class="ef-small">Your message is passed on through the Academy. Replies arrive by email from the Academy.</span>
+        <span class="dd-ef"><span class="dd-l">Your name</span><span class="dd-in">{sc.sender.name}</span></span>
+        <span class="dd-ef"><span class="dd-l">Organisation (optional)</span><span class="dd-in">{sc.sender.firm}</span></span>
+        <span class="dd-ef"><span class="dd-l">Enquiry about</span>
+          <span class="ef-opts">{FILTERS.requirements.map((r) => <i class={r === sc.requirement ? "on" : ""}>{r}</i>)}</span>
+        </span>
+        <span class="dd-ef"><span class="dd-l">Message</span><span class="dd-in dd-msg">{sc.message}</span></span>
+        <span class="ef-consent"><i>✓</i>I agree the Academy may pass my message to this professional and email me their reply.</span>
+        <span class="dd-btn">Send enquiry</span>
+      </div>
+    </div>
+
+    <!-- 2 · Screening -->
+    <div class="ef-panel ef-p2">
+      <div class="ef-card ef-screen">
+        <span class="ef-card-h"><span class="ef-mark"><Emblem size={28} /></span>Before it reaches you</span>
+        <ul>
+          <li style="--i:0"><i>✓</i><span><b>Spam checks</b>No suspicious links, markup or spam terms</span></li>
+          <li style="--i:1"><i>✓</i><span><b>Sender limit</b>Not more than twice in a day to the same member</span></li>
+          <li style="--i:2"><i>✓</i><span><b>Your daily limit</b>Within {perDay} enquiries today</span></li>
+          <li style="--i:3" class="ef-spam"><i>!</i><span><b>Anything that fails</b>Goes to your spam folder, with no notification</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 3 · Notification email -->
+    <div class="ef-panel ef-p3">
+      <div class="ef-mail">
+        <div class="ef-mail-top"><span class="ef-mail-from"><b>Academy of Legal Assistants</b> to {first(member.name)}</span><span class="ef-mail-s">You have a new enquiry through the Academy directory</span></div>
+        <div class="ef-mail-body">
+          <span class="ef-mail-h">You have a new enquiry</span>
+          <span><b>{sc.sender.name}</b> of {sc.sender.firm} has contacted you through your Academy directory profile.</span>
+          <span><b>Requirement:</b> {sc.requirement}</span>
+          <span>Your contact details have not been shared. You can read the full message in your enquiries inbox and decide whether to reply.</span>
+          <span class="dd-btn">Read the enquiry</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 · Enquiries inbox -->
+    <div class="ef-panel ef-p4">
+      <div class="ef-inbox">
+        <div class="ef-inbox-list">
+          <span class="ef-inbox-h">Enquiries <i class="tag tag-gold">1 new</i></span>
+          <span class="ef-item is-on"><b>{sc.sender.name}</b><span class="tag tag-gold">New</span><span>{sc.requirement}</span></span>
+          <span class="ef-item"><b>{SCENARIOS[2]!.sender.name}</b><span class="tag tag-ok">Replied</span><span>{SCENARIOS[2]!.requirement}</span></span>
+        </div>
+        <div class="ef-inbox-view">
+          <b class="ef-inbox-name">{sc.sender.name} · {sc.sender.firm}</b>
+          <span class="ef-small">{sc.requirement}</span>
+          <span class="ef-msg">{sc.message}</span>
+          <span class="ef-acts"><span class="dd-btn">Reply</span><span class="ef-ghost">Decline</span><span class="ef-ghost">Mark as spam</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 · Reply relayed by email -->
+    <div class="ef-panel ef-p5">
+      <div class="ef-card ef-reply">
+        <span class="dd-l">Reply</span>
+        <span class="ef-msg">Dear {first(sc.sender.name)}, thank you for getting in touch. I would be glad to talk about the role. I am available for a call on Tuesday or Wednesday afternoon.</span>
+        <span class="ef-consent"><i>✓</i>Include contact details in my reply</span>
+        <span class="dd-in ef-contact">Shared only with this sender, in this reply</span>
+        <span class="dd-btn">Send reply</span>
+      </div>
+      <div class="ef-mail ef-mail-out">
+        <div class="ef-mail-top"><span class="ef-mail-from"><b>Academy of Legal Assistants</b> to {first(sc.sender.name)}</span><span class="ef-mail-s">{member.name} has replied to your enquiry</span></div>
+      </div>
+    </div>
+    <p class="ef-cap">Illustration. {member.name} is a fictional member and {sc.sender.firm} is a fictional firm from the Academy's simulations.</p>
+  </div>
+</div>

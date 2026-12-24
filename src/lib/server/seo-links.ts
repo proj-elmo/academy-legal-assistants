@@ -30,7 +30,7 @@ import {
  * A link to one of these is not "broken". Keep in step with src/pages.
  */
 export const KNOWN_ROUTES: RegExp[] = [
-  /^\/$/, /^\/(login|register|pricing|first-day|qualification|curriculum|learning-experience|membership|directory|about|contact|faq|privacy|terms|cookies|accessibility|partnerships|affiliates|insights|cpd|verify|status|support|help|search|sitemap|complaints|refunds|modern-slavery|safeguarding|editorial-policy)$/,
+  /^\/$/, /^\/(login|register|pricing|first-day|qualification|curriculum|learning-experience|get-matched|membership|directory|about|contact|faq|privacy|terms|cookies|accessibility|partnerships|affiliates|insights|cpd|verify|status|support|help|search|sitemap|complaints|refunds|modern-slavery|safeguarding|editorial-policy)$/,
   /^\/curriculum\/[a-z0-9-]+$/, /^\/directory\/[a-z0-9-]+$/, /^\/partners\/[a-z0-9-]+$/, /^\/verify\/[A-Za-z0-9-]+$/, /^\/legal\/[a-z0-9-]+$/,
   /^\/(dashboard|learn|account|profile|checkout|affiliate|partner|auth|admin)(\/.*)?$/, /^\/r\/[A-Za-z0-9]+/, /^\/insights\/(rss|feed|briefing|search)(\.xml)?$/,
 ];

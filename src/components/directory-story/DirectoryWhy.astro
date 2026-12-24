@@ -1,0 +1,59 @@
+---
+/**
+ * About page: why the Academy runs a directory. A dark showcase band with the animated
+ * directory illustration and the reasoning behind it. Figures come from settings and content.
+ */
+import DirectoryDemo from "./DirectoryDemo.astro";
+import { getSettings } from "~/lib/server/settings";
+
+const s = await getSettings();
+const units = s.cpd.unitsRequired;
+const points: { h: string; p: string }[] = [
+  {
+    h: "A CV says little about how someone works",
+    p: "A firm recruiting legal support usually has a CV and an interview to go on. Neither shows whether a candidate can open a matter correctly, diarise a limitation date or deal with a caller asking about someone else's file.",
+  },
+  {
+    h: "Certification gives an assessed baseline",
+    p: "An ALA Certified listing means the member passed every module assessment, the certification simulations and the final examination. Each is marked by fixed rules on the Academy's servers, and the profile links to a verification page.",
+  },
+  {
+    h: "Active status shows current CPD",
+    p: `Active ALA Certified members hold a current certification year: an active membership and ${units} CPD units passed in that year. Their listing shows the date active status runs until.`,
+  },
+  {
+    h: "Enquiries go through the Academy",
+    p: "Firms contact members from their profile. The Academy passes the message on and emails the member's reply back, so the conversation starts on the platform and the member decides what to share.",
+  },
+];
+---
+<section class="ps-dark ds-why" aria-labelledby="ds-why-h" data-reveal>
+  <div class="ps-hero-glow" aria-hidden="true"></div>
+  <div class="wrap ds-why-in">
+    <div class="ps-sh ps-sh-row">
+      <div>
+        <p class="ps-eyebrow">The ALA directory</p>
+        <h2 id="ds-why-h">Why the Academy set up <span class="ps-gold">a directory</span></h2>
+      </div>
+      <p class="ps-sh-p">Growing law firms need support staff they can rely on from the first week, and good legal assistants need a way to show what they know. The directory brings the two together: firms search for certified legal support professionals, check their credentials with the Academy and contact them through the platform.</p>
+    </div>
+
+    <DirectoryDemo id="about-dd" dark />
+
+    <ol class="ds-points">
+      {points.map((x, i) => (
+        <li style={`--i:${i}`}>
+          <span class="ds-points-n" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+          <h3>{x.h}</h3>
+          <p>{x.p}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="ps-fine ps-fine-dark">Experience, practice areas, software, languages and availability on a profile are self-declared by the member. The Academy confirms certification status.</p>
+
+    <div class="btn-row ds-ctas">
+      <a class="btn btn-gold btn-lg" href="/directory"><span class="arrow">Search the directory</span></a>
+      <a class="btn btn-outline btn-lg" href="/get-matched">How listing works for legal assistants</a>
+    </div>
+  </div>
+</section>

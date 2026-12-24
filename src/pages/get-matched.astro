@@ -1,0 +1,328 @@
+---
+/**
+ * /get-matched: the directory explained for legal assistants. Every behaviour described here is
+ * the directory's own (src/lib/server/directory.ts, enquiries.ts, the profile editor and the
+ * verification page); prices, CPD units and limits come from settings, and option lists from
+ * the directory configuration. Sample people are fictional and labelled.
+ */
+import Base from "~/layouts/Base.astro";
+import ClosingCta from "~/components/marketing/ClosingCta.astro";
+import Faq from "~/components/partnerships/Faq.astro";
+import DirectoryDemo from "~/components/directory-story/DirectoryDemo.astro";
+import TierCompare from "~/components/directory-story/TierCompare.astro";
+import EnquiryFlow from "~/components/directory-story/EnquiryFlow.astro";
+import { FIELD_LABEL, FILTERS } from "~/components/directory-story/data";
+import "~/styles/marketing.css";
+import "~/styles/pro.css";
+import "~/styles/partnerships.css";
+import "~/styles/directory-story.css";
+import { getSettings } from "~/lib/server/settings";
+import { fmtMoney, fmtShort } from "~/lib/server/time";
+import { platformStats } from "~/lib/server/platform-stats";
+import { LESSON } from "~/lib/server/free-lesson";
+import { COURSE } from "~/lib/content";
+
+const s = await getSettings();
+const pstats = await platformStats();
+const cur = s.pricing.currency;
+const money = (p: number) => fmtMoney(p, cur);
+const units = s.cpd.unitsRequired;
+const perDay = s.limits.enquiriesPerProfilePerDay;
+const maxKb = Math.floor(s.limits.photoMaxBytes / 1000);
+const until = fmtShort(Date.now() + 240 * 86_400_000);
+const freeSet = new Set(s.entitlements.free ?? []);
+const certExtra = (s.entitlements.certified ?? []).filter((k) => !freeSet.has(k) && FIELD_LABEL[k] && k !== "certification");
+const listJoin = (xs: string[]) => (xs.length < 2 ? xs.join("") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`);
+const certExtraText = listJoin(certExtra.map((k) => FIELD_LABEL[k]!.toLowerCase()));
+const photoNote = (s.entitlements.free ?? []).includes("photo") ? "" : " Photos appear once you are certified.";
+const instal = s.pricing.completeInstalments > 1 ? `, payable in ${s.pricing.completeInstalments} monthly instalments` : "";
+
+const benefits: { h: string; p: string; frag: string; kind: string }[] = [
+  { h: "An assessed baseline firms can check", p: `A certified listing shows that you passed every module assessment, the ${pstats.certificationSimulations} certification simulations and the final examination. Firms can confirm it on your verification page.`, frag: "Credential ALA-2026-XXXX-XXXX", kind: "code" },
+  { h: "A fuller profile", p: `A Registered listing shows your name and years of experience. A certified listing can also show your ${certExtraText}.`, frag: `${certExtra.length} more profile fields`, kind: "stat" },
+  { h: "Higher placement in results", p: "Search results list Active ALA Certified profiles first, then ALA Certified profiles, then Registered ones.", frag: "Active · Certified · Registered", kind: "flow" },
+  { h: "Found through the filters firms use", p: "Practice area, software, availability and location filters match certified profiles, because those are the listings that show such details.", frag: `${FILTERS.practiceAreas.length} practice areas`, kind: "stat" },
+  { h: "Enquiries in one inbox", p: "Firms contact you from your profile. Each enquiry arrives in your enquiries inbox with an email to tell you, and you decide whether to reply.", frag: "1 new enquiry", kind: "flow" },
+  { h: "Evidence that you keep up to date", p: `Active status shows a current certification year, maintained through membership and ${units} CPD units each year. Your profile shows the date it runs until.`, frag: `Active until ${until}`, kind: "code" },
+];
+
+const firms: { h: string; p: string }[] = [
+  { h: "High-street practices", p: "Small teams where one assistant often supports several fee earners across conveyancing, wills and family work." },
+  { h: "Regional firms", p: "Firms with several departments, recruiting for a particular practice area or practice management system." },
+  { h: "Specialist boutiques", p: "Litigation, employment or private client firms that want someone who already knows the work." },
+  { h: "Growing firms", p: "Firms adding fee earners faster than they can build a support team, and looking for permanent, temporary or freelance help." },
+];
+
+const searchText = "name, headline, location, biography, skills, practice areas and software";
+const filters: { h: string; p: string; n?: number }[] = [
+  { h: "Name or keyword", p: `Matches the ${searchText} on certified profiles, and the name on Registered ones.` },
+  { h: "Location", p: "Matches the town or region you give. Give a town or region only, not an address." },
+  { h: "Status", p: "Everyone, ALA Certified (which includes Active ALA Certified members) or Active ALA Certified only." },
+  { h: "Practice area", p: "The areas you tick in your profile.", n: FILTERS.practiceAreas.length },
+  { h: "Software", p: "Microsoft Office, document management, practice management, e-signature and bundling tools.", n: FILTERS.software.length },
+  { h: "Availability", p: "Your current availability, which you can change at any time.", n: FILTERS.availability.length },
+];
+
+const controls: { h: string; p: string }[] = [
+  { h: "Whether you are listed", p: "Tick or untick “List my profile in the public directory” in your profile. An unlisted profile does not appear in search and cannot receive enquiries. You make the same choice when you register." },
+  { h: "What you fill in", p: "Fields you leave blank do not appear. Details you enter before you are certified are saved, and appear once you are." },
+  { h: "Your name on your verification page", p: "Show your full name on your public verification page, or only your initials." },
+  { h: "Your photo", p: `Upload a JPEG, PNG or WebP photo of up to ${maxKb} KB, or remove it.${photoNote}` },
+  { h: "Self-declared details", p: "Experience, employment, practice areas, software, qualifications and languages are your own statements. Your profile tells firms that the Academy confirms your certification status and not those details." },
+  { h: "Profile text", p: "The editor does not accept email addresses, phone numbers or web links in your headline, biography or employment history, because firms reach you through the enquiry form. Saved changes appear in the directory straight away." },
+];
+
+const FAQS: { q: string; a: string }[] = [
+  { q: "Can I be listed before I am certified?", a: "Yes. A free account can hold a Registered listing, which shows your name and years of experience. Firms can send you enquiries through it. The rest of your profile appears once you are ALA Certified." },
+  { q: "Does a listing guarantee enquiries or work?", a: "No. The directory lets firms find you and contact you through the Academy. The Academy does not take part in, or guarantee, any engagement that follows an enquiry, and firms make their own checks before engaging anyone." },
+  { q: "Can I hide my profile for a while?", a: "Yes. Untick the listing option in your profile and it leaves the directory straight away. Enquiries you have already received stay in your inbox, and your profile keeps the same address when you list it again." },
+  { q: "What happens to my listing if my membership ends?", a: "Your listing shows ALA Certified instead of Active ALA Certified. The active badge and date are removed, and your profile appears after Active profiles in search results. Your certification remains valid, because certification you have earned does not lapse." },
+  { q: "Does the Academy check my experience?", a: "No. Experience, employment, practice areas, software, qualifications and languages are self-declared, and your profile says so. The Academy confirms your certification status and whether it is currently active." },
+  { q: "How many enquiries can I receive?", a: `Up to ${perDay} a day. When you reach that number, further senders are asked to try again the next day. Messages filtered as spam do not count towards it.` },
+];
+
+const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
+const title = "Get matched with law firms";
+const description = `How the Academy of Legal Assistants directory works for legal assistants: what firms see at each status, how they search by practice area, software, location and availability, how enquiries reach you through the platform, and how firms verify your ${COURSE.designation} credential.`; // copy-lint-ignore: practice area, software, location and availability are the directory's real filter names
+const jsonld = [
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    name: `${title} · Academy of Legal Assistants`,
+    url: site + "/get-matched",
+    description,
+    inLanguage: "en-GB",
+    about: ["Legal assistant directory", "Legal assistant jobs", "ALA certification"],
+    publisher: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: FAQS.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
+  },
+];
+---
+<Base title={title} description={description} jsonld={jsonld} bodyClass="ps-body ds-body">
+  <section class="ps-hero ds-hero" aria-labelledby="gm-h">
+    <div class="ps-hero-glow" aria-hidden="true"></div>
+    <div class="wrap ps-hero-copy">
+      <p class="ps-eyebrow">The ALA directory · for legal assistants</p>
+      <h1 id="gm-h">Get matched with <em>law firms</em></h1>
+      <div class="ps-hero-sub">
+        <p class="ps-lede">The Academy's directory is where law firms in England and Wales can find legal assistants and contact them through the platform. A certified listing shows firms what you have been assessed on, with a credential ID they can check with the Academy.</p>
+        <div class="btn-row ps-hero-ctas">
+          <a class="btn btn-gold btn-lg" href="/register"><span class="arrow">Create a free account</span></a>
+          <a class="btn btn-outline btn-lg" href="/directory">Search the directory</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap ds-hero-stage">
+      <DirectoryDemo id="gm-dd" start={1} dark />
+    </div>
+  </section>
+
+  <section class="ps-benefits ds-ben" aria-labelledby="gm-ben-h" data-reveal>
+    <div class="wrap ps-ben-grid">
+      <div class="ps-sh ps-ben-head">
+        <h2 id="gm-ben-h">What certification adds to your listing</h2>
+        <p class="ps-sh-p">Anyone with a free account can be listed. Certification changes what firms see, where you appear and what they can check.</p>
+      </div>
+      <ul class="ps-ben-list ds-ben-list">
+        {benefits.map((b, i) => (
+          <li style={`--i:${i}`}>
+            <h3>{b.h}</h3>
+            <p>{b.p}</p>
+            <span class={`ps-frag ps-frag-${b.kind}`} aria-hidden="true">{b.frag}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ds-sec ds-tiers" id="tiers" aria-labelledby="gm-tiers-h" data-reveal>
+    <div class="wrap">
+      <div class="ps-sh ps-sh-row">
+        <div><h2 id="gm-tiers-h">What firms see at each status</h2></div>
+        <p class="ps-sh-p">Your status decides which parts of your profile appear. Use the buttons to compare the same profile as Registered, ALA Certified and Active ALA Certified.</p>
+      </div>
+      <TierCompare />
+    </div>
+  </section>
+
+  <section class="ps-dark ds-sec ds-firms" aria-labelledby="gm-firms-h" data-reveal>
+    <div class="ps-hero-glow" aria-hidden="true"></div>
+    <div class="wrap ds-firms-in">
+      <div class="ps-sh">
+        <h2 id="gm-firms-h">The law firms the directory is <span class="ps-gold">designed for</span></h2>
+        <p class="ps-sh-p">The directory is built for firms that need reliable legal support and want evidence of what a candidate knows before they interview.</p>
+      </div>
+      <ul class="ds-firm-list">
+        {firms.map((f, i) => (
+          <li style={`--i:${i}`}>
+            <span class="ds-firm-ico" aria-hidden="true"><i></i><i></i><i></i></span>
+            <h3>{f.h}</h3>
+            <p>{f.p}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="ds-reqs">
+        <h3 class="ps-k">What a firm can contact you about</h3>
+        <ul>{FILTERS.requirements.map((r) => <li>{r}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-sec ds-find" aria-labelledby="gm-find-h" data-reveal>
+    <div class="wrap ds-find-grid">
+      <div>
+        <div class="ps-sh">
+          <h2 id="gm-find-h">How a firm finds you</h2>
+          <p class="ps-sh-p">Firms search the directory with a keyword and up to five filters. The more of your profile you complete, the more searches you can appear in.</p>
+        </div>
+        <dl class="ds-filters">
+          {filters.map((f) => (
+            <div>
+              <dt>{f.h}{f.n !== undefined && <span class="ds-filter-n">{f.n} options</span>}</dt>
+              <dd>{f.p}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+      <figure class="ds-board">
+        <div class="ds-board-in" aria-hidden="true">
+          <div class="ds-board-col">
+            <span class="ps-k">Practice area</span>
+            <span class="ds-chips">{FILTERS.practiceAreas.map((a, i) => <i style={`--i:${i}`}>{a}</i>)}</span>
+          </div>
+          <div class="ds-board-col">
+            <span class="ps-k">Software</span>
+            <span class="ds-chips">{FILTERS.software.map((a, i) => <i style={`--i:${i + 4}`}>{a}</i>)}</span>
+          </div>
+          <div class="ds-board-col">
+            <span class="ps-k">Availability</span>
+            <span class="ds-chips">{FILTERS.availability.map((a, i) => <i style={`--i:${i + 8}`}>{a}</i>)}</span>
+          </div>
+        </div>
+        <figcaption>The practice area, software and availability options in the directory today. Filters on these match certified profiles.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ps-dark ds-sec ds-flow" aria-labelledby="gm-flow-h" data-reveal>
+    <div class="wrap">
+      <div class="ps-sh ps-sh-row">
+        <div><h2 id="gm-flow-h">What happens when a firm <span class="ps-gold">contacts you</span></h2></div>
+        <div>
+          <p class="ps-sh-p">The Academy passes on the firm's message and your reply. Choose a step to look at it more closely.</p>
+          <button type="button" class="ps-pause ds-flow-pause" data-ds-pause aria-pressed="false" hidden>Pause animation</button>
+        </div>
+      </div>
+      <EnquiryFlow />
+    </div>
+  </section>
+
+  <section class="ds-sec ds-ctrl" aria-labelledby="gm-ctrl-h" data-reveal>
+    <div class="wrap ds-ctrl-grid">
+      <div>
+        <div class="ps-sh">
+          <h2 id="gm-ctrl-h">What you control</h2>
+          <p class="ps-sh-p">You manage your listing from the directory profile page in your account.</p>
+        </div>
+        <figure class="ds-editor" aria-hidden="true">
+          <span class="ds-ed-h">Listing and privacy</span>
+          <span class="ds-ed-row"><i class="ds-tick on"></i><span><b>List my profile in the public directory.</b> Visitors can find you and send enquiries through the Academy.</span></span>
+          <span class="ds-ed-row"><i class="ds-tick"></i><span>Show my full name on my public certificate verification page. If unticked, only your initials are shown.</span></span>
+          <span class="ds-ed-h">Basics</span>
+          <span class="ds-ed-f"><span>Headline</span><span class="tag tag-ok">Visible</span></span>
+          <span class="ds-ed-f"><span>Location</span><span class="tag tag-ok">Visible</span></span>
+          <span class="ds-ed-f"><span>Availability</span><span class="tag tag-muted">Shown once you are ALA Certified</span></span>
+          <span class="ds-ed-save"><span class="dd-btn">Save profile</span><span>Changes appear in the directory straight away.</span></span>
+        </figure>
+      </div>
+      <ul class="ds-ctrl-list">
+        {controls.map((c, i) => (
+          <li style={`--i:${i}`}>
+            <h3>{c.h}</h3>
+            <p>{c.p}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="ps-dark ds-sec ds-verify" aria-labelledby="gm-ver-h" data-reveal>
+    <div class="wrap ds-verify-grid">
+      <div>
+        <h2 id="gm-ver-h">How firms verify <span class="ps-gold">your credential</span></h2>
+        <p class="ps-lede-sm">Every certified profile shows your credential ID with a link to its verification page. A firm can also enter the ID at the Academy's verification page, or scan the QR code on your certificate.</p>
+        <ul class="ps-ticks">
+          <li>The page confirms that the Academy issued the certificate and that it has not been suspended or revoked.</li>
+          <li>It gives the date you were awarded certification.</li>
+          <li>It shows whether you are currently Active ALA Certified, the date active status runs until, and the history of your certification years.</li>
+          <li>When your profile is listed, it links back to your directory profile.</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-outline" href="/verify">Verify a certificate</a></div>
+      </div>
+      <figure class="ds-vstage">
+        <div class="ds-vprof" aria-hidden="true">
+          <img src="/brand/badge-active.svg" alt="" width="64" height="64" loading="lazy" />
+          <span><b>{COURSE.designation}</b><span>Credential <span class="dd-mono">ALA-2026-XXXX-XXXX</span></span><span class="dd-cred-link">Verify this certificate</span></span>
+        </div>
+        <span class="ds-vline" aria-hidden="true"><i></i></span>
+        <div class="ds-vcard" aria-hidden="true">
+          <div class="ds-vcard-top"><span class="ds-vcard-ico">✓</span><span><small>Credential verification</small>Valid · Active ALA Certified</span></div>
+          <dl>
+            <div><dt>Holder</dt><dd>A. H.</dd></div>
+            <div><dt>Credential</dt><dd class="dd-mono">ALA-2026-XXXX-XXXX</dd></div>
+            <div><dt>Certification</dt><dd><span class="tag tag-ok">Earned</span></dd></div>
+            <div><dt>Active status</dt><dd><span class="tag tag-gold">Until {until}</span></dd></div>
+            <div><dt>Directory profile</dt><dd>View profile</dd></div>
+          </dl>
+        </div>
+        <figcaption>Specimen. The holder is fictional and has chosen to show initials only; the credential ID is a placeholder.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="ds-sec ds-steps" aria-labelledby="gm-steps-h" data-reveal>
+    <div class="wrap">
+      <div class="ps-sh">
+        <h2 id="gm-steps-h">How to get listed</h2>
+        <p class="ps-sh-p">You can be listed from the day you open an account. Certification and membership change what your listing shows.</p>
+      </div>
+      <ol class="ds-route">
+        <li style="--i:0">
+          <span class="ds-route-tag"><span class="tag pro-tier pro-tier-free">Registered</span></span>
+          <h3>Create a free account</h3>
+          <p>Your Registered listing shows your name and years of experience. You can complete the rest of your profile straight away, ready for certification.</p>
+          <a href="/register">Create a free account</a>
+        </li>
+        <li style="--i:1">
+          <span class="ds-route-tag"><span class="tag pro-tier pro-tier-certified">ALA Certified</span></span>
+          <h3>Earn ALA certification</h3>
+          <p>Enrol for {money(s.pricing.certificationPence)}, or choose ALA Complete for {money(s.pricing.completePence)}{instal}, which adds {s.pricing.completeIncludedMonths} months of membership from the day you certify. To certify, pass every module assessment, the certification simulations and the final examination.</p>
+          <a href="/pricing">Compare enrolment options</a>
+        </li>
+        <li style="--i:2">
+          <span class="ds-route-tag"><span class="tag pro-tier pro-tier-active">Active ALA Certified</span></span>
+          <h3>Keep your certification active</h3>
+          <p>Membership costs {money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year. Pass {units} CPD units in each certification year to hold Active ALA Certified status. If active status lapses, you remain ALA Certified.</p>
+          <a href="/membership">View membership options</a>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <Faq items={FAQS} heading="Questions about the directory" id="gm-faq-h" />
+
+  <ClosingCta
+    title="See how the programme is taught"
+    text={`The free lesson takes about ${LESSON.estimatedMinutes} minutes and needs no account. The certification page sets out the syllabus, the assessments and what certification costs.`}
+    primary={["/first-day", "Try a free lesson"]}
+    secondary={["/qualification", "Explore the certification"]}
+  />
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/directory-story";
+  </script>
+</Base>
