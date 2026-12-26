@@ -1,5 +1,7 @@
 # Deployment
 
+For the order of work on launch day, see `LAUNCH_RUNBOOK.md`.
+
 > **Founder approval required.** Nothing in this repository switches on live payments or paid infrastructure by itself. Before the first production deploy, the founder must approve: (1) the Cloudflare account and plan, (2) Stripe **live** mode keys, (3) the Resend sending domain and plan, and (4) the production domain. Until then, run the site in Stripe **test** mode or with `PAYMENTS_MODE=mock` on a preview deployment.
 
 ## 0. Preview site (review before launch)
@@ -116,7 +118,7 @@ Then check the deployment:
 
 ## 5. Stripe
 
-1. In **test mode**, create a webhook endpoint at `https://<domain>/api/stripe/webhook` for these events: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded`, `charge.dispute.created`. Put the signing secret in `STRIPE_WEBHOOK_SECRET`.
+1. In **test mode**, create a webhook endpoint at `https://<domain>/api/stripe/webhook` for these events: `checkout.session.completed`, `invoice.paid`, `invoice.payment_failed`, `customer.subscription.created`, `customer.subscription.updated`, `customer.subscription.deleted`, `charge.refunded`, `charge.dispute.created`, `charge.dispute.closed`. Put the signing secret in `STRIPE_WEBHOOK_SECRET`.
 2. Products and prices are created inline at checkout from the admin-configured prices (`price_data`), so no Stripe catalogue setup is needed. Changing a price in `/admin/settings` affects new checkouts only.
 3. Turn on the Customer Portal (Settings → Billing → Customer portal) for cancellation and payment-method updates.
 4. Run a test purchase with card `4242 4242 4242 4242`, a subscription, a refund from `/admin/payments`, and a failed payment with card `4000 0000 0000 0341`.

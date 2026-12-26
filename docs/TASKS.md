@@ -82,7 +82,7 @@ Status of the build against the master brief. "Done" means built, tested, and co
    - The consumer credit position of three interest-free instalments, and the instalment wording in Terms and Refunds.
    - Whether a refund after certifying revokes the certificate, and whether deleting an account cancels an outstanding instalment plan.
    - DMCC Act subscription rules for the post-included £9.99/£99 membership (renewal notices, easy cancellation).
-   - Exercise the instalment flow with Stripe test clocks before launch.
+   - The instalment flow was exercised with Stripe test clocks on the preview (26 December 2026).
 9. **Marketing and pricing copy**:
    - PECR wording for the unticked marketing-consent box on registration.
    - The comparison line on the pricing page (Certification plus a separately bought year of membership against ALA Complete). Keep it only if both prices are genuinely offered.
@@ -96,7 +96,7 @@ Status of the build against the master brief. "Done" means built, tested, and co
 
 - Leaderboard pseudonyms are not checked for uniqueness. Two learners can choose the same display name.
 - Exam "flag for review" marks are kept in the browser only, so they do not follow a learner to another device. Answers themselves are saved server-side.
-- The Stripe webhook path is covered by code review and mock mode only. Exercise it with `stripe listen` in test mode before launch.
+- The Stripe webhook path was exercised end to end in test mode on the preview on 26 December 2026, including later instalments and renewals through Stripe test clocks (`POST /api/admin/stripe-test-clock`, test keys only). Repeat a low-value live purchase and refund at launch (see `LAUNCH_RUNBOOK.md` step 8).
 - Screen-reader testing on real assistive technology is still to do (see `TESTING.md` §7).
 - **Insights:** article sources were confirmed through search results, not by opening the pages, because the build environment could not reach the official sites. Editor and contributor roles are recorded, but only administrators can use the Insights admin so far. Image variants are produced offline. The cover SVG font subset lacks ' : ? ! characters. In-Worker "crawl now" is unverified (use the CLI).
 

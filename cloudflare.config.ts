@@ -12,6 +12,10 @@ import { bindings, defineConfig, triggers } from "cf/config";
 export default defineConfig((ctx) => {
   const preview = ctx.mode === "preview";
   const production = ctx.mode === "production";
+  // Production must name its real administrators: the placeholder would leave the live site with no admin.
+  if (production && (!process.env.ADMIN_EMAILS || /@example\.com\b/i.test(process.env.ADMIN_EMAILS))) {
+    throw new Error("Set ADMIN_EMAILS to the real administrator addresses before a production build (see docs/LAUNCH_RUNBOOK.md).");
+  }
   return {
   worker: {
     name: preview ? "academy-legal-assistants-preview" : "academy-legal-assistants",

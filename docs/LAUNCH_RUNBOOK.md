@@ -1,0 +1,155 @@
+# Launch runbook
+
+The order of work to take the Academy from the preview to the live site. Each step says who does it.
+Technical background is in `DEPLOYMENT.md`; outstanding founder decisions are in `TASKS.md`.
+
+**Nothing here is done automatically.** Going live, paid plans and live payments each need the founder's approval.
+
+## What has already been checked (26 December 2026)
+
+- **Production build.** Built in production mode and run locally with production settings. `scripts/prelaunch-check.mjs` passed all 24 checks:
+  - security headers, including HSTS;
+  - robots.txt and a sitemap of public pages only;
+  - the development sign-in shortcut, test outbox and mock checkout answer 404;
+  - the admin area needs sign-in;
+  - the Stripe webhook rejects unsigned calls;
+  - the scheduled jobs run only with `CRON_SECRET`.
+- **Bundle size.** About 3.1 MB compressed, over the Workers free plan's 3 MB limit. Production therefore needs **Workers Paid** (about $5 a month).
+- **Stripe test mode, on the preview, end to end.**
+  - Payments: a one-off payment, a declined card, a 3-instalment plan paid to completion (the plan ends itself after the third payment), a failed instalment, a monthly membership, a renewal, and a failed renewal.
+  - Account changes: a refund from the admin area, cancellation at the end of the period, and the customer portal.
+  - Every webhook event was processed. The failed-payment and plan-complete emails were generated.
+- **Accessibility and links.** axe (WCAG 2.1 AA) on every public page, plus keyboard use of the menu, mobile overflow, a crawl for broken links and missing anchors, and titles, descriptions and canonicals.
+
+## 1. Before anything else (founder)
+
+From `TASKS.md`, "Needs founder input before launch":
+
+- company name, number and address, the ICO number and the VAT position;
+- lawyer review of the Terms, Refunds, Privacy and affiliate documents;
+- a qualified review of the course and CPD content;
+- the font licence;
+- trade mark checks.
+
+`/affiliates/terms` still says "(draft)" in its title. Settle the affiliate terms or hide the page before launch.
+
+## 2. Accounts (founder, with Claude's guidance)
+
+1. **Cloudflare Workers Paid** on the account that holds the preview (Workers & Pages → Plans).
+2. **The domain** on Cloudflare DNS. `cloudflare.config.ts` assumes `academyoflegalassistants.com`. If the domain is different, change `APP_URL` there and `site` in `astro.config.mjs`.
+3. **Resend.** Add and verify a sending domain, which publishes SPF, DKIM and DMARC records in Cloudflare DNS. Then create an API key. `EMAIL_FROM` is `hello@academyoflegalassistants.com`.
+4. **Stripe live mode.** Activate the account: business details, bank account and identity check.
+   - Settings → Business → Public details: the public business name, "Academy of Legal Assistants".
+   - Settings → Branding: logo, with colour #14261F.
+   - Settings → Payments → Adaptive Pricing: off, so that everyone pays in pounds (recommended).
+   - Settings → Payment methods: card, plus Apple Pay and Google Pay if wanted.
+   - Settings → Billing → Customer portal: cancellation at the end of the period, card updates, invoice history; then **Save**.
+   - Live mode has its own settings: make each of these changes in live mode, not just test mode.
+
+## 3. Secrets (founder, in the Cloudflare dashboard)
+
+Set these on the production Worker `academy-legal-assistants` as type **Secret**, under Settings → Variables and Secrets:
+
+| Secret | Value |
+|---|---|
+| `RESEND_API_KEY` | from Resend |
+| `STRIPE_SECRET_KEY` | `sk_test_…` first; the `sk_live_…` key only at step 8 |
+| `STRIPE_WEBHOOK_SECRET` | from the production webhook endpoint (step 5) |
+| `ANALYTICS_SALT` | a random string of 32 or more characters |
+| `CRON_SECRET` | a random string of 32 or more characters; keep a copy for the checks |
+| `TURNSTILE_SECRET_KEY` | optional |
+
+The Worker only exists after the first deploy (step 4), so set the secrets straight after it. The site answers but cannot send email or take payments until they are in.
+
+## 4. First deploy (Claude, after founder approval)
+
+```bash
+npm ci
+```
+
+```bash
+npm run validate:content && npm test
+```
+
+```bash
+ADMIN_EMAILS=<real admin addresses, comma-separated> npm run deploy
+```
+
+The build refuses to run without real `ADMIN_EMAILS`. The first deploy creates the `ala-db` database and the `ala-files` bucket. The database tables are created on the first request.
+
+Then attach the domain: Workers & Pages → `academy-legal-assistants` → Settings → Domains & Routes → add `academyoflegalassistants.com` and `www.academyoflegalassistants.com`.
+
+## 5. Stripe webhook for production (founder)
+
+In Stripe test mode, add an event destination with:
+
+- **Scope:** Your account
+- **Payload:** Snapshot
+- **Endpoint:** `https://academyoflegalassistants.com/api/stripe/webhook`
+- **Events:**
+  - `checkout.session.completed`
+  - `invoice.paid`
+  - `invoice.payment_failed`
+  - `customer.subscription.created`
+  - `customer.subscription.updated`
+  - `customer.subscription.deleted`
+  - `charge.refunded`
+  - `charge.dispute.created`
+  - `charge.dispute.closed`
+
+Put its signing secret in `STRIPE_WEBHOOK_SECRET`. Add `charge.dispute.closed` to the preview's endpoint too: the site handles it, and it was missing from the first list.
+
+## 6. Checks (Claude)
+
+```bash
+CRON_SECRET=<the secret> node scripts/prelaunch-check.mjs https://academyoflegalassistants.com
+```
+
+Every line should read PASS. Then, by hand:
+
+1. Register with an admin address. The sign-in email should arrive in a real inbox, not spam.
+2. In `/admin/system`, everything should be green: database, migrations, email, Stripe and cron.
+3. Review `/admin/settings`: prices, instalments, membership, limits and the daily email cap. Every price shown on the site comes from here.
+4. Preview every email template at `/admin/emails`.
+5. Make one test-mode purchase on the live domain with card 4242 4242 4242 4242, then refund it from `/admin/payments`.
+
+## 7. Insights content (Claude, then founder decisions)
+
+The production database starts empty.
+
+1. Import the 40 articles and the architecture over the agent API. Create an agent token in Admin → Insights → Agents.
+
+   ```bash
+   ALA_AGENT_TOKEN=<token> node scripts/insights-cli.mjs --base https://academyoflegalassistants.com import
+   ```
+
+2. Run `crawl` and `analyse` the same way.
+3. In Admin → Insights → Articles, select the articles approved for launch and use **Publish selected together**.
+4. Apply the publication dates from `content/insights/publication-dates.json` with the admin action `set-published-dates`. These are the dates agreed on the preview: one article every 10 business days, back from 21 December 2026, with 35 marked "Updated 23 December 2026". **Decide first** whether production should keep them or show the real launch date.
+5. Decide on the open SEO conflicts in SEO → Conflicts. On the preview, five articles are held by them.
+
+Published articles no longer link to unpublished ones: those links show as plain text until the target article goes live.
+
+Do not use the preview's sample-member tools. They are switched off in production.
+
+## 8. Live payments (founder approval required)
+
+1. Create the live webhook endpoint as in step 5, in live mode. Put the live `sk_live_…` key and the live signing secret into the production secrets.
+2. Make one real purchase and refund it from `/admin/payments`. Stripe keeps its processing fee on a refund, so this costs a little over £2 at standard UK card rates.
+3. `/admin/payments` should show the payment and the refund, with every webhook event processed.
+
+The preview refuses live keys, so it stays in test mode.
+
+## 9. Search and monitoring (Claude, with founder access where needed)
+
+- **Search Console:** add a Domain property, verify it with a DNS record, and submit `https://academyoflegalassistants.com/sitemap-index.xml`. See `INSIGHTS.md`, "Search Console".
+- **Backups:** the daily job (03:17 UTC) writes `backups/YYYY-MM-DD.json.gz` to the `ala-files` bucket and keeps 35. On the day after launch, check one exists in R2 and in `/admin/system`.
+- **Alerts:** `/admin/system` lists alerts, including failed payments and disputes. Respond to disputes in the Stripe dashboard before the deadline.
+- **Rollback:** Workers & Pages → Deployments → roll back to the previous version. Database migrations only add, so they work with older versions.
+
+## 10. Day after launch (Claude)
+
+- Run the checks again.
+- Confirm the hourly and daily scheduled jobs ran: `/admin/system`, then Cron.
+- Confirm the first backup exists.
+- Check the Stripe webhook delivery log for failures: Developers → Event destinations.
