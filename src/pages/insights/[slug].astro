@@ -17,7 +17,7 @@ import Newsletter from "~/components/insights/Newsletter.astro";
 import Chart from "~/components/insights/Chart.astro";
 import "~/styles/learn.css";
 import "~/styles/insights.css";
-import { authorsFor, parse, renderFor, resolvePublic, STATUS_LABELS, tagsFor, type AuthorRow, type Source, type Sponsor } from "~/lib/server/insights";
+import { authorsFor, parse, renderFor, resolvePublic, unlinkUnpublished, STATUS_LABELS, tagsFor, type AuthorRow, type Source, type Sponsor } from "~/lib/server/insights";
 import { inlineMd, type ChartData } from "~/lib/server/insights-render";
 import { relatedFor, staticCornerstone } from "~/lib/server/insights-related";
 import { all, first } from "~/lib/server/db";
@@ -48,7 +48,7 @@ if (preview) {
 const settings = await getSettings();
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const url = `${site}/insights/${a.slug}`;
-const r = renderFor(a);
+const r = preview ? renderFor(a) : await unlinkUnpublished(renderFor(a));
 const [authors, tags, cats] = await Promise.all([authorsFor(a), tagsFor(a.id), categories()]);
 const reviewerIds = parse<string[]>(a.reviewer_ids_json, []);
 const reviewers = reviewerIds.length ? await all<AuthorRow>(`SELECT * FROM ins_authors WHERE id IN (${reviewerIds.map(() => "?").join(",")})`, ...reviewerIds) : [];

@@ -243,6 +243,25 @@ export function renderFor(a: Pick<ArticleRow, "body_md" | "sponsor_json">): Rend
 }
 
 /**
+ * For public pages: links to Insights articles that are not live (drafts, held or withdrawn) are shown as
+ * plain text instead of leading to a 404. The publish checks still warn about them in the CMS.
+ */
+export async function unlinkUnpublished(r: RenderedArticle): Promise<RenderedArticle> {
+  const target = (href: string) => /^\/insights\/([a-z0-9-]+)\/?$/.exec(href)?.[1] ?? null;
+  const slugs = [...new Set(r.links.filter((l) => !l.external).map((l) => target(l.href)).filter((x): x is string => !!x))];
+  if (!slugs.length) return r;
+  const q = slugs.map(() => "?").join(",");
+  const live = new Set([
+    ...(await all<{ slug: string }>(`SELECT slug FROM ins_articles WHERE status IN (${LIVE_STATUSES.map(() => "?").join(",")}) AND slug IN (${q})`, ...LIVE_STATUSES, ...slugs)).map((x) => x.slug),
+    ...(await all<{ slug: string }>(`SELECT from_slug AS slug FROM ins_redirects WHERE from_slug IN (${q})`, ...slugs)).map((x) => x.slug), // renamed articles redirect
+  ]);
+  const dead = new Set(r.links.filter((l) => { const t = !l.external && target(l.href); return t && !live.has(t); }).map((l) => l.index));
+  if (!dead.size) return r;
+  const segments = r.segments.map((sg) => sg.type !== "html" ? sg : { ...sg, html: sg.html.replace(/<a href="[^"]*" data-ins-link="(\d+)"[^>]*>([\s\S]*?)<\/a>/g, (m, i, text) => (dead.has(Number(i)) ? text : m)) });
+  return { ...r, segments, links: r.links.filter((l) => !dead.has(l.index)) };
+}
+
+/**
  * Create or update an article. Records a revision, keeps seo_pages in step and recaptures
  * the article's outbound links. Status changes to published/scheduled must go through
  * `publishArticle` (which runs the mandatory checks); this function refuses them.

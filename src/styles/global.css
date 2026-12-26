@@ -17,6 +17,7 @@
   --white: #ffffff;
   --gold-500: #b5933f;
   --gold-600: #9a7a2e;
+  --gold-650: #8c6f28; /* gold-600 darkened just enough for white text at WCAG AA (4.75:1) */
   --gold-ink: #775c1e;
   --gold-100: #f1e8cf;
   --ink: #1c2321;
@@ -126,7 +127,7 @@ small, .small { font-size: 0.875rem; }
 select { max-width: 100%; }
 .btn:active { transform: translateY(1px); }
 .btn[disabled], .btn.is-disabled { opacity: 0.5; cursor: not-allowed; pointer-events: none; }
-.btn-gold { --bg: var(--gold-600); --bd: var(--gold-600); --fg: #fff; }
+.btn-gold { --bg: var(--gold-650); --bd: var(--gold-650); --fg: #fff; }
 .btn-gold:hover { --bg: var(--gold-ink); }
 .btn-outline { --bg: transparent; --fg: var(--green-900); --bd: var(--rule-strong); }
 .btn-outline:hover { --bg: var(--white); --bd: var(--green-900); }
@@ -315,7 +316,7 @@ textarea { min-height: 7rem; resize: vertical; }
 .prof:hover { border-color: var(--green-700); box-shadow: var(--shadow-1); color: inherit; }
 .prof-free { background: #f4f2ec; border-style: dashed; }
 .prof-free .avatar { filter: grayscale(1); opacity: 0.65; }
-.prof-free h3, .prof-free .prof-meta { color: #6d7471; }
+.prof-free h3, .prof-free .prof-meta { color: #5c635f; }
 .prof-active { border-color: var(--gold-500); box-shadow: inset 0 3px 0 var(--gold-500); }
 .avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; background: var(--green-100); display: grid; place-items: center; font-family: var(--serif); font-size: 1.5rem; color: var(--green-800); }
 .avatar-lg { width: 132px; height: 132px; font-size: 3rem; }
