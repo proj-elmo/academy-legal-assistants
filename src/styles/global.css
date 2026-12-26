@@ -310,6 +310,13 @@ textarea { min-height: 7rem; resize: vertical; }
 /* ---------- Consent banner ---------- */
 .consent { position: fixed; inset: auto 1rem 1rem 1rem; z-index: 60; max-width: 560px; margin-left: auto; background: var(--white); border: 1px solid var(--rule-strong); border-radius: var(--r-lg); padding: 1.2rem 1.3rem; box-shadow: var(--shadow-2); font-size: 0.9rem; }
 .consent p { margin-bottom: 0.9rem; }
+@media (max-width: 640px) {
+  /* Keep the banner to roughly a fifth of a phone screen so the page stays readable before a choice is made. */
+  .consent { inset: auto 0.5rem 0.5rem 0.5rem; padding: 0.85rem 0.95rem; font-size: 0.8rem; line-height: 1.45; }
+  .consent p { margin-bottom: 0.65rem; }
+}
+/* Small text links still get a 24px tap target (WCAG 2.2, 2.5.8). */
+.breadcrumb a, .site-footer .footer-credit a, .site-footer .linklike { display: inline-block; padding-block: 3px; min-height: 24px; }
 
 /* ---------- Directory ---------- */
 .prof { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; padding: 1.25rem; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-lg); text-decoration: none; color: inherit; transition: border-color 0.2s, box-shadow 0.2s; position: relative; }
