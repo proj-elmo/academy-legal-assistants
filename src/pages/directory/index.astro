@@ -18,7 +18,10 @@ const qy = {
 };
 const res = await searchDirectory(qy);
 const filtered = !!(qy.q || qy.location || qy.tier || qy.area || qy.software || qy.availability);
-const noindex = filtered || qy.page > 1 || [...sp.keys()].length > 0;
+if (qy.page > 1 && qy.page > res.pages) return Astro.rewrite("/404");
+// Only the clean /directory URL is indexed. Searches, filters and later pages are noindex,follow so
+// crawlers still reach the profiles; filtered URLs point their canonical at /directory.
+const robots = filtered || qy.page > 1 ? "noindex, follow" : undefined;
 const pageUrl = (p: number) => {
   const u = new URLSearchParams();
   for (const [k, v] of Object.entries(qy)) if (v && k !== "page") u.set(k, String(v));
@@ -35,9 +38,10 @@ const itemList = {
   numberOfItems: res.results.length,
   itemListElement: res.results.map((p, i) => ({ "@type": "ListItem", position: i + 1, url: `${site}/directory/${p.slug}`, name: p.name })),
 };
+const canonical = !filtered && qy.page > 1 ? `${site}/directory?page=${qy.page}` : `${site}/directory`;
 const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Registered" } as const;
 ---
-<Base title="Find a legal assistant" description="Search the Academy of Legal Assistants directory to find legal assistants supporting law firms in England and Wales, and contact them through the platform. ALA Certified and Active ALA Certified status is confirmed by the Academy; other profile details are self-declared." noindex={noindex} jsonld={itemList}>
+<Base title="Find a legal assistant" description="Find legal assistants who support law firms in England and Wales. The Academy confirms each certification status; other profile details are self-declared." canonical={canonical} robots={robots} jsonld={robots ? undefined : itemList}>
   <section class="page-head dir-head">
     <div class="wrap">
       <h1>Find a legal assistant</h1>
@@ -82,6 +86,7 @@ const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", 
       </form>
 
       <div class="dir-results">
+        <h2 class="sr-only">Profiles</h2>
         <div class="dir-summary row between">
           <p class="mb-0" aria-live="polite"><strong>{res.total}</strong> {res.total === 1 ? "professional" : "professionals"}{filtered ? " match your search" : " listed"}</p>
           <ul class="dir-legend" aria-label="Key">

@@ -2,6 +2,7 @@
 import Admin from "~/layouts/Admin.astro";
 import PartnerFinance from "~/components/admin-partners/PartnerFinance.astro";
 import { pageAdmin } from "~/lib/web/http";
+import { auditAccess } from "~/lib/server/security";
 import { all, first, parseJson } from "~/lib/server/db";
 import { num } from "~/lib/server/admin";
 import { barChart } from "~/lib/server/admin-charts";
@@ -16,6 +17,7 @@ const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
 const p = await getPartner(Astro.params.id ?? "");
 if (!p || p.kind !== "affiliate") return new Response("Not found", { status: 404 });
+await auditAccess(me.id, "admin.affiliate_viewed", p.id, Astro.request);
 const s = await getSettings();
 const back = `/admin/partners/affiliates/${p.id}`;
 const r90 = lastDays(90);

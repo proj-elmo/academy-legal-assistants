@@ -1,6 +1,6 @@
 import type { AstroCookies } from "astro";
 import { batch, first, run } from "./db";
-import { adminEmails, appUrl, isProduction } from "./env";
+import { adminEmails, appUrl, isPreview, isProduction } from "./env";
 import { newId, randomToken, sha256Hex } from "./crypto";
 import { sendEmail } from "./email";
 import { audit, clean } from "./security";
@@ -27,47 +27,83 @@ export interface SessionUser {
 }
 
 export const SESSION_COOKIE = "ala_session";
-const SESSION_DAYS = 30;
 const LINK_MINUTES = 20;
+const HOUR = 3_600_000;
+const DAY = 86_400_000;
+
+/**
+ * Session lifetimes. Members: 30 days idle (rolling) and 90 days absolute, then a fresh sign-in.
+ * Administrators: 2 hours idle and 12 hours absolute, so privileged access is re-authenticated
+ * at least daily and an unattended admin browser does not stay signed in.
+ */
+export const SESSION_POLICY = {
+  user: { idleMs: 30 * DAY, absoluteMs: 90 * DAY, touchEveryMs: HOUR },
+  admin: { idleMs: 2 * HOUR, absoluteMs: 12 * HOUR, touchEveryMs: 5 * 60_000 },
+} as const;
+const SESSION_DAYS = 30; // cookie lifetime; the server-side policy above is authoritative
+
+export interface SessionTimes { created_at: number; expires_at: number; last_seen_at: number }
+
+/** Pure policy check: is this session still valid for this role at `now`, and should last-seen be refreshed? */
+export function sessionState(s: SessionTimes, role: string, now: number): { valid: boolean; touch: boolean } {
+  const p = role === "admin" ? SESSION_POLICY.admin : SESSION_POLICY.user;
+  const valid = s.expires_at > now && now - s.created_at < p.absoluteMs && now - s.last_seen_at < p.idleMs;
+  return { valid, touch: valid && now - s.last_seen_at > p.touchEveryMs };
+}
 
 export async function getSessionUser(cookies: AstroCookies): Promise<SessionUser | null> {
   const token = cookies.get(SESSION_COOKIE)?.value;
   if (!token || token.length < 20 || token.length > 100) return null;
   const idHash = await sha256Hex(token);
-  const row = await first<SessionUser & { expires_at: number; last_seen_at: number }>(
-    `SELECT u.*, s.expires_at, s.last_seen_at FROM sessions s JOIN users u ON u.id = s.user_id
+  const now = Date.now();
+  const row = await first<SessionUser & { s_created_at: number; expires_at: number; last_seen_at: number }>(
+    `SELECT u.*, s.created_at AS s_created_at, s.expires_at, s.last_seen_at FROM sessions s JOIN users u ON u.id = s.user_id
      WHERE s.id_hash = ? AND s.expires_at > ? AND u.status = 'active'`,
-    idHash, Date.now(),
+    idHash, now,
   );
   if (!row) return null;
-  // Rolling expiry, written at most hourly to limit database writes.
-  if (Date.now() - row.last_seen_at > 3_600_000) {
-    await run("UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id_hash = ?", Date.now(), Date.now() + SESSION_DAYS * 86_400_000, idHash);
+  const st = sessionState({ created_at: row.s_created_at, expires_at: row.expires_at, last_seen_at: row.last_seen_at }, row.role, now);
+  if (!st.valid) {
+    await run("DELETE FROM sessions WHERE id_hash = ?", idHash);
+    return null;
   }
-  return row;
+  // Rolling idle expiry, written at most every touchEveryMs to limit database writes.
+  if (st.touch) {
+    await run("UPDATE sessions SET last_seen_at = ?, expires_at = ? WHERE id_hash = ?", now, now + SESSION_DAYS * DAY, idHash);
+  }
+  const { s_created_at: _c, expires_at: _e, last_seen_at: _l, ...user } = row;
+  return user as SessionUser;
+}
+
+/** Session cookie flags: HttpOnly, SameSite=Lax, Secure on every deployed (HTTPS) environment. */
+export function sessionCookieOptions(maxAgeSeconds: number) {
+  return { path: "/", httpOnly: true, secure: isProduction() || isPreview(), sameSite: "lax" as const, maxAge: maxAgeSeconds };
 }
 
 export async function createSession(cookies: AstroCookies, userId: string, userAgent: string | null) {
+  // Rotate: any session already held by this browser is revoked server-side before a new one is issued.
+  const previous = cookies.get(SESSION_COOKIE)?.value;
+  if (previous && previous.length <= 100) await run("DELETE FROM sessions WHERE id_hash = ?", await sha256Hex(previous));
   const token = randomToken(32);
   const t = Date.now();
   await run(
     "INSERT INTO sessions (id_hash, user_id, created_at, expires_at, last_seen_at, user_agent) VALUES (?, ?, ?, ?, ?, ?)",
-    await sha256Hex(token), userId, t, t + SESSION_DAYS * 86_400_000, t, (userAgent ?? "").slice(0, 200),
+    await sha256Hex(token), userId, t, t + SESSION_DAYS * DAY, t, (userAgent ?? "").slice(0, 200),
   );
   await run("UPDATE users SET last_login_at = ? WHERE id = ?", t, userId);
-  cookies.set(SESSION_COOKIE, token, {
-    path: "/",
-    httpOnly: true,
-    secure: isProduction(),
-    sameSite: "lax",
-    maxAge: SESSION_DAYS * 86_400,
-  });
+  cookies.set(SESSION_COOKIE, token, sessionCookieOptions(SESSION_DAYS * 86_400));
 }
 
 export async function destroySession(cookies: AstroCookies) {
   const token = cookies.get(SESSION_COOKIE)?.value;
-  if (token) await run("DELETE FROM sessions WHERE id_hash = ?", await sha256Hex(token));
+  if (token && token.length <= 100) await run("DELETE FROM sessions WHERE id_hash = ?", await sha256Hex(token));
   cookies.delete(SESSION_COOKIE, { path: "/" });
+}
+
+/** "Sign out of all devices": revoke every session for the account server-side. Returns how many were removed. */
+export async function revokeAllSessions(userId: string): Promise<number> {
+  const r = await run("DELETE FROM sessions WHERE user_id = ?", userId);
+  return r.meta.changes ?? 0;
 }
 
 export interface RegistrationMeta {

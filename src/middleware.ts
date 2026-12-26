@@ -2,13 +2,18 @@ import { defineMiddleware } from "astro:middleware";
 import { getSessionUser } from "~/lib/server/auth";
 import { BOT_UA, track } from "~/lib/server/analytics";
 import { getEnv, isPreview, isProduction, rememberOrigin } from "~/lib/server/env";
-import { hmacHex, randomToken } from "~/lib/server/crypto";
+import { hmacHex, randomToken, timingSafeEqual } from "~/lib/server/crypto";
 import { clientIp } from "~/lib/server/security";
 import { londonDay } from "~/lib/server/time";
 import { REF_COOKIE, recordReferral } from "~/lib/server/referrals";
 
 const STATIC = /^\/(_astro|_image|fonts|brand|favicon|robots\.txt|sitemap|og\/)/;
-const PRIVATE_PREFIXES = ["/affiliate", "/partner/", "/r/", "/group/", "/redeem", "/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/mine", "/first-day/results"];
+// Never indexed (X-Robots-Tag on every response type, so PDFs, CSVs, images and JSON are covered too).
+// A prefix ending in "/" matches below it only; otherwise the path itself and anything below it.
+const PRIVATE_PREFIXES = [
+  "/affiliate", "/partner", "/r/", "/group/", "/redeem", "/dashboard", "/learn", "/admin", "/account", "/assessment/", "/exam", "/simulations", "/revision", "/flashcards", "/daily", "/achievements", "/skills", "/leaderboard", "/profile/edit", "/inbox", "/checkout", "/membership/manage", "/revalidation", "/cpd", "/certificate/", "/first-day/results",
+  "/api/", "/dev/", "/auth/", "/login", "/unsubscribe", "/verify/", "/badge/", "/media/", "/partner-assets/", "/insights/briefing/", "/insights/research/",
+];
 const SECURITY_HEADERS: Record<string, string> = {
   "X-Content-Type-Options": "nosniff",
   "Referrer-Policy": "strict-origin-when-cross-origin",
@@ -43,7 +48,7 @@ function previewGate(request: Request): Response | null {
     try {
       const decoded = atob(h.slice(6));
       const given = decoded.slice(decoded.indexOf(":") + 1);
-      if (given.length === pw.length && [...given].every((c, i) => c === pw[i])) return null;
+      if (timingSafeEqual(given, pw)) return null;
     } catch { /* fall through */ }
   }
   return new Response("Password required for the preview site.", {
@@ -110,11 +115,14 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   const response = await next();
 
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
-  if (isPreview()) response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  // HTTPS only, on every response (API, downloads and redirects as well as pages).
+  if (isProduction()) response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  // API responses can carry personal data: never let a shared cache keep one unless the route opted in.
+  if (path.startsWith("/api/") && !response.headers.has("Cache-Control")) response.headers.set("Cache-Control", "no-store");
+  if (isPreview() || PRIVATE_PREFIXES.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p || path.startsWith(p + "/")))) response.headers.set("X-Robots-Tag", "noindex, nofollow");
   const ct = response.headers.get("content-type") ?? "";
   if (ct.includes("text/html")) {
     response.headers.set("Content-Security-Policy", CSP);
-    if (isProduction()) response.headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
     const isPrivate = PRIVATE_PREFIXES.some((p) => (p.endsWith("/") ? path.startsWith(p) : path === p || path.startsWith(p + "/")));
     if (isPrivate || ctx.locals.user) {
       response.headers.set("Cache-Control", "private, no-store");

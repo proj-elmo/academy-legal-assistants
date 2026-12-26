@@ -18,14 +18,17 @@ interface Props {
   ogType?: string;
   ogImage?: string;
 }
-const { title, description = "Professional education and certification for legal assistants, legal secretaries and virtual assistants who support law firms in England and Wales. Study online for the ALA Certified Legal Assistant designation.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage } = Astro.props;
+const { title, description = "Professional education and certification for legal assistants, legal secretaries and virtual assistants who support law firms in England and Wales.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage } = Astro.props;
 const settings = await getSettings();
 const user = Astro.locals.user;
 const consent = Astro.locals.consent;
 const flash = takeFlash(Astro);
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const canon = canonical ?? (site + (Astro.url.pathname.replace(/\/$/, "") || "/"));
-const fullTitle = title.includes("Academy of Legal Assistants") ? title : `${title} · Academy of Legal Assistants`;
+// Brand suffix only where the whole title stays within about 60 characters (search results truncate
+// beyond that); the WebSite structured data below gives search engines the site name either way.
+const SUFFIX = " · Academy of Legal Assistants";
+const fullTitle = title.includes("Academy of Legal Assistants") || title.length + SUFFIX.length > 60 ? title : title + SUFFIX;
 const path = Astro.url.pathname;
 const org = {
   "@context": "https://schema.org",
@@ -35,7 +38,8 @@ const org = {
   logo: site + "/brand/emblem.svg",
   areaServed: "England and Wales",
 };
-const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
+const website = path === "/" ? [{ "@context": "https://schema.org", "@type": "WebSite", name: "Academy of Legal Assistants", url: site + "/", inLanguage: "en-GB" }] : [];
+const ld = [org, ...website, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -52,6 +56,7 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
   <meta name="theme-color" content="#14261F" />
   <meta property="og:type" content={ogType} />
   <meta property="og:site_name" content="Academy of Legal Assistants" />
+  <meta property="og:locale" content="en_GB" />
   <meta property="og:title" content={fullTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:url" content={canon} />
@@ -96,8 +101,8 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
             <p style="margin-top:1.2rem;max-width:36ch">Professional education and certification for legal assistants who support law firms in England and Wales.</p>
           </div>
           <div>
-            <h4>Candidates</h4>
-            <ul>
+            <p class="footer-h" id="ft-candidates">Candidates</p>
+            <ul aria-labelledby="ft-candidates">
               <li><a href="/qualification">ALA certification</a></li>
               <li><a href="/get-matched">Get matched with law firms</a></li>
               <li><a href="/curriculum">Curriculum</a></li>
@@ -108,8 +113,8 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
             </ul>
           </div>
           <div>
-            <h4>Organisations</h4>
-            <ul>
+            <p class="footer-h" id="ft-organisations">Organisations</p>
+            <ul aria-labelledby="ft-organisations">
               <li><a href="/directory">Find a legal assistant</a></li>
               <li><a href="/verify">Verify a certificate</a></li>
               <li><a href="/partnerships">Partnerships</a></li>
@@ -117,16 +122,16 @@ const ld = [org, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])]
             </ul>
           </div>
           <div>
-            <h4>About</h4>
-            <ul>
+            <p class="footer-h" id="ft-about">About</p>
+            <ul aria-labelledby="ft-about">
               <li><a href="/about">About the Academy</a></li>
               <li><a href="/insights">ALA Insights</a></li>
               <li><a href="/code-of-conduct">Code of conduct</a></li>
             </ul>
           </div>
           <div>
-            <h4>Help</h4>
-            <ul>
+            <p class="footer-h" id="ft-help">Help</p>
+            <ul aria-labelledby="ft-help">
               <li><a href="/faq">FAQ</a></li>
               <li><a href="/contact">Contact</a></li>
               <li><a href="/terms">Terms</a></li>

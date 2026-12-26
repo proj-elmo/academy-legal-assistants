@@ -49,9 +49,11 @@ const ld = valid
       ...(showName ? { about: { "@type": "Person", name: cert!.holder_name } } : {}),
     }
   : undefined;
+// Verification pages are never indexed: they are reached from a certificate, QR code or profile, they
+// carry a named person's status, and there is one per credential holder.
 const state = !cert ? "missing" : revoked ? "revoked" : suspended ? "suspended" : active ? "active" : "certified";
 ---
-<Base title={cert ? `Verify credential ${cert.credential_id}` : "Credential not found"} description={valid ? `Verification of ${COURSE.designation} credential ${cert!.credential_id}.` : "Academy of Legal Assistants credential verification."} noindex={!valid} jsonld={ld}>
+<Base title={cert ? `Verify credential ${cert.credential_id}` : "Credential not found"} description={valid ? `Verification of ${COURSE.designation} credential ${cert!.credential_id}.` : "Academy of Legal Assistants credential verification."} noindex jsonld={ld}>
   <section class="section-tight">
     <div class="wrap verify-wrap">
       <p class="breadcrumb"><a href="/verify">Verify a certificate</a> / {cert ? cert.credential_id : id}</p>

@@ -2,7 +2,7 @@
 import Base from "~/layouts/Base.astro";
 import Turnstile from "~/components/Turnstile.astro";
 import "~/styles/pro.css";
-import { getPublicProfile } from "~/lib/server/directory";
+import { getPublicProfile, profileIndexable } from "~/lib/server/directory";
 import { REQUIREMENTS } from "~/lib/server/enquiries";
 import { verifyUrl } from "~/lib/server/certification";
 import { COURSE } from "~/lib/content";
@@ -44,13 +44,15 @@ const person = certified
     }
   : undefined;
 const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Registered" } as const;
+const indexable = !!p && profileIndexable(p);
+const clip = (s: string, n: number) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(" ", n - 1)).replace(/[,;:.]$/, "") + "…");
 const desc = p
   ? p.tier === "free"
     ? `${p.name}: registered member profile in the Academy of Legal Assistants directory.`
-    : `${p.name}${p.headline ? `, ${p.headline}` : ""}. ${tierLabel[p.tier]} legal assistant${p.location ? ` in ${p.location}` : ""}.`
+    : clip(`${p.name}${p.headline ? `, ${p.headline}` : ""}. ${tierLabel[p.tier]} legal assistant${p.location ? ` in ${p.location}` : ""}.${p.practiceAreas?.length ? ` Practice areas: ${p.practiceAreas.slice(0, 3).join(", ")}.` : ""} Contact through the Academy of Legal Assistants directory.`, 160)
   : "Profile not found.";
 ---
-<Base title={p ? `${p.name}, legal assistant` : "Profile not found"} description={desc} noindex={!p || p.tier === "free"} jsonld={person}>
+<Base title={p ? `${p.name}, legal assistant` : "Profile not found"} description={desc} noindex={!indexable} jsonld={person}>
   {!p ? (
     <section class="section">
       <div class="wrap-narrow">

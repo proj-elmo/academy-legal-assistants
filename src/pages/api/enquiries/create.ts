@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { createEnquiry, parseEnquiry } from "~/lib/server/enquiries";
 import { ipHash, limitByIp, verifyTurnstile } from "~/lib/server/security";
-import { flash, json, readBody } from "~/lib/web/http";
+import { bad, flash, json, readBody, sameOrigin } from "~/lib/web/http";
 
 /**
  * Public enquiry submission from a directory profile. Accepts a normal form post (redirects
@@ -9,6 +9,7 @@ import { flash, json, readBody } from "~/lib/web/http";
  * Neither party's email address is ever disclosed to the other.
  */
 export const POST: APIRoute = async (ctx) => {
+  if (!sameOrigin(ctx.request)) return bad("Cross-origin request refused", 403);
   const wantsJson = (ctx.request.headers.get("accept") ?? "").includes("application/json");
   let b: Record<string, any>;
   try { b = await readBody(ctx.request); } catch { return json({ ok: false, error: "Invalid request" }, 400); }

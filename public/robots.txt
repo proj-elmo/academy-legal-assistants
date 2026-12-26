@@ -1,11 +1,22 @@
+# Academy of Legal Assistants
+# Crawling is blocked only where nothing is public (APIs, operations, test aids, referral redirects
+# and the signed-in learning app). Other private pages (sign-in, checkout, account and membership
+# management, credential verification) stay crawlable so search engines can see their noindex.
+
 User-agent: *
 Disallow: /api/
 Disallow: /admin
-Disallow: /dashboard
+Disallow: /dev/
+Disallow: /r/
 Disallow: /learn/
-Disallow: /account
-Disallow: /checkout
+Disallow: /learn$
+Disallow: /dashboard
+Disallow: /affiliate/
+Disallow: /affiliate$
+Disallow: /partner/
+Disallow: /partner$
 Allow: /
 
 Sitemap: https://academyoflegalassistants.com/sitemap-index.xml
 Sitemap: https://academyoflegalassistants.com/sitemap-insights.xml
+Sitemap: https://academyoflegalassistants.com/sitemap-directory.xml

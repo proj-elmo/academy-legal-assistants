@@ -4,7 +4,7 @@ import { pageAdmin } from "~/lib/web/http";
 import { all, first } from "~/lib/server/db";
 import { getSettings, clearSettingsCache } from "~/lib/server/settings";
 import { TEMPLATE_IDS, previewEmail, type TemplateId } from "~/lib/server/email";
-import { escapeHtml } from "~/lib/server/security";
+import { auditAccess, escapeHtml } from "~/lib/server/security";
 import { EMAIL_SAMPLE, applyEmailOverride, num, pct } from "~/lib/server/admin";
 import { fmtDateTime, londonDay } from "~/lib/server/time";
 import { getEnv } from "~/lib/server/env";
@@ -43,6 +43,7 @@ if (tab === "outbox") {
   statusCounts = new Map((await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM email_outbox WHERE created_at > ? GROUP BY status", Date.now() - 7 * 86_400_000)).map((r) => [r.status, r.n]));
   const v = sp.get("view");
   if (v) viewing = await first("SELECT * FROM email_outbox WHERE id = ?", v);
+  if (viewing) await auditAccess(me.id, "admin.email_viewed", String(viewing.id), Astro.request);
 }
 const pages = Math.max(1, Math.ceil(total / PAGE));
 const pageQs = (n: number) => { const x = new URLSearchParams(sp); x.set("page", String(n)); x.delete("view"); return `?${x}`; };

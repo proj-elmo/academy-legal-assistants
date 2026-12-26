@@ -15,6 +15,7 @@ export async function ipHash(request: Request): Promise<string> {
  * Keys combine the action and a hashed identifier (IP or email) — never raw personal data.
  */
 export async function rateLimit(key: string, limit: number, windowSeconds: number): Promise<boolean> {
+  key = await rateLimitKey(key);
   const nowS = Math.floor(Date.now() / 1000);
   const windowStart = nowS - (nowS % windowSeconds);
   const row = await first<{ count: number }>(
@@ -26,6 +27,17 @@ export async function rateLimit(key: string, limit: number, windowSeconds: numbe
     key, windowStart,
   );
   return (row?.count ?? 1) <= limit;
+}
+
+/**
+ * Keys that carry an email address (e.g. "login:" + email) are stored hashed, so the rate-limit
+ * table never holds raw personal data. The action prefix before the first ":" is kept readable.
+ */
+export async function rateLimitKey(key: string): Promise<string> {
+  if (!key.includes("@")) return key;
+  const i = key.indexOf(":");
+  const prefix = i > 0 ? key.slice(0, i) : "k";
+  return `${prefix}:e${(await sha256Hex(`${getEnv().ANALYTICS_SALT || "ala"}|rl|${key.toLowerCase()}`)).slice(0, 24)}`;
 }
 
 export async function limitByIp(request: Request, action: string, limit: number, windowSeconds: number) {
@@ -57,6 +69,17 @@ export async function audit(actor: string | null, action: string, target: string
   );
 }
 
+/**
+ * Record an administrator's access to one person's records (read access to personal data).
+ * Logged at most once per administrator, record and hour so the audit trail stays readable.
+ * Never throws: an audit write must not block an operational page.
+ */
+export async function auditAccess(adminId: string, action: string, target: string, request?: Request) {
+  try {
+    if (await rateLimit(`audit-view:${action}:${adminId}:${target}`, 1, 3600)) await audit(adminId, action, target, undefined, request);
+  } catch { /* best effort */ }
+}
+
 export async function raiseAlert(kind: string, severity: "info" | "warning" | "critical", message: string, detail?: unknown) {
   // De-duplicate identical unacknowledged alerts raised within 24 hours.
   const existing = await first("SELECT id FROM alerts WHERE kind = ? AND message = ? AND acknowledged_at IS NULL AND created_at > ?", kind, message, Date.now() - 86_400_000);
@@ -76,8 +99,20 @@ export function escapeHtml(s: string): string {
   return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 }
 
-/** Only allow same-site relative redirects. */
+/**
+ * Only allow same-site relative redirects. Browsers strip tabs and newlines from URLs and treat
+ * "\\" like "/", so "/\t/evil.example" or "/\\evil.example" would otherwise become a protocol-relative
+ * redirect to another site. Anything with control characters or a backslash is refused,
+ * and the result must still resolve to this origin.
+ */
 export function safeRedirect(r: string | null | undefined, fallback = "/dashboard"): string {
-  if (!r || !r.startsWith("/") || r.startsWith("//") || r.includes("\\")) return fallback;
+  if (typeof r !== "string" || !r.startsWith("/") || r.startsWith("//") || r.length > 500) return fallback;
+  if (/[\u0000-\u001F\u007F\\]/.test(r)) return fallback;
+  try {
+    const u = new URL(r, "https://same.invalid");
+    if (u.origin !== "https://same.invalid") return fallback;
+  } catch {
+    return fallback;
+  }
   return r;
 }

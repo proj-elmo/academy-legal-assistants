@@ -31,7 +31,8 @@ export async function cleanup() {
   const s = await getSettings();
   const res = await Promise.all([
     run("DELETE FROM login_tokens WHERE expires_at < ?", t - DAY_MS),
-    run("DELETE FROM sessions WHERE expires_at < ?", t),
+    // Expired, idle past the member limit, or past the absolute lifetime (see SESSION_POLICY in auth.ts).
+    run("DELETE FROM sessions WHERE expires_at < ? OR created_at < ?", t, t - 90 * DAY_MS),
     run("DELETE FROM rate_limits WHERE window_start < ?", t - 2 * DAY_MS),
     run("DELETE FROM analytics_events WHERE ts < ?", t - s.limits.analyticsRetentionDays * DAY_MS),
     // Keep outbox metadata for audit but drop bodies after 90 days (they can contain personal data).

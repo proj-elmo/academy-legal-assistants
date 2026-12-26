@@ -126,6 +126,20 @@ export function toPublic(p: ProfileRow, settings: Settings): PublicProfile {
   };
 }
 
+/**
+ * Member-written text a profile needs before search engines may index it (headline, bio,
+ * experience summary and employment summaries together). Thinner certified profiles stay public
+ * but noindex, so the directory does not put large numbers of near-empty pages into search results.
+ */
+export const MIN_INDEXABLE_PROFILE_TEXT = 300;
+
+/** Whether a public profile may be indexed: ALA Certified or Active ALA Certified, with substantial content. */
+export function profileIndexable(p: PublicProfile): boolean {
+  if (p.tier === "free" || !p.credentialId) return false;
+  const text = [p.headline, p.bio, p.experienceSummary, ...(p.employment ?? []).map((e) => e.summary)].filter(Boolean).join(" ");
+  return text.replace(/\s+/g, " ").trim().length >= MIN_INDEXABLE_PROFILE_TEXT;
+}
+
 export async function getPublicProfile(slug: string) {
   const p = await first<ProfileRow>("SELECT * FROM profiles WHERE slug = ? AND listed = 1 AND hidden_by_admin = 0", slug);
   if (!p) return null;

@@ -76,6 +76,12 @@ const examMins = settings.assessment.examMinutes;
       )}
     </section>
 
+    <section class="en-card" id="sessions" aria-labelledby="ses-h">
+      <h2 id="ses-h">Signed-in devices</h2>
+      <p class="muted">If you signed in on a shared or lost device, sign out everywhere. Every browser signed in to your account will need a new sign-in link, including this one.</p>
+      <form method="post" action="/api/auth/logout"><input type="hidden" name="scope" value="all" /><button class="btn btn-outline" type="submit">Sign out of all devices</button></form>
+    </section>
+
     <section class="en-card" aria-labelledby="data-h">
       <h2 id="data-h">Your data</h2>
       <p class="muted">Download a copy of the personal data we hold about you as a JSON file. It includes your account details, progress, answers, assessment results, achievements, payments and directory profile.</p>

@@ -84,7 +84,7 @@ const rows: [string, Cell, Cell, Cell][] = [
 ---
 <Base
   title="Pricing"
-  description={`Fees for the Academy of Legal Assistants: a free lesson and account, ALA Certification at ${money(certQ.total)}, and ALA Complete at ${money(completeQ.total)} including membership for the ${monthsText}${canInstal ? `, payable in ${instQ.schedule.length} interest-free monthly instalments` : ""}.`}
+  description={`ALA Certification at ${money(certQ.total)}, or ALA Complete at ${money(completeQ.total)} with membership for the ${monthsText}${canInstal ? `, payable in ${instQ.schedule.length} interest-free instalments` : ""}.`}
   jsonld={jsonld}
 >
   <PageHead

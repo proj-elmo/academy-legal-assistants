@@ -77,6 +77,7 @@ const cats = facets.categories.filter((c) => c.count > 0 || c.id === state.categ
           <a class="ins-reset" href="/insights#library" data-lib-link>Reset</a>
         </div>
       </form>
+      {headingLevel === 1 && <h2 class="sr-only">Articles</h2>}
       <div class="ins-results" data-lib-results aria-live="polite" aria-busy="false" set:html={resultsHtml({ cards, total, pages, state, names, effectiveSort })} />
     </div>
   </div>

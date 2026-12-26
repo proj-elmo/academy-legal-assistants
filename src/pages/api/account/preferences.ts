@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { run } from "~/lib/server/db";
-import { clean } from "~/lib/server/security";
+import { clean, safeRedirect } from "~/lib/server/security";
 import { apiUser, json, readBody } from "~/lib/web/http";
 
 /** Partial update of learner preferences. Only whitelisted fields are accepted. */
@@ -18,6 +18,6 @@ export const POST: APIRoute = async (ctx) => {
   // Record when marketing consent is given (and clear it when withdrawn).
   if ("marketing_opt_in" in b) { sets.push("marketing_consent_at = CASE WHEN ? = 1 THEN COALESCE(CASE WHEN marketing_opt_in = 1 THEN marketing_consent_at END, ?) ELSE NULL END"); vals.push(vals[sets.indexOf("marketing_opt_in = ?")], Date.now()); }
   if (sets.length) await run(`UPDATE users SET ${sets.join(", ")} WHERE id = ?`, ...vals, u.id);
-  if (b._redirect && typeof b._redirect === "string" && b._redirect.startsWith("/")) return ctx.redirect(b._redirect);
+  if (typeof b._redirect === "string" && b._redirect) return ctx.redirect(safeRedirect(b._redirect, "/account"), 303);
   return json({ ok: true });
 };

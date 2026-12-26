@@ -536,6 +536,16 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
   }
 }
 
+/**
+ * The outbox keeps a copy of every message for audit and troubleshooting. Once a message has been
+ * handed to the email provider, sign-in tokens are removed from the stored copy so nobody with
+ * access to the outbox (administrators, backups) can use someone else's sign-in or invitation link.
+ * Development and preview (EMAIL_PROVIDER=log) keep the link: that is how test sign-in works there.
+ */
+export function redactForOutbox(s: string): string {
+  return s.replace(/(\/auth\/verify\?token=)[^\s"'<>&]+/g, "$1[redacted]");
+}
+
 export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: string | null, opts?: { unsubscribeUrl?: string }): Promise<{ status: string }> {
   const envv = getEnv();
   const settings = await getSettings();
@@ -600,7 +610,9 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
   }
   await run(
     "INSERT INTO email_outbox (id, user_id, to_email, template, subject, html, text, status, provider, provider_id, error, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-    newId("em_"), userId ?? null, to, t, r.subject, r.html, r.text, status, envv.EMAIL_PROVIDER || "log", providerId, error, Date.now(),
+    newId("em_"), userId ?? null, to, t, r.subject,
+    envv.EMAIL_PROVIDER === "resend" ? redactForOutbox(r.html) : r.html, envv.EMAIL_PROVIDER === "resend" ? redactForOutbox(r.text) : r.text,
+    status, envv.EMAIL_PROVIDER || "log", providerId, error, Date.now(),
   );
   return { status };
 }

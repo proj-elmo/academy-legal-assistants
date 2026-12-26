@@ -83,7 +83,7 @@ const FAQS: { q: string; a: string }[] = [
 
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const title = "Get matched with law firms";
-const description = `How the Academy of Legal Assistants directory works for legal assistants: what firms see at each status, how they search by practice area, software, location and availability, how enquiries reach you through the platform, and how firms verify your ${COURSE.designation} credential.`; // copy-lint-ignore: practice area, software, location and availability are the directory's real filter names
+const description = "How the directory works for legal assistants: what firms see at each status, how enquiries reach you through the platform, and how firms verify your credential.";
 const jsonld = [
   {
     "@context": "https://schema.org",

@@ -3,9 +3,11 @@ import { run } from "~/lib/server/db";
 import { isProduction } from "~/lib/server/env";
 import { bad, json, readBody, sameOrigin } from "~/lib/web/http";
 import { recordReferral } from "~/lib/server/referrals";
+import { limitByIp } from "~/lib/server/security";
 
 export const POST: APIRoute = async (ctx) => {
   if (!sameOrigin(ctx.request)) return bad("Forbidden", 403);
+  if (!(await limitByIp(ctx.request, "consent", 60, 3600))) return bad("Too many requests", 429);
   const b = await readBody(ctx.request);
   const choice = b.choice === "analytics" ? "analytics" : "essential";
   ctx.cookies.set("ala_consent", choice, { path: "/", maxAge: 60 * 60 * 24 * 180, sameSite: "lax", secure: isProduction(), httpOnly: false });

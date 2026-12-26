@@ -70,8 +70,8 @@ if (!libraryMode && !empty) {
 
 const canonical = filtered ? `${site}/insights` : state.page > 1 ? `${site}/insights?page=${state.page}` : `${site}/insights`;
 const robots = filtered ? "noindex,follow" : undefined;
-const title = libraryMode ? (filtered ? "Search the ALA Insights library" : `ALA Insights library, page ${state.page}`) : "ALA Insights: guides and analysis for legal support professionals";
-const description = "ALA Insights from the Academy of Legal Assistants: career guides, practical legal skills, legal technology, professional development and analysis for legal assistants in England and Wales.";
+const title = libraryMode ? (filtered ? "Search the ALA Insights library" : `ALA Insights library, page ${state.page}`) : "ALA Insights: guides and analysis for legal assistants";
+const description = `${state.page > 1 && !filtered ? `Page ${state.page} of the library. ` : ""}Guides and analysis for legal assistants in England and Wales: careers, practical skills, legal technology and professional development.`;
 const jsonld = libraryMode ? undefined : {
   "@context": "https://schema.org",
   "@type": "CollectionPage",

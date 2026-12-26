@@ -14,7 +14,9 @@ test.describe("public site", () => {
       const res = await page.goto(path);
       expect(res?.status(), path).toBe(200);
       await expect(page.locator("h1").first()).toBeVisible();
-      expect(await page.title()).toContain("Academy of Legal Assistants");
+      // Long titles drop the brand suffix to stay within about 60 characters; the site name is always in og:site_name.
+      expect((await page.title()).length).toBeGreaterThan(0);
+      expect(await page.locator('meta[property="og:site_name"]').getAttribute("content")).toBe("Academy of Legal Assistants");
       expect(await page.locator('meta[name="description"]').getAttribute("content")).toBeTruthy();
       expect(errors, errors.join("\n")).toEqual([]);
     });
