@@ -159,10 +159,16 @@ export async function startAssessment(userId: string, kind: AssessmentKind, ref:
   const paper: Paper = { items: questions.map((q) => present(q, rnd)), minutes, title };
   const id = newId("as_");
   const t = Date.now();
-  await run(
-    "INSERT INTO assessments (id, user_id, kind, ref, paper_json, status, started_at, deadline_at) VALUES (?, ?, ?, ?, ?, 'in_progress', ?, ?)",
+  // The unique open-attempt index makes concurrent starts converge on one attempt.
+  const ins = await run(
+    "INSERT INTO assessments (id, user_id, kind, ref, paper_json, status, started_at, deadline_at) VALUES (?, ?, ?, ?, ?, 'in_progress', ?, ?) ON CONFLICT DO NOTHING",
     id, userId, kind, ref, JSON.stringify(paper), t, minutes ? t + minutes * 60_000 : null,
   );
+  if (!ins.meta.changes) {
+    const winner = await first<{ id: string }>("SELECT id FROM assessments WHERE user_id = ? AND kind = ? AND COALESCE(ref, '') = ? AND status = 'in_progress' LIMIT 1", userId, kind, ref ?? "");
+    if (winner) return winner.id;
+    throw new Error("Could not start the assessment. Please try again.");
+  }
   if (kind === "exam") await track("exam_started", { userId });
   return id;
 }

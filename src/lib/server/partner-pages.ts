@@ -15,7 +15,7 @@ export type PageStatus = "draft" | "preview" | "published" | "archived";
 export interface PartnerPageConfig {
   /** Display name of the organisation on the page. */
   orgName: string;
-  /** Approved logo: an R2 media key or a same-site path. Ignored unless branding is approved. */
+  /** Approved logo: a same-site path. Ignored unless branding is approved. */
   logo?: string | null;
   /** Approved accent colour (hex). Applied sparingly (rules and the partner mark); the Academy palette stays. */
   accent?: string | null;

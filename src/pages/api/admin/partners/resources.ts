@@ -104,5 +104,5 @@ export const GET: APIRoute = async (ctx) => {
   if (!r?.media_key) return bad("Not found", 404);
   const obj = await getEnv().FILES?.get(r.media_key);
   if (!obj) return bad("File storage is not available or the file is missing", 404);
-  return new Response(obj.body, { headers: { "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream", "cache-control": "private, no-store", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'" } });
+  return new Response(obj.body, { headers: { "content-type": obj.httpMetadata?.contentType ?? "application/octet-stream", "cache-control": "private, no-store", "content-disposition": "attachment" + ((obj.httpMetadata?.contentDisposition ?? "").match(/; filename="[^"]*"/)?.[0] ?? ""), "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; img-src 'self'; style-src 'unsafe-inline'" } });
 };

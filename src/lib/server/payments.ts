@@ -254,6 +254,7 @@ export function enrolmentCheckoutParams(o: {
     "subscription_data[metadata][product]": q.product,
     "subscription_data[metadata][total]": q.total,
     "subscription_data[metadata][instalments]": n,
+    "subscription_data[metadata][discount_code]": o.discountCode ?? "",
   };
 }
 
@@ -291,13 +292,20 @@ export async function createEnrolmentCheckout(
   opts: { product?: Product; plan?: PayPlan; discountCode?: string | null; visitor?: string | null } | string | null = {},
 ): Promise<string> {
   const o = typeof opts === "string" || opts === null ? { discountCode: opts } : opts;
+  const already = await first("SELECT 1 AS x FROM enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'", user.id, COURSE_ID);
+  if (already) throw new Error("You are already enrolled.");
   const s = await getSettings();
   const d = await validateDiscount(o.discountCode, o.product ?? "certification");
   const q = quoteEnrolment(s.pricing, o.product ?? "certification", o.plan ?? "upfront", d);
   const attemptId = await recordCheckoutAttempt({ userId: user.id, product: q.product, plan: q.plan, amount: q.total, visitor: o.visitor });
   if (q.total === 0) {
-    // A 100% discount needs no payment; fulfil directly.
-    await fulfilEnrolment({ userId: user.id, amount: 0, total: 0, provider: "mock", providerRef: `free_${newId()}`, discountCode: d?.code ?? null, product: q.product, plan: "upfront" });
+    // A 100% discount needs no payment; fulfil directly. The code's use is claimed atomically first,
+    // so concurrent requests cannot take it past its redemption limit.
+    if (d) {
+      const claim = await run("UPDATE discount_codes SET redemptions = redemptions + 1 WHERE code = ? AND (max_redemptions IS NULL OR redemptions < max_redemptions)", d.code);
+      if (!claim.meta.changes) throw new Error("That discount code has been fully used.");
+    }
+    await fulfilEnrolment({ userId: user.id, amount: 0, total: 0, provider: "mock", providerRef: `free_${newId()}`, discountCode: d?.code ?? null, codeClaimed: !!d, product: q.product, plan: "upfront" });
     return "/learn?enrolled=1";
   }
   if (paymentsMode() === "mock") {
@@ -305,6 +313,12 @@ export async function createEnrolmentCheckout(
     await run("UPDATE checkout_attempts SET provider_ref = ? WHERE id = ?", token.slice(-24), attemptId);
     return `/checkout/test?t=${encodeURIComponent(token)}`;
   }
+  // Only one enrolment checkout can be paid: close any the learner left open.
+  const open = await all<{ provider_ref: string }>(
+    "SELECT provider_ref FROM checkout_attempts WHERE user_id = ? AND completed_at IS NULL AND product IN ('certification','complete') AND provider_ref LIKE 'cs_%' AND created_at > ?",
+    user.id, Date.now() - DAY_MS,
+  );
+  for (const x of open) await stripe("POST", `/checkout/sessions/${x.provider_ref}/expire`).catch(() => null);
   const session = await stripe("POST", "/checkout/sessions", enrolmentCheckoutParams({
     quote: q, currency: s.pricing.currency, user, attemptId, discountCode: d?.code ?? null,
     successUrl: appUrl("/checkout/success?kind=enrolment&session_id={CHECKOUT_SESSION_ID}"),
@@ -376,12 +390,38 @@ export async function billingPortalUrl(user: CheckoutUser): Promise<string> {
 /** Test and sample fulfilments are not purchases and stay out of funnel analytics. */
 const isSyntheticRef = (ref: string) => /^(dev[_-]|sample_)/.test(ref);
 
+/**
+ * A second enrolment payment from a learner who is already enrolled (for example two checkouts left
+ * open and both paid). It is recorded, refunded in full and reported; the existing enrolment, its
+ * terms and any commission are left alone.
+ */
+async function refundDuplicateEnrolment(o: { userId: string; amount: number; provider: string; providerRef: string; chargeRef?: string | null; instalmentSubId?: string | null }) {
+  const s = await getSettings();
+  const id = newId("pay_");
+  await run(
+    "INSERT OR IGNORE INTO payments (id, user_id, kind, amount_pence, currency, status, provider, provider_ref, charge_ref, created_at) VALUES (?, ?, 'duplicate', ?, ?, 'paid', ?, ?, ?, ?)",
+    id, o.userId, o.amount, s.pricing.currency, o.provider, o.providerRef, o.chargeRef ?? null, Date.now(),
+  );
+  await cancelInstalmentSubscription(o.instalmentSubId ?? null, "duplicate enrolment");
+  try {
+    await refundOne({ id, provider: o.provider, provider_ref: o.providerRef, amount_pence: o.amount });
+    await raiseAlert("duplicate-payment", "warning", `Duplicate enrolment payment of ${fmtMoney(o.amount, s.pricing.currency)} from an already enrolled learner was refunded automatically (${id}).`, { userId: o.userId, paymentId: id });
+  } catch (e) {
+    await raiseAlert("duplicate-payment", "critical", `Duplicate enrolment payment ${id} could not be refunded automatically: ${String(e).slice(0, 150)}. Refund it in Stripe.`, { userId: o.userId, paymentId: id });
+  }
+  await audit(o.userId, "payment.duplicate_refunded", id, { amount: o.amount, provider: o.provider });
+}
+
 export async function fulfilEnrolment(o: {
   userId: string; amount: number; provider: string; providerRef: string; chargeRef?: string | null; discountCode?: string | null; customerId?: string | null;
-  product?: Product; plan?: PayPlan; total?: number; instalmentsTotal?: number; instalmentSubId?: string | null;
+  product?: Product; plan?: PayPlan; total?: number; instalmentsTotal?: number; instalmentSubId?: string | null; codeClaimed?: boolean;
 }) {
   const exists = await first("SELECT id FROM payments WHERE provider = ? AND provider_ref = ?", o.provider, o.providerRef);
   if (exists) return; // idempotent
+  if (o.provider !== "licence" && !isSyntheticRef(o.providerRef) && o.amount > 0) {
+    const active = await first<{ provider_ref: string }>("SELECT provider_ref FROM enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'", o.userId, COURSE_ID);
+    if (active && active.provider_ref !== o.providerRef) return refundDuplicateEnrolment(o);
+  }
   const t = Date.now();
   const s = await getSettings();
   const product: Product = o.product ?? "certification";
@@ -402,7 +442,7 @@ export async function fulfilEnrolment(o: {
       newId("enr_"), o.userId, COURSE_ID, o.provider, total, s.pricing.currency, o.discountCode ?? null, o.providerRef, t, t,
       product, plan, nInst, o.instalmentSubId ?? null, included],
     ["UPDATE checkout_attempts SET completed_at = ? WHERE user_id = ? AND completed_at IS NULL AND product IN ('certification','complete')", t, o.userId],
-    ...(o.discountCode ? [["UPDATE discount_codes SET redemptions = redemptions + 1 WHERE code = ?", o.discountCode] as [string, ...unknown[]]] : []),
+    ...(o.discountCode && !o.codeClaimed ? [["UPDATE discount_codes SET redemptions = redemptions + 1 WHERE code = ?", o.discountCode] as [string, ...unknown[]]] : []),
     ...(o.customerId ? [["UPDATE users SET stripe_customer_id = ? WHERE id = ? AND stripe_customer_id IS NULL", o.customerId, o.userId] as [string, ...unknown[]]] : []),
   ]);
   // Affiliate/partner commission on the collected first payment (idempotent; ignores unreferred orders).
@@ -555,6 +595,23 @@ export async function recordInstalmentPaid(o: { userId: string; amount: number; 
   return true;
 }
 
+/**
+ * An instalment subscription ended before the plan was paid (cancelled in Stripe or the customer
+ * portal). The outstanding instalment counts as failed, so the exam and certificate wait, and the
+ * team is told. Plans we end ourselves (complete or refunded) are not affected.
+ */
+async function instalmentPlanEnded(subId: string, meta: InstalmentMeta) {
+  const st = await instalmentState(meta.userId);
+  if (!st || st.plan !== "instalments" || st.complete || st.subId !== subId) return;
+  const s = await getSettings();
+  await run(
+    "INSERT OR IGNORE INTO payments (id, user_id, kind, amount_pence, currency, status, provider, provider_ref, created_at) VALUES (?, ?, 'instalment', ?, ?, 'failed', 'stripe', ?, ?)",
+    newId("pay_"), meta.userId, st.nextAmount ?? 0, s.pricing.currency, `ended_${subId}`, Date.now(),
+  );
+  await raiseAlert("instalments", "warning", `Instalment plan ${subId} was cancelled after ${st.paid} of ${st.count} instalments. The exam and certificate are on hold; arrange the balance with the learner.`, { userId: meta.userId, subId });
+  await audit(meta.userId, "instalment.plan_cancelled_early", subId, { paid: st.paid, of: st.count });
+}
+
 /** Record a failed instalment: the learner keeps learning, but the exam and certificate wait until it is paid. */
 export async function recordInstalmentFailed(o: { userId: string; amount: number; provider: string; providerRef: string }) {
   const st = await instalmentState(o.userId);
@@ -644,12 +701,8 @@ export async function applyRefund(o: { provider: string; providerRef?: string | 
   const full = o.full || o.refundedPence >= p.amount_pence;
   await run("UPDATE payments SET refunded_pence = ?, status = ? WHERE id = ?", o.refundedPence, full ? "refunded" : "partially_refunded", p.id);
   await (await import("./commissions")).onPaymentRefunded(p.id);
-  if (full && p.kind === "enrolment") {
-    const st = await instalmentState(p.user_id);
-    await run("UPDATE enrolments SET status = 'refunded', updated_at = ? WHERE user_id = ? AND course_id = ?", Date.now(), p.user_id, COURSE_ID);
-    // A refunded instalment enrolment must not go on collecting instalments.
-    if (st && st.plan === "instalments" && !st.complete) await cancelInstalmentSubscription(st.subId, "enrolment refunded");
-  }
+  // A refunded instalment enrolment must not go on collecting instalments.
+  if (full && p.kind === "enrolment") await revokeEnrolment(p.user_id);
   await audit(null, "payment.refunded", p.id, { full, refundedPence: o.refundedPence });
   return true;
 }
@@ -758,10 +811,10 @@ function subPeriodEnd(sub: any): number | null {
   return s ? s * 1000 : null;
 }
 
-interface InstalmentMeta { userId: string; product: Product; total: number; instalments: number }
+interface InstalmentMeta { userId: string; product: Product; total: number; instalments: number; discountCode?: string | null }
 function instalmentMeta(meta: any): InstalmentMeta | null {
   if (meta?.kind !== "instalments" || !meta.user_id) return null;
-  return { userId: meta.user_id, product: parseProduct(meta.product) ?? "complete", total: Number(meta.total) || 0, instalments: Number(meta.instalments) || 1 };
+  return { userId: meta.user_id, product: parseProduct(meta.product) ?? "complete", total: Number(meta.total) || 0, instalments: Number(meta.instalments) || 1, discountCode: meta.discount_code || null };
 }
 
 /** Sync a membership subscription. Instalment subscriptions are not memberships: their metadata is returned instead. */
@@ -793,9 +846,38 @@ async function invoiceInstalment(subId: string, invoice: any): Promise<Instalmen
 
 const idOf = (x: any): string | null => (typeof x === "string" ? x : x?.id ?? null);
 
+/**
+ * The payment row a Stripe charge or dispute belongs to. Instalment payments are stored under their
+ * invoice id, so when the payment intent or charge does not match, the invoice is looked up
+ * (charge.invoice on older API versions, the invoice payments list on newer ones).
+ */
+async function stripePaymentFor(o: { payment_intent?: any; charge?: any; id?: string; invoice?: any }) {
+  const pi = idOf(o.payment_intent) ?? "";
+  const ch = (typeof o.charge !== "undefined" ? idOf(o.charge) : o.id) ?? "";
+  const q = "SELECT id, user_id, kind, amount_pence, provider_ref FROM payments WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)";
+  type Row = { id: string; user_id: string; kind: string; amount_pence: number; provider_ref: string };
+  const hit = await first<Row>(q, pi, ch || "-");
+  if (hit) return hit;
+  let inv = idOf(o.invoice);
+  if (!inv && pi && getEnv().STRIPE_SECRET_KEY) {
+    const ip = await stripe("GET", "/invoice_payments", { "payment[type]": "payment_intent", "payment[payment_intent]": pi }).catch(() => null);
+    inv = idOf(ip?.data?.[0]?.invoice);
+  }
+  return inv ? first<Row>(q, inv, "-") : null;
+}
+
+/** Stop an enrolment after a full refund or a lost chargeback, and any instalments still to be collected. */
+async function revokeEnrolment(userId: string) {
+  const st = await instalmentState(userId);
+  await run("UPDATE enrolments SET status = 'refunded', updated_at = ? WHERE user_id = ? AND course_id = ?", Date.now(), userId, COURSE_ID);
+  if (st && st.plan === "instalments" && !st.complete) await cancelInstalmentSubscription(st.subId, "enrolment refunded");
+}
+
 export async function handleStripeEvent(event: any): Promise<"processed" | "ignored" | "duplicate"> {
-  const seen = await first<{ status: string }>("SELECT status FROM payment_events WHERE id = ?", event.id);
-  if (seen && seen.status !== "failed") return "duplicate";
+  const seen = await first<{ status: string; received_at: number }>("SELECT status, received_at FROM payment_events WHERE id = ?", event.id);
+  // An event left "processing" (the Worker stopped mid-way) is retried after 5 minutes; fulfilment is idempotent.
+  const stuck = seen?.status === "processing" && seen.received_at < Date.now() - 5 * 60_000;
+  if (seen && seen.status !== "failed" && !stuck) return "duplicate";
   await run("INSERT OR REPLACE INTO payment_events (id, type, received_at, status) VALUES (?, ?, ?, 'processing')", event.id, event.type, Date.now());
   let result: "processed" | "ignored" = "processed";
   try {
@@ -831,7 +913,7 @@ export async function handleStripeEvent(event: any): Promise<"processed" | "igno
           if (o.billing_reason === "subscription_create") {
             await fulfilEnrolment({
               userId: inst.userId, amount: o.amount_paid, total: inst.total || o.amount_paid, provider: "stripe", providerRef: o.id, product: inst.product,
-              plan: "instalments", instalmentsTotal: inst.instalments, instalmentSubId: subId, customerId: idOf(o.customer),
+              discountCode: inst.discountCode ?? null, plan: "instalments", instalmentsTotal: inst.instalments, instalmentSubId: subId, customerId: idOf(o.customer),
             });
           } else {
             await recordInstalmentPaid({ userId: inst.userId, amount: o.amount_paid, provider: "stripe", providerRef: o.id, chargeRef: idOf(o.charge) });
@@ -857,25 +939,36 @@ export async function handleStripeEvent(event: any): Promise<"processed" | "igno
       case "customer.subscription.created":
       case "customer.subscription.updated":
       case "customer.subscription.deleted":
-        if (instalmentMeta(o.metadata)) break; // instalment plans are tracked through their invoices
+        if (instalmentMeta(o.metadata)) {
+          // Instalment plans are tracked through their invoices, except a plan stopped before it is paid.
+          if (event.type === "customer.subscription.deleted") await instalmentPlanEnded(o.id, instalmentMeta(o.metadata)!);
+          break;
+        }
         await syncStripeSubscription(o.id);
         break;
-      case "charge.refunded":
-        await applyRefund({ provider: "stripe", providerRef: idOf(o.payment_intent), chargeRef: o.id, refundedPence: o.amount_refunded, full: o.refunded });
+      case "charge.refunded": {
+        const pay = await stripePaymentFor(o);
+        if (!pay) { result = "ignored"; break; }
+        await applyRefund({ provider: "stripe", providerRef: pay.provider_ref, refundedPence: o.amount_refunded, full: o.refunded });
         break;
+      }
       case "charge.dispute.created": {
-        await run("UPDATE payments SET status = 'disputed' WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
-        const disputed = await first<{ id: string }>("SELECT id FROM payments WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
-        if (disputed) await (await import("./commissions")).holdForDispute(disputed.id);
+        const disputed = await stripePaymentFor(o);
+        if (disputed) {
+          await run("UPDATE payments SET status = 'disputed' WHERE id = ?", disputed.id);
+          await (await import("./commissions")).holdForDispute(disputed.id);
+        }
         await raiseAlert("payment-dispute", "critical", `Payment dispute opened for ${fmtMoney(o.amount)} (${o.reason}). Respond in the Stripe dashboard before the deadline.`, { charge: o.charge });
         break;
       }
       case "charge.dispute.closed": {
-        const pay = await first<{ id: string }>("SELECT id FROM payments WHERE provider = 'stripe' AND (provider_ref = ? OR charge_ref = ?)", idOf(o.payment_intent) ?? "", idOf(o.charge) ?? "");
+        const pay = await stripePaymentFor(o);
         if (!pay) { result = "ignored"; break; }
         const won = o.status === "won";
         await run("UPDATE payments SET status = ? WHERE id = ? AND status = 'disputed'", won ? "paid" : "refunded", pay.id);
         await (await import("./commissions")).resolveDispute(pay.id, won);
+        // A lost chargeback on course fees ends the enrolment, as a full refund would.
+        if (!won && ["enrolment", "instalment"].includes(pay.kind)) await revokeEnrolment(pay.user_id);
         await audit(null, "payment.dispute_closed", pay.id, { status: o.status });
         break;
       }

@@ -23,7 +23,7 @@ export const POST: APIRoute = async (ctx) => {
   }
 };
 
-const csv = (v: unknown) => { const s = String(v ?? ""); return /[",\n\r]/.test(s) || /^[=+\-@]/.test(s) ? `"${(/^[=+\-@]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"` : s; };
+const csv = (v: unknown) => { const s = String(v ?? ""); return /[",\n\r]/.test(s) || /^[=+\-@\t\r]/.test(s) ? `"${(/^[=+\-@\t\r]/.test(s) ? "'" : "") + s.replace(/"/g, '""')}"` : s; };
 const iso = (t: number | null) => (t ? new Date(t).toISOString() : "");
 
 /** CSV export of active subscribers for the administrator (audited). */

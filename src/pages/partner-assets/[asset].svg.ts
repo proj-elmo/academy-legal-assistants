@@ -192,6 +192,6 @@ export const GET: APIRoute = async ({ params, url }) => {
   }
   const host = new URL(appUrl("/")).host;
   return new Response(render(sizeId, variant!, code, host), {
-    headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": code ? "public, max-age=3600" : "public, max-age=86400", "x-robots-tag": "noindex" },
+    headers: { "content-type": "image/svg+xml; charset=utf-8", "cache-control": code ? "public, max-age=3600" : "public, max-age=86400", "x-robots-tag": "noindex", "x-content-type-options": "nosniff", "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; font-src data:" },
   });
 };

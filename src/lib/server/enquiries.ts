@@ -78,13 +78,16 @@ export function parseEnquiry(b: Record<string, unknown>): EnquiryInput {
   };
 }
 
-export async function createEnquiry(input: EnquiryInput, ipHash: string): Promise<{ ok: true; spam: boolean } | { ok: false; error: string; status?: number }> {
+export async function createEnquiry(input: EnquiryInput, ipHash: string, senderUserId: string | null = null): Promise<{ ok: true; spam: boolean } | { ok: false; error: string; status?: number }> {
   if (!input.name || input.name.length < 2) return { ok: false, error: "Please enter your name." };
   if (!isValidEmail(input.email)) return { ok: false, error: "Please enter a valid email address so the professional can reply." };
   if (!REQUIREMENTS.includes(input.requirement)) return { ok: false, error: "Please choose what your enquiry is about." };
   if (input.message.length < 20) return { ok: false, error: "Please write a short message (at least 20 characters)." };
   const prof = await getPublicProfile(input.slug);
   if (!prof || !prof.view.enquiry) return { ok: false, error: "This profile is not accepting enquiries.", status: 404 };
+  // Members cannot enquire of themselves: replies would let them send any text to any address from the Academy.
+  const ownerEmail = (await first<{ email: string }>("SELECT email FROM users WHERE id = ?", prof.row.user_id))?.email?.toLowerCase();
+  if (senderUserId === prof.row.user_id || (ownerEmail && ownerEmail === input.email)) return { ok: false, error: "You cannot send an enquiry to your own profile." };
 
   const s = await getSettings();
   const since = Date.now() - 86_400_000;
@@ -128,9 +131,14 @@ export async function setEnquiryStatus(userId: string, id: string, status: "decl
   return !!r.meta.changes;
 }
 
-export async function replyToEnquiry(userId: string, id: string, message: string, contact: string): Promise<{ ok: true } | { ok: false; error: string }> {
+export async function replyToEnquiry(userId: string, id: string, message: string, contact: string, replierIpHash?: string): Promise<{ ok: true } | { ok: false; error: string }> {
   const e = await getOwnEnquiry(userId, id);
   if (!e) return { ok: false, error: "Enquiry not found." };
+  // An enquiry sent from the member's own connection is not answered by email (it could be used to mail any address).
+  if (replierIpHash && e.ip_hash && e.ip_hash === replierIpHash) {
+    await audit(userId, "enquiry.reply_blocked_same_origin", id);
+    return { ok: false, error: "This enquiry was sent from the same connection you are using, so a reply cannot be emailed. Contact the Academy if this is a genuine enquiry." };
+  }
   if (e.status === "spam" || e.status === "declined") return { ok: false, error: "Restore this enquiry before replying." };
   const text = clean(message, 4000);
   if (text.length < 2) return { ok: false, error: "Please write a reply." };

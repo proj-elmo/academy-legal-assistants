@@ -2,7 +2,7 @@
  * Shared server handler for affiliate applications, used by the /affiliates/apply page (form post,
  * works without JavaScript) and the /api/affiliate/apply endpoint (JSON or form).
  */
-import type { SessionUser } from "~/lib/server/auth";
+import { issueMagicLink, type SessionUser } from "~/lib/server/auth";
 import { applyAsAffiliate, validateApplication } from "~/lib/server/partners";
 import { ipHash, limitByIp, rateLimit, verifyTurnstile } from "~/lib/server/security";
 import { getSettings } from "~/lib/server/settings";
@@ -32,5 +32,11 @@ export async function handleApplication(request: Request, body: Record<string, u
     return { ok: false, status: 429, error: "Too many applications. Please wait a while and try again." };
   }
   const r = await applyAsAffiliate(v.app, { ipHash: await ipHash(request), userId: user?.id ?? null });
+  // Only a signed-in applicant (who can only apply with their own address) is told an account exists.
+  // Anyone else sees the usual "check your email" reply, and the address's owner gets a sign-in link.
+  if (r.status === "exists" && !user) {
+    await issueMagicLink({ email: v.app.email, purpose: "login", redirect: "/affiliate" }).catch(() => null);
+    return { ok: true, status: "sent", email: v.app.email };
+  }
   return { ok: true, status: r.status, email: v.app.email };
 }

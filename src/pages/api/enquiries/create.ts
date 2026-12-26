@@ -27,7 +27,7 @@ export const POST: APIRoute = async (ctx) => {
   if (b.consent !== "on" && b.consent !== true) return done(false, "Please confirm you have read how your details are used.");
   if (!(await verifyTurnstile(b["cf-turnstile-response"], ctx.request))) return done(false, "We could not verify you are human. Please try again.", 403);
   if (!(await limitByIp(ctx.request, "enquiry", 5, 3600))) return done(false, "You have sent several enquiries recently. Please try again later.", 429);
-  const r = await createEnquiry(input, await ipHash(ctx.request));
+  const r = await createEnquiry(input, await ipHash(ctx.request), ctx.locals.user?.id ?? null);
   if (!r.ok) return done(false, r.error, r.status ?? 400);
   return done(true, success);
 };

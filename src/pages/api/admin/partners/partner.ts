@@ -167,7 +167,7 @@ export const POST: APIRoute = async (ctx) => {
           return backTo(ctx, b, "Branding approval withdrawn. Co-branded pages now show the Academy identity with the partner name in text.", "ok");
         }
         const logo = str(b.logo, "Logo", 200);
-        if (logo && !/^(\/[A-Za-z0-9/_.-]+|[A-Za-z0-9/_.-]{8,120})$/.test(logo)) throw new Invalid("Logo must be a same-site path (e.g. /partner-assets/x.svg) or an uploaded media key.");
+        if (logo && (!/^\/[A-Za-z0-9/_.-]+$/.test(logo) || logo.startsWith("//") || logo.includes(".."))) throw new Invalid("Logo must be a same-site path, for example /partner-assets/x.svg.");
         const accent = str(b.accent, "Accent colour", 7);
         if (accent && !HEX.test(accent)) throw new Invalid("Accent colour must be a hex value such as #2A4A3D.");
         const branding = { logo: logo || null, accent: accent || null };

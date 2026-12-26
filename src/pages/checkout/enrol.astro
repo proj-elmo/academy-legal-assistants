@@ -51,11 +51,14 @@ if (Astro.request.method === "POST" && !st.enrolled) {
         return Astro.redirect(await createEnrolmentCheckout(u, { product, plan, discountCode: code || null, visitor: Astro.locals.visitor }), 303);
       } catch (e) {
         console.error("checkout failed", e);
-        error = "We could not start the payment. Please try again in a moment.";
+        const msg = e instanceof Error ? e.message : "";
+        error = /already enrolled|fully used/.test(msg) ? msg : "We could not start the payment. Please try again in a moment.";
       }
     }
   }
 }
+// Codes in the address (GET) count towards the same per-learner limit as typed ones.
+if (Astro.request.method !== "POST" && code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
 const discount = code ? await validateDiscount(code, product) : null;
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : "That discount code is not valid.") : "";

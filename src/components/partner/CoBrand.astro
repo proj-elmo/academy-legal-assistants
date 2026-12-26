@@ -8,11 +8,10 @@ import Emblem from "~/components/Emblem.astro";
 interface Props { orgName: string; logo?: string | null; size?: "sm" | "md" }
 const { orgName, logo, size = "md" } = Astro.props;
 
-/** Same-site paths are used as given; R2 keys are served from the partner media route. */
+/** Only same-site paths are used (there is no partner media upload route). */
 function logoSrc(v: string | null | undefined): string | null {
   if (!v) return null;
   if (v.startsWith("/") && !v.startsWith("//") && !/[\s"'<>]/.test(v)) return v;
-  if (/^[\w./-]{3,160}$/.test(v) && !v.includes("..")) return `/media/partner/${v.split("/").map(encodeURIComponent).join("/")}`;
   return null;
 }
 const src = logoSrc(logo);

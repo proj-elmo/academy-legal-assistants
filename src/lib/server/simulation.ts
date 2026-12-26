@@ -80,6 +80,27 @@ function withDates(items: any[] | undefined, base: string) {
   });
 }
 
+/** Shown in place of a rubric that would give the answer away during the attempt. */
+export const RUBRIC_WITHHELD = "Marked against the model answer for this task. The full marking rubric is shown in your debrief after you submit.";
+
+/**
+ * A rubric is shown while the learner works only if it does not name any of the task's option,
+ * item, segment or entry ids (for example "Full marks for o2 only"). Otherwise it would reveal
+ * the answer; the full rubric is still shown in the debrief.
+ */
+export function safeRubric(t: any): string {
+  const rubric = String(t?.rubric ?? "");
+  if (!rubric) return rubric;
+  const ids = new Set<string>();
+  for (const key of ["options", "items", "segments", "entries", "fields"]) for (const x of t?.[key] ?? []) if (x && typeof x.id === "string" && x.id) ids.add(x.id);
+  for (const f of t?.fields ?? []) for (const o of f?.options ?? []) if (typeof o === "string" && o.length > 2) ids.add(o);
+  for (const id of ids) {
+    const esc = id.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(^|[^A-Za-z0-9_-])${esc}($|[^A-Za-z0-9_-])`).test(rubric)) return RUBRIC_WITHHELD;
+  }
+  return rubric;
+}
+
 /** Client-safe view: workspace with real dates and people resolved; tasks without answers. */
 export function clientView(sim: Simulation, seed: number, startedAt: number) {
   const m = materialise(sim, seed, startedAt);
@@ -89,7 +110,7 @@ export function clientView(sim: Simulation, seed: number, startedAt: number) {
   const ws = m.workspace;
   const matters = (ws.matters ?? []).map((id) => firm?.matters.find((x) => x.id === id)).filter(Boolean);
   const tasks = m.tasks.map((t) => {
-    const base_ = { id: t.id, kind: t.kind, title: t.title, instructions: t.instructions, weight: t.weight, rubric: t.rubric };
+    const base_ = { id: t.id, kind: t.kind, title: t.title, instructions: t.instructions, weight: t.weight, rubric: safeRubric(t) };
     switch (t.kind) {
       case "prioritise":
       case "sequence":
