@@ -110,3 +110,20 @@ test.describe("passwordless authentication", () => {
     expect([401, 403]).toContain(r.status());
   });
 });
+
+test("contact form stores the message, acknowledges the sender and notifies the admins", async ({ page }) => {
+  await distinctIp(page);
+  const email = uniqueEmail("contact");
+  await page.goto("/contact");
+  await page.locator('#main input[name="category"][value="press"]').check();
+  await page.getByLabel("Your name").fill("Casey Contact");
+  await page.getByLabel("Email address").fill(email);
+  await page.getByLabel("Message").fill("I write for a legal careers newsletter and would like to cover the launch.");
+  await page.locator('#main form[data-contact] button[type="submit"]').click();
+  await expect(page.getByTestId("contact-sent")).toBeVisible();
+  await page.goto("/dev/outbox");
+  const outbox = page.locator("body");
+  await expect(outbox).toContainText(`We have received your message`);
+  await expect(outbox).toContainText(email);
+  await expect(outbox).toContainText("New press message from Casey Contact");
+});

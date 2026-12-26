@@ -2,6 +2,8 @@ import type { APIRoute } from "astro";
 import { run } from "~/lib/server/db";
 import { newId } from "~/lib/server/crypto";
 import { clean, isValidEmail, limitByIp, raiseAlert, verifyTurnstile } from "~/lib/server/security";
+import { sendEmail } from "~/lib/server/email";
+import { adminEmails, appUrl } from "~/lib/server/env";
 import { bad, flash, json, readBody, sameOrigin } from "~/lib/web/http";
 
 const CONTACT_CATEGORIES = ["general", "billing", "data-request", "complaint", "security", "accessibility", "press"] as const;
@@ -48,6 +50,15 @@ export const POST: APIRoute = async (ctx) => {
     const label = category === "data-request" ? "Data protection request" : category === "security" ? "Security report" : "Complaint";
     // Message includes the id so each request raises its own alert (alerts are de-duplicated by message).
     await raiseAlert(`support.${category}`, sev, `${label} received (${id})`, { id, category });
+  }
+
+  // Acknowledge the sender and tell the team. A failed email must not lose the stored request.
+  const label = { general: "general", billing: "billing", "data-request": "data protection", complaint: "complaint", security: "security", accessibility: "accessibility", press: "press" }[category];
+  try {
+    await sendEmail("support-received", email, { ref: id, category: label }, ctx.locals.user?.id ?? null);
+    for (const to of adminEmails()) await sendEmail("support-admin", to, { ref: id, category: label, name, email, excerpt: message.slice(0, 600), url: appUrl("/admin/support") });
+  } catch (e) {
+    console.error("contact email failed", id, e instanceof Error ? e.message : e);
   }
 
   if (wantsJson) return json({ ok: true, id });

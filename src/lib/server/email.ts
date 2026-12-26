@@ -23,7 +23,7 @@ export type TemplateId =
   // Affiliate programme and institutional partnerships (transactional account messages unless noted)
   | "affiliate-verify" | "affiliate-pending" | "affiliate-approved" | "partner-activated" | "partner-suspended" | "partner-invite"
   | "affiliate-first-referral" | "affiliate-first-enrolment" | "commission-approved" | "partner-monthly-summary" | "payout-statement"
-  | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin"
+  | "payout-paid" | "partner-resources" | "partner-terms-changed" | "partner-enquiry-ack" | "partner-enquiry-admin" | "support-admin"
   // Group enrolments: a learner invited to a seat in an organisation's licence pool
   | "group-invite"
   // ALA Briefing: double opt-in confirmation (transactional: it is the reply to a sign-up request)
@@ -273,6 +273,13 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         preheader: "Reference " + d.ref,
         heading: "We have received your message",
         paragraphs: [`We have received your ${e(d.category)} request. Your reference is <strong>${e(d.ref)}</strong>.`, d.category === "data-request" ? "We answer data protection requests within one month, as UK GDPR requires." : "We aim to reply within three working days."],
+      });
+    case "support-admin":
+      return L(`New ${d.category} message from ${d.name} (${d.ref})`, {
+        preheader: String(d.excerpt ?? "").slice(0, 90),
+        heading: "New contact form message",
+        paragraphs: [`<strong>${e(d.name)}</strong> (${e(d.email)}) sent a ${e(d.category)} message, reference ${e(d.ref)}.`, `<blockquote style="margin:0;padding:0 0 0 12px;border-left:3px solid #9A7A2E">${e(d.excerpt)}</blockquote>`, "Reply from your own inbox, then mark the request resolved in Support."],
+        cta: { label: "Open Support in the admin dashboard", url: String(d.url) },
       });
     case "instalment-receipt":
       return L(d.final ? "Your final instalment has been received" : `Instalment ${d.n} of ${d.of} received`, {
@@ -628,6 +635,6 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "instalment-receipt", "instalment-failed", "included-ending", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery",
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
-  "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "group-invite",
+  "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "support-admin", "group-invite",
   "newsletter-confirm", "newsletter-campaign",
 ];
