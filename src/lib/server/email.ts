@@ -154,7 +154,6 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [
           `${e(d.name)}, you have passed every certification requirement, including the final examination. The Academy has awarded you the designation ALA Certified Legal Assistant.`,
           `Your credential ID is <strong>${e(d.credential)}</strong>. Your certificate, digital badge and public verification page are ready, and your directory profile now shows ALA Certified status. Employers and clients can confirm your certification by entering the credential ID on the verification page.`,
-          "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor or paralegal status.",
         ],
         cta: { label: "View your certificate", url: appUrl("/certificate/mine") },
       });
@@ -522,7 +521,7 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
           `The link is personal to this email address and expires on ${e(d.expires)}.`,
         ],
         cta: { label: "Claim your place", url: String(d.url) },
-        footnote: "ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor status. If you were not expecting this email, you can ignore it.",
+        footnote: "If you were not expecting this email, you can ignore it.",
       });
     case "checkout-recovery":
       return L("Your enrolment was not completed", {
