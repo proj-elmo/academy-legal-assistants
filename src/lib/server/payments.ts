@@ -59,6 +59,57 @@ async function stripe<T = any>(method: "GET" | "POST" | "DELETE", path: string, 
   return j as T;
 }
 
+// ---------------------------------------------------------------- Stripe test clocks (test mode only)
+/**
+ * Pre-launch testing of later instalments and renewals. Puts a learner's Stripe customer on a test
+ * clock so time can be moved forward. Refused in production and with anything but a test key.
+ */
+export async function stripeTestClock(action: string, userId: string, days = 0): Promise<Record<string, unknown>> {
+  const key = getEnv().STRIPE_SECRET_KEY ?? "";
+  if (isProduction() || !key.startsWith("sk_test_") || paymentsMode() !== "stripe") throw new Error("Test clocks are available only with a Stripe test key outside production.");
+  const user = await first<{ id: string; email: string; name: string; stripe_customer_id: string | null }>("SELECT id, email, name, stripe_customer_id FROM users WHERE id = ?", userId);
+  if (!user) throw new Error("No such user.");
+  const customer = async () => {
+    if (!user.stripe_customer_id) throw new Error("This user has no Stripe customer yet. Run 'attach' first.");
+    return stripe("GET", `/customers/${user.stripe_customer_id}`);
+  };
+  if (action === "attach") {
+    if (user.stripe_customer_id) {
+      const c = await customer();
+      if (c.test_clock) return { clock: idOf(c.test_clock), customer: c.id, already: true };
+      throw new Error("This user already has a Stripe customer without a test clock. Use a new test account.");
+    }
+    const clock = await stripe("POST", "/test_helpers/test_clocks", { frozen_time: Math.floor(Date.now() / 1000), name: `ALA test ${user.email}`.slice(0, 300) });
+    const c = await stripe("POST", "/customers", { email: user.email, name: user.name, test_clock: clock.id, "metadata[user_id]": user.id });
+    await run("UPDATE users SET stripe_customer_id = ? WHERE id = ?", c.id, user.id);
+    return { clock: clock.id, customer: c.id, frozen_time: clock.frozen_time };
+  }
+  const c = await customer();
+  const clockId = idOf(c.test_clock);
+  if (!clockId) throw new Error("This user's Stripe customer is not on a test clock.");
+  if (action === "fail-card") {
+    // pm_card_chargeCustomerFail attaches successfully, then every charge on it is declined.
+    const pm = await stripe("POST", "/payment_methods/pm_card_chargeCustomerFail/attach", { customer: c.id });
+    await stripe("POST", `/customers/${c.id}`, { "invoice_settings[default_payment_method]": pm.id });
+    const subs = await stripe("GET", "/subscriptions", { customer: c.id, status: "all", limit: 10 });
+    for (const sub of subs.data ?? []) if (!["canceled", "incomplete_expired"].includes(sub.status)) await stripe("POST", `/subscriptions/${sub.id}`, { default_payment_method: pm.id });
+    return { payment_method: pm.id, subscriptions: (subs.data ?? []).length };
+  }
+  if (action === "advance") {
+    const clock = await stripe("GET", `/test_helpers/test_clocks/${clockId}`);
+    if (clock.status !== "ready") throw new Error(`The test clock is ${clock.status}; wait until it is ready.`);
+    const to = clock.frozen_time + Math.max(1, Math.min(days, 62)) * 86400;
+    const r = await stripe("POST", `/test_helpers/test_clocks/${clockId}/advance`, { frozen_time: to });
+    return { clock: clockId, status: r.status, frozen_time: to };
+  }
+  if (action === "status") {
+    const clock = await stripe("GET", `/test_helpers/test_clocks/${clockId}`);
+    const subs = await stripe("GET", "/subscriptions", { customer: c.id, status: "all", limit: 10 });
+    return { clock: clockId, status: clock.status, frozen_time: clock.frozen_time, subscriptions: (subs.data ?? []).map((x: any) => ({ id: x.id, status: x.status, cancel_at: x.cancel_at, ended_at: x.ended_at })) };
+  }
+  throw new Error("Unknown action.");
+}
+
 // ---------------------------------------------------------------- discount codes
 
 export async function validateDiscount(code: string | null | undefined, product = "certification") {
