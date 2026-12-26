@@ -25,6 +25,9 @@ const certified = p && p.tier !== "free" && p.credentialId;
 const person = certified
   ? {
       "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: `${site}/directory/${p.slug}`,
+      mainEntity: {
       "@type": "Person",
       name: p.name,
       url: `${site}/directory/${p.slug}`,
@@ -40,6 +43,7 @@ const person = certified
         identifier: p.credentialId,
         url: verifyUrl(p.credentialId!),
         recognizedBy: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
+      },
       },
     }
   : undefined;

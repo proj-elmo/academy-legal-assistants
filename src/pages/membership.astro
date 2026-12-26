@@ -17,6 +17,19 @@ const saving = s.pricing.monthlyPence * 12 - s.pricing.annualPence;
 const user = Astro.locals.user;
 ---
 <Base
+  jsonld={{
+    "@context": "https://schema.org",
+    "@type": "Product",
+    name: "ALA Active membership",
+    description: `Membership for ALA Certified Legal Assistants, with access to Academy CPD units. Holding Active ALA Certified status needs membership and ${c.unitsRequired} CPD units passed each certification year.`,
+    brand: { "@type": "Brand", name: "Academy of Legal Assistants" },
+    offers: [
+      { "@type": "Offer", name: "Monthly", price: (s.pricing.monthlyPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), availability: "https://schema.org/InStock", url: (Astro.site?.toString().replace(/\/$/, "") ?? "") + "/membership",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: (s.pricing.monthlyPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), billingDuration: "P1M", unitCode: "MON" } },
+      { "@type": "Offer", name: "Annual", price: (s.pricing.annualPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), availability: "https://schema.org/InStock", url: (Astro.site?.toString().replace(/\/$/, "") ?? "") + "/membership",
+        priceSpecification: { "@type": "UnitPriceSpecification", price: (s.pricing.annualPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), billingDuration: "P1Y", unitCode: "ANN" } },
+    ],
+  }}
   title="Membership and annual CPD"
   description={`Membership for ALA Certified Legal Assistants: pass ${c.unitsRequired} CPD units each certification year to hold Active ALA Certified status. ${monthly} a month or ${annual} a year.`}
 >

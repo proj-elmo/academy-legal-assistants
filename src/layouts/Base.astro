@@ -33,13 +33,25 @@ const path = Astro.url.pathname;
 const org = {
   "@context": "https://schema.org",
   "@type": "EducationalOrganization",
+  "@id": site + "/#organization",
   name: "Academy of Legal Assistants",
   url: site + "/",
   logo: site + "/brand/emblem.svg",
   areaServed: "England and Wales",
 };
-const website = path === "/" ? [{ "@context": "https://schema.org", "@type": "WebSite", name: "Academy of Legal Assistants", url: site + "/", inLanguage: "en-GB" }] : [];
-const ld = [org, ...website, ...(jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [])];
+const website = path === "/" ? [{ "@context": "https://schema.org", "@type": "WebSite", "@id": site + "/#website", name: "Academy of Legal Assistants", url: site + "/", inLanguage: "en-GB", publisher: { "@id": site + "/#organization" } }] : [];
+const pageLd = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
+// Every indexable page describes itself as a web page of the right kind, unless the page already supplies
+// its own page-level node (FAQ, collection, article, profile and so on).
+const PAGE_TYPES = ["WebPage", "AboutPage", "ContactPage", "FAQPage", "CollectionPage", "ProfilePage", "ItemPage", "Article", "BlogPosting", "NewsArticle"];
+const hasPageNode = pageLd.some((n: any) => [].concat(n?.["@type"] ?? []).some((t: string) => PAGE_TYPES.includes(t)));
+const pageType = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage";
+const webPage = hasPageNode ? [] : [{
+  "@context": "https://schema.org", "@type": pageType, "@id": canon + "#webpage", url: canon, name: fullTitle, description, inLanguage: "en-GB",
+  isPartOf: { "@type": "WebSite", "@id": site + "/#website", name: "Academy of Legal Assistants", url: site + "/" },
+  publisher: { "@id": site + "/#organization" },
+}];
+const ld = [org, ...website, ...webPage, ...pageLd];
 ---
 <!doctype html>
 <html lang="en-GB">
