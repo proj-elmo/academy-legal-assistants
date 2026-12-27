@@ -28,8 +28,9 @@ export async function partnerJobs(now = Date.now()) {
     }
   }
 
-  // Monthly summary on the 1st, for the month just ended, to active partners with activity.
-  if (d.getUTCDate() === 1) {
+  // Monthly summary for the month just ended, to active partners with activity. Runs on the 1st to the 3rd
+  // so a failed run catches up; the per-partner key stops anyone receiving it twice.
+  if (d.getUTCDate() <= 3) {
     const start = Date.UTC(d.getUTCFullYear(), d.getUTCMonth() - 1, 1), end = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1);
     const label = monthLabel(new Date(start));
     const partners = await all<{ id: string; name: string; kind: string; contact_email: string }>("SELECT id, name, kind, contact_email FROM partners WHERE status = 'active'");

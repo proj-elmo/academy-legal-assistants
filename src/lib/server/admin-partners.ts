@@ -348,7 +348,7 @@ export function describeDetail(json: string | null): [string, string][] {
   try {
     const v = JSON.parse(json);
     if (v === null || typeof v !== "object") return [["detail", String(v).slice(0, 200)]];
-    return Object.entries(v).map(([k, x]) => [k, (/At$/.test(k) && typeof x === "number" && x > 1e12 ? new Date(x).toISOString().slice(0, 16).replace("T", " ") + " UTC" : typeof x === "object" ? JSON.stringify(x) : String(x)).slice(0, 240)]);
+    return Object.entries(v).filter(([, x]) => x !== null && x !== undefined && x !== "").map(([k, x]) => [k, (/At$/.test(k) && typeof x === "number" && x > 1e12 ? new Date(x).toISOString().slice(0, 16).replace("T", " ") + " UTC" : typeof x === "object" ? JSON.stringify(x) : String(x)).slice(0, 240)]);
   } catch { return [["detail", json.slice(0, 200)]]; }
 }
 

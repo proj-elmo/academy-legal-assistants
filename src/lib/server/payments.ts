@@ -988,7 +988,7 @@ export async function handleStripeEvent(event: any): Promise<"processed" | "igno
 export async function reconcileSubscriptions() {
   if (paymentsMode() === "mock" || !getEnv().STRIPE_SECRET_KEY) return 0;
   const rows = await all<{ provider_sub_id: string }>(
-    "SELECT provider_sub_id FROM subscriptions WHERE provider_sub_id LIKE 'sub_%' AND provider_sub_id NOT LIKE 'sub_mock_%' AND status IN ('active','trialing','past_due') AND (current_period_end IS NULL OR current_period_end < ?) LIMIT 50",
+    "SELECT provider_sub_id FROM subscriptions WHERE provider_sub_id LIKE 'sub_%' AND provider_sub_id NOT LIKE 'sub_mock_%' AND status IN ('active','trialing','past_due') AND (current_period_end IS NULL OR current_period_end < ?) ORDER BY updated_at LIMIT 50",
     Date.now() + 86_400_000,
   );
   for (const r of rows) {

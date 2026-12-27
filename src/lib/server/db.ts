@@ -5,11 +5,12 @@ import m0003 from "../../../migrations/0003_funnel_indexes.sql?raw";
 import m0004 from "../../../migrations/0004_partners.sql?raw";
 import m0005 from "../../../migrations/0005_insights.sql?raw";
 import m0006 from "../../../migrations/0006_integrity.sql?raw";
+import m0007 from "../../../migrations/0007_newsletter_retry.sql?raw";
 
 // Migrations are embedded in the bundle and applied once per isolate on first use.
 // Each statement is idempotent (IF NOT EXISTS). The applied set is recorded in
 // `app_migrations` so later, non-idempotent migrations run exactly once.
-const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002], ["0003_funnel_indexes", m0003], ["0004_partners", m0004], ["0005_insights", m0005], ["0006_integrity", m0006]];
+const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002], ["0003_funnel_indexes", m0003], ["0004_partners", m0004], ["0005_insights", m0005], ["0006_integrity", m0006], ["0007_newsletter_retry", m0007]];
 
 let ready: Promise<void> | null = null;
 
@@ -42,12 +43,31 @@ export async function db(): Promise<D1Database> {
   return d;
 }
 
+/**
+ * D1 refuses LIKE patterns longer than 50 bytes ("pattern too complex"), so a long search term
+ * would turn into a 500. In read queries that use LIKE, a %-wrapped pattern is shortened to fit:
+ * the search then matches on its first characters, which is the most a 50-byte pattern can do.
+ */
+const LIKE_MAX_BYTES = 50;
+const enc = new TextEncoder();
+export function fitLikeParams(sql: string, params: unknown[]): unknown[] {
+  if (!/\bLIKE\b/i.test(sql) || !/^\s*(SELECT|WITH)\b/i.test(sql)) return params;
+  return params.map((v) => {
+    if (typeof v !== "string" || enc.encode(v).length <= LIKE_MAX_BYTES || !(v.startsWith("%") || v.endsWith("%"))) return v;
+    const lead = v.startsWith("%") ? "%" : "";
+    const tail = v.endsWith("%") ? "%" : "";
+    let core = v.slice(lead.length, v.length - tail.length);
+    while (core && enc.encode(lead + core + tail).length > LIKE_MAX_BYTES) core = core.slice(0, -1);
+    return lead + core + tail;
+  });
+}
+
 export async function first<T = Record<string, unknown>>(sql: string, ...params: unknown[]): Promise<T | null> {
-  return (await (await db()).prepare(sql).bind(...params).first<T>()) ?? null;
+  return (await (await db()).prepare(sql).bind(...fitLikeParams(sql, params)).first<T>()) ?? null;
 }
 
 export async function all<T = Record<string, unknown>>(sql: string, ...params: unknown[]): Promise<T[]> {
-  return (await (await db()).prepare(sql).bind(...params).all<T>()).results;
+  return (await (await db()).prepare(sql).bind(...fitLikeParams(sql, params)).all<T>()).results;
 }
 
 export async function run(sql: string, ...params: unknown[]): Promise<D1Result> {

@@ -78,12 +78,16 @@ export async function campaignEmailData(c: CampaignRow, token: string | null) {
 }
 
 /** Recipients still to receive a campaign (active, matching topics, not yet sent). */
+/** A failed send is retried an hour later, up to this many attempts in all. */
+const SEND_ATTEMPTS = 3;
+
 async function pendingRecipients(c: CampaignRow, limit: number): Promise<SubscriberRow[]> {
   const topics = parse<string[]>(c.topics_json, []);
   const rows = await all<SubscriberRow>(
     `SELECT s.* FROM newsletter_subscribers s WHERE s.status = 'active'
-       AND NOT EXISTS (SELECT 1 FROM newsletter_sends x WHERE x.campaign_id = ? AND x.subscriber_id = s.id)
-     ORDER BY s.confirmed_at, s.created_at`, c.id);
+       AND NOT EXISTS (SELECT 1 FROM newsletter_sends x WHERE x.campaign_id = ? AND x.subscriber_id = s.id
+         AND (x.status = 'sent' OR x.attempts >= ? OR x.sent_at > ?))
+     ORDER BY s.confirmed_at, s.created_at`, c.id, SEND_ATTEMPTS, Date.now() - 3_600_000);
   return rows.filter((r) => matchesTopics(r.prefs_json, topics)).slice(0, limit);
 }
 
@@ -125,13 +129,19 @@ export async function newsletterJobs(now = Date.now()) {
       const r = await sendEmail("newsletter-campaign", sub.email, data, null, { unsubscribeUrl: data.unsubscribe });
       if (r.status === "suppressed") { capped = true; break; } // global cap reached: retry next run, record nothing
       const ok = r.status === "sent" || r.status === "logged";
-      await run("INSERT OR IGNORE INTO newsletter_sends (campaign_id, subscriber_id, status, sent_at) VALUES (?, ?, ?, ?)", c.id, sub.id, ok ? "sent" : "failed", Date.now());
+      await run(
+        `INSERT INTO newsletter_sends (campaign_id, subscriber_id, status, sent_at) VALUES (?, ?, ?, ?)
+         ON CONFLICT(campaign_id, subscriber_id) DO UPDATE SET status = excluded.status, sent_at = excluded.sent_at, attempts = newsletter_sends.attempts + 1
+         WHERE newsletter_sends.status != 'sent'`,
+        c.id, sub.id, ok ? "sent" : "failed", Date.now(),
+      );
       if (ok) { sent++; budget--; }
     }
     const done = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_sends WHERE campaign_id = ? AND status = 'sent'", c.id))?.n ?? 0;
     await run("UPDATE newsletter_campaigns SET sent_count = ?, updated_at = ? WHERE id = ?", done, Date.now(), c.id);
     if (capped) break;
-    if (!(await pendingRecipients(c, 1)).length) {
+    const retrying = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_sends x JOIN newsletter_subscribers s ON s.id = x.subscriber_id AND s.status = 'active' WHERE x.campaign_id = ? AND x.status != 'sent' AND x.attempts < ?", c.id, SEND_ATTEMPTS))?.n ?? 0;
+    if (!retrying && !(await pendingRecipients(c, 1)).length) {
       await run("UPDATE newsletter_campaigns SET status = 'sent', sent_at = ?, updated_at = ? WHERE id = ?", Date.now(), Date.now(), c.id);
       await audit(null, "newsletter.sent", c.id, { sent: done });
     }

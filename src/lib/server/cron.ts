@@ -56,12 +56,22 @@ export async function refreshTiers() {
     t - 30 * DAY_MS, t + DAY_MS, t - 3 * DAY_MS, t + DAY_MS,
   );
   let changed = 0;
+  const errors: string[] = [];
   for (const r of rows) {
-    const before = await first<{ tier: string }>("SELECT tier FROM profiles WHERE user_id = ?", r.user_id);
-    const st = await refreshProfileTier(r.user_id);
-    if (before?.tier !== st.tier) changed++;
+    try {
+      const before = await first<{ tier: string }>("SELECT tier FROM profiles WHERE user_id = ?", r.user_id);
+      const st = await refreshProfileTier(r.user_id);
+      if (before?.tier !== st.tier) changed++;
+    } catch (e) { errors.push(`${r.user_id}: ${String(e).slice(0, 120)}`); }
   }
-  return { checked: rows.length, changed };
+  await reportRowErrors("refresh-tiers", errors);
+  return { checked: rows.length, changed, errors: errors.length };
+}
+
+/** One alert per job run for rows that failed, so a single bad row never stops the rest. */
+export async function reportRowErrors(job: string, errors: string[]) {
+  if (!errors.length) return;
+  await raiseAlert(`cron-${job}`, "warning", `${job}: ${errors.length} row(s) failed and were skipped. First: ${errors[0]}`, { sample: errors.slice(0, 5) });
 }
 
 /** Gentle reminder to enrolled learners who have paused for 3–21 days (opt-out respected; max weekly). */
@@ -78,14 +88,18 @@ export async function learningReminders(limit = 150) {
     from, to, limit,
   );
   let sent = 0;
+  const errors: string[] = [];
   for (const u of rows) {
-    if (!(await once(u.id, "learning-reminder", weekStart(today)))) continue;
-    const recs = await recommendations(u.id, true).catch(() => null);
-    const next = recs?.next?.title ?? "your next lesson";
-    const r = await sendEmail("learning-reminder", u.email, { name: u.name, next }, u.id);
-    if (r.status !== "suppressed") sent++;
+    try {
+      if (!(await once(u.id, "learning-reminder", weekStart(today)))) continue;
+      const recs = await recommendations(u.id, true).catch(() => null);
+      const next = recs?.next?.title ?? "your next lesson";
+      const r = await sendEmail("learning-reminder", u.email, { name: u.name, next }, u.id);
+      if (r.status !== "suppressed") sent++;
+    } catch (e) { errors.push(`${u.id}: ${String(e).slice(0, 120)}`); }
   }
-  return { candidates: rows.length, sent };
+  await reportRowErrors("learning-reminders", errors);
+  return { candidates: rows.length, sent, errors: errors.length };
 }
 
 const BACKUP_TABLES = [
@@ -103,8 +117,13 @@ export async function backup() {
   const dump: Record<string, unknown[]> = {};
   const counts: Record<string, number> = {};
   for (const tbl of BACKUP_TABLES) {
-    const rows = await all(`SELECT * FROM ${tbl}`);
-    // assessments carry full papers; keep them but drop the bulky per-question payload of old attempts
+    // Read in pages so no single query returns a whole large table.
+    const rows: unknown[] = [];
+    for (let offset = 0; ; offset += 2000) {
+      const page = await all(`SELECT * FROM ${tbl} ORDER BY rowid LIMIT 2000 OFFSET ?`, offset);
+      rows.push(...page);
+      if (page.length < 2000) break;
+    }
     dump[tbl] = rows;
     counts[tbl] = rows.length;
   }

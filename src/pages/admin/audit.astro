@@ -53,7 +53,7 @@ const isUserId = (s: string | null) => !!s && /^u_[a-z0-9]+$/.test(s);
           <td class="clip">{a.actor_email ? <a href={`/admin/users/${a.actor_user_id}`}>{a.actor_email}</a> : <span class="muted">{a.actor_user_id ?? "system"}</span>}</td>
           <td class="mono nowrap"><a href={`?action=${encodeURIComponent(a.action)}&from=${r.from}&to=${r.to}`}>{a.action}</a></td>
           <td class="mono clip">{isUserId(a.target) ? <a href={`/admin/users/${a.target}`}>{a.target}</a> : a.target ?? "—"}</td>
-          <td class="mono small wrap-text">{a.detail_json ?? ""}</td>
+          <td class="mono small wrap-text">{a.detail_json && a.detail_json !== "null" ? a.detail_json.replace(/"[\w]+":null,?/g, "").replace(/,}/g, "}") : ""}</td>
           <td class="mono small muted">{a.ip_hash ? String(a.ip_hash).slice(0, 10) : ""}</td>
         </tr>
       ))}

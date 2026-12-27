@@ -18,14 +18,29 @@ export function sameOrigin(request: Request): boolean {
   return !site || site === "same-origin" || site === "none";
 }
 
+/** Thrown by readBody for an oversized body; API routes answer it with 413 (see middleware). */
+export class BodyTooLargeError extends Error {
+  constructor() { super("Request too large"); this.name = "BodyTooLargeError"; }
+}
+
+/**
+ * Parse a JSON or form body. Always resolves to a plain object: malformed JSON, JSON that is not an
+ * object (null, a number, an array) and unreadable form bodies all give {}, so routes reject them as
+ * missing fields (400) rather than crashing. Only an oversized body throws (BodyTooLargeError).
+ */
 export async function readBody(request: Request): Promise<Record<string, any>> {
   const ct = request.headers.get("content-type") ?? "";
+  if (Number(request.headers.get("content-length") ?? 0) > 2_000_000 && !ct.includes("multipart/form-data")) throw new BodyTooLargeError();
   if (ct.includes("application/json")) {
     const text = await request.text();
-    if (text.length > 200_000) throw new Error("too large");
-    try { return JSON.parse(text || "{}"); } catch { return {}; }
+    if (text.length > 200_000) throw new BodyTooLargeError();
+    try {
+      const v = JSON.parse(text || "{}");
+      return v && typeof v === "object" && !Array.isArray(v) ? v : {};
+    } catch { return {}; }
   }
-  const fd = await request.formData();
+  let fd: FormData;
+  try { fd = await request.formData(); } catch { return {}; }
   const out: Record<string, any> = {};
   for (const [k, v] of fd.entries()) {
     if (k in out) out[k] = ([] as unknown[]).concat(out[k], v);

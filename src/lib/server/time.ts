@@ -25,9 +25,14 @@ export function weekStart(day: string): string {
   return addDaysToDay(day, -dow);
 }
 
+/** Calendar months in UTC, clamped to the end of a shorter month (31 Jan + 1 month = 28/29 Feb), as Stripe bills. */
 export function addMonths(ts: number, months: number): number {
   const d = new Date(ts);
+  const day = d.getUTCDate();
+  d.setUTCDate(1);
   d.setUTCMonth(d.getUTCMonth() + months);
+  const last = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate();
+  d.setUTCDate(Math.min(day, last));
   return d.getTime();
 }
 

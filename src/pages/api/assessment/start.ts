@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { apiUser, bad, json, readBody } from "~/lib/web/http";
-import { examEligibility, moduleAssessmentEligibility, startAssessment } from "~/lib/server/assessment";
+import { examEligibility, moduleAssessmentEligibility, startAssessment, submitAssessment } from "~/lib/server/assessment";
 import { cpdAccess, getEnabledCpdUnit } from "~/lib/server/cpd";
 import { first } from "~/lib/server/db";
 
@@ -28,7 +28,13 @@ export const POST: APIRoute = async (ctx) => {
       }
     } else if (kind === "exam") {
       back = "/exam";
-      const open = await first<{ id: string }>("SELECT id FROM assessments WHERE user_id = ? AND kind = 'exam' AND status = 'in_progress'", u.id);
+      let open = await first<{ id: string; deadline_at: number | null }>("SELECT id, deadline_at FROM assessments WHERE user_id = ? AND kind = 'exam' AND status = 'in_progress'", u.id);
+      // Only a paper still within its time may be resumed without the eligibility checks. An expired one is
+      // marked now, and its result (waiting period, attempt count) applies to the new start.
+      if (open && open.deadline_at && open.deadline_at + 90_000 <= Date.now()) {
+        await submitAssessment(u.id, open.id, true);
+        open = null;
+      }
       if (!open) {
         const e = await examEligibility(u.id);
         if (!e.ok) return fail(e.reasons[0] ?? "You are not yet eligible for the examination.", back);

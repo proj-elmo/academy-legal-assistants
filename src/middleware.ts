@@ -112,7 +112,18 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     }
   }
 
-  const response = await next();
+  let response: Response;
+  try {
+    response = await next();
+  } catch (e) {
+    // API routes answer unexpected errors as JSON (oversized bodies as 413) instead of an HTML 500.
+    if (!path.startsWith("/api/")) throw e;
+    const tooLarge = e instanceof Error && e.name === "BodyTooLargeError";
+    if (!tooLarge) console.error("api error", path, e instanceof Error ? e.message : e);
+    response = new Response(JSON.stringify({ ok: false, error: tooLarge ? "Request too large" : "Something went wrong. Please try again." }), {
+      status: tooLarge ? 413 : 500, headers: { "content-type": "application/json; charset=utf-8" },
+    });
+  }
 
   for (const [k, v] of Object.entries(SECURITY_HEADERS)) response.headers.set(k, v);
   // HTTPS only, on every response (API, downloads and redirects as well as pages).

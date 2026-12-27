@@ -367,11 +367,14 @@ export async function cpdJobs(now = Date.now()) {
     now, window.start, required,
   );
   let renewed = 0, lapsed = 0, reinstated = 0;
+  const errors: string[] = [];
   for (const d of due) {
-    const r = await maintainCertification(d.user_id, now);
-    renewed += r.actions.filter((a) => a === "renewed").length;
-    lapsed += r.actions.filter((a) => a === "lapsed").length;
-    reinstated += r.actions.filter((a) => a === "reinstated").length;
+    try {
+      const r = await maintainCertification(d.user_id, now);
+      renewed += r.actions.filter((a) => a === "renewed").length;
+      lapsed += r.actions.filter((a) => a === "lapsed").length;
+      reinstated += r.actions.filter((a) => a === "reinstated").length;
+    } catch (e) { errors.push(`${d.user_id}: ${String(e).slice(0, 120)}`); }
   }
 
   // 3. Reminders for current periods whose requirement is not yet met.
@@ -383,7 +386,7 @@ export async function cpdJobs(now = Date.now()) {
     now, now + horizon,
   );
   let reminded = 0;
-  for (const r of upcoming) {
+  for (const r of upcoming) try {
     const n = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM (SELECT MIN(completed_at) AS f FROM cpd_completions WHERE user_id = ? GROUP BY unit_id) WHERE f >= ? AND f < ?", r.user_id, r.valid_from, r.valid_until))?.n ?? 0;
     const d = reminderDue({ now, periodEnd: r.valid_until, reminderDays: s.cpd.reminderDays, met: n >= required });
     if (d === null) continue;
@@ -394,7 +397,8 @@ export async function cpdJobs(now = Date.now()) {
       membership: st.subscriptionActive ? "" : "Your membership is not currently active: renew it as well, because Active ALA Certified status needs both.",
     }, r.user_id);
     reminded++;
-  }
+  } catch (e) { errors.push(`${r.user_id}: ${String(e).slice(0, 120)}`); }
+  await (await import("./cron")).reportRowErrors("cpd", errors);
   return { backfilled: missing.length, checked: due.length, renewed, lapsed, reinstated, reminded };
 }
 

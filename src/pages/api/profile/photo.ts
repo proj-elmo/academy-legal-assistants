@@ -9,7 +9,8 @@ export const POST: APIRoute = async (ctx) => {
   if (u instanceof Response) return u;
   const len = Number(ctx.request.headers.get("content-length") ?? 0);
   if (len > 8_000_000) { flash(ctx, "That file is too large.", "bad"); return ctx.redirect("/profile/edit#photo"); }
-  const fd = await ctx.request.formData();
+  let fd: FormData;
+  try { fd = await ctx.request.formData(); } catch { flash(ctx, "Choose an image file to upload.", "bad"); return ctx.redirect("/profile/edit#photo"); }
   if (fd.get("remove") === "1") {
     await removePhoto(u.id);
     flash(ctx, "Photo removed.");

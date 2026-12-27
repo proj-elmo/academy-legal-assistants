@@ -72,3 +72,27 @@ describe("same-origin enforcement", () => {
     expect(sameOrigin(req({ "sec-fetch-site": "same-origin" }))).toBe(true);
   });
 });
+
+import { fitLikeParams } from "~/lib/server/db";
+describe("LIKE patterns fit D1's 50-byte limit", () => {
+  it("shortens long %-wrapped search terms in read queries only", () => {
+    const long = "%" + "a".repeat(80) + "%";
+    const [out, plain] = fitLikeParams("SELECT * FROM t WHERE x LIKE ? AND y = ?", [long, "b".repeat(80)]) as string[];
+    expect(new TextEncoder().encode(out).length).toBeLessThanOrEqual(50);
+    expect(out.startsWith("%a") && out.endsWith("a%")).toBe(true);
+    expect(plain).toBe("b".repeat(80));
+    expect(fitLikeParams("UPDATE t SET x = ? WHERE y LIKE ?", [long, long])[0]).toBe(long);
+    const multi = fitLikeParams("SELECT 1 WHERE x LIKE ?", ["%" + "é".repeat(40) + "%"])[0] as string;
+    expect(new TextEncoder().encode(multi).length).toBeLessThanOrEqual(50);
+  });
+});
+
+import { addMonths } from "~/lib/server/time";
+describe("addMonths clamps to month end", () => {
+  it("31 Jan + 1 month is the end of February, not March", () => {
+    expect(new Date(addMonths(Date.UTC(2027, 0, 31, 10), 1)).toISOString()).toBe("2027-02-28T10:00:00.000Z");
+    expect(new Date(addMonths(Date.UTC(2028, 0, 31, 10), 1)).toISOString()).toBe("2028-02-29T10:00:00.000Z");
+    expect(new Date(addMonths(Date.UTC(2027, 0, 15), 2)).toISOString()).toBe("2027-03-15T00:00:00.000Z");
+    expect(new Date(addMonths(Date.UTC(2027, 11, 31), 2)).toISOString()).toBe("2028-02-29T00:00:00.000Z");
+  });
+});

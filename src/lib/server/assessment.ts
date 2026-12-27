@@ -239,6 +239,7 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
   const review: NonNullable<Report["review"]> = [];
   let correct = 0;
   const context = row.kind === "module" ? "assessment" : row.kind;
+  const marked: { q: Question; ok: boolean }[] = [];
   for (const it of paper.items) {
     const q = await questionById(it.id);
     if (!q) continue;
@@ -252,7 +253,7 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
       m.total++; if (ok) m.correct++;
       mods.set(q.module, m);
     }
-    await recordAttempt(userId, q, ok, context);
+    marked.push({ q, ok });
     // Module and CPD assessments show a full review after submission; exam and revalidation papers stay confidential.
     if (row.kind === "module" || row.kind === "cpd") review.push({ id: q.id, stem: q.stem, correct: ok, explanation: q.explanation, given: answers[q.id] ?? [], answer: q.answer, options: q.options, targets: q.targets, format: q.format });
   }
@@ -271,7 +272,9 @@ export async function submitAssessment(userId: string, id: string, timedOut = fa
     "UPDATE assessments SET status = 'submitted', submitted_at = ?, score = ?, passed = ?, report_json = ? WHERE id = ? AND status = 'in_progress'",
     Date.now(), score, passed ? 1 : 0, JSON.stringify(report), id,
   );
-  if (!upd.meta.changes) return report; // concurrent submit
+  if (!upd.meta.changes) return report; // concurrent submit: the other request records the answers
+  // Answers feed practice history and spaced repetition only once the attempt has been claimed.
+  for (const m of marked) await recordAttempt(userId, m.q, m.ok, context);
   const u = await first<{ email: string; name: string }>("SELECT email, name FROM users WHERE id = ?", userId);
   if (row.kind === "module" && passed) await awardXp(userId, "module-assessment", row.ref ?? id, XP.moduleAssessment + (score === 1 ? 50 : 0));
   if (row.kind === "exam") {
