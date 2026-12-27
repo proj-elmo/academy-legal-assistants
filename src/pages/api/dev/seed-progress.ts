@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { all, batch, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { hashSeed, newId, prng } from "~/lib/server/crypto";
 import { addDaysToDay, londonDay } from "~/lib/server/time";
 import { MODULES, flashcardsFor, moduleQuestions } from "~/lib/content";
@@ -13,7 +13,7 @@ import { londonDayStart } from "~/lib/server/engagement";
  * logic); `?reset=1` clears learning progress first; `?modules=3` sets how many modules are complete.
  */
 const handler: APIRoute = async ({ locals, url }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const u = locals.user;
   if (!u) return new Response(JSON.stringify({ ok: false, error: "Sign in first" }), { status: 401, headers: { "content-type": "application/json" } });
   const uid = u.id;

@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { first, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { crockford, newId } from "~/lib/server/crypto";
 import { fulfilEnrolment, grantIncludedMembership, parseProduct } from "~/lib/server/payments";
 import { refreshProfileTier } from "~/lib/server/directory";
@@ -15,7 +15,7 @@ import { maintainCertification, startFirstPeriod } from "~/lib/server/cpd";
  * 400 → the first period has ended). ?membership=1 adds an active test membership.
  */
 const handler: APIRoute = async ({ url, locals }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const email = (url.searchParams.get("email") ?? locals.user?.email ?? "").toLowerCase();
   const user = await first<{ id: string; name: string }>("SELECT id, name FROM users WHERE email = ?", email);
   if (!user) return new Response(JSON.stringify({ ok: false, error: "user not found" }), { status: 404, headers: { "content-type": "application/json" } });

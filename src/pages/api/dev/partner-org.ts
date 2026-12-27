@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { first, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { newId } from "~/lib/server/crypto";
 import { uniqueCode, uniqueSlug } from "~/lib/server/partners";
 import { DEFAULT_PAGE, savePage } from "~/lib/server/partner-pages";
@@ -16,7 +16,7 @@ import { createPool } from "~/lib/server/groups";
  *        → the newest sign-in URL sent to that address with that template.
  */
 const handler: APIRoute = async ({ locals, url }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const action = url.searchParams.get("action") ?? "create";
 

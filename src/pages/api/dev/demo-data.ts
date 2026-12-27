@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { apiAdmin, json } from "~/lib/web/http";
 import { batch, first, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { crockford, newId } from "~/lib/server/crypto";
 import { fulfilEnrolment, recordSubscriptionPayment, upsertSubscription } from "~/lib/server/payments";
 import { buildSearchText, ensureProfile, refreshProfileTier } from "~/lib/server/directory";
@@ -35,7 +35,7 @@ const ENQUIRIES = [
 ];
 
 export const POST: APIRoute = async (ctx) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const admin = apiAdmin(ctx);
   if (admin instanceof Response) return admin;
   const s = await getSettings();

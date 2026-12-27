@@ -1,5 +1,5 @@
 import { first, run } from "./db";
-import { appUrl, getEnv } from "./env";
+import { appUrl, getEnv, sendsRealEmail, type AppEnv } from "./env";
 import { newId } from "./crypto";
 import { escapeHtml, raiseAlert } from "./security";
 import { getSettings } from "./settings";
@@ -584,44 +584,70 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
     day,
   );
   let status = "logged";
+  let provider = envv.EMAIL_PROVIDER || "log";
   let providerId: string | null = null;
   let error: string | null = null;
   if ((counter?.value ?? 0) > settings.limits.emailsPerDay && t !== "magic-link") {
     status = "suppressed";
     error = "daily email cap reached";
     await raiseAlert("email-cap", "critical", `Daily email cap of ${settings.limits.emailsPerDay} reached; non-essential email suppressed.`);
-  } else if (envv.EMAIL_PROVIDER === "resend" && envv.RESEND_API_KEY) {
-    try {
-      const res = await fetch("https://api.resend.com/emails", {
-        method: "POST",
-        headers: { Authorization: `Bearer ${envv.RESEND_API_KEY}`, "Content-Type": "application/json" },
-        body: JSON.stringify({
-          from: envv.EMAIL_FROM, to: [to], subject: r.subject, html: r.html, text: r.text,
-          // RFC 8058 one-click unsubscribe for marketing/reminder mail.
-          ...(unsubscribeUrl ? { headers: { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } } : {}),
-        }),
-      });
-      const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
-      if (res.ok) {
-        status = "sent";
-        providerId = j.id ?? null;
-      } else {
-        status = "failed";
-        error = j.message ?? `HTTP ${res.status}`;
-      }
-    } catch (ex) {
-      status = "failed";
-      error = String(ex);
+  } else if (sendsRealEmail()) {
+    // One-click unsubscribe (RFC 8058) for marketing, reminder and newsletter mail.
+    const listHeaders = unsubscribeUrl ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
+    const attempt = envv.EMAIL_PROVIDER === "cloudflare" && envv.EMAIL
+      ? await sendViaCloudflare(envv, to, r, listHeaders)
+      : { ok: false, error: envv.EMAIL_PROVIDER === "cloudflare" ? "EMAIL binding missing" : "", id: null as string | null };
+    let used = "cloudflare";
+    let res = attempt;
+    // Resend is a dormant fallback: used when it is the configured provider, or when Cloudflare fails and a key is set.
+    if (!attempt.ok && envv.RESEND_API_KEY) {
+      used = "resend";
+      res = await sendViaResend(envv, to, r, listHeaders);
+      if (res.ok && envv.EMAIL_PROVIDER === "cloudflare") await raiseAlert("email-fallback", "warning", `Cloudflare Email Service failed (${attempt.error}); sent through Resend instead.`);
     }
+    if (res.ok) { status = "sent"; providerId = res.id; provider = used; }
+    else { status = "failed"; error = res.error || attempt.error || "no email provider available"; }
     if (status === "failed") await raiseAlert("email-failure", "warning", `Email delivery failed (${t}).`, { error });
   }
   await run(
     "INSERT INTO email_outbox (id, user_id, to_email, template, subject, html, text, status, provider, provider_id, error, created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
     newId("em_"), userId ?? null, to, t, r.subject,
-    envv.EMAIL_PROVIDER === "resend" ? redactForOutbox(r.html) : r.html, envv.EMAIL_PROVIDER === "resend" ? redactForOutbox(r.text) : r.text,
-    status, envv.EMAIL_PROVIDER || "log", providerId, error, Date.now(),
+    sendsRealEmail() ? redactForOutbox(r.html) : r.html, sendsRealEmail() ? redactForOutbox(r.text) : r.text,
+    status, provider, providerId, error, Date.now(),
   );
   return { status };
+}
+
+type SendResult = { ok: boolean; id: string | null; error: string };
+
+/** "Name <address>" → { name, email }, as the Cloudflare binding accepts either form. */
+export function parseFrom(from: string): string | { name: string; email: string } {
+  const m = from.match(/^\s*(.+?)\s*<([^>]+)>\s*$/);
+  return m ? { name: m[1].replace(/^"|"$/g, ""), email: m[2] } : from;
+}
+
+export async function sendViaCloudflare(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>): Promise<SendResult> {
+  try {
+    const out = await envv.EMAIL!.send({ from: parseFrom(envv.EMAIL_FROM), to, subject: r.subject, html: r.html, text: r.text, ...(headers ? { headers } : {}) });
+    return { ok: true, id: out?.messageId ?? null, error: "" };
+  } catch (ex) {
+    const e = ex as { code?: string; message?: string };
+    return { ok: false, id: null, error: [e?.code, e?.message ?? String(ex)].filter(Boolean).join(": ").slice(0, 300) };
+  }
+}
+
+async function sendViaResend(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>): Promise<SendResult> {
+  try {
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${envv.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: envv.EMAIL_FROM, to: [to], subject: r.subject, html: r.html, text: r.text, ...(headers ? { headers } : {}) }),
+    });
+    const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
+    return res.ok ? { ok: true, id: j.id ?? null, error: "" } : { ok: false, id: null, error: j.message ?? `HTTP ${res.status}` };
+  } catch (ex) {
+    return { ok: false, id: null, error: String(ex).slice(0, 300) };
+  }
 }
 
 export function previewEmail(t: TemplateId, data: Data): Rendered {

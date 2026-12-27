@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { first } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { simulateNextInstalment } from "~/lib/server/payments";
 
 /**
@@ -9,7 +9,7 @@ import { simulateNextInstalment } from "~/lib/server/payments";
  * (defaults to the signed-in user). GET or POST.
  */
 const handler: APIRoute = async ({ url, locals }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const res = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const email = (url.searchParams.get("email") ?? locals.user?.email ?? "").toLowerCase();
   const user = email ? await first<{ id: string }>("SELECT id FROM users WHERE email = ?", email) : null;

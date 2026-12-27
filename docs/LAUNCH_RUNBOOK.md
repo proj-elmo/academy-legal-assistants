@@ -37,7 +37,10 @@ From `TASKS.md`, "Needs founder input before launch":
 
 1. **Cloudflare Workers Paid** on the account that holds the preview (Workers & Pages → Plans).
 2. **The domain** on Cloudflare DNS. `cloudflare.config.ts` assumes `academyoflegalassistants.com`. If the domain is different, change `APP_URL` there and `site` in `astro.config.mjs`.
-3. **Resend.** Add and verify a sending domain, which publishes SPF, DKIM and DMARC records in Cloudflare DNS. Then create an API key. `EMAIL_FROM` is `hello@academyoflegalassistants.com`.
+3. **Email: Cloudflare Email Service** (decided on 27 December 2026). In the Cloudflare dashboard, go to Compute → Email Service → Email Sending → **Onboard Domain**, choose `academyoflegalassistants.com` and select **Done**. Cloudflare adds the MX, SPF and DKIM records on `cf-bounce` and a DMARC record (`p=reject`) if none exists. The Worker sends through the `EMAIL` binding from `hello@academyoflegalassistants.com`, so no API key is needed.
+   - New accounts start on a low daily sending limit, which Cloudflare raises over time. Ask for a higher one before launch under Manage account → Settings → Limits → Request increase.
+   - Sending is still labelled beta. Resend remains a dormant fallback: add a `RESEND_API_KEY` secret, after verifying the domain in Resend, and failed Cloudflare sends retry through Resend, raising an `email-fallback` alert.
+   - Replies to `hello@` need Email Routing (your domain → Email → Email Routing) to forward them to a real inbox.
 4. **Stripe live mode.** Activate the account: business details, bank account and identity check.
    - Settings → Business → Public details: the public business name, "Academy of Legal Assistants".
    - Settings → Branding: logo, with colour #14261F.
@@ -52,7 +55,7 @@ Set these on the production Worker `academy-legal-assistants` as type **Secret**
 
 | Secret | Value |
 |---|---|
-| `RESEND_API_KEY` | from Resend |
+| `RESEND_API_KEY` | optional: only as a fallback if Cloudflare Email Service fails |
 | `STRIPE_SECRET_KEY` | `sk_test_…` first; the `sk_live_…` key only at step 8 |
 | `STRIPE_WEBHOOK_SECRET` | from the production webhook endpoint (step 5) |
 | `ANALYTICS_SALT` | a random string of 32 or more characters |

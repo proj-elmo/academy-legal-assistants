@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { all, first, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { applyRefund } from "~/lib/server/payments";
 import { affiliateFor } from "~/lib/server/partners";
 
@@ -12,7 +12,7 @@ import { affiliateFor } from "~/lib/server/partners";
  *   ?action=state            the signed-in affiliate's ledger and payouts
  */
 const handler: APIRoute = async ({ locals, url }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const u = locals.user;
   if (!u) return out({ ok: false, error: "Sign in first" }, 401);

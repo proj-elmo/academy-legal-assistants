@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { batch, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { newId } from "~/lib/server/crypto";
 import { getSettings } from "~/lib/server/settings";
 import { uniqueCode, raiseFlag } from "~/lib/server/partners";
@@ -17,7 +17,7 @@ import { commissionFor, DAY_MS } from "~/lib/engine/commission";
  */
 const handler: APIRoute = async ({ locals }) => {
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const u = locals.user;
   if (!u || u.role !== "admin") return out({ ok: false, error: "Sign in as an administrator first" }, 401);
   const s = await getSettings();

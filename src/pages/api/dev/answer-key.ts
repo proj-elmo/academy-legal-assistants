@@ -1,5 +1,5 @@
 import type { APIRoute } from "astro";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { getAssessment } from "~/lib/server/assessment";
 import { questionById } from "~/lib/content";
 import { parseJson } from "~/lib/server/db";
@@ -11,7 +11,7 @@ import { apiUser, json } from "~/lib/web/http";
  * configured, exactly like the other /api/dev routes.
  */
 export const GET: APIRoute = async (ctx) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const u = apiUser(ctx);
   if (u instanceof Response) return u;
   const row = await getAssessment(u.id, ctx.url.searchParams.get("id") ?? "");

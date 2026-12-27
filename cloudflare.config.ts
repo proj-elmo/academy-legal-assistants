@@ -31,7 +31,10 @@ export default defineConfig((ctx) => {
       ENVIRONMENT: bindings.text(production ? "production" : preview ? "preview" : "development"),
       // Empty on preview: links are built from the address the site is visited at.
       APP_URL: bindings.text(production ? "https://academyoflegalassistants.com" : preview ? "" : "http://localhost:4321"),
-      EMAIL_PROVIDER: bindings.text(production ? "resend" : "log"),
+      // Production sends through Cloudflare Email Service (the EMAIL binding); Resend stays a dormant
+      // fallback that is used only if RESEND_API_KEY is set. Other modes log emails for testing.
+      EMAIL_PROVIDER: bindings.text(production ? "cloudflare" : "log"),
+      ...(production ? { EMAIL: bindings.sendEmail({ allowedSenderAddresses: ["hello@academyoflegalassistants.com"] }) } : {}),
       EMAIL_FROM: bindings.text("Academy of Legal Assistants <hello@academyoflegalassistants.com>"),
       PAYMENTS_MODE: bindings.text(production ? "stripe" : "mock"),
       ADMIN_EMAILS: bindings.text(process.env.ADMIN_EMAILS || "admin@example.com"),

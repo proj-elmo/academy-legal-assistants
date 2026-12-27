@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { all, batch, first, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { articlePageId, captureArticleLinks, getArticle, saveArticle } from "~/lib/server/insights";
 
 /**
@@ -216,7 +216,7 @@ async function bulk() {
 }
 
 const handler: APIRoute = async ({ url }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   const action = url.searchParams.get("action") ?? "seed";
   try {

@@ -1,13 +1,13 @@
 ---
 import Admin from "~/layouts/Admin.astro";
 import { pageAdmin } from "~/lib/web/http";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { MODULES } from "~/lib/content";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
 // Preview and development only: these tools change data freely and must never exist in production.
-if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
 
 const tools: { id: string; title: string; body: string; url: string; label: string; next?: string; danger?: boolean }[] = [
   { id: "unlock", title: "Unlock everything for my account", body: "Enrols you, marks every lesson complete, passes every module assessment and completes every simulation, so every lesson, simulation and the final examination open. Nothing is charged.", url: "/api/dev/unlock?assessments=all&sims=all", label: "Unlock everything", next: "/learn" },

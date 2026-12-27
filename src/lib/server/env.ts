@@ -12,6 +12,8 @@ export interface AppEnv {
   ADMIN_EMAILS: string;
   TURNSTILE_SITE_KEY?: string;
   RESEND_API_KEY?: string;
+  /** Cloudflare Email Service send binding (production, EMAIL_PROVIDER=cloudflare). */
+  EMAIL?: { send(message: Record<string, unknown>): Promise<{ messageId?: string }> };
   STRIPE_SECRET_KEY?: string;
   STRIPE_WEBHOOK_SECRET?: string;
   TURNSTILE_SECRET_KEY?: string;
@@ -27,6 +29,8 @@ export function getEnv(): AppEnv {
 }
 
 export const isProduction = () => getEnv().ENVIRONMENT === "production";
+/** True when email really goes out (Cloudflare Email Service or Resend), rather than being logged for testing. */
+export const sendsRealEmail = () => ["cloudflare", "resend"].includes(getEnv().EMAIL_PROVIDER);
 /** A password-protected review deployment: mock payments, emails shown on screen, preview tools for admins. */
 export const isPreview = () => getEnv().ENVIRONMENT === "preview";
 

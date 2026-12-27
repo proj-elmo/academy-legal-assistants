@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { apiUser, json } from "~/lib/web/http";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { fulfilEnrolment } from "~/lib/server/payments";
 import { MODULES, simulations } from "~/lib/content";
 import { batch, run } from "~/lib/server/db";
@@ -12,7 +12,7 @@ import { newId } from "~/lib/server/crypto";
  * Query: lessons=1 (default) · assessments=all|none|except:m01,m02 · sims=cert|all|none · expire=<assessmentId>
  */
 export const POST: APIRoute = async (ctx) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const u = apiUser(ctx);
   if (u instanceof Response) return u;
   const q = ctx.url.searchParams;

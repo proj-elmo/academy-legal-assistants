@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { all, batch, run } from "~/lib/server/db";
-import { getEnv, isProduction } from "~/lib/server/env";
+import { getEnv, isProduction, sendsRealEmail } from "~/lib/server/env";
 import { createAgentToken } from "~/lib/server/agent-auth";
 import { sameOrigin } from "~/lib/web/http";
 import { articlePageId, saveArticle } from "~/lib/server/insights";
@@ -38,7 +38,7 @@ async function makeLive(id: string) {
 }
 
 export const POST: APIRoute = async ({ locals, request, url }) => {
-  if (isProduction() || getEnv().EMAIL_PROVIDER === "resend") return new Response("Not found", { status: 404 });
+  if (isProduction() || sendsRealEmail()) return new Response("Not found", { status: 404 });
   const out = (data: unknown, status = 200) => new Response(JSON.stringify(data), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
   if (!sameOrigin(request)) return out({ ok: false, error: "Cross-origin request refused" }, 403);
   const u = locals.user;

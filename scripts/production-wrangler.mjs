@@ -55,11 +55,12 @@ writeFileSync(root + "wrangler.production.json", JSON.stringify({
   services: [{ binding: "STATIC", service: "academy-legal-assistants-static" }],
   triggers: { crons: ["17 3 * * *", "23 * * * *"] },
   d1_databases: [{ binding: "DB", database_name: "ala-db", database_id: d1 }],
+  send_email: [{ name: "EMAIL", allowed_sender_addresses: ["hello@academyoflegalassistants.com"] }],
   ...(process.env.PROD_R2 === "1" ? { r2_buckets: [{ binding: "FILES", bucket_name: "ala-files" }] } : {}),
   vars: {
     ENVIRONMENT: "production",
     APP_URL: "https://academyoflegalassistants.com",
-    EMAIL_PROVIDER: "resend",
+    EMAIL_PROVIDER: "cloudflare",
     EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>",
     PAYMENTS_MODE: "stripe",
     ADMIN_EMAILS: admins,
