@@ -57,6 +57,9 @@ export function initBriefingForms(root: ParentNode = document) {
         } else {
           status.textContent = j.error ?? "The request could not be completed. Try again.";
           status.classList.add("is-bad");
+          // A security-check token is single-use: fetch a fresh one so the visitor can retry.
+          const w = form.querySelector(".cf-turnstile");
+          if (w) (window as any).turnstile?.reset(w);
         }
       } catch {
         status.textContent = "The server could not be reached. Try again.";

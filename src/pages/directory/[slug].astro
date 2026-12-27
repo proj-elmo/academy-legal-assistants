@@ -183,7 +183,11 @@ const desc = p
               var d = document.createElement("div");
               d.className = "notice notice-ok"; d.setAttribute("role", "status"); d.setAttribute("data-testid", "enquiry-sent");
               d.textContent = j.message; f.replaceWith(d); d.focus && d.setAttribute("tabindex", "-1"); d.focus();
-            } else { err.textContent = j.error || "The enquiry could not be sent. Please try again."; err.hidden = false; btn.disabled = false; err.scrollIntoView({ block: "center" }); }
+            } else {
+              err.textContent = j.error || "The enquiry could not be sent. Please try again."; err.hidden = false; btn.disabled = false; err.scrollIntoView({ block: "center" });
+              // A security-check token is single-use: fetch a fresh one so the visitor can retry.
+              var w = f.querySelector(".cf-turnstile"); if (w && window.turnstile) window.turnstile.reset(w);
+            }
           })
           .catch(function () { err.textContent = "Network error. Please try again."; err.hidden = false; btn.disabled = false; });
       });
