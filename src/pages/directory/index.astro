@@ -41,7 +41,7 @@ const itemList = {
 const canonical = !filtered && qy.page > 1 ? `${site}/directory?page=${qy.page}` : `${site}/directory`;
 const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", free: "Registered" } as const;
 ---
-<Base title="Find a legal assistant" description="Find legal assistants who support law firms in England and Wales. The Academy confirms each certification status; other profile details are self-declared." canonical={canonical} robots={robots} jsonld={robots ? undefined : itemList}>
+<Base crumbs={[["", "Directory"]]} title="Find a legal assistant" description="Find legal assistants who support law firms in England and Wales. The Academy confirms each certification status; other profile details are self-declared." canonical={canonical} robots={robots} jsonld={robots || !res.results.length ? undefined : itemList}>
   <section class="page-head dir-head">
     <div class="wrap">
       <h1>Find a legal assistant</h1>

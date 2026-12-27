@@ -4,6 +4,8 @@ import PageHead from "~/components/marketing/PageHead.astro";
 import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
 import { COURSE, MODULES, COMPETENCIES, competencyLabel, contentStats, lessonIndex } from "~/lib/content";
+import { getSettings } from "~/lib/server/settings";
+import { courseNode } from "~/lib/seo/schema";
 
 const idx = await lessonIndex();
 const stats = await contentStats();
@@ -14,19 +16,13 @@ const hrs = (min: number) => {
 const modulesIn = (ids: string[]) => ids.map((id) => MODULES.find((m) => m.id === id)).filter((m): m is NonNullable<typeof m> => !!m);
 const previewCount = [...idx.values()].filter((l) => l.preview).length;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
-const jsonld = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: COURSE.title,
-  description: COURSE.summary,
-  url: site + "/curriculum",
-  provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
-  inLanguage: "en-GB",
-  numberOfCredits: undefined,
-  syllabusSections: MODULES.map((m) => ({ "@type": "Syllabus", name: `Module ${m.number}: ${m.title}`, description: m.summary, timeRequired: `PT${m.estimatedMinutes}M` })),
-};
+// Same Course entity as /qualification, here with the full syllabus.
+const jsonld = courseNode(site, await getSettings(), {
+  name: COURSE.designation, summary: COURSE.summary, hours: stats.hours,
+  syllabus: MODULES.map((m) => ({ name: `Module ${m.number}: ${m.title}`, description: m.summary, minutes: m.estimatedMinutes })),
+});
 ---
-<Base
+<Base crumbs={[["/qualification", "Certification"], ["", "Curriculum"]]}
   title={`Curriculum and syllabus: ${COURSE.designation}`}
   description={`The ${COURSE.designation} syllabus: ${stats.modules} modules in ${COURSE.stages.length} stages, covering professional conduct, core practice skills, practice areas and legal technology.`}
   jsonld={jsonld}

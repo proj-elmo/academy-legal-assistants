@@ -14,7 +14,7 @@ interface Props {
 }
 const { title, description, h1, lede, updated, sections, motif = "document", jsonld } = Astro.props;
 ---
-<Base title={title} description={description} jsonld={jsonld}>
+<Base crumbs={[["", h1]]} title={title} description={description} jsonld={jsonld}>
   <PageHead eyebrow="Policies" title={h1} lede={lede} crumbs={[["", h1]]} motif={motif}>
     <p class="mk-head-meta"><span>Last updated <strong>{updated}</strong></span><span>Applies to academyoflegalassistants.com</span></p>
   </PageHead>

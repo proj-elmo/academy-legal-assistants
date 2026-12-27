@@ -4,6 +4,7 @@ import Emblem from "~/components/Emblem.astro";
 import MegaNav from "~/components/MegaNav.astro";
 import { getSettings } from "~/lib/server/settings";
 import { takeFlash } from "~/lib/web/http";
+import { buildGraph, type Node } from "~/lib/seo/schema";
 
 interface Props {
   title: string;
@@ -17,8 +18,10 @@ interface Props {
   robots?: string;
   ogType?: string;
   ogImage?: string;
+  /** Breadcrumb trail after Home for pages without a PageHead ([href, label], empty href = this page). */
+  crumbs?: [string, string][];
 }
-const { title, description = "Professional education and certification for legal assistants, legal secretaries and virtual assistants who support law firms in England and Wales.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage } = Astro.props;
+const { title, description = "Professional education and certification for legal assistants, legal secretaries and virtual assistants who support law firms in England and Wales.", noindex = false, jsonld, canonical, bodyClass = "", bare = false, robots, ogType = "website", ogImage, crumbs } = Astro.props;
 const settings = await getSettings();
 const user = Astro.locals.user;
 const consent = Astro.locals.consent;
@@ -30,28 +33,13 @@ const canon = canonical ?? (site + (Astro.url.pathname.replace(/\/$/, "") || "/"
 const SUFFIX = " · Academy of Legal Assistants";
 const fullTitle = title.includes("Academy of Legal Assistants") || title.length + SUFFIX.length > 60 ? title : title + SUFFIX;
 const path = Astro.url.pathname;
-const org = {
-  "@context": "https://schema.org",
-  "@type": "EducationalOrganization",
-  "@id": site + "/#organization",
-  name: "Academy of Legal Assistants",
-  url: site + "/",
-  logo: site + "/brand/emblem.svg",
-  areaServed: "England and Wales",
-};
-const website = path === "/" ? [{ "@context": "https://schema.org", "@type": "WebSite", "@id": site + "/#website", name: "Academy of Legal Assistants", url: site + "/", inLanguage: "en-GB", publisher: { "@id": site + "/#organization" } }] : [];
-const pageLd = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
-// Every indexable page describes itself as a web page of the right kind, unless the page already supplies
-// its own page-level node (FAQ, collection, article, profile and so on).
-const PAGE_TYPES = ["WebPage", "AboutPage", "ContactPage", "FAQPage", "CollectionPage", "ProfilePage", "ItemPage", "Article", "BlogPosting", "NewsArticle"];
-const hasPageNode = pageLd.some((n: any) => [].concat(n?.["@type"] ?? []).some((t: string) => PAGE_TYPES.includes(t)));
+const pageLd = (jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : []) as Node[];
+// One @graph per page: the shared organisation and website, this page's own node (WebPage, FAQPage,
+// Article and so on), the page's other entities and its breadcrumb trail. See src/lib/seo/schema.ts.
 const pageType = path === "/about" ? "AboutPage" : path === "/contact" ? "ContactPage" : "WebPage";
-const webPage = hasPageNode ? [] : [{
-  "@context": "https://schema.org", "@type": pageType, "@id": canon + "#webpage", url: canon, name: fullTitle, description, inLanguage: "en-GB",
-  isPartOf: { "@type": "WebSite", "@id": site + "/#website", name: "Academy of Legal Assistants", url: site + "/" },
-  publisher: { "@id": site + "/#organization" },
-}];
-const ld = [org, ...website, ...webPage, ...pageLd];
+const ld = buildGraph({ site, settings, url: canon, name: fullTitle, description, pageType, pageLd, crumbs });
+// Pages kept out of the index (noindex, including "noindex,follow") carry no structured data.
+const indexable = !noindex && !(robots ?? "").includes("noindex");
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -74,7 +62,7 @@ const ld = [org, ...website, ...webPage, ...pageLd];
   <meta property="og:url" content={canon} />
   <meta property="og:image" content={ogImage ?? site + "/brand/og.png"} />
   <meta name="twitter:card" content="summary_large_image" />
-  {!noindex && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
+  {indexable && <script type="application/ld+json" set:html={JSON.stringify(ld).replace(/</g, "\\u003c")} />}
   <slot name="head" />
 </head>
 <body class={bodyClass}>

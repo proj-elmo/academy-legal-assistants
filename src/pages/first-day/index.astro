@@ -66,7 +66,7 @@ const H = {
 const docBlocks = ["meta", "salutation", "heading", "p1", "p2", "p3", "p4", "p5", "signoff", "cc"];
 const nextLabels: Record<string, string> = { orientation: "Head to your desk", inbox: "Continue to the letter", document: "Continue to the afternoon", call: "Continue to the check-in", quiz: "See how your day went" };
 ---
-<Base
+<Base crumbs={[["", "Free lesson"]]}
   title="Free lesson: Your First Day at a Law Firm"
   description={`A free ${LESSON.estimatedMinutes}-minute lesson at a fictional law firm: triage an inbox, check a client letter, handle a call and receive a competency report.`}
   jsonld={jsonld}

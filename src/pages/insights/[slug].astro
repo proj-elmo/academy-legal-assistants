@@ -24,6 +24,7 @@ import { all, first } from "~/lib/server/db";
 import { getSettings } from "~/lib/server/settings";
 import { categories, formatName, hydrate, imageById, isoDate, liveByKeys, longDate, primaryCta } from "~/components/insights/data.server";
 import { motifSvg } from "~/components/insights/motif";
+import { breadcrumbNode, orgId, ref } from "~/lib/seo/schema";
 
 const slug = String(Astro.params.slug ?? "");
 const previewParam = Astro.url.searchParams.get("preview");
@@ -88,19 +89,19 @@ const coverUrl = `${site}/insights/cover/${a.slug}.svg`;
 const absImg = (src: string) => (src.startsWith("http") ? src : site + src);
 const ogImage = ogImg ? absImg(ogImg.src) : undefined; // SVG covers are not accepted by most social platforms: fall back to the site card.
 
-const publisher = { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/", logo: { "@type": "ImageObject", url: site + "/brand/emblem.svg" } };
 const jsonld = [
   {
     "@context": "https://schema.org",
     "@type": isNews ? "NewsArticle" : "Article",
-    headline: a.title.slice(0, 110),
+    "@id": `${url}#article`,
+    headline: a.title.length <= 110 ? a.title : a.title.slice(0, 107).replace(/\s+\S*$/, "") + "…",
     description,
     image: [ogImg ? absImg(ogImg.src) : coverUrl],
     datePublished: isoDate(a.published_at),
     dateModified: isoDate(updated ?? a.published_at),
-    author: authors.map((x) => (x.kind === "team" || x.kind === "institution" ? { "@type": "Organization", name: x.name, url: site + "/insights" } : { "@type": "Person", name: x.name, ...(x.role_title ? { jobTitle: x.role_title } : {}) })),
-    publisher,
-    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    author: authors.map((x) => (x.kind === "team" || x.kind === "institution" ? { "@type": "Organization", name: x.name, url: site + "/insights", parentOrganization: ref(orgId(site)) } : { "@type": "Person", name: x.name, ...(x.role_title ? { jobTitle: x.role_title } : {}) })),
+    publisher: ref(orgId(site)),
+    mainEntityOfPage: url,
     url,
     inLanguage: "en-GB",
     isAccessibleForFree: true,
@@ -108,15 +109,9 @@ const jsonld = [
     ...(tags.length ? { keywords: tags.map((t) => t.name).join(", ") } : {}),
     ...(r.words ? { wordCount: r.words } : {}),
   },
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Insights", item: site + "/insights" },
-      ...(cat ? [{ "@type": "ListItem", position: 2, name: cat.name, item: `${site}/insights?category=${cat.id}` }] : []),
-      { "@type": "ListItem", position: cat ? 3 : 2, name: a.title },
-    ],
-  },
+  // Home > Insights > article. The category step is left out: its filtered listing URL is noindex,
+  // with its canonical at /insights, so it is not a page search engines should show in a trail.
+  breadcrumbNode(site, url, [["/insights", "Insights"], ["", a.title]]),
 ];
 ---
 <Base title={title} description={description} canonical={url} noindex={preview || a.noindex === 1} jsonld={jsonld} ogType="article" ogImage={ogImage} bodyClass="ins-body ins-article-page">

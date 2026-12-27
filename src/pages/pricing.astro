@@ -5,6 +5,7 @@ import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
 import "~/styles/commerce.css";
 import { COURSE, contentStats } from "~/lib/content";
+import { courseNode, membershipNode } from "~/lib/seo/schema";
 import { getSettings } from "~/lib/server/settings";
 import { fmtMoney } from "~/lib/server/time";
 import { track, BOT_UA } from "~/lib/server/analytics";
@@ -38,34 +39,11 @@ const separately = p.certificationPence + (months % 12 === 0 ? (months / 12) * p
 const saving = separately - p.completePence;
 const monthsText = months === 12 ? "first year" : `first ${months} months`;
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
-const price = (pence: number) => (pence / 100).toFixed(2);
-const seller = { "@type": "Organization", name: "Academy of Legal Assistants", url: site + "/" };
-const brand = { "@type": "Brand", name: "Academy of Legal Assistants" };
-const offer = (name: string, pence: number, url: string, extra: Record<string, unknown> = {}) => ({ "@type": "Offer", name, price: price(pence), priceCurrency: CUR, availability: "https://schema.org/InStock", url: site + url, seller, ...extra });
+// The programme (Course, with both enrolment packages as offers) and membership (Service). Courses and
+// subscriptions are not retail Products: Product markup invites shipping, returns and review warnings.
 const jsonld = [
-  {
-    "@context": "https://schema.org", "@type": "Product", name: "ALA Certification", brand, url: site + "/qualification",
-    description: `Enrolment in the ${COURSE.designation} programme: every lesson, the graded module assessments, the certification simulations and the final examination. One payment.`,
-    offers: offer("ALA Certification", p.certificationPence, "/checkout/enrol?product=certification&plan=upfront"),
-  },
-  {
-    "@context": "https://schema.org", "@type": "Product", name: "ALA Complete", brand, url: site + "/pricing",
-    description: `Enrolment in the ${COURSE.designation} programme, plus membership for the ${monthsText} after certification, including access to Academy CPD units.`,
-    offers: [
-      offer("ALA Complete, single payment", p.completePence, "/checkout/enrol?product=complete&plan=upfront"),
-      ...(canInstal ? [offer(`ALA Complete in ${instQ.schedule.length} interest-free monthly instalments`, instQ.total, "/checkout/enrol?product=complete&plan=instalments", {
-        priceSpecification: { "@type": "UnitPriceSpecification", price: price(instQ.schedule[instQ.schedule.length - 1]), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON", description: `${instQ.schedule.length} monthly payments totalling ${money(instQ.total)}` },
-      })] : []),
-    ],
-  },
-  {
-    "@context": "https://schema.org", "@type": "Product", name: "ALA Active membership", brand, url: site + "/membership",
-    description: `Membership for ALA Certified Legal Assistants. Members hold Active ALA Certified status while their membership is active, and renew it by passing ${units} CPD units in each certification year.`,
-    offers: [
-      offer("Monthly", p.monthlyPence, "/membership", { priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.monthlyPence), priceCurrency: CUR, billingDuration: "P1M", unitCode: "MON" } }),
-      offer("Annual", p.annualPence, "/membership", { priceSpecification: { "@type": "UnitPriceSpecification", price: price(p.annualPence), priceCurrency: CUR, billingDuration: "P1Y", unitCode: "ANN" } }),
-    ],
-  },
+  courseNode(site, s, { name: COURSE.designation, summary: COURSE.summary, hours: stats.hours }),
+  membershipNode(site, s, `Membership for ALA Certified Legal Assistants. Members hold Active ALA Certified status while their membership is active, and renew it by passing ${units} CPD units in each certification year.`),
 ];
 type Cell = boolean | string;
 const rows: [string, Cell, Cell, Cell][] = [
@@ -82,7 +60,7 @@ const rows: [string, Cell, Cell, Cell][] = [
   ["Payment", "No payment", "One payment", canInstal ? `One payment or ${instQ.schedule.length} instalments` : "One payment"],
 ];
 ---
-<Base
+<Base crumbs={[["", "Pricing"]]}
   title="Pricing"
   description={`ALA Certification at ${money(certQ.total)}, or ALA Complete at ${money(completeQ.total)} with membership for the ${monthsText}${canInstal ? `, payable in ${instQ.schedule.length} interest-free instalments` : ""}.`}
   jsonld={jsonld}

@@ -78,7 +78,7 @@ const jsonld = {
 };
 const slug = (t: string) => t.toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-|-$/g, "");
 ---
-<Base
+<Base crumbs={[["", "FAQ"]]}
   title="Frequently asked questions"
   description="Answers about the ALA Certified Legal Assistant designation, studying, assessment, fees, membership and CPD, and checking a credential as an employer."
   jsonld={jsonld}

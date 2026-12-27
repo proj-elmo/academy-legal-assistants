@@ -36,7 +36,7 @@ if (Astro.request.method === "POST") {
 const err = (k: string) => (errors[k] ? { "aria-invalid": "true", "aria-describedby": `${k}-err` } : {});
 const tiersMax = Math.max(...a.tiers.map((t) => t.percent));
 ---
-<Base
+<Base crumbs={[["/affiliates", "Affiliate programme"], ["", "Apply"]]}
   title="Apply to the ALA affiliate programme"
   description={`Apply to become an ALA affiliate: ${a.standardPercent}% commission on eligible enrolments, a ${a.attributionDays}-day attribution window, monthly payments and no joining fee.`}
 >

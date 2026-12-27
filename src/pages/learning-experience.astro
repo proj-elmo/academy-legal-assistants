@@ -52,7 +52,7 @@ const firmPoints: [string, string][] = [
 ];
 const dayLabel = (d: number) => (d === 0 ? "Today" : d === 1 ? "Tomorrow" : `Day ${d}`);
 ---
-<Base
+<Base crumbs={[["", "Learning experience"]]}
   title="How you study: interactive lessons and law firm simulations"
   description="How the ALA certification programme is taught: structured lessons with worked examples, simulated law firm assignments and adaptive revision."
   bodyClass="ps-body le-body"

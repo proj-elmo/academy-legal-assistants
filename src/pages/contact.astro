@@ -20,7 +20,7 @@ const cats: [string, string, string][] = [
 const pre = Astro.url.searchParams.get("category");
 const selected = cats.some(([v]) => v === pre) ? pre : "general";
 ---
-<Base title="Contact us" description="Contact the Academy of Legal Assistants about the programme, billing, data protection, complaints, security, accessibility or press enquiries.">
+<Base crumbs={[["", "Contact"]]} title="Contact us" description="Contact the Academy of Legal Assistants about the programme, billing, data protection, complaints, security, accessibility or press enquiries.">
   <PageHead title="Contact us" lede="Send us a message and we will reply by email. Please do not include confidential client information." crumbs={[["", "Contact"]]} motif="folio" />
   <section class="section-tight" style="padding-bottom:clamp(3rem,7vw,5rem)">
     <div class="wrap mk-contact">

@@ -28,6 +28,8 @@ export default defineConfig({
   // sitemap-insights.xml and indexable directory profiles in sitemap-directory.xml (both on demand).
   // Private, noindex and redirecting routes are excluded here and carry noindex (see middleware).
   integrations: [sitemap({
+    // The on-demand sitemaps are listed in the index too, so one submitted URL covers the whole site.
+    customSitemaps: ["https://academyoflegalassistants.com/sitemap-insights.xml", "https://academyoflegalassistants.com/sitemap-directory.xml"],
     filter: (page) => !/^\/(dashboard|learn|admin|account|checkout|api|dev|auth|inbox|profile\/edit|exam|simulations|revision|flashcards|daily|achievements|skills|leaderboard|membership\/manage|cpd|insights|revalidation|certificate|badge|media|unsubscribe|login|register|first-day\/results|affiliate|partner|r|redeem|group|assessment\/.+|verify\/.+|directory|404|500)(\/|$)/.test(new URL(page).pathname),
     serialize: (item) => {
       const url = item.url.replace(/(.)\/$/, "$1");

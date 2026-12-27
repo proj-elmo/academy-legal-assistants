@@ -8,16 +8,9 @@ interface Props {
   motif?: "arches" | "ledger" | "document" | "steps" | "seal" | "folio";
 }
 const { eyebrow, title, lede, crumbs = [], motif } = Astro.props;
-// BreadcrumbList structured data mirrors the visible breadcrumb exactly.
-const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
-const here = site + (Astro.url.pathname.replace(/\/$/, "") || "/");
-const crumbLd = crumbs.length > 0 ? {
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  itemListElement: [["/", "Home"], ...crumbs].map(([href, label], i) => ({ "@type": "ListItem", position: i + 1, name: label, item: href ? site + (href === "/" ? "/" : href) : here })),
-} : null;
+// The BreadcrumbList structured data for this trail is emitted by Base.astro (pages pass the same
+// crumbs to <Base>), so it sits in the page's single @graph next to the page it belongs to.
 ---
-{crumbLd && <script type="application/ld+json" set:html={JSON.stringify(crumbLd).replace(/</g, "\\u003c")} />}
 <header class="mk-head">
   <div class="wrap">
     <div>

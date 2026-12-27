@@ -94,7 +94,7 @@ const jsonld = libraryMode ? undefined : {
 };
 const mag = layout === "magazine";
 ---
-<Base title={title} description={description} canonical={canonical} robots={robots} jsonld={jsonld} bodyClass="ins-body ins-home">
+<Base crumbs={libraryMode ? [["/insights", "Insights"], ["", "Library"]] : [["", "Insights"]]} title={title} description={description} canonical={canonical} robots={robots} jsonld={jsonld} bodyClass="ins-body ins-home">
   <Fragment slot="head">
     <link rel="alternate" type="application/rss+xml" title="ALA Insights" href="/insights/rss.xml" />
     {state.page > 1 && <link rel="prev" href={state.page === 2 ? `${site}/insights` : `${site}/insights?page=${state.page - 1}`} />}

@@ -5,6 +5,7 @@ import ClosingCta from "~/components/marketing/ClosingCta.astro";
 import "~/styles/marketing.css";
 import { COURSE, COMPETENCIES, MODULES, contentStats, simulations } from "~/lib/content";
 import { getSettings } from "~/lib/server/settings";
+import { courseNode } from "~/lib/seo/schema";
 import { fmtMoney } from "~/lib/server/time";
 
 const s = await getSettings();
@@ -21,20 +22,10 @@ const annual = fmtMoney(p.annualPence, cur);
 const groups = [...new Set(COMPETENCIES.map((x) => x.group))];
 const hm = (min: number) => (min >= 60 ? `${Math.floor(min / 60)} hours${min % 60 ? ` ${min % 60} minutes` : ""}`.replace(/^1 hours/, "1 hour") : `${min} minutes`);
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
-const jsonld = {
-  "@context": "https://schema.org",
-  "@type": "Course",
-  name: COURSE.designation,
-  description: COURSE.summary,
-  url: site + "/qualification",
-  inLanguage: "en-GB",
-  educationalCredentialAwarded: COURSE.designation,
-  provider: { "@type": "EducationalOrganization", name: "Academy of Legal Assistants", url: site + "/" },
-  offers: { "@type": "Offer", price: (p.certificationPence / 100).toFixed(2), priceCurrency: cur.toUpperCase(), category: "Paid", url: site + "/pricing" },
-  hasCourseInstance: { "@type": "CourseInstance", courseMode: "online", courseWorkload: `PT${stats.hours}H` },
-};
+// The programme as a Course (one shared @id with /curriculum and /pricing; prices from settings).
+const jsonld = courseNode(site, s, { name: COURSE.designation, summary: COURSE.summary, hours: stats.hours });
 ---
-<Base
+<Base crumbs={[["", "Certification"]]}
   title="ALA certification for legal assistants"
   description={`How to earn the ${COURSE.designation} designation online: who it suits, what it covers, how it is assessed and verified, and what it costs.`}
   jsonld={jsonld}
