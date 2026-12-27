@@ -38,6 +38,7 @@ const groups: Group[] = [
     items: [
       { href: "/about", label: "About the Academy", desc: "Who developed the programme and how it is run." },
       { href: "/faq", label: "FAQ", desc: "Studying, assessment, fees, membership and credentials." },
+      { href: "/contact", label: "Contact", desc: "Send a question to the Academy. We reply by email." },
     ],
   },
 ];
@@ -46,7 +47,6 @@ const groupCurrent = (g: Group) => g.items.some((i) => isCurrent(i.href));
 ---
 <nav class="nav mm" id="site-nav" aria-label="Main">
   {groups.map((g) => (<Fragment>
-    {g.id === "about" && <a class="mm-direct" href="/insights" aria-current={isCurrent("/insights") ? "page" : undefined}>Insights</a>}
     <details class={g.compact ? "mm-group mm-compact" : "mm-group"} data-mm>
       <summary class="mm-trigger" aria-current={groupCurrent(g) ? "true" : undefined}>{g.label}<svg class="mm-caret" viewBox="0 0 10 6" aria-hidden="true" width="10" height="6"><path d="M1 1l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.5" /></svg></summary>
       <div class="mm-panel" id={`mm-${g.id}`}>
@@ -89,8 +89,8 @@ const groupCurrent = (g: Group) => g.items.some((i) => isCurrent(i.href));
       </div>
     </details>
   </Fragment>))}
-  <a class="mm-direct" href="/contact" aria-current={isCurrent("/contact") ? "page" : undefined}>Contact</a>
   <a class="mm-direct" href="/pricing" aria-current={isCurrent("/pricing") ? "page" : undefined}>Pricing</a>
+  <a class="mm-direct" href="/insights" aria-current={isCurrent("/insights") ? "page" : undefined}>Insights</a>
   <a class="mm-direct mm-free" href="/first-day" aria-current={isCurrent("/first-day") ? "page" : undefined}>Free lesson</a>
   {!signedIn && <a class="mm-direct mm-signin" href="/login">Sign in</a>}
 </nav>
