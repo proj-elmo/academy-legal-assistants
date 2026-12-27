@@ -143,3 +143,41 @@ Code supplies technical controls. A SOC 2 examination also tests the organisatio
 - **Business continuity**: a tested restore from the R2 backups, with the result recorded.
 - **Change management evidence**: CI running tests on every change, branch protection and recorded approval of production deploys.
 - **The examination itself**: engaging a licensed CPA firm. A **Type I** report describes the controls at a point in time; a **Type II** report tests that they operated effectively over a period (commonly 3 to 12 months), which is what most enterprise customers ask for. Many organisations first run a readiness assessment. Until a report is issued, describe the position as "security controls aligned with SOC 2 criteria", never as compliance or certification.
+
+## 4. Review log
+
+**27 December 2026: code review before launch.** Four independent reviews covered access control, payments, injection and output handling, and runtime robustness. Every page was crawled as a visitor, a learner and an administrator, and the API was fuzzed.
+
+**Fixed**
+- **Assessments:**
+  - Concurrent exam starts are limited to one open attempt (unique index).
+  - An expired paper no longer gets round the eligibility checks.
+  - Simulation rubrics that name option ids are withheld until the debrief.
+  - Answers are recorded once per submitted paper.
+- **Payments:**
+  - A duplicate enrolment payment is refunded automatically.
+  - Stripe refunds and disputes match instalment invoices.
+  - A lost chargeback ends the enrolment.
+  - An instalment plan cancelled early puts the exam on hold.
+  - Stuck webhook events are retried.
+  - Use of a 100% discount code is claimed atomically.
+- **Abuse:**
+  - Members cannot use their own profile's enquiry form to send email.
+  - The affiliate application no longer reveals whether an account exists.
+- **Output:**
+  - Course Markdown links are limited to safe schemes.
+  - Partner asset SVGs send a CSP.
+  - Admin resource downloads are served as attachments.
+  - The newsletter CSV neutralises formulas.
+- **Robustness:**
+  - Long search text no longer causes a 500.
+  - Malformed request bodies get a 400 or 413.
+  - Cron jobs carry on past a failing row.
+  - Failed newsletter sends are retried.
+  - Month arithmetic clamps to the end of the month.
+
+**Accepted or open**
+- **CSP:** it still allows `'unsafe-inline'` for scripts. No injection point was found, and per-request nonces are recommended work.
+- **Dependencies:** `npm audit` reports issues in svgo, css-select and domutils. Astro uses these only at build time, never on user input. The suggested fix downgrades Astro, so it is not applied.
+- **Self-referral:** an affiliate using a second account is limited only by the commission holding period. Review referrals by hand before payouts.
+- **Logical backup:** it still builds the dump in memory. D1 Time Travel is the primary restore path; move the logical backup to streamed or per-table objects as the data grows.
