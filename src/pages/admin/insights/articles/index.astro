@@ -87,6 +87,10 @@ const qs = (patch: Record<string, string>) => { const u = new URLSearchParams(sp
       </div>
       <p><button class="btn btn-outline btn-sm" type="submit" form="batch-form" data-testid="publish-batch">Publish selected together</button> <span class="small muted">For a launch or a linked series: links between the selected articles count as live; every other check still applies.</span></p>
       <div class="ad-pager"><span class="muted">{total} article{total === 1 ? "" : "s"}</span>{page > 1 && <a class="btn btn-ghost btn-xs" href={qs({ page: String(page - 1) })}>Previous</a>}{page * per < total && <a class="btn btn-ghost btn-xs" href={qs({ page: String(page + 1) })}>Next</a>}</div>
+      <form method="post" action="/api/admin/insights/articles" data-confirm="Apply the agreed publication dates to every live article listed in content/insights/publication-dates.json?" data-testid="apply-agreed-dates">
+        <input type="hidden" name="action" value="apply-agreed-dates" />
+        <p><button class="btn btn-ghost btn-sm" type="submit">Apply agreed publication dates</button> <span class="small muted">Sets the dates recorded in the content repository on articles that are already live. Articles not yet published are skipped. Audited.</span></p>
+      </form>
       <p class="small"><a href={qs({ all: "1", status: "" })}>Include archived</a> · <a href={qs({ view: view ? "" : "review" })}>{view ? "All articles" : "Due for review (30 days)"}</a></p>
     </section>
     <form class="ad-card" id="new-article" method="post" action="/api/admin/insights/articles" data-testid="new-article-form">

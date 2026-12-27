@@ -234,3 +234,11 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await expect(page.getByTestId("publish-gate")).toContainText("1 of 10");
   await expect(page.getByTestId("research-results").getByTestId("suppressed").first()).toBeVisible();
 });
+
+test("apply agreed publication dates reports applied and skipped articles", async ({ browser }) => {
+  const page = await adminPage(browser);
+  page.on("dialog", (d) => d.accept());
+  await page.goto("/admin/insights/articles");
+  await page.getByTestId("apply-agreed-dates").getByRole("button", { name: "Apply agreed publication dates" }).click();
+  await expect(page.locator(".ad-flash")).toContainText(/article date\(s\) applied/);
+});

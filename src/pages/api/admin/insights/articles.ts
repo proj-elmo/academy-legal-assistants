@@ -1,6 +1,6 @@
 import type { APIRoute } from "astro";
 import { apiAdmin, readBody } from "~/lib/web/http";
-import { first, run } from "~/lib/server/db";
+import { all, first, run } from "~/lib/server/db";
 import { newId } from "~/lib/server/crypto";
 import { audit } from "~/lib/server/security";
 import { backTo, Invalid, intIn, str, asList } from "~/lib/server/admin";
@@ -118,6 +118,18 @@ export const POST: APIRoute = async (ctx) => {
       if (!items.length) throw new Invalid("Send `items`: [{ slug, date }].");
       const { setPublicationDates } = await import("~/lib/server/insights-api");
       return new Response(JSON.stringify({ ok: true, data: await setPublicationDates(items, adminActor(me)) }), { headers: { "content-type": "application/json" } });
+    }
+    if (b.action === "apply-agreed-dates") {
+      // The dates agreed for the launch, kept in the content repository (admin only, audited per article).
+      const { default: agreed } = await import("../../../../../content/insights/publication-dates.json");
+      const live = new Set((await all<{ slug: string }>(`SELECT slug FROM ins_articles WHERE status IN (${LIVE_STATUSES.map(() => "?").join(",")})`, ...LIVE_STATUSES)).map((r) => r.slug));
+      const items = (agreed as { slug: string; date: string; revisedAt?: string }[]).filter((i) => live.has(i.slug));
+      const { setPublicationDates } = await import("~/lib/server/insights-api");
+      const out = items.length ? await setPublicationDates(items, adminActor(me)) : [];
+      const failed = out.filter((o) => !o.ok);
+      const skipped = (agreed as unknown[]).length - items.length;
+      b._back = "/admin/insights/articles";
+      return backTo(ctx, b, `${out.length - failed.length} article date(s) applied${skipped ? `; ${skipped} not live yet, skipped` : ""}${failed.length ? `; ${failed.length} failed: ${failed.map((f) => `${f.slug} (${f.error})`).join(" · ").slice(0, 600)}` : ""}.`, failed.length ? "bad" : undefined);
     }
     if (b.action === "import-live") {
       // Update a published article from its content file (admin only; checks re-run, reverted on a blocking failure).
