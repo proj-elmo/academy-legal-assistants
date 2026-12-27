@@ -75,7 +75,29 @@ npm run validate:content && npm test
 ADMIN_EMAILS=<real admin addresses, comma-separated> npm run deploy
 ```
 
-The build refuses to run without real `ADMIN_EMAILS`. The first deploy creates the `ala-db` database and the `ala-files` bucket. The database tables are created on the first request.
+The build refuses to run without real `ADMIN_EMAILS`.
+
+**Where `cf deploy` cannot authenticate** (as in the Claude cloud environment, whose proxy cannot supply the separate static-asset upload credential), deploy the same build as two Workers, like the preview. The `ala-db` database must exist first (`npx wrangler d1 create ala-db --location weur`).
+
+```bash
+node scripts/preview-inline-assets.mjs
+```
+
+```bash
+PROD_D1_ID=<ala-db id> ADMIN_EMAILS=<admins> node scripts/production-wrangler.mjs
+```
+
+```bash
+npx wrangler deploy -c .cloudflare/wrangler.production-static.json
+```
+
+```bash
+npx wrangler deploy -c .cloudflare/wrangler.production.json
+```
+
+Add `PROD_R2=1` once R2 is enabled on the account and the `ala-files` bucket exists. Without it, the site runs without file storage: no photo uploads, Insights image uploads, partner resource files or nightly backups.
+
+**Done on 27 December 2026:** `ala-db` was created in Western Europe, both Workers were deployed with the founder's two admin addresses, and `academyoflegalassistants.com` and `www` were attached as custom domains. R2 was not yet enabled, so the site was deployed without file storage. The first deploy creates the `ala-db` database and the `ala-files` bucket. The database tables are created on the first request.
 
 Then attach the domain: Workers & Pages → `academy-legal-assistants` → Settings → Domains & Routes → add `academyoflegalassistants.com` and `www.academyoflegalassistants.com`.
 
