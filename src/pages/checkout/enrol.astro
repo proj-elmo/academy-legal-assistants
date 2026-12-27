@@ -3,14 +3,19 @@ import Base from "~/layouts/Base.astro";
 import InfoTip from "~/components/InfoTip.astro";
 import "~/styles/pro.css";
 import "~/styles/commerce.css";
-import { pageUser, readBody } from "~/lib/web/http";
+import { readBody } from "~/lib/web/http";
+import Turnstile from "~/components/Turnstile.astro";
+import { createCheckoutAccount, issueMagicLink, reusableCheckoutAccount } from "~/lib/server/auth";
+import { claimReferral } from "~/lib/server/referrals";
+import { randomToken, sha256Hex } from "~/lib/server/crypto";
+import { adminEmails, isProduction } from "~/lib/server/env";
 import { getSettings } from "~/lib/server/settings";
 import { getMemberStatus } from "~/lib/server/status";
 import {
-  createEnrolmentCheckout, instalmentsOffered, parsePayPlan, parseProduct, quoteEnrolment, scheduleDates, validateDiscount,
+  CLAIM_COOKIE, createEnrolmentCheckout, instalmentsOffered, parsePayPlan, parseProduct, quoteEnrolment, scheduleDates, validateDiscount,
   PRODUCT_NAMES, type PayPlan, type Product,
 } from "~/lib/server/payments";
-import { clean, rateLimit } from "~/lib/server/security";
+import { clean, ipHash, isValidEmail, limitByIp, rateLimit, verifyTurnstile } from "~/lib/server/security";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
 import { COURSE, MODULES } from "~/lib/content";
 
@@ -19,19 +24,23 @@ import { COURSE, MODULES } from "~/lib/content";
  * upfront or interest-free monthly instalments. Accepts ?product=&plan= (e.g. from the free lesson).
  * Every amount comes from settings via quoteEnrolment(); the server re-prices on submit.
  */
-const u = pageUser(Astro);
-if (u instanceof Response) return u;
+// Signed-in learners and guests both use this page. A guest pays first: the account is created
+// here (not yet signed in) and the success page signs in the browser that started the checkout.
+const u = Astro.locals.user ?? null;
 const s = await getSettings();
-const st = await getMemberStatus(u.id);
+const st = u ? await getMemberStatus(u.id) : null;
 const sp = Astro.url.searchParams;
+const limiter = u ? u.id : `ip:${await ipHash(Astro.request)}`;
 // No pre-selection of the dearer package: without ?product= the one-off certification is selected,
 // and ALA Complete is shown first and marked as recommended.
 let product: Product = parseProduct(sp.get("product")) ?? "certification";
 let plan: PayPlan = parsePayPlan(sp.get("plan")) ?? "upfront";
 let code = clean(sp.get("code"), 40);
 let error = "";
+let signInSent = "";
 let terms = false, digital = false, instalmentAck = false;
-if (Astro.request.method === "POST" && !st.enrolled) {
+let guest = { name: "", email: "", marketing: false };
+if (Astro.request.method === "POST" && !st?.enrolled) {
   const b = await readBody(Astro.request);
   code = clean(b.code, 40);
   product = parseProduct(b.product) ?? product;
@@ -39,17 +48,46 @@ if (Astro.request.method === "POST" && !st.enrolled) {
   terms = b.terms === "on";
   digital = b.digital === "on";
   instalmentAck = b.instalment_ack === "on";
+  guest = { name: clean(b.name, 80), email: clean(b.email, 200).toLowerCase(), marketing: b.marketing === "on" };
   const wantsInstalments = plan === "instalments" && instalmentsOffered(s.pricing, product);
-  if (code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
+  if (code && !(await rateLimit(`discount:${limiter}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
   else if (b.action === "pay") {
-    if (code && !(await validateDiscount(code, product))) error = "That discount code is not valid. Remove it or try another.";
+    if (!u && b.website) error = "Something went wrong. Try again.";
+    else if (!u && guest.name.length < 2) error = "Enter your full name.";
+    else if (!u && !isValidEmail(guest.email)) error = "Enter a valid email address. Your course access and receipts are sent there.";
+    else if (code && !(await validateDiscount(code, product))) error = "That discount code is not valid. Remove it or try another.";
     else if (!terms) error = "Accept the terms to continue.";
     else if (!digital) error = "Confirm the digital content acknowledgement to continue.";
     else if (wantsInstalments && !instalmentAck) error = "Confirm that you understand the instalment schedule.";
-    else if (!(await rateLimit(`checkout:${u.id}`, 30, 3600))) error = "Too many checkout attempts. Please wait a few minutes and try again.";
+    else if (!u && !(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "The security check did not complete. Try again.";
+    else if (!(await rateLimit(`checkout:${limiter}`, 30, 3600)) || (!u && !(await limitByIp(Astro.request, "guest-checkout", 10, 3600)))) error = "Too many checkout attempts. Please wait a few minutes and try again.";
     else {
       try {
-        return Astro.redirect(await createEnrolmentCheckout(u, { product, plan, discountCode: code || null, visitor: Astro.locals.visitor }), 303);
+        let buyer: { id: string; email: string; name: string; stripe_customer_id: string | null } | null = u;
+        let claimHash: string | null = null;
+        if (!buyer) {
+          // An address that already has an account signs in first, so nobody can pay into, or be
+          // signed in to, someone else's account. The link brings them back to this choice.
+          const existing = adminEmails().includes(guest.email) ? "sign-in" : await reusableCheckoutAccount(guest.email);
+          if (existing === "sign-in") {
+            if (await rateLimit("login:" + guest.email, 5, 3600)) {
+              await issueMagicLink({ email: guest.email, purpose: "login", redirect: `/checkout/enrol?product=${product}&plan=${plan}${code ? `&code=${encodeURIComponent(code)}` : ""}` });
+            }
+            signInSent = guest.email;
+          } else {
+            const id = existing ? existing.id : await createCheckoutAccount(guest);
+            buyer = existing ? existing : { id, email: guest.email, name: guest.name, stripe_customer_id: null };
+            const token = randomToken(32);
+            claimHash = await sha256Hex(token);
+            Astro.cookies.set(CLAIM_COOKIE, token, { path: "/checkout", httpOnly: true, sameSite: "lax", secure: isProduction(), maxAge: 3 * 3600 });
+            await claimReferral(Astro.cookies, id, !existing);
+          }
+        }
+        if (buyer) {
+          const next = await createEnrolmentCheckout(buyer, { product, plan, discountCode: code || null, visitor: Astro.locals.visitor, claimHash });
+          // A fully discounted guest enrolment needs no payment: go straight to the claim step.
+          return Astro.redirect(!u && next.startsWith("/learn") ? "/checkout/success?kind=enrolment" : next, 303);
+        }
       } catch (e) {
         console.error("checkout failed", e);
         const msg = e instanceof Error ? e.message : "";
@@ -59,7 +97,7 @@ if (Astro.request.method === "POST" && !st.enrolled) {
   }
 }
 // Codes in the address (GET) count towards the same per-learner limit as typed ones.
-if (Astro.request.method !== "POST" && code && !(await rateLimit(`discount:${u.id}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
+if (Astro.request.method !== "POST" && code && !(await rateLimit(`discount:${limiter}`, 20, 3600))) { error = "Too many discount code attempts. Please try again later."; code = ""; }
 const discount = code ? await validateDiscount(code, product) : null;
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 const codeMsg = code && !error ? (discount ? `Code ${discount.code} applied.` : "That discount code is not valid.") : "";
@@ -82,7 +120,7 @@ const moduleCount = MODULES.length;
     <div class="wrap co-wrap">
       <p class="breadcrumb"><a href="/pricing">Pricing</a> / Checkout</p>
       <h1 class="co-title">Enrol in the {COURSE.designation} programme</h1>
-      {st.enrolled ? (
+      {st?.enrolled ? (
         <div class="panel">
           <p class="notice notice-ok">You are already enrolled in the programme.</p>
           <a class="btn" href="/learn">Continue studying</a>
@@ -91,6 +129,8 @@ const moduleCount = MODULES.length;
         <form method="post" class="co-grid" novalidate data-checkout>
           <div class="form-card co-form">
             {error && <div class="notice notice-bad" role="alert">{error}</div>}
+            {signInSent && <div class="notice notice-ok" role="status" data-testid="checkout-signin-sent"><strong>This email address already has an Academy account.</strong> We have sent a sign-in link to {signInSent}. It brings you back here to finish enrolling.</div>}
+            {!u && !signInSent && <p class="small muted" data-testid="guest-checkout-note">Already have an account? <a href={`/login?next=${encodeURIComponent(Astro.url.pathname + Astro.url.search)}`}>Sign in</a> first.</p>}
 
             <fieldset class="cm-choice">
               <legend class="h3">Choose your enrolment</legend>
@@ -150,8 +190,19 @@ const moduleCount = MODULES.length;
                 <div class="field"><label class="check"><input type="checkbox" name="instalment_ack" checked={instalmentAck} /> <span>I understand that I am agreeing to {instQ.schedule.length} monthly payments totalling {money(instQ.total)}, collected automatically from my card.</span></label></div>
               </div>
             )}
-            <div class="field"><label class="check"><input type="checkbox" name="terms" checked={terms} required /> <span>I accept the <a href="/terms" target="_blank">terms</a> and have read the <a href="/refunds" target="_blank">refunds and cancellation policy</a>.</span></label></div>
+            {!u && (
+              <fieldset class="cm-choice co-details" data-testid="guest-details">
+                <legend class="h3">Your details</legend>
+                <p class="small muted">We create your account with these details. After payment you go straight to your course, and your receipts and course emails are sent to this address.</p>
+                <div class="field"><label for="g-name">Full name</label><input id="g-name" name="name" type="text" autocomplete="name" required maxlength="80" value={guest.name} /></div>
+                <div class="field"><label for="g-email">Email address</label><input id="g-email" name="email" type="email" autocomplete="email" required maxlength="200" value={guest.email} /></div>
+                <div class="field"><label class="check"><input type="checkbox" name="marketing" checked={guest.marketing} /> <span>Email me about Academy courses and offers, including a few follow-up emails about the free lesson and one reminder if I begin enrolling and do not finish (optional).</span></label></div>
+                <div class="hp" aria-hidden="true"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></div>
+              </fieldset>
+            )}
+            <div class="field"><label class="check"><input type="checkbox" name="terms" checked={terms} required /> <span>I accept the <a href="/terms" target="_blank">terms</a> and have read the <a href="/refunds" target="_blank">refunds and cancellation policy</a>{!u && <> and the <a href="/privacy" target="_blank">privacy notice</a></>}.</span></label></div>
             <div class="field"><label class="check"><input type="checkbox" name="digital" checked={digital} required /> <span>I ask for immediate access to the programme's digital content. I understand that I normally have 14 days to cancel, and that once I begin using the content (for example by starting a paid lesson or assessment) I lose that right to cancel.</span></label></div>
+            {!u && <Turnstile />}
             <button class="btn btn-gold btn-lg co-pay" type="submit" name="action" value="pay">
               {options.map((o) => (
                 <span data-show-for={o.key} hidden={o.key !== selected}>{o.q.total === 0 ? "Complete enrolment" : o.q.plan === "instalments" ? `Continue to payment (${money(o.q.schedule[0])} today)` : `Continue to payment (${money(o.q.total)})`}</span>

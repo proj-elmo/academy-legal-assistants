@@ -2,16 +2,19 @@
 import Base from "~/layouts/Base.astro";
 import "~/styles/pro.css";
 import { pageUser, readBody } from "~/lib/web/http";
-import { completeMockCheckout, parseProduct, paymentsMode, readMockToken, PRODUCT_NAMES } from "~/lib/server/payments";
+import { CLAIM_COOKIE, claimMatchesUser, completeMockCheckout, parseProduct, paymentsMode, readMockToken, PRODUCT_NAMES } from "~/lib/server/payments";
 import { getSettings } from "~/lib/server/settings";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
 
 /** Simulated checkout for PAYMENTS_MODE=mock (development and automated tests only). */
 if (paymentsMode() !== "mock") return new Response("Not found", { status: 404 });
-const u = pageUser(Astro);
-if (u instanceof Response) return u;
 const s = await getSettings();
 let token = Astro.url.searchParams.get("t") ?? "";
+// Guests (guest checkout) are identified by their checkout claim instead of a session.
+const claimed = !Astro.locals.user ? await readMockToken(String(Astro.url.searchParams.get("t") ?? "")).catch(() => null) : null;
+const guestOk = !!claimed && (await claimMatchesUser(Astro.cookies.get(CLAIM_COOKIE)?.value, String(claimed.userId)));
+const u = guestOk ? { id: String(claimed!.userId) } : pageUser(Astro);
+if (u instanceof Response) return u;
 let error = "";
 if (Astro.request.method === "POST") {
   const b = await readBody(Astro.request);

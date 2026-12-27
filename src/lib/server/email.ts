@@ -29,7 +29,9 @@ export type TemplateId =
   // ALA Briefing: double opt-in confirmation (transactional: it is the reply to a sign-up request)
   | "newsletter-confirm"
   // ALA Briefing editions (sent only to confirmed subscribers, always with one-click unsubscribe)
-  | "newsletter-campaign";
+  | "newsletter-campaign"
+  // Sent once when a payment is refunded, in full or in part (from the admin panel or from Stripe).
+  | "payment-refunded";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
@@ -113,6 +115,7 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
           ...(d.schedule ? [`Your interest-free instalments: ${e(d.schedule)}. They are collected automatically from the card you used and stop after the final instalment. If a payment fails you can continue studying, but the final examination and your certificate are held until your payments are up to date.`] : []),
           ...(d.includedMonths ? [`Your ${e(d.includedMonths)} months of membership and Academy CPD access begin on the day you are certified, not today.`] : []),
           "To be awarded ALA certification you must pass each graded module assessment, the required certification simulations and the final examination. Your progress is saved as you go.",
+          "To sign in on any device, enter this email address on the sign-in page and we send you a link. There is no password.",
           "Your payment provider issues the receipt. Keep this email for your records.",
         ],
         cta: { label: "Start Module 1", url: appUrl("/learn") },
@@ -263,6 +266,25 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [`<strong>${e(d.from)}</strong> has replied to your enquiry:`, `<span style="white-space:pre-wrap">${e(d.message)}</span>`, d.contact ? `They have shared these contact details: <strong>${e(d.contact)}</strong>` : "This email address does not accept replies. If they have not shared contact details, you can send a further enquiry through their profile."],
         footnote: "Apart from ALA certification status, the information on directory profiles is self-declared and has not been checked by the Academy. Make your own checks before engaging anyone.",
       });
+    case "payment-refunded": {
+      const full = d.full === "yes";
+      const access = !full
+        ? "This is a partial refund. Your access is unchanged."
+        : d.what === "enrolment"
+          ? "Your enrolment has ended, so the paid modules, assessments and examination are no longer available. Your account remains open, and you can still use the free lessons."
+          : "";
+      return L(full ? "Your refund has been issued" : "Your partial refund has been issued", {
+        preheader: `We have refunded ${d.amount} to the card you paid with.`,
+        heading: full ? "Your refund has been issued" : "Your partial refund has been issued",
+        paragraphs: [
+          `${e(d.name)}, we have refunded <strong>${e(d.amount)}</strong> for your ${e(d.what)} to the card you paid with.`,
+          "Refunds usually take 5 to 10 working days to appear on your statement, depending on your bank.",
+          ...(access ? [access] : []),
+          "If you have a question about this refund, contact us and quote the email address this message was sent to.",
+        ],
+        cta: { label: "Contact the Academy", url: appUrl("/contact") },
+      });
+    }
     case "subscription-cancelled":
       return L("Your ALA membership has been cancelled", {
         preheader: "You remain ALA Certified.",
@@ -666,5 +688,5 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
   "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "support-admin", "group-invite",
-  "newsletter-confirm", "newsletter-campaign",
+  "newsletter-confirm", "newsletter-campaign", "payment-refunded",
 ];

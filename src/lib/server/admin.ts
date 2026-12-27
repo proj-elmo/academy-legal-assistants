@@ -293,7 +293,7 @@ export function londonMidnight(day = londonDay()): number {
 
 /** Representative sample data covering every placeholder the templates use. */
 export const EMAIL_SAMPLE: Record<string, string | number> = {
-  listed: "yes",
+  listed: "yes", full: "yes", what: "enrolment",
   name: "Alex Example", url: "https://example.com/sample-link", purpose: "login", credential: "ALA-2026-ABCD-EFGH", date: "16 December 2027",
   amount: "£149.00", total: "£179.00", product: "ALA Complete", schedule: "", includedMonths: 12, n: 2, of: 3, final: "", complete: "£179.00", days: 30,
   monthly: "£9.99", annual: "£99.00", certification: "£149.00", instalments: 3, instalment: "£59.66", months: 12, cpdUnits: 4, xp: 120, startsOn: "",

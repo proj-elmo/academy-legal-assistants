@@ -40,7 +40,15 @@ export async function cleanup() {
     run("UPDATE enquiries SET message = '[removed after retention period]', email = 'removed', phone = NULL WHERE created_at < ? AND email != 'removed'", t - 730 * DAY_MS),
     run("DELETE FROM usage_counters WHERE day != 'cron' AND day < ?", addDaysToDay(londonDay(), -400)),
   ]);
-  return res.map((r) => r.meta.changes ?? 0);
+  // Guest checkout accounts that were never paid for and never signed in to are removed after 30
+  // days (anonymised, as for account deletion), so an address someone else typed is not kept.
+  const stale = await all<{ id: string }>(
+    `SELECT u.id FROM users u WHERE u.created_via = 'checkout' AND u.last_login_at IS NULL AND u.email_verified_at IS NULL AND u.status = 'active'
+       AND u.created_at < ? AND NOT EXISTS (SELECT 1 FROM payments p WHERE p.user_id = u.id) AND NOT EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id) LIMIT 200`,
+    t - 30 * DAY_MS);
+  const { anonymiseUser } = await import("./engagement");
+  for (const u of stale) await anonymiseUser(u.id);
+  return [...res.map((r) => r.meta.changes ?? 0), stale.length];
 }
 
 /** Recompute denormalised directory tiers where a status can have changed by the passage of time. */

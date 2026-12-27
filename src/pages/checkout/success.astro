@@ -4,18 +4,30 @@ import "~/styles/pro.css";
 import { pageUser } from "~/lib/web/http";
 import { getMemberStatus } from "~/lib/server/status";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
-import { instalmentState, PRODUCT_NAMES } from "~/lib/server/payments";
+import { CLAIM_COOKIE, claimCheckoutAccount, instalmentState, PRODUCT_NAMES } from "~/lib/server/payments";
+import { createSession } from "~/lib/server/auth";
 import { getSettings } from "~/lib/server/settings";
 
-const u = pageUser(Astro);
+// Guest checkout: sign in the browser that started the checkout once the enrolment is confirmed.
+let guestPending = false;
+if (!Astro.locals.user) {
+  const claim = await claimCheckoutAccount(Astro.cookies.get(CLAIM_COOKIE)?.value);
+  if (claim && claim !== "pending") {
+    await createSession(Astro.cookies, claim.userId, Astro.request.headers.get("user-agent"));
+    Astro.cookies.delete(CLAIM_COOKIE, { path: "/checkout" });
+    return Astro.redirect(Astro.url.pathname + Astro.url.search, 303);
+  }
+  guestPending = claim === "pending";
+}
+const u = guestPending ? null : pageUser(Astro);
 if (u instanceof Response) return u;
-const st = await getMemberStatus(u.id);
+const st = u ? await getMemberStatus(u.id) : null;
 const kindParam = Astro.url.searchParams.get("kind");
 const stripeSession = Astro.url.searchParams.has("session_id");
 // With Stripe the webhook confirms payment; this page reflects whatever has been recorded so far.
-const kind = kindParam === "subscription" || kindParam === "enrolment" ? kindParam : st.subscriptionActive ? "subscription" : "enrolment";
-const confirmed = kind === "enrolment" ? st.enrolled : st.subscriptionActive;
-const inst = kind === "enrolment" && confirmed ? await instalmentState(u.id) : null;
+const kind = guestPending ? "enrolment" : kindParam === "subscription" || kindParam === "enrolment" ? kindParam : st!.subscriptionActive ? "subscription" : "enrolment";
+const confirmed = !!st && (kind === "enrolment" ? st.enrolled : st.subscriptionActive);
+const inst = u && kind === "enrolment" && confirmed ? await instalmentState(u.id) : null;
 const s = await getSettings();
 const money = (p: number) => fmtMoney(p, s.pricing.currency);
 ---
@@ -27,6 +39,7 @@ const money = (p: number) => fmtMoney(p, s.pricing.currency);
         {kind === "enrolment" ? (
           <>
             <h1 class="co-title">{confirmed ? "You are enrolled" : "We are confirming your payment"}</h1>
+            {guestPending && <p class="small muted" data-testid="guest-confirming">This page refreshes by itself. As soon as your payment is confirmed you are signed in and taken to your course.</p>}
             <p>{confirmed ? "Your enrolment in the ALA Certified Legal Assistant programme is confirmed, and every module is now open to you. We have sent a confirmation email." : "Confirmation usually takes a few seconds. Refresh this page shortly. You will also receive a confirmation email."}</p>
             {inst && <p data-testid="enrolled-product">Enrolment: <strong>{PRODUCT_NAMES[inst.product]}</strong>{inst.plan === "instalments" ? `, ${inst.count} interest-free monthly instalments (${inst.paid} of ${inst.count} paid)` : ", paid in full"}.</p>}
             {inst && inst.plan === "instalments" && !inst.complete && inst.nextDue && <p class="small muted">Next instalment: {money(inst.nextAmount ?? 0)} on {fmtDate(inst.nextDue)}, collected automatically.</p>}
@@ -36,12 +49,12 @@ const money = (p: number) => fmtMoney(p, s.pricing.currency);
         ) : (
           <>
             <h1 class="co-title">{confirmed ? "Membership confirmed" : "We are confirming your membership"}</h1>
-            {confirmed && (st.activeVerified
+            {confirmed && (st!.activeVerified
               ? <p>You hold Active ALA Certified status, and your profile and verification page show the active badge. Active status is current until <strong>{fmtDate(st.verificationValidUntil)}</strong>.</p>
               : <p>Your membership is active. Pass {s.cpd.unitsRequired} CPD units to reinstate Active ALA Certified status and the active badge.</p>)}
             {!confirmed && <p>Confirmation usually takes a few seconds. Refresh this page shortly.</p>}
             <div class="btn-row">
-              {confirmed && !st.activeVerified ? <a class="btn btn-lg" href="/cpd">Browse CPD units</a> : <a class="btn btn-lg" href="/membership/manage">Manage your membership</a>}
+              {confirmed && !st!.activeVerified ? <a class="btn btn-lg" href="/cpd">Browse CPD units</a> : <a class="btn btn-lg" href="/membership/manage">Manage your membership</a>}
               <a class="btn btn-ghost" href="/certificate/mine">View your certificate</a>
             </div>
           </>
@@ -50,4 +63,10 @@ const money = (p: number) => fmtMoney(p, s.pricing.currency);
       </div>
     </div>
   </section>
+  {guestPending && (
+    <script>
+      // Stripe confirms the payment by webhook, usually within seconds; check again until it has.
+      setTimeout(() => location.reload(), 3000);
+    </script>
+  )}
 </Base>

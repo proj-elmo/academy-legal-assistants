@@ -1,6 +1,6 @@
 import { all, batch, first, run } from "./db";
 import { appUrl, getEnv, isProduction } from "./env";
-import { hmacHex, newId, randomToken, timingSafeEqual } from "./crypto";
+import { hmacHex, newId, randomToken, sha256Hex, timingSafeEqual } from "./crypto";
 import { getSettings, type Settings } from "./settings";
 import { sendEmail } from "./email";
 import { audit, raiseAlert } from "./security";
@@ -289,7 +289,7 @@ async function recordCheckoutAttempt(o: { userId: string; product: string; plan:
 
 export async function createEnrolmentCheckout(
   user: CheckoutUser,
-  opts: { product?: Product; plan?: PayPlan; discountCode?: string | null; visitor?: string | null } | string | null = {},
+  opts: { product?: Product; plan?: PayPlan; discountCode?: string | null; visitor?: string | null; claimHash?: string | null } | string | null = {},
 ): Promise<string> {
   const o = typeof opts === "string" || opts === null ? { discountCode: opts } : opts;
   const already = await first("SELECT 1 AS x FROM enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'", user.id, COURSE_ID);
@@ -298,6 +298,7 @@ export async function createEnrolmentCheckout(
   const d = await validateDiscount(o.discountCode, o.product ?? "certification");
   const q = quoteEnrolment(s.pricing, o.product ?? "certification", o.plan ?? "upfront", d);
   const attemptId = await recordCheckoutAttempt({ userId: user.id, product: q.product, plan: q.plan, amount: q.total, visitor: o.visitor });
+  if (o.claimHash) await run("UPDATE checkout_attempts SET claim_hash = ? WHERE id = ?", o.claimHash, attemptId);
   if (q.total === 0) {
     // A 100% discount needs no payment; fulfil directly. The code's use is claimed atomically first,
     // so concurrent requests cannot take it past its redemption limit.
@@ -326,6 +327,35 @@ export async function createEnrolmentCheckout(
   }));
   await run("UPDATE checkout_attempts SET provider_ref = ? WHERE id = ?", session.id ?? null, attemptId);
   return session.url as string;
+}
+
+/**
+ * Guest checkout: the browser that started a checkout holds a one-time token (httpOnly cookie) whose
+ * hash is on the attempt. Once the enrolment is confirmed, that browser — and only that browser — is
+ * signed in to the account checkout created, provided nobody has signed in to it and its address
+ * has not been confirmed by someone else. The token is consumed on use and expires after 3 hours.
+ */
+export const CLAIM_COOKIE = "ala_checkout_claim";
+
+/** Whether this browser's checkout claim belongs to the given account (development test checkout only). */
+export async function claimMatchesUser(token: string | undefined, userId: string): Promise<boolean> {
+  if (!token || token.length < 20 || token.length > 100) return false;
+  return !!(await first("SELECT 1 AS x FROM checkout_attempts WHERE claim_hash = ? AND user_id = ? AND created_at > ?", await sha256Hex(token), userId, Date.now() - 3 * 3_600_000));
+}
+
+export async function claimCheckoutAccount(token: string | undefined): Promise<{ userId: string } | "pending" | null> {
+  if (!token || token.length < 20 || token.length > 100) return null;
+  const hash = await sha256Hex(token);
+  const a = await first<{ id: string; user_id: string; created_at: number }>(
+    "SELECT id, user_id, created_at FROM checkout_attempts WHERE claim_hash = ? ORDER BY created_at DESC LIMIT 1", hash);
+  if (!a || a.created_at < Date.now() - 3 * 3_600_000) return null;
+  const u = await first<{ created_via: string | null; last_login_at: number | null; email_verified_at: number | null; status: string; role: string }>(
+    "SELECT created_via, last_login_at, email_verified_at, status, role FROM users WHERE id = ?", a.user_id);
+  if (!u || u.status !== "active" || u.role !== "user" || u.created_via !== "checkout" || u.last_login_at || u.email_verified_at) return null;
+  const enrolled = await first("SELECT 1 AS x FROM enrolments WHERE user_id = ? AND course_id = ? AND status = 'active'", a.user_id, COURSE_ID);
+  if (!enrolled) return "pending";
+  const used = await run("UPDATE checkout_attempts SET claim_hash = NULL WHERE id = ? AND claim_hash = ?", a.id, hash);
+  return used.meta.changes ? { userId: a.user_id } : null;
 }
 
 /** The membership row that ALA Complete includes, if any. */
@@ -699,11 +729,25 @@ export async function applyRefund(o: { provider: string; providerRef?: string | 
   );
   if (!p) return false;
   const full = o.full || o.refundedPence >= p.amount_pence;
-  await run("UPDATE payments SET refunded_pence = ?, status = ? WHERE id = ?", o.refundedPence, full ? "refunded" : "partially_refunded", p.id);
+  const status = full ? "refunded" : "partially_refunded";
+  // Only a real change counts: an admin refund is applied at once and again when Stripe's
+  // charge.refunded arrives, and the customer must get one confirmation, not two.
+  const changed = await run("UPDATE payments SET refunded_pence = ?, status = ? WHERE id = ? AND (refunded_pence != ? OR status != ?)", o.refundedPence, status, p.id, o.refundedPence, status);
+  if (!changed.meta.changes) return true;
   await (await import("./commissions")).onPaymentRefunded(p.id);
   // A refunded instalment enrolment must not go on collecting instalments.
   if (full && p.kind === "enrolment") await revokeEnrolment(p.user_id);
   await audit(null, "payment.refunded", p.id, { full, refundedPence: o.refundedPence });
+  try {
+    const u = await first<{ email: string; name: string; status: string }>("SELECT email, name, status FROM users WHERE id = ?", p.user_id);
+    if (u && u.status !== "deleted") {
+      const cur = (await first<{ currency: string }>("SELECT currency FROM payments WHERE id = ?", p.id))?.currency ?? "gbp";
+      await sendEmail("payment-refunded", u.email, {
+        name: u.name, amount: fmtMoney(o.refundedPence, cur), full: full ? "yes" : "no",
+        what: p.kind === "subscription" ? "membership" : p.kind === "instalment" ? "instalment" : "enrolment",
+      }, p.user_id);
+    }
+  } catch (e) { console.error("refund email failed", e); }
   return true;
 }
 

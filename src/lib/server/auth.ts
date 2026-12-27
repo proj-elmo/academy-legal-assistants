@@ -150,9 +150,12 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
   );
   if (!claimed) return { error: "used" };
   if (claimed.expires_at < Date.now()) return { error: "expired" };
-  const user = await first<{ id: string; status: string }>("SELECT id, status FROM users WHERE email = ?", claimed.email);
+  const user = await first<{ id: string; status: string; email_verified_at: number | null; created_via: string | null }>("SELECT id, status, email_verified_at, created_via FROM users WHERE email = ?", claimed.email);
   if (user) {
     if (user.status !== "active") return { error: "inactive" };
+    // An account created at checkout is confirmed by its first emailed link. Sessions issued
+    // before that (on the checkout success page) end, so only the owner of the address keeps access.
+    if (!user.email_verified_at && user.created_via === "checkout") await revokeAllSessions(user.id);
     await run("UPDATE users SET email_verified_at = COALESCE(email_verified_at, ?) WHERE id = ?", Date.now(), user.id);
     return { userId: user.id, redirect: claimed.redirect, created: false };
   }
@@ -176,6 +179,40 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
   await track("register", { userId: id });
   await sendEmail("welcome", claimed.email, { name, listed: meta.listed ? "yes" : "no" }, id);
   return { userId: id, redirect: claimed.redirect, created: true };
+}
+
+/**
+ * Guest checkout: create an account before payment, without signing anyone in. The address is not
+ * yet confirmed (email_verified_at stays empty) and the profile is not listed in the directory.
+ * Never used for administrator addresses, which must sign in through an emailed link.
+ */
+export async function createCheckoutAccount(o: { email: string; name: string; marketing: boolean }): Promise<string> {
+  if (adminEmails().includes(o.email)) throw new Error("admin address");
+  const id = newId("u_");
+  const name = clean(o.name || o.email.split("@")[0], 80);
+  const t = Date.now();
+  await run(
+    "INSERT INTO users (id, email, name, role, created_at, email_verified_at, marketing_opt_in, marketing_consent_at, unsubscribe_token, pseudonym, created_via) VALUES (?, ?, ?, 'user', ?, NULL, ?, ?, ?, ?, 'checkout')",
+    id, o.email, name, t, o.marketing ? 1 : 0, o.marketing ? t : null, randomToken(18), `Learner ${id.slice(-4).toUpperCase()}`,
+  );
+  await ensureProfile(id, name, 0, false);
+  await audit(id, "user.register", id, { via: "checkout" });
+  await track("register", { userId: id, props: { via: "checkout" } });
+  return id;
+}
+
+/**
+ * Whether guest checkout may use the account that already holds this address: only an account that
+ * guest checkout itself created, that nobody has signed in to and that has no active enrolment
+ * (a buyer who left an earlier checkout unpaid). Any other account must sign in first.
+ */
+export async function reusableCheckoutAccount(email: string): Promise<{ id: string; name: string; email: string; stripe_customer_id: string | null } | "sign-in" | null> {
+  const u = await first<{ id: string; name: string; email: string; stripe_customer_id: string | null; created_via: string | null; last_login_at: number | null; email_verified_at: number | null; status: string }>(
+    "SELECT id, name, email, stripe_customer_id, created_via, last_login_at, email_verified_at, status FROM users WHERE email = ?", email);
+  if (!u) return null;
+  if (u.status !== "active" || u.created_via !== "checkout" || u.last_login_at || u.email_verified_at) return "sign-in";
+  const enrolled = await first("SELECT 1 AS x FROM enrolments WHERE user_id = ? AND status = 'active'", u.id);
+  return enrolled ? "sign-in" : { id: u.id, name: u.name, email: u.email, stripe_customer_id: u.stripe_customer_id };
 }
 
 /** Promote configured administrator emails on sign-in (bootstrap without manual SQL). */
