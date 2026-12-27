@@ -1,0 +1,51 @@
+---
+/**
+ * A small info box that opens on hover, keyboard focus or tap, without leaving the page.
+ * The trigger is a real button (aria-expanded, aria-controls); Escape closes it.
+ */
+interface Props { label: string; id: string }
+const { label, id } = Astro.props;
+---
+<span class="infotip" data-infotip>
+  <button type="button" class="infotip-btn" aria-expanded="false" aria-controls={id}>{label}<span class="infotip-i" aria-hidden="true">i</span></button>
+  <span class="infotip-box" id={id} role="note"><button type="button" class="infotip-x" aria-label="Close">×</button><slot /></span>
+</span>
+<style>
+  .infotip { position: relative; display: inline-block; }
+  .infotip-btn { all: unset; cursor: pointer; color: var(--green-900); text-decoration: underline; text-underline-offset: 0.18em; display: inline-flex; align-items: center; gap: 0.35em; }
+  .infotip-btn:focus-visible { outline: none; box-shadow: var(--focus); border-radius: 2px; }
+  .infotip-i { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; border: 1px solid currentColor; border-radius: 50%; font-size: 0.75em; line-height: 1; text-decoration: none; font-weight: 600; }
+  .infotip-box { position: absolute; z-index: 30; bottom: calc(100% + 0.5rem); left: 50%; transform: translateX(-50%); width: min(21rem, 80vw); padding: 0.85rem 1rem; background: var(--white); color: var(--ink); border: 1px solid var(--rule-strong); border-radius: var(--r); box-shadow: var(--shadow-2); font-size: 0.85rem; line-height: 1.5; text-align: left; visibility: hidden; opacity: 0; transition: opacity 0.15s var(--ease), visibility 0.15s; }
+  .infotip-box :global(p) { margin: 0 0 0.5rem; }
+  .infotip-box :global(p:last-child) { margin-bottom: 0; }
+  .infotip-box :global(ul) { margin: 0 0 0.5rem; padding-left: 1.1rem; }
+  .infotip[data-open] .infotip-box { visibility: visible; opacity: 1; }
+  .infotip-x { display: none; }
+  /* Touch screens: a visible close button in the corner. */
+  @media (hover: none) {
+    .infotip-box { padding-right: 2.4rem; }
+    .infotip-x { all: unset; display: grid; place-items: center; position: absolute; top: 0.35rem; right: 0.35rem; width: 1.9rem; height: 1.9rem; font-size: 1.25rem; line-height: 1; color: var(--ink-2); border-radius: var(--r); cursor: pointer; }
+    .infotip-x:focus-visible { box-shadow: var(--focus); }
+  }
+  /* Small screens: a panel along the bottom of the screen, so it never runs off the edge. */
+  @media (max-width: 640px) { .infotip-box { position: fixed; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; top: auto; width: auto; transform: none; z-index: 70; max-height: 60vh; overflow-y: auto; box-shadow: 0 -2px 24px rgba(20, 38, 31, 0.18); } }
+  @media (prefers-reduced-motion: reduce) { .infotip-box { transition: none; } }
+</style>
+<script>
+  // Opens on hover and keyboard focus, and closes when the pointer leaves or focus moves on.
+  // On touch screens a tap toggles it. Escape and a tap elsewhere close it.
+  for (const tip of document.querySelectorAll<HTMLElement>("[data-infotip]")) {
+    const btn = tip.querySelector<HTMLButtonElement>(".infotip-btn")!;
+    const set = (open: boolean) => { tip.toggleAttribute("data-open", open); btn.setAttribute("aria-expanded", String(open)); };
+    let touch = false;
+    tip.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") set(true); });
+    tip.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") set(false); });
+    btn.addEventListener("pointerdown", (e) => { touch = e.pointerType !== "mouse"; });
+    btn.addEventListener("click", () => { if (touch) set(!tip.hasAttribute("data-open")); touch = false; });
+    btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) set(true); });
+    btn.addEventListener("blur", (e) => { if (!tip.contains(e.relatedTarget as Node)) set(false); });
+    tip.querySelector<HTMLButtonElement>(".infotip-x")!.addEventListener("click", (e) => { e.stopPropagation(); set(false); btn.focus({ preventScroll: true }); });
+    tip.addEventListener("keydown", (e) => { if (e.key === "Escape") set(false); });
+    document.addEventListener("pointerdown", (e) => { if (!tip.contains(e.target as Node)) set(false); });
+  }
+</script>

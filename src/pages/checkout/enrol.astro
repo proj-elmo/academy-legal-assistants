@@ -1,5 +1,6 @@
 ---
 import Base from "~/layouts/Base.astro";
+import InfoTip from "~/components/InfoTip.astro";
 import "~/styles/pro.css";
 import "~/styles/commerce.css";
 import { pageUser, readBody } from "~/lib/web/http";
@@ -182,7 +183,15 @@ const moduleCount = MODULES.length;
                 )}
               </div>
             ))}
-            <p class="small muted">Earned certification does not lapse. Active ALA Certified status also requires an active membership and {s.cpd.unitsRequired} Academy CPD units passed in each certification year. <a href="/pricing#active">How active certification works</a>.</p>
+            <div class="small muted">Earned certification does not lapse. Active ALA Certified status also requires an active membership and {s.cpd.unitsRequired} Academy CPD units passed in each certification year. <InfoTip label="How active certification works" id="active-tip">
+                <p><strong>ALA Certified</strong> is earned once and does not lapse. It stays on your verification page.</p>
+                <p><strong>Active ALA Certified</strong> shows employers your certification is current. In each certification year you need:</p>
+                <ul>
+                  <li>an active membership ({money(s.pricing.monthlyPence)} a month or {money(s.pricing.annualPence)} a year, or included with ALA Complete)</li>
+                  <li>{s.cpd.unitsRequired} Academy CPD units passed</li>
+                </ul>
+                <p>If a year ends without both, Active status lapses and your certification remains. Meeting both again reinstates it.</p>
+              </InfoTip></div>
           </aside>
         </form>
       )}
