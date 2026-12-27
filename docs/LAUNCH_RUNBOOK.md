@@ -97,7 +97,7 @@ npx wrangler deploy -c .cloudflare/wrangler.production.json
 
 Add `PROD_R2=1` once R2 is enabled on the account and the `ala-files` bucket exists. Without it, the site runs without file storage: no photo uploads, Insights image uploads, partner resource files or nightly backups.
 
-**Done on 27 December 2026:** `ala-db` was created in Western Europe, both Workers were deployed with the founder's two admin addresses, and `academyoflegalassistants.com` and `www` were attached as custom domains. R2 was not yet enabled, so the site was deployed without file storage. The first deploy creates the `ala-db` database and the `ala-files` bucket. The database tables are created on the first request.
+**Done on 27 December 2026:** `ala-db` was created in Western Europe, both Workers were deployed with the founder's two admin addresses, and `academyoflegalassistants.com` and `www` were attached as custom domains. The `ala-files` R2 bucket was created in Western Europe the same day and bound with `PROD_R2=1`, which every production deploy now needs. The first deploy creates the `ala-db` database and the `ala-files` bucket. The database tables are created on the first request.
 
 Then attach the domain: Workers & Pages → `academy-legal-assistants` → Settings → Domains & Routes → add `academyoflegalassistants.com` and `www.academyoflegalassistants.com`.
 
