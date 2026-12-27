@@ -323,7 +323,7 @@
   ]
 }
 ---
-## What does a legal assistant do?
+## What the job involves
 
 If you are working out how to become a legal assistant, start with what the role involves, because firms use the title to mean quite different things. In one firm it is an entry-level administrative post; in another it is close to paralegal work. The core is the same: you support solicitors and other lawyers in running client matters. That means keeping files in order, preparing and checking documents, managing diaries and deadlines, handling letters and calls, and giving the solicitor what they need before they ask for it. Our guide to [a legal assistant's day-to-day duties](/insights/what-does-a-legal-assistant-do) describes a typical day.
 
@@ -419,7 +419,7 @@ Your reputation is formed in the first few months. Learn the firm's procedures, 
 
 {{exercise:htb-first-steps-order}}
 
-## Can you become a legal assistant with no legal experience?
+## Starting without legal experience
 
 Most people start without any. The question is how to persuade a firm to take you on. The answer is usually a combination of transferable experience, visible effort to learn, and willingness to start in a role such as legal administration, reception, the post room or document support. Our guide to [getting a legal assistant job with no experience](/insights/legal-assistant-without-experience) has specific approaches, including which entry roles lead most naturally into legal assistant work.
 
