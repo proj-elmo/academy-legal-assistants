@@ -60,6 +60,13 @@ function previewGate(request: Request): Response | null {
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const url = new URL(ctx.request.url);
   const path = url.pathname;
+  // One public host: www (and any other alias of the live site) redirects permanently to APP_URL.
+  if (isProduction() && getEnv().APP_URL) {
+    const canonical = new URL(getEnv().APP_URL);
+    if (url.hostname !== canonical.hostname && url.hostname === "www." + canonical.hostname) {
+      return new Response(null, { status: 301, headers: { location: canonical.origin + path + url.search, "cache-control": "public, max-age=86400" } });
+    }
+  }
   // Stripe cannot send the preview password; the webhook verifies Stripe's signature itself.
   if (isPreview() && !(path === "/api/stripe/webhook" && ctx.request.method === "POST")) {
     const gate = previewGate(ctx.request);
