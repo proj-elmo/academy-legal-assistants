@@ -96,3 +96,21 @@ describe("addMonths clamps to month end", () => {
     expect(new Date(addMonths(Date.UTC(2027, 11, 31), 2)).toISOString()).toBe("2028-02-29T00:00:00.000Z");
   });
 });
+
+import { looksLikeBrowserPageview } from "~/lib/server/analytics";
+describe("visitor analytics filter", () => {
+  const h = (o: Record<string, string>) => new Headers(o);
+  const browser = { "user-agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36", "accept-language": "en-GB,en;q=0.9", accept: "text/html,application/xhtml+xml,*/*;q=0.8" };
+  it("counts a normal browser page load", () => expect(looksLikeBrowserPageview(h(browser))).toBe(true));
+  it("skips scripts, scanners and headless browsers", () => {
+    expect(looksLikeBrowserPageview(h({ ...browser, "user-agent": "node" }))).toBe(false);
+    expect(looksLikeBrowserPageview(h({ ...browser, "user-agent": "Mozilla/5.0 zgrab/0.x" }))).toBe(false);
+    expect(looksLikeBrowserPageview(h({ ...browser, "user-agent": "Mozilla/5.0 HeadlessChrome/131" }))).toBe(false);
+  });
+  it("skips requests without browser headers, and prefetches", () => {
+    const { "accept-language": _, ...noLang } = browser;
+    expect(looksLikeBrowserPageview(h(noLang))).toBe(false);
+    expect(looksLikeBrowserPageview(h({ ...browser, accept: "*/*" }))).toBe(false);
+    expect(looksLikeBrowserPageview(h({ ...browser, "sec-purpose": "prefetch;prerender" }))).toBe(false);
+  });
+});

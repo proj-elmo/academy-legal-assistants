@@ -1,6 +1,6 @@
 import { defineMiddleware } from "astro:middleware";
 import { getSessionUser } from "~/lib/server/auth";
-import { BOT_UA, track } from "~/lib/server/analytics";
+import { BOT_UA, looksLikeBrowserPageview, track } from "~/lib/server/analytics";
 import { getEnv, isPreview, isProduction, rememberOrigin } from "~/lib/server/env";
 import { hmacHex, randomToken, timingSafeEqual } from "~/lib/server/crypto";
 import { clientIp } from "~/lib/server/security";
@@ -146,7 +146,8 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       response.headers.set("Cache-Control", "private, no-store");
       if (isPrivate) response.headers.set("X-Robots-Tag", "noindex, nofollow");
     }
-    if (ctx.request.method === "GET" && response.status < 400 && !BOT_UA.test(ua) && !path.startsWith("/api/") && !path.startsWith("/admin")) {
+    // Visitor analytics count people, not scripts, scanners or the operations team.
+    if (ctx.request.method === "GET" && response.status < 400 && looksLikeBrowserPageview(ctx.request.headers) && ctx.locals.user?.role !== "admin" && !path.startsWith("/api/") && !path.startsWith("/admin")) {
       const ref = ctx.request.headers.get("referer");
       const external = ref && !ref.startsWith(url.origin) ? ref : null;
       const p = track("pageview", { path, userId: ctx.locals.user?.id ?? null, visitor: ctx.locals.visitor, referrer: external, props: url.searchParams.get("utm_source") ? { utm: url.searchParams.get("utm_source") } : undefined });
