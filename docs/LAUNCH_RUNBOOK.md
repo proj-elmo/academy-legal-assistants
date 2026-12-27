@@ -25,7 +25,7 @@ Technical background is in `DEPLOYMENT.md`; outstanding founder decisions are in
 
 From `TASKS.md`, "Needs founder input before launch":
 
-- company name, number and address, the ICO number and the VAT position;
+- company name, number and address, the ICO number and the VAT position. The founder chose (27 December 2026) not to name the legal entity yet, so the placeholders were removed from `/terms`, `/privacy` and `/affiliates/terms`, which now name only "the Academy of Legal Assistants". Add the entity back to all three when it is confirmed;
 - lawyer review of the Terms, Refunds, Privacy and affiliate documents;
 - a qualified review of the course and CPD content;
 - the font licence;
