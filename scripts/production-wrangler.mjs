@@ -67,7 +67,7 @@ writeFileSync(root + "wrangler.production.json", JSON.stringify({
     EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>",
     PAYMENTS_MODE: "stripe",
     ADMIN_EMAILS: admins,
-    TURNSTILE_SITE_KEY: "",
+    TURNSTILE_SITE_KEY: "0x4AAAAAAHDkvMiGMhGghIL3", // public site key (shown in page HTML); the secret is a Worker secret
   },
 }, null, 1));
 console.log("Wrote .cloudflare/wrangler.production-static.json and wrangler.production.json" + (process.env.PROD_R2 === "1" ? " (with R2)" : " (without R2)"));
