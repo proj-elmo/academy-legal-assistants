@@ -147,7 +147,7 @@ The production database starts empty.
 
 2. Run `crawl` and `analyse` the same way.
 3. In Admin → Insights → Articles, select the articles approved for launch and use **Publish selected together**.
-4. Apply the publication dates from `content/insights/publication-dates.json` with the admin action `set-published-dates`. These are the dates agreed on the preview: one article every 10 business days, back from 21 December 2026, with 35 marked "Updated 23 December 2026". **Decide first** whether production should keep them or show the real launch date.
+4. Apply the publication dates from `content/insights/publication-dates.json` with the admin action `set-published-dates`. These are the dates agreed on the preview: one article every 10 business days, back from 21 December 2026, with 35 marked "Updated 23 December 2026". **Decided on 27 December 2026:** production keeps these back-dated dates.
 5. Decide on the open SEO conflicts in SEO → Conflicts. On the preview, five articles are held by them.
 
 Published articles no longer link to unpublished ones: those links show as plain text until the target article goes live.
