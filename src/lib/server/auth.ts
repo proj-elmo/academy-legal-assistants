@@ -136,7 +136,7 @@ export async function issueMagicLink(opts: { email: string; purpose: "login" | "
     opts.meta ? JSON.stringify(opts.meta) : null,
   );
   const url = appUrl(`/auth/verify?token=${encodeURIComponent(token)}`);
-  await sendEmail("magic-link", email, { name: existing?.name ?? opts.meta?.name, url, purpose }, existing?.id);
+  await sendEmail("magic-link", email, { name: existing?.name ?? opts.meta?.name, url, purpose, listed: opts.meta ? (opts.meta.listed ? "yes" : "no") : undefined }, existing?.id);
   return { sent: true };
 }
 
@@ -174,7 +174,7 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
     try { await (await import("./referrals")).attachReferralToUser(meta.ref, meta.refCampaign ?? null, id, "link"); } catch { /* never block registration */ }
   }
   await track("register", { userId: id });
-  await sendEmail("welcome", claimed.email, { name }, id);
+  await sendEmail("welcome", claimed.email, { name, listed: meta.listed ? "yes" : "no" }, id);
   return { userId: id, redirect: claimed.redirect, created: true };
 }
 

@@ -40,10 +40,10 @@ interface Rendered { subject: string; html: string; text: string }
 const C = { navy: "#14261F", ivory: "#F7F3EA", gold: "#9A7A2E", ink: "#1C2321", muted: "#5B6461", rule: "#E2DCCD" };
 
 function layout(opts: { preheader: string; heading: string; paragraphs: string[]; cta?: { label: string; url: string }; footnote?: string; unsubscribeUrl?: string }): { html: string; text: string } {
-  const p = opts.paragraphs.map((x) => `<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.ink}">${x}</p>`).join("");
+  const p = opts.paragraphs.map((x) => `<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.ink}">${x}</p>`).join("");
   const cta = opts.cta
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${C.navy};border-radius:2px"><a href="${opts.cta.url}" style="display:inline-block;padding:14px 26px;font:600 15px/1 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em">${escapeHtml(opts.cta.label)}</a></td></tr></table>
-       <p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">If the button does not work, copy this link into your browser:<br><span style="word-break:break-all;color:${C.navy}">${opts.cta.url}</span></p>`
+       <p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.muted}">If the button does not work, copy this link into your browser:<br><span style="word-break:break-all;color:${C.navy}">${opts.cta.url}</span></p>`
     : "";
   const html = `<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${escapeHtml(opts.heading)}</title></head>
 <body style="margin:0;padding:0;background:${C.ivory}">
@@ -55,7 +55,7 @@ function layout(opts: { preheader: string; heading: string; paragraphs: string[]
 <tr><td style="padding:36px 32px 12px">
 <h1 style="margin:0 0 20px;font:400 28px/1.25 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.navy}">${escapeHtml(opts.heading)}</h1>
 ${p}${cta}
-${opts.footnote ? `<p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">${opts.footnote}</p>` : ""}
+${opts.footnote ? `<p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.muted}">${opts.footnote}</p>` : ""}
 </td></tr>
 <tr><td style="padding:20px 32px 28px;border-top:1px solid ${C.rule}">
 <p style="margin:0;font:12px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">Academy of Legal Assistants · Professional education and certification for legal support professionals.<br>
@@ -82,7 +82,9 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
         paragraphs: [
           `Hello ${e(d.name || "there")},`,
           d.purpose === "register"
-            ? "You have registered with the Academy of Legal Assistants. Verify your email address to create your free account and your professional directory profile."
+            ? d.listed === "yes"
+              ? "You have registered with the Academy of Legal Assistants. Verify your email address to create your free account and list your basic profile in the professional directory."
+              : "You have registered with the Academy of Legal Assistants. Verify your email address to create your free account."
             : "Use the link below to sign in to your Academy account. You do not need a password.",
           "The link works once and expires in 20 minutes.",
         ],
@@ -91,10 +93,12 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
       });
     case "welcome":
       return L("Your Academy account has been created", {
-        preheader: "Your free account and directory profile have been created.",
+        preheader: d.listed === "yes" ? "Your free account has been created and your basic profile is listed in the directory." : "Your free account has been created.",
         heading: `Welcome, ${e(d.name)}`,
         paragraphs: [
-          "Your free account has been created, together with a Registered profile in the professional directory. You decide whether the profile is publicly listed in your profile settings.",
+          d.listed === "yes"
+            ? "Your free account has been created and your basic profile (your name and experience) is listed in the professional directory. You can hide it at any time in your profile settings."
+            : "Your free account has been created. Your profile is not listed in the professional directory. If you want to appear there later, you can list it in your profile settings.",
           "With a free account you can study the two sample lessons and see how the programme is taught and assessed. Enrolment gives access to every module, the certification simulations and the final examination that lead to ALA certification.",
         ],
         cta: { label: "Go to your dashboard", url: appUrl("/dashboard") },
@@ -573,7 +577,7 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
   const ov = settings.emailOverrides[t];
   if (ov?.subject) r.subject = ov.subject;
   if (ov?.intro) {
-    r.html = r.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.ink}">${escapeHtml(ov.intro)}</p>`);
+    r.html = r.html.replace(/(<h1[^>]*>.*?<\/h1>)/, `$1<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.ink}">${escapeHtml(ov.intro)}</p>`);
     r.text = ov.intro + "\n\n" + r.text;
   }
 
