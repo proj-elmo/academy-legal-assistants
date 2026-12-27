@@ -59,6 +59,24 @@ async function stripe<T = any>(method: "GET" | "POST" | "DELETE", path: string, 
   return j as T;
 }
 
+/**
+ * The stored Stripe customer, if it exists in the current Stripe mode. A customer created with a
+ * test key does not exist for the live key (and a customer deleted in Stripe is gone): such an id is
+ * cleared, so checkout falls back to the email address and Stripe creates a new customer.
+ */
+async function currentStripeCustomer<U extends { id: string; stripe_customer_id: string | null }>(user: U): Promise<U> {
+  if (!user.stripe_customer_id) return user;
+  try {
+    const c = await stripe<{ deleted?: boolean }>("GET", `/customers/${user.stripe_customer_id}`);
+    if (!c.deleted) return user;
+  } catch (e) {
+    if (!/No such customer/i.test(e instanceof Error ? e.message : "")) throw e;
+  }
+  await run("UPDATE users SET stripe_customer_id = NULL WHERE id = ? AND stripe_customer_id = ?", user.id, user.stripe_customer_id);
+  await audit(null, "stripe.customer_cleared", user.id, { reason: "not found in current Stripe mode" });
+  return { ...user, stripe_customer_id: null };
+}
+
 // ---------------------------------------------------------------- Stripe test clocks (test mode only)
 /**
  * Pre-launch testing of later instalments and renewals. Puts a learner's Stripe customer on a test
@@ -320,8 +338,9 @@ export async function createEnrolmentCheckout(
     user.id, Date.now() - DAY_MS,
   );
   for (const x of open) await stripe("POST", `/checkout/sessions/${x.provider_ref}/expire`).catch(() => null);
+  const buyer = await currentStripeCustomer(user);
   const session = await stripe("POST", "/checkout/sessions", enrolmentCheckoutParams({
-    quote: q, currency: s.pricing.currency, user, attemptId, discountCode: d?.code ?? null,
+    quote: q, currency: s.pricing.currency, user: buyer, attemptId, discountCode: d?.code ?? null,
     successUrl: appUrl("/checkout/success?kind=enrolment&session_id={CHECKOUT_SESSION_ID}"),
     cancelUrl: appUrl(`/checkout/cancel?product=${q.product}&plan=${q.plan}`),
   }));
@@ -387,6 +406,7 @@ export async function createMembershipCheckout(user: CheckoutUser, plan: Plan, v
   if (paymentsMode() === "mock") return `/checkout/test?t=${encodeURIComponent(await mockToken({ kind: "subscription", userId: user.id, amount, plan, startAt: includedEnd }))}`;
   // Stripe needs a trial end at least 48 hours ahead; closer than that, membership simply starts now.
   const trialEnd = includedEnd && includedEnd > Date.now() + 2 * DAY_MS + 3_600_000 ? Math.floor(includedEnd / 1000) : undefined;
+  user = await currentStripeCustomer(user);
   const session = await stripe("POST", "/checkout/sessions", {
     mode: "subscription",
     "line_items[0][quantity]": 1,
@@ -411,6 +431,8 @@ export async function createMembershipCheckout(user: CheckoutUser, plan: Plan, v
 
 export async function billingPortalUrl(user: CheckoutUser): Promise<string> {
   if (paymentsMode() === "mock" || !user.stripe_customer_id) return "/membership/manage";
+  user = await currentStripeCustomer(user);
+  if (!user.stripe_customer_id) return "/membership/manage";
   const p = await stripe("POST", "/billing_portal/sessions", { customer: user.stripe_customer_id, return_url: appUrl("/membership/manage") });
   return p.url as string;
 }

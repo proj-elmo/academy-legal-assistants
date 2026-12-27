@@ -15,7 +15,7 @@ import {
   CLAIM_COOKIE, createEnrolmentCheckout, instalmentsOffered, parsePayPlan, parseProduct, quoteEnrolment, scheduleDates, validateDiscount,
   PRODUCT_NAMES, type PayPlan, type Product,
 } from "~/lib/server/payments";
-import { clean, ipHash, isValidEmail, limitByIp, rateLimit, verifyTurnstile } from "~/lib/server/security";
+import { clean, ipHash, isValidEmail, limitByIp, raiseAlert, rateLimit, verifyTurnstile } from "~/lib/server/security";
 import { fmtDate, fmtMoney } from "~/lib/server/time";
 import { COURSE, MODULES } from "~/lib/content";
 
@@ -91,6 +91,9 @@ if (Astro.request.method === "POST" && !st?.enrolled) {
       } catch (e) {
         console.error("checkout failed", e);
         const msg = e instanceof Error ? e.message : "";
+        // Payment-provider failures are recorded for the operations team (the Worker log is not
+        // always to hand). Expected refusals shown to the buyer are not alerts.
+        if (!/already enrolled|fully used/.test(msg)) await raiseAlert("checkout-failed", "warning", `Enrolment checkout could not start: ${msg.slice(0, 300)}`, { product, plan }).catch(() => {});
         error = /already enrolled|fully used/.test(msg) ? msg : "We could not start the payment. Please try again in a moment.";
       }
     }
