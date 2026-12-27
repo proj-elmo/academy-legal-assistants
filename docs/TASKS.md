@@ -92,6 +92,10 @@ Status of the build against the master brief. "Done" means built, tested, and co
 
 - **Insights:** confirm each article's sources and `factCheck` items, then approve and publish; record decisions on open potential conflicts; decide on Workers Paid for production editorial use and Resend volume for ALA Briefing (defaults: 40 per batch, 80 per day).
 
+## After launch
+
+- **Tighten the Content Security Policy** (agreed with the founder on 27 December 2026; target within the first few weeks after launch, or sooner if a firm sends a security questionnaire). Replace `'unsafe-inline'` in `script-src` (`src/middleware.ts`) with a per-request nonce added to every inline `<script>` (layouts, consent banner, navigation, lessons, quizzes, simulations, admin tools). Run the full e2e suite and check the preview before releasing: any script without the nonce stops working. About half a day. See `SECURITY_CONTROLS.md` §4.
+
 ## Known limitations and possible follow-ups
 
 - Leaderboard pseudonyms are not checked for uniqueness. Two learners can choose the same display name.
