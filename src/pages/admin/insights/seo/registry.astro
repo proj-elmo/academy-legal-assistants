@@ -34,7 +34,7 @@ const clusters = await all<{ id: string; name: string }>("SELECT id, name FROM s
 const cornerOptions = await all<{ id: string; title: string; url: string }>("SELECT id, title, url FROM seo_pages WHERE is_cornerstone = 1 ORDER BY title");
 const ids = rows.slice(0, 600).map((r) => r.id);
 const history = ids.length ? await all<{ page_id: string; field: string; before_value: string | null; after_value: string | null; actor: string | null; created_at: number }>(
-  `SELECT page_id, field, before_value, after_value, actor, created_at FROM seo_changes WHERE page_id IN (${ids.map(() => "?").join(",")}) ORDER BY id DESC LIMIT 3000`, ...ids) : [];
+  `SELECT page_id, field, before_value, after_value, actor, created_at FROM seo_changes WHERE page_id IN (SELECT value FROM json_each(?)) ORDER BY id DESC LIMIT 3000`, JSON.stringify(ids)) : [];
 const histFor = (id: string) => history.filter((h) => h.page_id === id).slice(0, 6);
 const join = (s: string | null) => parse<string[]>(s, []).join(", ");
 const qs = (extra: Record<string, string>) => "?" + new URLSearchParams({ ...(q ? { q } : {}), ...(cluster ? { cluster } : {}), ...(type ? { type } : {}), ...(status ? { status } : {}), ...extra }).toString();

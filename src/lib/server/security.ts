@@ -47,7 +47,9 @@ export async function limitByIp(request: Request, action: string, limit: number,
 /** Cloudflare Turnstile bot protection. Skipped (allowed) when no secret is configured. */
 export async function verifyTurnstile(token: string | null | undefined, request: Request): Promise<boolean> {
   const secret = getEnv().TURNSTILE_SECRET_KEY;
-  if (!secret) return true;
+  // Both keys are needed: without the public site key no widget is shown, so no form could ever
+  // pass. Until both are configured, forms rely on rate limits and the honeypot field.
+  if (!secret || !getEnv().TURNSTILE_SITE_KEY) return true;
   if (!token) return false;
   const body = new FormData();
   body.append("secret", secret);

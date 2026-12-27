@@ -39,33 +39,42 @@ let interactive: Card[] = [];
 let showcase: { card: Card; ex: Awaited<ReturnType<typeof exerciseFor>> } | null = null;
 let research: Card[] = [];
 if (!libraryMode && !empty) {
-  layout = await homeLayout();
-  const newest = await hydrate((await listPublished({ sort: "newest", perPage: 16 })).items);
-  const featured = await hydrate(await liveByKeys(await curatedKeys("featured")));
+  // Every section's data is fetched at once: each query is a round trip to the database, so
+  // sequential awaits here added seconds to the page. Deduplication happens afterwards, in memory.
+  const liveCats = facets.categories.filter((c) => c.count > 0);
+  const [layoutV, newest, featured, pickCards, ints, catLists, researchCards] = await Promise.all([
+    homeLayout(),
+    listPublished({ sort: "newest", perPage: 16 }).then((r) => hydrate(r.items)),
+    curatedKeys("featured").then(liveByKeys).then(hydrate),
+    curatedKeys("editors_picks").then(liveByKeys).then(hydrate),
+    all<{ id: string; slug: string; title: string; dek: string | null; format: string; category_id: string | null; series_id: string | null; featured_image_id: string | null; reading_minutes: number | null; published_at: number | null; substantive_update_at: number | null; body_md: string }>(
+      `SELECT id, slug, title, dek, format, category_id, series_id, featured_image_id, reading_minutes, published_at, substantive_update_at, body_md FROM ins_articles
+        WHERE status IN ('published','update-required') AND (format = 'interactive' OR body_md LIKE '%{{exercise:%') ORDER BY (format = 'interactive') DESC, published_at DESC LIMIT 5`),
+    Promise.all(liveCats.map((cat) => listPublished({ category: cat.id, perPage: 6 }).then((r) => hydrate(r.items)))),
+    listPublished({ format: "research", perPage: 3 }).then((r) => hydrate(r.items)),
+  ]);
+  layout = layoutV;
   const used = new Set<string>();
   const take = (list: Card[], n: number) => { const out: Card[] = []; for (const c of list) { if (out.length >= n) break; if (!used.has(c.id)) { out.push(c); used.add(c.id); } } return out; };
   const top = take([...featured, ...newest], 4);
   lead = top[0] ?? null;
   secondary = top.slice(1);
   // Editor's picks are an explicit selection: shown even when also featured (except the lead story).
-  picks = (await hydrate(await liveByKeys(await curatedKeys("editors_picks")))).filter((c) => c.id !== lead?.id).slice(0, 4);
+  picks = pickCards.filter((c) => c.id !== lead?.id).slice(0, 4);
   picks.forEach((c) => used.add(c.id));
   latest = take(newest, 6);
   // Interactive learning: interactive-format articles and articles with exercises.
-  const ints = await all<{ id: string; slug: string; title: string; dek: string | null; format: string; category_id: string | null; series_id: string | null; featured_image_id: string | null; reading_minutes: number | null; published_at: number | null; substantive_update_at: number | null; body_md: string }>(
-    `SELECT id, slug, title, dek, format, category_id, series_id, featured_image_id, reading_minutes, published_at, substantive_update_at, body_md FROM ins_articles
-      WHERE status IN ('published','update-required') AND (format = 'interactive' OR body_md LIKE '%{{exercise:%') ORDER BY (format = 'interactive') DESC, published_at DESC LIMIT 5`);
   interactive = await hydrate(ints);
   for (const row of ints) {
     const m = /\{\{\s*exercise:([A-Za-z0-9_-]+)\s*\}\}/.exec(row.body_md);
     const ex = m ? await exerciseFor(m[1]) : null;
     if (ex) { showcase = { card: interactive.find((c) => c.id === row.id)!, ex }; break; }
   }
-  for (const cat of facets.categories.filter((c) => c.count > 0)) {
-    const cards = (await hydrate((await listPublished({ category: cat.id, perPage: 6 })).items)).filter((c) => !used.has(c.id)).slice(0, 4);
+  liveCats.forEach((cat, i) => {
+    const cards = catLists[i].filter((c) => !used.has(c.id)).slice(0, 4);
     if (cards.length) { cards.forEach((c) => used.add(c.id)); sections.push({ id: cat.id, name: cat.name, description: cat.description, cards }); }
-  }
-  research = await hydrate((await listPublished({ format: "research", perPage: 3 })).items);
+  });
+  research = researchCards;
 }
 
 const canonical = filtered ? `${site}/insights` : state.page > 1 ? `${site}/insights?page=${state.page}` : `${site}/insights`;

@@ -44,6 +44,9 @@ writeFileSync(root + "wrangler.production-static.json", JSON.stringify({
 writeFileSync(root + "wrangler.production.json", JSON.stringify({
   name: "academy-legal-assistants",
   main: out + "/bundle/preview-entry.mjs",
+  // Run next to the D1 database rather than next to each visitor: pages make several queries, and
+  // each one is a round trip. Cloudflare moves the Worker only where that is measurably faster.
+  placement: { mode: "smart" },
   base_dir: out + "/bundle",
   no_bundle: true,
   find_additional_modules: true,

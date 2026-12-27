@@ -60,7 +60,7 @@ Set these on the production Worker `academy-legal-assistants` as type **Secret**
 | `STRIPE_WEBHOOK_SECRET` | from the production webhook endpoint (step 5) |
 | `ANALYTICS_SALT` | a random string of 32 or more characters |
 | `CRON_SECRET` | a random string of 32 or more characters; keep a copy for the checks |
-| `TURNSTILE_SECRET_KEY` | optional |
+| `TURNSTILE_SECRET_KEY` | optional. Needs the public site key too (set in `scripts/production-wrangler.mjs`, then redeploy); until both are set, forms skip the check. Create the widget for academyoflegalassistants.com and www in Cloudflare → Turnstile, Managed mode. |
 
 The Worker only exists after the first deploy (step 4), so set the secrets straight after it. The site answers but cannot send email or take payments until they are in.
 

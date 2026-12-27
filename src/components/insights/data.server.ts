@@ -52,18 +52,13 @@ async function withExercises(ids: string[]): Promise<Set<string>> {
 }
 
 export async function hydrate(items: ListedArticle[]): Promise<Card[]> {
-  const cats = await categories();
-  const ex = await withExercises(items.map((i) => i.id));
-  const out: Card[] = [];
-  for (const a of items) {
-    out.push({
+  const [cats, ex, images] = await Promise.all([categories(), withExercises(items.map((i) => i.id)), Promise.all(items.map((a) => imageById(a.featured_image_id)))]);
+  return items.map((a, i) => ({
       id: a.id, slug: a.slug, url: `/insights/${a.slug}`, title: a.title, dek: a.dek, format: a.format, formatName: formatName(a.format),
       category: a.category_id, categoryName: cats.find((c) => c.id === a.category_id)?.name ?? null,
       publishedAt: a.published_at, updatedAt: a.substantive_update_at, readingMinutes: a.reading_minutes,
-      image: await imageById(a.featured_image_id), interactive: a.format === "interactive" || ex.has(a.id),
-    });
-  }
-  return out;
+      image: images[i], interactive: a.format === "interactive" || ex.has(a.id),
+  }));
 }
 
 const LISTED_COLS = "id, slug, title, dek, format, category_id, series_id, featured_image_id, reading_minutes, published_at, substantive_update_at";

@@ -57,6 +57,21 @@ function previewGate(request: Request): Response | null {
   });
 }
 
+/** Seconds a signed-out Insights page is served from the edge cache (publishing shows within this). */
+const INSIGHTS_EDGE_TTL = 300;
+
+function insightsEdgeCache(request: Request, url: URL, path: string, signedIn: boolean, consent: string | null) {
+  if (!isProduction() || request.method !== "GET" || signedIn) return null;
+  if (!(path === "/insights" || /^\/insights\/[a-z0-9-]{1,90}$/.test(path))) return null;
+  // Referral arrivals and article previews are never cached.
+  if (url.searchParams.has("ref") || url.searchParams.has("preview")) return null;
+  const c = (globalThis as any).caches?.default as Cache | undefined;
+  if (!c) return null;
+  const key = new URL(url.toString());
+  key.searchParams.set("__ala_consent", consent ?? "none");
+  return { cache: c, key: new Request(key.toString(), { method: "GET" }) };
+}
+
 export const onRequest = defineMiddleware(async (ctx, next) => {
   const url = new URL(ctx.request.url);
   const path = url.pathname;
@@ -119,9 +134,27 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     }
   }
 
+  // Signed-out Insights pages are the same for every visitor apart from the cookie banner, so they
+  // are served from Cloudflare's edge cache for a few minutes instead of rebuilt on each visit.
+  const edgeCache = insightsEdgeCache(ctx.request, url, path, !!ctx.locals.user, ctx.locals.consent);
   let response: Response;
   try {
-    response = await next();
+    const hit = edgeCache ? await edgeCache.cache.match(edgeCache.key) : undefined;
+    if (hit) {
+      response = new Response(hit.body, hit);
+      response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      response.headers.set("X-Edge-Cache", "HIT");
+    } else {
+      response = await next();
+      if (edgeCache && response.status === 200 && (response.headers.get("content-type") ?? "").includes("text/html") && !response.headers.has("set-cookie")) {
+        const copy = new Response(response.clone().body, response);
+        copy.headers.set("Cache-Control", `public, max-age=${INSIGHTS_EDGE_TTL}`);
+        const put = edgeCache.cache.put(edgeCache.key, copy).catch(() => {});
+        (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(put) : await put;
+        response.headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+        response.headers.set("X-Edge-Cache", "MISS");
+      }
+    }
   } catch (e) {
     // API routes answer unexpected errors as JSON (oversized bodies as 413) instead of an HTML 500.
     if (!path.startsWith("/api/")) throw e;

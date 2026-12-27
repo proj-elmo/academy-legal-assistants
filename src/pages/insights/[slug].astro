@@ -45,28 +45,35 @@ if (preview) {
   Astro.response.headers.set("X-Robots-Tag", "noindex, nofollow");
 }
 
-const settings = await getSettings();
 const site = Astro.site?.toString().replace(/\/$/, "") ?? "";
 const url = `${site}/insights/${a.slug}`;
-const r = preview ? renderFor(a) : await unlinkUnpublished(renderFor(a));
-const [authors, tags, cats] = await Promise.all([authorsFor(a), tagsFor(a.id), categories()]);
 const reviewerIds = parse<string[]>(a.reviewer_ids_json, []);
-const reviewers = reviewerIds.length ? await all<AuthorRow>(`SELECT * FROM ins_authors WHERE id IN (${reviewerIds.map(() => "?").join(",")})`, ...reviewerIds) : [];
+// Independent lookups run together: each is a round trip to the database.
+const [settings, r, [authors, tags, cats], reviewers, series, hero, ogOwn, related, cornerstone, collection, history] = await Promise.all([
+  getSettings(),
+  preview ? renderFor(a) : unlinkUnpublished(renderFor(a)),
+  Promise.all([authorsFor(a), tagsFor(a.id), categories()]),
+  reviewerIds.length ? all<AuthorRow>(`SELECT * FROM ins_authors WHERE id IN (${reviewerIds.map(() => "?").join(",")})`, ...reviewerIds) : Promise.resolve([] as AuthorRow[]),
+  a.series_id ? first<{ id: string; name: string }>("SELECT id, name FROM ins_series WHERE id = ?", a.series_id) : Promise.resolve(null),
+  imageById(a.featured_image_id),
+  imageById(a.og_image_id),
+  relatedFor(a, 4).then(async (raw) => { const cards = await hydrate(raw as any); return raw.map((x, i) => ({ ...cards[i], label: x.label })); }),
+  staticCornerstone(a),
+  a.format === "collection" ? liveByKeys(parse<string[]>(a.related_overrides_json, [])).then(hydrate) : Promise.resolve([]),
+  // Dated update notes: substantive revisions with a note, made after first publication, newest first.
+  a.published_at
+    ? all<{ revision: number; note: string; created_at: number }>(
+        "SELECT revision, note, created_at FROM ins_revisions WHERE article_id = ? AND substantive = 1 AND note IS NOT NULL AND trim(note) != '' AND created_at > ? ORDER BY created_at DESC LIMIT 20", a.id, a.published_at)
+    : Promise.resolve([] as { revision: number; note: string; created_at: number }[]),
+]);
 const cat = cats.find((c) => c.id === a.category_id) ?? null;
-const series = a.series_id ? await first<{ id: string; name: string }>("SELECT id, name FROM ins_series WHERE id = ?", a.series_id) : null;
 const takeaways = parse<string[]>(a.takeaways_json, []).filter((t) => typeof t === "string" && t.trim());
 const sources = parse<Source[]>(a.sources_json, []).filter((s) => s && s.title);
 const sponsor = parse<Sponsor | null>(a.sponsor_json, null);
 const research = a.format === "research" ? parse<{ summary?: string; methodology?: string; limitations?: string; charts?: ChartData[]; press?: string | { contact?: string; notes?: string; embargo?: string } } | null>(a.research_json, null) : null;
 const interview = a.format === "interview" ? parse<{ subject?: string; subjectRole?: string; intro?: string } | null>(a.interview_json, null) : null;
-const hero = (await imageById(a.featured_image_id)) ?? null;
-const ogImg = (await imageById(a.og_image_id)) ?? hero;
-const relatedRaw = await relatedFor(a, 4);
-const relatedCards = await hydrate(relatedRaw as any);
-const related = relatedRaw.map((x, i) => ({ ...relatedCards[i], label: x.label }));
-const cornerstone = await staticCornerstone(a);
+const ogImg = ogOwn ?? hero;
 const cta = primaryCta(a, settings);
-const collection = a.format === "collection" ? await hydrate(await liveByKeys(parse<string[]>(a.related_overrides_json, []))) : [];
 const exerciseCount = r.embeds.filter((e) => e.kind === "exercise").length;
 
 const isGuide = ["career-guide", "practical-guide", "explainer", "technology-guide"].includes(a.format);
@@ -74,11 +81,7 @@ const fmtLabel = a.format === "article" ? "" : formatName(a.format);
 const isNews = a.format === "announcement";
 const showToc = !isNews && a.format !== "briefing" && r.headings.filter((h) => h.depth === 2).length >= 2;
 const updated = a.substantive_update_at && a.published_at && a.substantive_update_at > a.published_at ? a.substantive_update_at : null;
-// Dated update notes: substantive revisions with a note, made after first publication, newest first.
-const history = a.published_at
-  ? await all<{ revision: number; note: string; created_at: number }>(
-      "SELECT revision, note, created_at FROM ins_revisions WHERE article_id = ? AND substantive = 1 AND note IS NOT NULL AND trim(note) != '' AND created_at > ? ORDER BY created_at DESC LIMIT 20", a.id, a.published_at)
-  : [];
+
 const title = a.seo_title || a.title;
 const description = a.seo_description || a.dek || `${a.title}: ${cat?.name ?? "ALA Insights"} from the Academy of Legal Assistants.`;
 const coverUrl = `${site}/insights/cover/${a.slug}.svg`;
