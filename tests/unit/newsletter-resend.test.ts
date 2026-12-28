@@ -1,0 +1,50 @@
+import { describe, it, expect } from "vitest";
+import { emailRoute, newsletterFrom, TEMPLATE_IDS } from "~/lib/server/email";
+import { parseImport } from "~/lib/server/newsletter-public";
+import { verifySvix } from "~/lib/server/resend-webhook";
+
+describe("email routing", () => {
+  it("sends only ALA Briefing editions through Resend; everything else through Cloudflare", () => {
+    const env = { EMAIL_PROVIDER: "cloudflare" };
+    expect(emailRoute("newsletter-campaign", env)).toBe("resend");
+    for (const t of TEMPLATE_IDS.filter((x) => x !== "newsletter-campaign")) expect(emailRoute(t, env)).toBe("cloudflare");
+    expect(emailRoute("newsletter-confirm", env)).toBe("cloudflare");
+    expect(emailRoute("magic-link", { EMAIL_PROVIDER: "resend" })).toBe("resend");
+  });
+  it("uses the newsletter address when set", () => {
+    expect(newsletterFrom({ EMAIL_FROM: "a@x.com", NEWSLETTER_EMAIL_FROM: "b@news.x.com" })).toBe("b@news.x.com");
+    expect(newsletterFrom({ EMAIL_FROM: "a@x.com" })).toBe("a@x.com");
+  });
+});
+
+describe("subscriber import parsing", () => {
+  it("reads lines and spreadsheet columns, skips headers and duplicates, reports bad lines", () => {
+    const { rows, invalid } = parseImport("Email,Name\nAna@Example.com, Ana Silva\n\nben@example.org\n\"cara@example.net\";\"Cara\"\nnot-an-email\nana@example.com\nName\tdan@example.co.uk");
+    expect(rows).toEqual([
+      { email: "ana@example.com", name: "Ana Silva" },
+      { email: "ben@example.org", name: null },
+      { email: "cara@example.net", name: "Cara" },
+      { email: "dan@example.co.uk", name: "Name" },
+    ]);
+    expect(invalid).toEqual(["not-an-email"]);
+  });
+});
+
+describe("Resend webhook signatures (Svix)", () => {
+  const secret = "whsec_" + btoa("0123456789abcdef0123456789abcdef");
+  async function sign(id: string, ts: string, body: string) {
+    const key = await crypto.subtle.importKey("raw", new TextEncoder().encode("0123456789abcdef0123456789abcdef"), { name: "HMAC", hash: "SHA-256" }, false, ["sign"]);
+    const sig = await crypto.subtle.sign("HMAC", key, new TextEncoder().encode(`${id}.${ts}.${body}`));
+    return "v1," + btoa(String.fromCharCode(...new Uint8Array(sig)));
+  }
+  it("accepts a valid signature and rejects tampering, wrong secrets and old timestamps", async () => {
+    const now = 1_800_000_000, ts = String(now), body = '{"type":"email.bounced"}';
+    const signature = await sign("msg_1", ts, body);
+    expect(await verifySvix(body, { id: "msg_1", timestamp: ts, signature: `v1,bogus ${signature}` }, secret, now)).toBe(true);
+    expect(await verifySvix(body + " ", { id: "msg_1", timestamp: ts, signature }, secret, now)).toBe(false);
+    expect(await verifySvix(body, { id: "msg_2", timestamp: ts, signature }, secret, now)).toBe(false);
+    expect(await verifySvix(body, { id: "msg_1", timestamp: ts, signature }, "whsec_" + btoa("another-secret-of-32-bytes-long!"), now)).toBe(false);
+    expect(await verifySvix(body, { id: "msg_1", timestamp: ts, signature }, secret, now + 600)).toBe(false);
+    expect(await verifySvix(body, { id: null, timestamp: ts, signature }, secret, now)).toBe(false);
+  });
+});

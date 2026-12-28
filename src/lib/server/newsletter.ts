@@ -1,6 +1,7 @@
 /**
- * ALA Briefing: campaigns and batched sending through the existing email infrastructure
- * (Resend when configured, the outbox log otherwise), inside the daily email allowance.
+ * ALA Briefing: campaigns and batched sending inside the daily email allowance. In production every
+ * edition goes through Resend (Cloudflare Email Service is for transactional email only); without a
+ * RESEND_API_KEY, campaigns are held rather than sent another way.
  *
  * Sending rules:
  *  - Only `active` (confirmed) subscribers whose topic preferences match the campaign's topics
@@ -16,9 +17,9 @@
 import { all, first, run } from "./db";
 import { newId } from "./crypto";
 import { appUrl } from "./env";
-import { audit, escapeHtml } from "./security";
+import { audit, escapeHtml, raiseAlert } from "./security";
 import { getSettings } from "./settings";
-import { sendEmail } from "./email";
+import { newsletterSendingReady, sendEmail } from "./email";
 import { londonDay, DAY_MS } from "./time";
 import { londonMidnight } from "./admin";
 import { inlineMd } from "./insights-render";
@@ -111,6 +112,12 @@ export async function sendingBudget(now = Date.now()) {
 export async function newsletterJobs(now = Date.now()) {
   const s = await getSettings();
   if (!s.insights.enabled) return { sent: 0 };
+  // Editions go only through Resend. Without its key, hold every campaign (nothing is marked sent or failed).
+  if (!newsletterSendingReady()) {
+    const waiting = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_campaigns WHERE status = 'sending' OR (status = 'scheduled' AND scheduled_at <= ?)", now))?.n ?? 0;
+    if (waiting) await raiseAlert("newsletter-provider", "warning", "ALA Briefing editions are waiting: add the RESEND_API_KEY secret so they can be sent through Resend.");
+    return { sent: 0, held: waiting };
+  }
   const due = await all<CampaignRow>("SELECT * FROM newsletter_campaigns WHERE status = 'scheduled' AND scheduled_at <= ?", now);
   for (const c of due) {
     const recipients = await countRecipients(parse<string[]>(c.topics_json, []));

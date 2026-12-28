@@ -4,14 +4,29 @@ import { all, run } from "~/lib/server/db";
 import { audit } from "~/lib/server/security";
 import { backTo, Invalid, str } from "~/lib/server/admin";
 import { subscriberTopics } from "~/lib/server/newsletter";
+import { IMPORT_MAX, importSubscribers, parseImport } from "~/lib/server/newsletter-public";
 
-/** Subscriber management: manual unsubscribe (audited). Tokens are never exposed. */
+/** Subscriber management: manual unsubscribe and import of consented lists (audited). Tokens are never exposed. */
 export const POST: APIRoute = async (ctx) => {
   const me = apiAdmin(ctx);
   if (me instanceof Response) return me;
   const b = await readBody(ctx.request);
   b._back = typeof b._back === "string" && b._back.startsWith("/admin/insights/newsletter") ? b._back : "/admin/insights/newsletter";
   try {
+    if (b.action === "import") {
+      if (b.confirm_consent !== "1") throw new Invalid("Confirm that everyone on the list agreed to receive marketing email from the Academy.");
+      const consentWhere = str(b.consent_where, "Where they agreed", 300, true);
+      const label = str(b.label, "List name", 60, true);
+      const when = str(b.consent_date, "Date", 10);
+      const consentAt = when ? Date.parse(`${when}T12:00:00Z`) : null;
+      if (when && (!Number.isFinite(consentAt) || consentAt! > Date.now())) throw new Invalid("Enter a valid date in the past, or leave it blank.");
+      const { rows, invalid } = parseImport(String(b.list ?? "").slice(0, 400_000));
+      if (!rows.length) throw new Invalid("No valid email addresses found.");
+      if (rows.length > IMPORT_MAX) throw new Invalid(`Import at most ${IMPORT_MAX} addresses at a time.`);
+      const r = await importSubscribers({ rows, consentWhere, consentAt, label }, me.id);
+      const skipped = [r.skippedActive && `${r.skippedActive} already subscribed`, r.skippedPending && `${r.skippedPending} awaiting confirmation`, r.skippedOptedOut && `${r.skippedOptedOut} previously unsubscribed or bounced, not re-added`, invalid.length && `${invalid.length} not valid addresses`].filter(Boolean).join("; ");
+      return backTo(ctx, b, `Imported ${r.added} subscriber${r.added === 1 ? "" : "s"}.${skipped ? ` Skipped: ${skipped}.` : ""}`, "ok");
+    }
     if (b.action !== "unsubscribe") throw new Invalid("Unknown action.");
     const id = str(b.id, "Subscriber", 60, true);
     const r = await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ? AND status != 'unsubscribed'", Date.now(), id);

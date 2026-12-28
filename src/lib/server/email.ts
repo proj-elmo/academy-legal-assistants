@@ -7,8 +7,9 @@ import { londonDay } from "./time";
 
 /**
  * Transactional email. Templates are original, brand-consistent and inline-styled for
- * broad client support. Delivery uses Resend's HTTP API when EMAIL_PROVIDER=resend;
- * otherwise messages are recorded in the outbox only (development and tests).
+ * broad client support. In production, ALA Briefing editions go through Resend and everything else
+ * through Cloudflare Email Service (see emailRoute). EMAIL_PROVIDER=resend sends everything through
+ * Resend; EMAIL_PROVIDER=log only records messages in the outbox (development and tests).
  * Every message is recorded in `email_outbox` for audit and troubleshooting.
  */
 
@@ -645,19 +646,15 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
   } else if (sendsRealEmail()) {
     // One-click unsubscribe (RFC 8058) for marketing, reminder and newsletter mail.
     const listHeaders = unsubscribeUrl ? { "List-Unsubscribe": `<${unsubscribeUrl}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" } : undefined;
-    const attempt = envv.EMAIL_PROVIDER === "cloudflare" && envv.EMAIL
-      ? await sendViaCloudflare(envv, to, r, listHeaders)
-      : { ok: false, error: envv.EMAIL_PROVIDER === "cloudflare" ? "EMAIL binding missing" : "", id: null as string | null };
-    let used = "cloudflare";
-    let res = attempt;
-    // Resend is a dormant fallback: used when it is the configured provider, or when Cloudflare fails and a key is set.
-    if (!attempt.ok && envv.RESEND_API_KEY) {
-      used = "resend";
-      res = await sendViaResend(envv, to, r, listHeaders);
-      if (res.ok && envv.EMAIL_PROVIDER === "cloudflare") await raiseAlert("email-fallback", "warning", `Cloudflare Email Service failed (${attempt.error}); sent through Resend instead.`);
-    }
-    if (res.ok) { status = "sent"; providerId = res.id; provider = used; }
-    else { status = "failed"; error = res.error || attempt.error || "no email provider available"; }
+    // Routing: ALA Briefing editions (marketing) go only through Resend, because Cloudflare Email
+    // Service is for transactional email only. Everything else goes only through Cloudflare; there is
+    // no cross-provider fallback, so Resend's allowance is kept for the newsletter.
+    const route = emailRoute(t, envv);
+    const res: SendResult = route === "resend"
+      ? envv.RESEND_API_KEY ? await sendViaResend(envv, to, r, listHeaders, t === NEWSLETTER_TEMPLATE ? newsletterFrom(envv) : envv.EMAIL_FROM) : { ok: false, id: null, error: "RESEND_API_KEY not set" }
+      : envv.EMAIL ? await sendViaCloudflare(envv, to, r, listHeaders) : { ok: false, id: null, error: "EMAIL binding missing" };
+    if (res.ok) { status = "sent"; providerId = res.id; provider = route; }
+    else { status = "failed"; provider = route; error = res.error || "no email provider available"; }
     if (status === "failed") await raiseAlert("email-failure", "warning", `Email delivery failed (${t}).`, { error });
   }
   await run(
@@ -687,12 +684,24 @@ export async function sendViaCloudflare(envv: AppEnv, to: string, r: Rendered, h
   }
 }
 
-async function sendViaResend(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>): Promise<SendResult> {
+/** The only template sent through Resend in production: ALA Briefing editions. */
+export const NEWSLETTER_TEMPLATE: TemplateId = "newsletter-campaign";
+
+/** Which provider sends a template. EMAIL_PROVIDER=resend (legacy setups) sends everything through Resend. */
+export function emailRoute(t: TemplateId, envv: Pick<AppEnv, "EMAIL_PROVIDER">): "cloudflare" | "resend" {
+  if (envv.EMAIL_PROVIDER === "resend") return "resend";
+  return t === NEWSLETTER_TEMPLATE ? "resend" : "cloudflare";
+}
+export const newsletterFrom = (envv: Pick<AppEnv, "NEWSLETTER_EMAIL_FROM" | "EMAIL_FROM">) => envv.NEWSLETTER_EMAIL_FROM || envv.EMAIL_FROM;
+/** Whether ALA Briefing editions can go out now (always true when email is only logged). */
+export const newsletterSendingReady = (envv: AppEnv = getEnv()) => !sendsRealEmail() || Boolean(envv.RESEND_API_KEY);
+
+async function sendViaResend(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>, from = envv.EMAIL_FROM): Promise<SendResult> {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${envv.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from: envv.EMAIL_FROM, to: [to], subject: r.subject, html: r.html, text: r.text, ...(headers ? { headers } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject: r.subject, html: r.html, text: r.text, ...(headers ? { headers } : {}) }),
     });
     const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
     return res.ok ? { ok: true, id: j.id ?? null, error: "" } : { ok: false, id: null, error: j.message ?? `HTTP ${res.status}` };

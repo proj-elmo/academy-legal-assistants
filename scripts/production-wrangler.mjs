@@ -10,7 +10,7 @@
  *   PROD_D1_ID=<ala-db id> ADMIN_EMAILS=a@b,c@d [PROD_R2=1] node scripts/production-wrangler.mjs
  *   npx wrangler deploy -c .cloudflare/wrangler.production-static.json
  *   npx wrangler deploy -c .cloudflare/wrangler.production.json
- * Secrets (RESEND_API_KEY, STRIPE_*, ANALYTICS_SALT, CRON_SECRET, TURNSTILE_SECRET_KEY) are set in the
+ * Secrets (RESEND_API_KEY and RESEND_WEBHOOK_SECRET for the newsletter only, STRIPE_*, ANALYTICS_SALT, CRON_SECRET, TURNSTILE_SECRET_KEY) are set in the
  * dashboard and are kept by wrangler deploy.
  */
 import { writeFileSync, existsSync } from "node:fs";
@@ -65,6 +65,8 @@ writeFileSync(root + "wrangler.production.json", JSON.stringify({
     APP_URL: "https://academyoflegalassistants.com",
     EMAIL_PROVIDER: "cloudflare",
     EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>",
+    // ALA Briefing editions go through Resend from this address; verify news.academyoflegalassistants.com in Resend.
+    NEWSLETTER_EMAIL_FROM: "Academy of Legal Assistants <briefing@news.academyoflegalassistants.com>",
     PAYMENTS_MODE: "stripe",
     ADMIN_EMAILS: admins,
     TURNSTILE_SITE_KEY: "0x4AAAAAAHDkvMiGMhGghIL3", // public site key (shown in page HTML); the secret is a Worker secret

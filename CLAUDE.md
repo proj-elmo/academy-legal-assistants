@@ -1,7 +1,7 @@
 # Academy of Legal Assistants — working notes for Claude
 
 Commercial education, certification and directory platform for legal assistants (England & Wales).
-Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST), Resend. **Zero runtime AI.**
+Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST). Email: Cloudflare Email Service for all transactional email; Resend only for ALA Briefing newsletter editions (Cloudflare does not allow marketing email). **Zero runtime AI.**
 
 ## Copy and editorial voice (read first)
 Before writing or editing ANY public-facing copy (pages, components, emails, notifications, metadata, microcopy, course/CPD/simulation content, Insights articles), read `BRAND_VOICE.md` and follow it. Run `npm run lint:copy -- <paths>` on what you changed and resolve or justify every flag. This applies to every development and content-production agent.

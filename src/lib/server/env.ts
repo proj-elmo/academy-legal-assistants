@@ -11,7 +11,12 @@ export interface AppEnv {
   PAYMENTS_MODE: string;
   ADMIN_EMAILS: string;
   TURNSTILE_SITE_KEY?: string;
+  /** Resend key: sends ALA Briefing editions only (transactional email uses Cloudflare). */
   RESEND_API_KEY?: string;
+  /** Svix signing secret for Resend webhooks (bounces and complaints on newsletter mail). */
+  RESEND_WEBHOOK_SECRET?: string;
+  /** From address for ALA Briefing editions, on the domain verified in Resend. Defaults to EMAIL_FROM. */
+  NEWSLETTER_EMAIL_FROM?: string;
   /** Cloudflare Email Service send binding (production, EMAIL_PROVIDER=cloudflare). */
   EMAIL?: { send(message: Record<string, unknown>): Promise<{ messageId?: string }> };
   STRIPE_SECRET_KEY?: string;

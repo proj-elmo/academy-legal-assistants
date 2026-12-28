@@ -143,3 +143,62 @@ export async function resubscribe(token: string): Promise<SubscriberRow | null> 
   await audit(row.user_id, "newsletter.resubscribed", row.id);
   return { ...row, status: "active" };
 }
+
+// ---------------------------------------------------------------------------------------------
+// Admin import of people who have already agreed to receive the Academy's marketing email.
+
+export const IMPORT_MAX = 2000;
+
+/**
+ * Parse pasted CSV or one address per line: `email` or `email,name`. A header row is skipped.
+ * Returns valid unique rows plus the lines that were not valid addresses.
+ */
+export function parseImport(text: string): { rows: { email: string; name: string | null }[]; invalid: string[] } {
+  const rows: { email: string; name: string | null }[] = [];
+  const invalid: string[] = [];
+  const seen = new Set<string>();
+  for (const raw of String(text ?? "").split(/\r?\n/)) {
+    const line = raw.trim();
+    if (!line) continue;
+    const cells = line.split(/[,;\t]/).map((c) => c.trim().replace(/^"|"$/g, "").trim());
+    const at = cells.findIndex((c) => c.includes("@"));
+    if (at < 0) { if (!/^(e-?mail|name|first|full)/i.test(cells[0] ?? "")) invalid.push(line.slice(0, 120)); continue; }
+    const email = cells[at]!.toLowerCase();
+    if (!isValidEmail(email)) { invalid.push(line.slice(0, 120)); continue; }
+    if (seen.has(email)) continue;
+    seen.add(email);
+    const name = cells.filter((_, i) => i !== at).join(" ").trim().slice(0, 120) || null;
+    rows.push({ email, name });
+  }
+  return { rows, invalid };
+}
+
+/**
+ * Add imported people as active subscribers. The administrator confirms they agreed to receive
+ * the Academy's marketing email and describes where; that description is stored as the consent
+ * record. Existing subscribers are never changed: in particular anyone who unsubscribed or bounced
+ * is never added back.
+ */
+export async function importSubscribers(input: { rows: { email: string; name: string | null }[]; consentWhere: string; consentAt: number | null; label: string }, actorId: string) {
+  const t = Date.now();
+  const source = `import:${input.label.replace(/[^\w-]/g, "-").toLowerCase().slice(0, 60) || "list"}`;
+  const consent = `Imported by an administrator, who confirmed this person agreed to receive marketing email from the Academy of Legal Assistants. Where: ${input.consentWhere}`;
+  let added = 0, skippedActive = 0, skippedOptedOut = 0, skippedPending = 0;
+  for (const r of input.rows.slice(0, IMPORT_MAX)) {
+    const existing = await first<{ status: string }>("SELECT status FROM newsletter_subscribers WHERE email = ?", r.email);
+    if (existing) {
+      if (existing.status === "active") skippedActive++;
+      else if (existing.status === "pending") skippedPending++;
+      else skippedOptedOut++;
+      continue;
+    }
+    await run(
+      `INSERT INTO newsletter_subscribers (id, email, name, status, prefs_json, source, consent_text, consent_at, unsubscribe_token, created_at, confirmed_at)
+       VALUES (?, ?, ?, 'active', ?, ?, ?, ?, ?, ?, ?)`,
+      newId("nls_"), r.email, r.name, JSON.stringify({ topics: [...TOPIC_IDS] }), source, consent, input.consentAt ?? t, randomToken(24), t, t,
+    );
+    added++;
+  }
+  await audit(actorId, "newsletter.imported", source, { added, skippedActive, skippedPending, skippedOptedOut, consentWhere: input.consentWhere });
+  return { added, skippedActive, skippedPending, skippedOptedOut, source };
+}

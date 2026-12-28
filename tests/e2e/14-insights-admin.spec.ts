@@ -199,6 +199,24 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await page.getByTestId("test-send").click();
   await expect(flash).toContainText("Test sent to");
 
+  // Import a consented list: new addresses become active; a repeat import changes nothing.
+  await page.goto("/admin/insights/newsletter");
+  const im = page.getByTestId("import-subscribers");
+  const list = `Email,Name\nimp-a-${run}@example.com, Ana Import\nimp-b-${run}@example.com\nnot-an-address`;
+  await im.getByLabel("Email addresses").fill(list);
+  await im.getByLabel("List name").fill("E2E list");
+  await im.getByLabel("Where they agreed").fill("Academy website sign-up form");
+  await im.getByLabel(/Everyone on this list agreed/).check();
+  await im.getByRole("button", { name: "Import" }).click();
+  await expect(flash).toContainText("Imported 2 subscribers. Skipped: 1 not valid addresses.");
+  await expect(page.getByTestId("subscribers-table")).toContainText(`imp-a-${run}@example.com`);
+  await im.getByLabel("Email addresses").fill(`imp-a-${run}@example.com`);
+  await im.getByLabel("List name").fill("E2E list");
+  await im.getByLabel("Where they agreed").fill("Academy website sign-up form");
+  await im.getByLabel(/Everyone on this list agreed/).check();
+  await im.getByRole("button", { name: "Import" }).click();
+  await expect(flash).toContainText("Imported 0 subscribers. Skipped: 1 already subscribed.");
+
   // Research: create, define a survey, open it, answer publicly.
   await page.goto("/admin/insights/research");
   const nr = page.getByTestId("new-research");

@@ -86,7 +86,8 @@ Secrets (set as Worker secrets, never committed):
 |---|---|
 | `STRIPE_SECRET_KEY` | `sk_test_…` until live mode is approved |
 | `STRIPE_WEBHOOK_SECRET` | `whsec_…` from the webhook endpoint |
-| `RESEND_API_KEY` | Transactional email |
+| `RESEND_API_KEY` | ALA Briefing editions only (transactional email uses Cloudflare Email Service) |
+| `RESEND_WEBHOOK_SECRET` | Resend webhook signing secret (bounces and complaints) |
 | `TURNSTILE_SECRET_KEY` | Optional |
 | `ANALYTICS_SALT` | Random 32+ characters; rotating it resets cookieless visitor hashes |
 | `CRON_SECRET` | Random 32+ characters; protects `POST /api/cron` |
@@ -126,7 +127,7 @@ Then check the deployment:
 
 ## 6. Email
 
-Verify the sending domain in Resend and set `EMAIL_PROVIDER=resend`, `RESEND_API_KEY` and `EMAIL_FROM`. The daily cap (`/admin/settings` → limits) prevents runaway sending. Preview every template at `/admin/emails`.
+Transactional email goes through Cloudflare Email Service (`EMAIL_PROVIDER=cloudflare`, the `EMAIL` binding and `EMAIL_FROM`). ALA Briefing editions go only through Resend: verify the newsletter domain in Resend and set `RESEND_API_KEY`, `RESEND_WEBHOOK_SECRET` and `NEWSLETTER_EMAIL_FROM` (see LAUNCH_RUNBOOK step 2.3). The daily cap (`/admin/settings` → limits) prevents runaway sending. Preview every template at `/admin/emails`.
 
 ## 7. Rollback
 

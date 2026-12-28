@@ -39,7 +39,13 @@ From `TASKS.md`, "Needs founder input before launch":
 2. **The domain** on Cloudflare DNS. `cloudflare.config.ts` assumes `academyoflegalassistants.com`. If the domain is different, change `APP_URL` there and `site` in `astro.config.mjs`.
 3. **Email: Cloudflare Email Service** (decided on 27 December 2026). In the Cloudflare dashboard, go to Compute → Email Service → Email Sending → **Onboard Domain**, choose `academyoflegalassistants.com` and select **Done**. Cloudflare adds the MX, SPF and DKIM records on `cf-bounce` and a DMARC record (`p=reject`) if none exists. The Worker sends through the `EMAIL` binding from `hello@academyoflegalassistants.com`, so no API key is needed.
    - New accounts start on a low daily sending limit, which Cloudflare raises over time. Ask for a higher one before launch under Manage account → Settings → Limits → Request increase.
-   - Sending is still labelled beta. Resend remains a dormant fallback: add a `RESEND_API_KEY` secret, after verifying the domain in Resend, and failed Cloudflare sends retry through Resend, raising an `email-fallback` alert.
+   - Sending is still labelled beta. There is no fallback: transactional email goes only through Cloudflare.
+   - **Newsletter (ALA Briefing) through Resend** (decided on 28 December 2026). Cloudflare Email Service is for transactional email only, so editions go only through Resend, from `briefing@news.academyoflegalassistants.com`.
+     1. Create a Resend account, add the domain `news.academyoflegalassistants.com` and add the DNS records Resend lists in Cloudflare DNS (Resend can add them automatically through its Cloudflare connection).
+     2. Create an API key with sending access, and set it as the `RESEND_API_KEY` secret.
+     3. Webhooks → Add endpoint: `https://academyoflegalassistants.com/api/resend/webhook`, events `email.bounced` and `email.complained`. Set its signing secret (`whsec_…`) as `RESEND_WEBHOOK_SECRET`. Bounced addresses are then marked bounced and complaints unsubscribed.
+     4. Keep "Newsletter emails per day" in Insights settings below Resend's free allowance of 100 a day (3,000 a month).
+     Until `RESEND_API_KEY` is set, editions wait and nothing is sent another way; the newsletter page says so.
    - Replies to `hello@` need Email Routing (your domain → Email → Email Routing) to forward them to a real inbox.
 4. **Stripe live mode.** Activate the account: business details, bank account and identity check.
    - Settings → Business → Public details: the public business name, "Academy of Legal Assistants".
@@ -55,7 +61,8 @@ Set these on the production Worker `academy-legal-assistants` as type **Secret**
 
 | Secret | Value |
 |---|---|
-| `RESEND_API_KEY` | optional: only as a fallback if Cloudflare Email Service fails |
+| `RESEND_API_KEY` | ALA Briefing editions only (step 2.3) |
+| `RESEND_WEBHOOK_SECRET` | signing secret of the Resend webhook (step 2.3) |
 | `STRIPE_SECRET_KEY` | `sk_test_…` first; the `sk_live_…` key only at step 8 |
 | `STRIPE_WEBHOOK_SECRET` | from the production webhook endpoint (step 5) |
 | `ANALYTICS_SALT` | a random string of 32 or more characters |

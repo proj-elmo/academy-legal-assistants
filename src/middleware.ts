@@ -83,7 +83,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
     }
   }
   // Stripe cannot send the preview password; the webhook verifies Stripe's signature itself.
-  if (isPreview() && !(path === "/api/stripe/webhook" && ctx.request.method === "POST")) {
+  if (isPreview() && !((path === "/api/stripe/webhook" || path === "/api/resend/webhook") && ctx.request.method === "POST")) {
     const gate = previewGate(ctx.request);
     if (gate) return gate;
     rememberOrigin(url.origin);

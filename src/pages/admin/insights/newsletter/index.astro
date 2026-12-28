@@ -7,6 +7,8 @@ import { all, first } from "~/lib/server/db";
 import { fmtDateTime, fmtShort } from "~/lib/server/time";
 import { sendingBudget, subscriberTopics, TRANSACTIONAL_RESERVE } from "~/lib/server/newsletter";
 import { getSettings } from "~/lib/server/settings";
+import { newsletterSendingReady } from "~/lib/server/email";
+import { IMPORT_MAX } from "~/lib/server/newsletter-public";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
@@ -30,6 +32,7 @@ const campaigns = await all<{ id: string; subject: string; status: string; sched
 const budget = await sendingBudget();
 const s = await getSettings();
 const signups30 = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM newsletter_subscribers WHERE created_at >= ?", Date.now() - 30 * 86_400_000))?.n ?? 0;
+const ready = newsletterSendingReady();
 const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-gold", sending: "tag-warn", sent: "tag-ok", cancelled: "tag-muted" };
 ---
 <Admin title="ALA Briefing" crumbs={[["/admin/insights", "Insights"]]}>
@@ -50,8 +53,13 @@ const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-go
     <div class="ad-kpi gold"><div class="l">Can send now</div><div class="v">{budget.budget}</div><div class="s">{budget.newsletterToday} sent today</div></div>
   </div>
 
+  {!ready && (
+    <div class="notice notice-bad ad-section" data-testid="resend-missing">
+      <p><strong>Editions cannot be sent yet.</strong> ALA Briefing is sent through Resend, and the <code>RESEND_API_KEY</code> secret is not set. Scheduled and sending editions wait, and nothing is sent another way, until it is added.</p>
+    </div>
+  )}
   <div class="notice notice-warn ad-section">
-    <p><strong>Sending capacity.</strong> Editions go out in batches of {s.insights.newsletterBatch} per hourly run, up to {s.insights.newsletterDailyCap} a day, and never beyond {Math.round((1 - TRANSACTIONAL_RESERVE) * 100)}% of the global cap of {s.limits.emailsPerDay} emails a day. The email provider's own plan limits also apply: Resend's free plan is understood to allow about 100 emails a day and 3,000 a month (to be confirmed against the current plan), far below these caps. Larger lists need a paid sending plan, which requires founder approval; until then keep the caps within the plan.</p>
+    <p><strong>Sending capacity.</strong> Editions are sent through Resend; every other Academy email goes through Cloudflare. Editions go out in batches of {s.insights.newsletterBatch} per hourly run, up to {s.insights.newsletterDailyCap} a day (change these in Insights settings). Resend's free plan allows 100 emails a day and 3,000 a month, including test sends, so keep the daily figure below 100. A list larger than that takes more than a day to receive each edition.</p>
   </div>
 
   <section class="ad-section" id="campaigns">
@@ -76,6 +84,17 @@ const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-go
           <input type="hidden" name="action" value="create" />
           <div class="field"><label for="nc-subject">Subject</label><input id="nc-subject" name="subject" type="text" required maxlength="150" /></div>
           <button class="btn btn-sm" type="submit">Create draft</button>
+        </form>
+        <form class="ad-card" method="post" action="/api/admin/insights/newsletter" data-testid="import-subscribers">
+          <h2>Import subscribers</h2>
+          <p class="small">For people who have already agreed to receive marketing email from the Academy of Legal Assistants. They are added as active subscribers without a confirmation email. Anyone who has unsubscribed or bounced is never added back.</p>
+          <input type="hidden" name="action" value="import" /><input type="hidden" name="_back" value="/admin/insights/newsletter#subscribers" />
+          <div class="field"><label for="im-list">Email addresses</label><textarea id="im-list" name="list" rows="6" required placeholder="name@example.com, Name"></textarea><p class="hint">One per line, or paste two columns from a spreadsheet: email, then name (optional). Up to {IMPORT_MAX} at a time.</p></div>
+          <div class="field"><label for="im-label">List name</label><input id="im-label" name="label" type="text" required maxlength="60" placeholder="Website sign-ups 2026" /><p class="hint">Shown as the subscriber's source.</p></div>
+          <div class="field"><label for="im-where">Where they agreed</label><input id="im-where" name="consent_where" type="text" required maxlength="300" placeholder="Academy website sign-up form, with an unticked opt-in box" /><p class="hint">Kept as the consent record for each person.</p></div>
+          <div class="field"><label for="im-date">Date they agreed (optional)</label><input id="im-date" name="consent_date" type="date" /></div>
+          <div class="field"><label class="check"><input id="im-confirm" name="confirm_consent" type="checkbox" value="1" required /> <span>Everyone on this list agreed to receive marketing email from the Academy of Legal Assistants, not only from another organisation</span></label></div>
+          <button class="btn btn-sm" type="submit">Import</button>
         </form>
         <div class="ad-card"><h2>Acquisition by source</h2>
           {sources.length ? <table class="ad-table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">Sign-ups</th><th scope="col" class="num">Active</th></tr></thead><tbody>{sources.map((x) => <tr><td class="small"><a href={`?source=${encodeURIComponent(x.source)}#subscribers`}>{x.source}</a></td><td class="num">{x.n}</td><td class="num">{x.active}</td></tr>)}</tbody></table> : <p class="small muted">No subscribers yet.</p>}
