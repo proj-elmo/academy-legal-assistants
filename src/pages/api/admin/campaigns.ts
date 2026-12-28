@@ -53,6 +53,14 @@ export const POST: APIRoute = async (ctx) => {
       return backTo(ctx, b, status === "published" ? `Published at /welcome/${row.slug}. It stays out of search results and the sitemap.` : `Campaign set to ${status}.`, "ok");
     }
 
+    if (b.action === "reset-template") {
+      const t = TEMPLATES[row.template ?? ""];
+      if (!t) throw new Invalid("This campaign was not created from a template that still exists.");
+      await saveCampaign(row.id, { ...current, config: t.config }, me.id);
+      await audit(me.id, "campaign.reset_template", row.id, { template: row.template }, ctx.request);
+      return backTo(ctx, b, "Copy, sections and branding reset to the latest template. Address, status, partner and experiment are unchanged.", "ok");
+    }
+
     if (b.action === "rotate-preview") {
       await run("UPDATE campaigns SET preview_token = ?, updated_at = ? WHERE id = ?", randomToken(12), Date.now(), row.id);
       await audit(me.id, "campaign.preview_rotated", row.id, undefined, ctx.request);

@@ -18,7 +18,7 @@ import DemoExercise from "~/components/partnerships/DemoExercise.astro";
 import DirectoryDemo from "~/components/directory-story/DirectoryDemo.astro";
 import HeroVisual from "~/components/campaign/HeroVisual.astro";
 import DirectoryExplorer from "~/components/campaign/DirectoryExplorer.astro";
-import ProfileCompare from "~/components/campaign/ProfileCompare.astro";
+import EnquiryInbox from "~/components/campaign/EnquiryInbox.astro";
 import LearningShowcase from "~/components/campaign/LearningShowcase.astro";
 import Pathway from "~/components/campaign/Pathway.astro";
 import Pricing from "~/components/campaign/Pricing.astro";
@@ -72,7 +72,6 @@ const withCarry = (path: string) => (carry.size ? `${path}${path.includes("?") ?
 const lessonHref = withCarry("/first-day");
 const enrolHref = (product: "certification" | "complete", plan: "upfront" | "instalments") => withCarry(`/checkout/enrol?product=${product}&plan=${plan}&src=campaign`);
 const partnerName = c?.partner.name ?? "";
-const possessive = partnerName ? `${partnerName}${partnerName.endsWith("s") ? "'" : "'s"}` : "";
 const visible = (c?.sections ?? []).filter((s) => s.visible && (s.id !== "evidence" || c!.evidence.items.some((e) => e.approved))).map((s) => s.id);
 const approved = c?.evidence.items.filter((e) => e.approved) ?? [];
 const has = (id: SectionId) => visible.includes(id);
@@ -135,7 +134,7 @@ const facts = [
             {c.freeNote && <p class="cw-free-note">{t(c.freeNote)}</p>}
           </div>
           <div class="cw-hero-visual">
-            {c.heroVisual === "directory" ? <DirectoryDemo id="cw-dd" /> : <HeroVisual kind={c.heroVisual === "certificate" ? "certificate" : "platform"} tag={possessive ? `The directory ${possessive} partner law firms will use` : ""} />}
+            {c.heroVisual === "directory" ? <DirectoryDemo id="cw-dd" /> : <HeroVisual kind={c.heroVisual === "certificate" ? "certificate" : "platform"} />}
           </div>
         </div>
         <div class="wrap">
@@ -203,10 +202,10 @@ const facts = [
                 </div>
                 <DirectoryExplorer />
                 <div class="cw-sh cw-sh-2">
-                  <h3 class="cw-h2b">Your profile, before and after certification</h3>
-                  <p>Every free account can list a basic profile, and firms can send it an enquiry. Certification lets your profile show the detail firms filter on, with a credential they can verify.</p>
+                  <h3 class="cw-h2b">Enquiries arrive in your inbox</h3>
+                  <p>When a firm finds your profile, it sends an enquiry through the platform. You read it in your Academy inbox, reply there and decide whether to share your contact details, then arrange the work with the firm directly.</p>
                 </div>
-                <ProfileCompare name={user?.name ?? ""} />
+                <EnquiryInbox />
               </div>
             </section>
           )}

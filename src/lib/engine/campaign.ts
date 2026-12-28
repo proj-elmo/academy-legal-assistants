@@ -107,7 +107,7 @@ const COMMON_FAQ = {
 };
 
 export const LVA_TEMPLATE: CampaignConfig = {
-  partner: { name: "Legal Virtual Assistants", logo: null, url: "https://legalvirtualassistants.com/" },
+  partner: { name: "Legal Virtual Assistants", logo: "/brand/partners/legal-virtual-assistants.png", url: "https://legalvirtualassistants.com/" },
   eyebrow: "In collaboration with Legal Virtual Assistants",
   headline: "Become the legal assistant law firms are looking for.",
   intro: [
@@ -122,7 +122,7 @@ export const LVA_TEMPLATE: CampaignConfig = {
     heading: "Your next step towards working with law firms",
     body: [
       "Having previously expressed an interest in working with Legal Virtual Assistants, you are invited to explore a new professional development opportunity through our collaboration with the Academy of Legal Assistants.",
-      "Our partner law firms will be able to use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
+      "Our partner law firms use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
       "Certification gives you an opportunity to demonstrate your competence and develop a stronger professional presence within the legal sector. It is optional, and it is not a condition of being considered for Legal Virtual Assistants opportunities.",
     ],
   },
@@ -131,7 +131,7 @@ export const LVA_TEMPLATE: CampaignConfig = {
     body: [
       "The Academy has worked with its partners to build an intensive certification programme around the practical skills, competencies and professional standards law firms expect from legal support professionals in 2027.",
       "The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates, as well as in conjunction with partner company Legal Virtual Assistants.",
-      "Certification is earned. Candidates pass a graded assessment in every module, complete simulated assignments at fictional law firms and pass a final examination. Nobody is certified for attending or for paying.",
+      "Certification is earned. Candidates pass a graded assessment in every module, complete simulated assignments at fictional law firms and pass a final examination.",
     ],
   },
   directory: {
@@ -152,9 +152,9 @@ export const LVA_TEMPLATE: CampaignConfig = {
   },
   benefits: {
     heading: "What certification changes for you",
-    intro: "Certification does not guarantee work. It changes what you can show a firm before the first conversation.",
+    intro: "Certification sets you apart from general virtual assistants. Firms see verified legal skills on your profile before the first conversation.",
     items: [
-      { title: "A profile firms are already searching", body: "Legal Virtual Assistants' partner law firms will use the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
+      { title: "A profile firms are already searching", body: "Legal Virtual Assistants' partner law firms use the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
       { title: "Competence a firm can check", body: "Your credential ID links to a verification page where the Academy confirms your status. A firm does not have to take a CV line on trust." },
       { title: "A clear difference from general virtual assistance", body: "Many virtual assistants offer diary and inbox support. Certification shows that you understand confidentiality, conflicts, client care, matter management and the procedure behind the documents you prepare." },
       { title: "Room to specialise", body: "Six practice area modules cover litigation, corporate and commercial, property and conveyancing, employment, private client and family, and further areas. Your profile can show the areas you work in." },
@@ -169,7 +169,7 @@ export const LVA_TEMPLATE: CampaignConfig = {
   faq: {
     heading: "Questions from candidates",
     items: [
-      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Legal Virtual Assistants' partner law firms will be able to search the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
+      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Legal Virtual Assistants' partner law firms search the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
       COMMON_FAQ.noExperience, COMMON_FAQ.overseas, COMMON_FAQ.difficulty, COMMON_FAQ.duration, COMMON_FAQ.alongside, COMMON_FAQ.retake,
       COMMON_FAQ.profile, COMMON_FAQ.contact, COMMON_FAQ.instalments, COMMON_FAQ.verification, COMMON_FAQ.guarantee,
       { q: "Can I still be considered for Legal Virtual Assistants opportunities without certification?", a: "Yes. Certification is optional and is not a condition of being considered for Legal Virtual Assistants opportunities. Legal Virtual Assistants decides how it considers candidates. Certification is one way to show its partner firms, and others, what you know." },

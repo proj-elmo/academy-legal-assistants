@@ -1,0 +1,75 @@
+---
+/**
+ * Illustration of the member's enquiries inbox: firms contact a legal assistant through their directory
+ * profile, the member replies through the platform (choosing whether to share contact details), and
+ * the work is then arranged directly. Mirrors /inbox: the sender's email address is never shown, the
+ * Academy delivers replies, and statuses are New / Read / Replied. Firms are the fictional ones used
+ * in the course simulations.
+ */
+interface Thread {
+  from: string; org: string; requirement: string; status: "New" | "Read" | "Replied"; when: string;
+  message: string; reply?: string; arranged?: { when: string; text: string };
+}
+const threads: Thread[] = [
+  {
+    from: "Hannah Price", org: "Quillfield Property Lawyers LLP", requirement: "Remote support for a residential conveyancing team", status: "Replied", when: "Monday 09:14",
+    message: "We are looking for a legal assistant to support two conveyancers remotely, three days a week, from next month. Your profile shows completion statements and post-completion work, which is exactly where we need help. Would you be open to a short call this week?",
+    reply: "Dear Hannah, thank you for getting in touch. I would be glad to talk. I have supported residential conveyancers for six years, including completion statements, SDLT returns and registrations. I am free on Wednesday or Thursday afternoon.",
+    arranged: { when: "Thursday", text: "Call held on Thursday. Agreed to start on the first Monday of next month, three days a week, with a review after six weeks." },
+  },
+  {
+    from: "Marcus Bell", org: "Halberd Row LLP", requirement: "Trial bundle preparation, four weeks", status: "Replied", when: "Last week",
+    message: "We have a trial listed for next month and need help preparing and paginating the bundles, working to our supervising associate. Your profile lists bundle preparation and litigation support. Are you available for about four weeks?",
+    reply: "Dear Marcus, yes, I am available from the 14th. I have prepared trial bundles to court practice directions, including indexing, pagination and electronic bundles. Happy to discuss scope and your preferred platform.",
+    arranged: { when: "Friday", text: "Scope and hourly arrangement agreed by email. Access to the firm's document system set up for the 14th." },
+  },
+  {
+    from: "Priya Natarajan", org: "Tallis Okonjo Employment LLP", requirement: "Diary and inbox support for a partner", status: "New", when: "Today 08:52",
+    message: "One of our partners needs experienced diary, inbox and client onboarding support. Your certification and availability stood out. Could you tell me a little more about your current commitments?",
+  },
+  {
+    from: "Owen Hart", org: "Quayle Ashworth Solicitors", requirement: "Probate file support", status: "Read", when: "Yesterday",
+    message: "We are building a small private client team and may need help with estate administration files later in the year. Would you be interested in hearing more when the role is confirmed?",
+  },
+];
+const tag = { New: "tag-gold", Read: "tag-muted", Replied: "tag-ok" } as const;
+---
+<div class="cw-ib" data-ib>
+  <div class="cw-dx-win">
+    <div class="cw-dx-bar" aria-hidden="true"><span class="cw-dots"><i></i><i></i><i></i></span><span class="cw-dx-url">academyoflegalassistants.com/inbox</span><span class="cw-illus-tag">Illustration</span></div>
+    <div class="cw-ib-app">
+      <ul class="cw-ib-list" aria-label="Enquiries (illustration)">
+        {threads.map((t, i) => (
+          <li>
+            <button type="button" class={`cw-ib-item${t.status === "New" ? " is-new" : ""}`} data-ib-open={i} aria-pressed={i === 0 ? "true" : "false"} aria-controls="cw-ib-view">
+              <span class="cw-ib-from"><b>{t.from}</b> · {t.org}</span>
+              <span class="cw-ib-meta"><span class={`tag ${tag[t.status]}`}>{t.status}</span><span>{t.when}</span></span>
+              <span class="cw-ib-req">{t.requirement}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+      <div class="cw-ib-view" id="cw-ib-view" aria-live="polite">
+        {threads.map((t, i) => (
+          <article data-ib-thread={i} hidden={i !== 0} aria-label={`Enquiry from ${t.from}, ${t.org} (illustration)`}>
+            <header class="cw-ib-head">
+              <h4>{t.from} <span>· {t.org}</span></h4>
+              <p>{t.requirement} · received {t.when}</p>
+            </header>
+            <div class="cw-ib-msg">{t.message}</div>
+            <p class="cw-ib-note">The Academy keeps the sender's email address private and delivers your reply.</p>
+            {t.reply ? (
+              <div class="cw-ib-msg cw-ib-mine"><p class="cw-ib-k">Your reply · contact details shared</p>{t.reply}</div>
+            ) : (
+              <div class="cw-ib-compose" aria-hidden="true"><span>Dear {t.from.split(" ")[0]},</span><span class="btn btn-sm">Send reply</span></div>
+            )}
+            {t.arranged && (
+              <div class="cw-ib-arranged"><span class="cw-ib-tick" aria-hidden="true">✓</span><p><b>Work arranged · {t.arranged.when}</b>{t.arranged.text}</p></div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="cw-caption">Illustration with fictional firms and people. Firms contact members through their directory profiles; the Academy delivers each message and your reply, and you choose whether to share your contact details. Terms are agreed between you and the firm.</p>
+</div>

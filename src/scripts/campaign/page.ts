@@ -5,7 +5,7 @@
  * - Interaction beacons (CTA clicks, pricing seen, directory and demo use) go to /api/campaign/event
  *   with the campaign context only. No personal data and nothing typed on the page is sent.
  * - The directory explorer filters fictional profiles in the browser.
- * - The profile preview updates as the visitor types; what they type stays in the page.
+ * - The enquiries inbox illustration switches between fictional threads.
  */
 const root = document.querySelector<HTMLElement>("[data-cw]");
 const cx = root?.dataset.cw ?? "";
@@ -90,27 +90,17 @@ if (root) {
     }));
   }
 
-  // ------------------------------------------------------------ profile preview
-  const pc = root.querySelector<HTMLElement>("[data-pc]");
-  if (pc) {
-    const name = pc.querySelector<HTMLInputElement>("[data-pc-name]")!;
-    const years = pc.querySelector<HTMLInputElement>("[data-pc-years]")!;
-    const area = pc.querySelector<HTMLSelectElement>("[data-pc-area]")!;
-    const set = (sel: string, v: string) => pc.querySelectorAll<HTMLElement>(sel).forEach((el) => (el.textContent = v));
-    const paint = () => {
-      const n = name.value.trim().slice(0, 60) || "Your name";
-      set("[data-pc-display]", n);
-      set("[data-pc-initials]", (n.match(/\b\p{L}/gu) ?? ["Y"]).slice(0, 2).join("").toUpperCase());
-      const y = Math.max(0, Math.min(60, Math.round(Number(years.value) || 0)));
-      set("[data-pc-y]", String(y));
-      set("[data-pc-area-t]", area.value);
-      set("[data-pc-area-c]", area.value);
-      set("[data-pc-area-l]", area.value.toLowerCase());
-      set("[data-pc-area-l2]", area.value.toLowerCase());
-    };
-    pc.querySelector("form")?.addEventListener("submit", (e) => e.preventDefault());
-    [name, years].forEach((el) => el.addEventListener("input", paint));
-    area.addEventListener("change", paint);
-    [name, years, area].forEach((el) => el.addEventListener("change", () => beacon("profile_preview"), { once: true }));
+  // ------------------------------------------------------------ enquiries inbox illustration
+  const ib = root.querySelector<HTMLElement>("[data-ib]");
+  if (ib) {
+    const openers = [...ib.querySelectorAll<HTMLButtonElement>("[data-ib-open]")];
+    const threads = [...ib.querySelectorAll<HTMLElement>("[data-ib-thread]")];
+    openers.forEach((b, i) => b.addEventListener("click", () => {
+      threads.forEach((t, k) => (t.hidden = k !== i));
+      openers.forEach((x, k) => x.setAttribute("aria-pressed", String(k === i)));
+      b.classList.remove("is-new");
+      if (!reduced) threads[i]?.animate?.([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "none" }], { duration: 220, easing: "cubic-bezier(.2,.7,.2,1)" });
+      beacon("inbox_used");
+    }));
   }
 }

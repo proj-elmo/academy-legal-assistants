@@ -107,7 +107,7 @@ export async function recordVisit(campaignId: string, variant: string, visitor: 
   } catch { /* tracking never breaks the page */ }
 }
 
-export const CAMPAIGN_EVENTS = ["cta_primary", "cta_secondary", "cta_pricing", "pricing_seen", "directory_used", "demo_used", "profile_preview"] as const;
+export const CAMPAIGN_EVENTS = ["cta_primary", "cta_secondary", "cta_pricing", "pricing_seen", "directory_used", "demo_used", "profile_preview", "inbox_used"] as const;
 export type CampaignEvent = (typeof CAMPAIGN_EVENTS)[number];
 
 export async function recordEvent(campaignId: string, variant: string, visitor: string, event: CampaignEvent) {

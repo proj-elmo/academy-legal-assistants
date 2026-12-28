@@ -17,6 +17,13 @@ sitemap, and do not change the site's SEO architecture.
    Preview visits are never counted.
 4. **Publish.** Unpublish or archive at any time; reports are kept.
 
+When a template is improved, **Reset copy to the latest template** in the editor brings an existing
+campaign up to date. It replaces the copy, sections and branding, and keeps the address, status,
+partner record and experiment.
+
+The Legal Virtual Assistants logo (`/brand/partners/legal-virtual-assistants.png`) is used with their
+permission (confirmed 28 December 2026).
+
 Optional: link a **partner record** (an organisation or affiliate). Visits are then credited to the
 partner's referral code, and a logo is shown only once the partner's branding is approved.
 
@@ -76,4 +83,4 @@ All of these run in the daily `funnel` cron job.
 
 ## Not supported
 
-Directory profiles do not show hourly rates, so the profile illustration does not include them.
+Directory profiles do not show hourly rates, so the page does not mention them as a profile feature.

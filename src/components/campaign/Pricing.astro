@@ -1,14 +1,19 @@
 ---
 /**
  * Pricing for a campaign page: both packages, the instalment schedule with the total payable, and
- * the optional membership afterwards. Every amount comes from settings. Enrolment buttons are
- * secondary: the page's primary action stays the free lesson.
+ * the optional membership afterwards. Every amount comes from settings. ALA Complete is marked as
+ * recommended, with its saving against buying certification and membership separately.
  */
 import type { CampaignFacts } from "./data.server";
 
 interface Props { f: CampaignFacts; enrolHref: (product: "certification" | "complete", plan: "upfront" | "instalments") => string; lessonHref: string; lessonLabel: string }
 const { f, enrolHref, lessonHref, lessonLabel } = Astro.props;
 const i = f.instalments;
+const p = f.s.pricing;
+// The same things bought as two separate purchases at today's prices: certification, then membership for the included months.
+const membershipPence = f.months % 12 === 0 ? (f.months / 12) * p.annualPence : f.months * p.monthlyPence;
+const separately = p.certificationPence + membershipPence;
+const saving = separately - p.completePence;
 ---
 <div class="cw-price">
   <article class="cw-plan" aria-labelledby="cw-plan-cert">
@@ -26,24 +31,26 @@ const i = f.instalments;
   </article>
 
   <article class="cw-plan cw-plan-feature" aria-labelledby="cw-plan-complete">
+    <span class="cw-ribbon">Recommended</span>
     <p class="cw-plan-k">Certification and membership</p>
     <h3 id="cw-plan-complete">ALA Complete</h3>
-    <p class="cw-plan-price"><span>{f.price.complete}</span> {i.offered ? "one payment, or instalments" : "one payment"}</p>
+    <p class="cw-plan-price"><span>{f.price.complete}</span> {i.offered ? `one payment, or ${i.n} interest-free monthly instalments` : "one payment"}</p>
     <ul>
       <li>Everything in ALA Certification</li>
       <li>Membership for the first {f.monthsText}, starting on the day you are certified</li>
       <li>Academy CPD units during those months, so your certification year stays current</li>
       <li>Active ALA Certified status and the active badge on your profile while membership is current</li>
     </ul>
-    {i.offered && (
-      <div class="cw-plan-inst">
-        <p><b>{i.n} interest-free monthly instalments</b></p>
-        <ol>{i.schedule.map((x, k) => <li><span>{k === 0 ? "Today" : `Month ${k + 1}`}</span><span>{x}</span></li>)}</ol>
-        <p class="cw-plan-total">Total payable {f.price.complete}. No interest or fees. Instalments need to be up to date before the final examination.</p>
+    {saving > 0 && (
+      <div class="cw-plan-save" data-testid="complete-saving">
+        <p><span>ALA Certification</span><span>{f.money(p.certificationPence)}</span></p>
+        <p><span>Membership for {f.monthsText}</span><span>{f.money(membershipPence)}</span></p>
+        <p class="cw-plan-save-t"><span>Bought separately</span><s>{f.money(separately)}</s></p>
+        <p class="cw-plan-save-y"><span>With ALA Complete you save</span><b>{f.money(saving)}</b></p>
       </div>
     )}
     <div class="btn-row">
-      <a class="btn btn-outline" href={enrolHref("complete", "upfront")} data-cw-track="cta_pricing">Pay {f.price.complete} upfront</a>
+      <a class="btn btn-gold" href={enrolHref("complete", "upfront")} data-cw-track="cta_pricing">Enrol in ALA Complete</a>
       {i.offered && <a class="btn btn-outline" href={enrolHref("complete", "instalments")} data-cw-track="cta_pricing">Pay in {i.n} instalments</a>}
     </div>
   </article>

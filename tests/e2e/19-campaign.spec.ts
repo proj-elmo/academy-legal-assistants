@@ -93,6 +93,11 @@ test("an admin creates, previews and publishes a campaign from the template", as
   await expect(ap.getByRole("heading", { level: 1 })).toHaveText("Develop the skills UK law firms expect from legal assistants in 2027.");
   await anon.close();
 
+  // Reset to the template keeps the address and status.
+  await admin.getByTestId("reset-template").click();
+  await expect(admin.locator(".ad-flash")).toContainText(/reset to the latest template/);
+  await expect(admin.getByTestId("campaign-status")).toHaveText("draft");
+
   // Edit the copy, then publish.
   await admin.getByLabel("Eyebrow").fill("In collaboration with Legal Virtual Assistants");
   await admin.locator("#x-status").selectOption("running");
@@ -133,9 +138,11 @@ test("a referred candidate goes from the landing page through the free lesson to
   await dx.locator("[data-dx-card]:not([hidden]) [data-dx-enquire]").click();
   await expect(dx.locator("[data-dx-card]:not([hidden]) [data-dx-enq-note]")).toBeVisible();
 
-  // Profile preview updates locally.
-  await page.getByLabel("Your name").fill("Priya Shah");
-  await expect(page.locator("[data-pc-display]").first()).toHaveText("Priya Shah");
+  // Enquiries inbox illustration: opening a thread shows it, and arranged work where there is some.
+  const ib = page.locator("[data-ib]");
+  await ib.locator("[data-ib-open]").nth(1).click();
+  await expect(ib.locator("[data-ib-thread]:not([hidden])")).toHaveCount(1);
+  await expect(ib.locator("[data-ib-thread]:not([hidden]) .cw-ib-arranged")).toBeVisible();
 
   // Learning tabs are keyboard operable.
   await page.getByRole("tab", { name: "Final examination" }).click();
@@ -143,6 +150,8 @@ test("a referred candidate goes from the landing page through the free lesson to
 
   // Pricing and FAQ.
   await expect(page.getByRole("heading", { name: "ALA Complete" })).toBeVisible();
+  await expect(page.getByTestId("complete-saving")).toContainText("you save");
+  await expect(page.locator(".cw-plan-feature .cw-ribbon")).toHaveText("Recommended");
   await expect(page.locator(".cw-faq-list details")).toHaveCount(13);
 
   // Free lesson, then register from the results.
