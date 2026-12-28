@@ -1,0 +1,57 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { newsletterSendingReady } from "~/lib/server/email";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const campaigns = await all<{ id: string; subject: string; status: string; scheduled_at: number | null; sent_at: number | null; recipients: number; sent_count: number; updated_at: number }>(
+  "SELECT id, subject, status, scheduled_at, sent_at, recipients, sent_count, updated_at FROM newsletter_campaigns ORDER BY COALESCE(sent_at, scheduled_at, updated_at) DESC LIMIT 100");
+const ready = newsletterSendingReady();
+const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-gold", sending: "tag-warn", sent: "tag-ok", cancelled: "tag-muted" };
+---
+<Admin title="Campaigns" crumbs={[["/admin/email-marketing", "Email marketing"]]}>
+  <EmailNav />
+  <div class="ad-head">
+    <div><h1>Campaigns</h1><p>Each campaign is one email, written here and sent to active subscribers through Resend. Create a draft, write it, send yourself a test, then schedule or send it.</p></div>
+    <div class="ad-actions">
+      <form method="post" action="/api/admin/insights/campaigns" class="ad-inline"><input type="hidden" name="action" value="digest" /><button class="btn btn-outline btn-sm" type="submit" data-testid="generate-digest">Draft an Insights digest</button></form>
+    </div>
+  </div>
+  {!ready && (
+    <div class="notice notice-bad ad-section" data-testid="resend-missing">
+      <p><strong>Editions cannot be sent yet.</strong> Campaigns are sent through Resend, and the <code>RESEND_API_KEY</code> secret is not set. Scheduled and sending campaigns wait, and nothing is sent another way, until it is added.</p>
+    </div>
+  )}
+  <section class="ad-section" id="campaigns">
+    <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
+      <div>
+        <h2>Campaigns</h2>
+        <div class="ad-table-wrap tall">
+          <table class="ad-table" data-testid="campaigns-table">
+            <thead><tr><th scope="col">Edition</th><th scope="col">Status</th><th scope="col" class="num">Sent</th><th scope="col">When</th></tr></thead>
+            <tbody>
+              {campaigns.map((c) => (
+                <tr><td><a href={`/admin/email-marketing/campaigns/${c.id}`}><strong>{c.subject}</strong></a></td><td><span class={`tag ${CSTATUS[c.status] ?? ""}`}>{c.status}</span></td><td class="num">{c.sent_count}{c.recipients ? ` / ${c.recipients}` : ""}</td><td class="small nowrap">{c.sent_at ? `Sent ${fmtShort(c.sent_at)}` : c.scheduled_at ? fmtDateTime(c.scheduled_at) : `Edited ${fmtShort(c.updated_at)}`}</td></tr>
+              ))}
+              {!campaigns.length && <tr><td colspan="4" class="ad-empty">No campaigns yet. Generate a digest or create a draft.</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="ins-stack">
+        <form class="ad-card" method="post" action="/api/admin/insights/campaigns" data-testid="new-campaign">
+          <h2>New campaign</h2>
+          <input type="hidden" name="action" value="create" />
+          <div class="field"><label for="nc-subject">Subject</label><input id="nc-subject" name="subject" type="text" required maxlength="150" /></div>
+          <button class="btn btn-sm" type="submit">Create draft</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</Admin>

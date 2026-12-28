@@ -26,12 +26,12 @@ export const POST: APIRoute = async (ctx) => {
       reviewDays,
       agentPublish: b.agentPublish === "allowed" ? "allowed" : "disabled",
       linkAmendments: b.linkAmendments === "direct" ? "direct" : "approval",
-      newsletterBatch: intIn(b.newsletterBatch, "Newsletter batch", 1, 5000),
-      newsletterDailyCap: intIn(b.newsletterDailyCap, "Newsletter daily cap", 1, 100_000),
+      // Sending pace is edited under Email marketing → Settings.
+      newsletterBatch: before.newsletterBatch,
+      newsletterDailyCap: before.newsletterDailyCap,
       maxClickDepth: intIn(b.maxClickDepth, "Maximum click depth", 1, 10),
       analysis: b.analysis === "worker" ? "worker" : "offline",
     };
-    if (value.newsletterBatch > value.newsletterDailyCap) throw new Error("The batch size cannot exceed the daily cap.");
     await saveSetting("insights", value, me.id);
     await audit(me.id, "admin.settings_save", "insights", { before, after: value }, ctx.request);
     return backTo(ctx, b, "Insights settings saved.");

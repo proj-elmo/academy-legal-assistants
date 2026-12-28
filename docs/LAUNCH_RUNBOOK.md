@@ -44,8 +44,9 @@ From `TASKS.md`, "Needs founder input before launch":
      1. Create a Resend account, add the domain `news.academyoflegalassistants.com` and add the DNS records Resend lists in Cloudflare DNS (Resend can add them automatically through its Cloudflare connection).
      2. Create an API key with sending access, and set it as the `RESEND_API_KEY` secret.
      3. Webhooks → Add endpoint: `https://academyoflegalassistants.com/api/resend/webhook`, events `email.bounced` and `email.complained`. Set its signing secret (`whsec_…`) as `RESEND_WEBHOOK_SECRET`. Bounced addresses are then marked bounced and complaints unsubscribed.
-     4. Keep "Newsletter emails per day" in Insights settings below Resend's free allowance of 100 a day (3,000 a month).
-     Until `RESEND_API_KEY` is set, editions wait and nothing is sent another way; the newsletter page says so.
+     4. Keep "Emails per day" in Admin → Email marketing → Settings below Resend's free allowance of 100 a day (3,000 a month).
+     Until `RESEND_API_KEY` is set, editions wait and nothing is sent another way; Admin → Email marketing says so.
+     Admin → Email marketing shows subscribers, list growth, per-edition results (emails sent, site visits from edition links counted anonymously, unsubscribes, bounces, spam complaints), the Resend allowance used and a ready-to-send checklist. Opens are not tracked.
    - Replies to `hello@` need Email Routing (your domain → Email → Email Routing) to forward them to a real inbox.
 4. **Stripe live mode.** Activate the account: business details, bank account and identity check.
    - Settings → Business → Public details: the public business name, "Academy of Legal Assistants".

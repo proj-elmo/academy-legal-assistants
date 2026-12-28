@@ -1,7 +1,7 @@
 # ALA Briefing: first edition (founder's final copy)
 
-Paste each part into Admin → Insights → Newsletter → New campaign. In the campaign editor, put the
-body in **Introduction**
+Paste each part into Admin → Email marketing → Campaigns → New campaign. In the campaign editor, put the
+body in **Email body**
 
 ```
 Hi [First name],

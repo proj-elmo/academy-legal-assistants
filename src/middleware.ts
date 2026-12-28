@@ -185,6 +185,12 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       const external = ref && !ref.startsWith(url.origin) ? ref : null;
       const p = track("pageview", { path, userId: ctx.locals.user?.id ?? null, visitor: ctx.locals.visitor, referrer: external, props: url.searchParams.get("utm_source") ? { utm: url.searchParams.get("utm_source") } : undefined });
       (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(p) : await p;
+      // A visit from an ALA Briefing link (?nl=<campaign id>) is counted against that edition, anonymously.
+      const nl = url.searchParams.get("nl");
+      if (nl && /^nlc_[a-z0-9]{6,40}$/.test(nl)) {
+        const c = import("~/lib/server/newsletter-public").then((m) => m.countNewsletterVisit(nl)).catch(() => {});
+        (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(c) : await c;
+      }
     }
   }
   return response;

@@ -39,7 +39,7 @@ for (const a of arts) {
 }
 const camps = await all<{ id: string; subject: string; status: string; scheduled_at: number | null; sent_at: number | null }>(
   "SELECT id, subject, status, scheduled_at, sent_at FROM newsletter_campaigns WHERE status != 'cancelled' AND ((scheduled_at >= ? AND scheduled_at < ?) OR (sent_at >= ? AND sent_at < ?))", from, to, from, to);
-for (const c of camps) { const ts = c.sent_at ?? c.scheduled_at!; items.push({ day: londonDay(ts), ts, kind: "newsletter", title: `Briefing: ${c.subject}`, href: `/admin/insights/newsletter/campaigns/${c.id}`, status: c.status }); }
+for (const c of camps) { const ts = c.sent_at ?? c.scheduled_at!; items.push({ day: londonDay(ts), ts, kind: "newsletter", title: `Briefing: ${c.subject}`, href: `/admin/email-marketing/campaigns/${c.id}`, status: c.status }); }
 items.sort((a, b) => a.ts - b.ts);
 const byDay = new Map<string, Item[]>();
 for (const it of items) byDay.set(it.day, [...(byDay.get(it.day) ?? []), it]);

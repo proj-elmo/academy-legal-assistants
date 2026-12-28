@@ -74,7 +74,7 @@ export async function subscribe(input: { email: string; topics?: unknown; source
     unsub = existing.unsubscribe_token;
     await run(
       `UPDATE newsletter_subscribers SET status = 'pending', prefs_json = ?, source = ?, source_ref = COALESCE(?, source_ref), consent_text = ?, consent_at = ?,
-         ip_hash = ?, verify_token_hash = ?, user_id = COALESCE(user_id, ?), unsubscribed_at = NULL WHERE id = ?`,
+         ip_hash = ?, verify_token_hash = ?, user_id = COALESCE(user_id, ?), unsubscribed_at = NULL, unsubscribe_reason = NULL WHERE id = ?`,
       JSON.stringify({ topics }), source, ref, CONSENT_TEXT, t, ip, hash, input.userId ?? null, existing.id,
     );
   } else {
@@ -129,7 +129,7 @@ export async function unsubscribe(token: string, how: "page" | "one-click"): Pro
   const row = await byManageToken(token);
   if (!row) return null;
   if (row.status !== "unsubscribed") {
-    await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribed_at = ?, verify_token_hash = NULL WHERE id = ?", Date.now(), row.id);
+    await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribe_reason = 'link', unsubscribed_at = ?, verify_token_hash = NULL WHERE id = ?", Date.now(), row.id);
     await audit(row.user_id, "newsletter.unsubscribed", row.id, { how });
   }
   return { ...row, status: "unsubscribed" };
@@ -201,4 +201,12 @@ export async function importSubscribers(input: { rows: { email: string; name: st
   }
   await audit(actorId, "newsletter.imported", source, { added, skippedActive, skippedPending, skippedOptedOut, consentWhere: input.consentWhere });
   return { added, skippedActive, skippedPending, skippedOptedOut, source };
+}
+
+/** Count one visit from an edition's links. Aggregate per edition and day: nothing identifies the person. */
+export async function countNewsletterVisit(campaignId: string) {
+  const exists = await first("SELECT 1 FROM newsletter_campaigns WHERE id = ? AND status IN ('sending', 'sent', 'cancelled')", campaignId);
+  if (!exists) return;
+  const { londonDay } = await import("./time");
+  await run("INSERT INTO newsletter_clicks (campaign_id, day, n) VALUES (?, ?, 1) ON CONFLICT(campaign_id, day) DO UPDATE SET n = n + 1", campaignId, londonDay());
 }

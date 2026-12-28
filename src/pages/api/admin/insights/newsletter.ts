@@ -4,6 +4,7 @@ import { all, run } from "~/lib/server/db";
 import { audit } from "~/lib/server/security";
 import { backTo, Invalid, str } from "~/lib/server/admin";
 import { subscriberTopics } from "~/lib/server/newsletter";
+import { clearSettingsCache, getSettings, saveSetting } from "~/lib/server/settings";
 import { IMPORT_MAX, importSubscribers, parseImport } from "~/lib/server/newsletter-public";
 
 /** Subscriber management: manual unsubscribe and import of consented lists (audited). Tokens are never exposed. */
@@ -11,8 +12,20 @@ export const POST: APIRoute = async (ctx) => {
   const me = apiAdmin(ctx);
   if (me instanceof Response) return me;
   const b = await readBody(ctx.request);
-  b._back = typeof b._back === "string" && b._back.startsWith("/admin/insights/newsletter") ? b._back : "/admin/insights/newsletter";
+  b._back = typeof b._back === "string" && b._back.startsWith("/admin/email-marketing") ? b._back : "/admin/email-marketing/subscribers";
   try {
+    if (b.action === "settings") {
+      const cap = Math.round(Number(b.newsletterDailyCap)), batch = Math.round(Number(b.newsletterBatch));
+      if (!Number.isFinite(cap) || cap < 1 || cap > 100_000) throw new Invalid("Emails per day must be between 1 and 100,000.");
+      if (!Number.isFinite(batch) || batch < 1 || batch > 5000) throw new Invalid("Emails per batch must be between 1 and 5,000.");
+      if (batch > cap) throw new Invalid("The batch size cannot be larger than the daily limit.");
+      clearSettingsCache();
+      const before = (await getSettings()).insights;
+      const after = { ...before, newsletterDailyCap: cap, newsletterBatch: batch };
+      await saveSetting("insights", after, me.id);
+      await audit(me.id, "admin.settings_save", "email-marketing", { before: { cap: before.newsletterDailyCap, batch: before.newsletterBatch }, after: { cap, batch } }, ctx.request);
+      return backTo(ctx, b, "Sending settings saved.", "ok");
+    }
     if (b.action === "import") {
       if (b.confirm_consent !== "1") throw new Invalid("Confirm that everyone on the list agreed to receive marketing email from the Academy.");
       const consentWhere = str(b.consent_where, "Where they agreed", 300, true);
@@ -29,7 +42,7 @@ export const POST: APIRoute = async (ctx) => {
     }
     if (b.action !== "unsubscribe") throw new Invalid("Unknown action.");
     const id = str(b.id, "Subscriber", 60, true);
-    const r = await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE id = ? AND status != 'unsubscribed'", Date.now(), id);
+    const r = await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribe_reason = 'admin', unsubscribed_at = ? WHERE id = ? AND status != 'unsubscribed'", Date.now(), id);
     if (!r.meta.changes) throw new Invalid("Subscriber not found or already unsubscribed.");
     await audit(me.id, "newsletter.admin_unsubscribed", id, { reason: str(b.reason, "Reason", 200) || null }, ctx.request);
     return backTo(ctx, b, "Subscriber unsubscribed. They will receive no further editions.");

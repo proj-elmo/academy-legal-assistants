@@ -44,14 +44,14 @@ export async function handleResendEvent(event: { type?: string; data?: { to?: un
   const t = Date.now();
   if (event.type === "email.bounced") {
     for (const e of to) {
-      const r = await run("UPDATE newsletter_subscribers SET status = 'bounced', unsubscribed_at = COALESCE(unsubscribed_at, ?) WHERE email = ? AND status IN ('active', 'pending')", t, e);
+      const r = await run("UPDATE newsletter_subscribers SET status = 'bounced', unsubscribe_reason = 'bounce', unsubscribed_at = COALESCE(unsubscribed_at, ?) WHERE email = ? AND status IN ('active', 'pending')", t, e);
       if (r.meta.changes) await audit(null, "newsletter.bounced", e, { email_id: event.data?.email_id ?? null });
     }
     return "bounced";
   }
   if (event.type === "email.complained") {
     for (const e of to) {
-      const r = await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribed_at = ? WHERE email = ? AND status IN ('active', 'pending', 'bounced')", t, e);
+      const r = await run("UPDATE newsletter_subscribers SET status = 'unsubscribed', unsubscribe_reason = 'complaint', unsubscribed_at = ? WHERE email = ? AND status IN ('active', 'pending', 'bounced')", t, e);
       if (r.meta.changes) await audit(null, "newsletter.complained", e, { email_id: event.data?.email_id ?? null });
     }
     return "complained";

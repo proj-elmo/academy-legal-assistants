@@ -85,3 +85,15 @@ describe("hourly rate", () => {
     expect(formatHourlyRate(3750)).toBe("£37.50 an hour");
   });
 });
+
+import { tagSiteLinks } from "~/lib/server/newsletter";
+describe("edition link tagging", () => {
+  it("tags links to this site only, once, keeping other parameters", () => {
+    const html = '<a href="http://localhost:4321/">Home</a> <a href="http://localhost:4321/first-day?cx=a~b&amp;x=1">Lesson</a> <a href="https://example.com/">Elsewhere</a> <a href="http://localhost:4321/?nl=nlc_other">Tagged</a>';
+    const out = tagSiteLinks(html, "nlc_abc123");
+    expect(out).toContain('href="http://localhost:4321/?nl=nlc_abc123"');
+    expect(out).toContain('href="http://localhost:4321/first-day?cx=a%7Eb&amp;x=1&amp;nl=nlc_abc123"');
+    expect(out).toContain('href="https://example.com/"');
+    expect(out).toContain('href="http://localhost:4321/?nl=nlc_other"');
+  });
+});

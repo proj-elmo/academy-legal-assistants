@@ -1,0 +1,91 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime, fmtShort } from "~/lib/server/time";
+import { subscriberTopics } from "~/lib/server/newsletter";
+import { IMPORT_MAX } from "~/lib/server/newsletter-public";
+
+const REASON: Record<string, string> = { link: "unsubscribe link", admin: "removed by an administrator", complaint: "spam complaint", bounce: "bounced" };
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const sp = Astro.url.searchParams;
+const STATUSES = ["pending", "active", "unsubscribed", "bounced"];
+const status = STATUSES.includes(sp.get("status") ?? "") ? sp.get("status")! : "";
+const q = (sp.get("q") ?? "").trim().toLowerCase().slice(0, 100);
+const source = (sp.get("source") ?? "").slice(0, 80);
+const where: string[] = ["1=1"]; const params: unknown[] = [];
+if (status) { where.push("status = ?"); params.push(status); }
+if (q) { where.push("lower(email) LIKE ?"); params.push(`%${q}%`); }
+if (source) { where.push("source = ?"); params.push(source); }
+// Tokens and token hashes are never selected.
+const subs = await all<{ id: string; email: string; name: string | null; status: string; prefs_json: string | null; source: string | null; source_ref: string | null; consent_text: string | null; consent_at: number | null; created_at: number; confirmed_at: number | null; unsubscribed_at: number | null; unsubscribe_reason: string | null; user_id: string | null }>(
+  `SELECT id, email, name, status, prefs_json, source, source_ref, consent_text, consent_at, created_at, confirmed_at, unsubscribed_at, unsubscribe_reason, user_id FROM newsletter_subscribers WHERE ${where.join(" AND ")} ORDER BY created_at DESC LIMIT 200`, ...params);
+const counts = await all<{ status: string; n: number }>("SELECT status, COUNT(*) AS n FROM newsletter_subscribers GROUP BY status");
+const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
+---
+<Admin title="Subscribers" crumbs={[["/admin/email-marketing", "Email marketing"]]}>
+  <EmailNav />
+  <div class="ad-head">
+    <div><h1>Subscribers</h1><p>People who agreed to receive ALA Briefing. Only active subscribers receive campaigns. Unsubscribed and bounced addresses are kept so that they are never emailed or imported again.</p></div>
+    <div class="ad-actions"><a class="btn btn-outline btn-sm" href="/api/admin/insights/newsletter" download data-testid="export-csv">Export active (CSV)</a></div>
+  </div>
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Active</div><div class="v" data-testid="active-count">{cnt("active")}</div></div>
+    <div class="ad-kpi"><div class="l">Awaiting confirmation</div><div class="v">{cnt("pending")}</div></div>
+    <div class="ad-kpi"><div class="l">Unsubscribed</div><div class="v">{cnt("unsubscribed")}</div></div>
+    <div class="ad-kpi"><div class="l">Bounced</div><div class="v">{cnt("bounced")}</div></div>
+  </div>
+  <details class="ad-card ad-section" id="import" data-testid="import-panel">
+    <summary><strong>Import subscribers</strong> <span class="small muted">· add a list of people who already agreed to receive Academy marketing email</span></summary>
+    <div style="max-width:44rem;margin-top:.8rem">
+        <form method="post" action="/api/admin/insights/newsletter" data-testid="import-subscribers">
+          
+          <p class="small">For people who have already agreed to receive marketing email from the Academy of Legal Assistants. They are added as active subscribers without a confirmation email. Anyone who has unsubscribed or bounced is never added back.</p>
+          <input type="hidden" name="action" value="import" /><input type="hidden" name="_back" value="/admin/email-marketing/subscribers" />
+          <div class="field"><label for="im-list">Email addresses</label><textarea id="im-list" name="list" rows="6" required placeholder="name@example.com, Name"></textarea><p class="hint">One per line, or paste two columns from a spreadsheet: email, then name (optional). Up to {IMPORT_MAX} at a time.</p></div>
+          <div class="field"><label for="im-label">List name</label><input id="im-label" name="label" type="text" required maxlength="60" placeholder="Website sign-ups 2026" /><p class="hint">Shown as the subscriber's source.</p></div>
+          <div class="field"><label for="im-where">Where they agreed</label><input id="im-where" name="consent_where" type="text" required maxlength="300" placeholder="Academy website sign-up form, with an unticked opt-in box" /><p class="hint">Kept as the consent record for each person.</p></div>
+          <div class="field"><label for="im-date">Date they agreed (optional)</label><input id="im-date" name="consent_date" type="date" /></div>
+          <div class="field"><label class="check"><input id="im-confirm" name="confirm_consent" type="checkbox" value="1" required /> <span>Everyone on this list agreed to receive marketing email from the Academy of Legal Assistants, not only from another organisation</span></label></div>
+          <button class="btn btn-sm" type="submit">Import</button>
+        </form>
+    </div>
+  </details>
+  <script is:inline>if (location.hash === "#import") document.getElementById("import").open = true;</script>
+  <div class="ad-section">
+  <section id="subscribers">
+    <h2>All subscribers</h2>
+    <form class="ad-filters" method="get">
+      <div class="f f-grow"><label for="sq">Email</label><input id="sq" name="q" type="search" value={q} /></div>
+      <div class="f"><label for="ss">Status</label><select id="ss" name="status" data-autosubmit><option value="">All</option>{STATUSES.map((x) => <option value={x} selected={status === x}>{x} ({cnt(x)})</option>)}</select></div>
+      {source && <input type="hidden" name="source" value={source} />}
+      <button class="btn btn-sm" type="submit">Filter</button>
+    </form>
+    <div class="ad-table-wrap tall">
+      <table class="ad-table" data-testid="subscribers-table">
+        <thead><tr><th scope="col">Subscriber</th><th scope="col">Status</th><th scope="col">Topics</th><th scope="col">Source</th><th scope="col">Consent record</th><th scope="col"><span class="sr-only">Actions</span></th></tr></thead>
+        <tbody>
+          {subs.map((r) => (
+            <tr class={r.status !== "active" ? "dim" : ""}>
+              <td><strong>{r.email}</strong>{r.name && <div class="small muted">{r.name}</div>}{r.user_id && <div class="small muted">has an Academy account</div>}</td>
+              <td><span class={`tag ${r.status === "active" ? "tag-ok" : r.status === "pending" ? "tag-gold" : "tag-muted"}`}>{r.status}</span></td>
+              <td class="small">{subscriberTopics(r.prefs_json).join(", ") || "all topics"}</td>
+              <td class="small">{r.source ?? "—"}{r.source_ref && <div class="muted">partner {r.source_ref}</div>}</td>
+              <td class="small">
+                <details><summary>Signed up {fmtShort(r.created_at)}</summary>
+                  <dl class="ins-kv" style="margin-top:.3rem"><dt>Consent given</dt><dd>{fmtDateTime(r.consent_at)}</dd><dt>Wording</dt><dd>{r.consent_text ?? "—"}</dd><dt>Confirmed</dt><dd>{fmtDateTime(r.confirmed_at)}</dd>{r.unsubscribed_at && <><dt>Left</dt><dd>{fmtDateTime(r.unsubscribed_at)}{r.unsubscribe_reason && ` (${REASON[r.unsubscribe_reason] ?? r.unsubscribe_reason})`}</dd></>}</dl>
+                </details>
+              </td>
+              <td>{r.status !== "unsubscribed" && <form method="post" action="/api/admin/insights/newsletter" class="ad-inline" data-confirm={`Unsubscribe ${r.email}?`}><input type="hidden" name="action" value="unsubscribe" /><input type="hidden" name="id" value={r.id} /><input type="hidden" name="_back" value="/admin/email-marketing/subscribers" /><button class="btn btn-ghost btn-xs" type="submit">Unsubscribe</button></form>}</td>
+            </tr>
+          ))}
+          {!subs.length && <tr><td colspan="6" class="ad-empty">No subscribers match.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+  </section>
+  </div>
+</Admin>

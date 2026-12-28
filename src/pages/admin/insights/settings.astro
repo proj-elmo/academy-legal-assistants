@@ -7,7 +7,6 @@ import { first } from "~/lib/server/db";
 import { fmtDateTime } from "~/lib/server/time";
 import { clearSettingsCache, getSettings } from "~/lib/server/settings";
 import { INSIGHT_FORMATS, REVIEW_DAYS } from "~/lib/server/insights";
-import { TRANSACTIONAL_RESERVE } from "~/lib/server/newsletter";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
@@ -40,11 +39,7 @@ const meta = await first<{ updated_at: number; email: string | null }>("SELECT s
     </fieldset>
     <fieldset class="ad-fieldset">
       <legend>ALA Briefing sending</legend>
-      <div class="ad-form-grid">
-        <div class="field"><label for="s-batch">Emails per hourly run</label><input id="s-batch" name="newsletterBatch" type="number" min="1" max="5000" required value={i.newsletterBatch} /></div>
-        <div class="field"><label for="s-cap">Newsletter emails per day</label><input id="s-cap" name="newsletterDailyCap" type="number" min="1" max="100000" required value={i.newsletterDailyCap} /></div>
-      </div>
-      <p class="hint">Sending also stops at {Math.round((1 - TRANSACTIONAL_RESERVE) * 100)}% of the global cap of {s.limits.emailsPerDay} emails a day (<a href="/admin/settings#limits">Limits</a>), keeping the rest for sign-in links and receipts. Check the email provider's plan allowance before raising these: a higher-volume plan needs founder approval.</p>
+      <p class="hint">Sending pace, caps and the Resend setup are under <a href="/admin/email-marketing/settings">Email marketing → Settings</a>.</p>
       <div class="ad-save"><span class="small muted">{meta ? `Customised ${fmtDateTime(meta.updated_at)}${meta.email ? ` by ${meta.email}` : ""}` : "Using defaults"}</span><button class="btn btn-sm" type="submit">Save Insights settings</button></div>
     </fieldset>
   </form>

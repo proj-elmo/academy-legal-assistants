@@ -104,6 +104,18 @@ export function editionBlocks(md: string, name: string | null): { heading: strin
 }
 
 /** Template data for the newsletter-campaign email (HTML is built here from escaped text). */
+/** Add ?nl=<campaign id> to links to this site, so visits from the edition can be counted (anonymously). */
+export function tagSiteLinks(html: string, campaignId: string): string {
+  const origin = new URL(appUrl("/")).origin;
+  return html.replace(/href="([^"]+)"/g, (m, href: string) => {
+    let u: URL;
+    try { u = new URL(href.replace(/&amp;/g, "&")); } catch { return m; }
+    if (u.origin !== origin || u.searchParams.has("nl")) return m;
+    u.searchParams.set("nl", campaignId);
+    return `href="${escapeHtml(u.toString())}"`;
+  });
+}
+
 export async function campaignEmailData(c: CampaignRow, token: string | null, name: string | null = null) {
   const arts = (await campaignArticles(c)).filter((a) => LIVE_STATUSES.includes(a.status as InsightStatus));
   const { heading, blocks } = editionBlocks(c.intro_md ?? "", name);
@@ -112,7 +124,7 @@ export async function campaignEmailData(c: CampaignRow, token: string | null, na
     subject: c.subject,
     heading: heading ?? c.subject,
     preheader: c.preheader ?? "",
-    body_html: [...blocks, ...(items.length ? ["<strong>In this edition</strong>", ...items] : [])].join("\n\n"),
+    body_html: tagSiteLinks([...blocks, ...(items.length ? ["<strong>In this edition</strong>", ...items] : [])].join("\n\n"), c.id),
     unsubscribe: token ? unsubscribeUrl(token) : appUrl("/insights/briefing/unsubscribe"),
   };
 }

@@ -187,7 +187,12 @@ test("newsletter digest and research survey", async ({ browser }) => {
   const flash = page.locator(".ad-flash");
 
   // Generate a digest draft and look at it.
+  // The old address moves to the Email marketing section.
   await page.goto("/admin/insights/newsletter");
+  await expect(page).toHaveURL(/\/admin\/email-marketing$/);
+  await expect(page.getByTestId("em-kpis")).toBeVisible();
+  await expect(page.getByTestId("em-checks")).toBeVisible();
+  await page.goto("/admin/email-marketing/campaigns");
   await page.getByTestId("generate-digest").click();
   await expect(flash).toContainText("Digest drafted");
   await expect(page.getByTestId("campaign-status")).toHaveText("draft");
@@ -200,7 +205,7 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await expect(flash).toContainText("Test sent to");
 
   // Import a consented list: new addresses become active; a repeat import changes nothing.
-  await page.goto("/admin/insights/newsletter");
+  await page.goto("/admin/email-marketing/subscribers#import");
   const im = page.getByTestId("import-subscribers");
   const list = `Email,Name\nimp-a-${run}@example.com, Ana Import\nimp-b-${run}@example.com\nnot-an-address`;
   await im.getByLabel("Email addresses").fill(list);
@@ -210,12 +215,25 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await im.getByRole("button", { name: "Import" }).click();
   await expect(flash).toContainText("Imported 2 subscribers. Skipped: 1 not valid addresses.");
   await expect(page.getByTestId("subscribers-table")).toContainText(`imp-a-${run}@example.com`);
+  await page.getByTestId("import-panel").locator("summary").click();
   await im.getByLabel("Email addresses").fill(`imp-a-${run}@example.com`);
   await im.getByLabel("List name").fill("E2E list");
   await im.getByLabel("Where they agreed").fill("Academy website sign-up form");
   await im.getByLabel(/Everyone on this list agreed/).check();
   await im.getByRole("button", { name: "Import" }).click();
   await expect(flash).toContainText("Imported 0 subscribers. Skipped: 1 already subscribed.");
+
+  // Sending settings save, and a batch larger than the daily limit is refused.
+  await page.goto("/admin/email-marketing/settings");
+  const st = page.getByTestId("em-settings");
+  await st.getByLabel("Emails per day").fill("95");
+  await st.getByLabel("Emails per hourly batch").fill("200");
+  await st.getByRole("button", { name: "Save" }).click();
+  await expect(flash).toContainText("cannot be larger than the daily limit");
+  await st.getByLabel("Emails per hourly batch").fill("40");
+  await st.getByRole("button", { name: "Save" }).click();
+  await expect(flash).toContainText("Sending settings saved");
+  await expect(page.getByTestId("em-setup")).toContainText("RESEND_API_KEY");
 
   // Research: create, define a survey, open it, answer publicly.
   await page.goto("/admin/insights/research");

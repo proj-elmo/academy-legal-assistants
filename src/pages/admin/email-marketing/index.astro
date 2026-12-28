@@ -1,0 +1,111 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { fmtShort } from "~/lib/server/time";
+import { ATTRIBUTION_DAYS, COMPLAINT_RATE, RESEND_FREE, campaignPerformance, growth, overview, pct, sendingSetup, sources } from "~/lib/server/email-marketing";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const o = await overview();
+const setup = await sendingSetup();
+const weeks = await growth(12);
+const perf = await campaignPerformance(10);
+const src = await sources();
+const monthPct = Math.min(100, Math.round((o.sentMonth / RESEND_FREE.perMonth) * 100));
+const complaintState = o.complaintRate >= COMPLAINT_RATE.limit ? "bad" : o.complaintRate >= COMPLAINT_RATE.aim ? "warn" : "";
+const checks: [boolean, string][] = [
+  [setup.resendKey, "Resend API key is set (RESEND_API_KEY)"],
+  [setup.webhookSecret, "Resend webhook signing secret is set, so bounces and complaints are recorded (RESEND_WEBHOOK_SECRET)"],
+  [setup.dailyCap < RESEND_FREE.perDay, `Daily sending cap (${setup.dailyCap}) is below Resend's free allowance of ${RESEND_FREE.perDay} a day`],
+  [o.active > 0, "There are active subscribers to send to"],
+];
+const num = (x: number) => x.toLocaleString("en-GB");
+---
+<Admin title="Email marketing">
+  <EmailNav />
+  <div class="ad-head">
+    <div><h1>Email marketing</h1><p>ALA Briefing editions and marketing email to subscribers who agreed to receive it. Editions are sent through Resend from {setup.from}; all other Academy email goes through Cloudflare.</p></div>
+    <div class="ad-actions"><a class="btn btn-sm" href="/admin/email-marketing/campaigns">New campaign</a><a class="btn btn-outline btn-sm" href="/admin/email-marketing/subscribers#import">Import subscribers</a></div>
+  </div>
+
+  <div class="ad-kpis" data-testid="em-kpis">
+    <div class="ad-kpi"><div class="l">Active subscribers</div><div class="v" data-testid="em-active">{num(o.active)}</div><div class="s">{o.pending} awaiting confirmation</div></div>
+    <div class="ad-kpi"><div class="l">Net change, 30 days</div><div class="v">{o.net30 > 0 ? "+" : ""}{num(o.net30)}</div><div class="s">{o.joined30} joined · {o.unsubscribed30 + o.bounces30 + o.complaints30} left</div></div>
+    <div class="ad-kpi"><div class="l">Emails sent, 30 days</div><div class="v">{num(o.sent30)}</div><div class="s">{o.sentToday} today</div></div>
+    <div class="ad-kpi"><div class="l">Site visits from emails, 30 days</div><div class="v">{num(o.visits30)}</div><div class="s">{o.sent30 ? `${(o.visits30 / o.sent30 * 100).toFixed(1)} per 100 emails` : "no emails sent"}</div></div>
+    <div class={`ad-kpi ${o.bounceRate >= 0.02 ? "warn" : ""}`}><div class="l">Bounce rate, 30 days</div><div class="v">{pct(o.bounceRate)}</div><div class="s">{o.bounces30} bounced</div></div>
+    <div class={`ad-kpi ${complaintState}`}><div class="l">Spam complaints, 30 days</div><div class="v">{pct(o.complaintRate, 2)}</div><div class="s">{o.complaints30} complaint{o.complaints30 === 1 ? "" : "s"}</div></div>
+  </div>
+
+  <div class="ad-grid ad-section" style="grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); align-items:start">
+    <section class="ad-card" data-testid="em-allowance">
+      <h2>Sending allowance</h2>
+      <p class="small">Resend's free plan allows {RESEND_FREE.perDay} emails a day and {num(RESEND_FREE.perMonth)} a month, test sends included. This month: {num(o.sentMonth)} of {num(RESEND_FREE.perMonth)}.</p>
+      <div class={`ins-meter ${monthPct < 80 ? "ok" : ""}`}><span style={`width:${monthPct}%`}></span></div>
+      <dl class="ins-kv"><dt>Sent today</dt><dd>{o.sentToday} of {setup.dailyCap} (your daily cap)</dd><dt>Can send now</dt><dd>{o.canSendNow}</dd><dt>Per hourly batch</dt><dd>{setup.batch}</dd></dl>
+      <p class="small muted">An edition to more people than the daily cap continues the next day. Change the caps in <a href="/admin/email-marketing/settings">Settings</a>.</p>
+    </section>
+    <section class="ad-card" data-testid="em-checks">
+      <h2>Ready to send?</h2>
+      <ul class="ins-checks" style="list-style:none;padding:0;margin:0;display:grid;gap:.45rem">
+        {checks.map(([ok, label]) => <li class="small"><span class={`tag ${ok ? "tag-ok" : "tag-warn"}`}>{ok ? "Yes" : "No"}</span> {label}</li>)}
+      </ul>
+      <p class="small muted" style="margin-top:.8rem">Before each edition: send a test to yourself, check the subject and links on a phone, and only send to people who agreed to hear from the Academy.</p>
+    </section>
+  </div>
+
+  <section class="ad-section">
+    <h2>Recent editions</h2>
+    <div class="ad-table-wrap">
+      <table class="ad-table" data-testid="em-performance">
+        <thead><tr><th scope="col">Edition</th><th scope="col">Status</th><th scope="col" class="num">Sent</th><th scope="col" class="num">Failed</th><th scope="col" class="num">Site visits</th><th scope="col" class="num">Unsubscribed</th><th scope="col" class="num">Bounced</th><th scope="col" class="num">Complaints</th><th scope="col">Started</th></tr></thead>
+        <tbody>
+          {perf.map((c) => (
+            <tr>
+              <td><a href={`/admin/email-marketing/campaigns/${c.id}`}><strong>{c.subject}</strong></a></td>
+              <td><span class={`tag ${c.status === "sent" ? "tag-ok" : c.status === "sending" ? "tag-warn" : "tag-muted"}`}>{c.status}</span></td>
+              <td class="num">{num(c.sent)}{c.recipients ? ` / ${num(c.recipients)}` : ""}</td>
+              <td class="num">{c.failed}</td>
+              <td class="num">{num(c.visits)}{c.sent ? <span class="muted small"> ({(c.visits / c.sent * 100).toFixed(0)} per 100)</span> : ""}</td>
+              <td class="num">{c.unsubscribed}{c.sent ? <span class="muted small"> ({pct(c.unsubscribed / c.sent)})</span> : ""}</td>
+              <td class="num">{c.bounced}</td>
+              <td class={`num ${c.complained ? "ins-bad" : ""}`}>{c.complained}</td>
+              <td class="small nowrap">{fmtShort(c.started_at)}</td>
+            </tr>
+          ))}
+          {!perf.length && <tr><td colspan="9" class="ad-empty">No editions sent yet. Results appear here once an edition starts sending.</td></tr>}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Site visits count arrivals on the Academy's website from an edition's links. They are counted anonymously, so nobody's clicks are recorded, and email security scanners can add a few. Opens are not tracked. Unsubscribes, bounces and complaints count against an edition when they happen within {ATTRIBUTION_DAYS} days of that person's email. To see free lessons, accounts and purchases from an edition, link to a <a href="/admin/campaigns">campaign page</a> and read its report.</p>
+  </section>
+
+  <div class="ad-grid ad-section" style="grid-template-columns: minmax(0, 1.4fr) minmax(280px, 1fr); align-items:start">
+    <section>
+      <h2>List growth, last 12 weeks</h2>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="em-growth">
+          <thead><tr><th scope="col">Week of</th><th scope="col" class="num">Joined</th><th scope="col" class="num">Unsubscribed</th><th scope="col" class="num">Bounced</th><th scope="col" class="num">Complaints</th><th scope="col" class="num">Net</th></tr></thead>
+          <tbody>
+            {weeks.slice().reverse().map((w) => {
+              const net = w.joined - w.unsubscribed - w.bounced - w.complained;
+              return <tr><td class="nowrap">{fmtShort(Date.parse(`${w.week}T12:00:00Z`))}</td><td class="num">{w.joined}</td><td class="num">{w.unsubscribed}</td><td class="num">{w.bounced}</td><td class={`num ${w.complained ? "ins-bad" : ""}`}>{w.complained}</td><td class="num">{net > 0 ? "+" : ""}{net}</td></tr>;
+            })}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ad-card">
+      <h2>Where subscribers came from</h2>
+      {src.length ? <table class="ad-table"><thead><tr><th scope="col">Source</th><th scope="col" class="num">All</th><th scope="col" class="num">Active</th></tr></thead><tbody>{src.map((x) => <tr><td class="small"><a href={`/admin/email-marketing/subscribers?source=${encodeURIComponent(x.source)}`}>{x.source}</a></td><td class="num">{x.n}</td><td class="num">{x.active}</td></tr>)}</tbody></table> : <p class="small muted">No subscribers yet.</p>}
+      <h2 style="margin-top:1.2rem">List health</h2>
+      <ul class="small" style="margin:0;padding-left:1.1rem;display:grid;gap:.35rem">
+        <li>Gmail expects spam complaints below {pct(COMPLAINT_RATE.aim)} and never at {pct(COMPLAINT_RATE.limit)} or more. Yours: {pct(o.complaintRate, 2)}.</li>
+        <li>Resend may pause sending when bounce or complaint rates stay high. Bounced addresses and complainers are removed from the list automatically.</li>
+        <li>{num(o.unsubscribed)} unsubscribed and {num(o.bounced)} bounced addresses are kept so that they are never emailed or imported again.</li>
+      </ul>
+    </section>
+  </div>
+</Admin>

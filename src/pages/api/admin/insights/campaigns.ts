@@ -14,16 +14,16 @@ export const POST: APIRoute = async (ctx) => {
   if (me instanceof Response) return me;
   const b = await readBody(ctx.request);
   const id = String(b.id ?? "");
-  b._back = id ? `/admin/insights/newsletter/campaigns/${id}` : "/admin/insights/newsletter#campaigns";
+  b._back = id ? `/admin/email-marketing/campaigns/${id}` : "/admin/email-marketing/campaigns";
   try {
     if (b.action === "create") {
       const nid = await createCampaign({ subject: str(b.subject, "Subject", 150, true) }, me.id);
-      b._back = `/admin/insights/newsletter/campaigns/${nid}`;
+      b._back = `/admin/email-marketing/campaigns/${nid}`;
       return backTo(ctx, b, "Draft campaign created.");
     }
     if (b.action === "digest") {
       const d = await generateDigest(me.id);
-      b._back = `/admin/insights/newsletter/campaigns/${d.id}`;
+      b._back = `/admin/email-marketing/campaigns/${d.id}`;
       return backTo(ctx, b, d.count ? `Digest drafted with ${d.count} article${d.count === 1 ? "" : "s"} published since the last edition.` : "Digest drafted, but no articles were published since the last edition.", d.count ? "ok" : "info");
     }
     const c = await getCampaign(id);

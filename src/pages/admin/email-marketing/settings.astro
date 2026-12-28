@@ -1,0 +1,41 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { RESEND_FREE, sendingSetup } from "~/lib/server/email-marketing";
+import { TRANSACTIONAL_RESERVE } from "~/lib/server/newsletter";
+import { getSettings } from "~/lib/server/settings";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const setup = await sendingSetup();
+const s = await getSettings();
+const tagCls = (ok: boolean) => `tag ${ok ? "tag-ok" : "tag-warn"}`;
+---
+<Admin title="Email marketing settings" crumbs={[["/admin/email-marketing", "Email marketing"]]}>
+  <EmailNav />
+  <div class="ad-head"><div><h1>Settings</h1><p>How campaigns are sent. Secrets and the sending address are set on the Worker in Cloudflare, not here.</p></div></div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items:start">
+    <form class="ad-card" method="post" action="/api/admin/insights/newsletter" data-testid="em-settings">
+      <h2>Sending pace</h2>
+      <input type="hidden" name="action" value="settings" /><input type="hidden" name="_back" value="/admin/email-marketing/settings" />
+      <div class="field"><label for="em-cap">Emails per day</label><input id="em-cap" name="newsletterDailyCap" type="number" min="1" max="100000" required value={s.insights.newsletterDailyCap} /><p class="hint">Resend's free plan allows {RESEND_FREE.perDay} a day and {RESEND_FREE.perMonth.toLocaleString("en-GB")} a month, including test sends. Keep this a little below {RESEND_FREE.perDay}.</p></div>
+      <div class="field"><label for="em-batch">Emails per hourly batch</label><input id="em-batch" name="newsletterBatch" type="number" min="1" max="5000" required value={s.insights.newsletterBatch} /><p class="hint">Campaigns go out in hourly batches until the day's limit is reached, then continue the next day.</p></div>
+      <button class="btn btn-sm" type="submit">Save</button>
+      <p class="small muted" style="margin-top:.8rem">Campaigns also never use the last {Math.round(TRANSACTIONAL_RESERVE * 100)}% of the platform-wide limit of {s.limits.emailsPerDay.toLocaleString("en-GB")} emails a day (Platform → Settings), which is kept for sign-in links and receipts.</p>
+    </form>
+    <section class="ad-card" data-testid="em-setup">
+      <h2>Sending setup</h2>
+      <dl class="ins-kv">
+        <dt>Sent through</dt><dd>Resend (campaigns only; every other Academy email goes through Cloudflare)</dd>
+        <dt>From</dt><dd>{setup.from}</dd>
+        <dt>RESEND_API_KEY</dt><dd><span class={tagCls(setup.resendKey)}>{setup.resendKey ? "Set" : "Not set"}</span></dd>
+        <dt>RESEND_WEBHOOK_SECRET</dt><dd><span class={tagCls(setup.webhookSecret)}>{setup.webhookSecret ? "Set" : "Not set"}</span></dd>
+        <dt>Webhook address</dt><dd><code>/api/resend/webhook</code> (events: email.bounced, email.complained)</dd>
+        <dt>Open and click tracking in Resend</dt><dd>Keep off. Visits from editions are counted here instead, anonymously; Resend tracking would record each person's opens and clicks.</dd>
+      </dl>
+      {!setup.live && <p class="small muted">This environment does not send real email: campaigns are written to the outbox log.</p>}
+    </section>
+  </div>
+</Admin>

@@ -68,7 +68,7 @@ const findings = (await first<{ n: number }>("SELECT COUNT(*) AS n FROM seo_find
   </div>
 
   <div class="ad-grid ad-grid-3 ad-section">
-    <div class="ad-card"><h2>ALA Briefing</h2><dl class="ins-kv"><dt>Active subscribers</dt><dd>{subs}</dd><dt>Next edition</dt><dd>{nextCampaign ? <a href={`/admin/insights/newsletter/campaigns/${nextCampaign.id}`}>{nextCampaign.subject}</a> : "None scheduled"}</dd><dt>Can send now</dt><dd>{budget.budget} (batch {budget.batch}, daily cap {budget.dailyCap})</dd></dl><a class="small" href="/admin/insights/newsletter">Manage</a></div>
+    <div class="ad-card"><h2>ALA Briefing</h2><dl class="ins-kv"><dt>Active subscribers</dt><dd>{subs}</dd><dt>Next edition</dt><dd>{nextCampaign ? <a href={`/admin/email-marketing/campaigns/${nextCampaign.id}`}>{nextCampaign.subject}</a> : "None scheduled"}</dd><dt>Can send now</dt><dd>{budget.budget} (batch {budget.batch}, daily cap {budget.dailyCap})</dd></dl><a class="small" href="/admin/email-marketing">Manage</a></div>
     <div class="ad-card"><h2>Research</h2><p class="small">{research} project{research === 1 ? "" : "s"} collecting responses. Results are published only with enough genuine data.</p><a class="small" href="/admin/insights/research">Projects</a></div>
     <div class="ad-card"><h2>Maintenance</h2><p class="small">{findings} open audit finding{findings === 1 ? "" : "s"} (broken links, orphans, missing metadata). The SEO dashboards hold the queues.</p><p class="small"><a href="/admin/insights/redirects">Redirects</a> · <a href="/admin/insights/taxonomy">Taxonomy</a> · <a href="/admin/insights/agents">Agent tokens</a></p></div>
   </div>
