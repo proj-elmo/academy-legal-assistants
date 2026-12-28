@@ -159,8 +159,8 @@ export const DEFAULT_SETTINGS: Settings = {
     reviewDays: {},
     agentPublish: "disabled",
     linkAmendments: "approval",
-    newsletterBatch: 40, // sized for the Resend free tier (about 100/day); raise only with a paid plan approved by the founder
-    newsletterDailyCap: 80,
+    newsletterBatch: 40, // ALA Briefing goes through Resend; its free plan allows 100 emails a day (UTC) and 3,000 a month
+    newsletterDailyCap: 95, // leaves a few of Resend's 100 a day for test sends; raise only with a paid plan approved by the founder
     analysis: "offline",
     maxClickDepth: 3,
   },
