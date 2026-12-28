@@ -52,7 +52,7 @@ Splitting keeps each Worker under the free plan's 3 MB limit now that the CPD li
 The 40 draft articles and the architecture are imported over the agent API, not bundled into the Worker:
 
 ```bash
-ALA_BASIC_AUTH=review:<preview password> ALA_AGENT_TOKEN=<token from Admin → Insights → Agents> node scripts/insights-cli.mjs --base https://academy-legal-assistants-preview.mo-fd5.workers.dev import
+ALA_BASIC_AUTH=review:<preview password> ALA_AGENT_TOKEN=<token from Admin → Insights → Agents> node scripts/insights-cli.mjs --base https://academy-legal-assistants-preview.<your-subdomain>.workers.dev import
 ```
 
 Then run `crawl` and `analyse` the same way (see docs/INSIGHTS.md). The Worker bundle is about 2.87 MB gzipped with Insights, close to the free plan's 3 MB limit.
