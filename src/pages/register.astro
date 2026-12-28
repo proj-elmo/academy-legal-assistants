@@ -8,9 +8,13 @@ import { readBody } from "~/lib/web/http";
 
 if (Astro.locals.user) return Astro.redirect("/dashboard");
 const next = safeRedirect(Astro.url.searchParams.get("next"), "/dashboard");
+// Campaign sign-ups (from /welcome/<slug>, through the free lesson) carry ?cx. They are not listed in the
+// public directory unless the person ticks the box: registering for the free lesson never publishes a profile.
+const cx = Astro.url.searchParams.get("cx");
+const fromCampaign = !!cx && /^[a-z0-9-]{1,60}~[a-z]$/.test(cx);
 let error = "";
 let sentTo = "";
-let values = { name: "", email: "", years: "", listed: true, marketing: false };
+let values = { name: "", email: "", years: "", listed: !fromCampaign, marketing: false };
 if (Astro.request.method === "POST") {
   const b = await readBody(Astro.request);
   values = { name: clean(b.name, 80), email: clean(b.email, 200).toLowerCase(), years: clean(b.years, 3), listed: b.listed === "on", marketing: b.marketing === "on" };
@@ -21,7 +25,7 @@ if (Astro.request.method === "POST") {
   else if (!(await verifyTurnstile(b["cf-turnstile-response"], Astro.request))) error = "The security check did not complete. Try again.";
   else if (!(await limitByIp(Astro.request, "register", 8, 3600)) || !(await rateLimit("reg:" + values.email, 4, 3600))) error = "Too many attempts. Try again later.";
   else {
-    await issueMagicLink({ email: values.email, purpose: "register", redirect: next, meta: { name: values.name, years: Number(values.years) || 0, listed: values.listed, marketing: values.marketing, ref: Astro.url.searchParams.get("ref") ?? undefined, refCampaign: Astro.url.searchParams.get("c") ?? undefined } });
+    await issueMagicLink({ email: values.email, purpose: "register", redirect: next, meta: { name: values.name, years: Number(values.years) || 0, listed: values.listed, marketing: values.marketing, ref: Astro.url.searchParams.get("ref") ?? undefined, refCampaign: Astro.url.searchParams.get("c") ?? undefined, cx: fromCampaign ? cx! : undefined } });
     sentTo = values.email;
   }
 }

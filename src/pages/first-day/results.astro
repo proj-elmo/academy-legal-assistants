@@ -9,6 +9,11 @@ import { LESSON, attemptForUser, claimFreeAttempt, currentAttempt, fullReport, r
 import { getMemberStatus } from "~/lib/server/status";
 import { fmtDate } from "~/lib/server/time";
 import { radarSvg } from "~/scripts/free/radar";
+import Pathway from "~/components/campaign/Pathway.astro";
+import { campaignFacts } from "~/components/campaign/data.server";
+import { membershipOf } from "~/lib/server/campaigns";
+import { encodeContext } from "~/lib/engine/campaign";
+import "~/styles/campaign.css";
 
 const u = pageUser(Astro);
 if (u instanceof Response) return u;
@@ -22,6 +27,11 @@ const status = await getMemberStatus(u.id);
 const pct = (x: number) => Math.round(x * 100);
 const firstName = u.name.split(" ")[0];
 const R = 52, C = 2 * Math.PI * R;
+// Candidates who arrived through a campaign page see their route to certification and keep the campaign context into checkout.
+const member = report ? await membershipOf(u.id) : null;
+const facts = member ? await campaignFacts() : null;
+const carry = member ? `cx=${encodeURIComponent(encodeContext(member.slug, member.variant))}` : "";
+const strong = report ? report.competencies.filter((c) => c.score >= 0.75).sort((a, b) => b.score - a.score) : [];
 const verdictLabel = { correct: "Correct", partial: "Partly correct", incorrect: "Incorrect" } as Record<string, string>;
 ---
 <App title={`Your results for ${LESSON.title}`}>
@@ -102,6 +112,30 @@ const verdictLabel = { correct: "Correct", partial: "Partly correct", incorrect:
         </ol>
       </section>
 
+      {member && facts && (
+        <>
+          <section class="fd-sec" aria-labelledby="fdr-skills-h" data-testid="campaign-skills">
+            <h2 id="fdr-skills-h" class="fd-h3">Skills you demonstrated</h2>
+            {strong.length ? (
+              <>
+                <p class="muted">Competencies where you scored 75% or more in this lesson. The full programme assesses each of them in more depth.</p>
+                <ul class="cw-chips">{strong.map((c) => <li>{c.label} · {pct(c.score)}%</li>)}</ul>
+              </>
+            ) : <p class="muted">No competency reached 75% this time. That is common on a first attempt: the recommended next steps above show where the programme would help most.</p>}
+          </section>
+          <section class="fd-sec" aria-labelledby="fdr-prog-h">
+            <h2 id="fdr-prog-h" class="fd-h3">What the full programme covers</h2>
+            <p class="muted">{facts.stats.modules} modules and {facts.stats.lessons} lessons in {facts.stages.length} stages, about {facts.stats.hours} hours of study, with {facts.certSims} certification simulations and a final examination.</p>
+            <ol class="fdr-stages">{facts.stages.map((st) => <li><strong>{st.title}</strong><span class="small muted">{st.modules.map((m) => m.title).join(" · ")}</span></li>)}</ol>
+          </section>
+          <section class="fd-sec" aria-labelledby="fdr-path-h">
+            <h2 id="fdr-path-h" class="fd-h3">Your route from here</h2>
+            <p class="muted">You have completed step one. Certification is earned once and does not expire; active status is kept up each certification year.</p>
+            <Pathway f={facts} done={1} compact id="fdr-path" />
+          </section>
+        </>
+      )}
+
       <section class="fd-sec fdr-review" aria-labelledby="rev-h">
         <h2 id="rev-h" class="fd-h3">Every answer, explained</h2>
         <details>
@@ -130,7 +164,7 @@ const verdictLabel = { correct: "Correct", partial: "Partly correct", incorrect:
         <ProfilePreview name={u.name} headingId="fdr-prof-h" />
         <div class="btn-row mt-1"><a class="btn btn-outline" href="/profile/edit"><span class="arrow">Set up your directory profile</span></a></div>
       </section>
-      {!status.enrolled && <section class="fd-sec" aria-labelledby="fdr-offer-h"><Offer headingId="fdr-offer-h" source="first-day-results" /></section>}
+      {!status.enrolled && <section class="fd-sec" aria-labelledby="fdr-offer-h"><Offer headingId="fdr-offer-h" source="first-day-results" carry={carry} /></section>}
       <p class="small muted mt-2">{LESSON.note} <a href="/first-day">Return to the lesson</a>.</p>
     </div>
   )}

@@ -1,0 +1,113 @@
+---
+/**
+ * Interactive directory demonstration, as a law firm sees it. Filters behave as the real directory
+ * does: results are ordered Active ALA Certified, ALA Certified, then Registered, and practice area
+ * and availability filters match only profiles that show those fields (certified profiles). Opening
+ * a profile shows the fields its listing status includes, from the tier entitlements in settings.
+ * Every enquiry button works on every listing status, as in the real directory.
+ *
+ * The people are fictional and labelled as illustrative. Nothing here is sent anywhere.
+ */
+import { AVAILABILITY } from "~/lib/server/directory";
+import { SCENARIOS, TIER_LABEL, type DemoPerson } from "~/components/directory-story/data";
+import { getSettings } from "~/lib/server/settings";
+import { fmtShort } from "~/lib/server/time";
+
+const s = await getSettings();
+const ent = s.entitlements;
+const seen = new Map<string, DemoPerson>();
+for (const sc of SCENARIOS) for (const p of sc.before) {
+  const prev = seen.get(p.name);
+  // The same person appears in several scenarios: keep the fullest record (more practice areas and software).
+  if (!prev || (p.areas?.length ?? 0) + (p.software?.length ?? 0) > (prev.areas?.length ?? 0) + (prev.software?.length ?? 0)) seen.set(p.name, p);
+}
+const rank = { active: 0, certified: 1, free: 2 } as const;
+const people = [...seen.values()].sort((a, b) => rank[a.tier] - rank[b.tier] || b.years - a.years);
+const areas = [...new Set(people.flatMap((p) => p.areas ?? []))].sort();
+const avail = AVAILABILITY.filter((a) => people.some((p) => p.availability === a));
+const until = fmtShort(Date.now() + 240 * 86_400_000);
+const has = (tier: DemoPerson["tier"], k: string) => (ent[tier] ?? ent.free).includes(k);
+const first = (n: string) => n.split(" ")[0];
+const bio = (p: DemoPerson) => `${first(p.name)} has ${p.years} years' experience supporting fee earners${p.areas?.[0] ? ` in ${p.areas[0].toLowerCase()}` : ""}, covering file opening, correspondence, diary management and document preparation.`;
+const json = JSON.stringify(people.map((p) => ({ n: p.name, t: p.tier, a: p.areas ?? [], v: p.availability ?? "" }))).replace(/</g, "\\u003c");
+---
+<div class="cw-dx" data-dx>
+  <script type="application/json" data-dx-json set:html={json} />
+  <div class="cw-dx-win">
+    <div class="cw-dx-bar" aria-hidden="true"><span class="cw-dots"><i></i><i></i><i></i></span><span class="cw-dx-url">academyoflegalassistants.com/directory</span><span class="cw-illus-tag">Illustrative profiles</span></div>
+    <div class="cw-dx-app">
+      <form class="cw-dx-filters" data-dx-form aria-label="Directory search filters (demonstration)">
+        <p class="cw-dx-h">Find a legal assistant</p>
+        <div class="cw-dx-field">
+          <label for="dx-area">Practice area</label>
+          <select id="dx-area" data-dx-area><option value="">Any practice area</option>{areas.map((a) => <option>{a}</option>)}</select>
+        </div>
+        <div class="cw-dx-field">
+          <label for="dx-avail">Availability</label>
+          <select id="dx-avail" data-dx-avail><option value="">Any availability</option>{avail.map((a) => <option>{a}</option>)}</select>
+        </div>
+        <fieldset class="cw-dx-field">
+          <legend>Status</legend>
+          <label class="cw-radio"><input type="radio" name="dx-status" value="" checked data-dx-status /> Everyone</label>
+          <label class="cw-radio"><input type="radio" name="dx-status" value="certified" data-dx-status /> ALA Certified</label>
+          <label class="cw-radio"><input type="radio" name="dx-status" value="active" data-dx-status /> Active ALA Certified</label>
+        </fieldset>
+        <p class="cw-dx-note small">Practice area and availability are shown on certified profiles, so these filters match certified members only, as in the real directory.</p>
+      </form>
+
+      <div class="cw-dx-results">
+        <p class="cw-dx-count" aria-live="polite" data-dx-count><b>{people.length}</b> professionals match your search</p>
+        <ol class="cw-dx-list">
+          {people.map((p, i) => (
+            <li data-dx-row={i}>
+              <button type="button" class={`cw-dx-row cw-t-${p.tier}`} data-dx-open={i} aria-controls="dx-profile" aria-pressed={i === 0 ? "true" : "false"}>
+                <span class={`avatar cw-av cw-av-${p.tier}`} aria-hidden="true">{p.initials}</span>
+                <span class="cw-dx-id">
+                  <strong>{p.name}</strong>
+                  <span class="cw-dx-meta">{has(p.tier, "headline") && p.headline ? p.headline : `${p.years} years experience`}</span>
+                  {has(p.tier, "location") && p.location && <span class="cw-dx-meta2">{p.location}{has(p.tier, "availability") && p.availability ? ` · ${p.availability}` : ""}</span>}
+                </span>
+                <span class={`tag pro-tier pro-tier-${p.tier}`}>{TIER_LABEL[p.tier]}</span>
+              </button>
+            </li>
+          ))}
+        </ol>
+        <p class="cw-dx-empty" data-dx-empty hidden>No profiles match. Registered profiles do not show practice areas or availability, so they never match those filters.</p>
+      </div>
+
+      <div class="cw-dx-profile" id="dx-profile" aria-live="polite">
+        {people.map((p, i) => (
+          <article class={`cw-pf cw-pf-${p.tier}`} data-dx-card={i} hidden={i !== 0} aria-label={`Profile of ${p.name} (illustrative)`}>
+            <header class="cw-pf-head">
+              {has(p.tier, "photo") ? <span class="cw-photo" aria-hidden="true"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" /><path d="M10 60c2-13 11-20 22-20s20 7 22 20" /></svg></span> : <span class={`avatar avatar-lg cw-av-${p.tier}`} aria-hidden="true">{p.initials}</span>}
+              <div>
+                <span class={`tag pro-tier pro-tier-${p.tier}`}>{TIER_LABEL[p.tier]}</span>
+                <h4>{p.name}</h4>
+                {has(p.tier, "headline") && p.headline && <p class="cw-pf-headline">{p.headline}</p>}
+                <p class="cw-pf-meta">{p.years} years experience{has(p.tier, "location") && p.location ? ` · ${p.location}` : ""}{has(p.tier, "availability") && p.availability ? ` · ${p.availability}` : ""}</p>
+              </div>
+            </header>
+            {p.tier === "free" ? (
+              <p class="cw-pf-unverified">Registered member. The name and stated experience are self-declared, and nothing on this listing has been assessed by the Academy.</p>
+            ) : (
+              <>
+                {has(p.tier, "bio") && <div class="cw-pf-sec"><h5>About</h5><p>{bio(p)}</p></div>}
+                {has(p.tier, "practiceAreas") && p.areas && <div class="cw-pf-sec"><h5>Practice areas</h5><ul class="cw-chips">{p.areas.map((x) => <li>{x}</li>)}</ul></div>}
+                {has(p.tier, "software") && p.software && <div class="cw-pf-sec"><h5>Software</h5><ul class="cw-chips">{p.software.map((x) => <li>{x}</li>)}</ul></div>}
+                {has(p.tier, "certification") && (
+                  <div class="cw-pf-cred">
+                    <img src={p.tier === "active" ? "/brand/badge-active.svg" : "/brand/badge-certified.svg"} alt="" width="48" height="48" loading="lazy" />
+                    <span><b>ALA Certified Legal Assistant</b><span class="cw-mono">Credential ALA-2026-XXXX-XXXX</span>{p.tier === "active" && has(p.tier, "activeBadge") && <span>Active until {until}</span>}<span class="cw-link-ish">Verify this certificate</span></span>
+                  </div>
+                )}
+              </>
+            )}
+            {has(p.tier, "enquiry") && <button type="button" class="btn btn-sm cw-pf-enq" data-dx-enquire>Send an enquiry</button>}
+            <p class="cw-pf-enq-note small" data-dx-enq-note hidden>In the real directory this opens an enquiry form. The Academy passes the message on, and the member's email address and phone number are never shown.</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+  <p class="cw-caption">Illustrative profiles of fictional members. Experience, practice areas, software and availability are self-declared by members; certification status is confirmed by the Academy.</p>
+</div>

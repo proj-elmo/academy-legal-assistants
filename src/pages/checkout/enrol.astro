@@ -6,7 +6,8 @@ import "~/styles/commerce.css";
 import { readBody } from "~/lib/web/http";
 import Turnstile from "~/components/Turnstile.astro";
 import { createCheckoutAccount, issueMagicLink, reusableCheckoutAccount } from "~/lib/server/auth";
-import { claimReferral } from "~/lib/server/referrals";
+import { attachReferralToUser, browserAttribution, claimReferral } from "~/lib/server/referrals";
+import { joinCampaign, resolveContext } from "~/lib/server/campaigns";
 import { randomToken, sha256Hex } from "~/lib/server/crypto";
 import { adminEmails, isProduction } from "~/lib/server/env";
 import { getSettings } from "~/lib/server/settings";
@@ -31,6 +32,13 @@ const s = await getSettings();
 const st = u ? await getMemberStatus(u.id) : null;
 const sp = Astro.url.searchParams;
 const limiter = u ? u.id : `ip:${await ipHash(Astro.request)}`;
+// Arrival from a campaign page (?cx) or with the consented campaign cookie: the account is linked to the
+// campaign so its purchase is reported there. ?ref and ?c carry a partner referral without cookies.
+const campaign = await resolveContext(sp.get("cx"), Astro.cookies);
+if (u && campaign) await joinCampaign(u.id, campaign, "checkout");
+const urlRef = (sp.get("ref") ?? "").match(/^[A-Za-z0-9]{3,24}$/)?.[0] ?? null;
+const keep = new URLSearchParams();
+for (const k of ["cx", "ref", "c"]) { const v = sp.get(k); if (v && /^[A-Za-z0-9~-]{1,70}$/.test(v)) keep.set(k, v); }
 // No pre-selection of the dearer package: without ?product= the one-off certification is selected,
 // and ALA Complete is shown first and marked as recommended.
 let product: Product = parseProduct(sp.get("product")) ?? "certification";
@@ -71,7 +79,7 @@ if (Astro.request.method === "POST" && !st?.enrolled) {
           const existing = adminEmails().includes(guest.email) ? "sign-in" : await reusableCheckoutAccount(guest.email);
           if (existing === "sign-in") {
             if (await rateLimit("login:" + guest.email, 5, 3600)) {
-              await issueMagicLink({ email: guest.email, purpose: "login", redirect: `/checkout/enrol?product=${product}&plan=${plan}${code ? `&code=${encodeURIComponent(code)}` : ""}` });
+              await issueMagicLink({ email: guest.email, purpose: "login", redirect: `/checkout/enrol?product=${product}&plan=${plan}${code ? `&code=${encodeURIComponent(code)}` : ""}${keep.size ? "&" + keep.toString() : ""}` });
             }
             signInSent = guest.email;
           } else {
@@ -81,6 +89,8 @@ if (Astro.request.method === "POST" && !st?.enrolled) {
             claimHash = await sha256Hex(token);
             Astro.cookies.set(CLAIM_COOKIE, token, { path: "/checkout", httpOnly: true, sameSite: "lax", secure: isProduction(), maxAge: 3 * 3600 });
             await claimReferral(Astro.cookies, id, !existing);
+            if (!existing && urlRef && !(await browserAttribution(Astro.cookies))) await attachReferralToUser(urlRef, sp.get("c"), id, "link").catch(() => null);
+            await joinCampaign(id, campaign, "checkout", !existing);
           }
         }
         if (buyer) {

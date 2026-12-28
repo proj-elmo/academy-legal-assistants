@@ -1,0 +1,98 @@
+---
+/**
+ * The learning platform as a candidate sees it: accessible tabs over copies of real screens, built
+ * from real content and settings. Nothing reveals how an item is marked. The interactive exercise
+ * that sits above these tabs is the existing free-lesson demonstration (partnerships/DemoExercise),
+ * marked on the server by /api/partners/demo.
+ */
+import Badge from "~/components/engage/Badge.astro";
+import ProgressPeek from "~/components/marketing/ProgressPeek.astro";
+import { ACHIEVEMENTS, MODULES, lessonIndex } from "~/lib/content";
+import { LESSON } from "~/lib/server/free-lesson";
+import type { CampaignFacts } from "./data.server";
+import { hm } from "./data.server";
+
+interface Props { f: CampaignFacts }
+const { f } = Astro.props;
+const a = f.s.assessment;
+const idx = await lessonIndex();
+const mod = MODULES.find((m) => m.id === "m08") ?? MODULES[0]!;
+const lessons = mod.lessons.slice(0, 7).map((id) => idx.get(id)?.title ?? id);
+const q = LESSON.exercises.quiz.items.find((x) => x.format === "single" && x.id === "q6") ?? LESSON.exercises.quiz.items.find((x) => x.format === "single")!;
+const badges = ["document-accuracy", "confidentiality-awareness", "first-pass", "certification-ready-sims"].map((id) => ACHIEVEMENTS.find((x) => x.id === id)).filter(Boolean);
+const tabs = [
+  { id: "lesson", label: "Lessons" },
+  { id: "check", label: "Knowledge checks" },
+  { id: "progress", label: "Progress and achievements" },
+  { id: "assess", label: "Module assessments" },
+  { id: "exam", label: "Final examination" },
+];
+const cells = Array.from({ length: Math.min(a.examQuestionCount, 100) }, (_, i) => (i < 36 ? "a" : i === 36 ? "c" : [12, 29].includes(i) ? "f" : ""));
+---
+<div class="cw-ls" data-tabs-root>
+  <div class="cw-tabs" role="tablist" aria-label="Screens from the learning platform">
+    {tabs.map((t, i) => <button type="button" role="tab" id={`ls-tab-${t.id}`} aria-controls={`ls-panel-${t.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-tab>{t.label}</button>)}
+  </div>
+
+  <div class="cw-ls-panel" role="tabpanel" id="ls-panel-lesson" aria-labelledby="ls-tab-lesson" tabindex="0">
+    <div class="cw-screen">
+      <aside class="cw-ls-side" aria-label={`Lessons in Module ${mod.number}`}>
+        <p class="cw-ls-k">Module {mod.number}</p>
+        <p class="cw-ls-mt">{mod.title}</p>
+        <ol>{lessons.map((t, i) => <li class={i < 2 ? "is-done" : i === 2 ? "is-now" : ""}><span>{t}</span></li>)}</ol>
+      </aside>
+      <div class="cw-ls-main">
+        <p class="cw-ls-k">Lesson 3 of {lessons.length} · {lessons[2]}</p>
+        <div class="cw-skel"><i></i><i></i><i class="s"></i></div>
+        <div class="cw-ls-diagram" aria-hidden="true"><span>Instruction received</span><span>File opened</span><span>Conflict check</span><span>Engagement letter</span></div>
+        <div class="cw-skel"><i></i><i class="s"></i></div>
+        <p class="cw-ls-note">Lessons combine short explanations, diagrams and worked examples from the work of a firm, with an activity before you move on.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="cw-ls-panel" role="tabpanel" id="ls-panel-check" aria-labelledby="ls-tab-check" tabindex="0" hidden>
+    <div class="cw-screen cw-screen-pad">
+      <p class="cw-ls-k">Knowledge check · from the free lesson</p>
+      <p class="cw-ls-q">{q.prompt}</p>
+      <ul class="cw-ls-opts">{(q.options ?? []).map((o) => <li><span class="cw-ls-radio" aria-hidden="true"></span>{o.text}</li>)}</ul>
+      <p class="cw-ls-note">After you answer, the explanation shows why the best answer is right and how the principle applies in a firm. Try it in the free lesson.</p>
+    </div>
+  </div>
+
+  <div class="cw-ls-panel" role="tabpanel" id="ls-panel-progress" aria-labelledby="ls-tab-progress" tabindex="0" hidden>
+    <ProgressPeek />
+    <ul class="cw-ls-badges" aria-label="Examples of achievements">
+      {badges.map((b) => <li><Badge category={b!.category} tier={b!.tier} icon={b!.icon} size={64} /><span>{b!.title}</span></li>)}
+    </ul>
+    <p class="cw-ls-note">Experience points, study streaks and {f.stats.achievements} achievements record your progress. They support the work; the assessments decide certification.</p>
+  </div>
+
+  <div class="cw-ls-panel" role="tabpanel" id="ls-panel-assess" aria-labelledby="ls-tab-assess" tabindex="0" hidden>
+    <div class="cw-screen cw-screen-pad">
+      <p class="cw-ls-k">Module {mod.number} assessment · {mod.title}</p>
+      <dl class="cw-ls-facts">
+        <div><dt>Questions</dt><dd>{a.moduleQuestionCount}</dd></div>
+        <div><dt>Pass mark</dt><dd>{a.modulePassPercent}%</dd></div>
+        <div><dt>Attempts</dt><dd>Up to {a.moduleDailyAttemptLimit} in 24 hours</dd></div>
+      </dl>
+      <div class="cw-ls-qhead"><span>Question 4 of {a.moduleQuestionCount}</span><span class="cw-ls-prog"><i style={`width:${Math.round(400 / a.moduleQuestionCount)}%`}></i></span></div>
+      <div class="cw-skel"><i></i><i class="s"></i></div>
+      <ul class="cw-ls-opts cw-ls-opts-skel"><li><span class="cw-ls-radio"></span><i></i></li><li><span class="cw-ls-radio"></span><i></i></li><li><span class="cw-ls-radio"></span><i></i></li></ul>
+      <p class="cw-ls-note">Questions are drawn from the module's question bank and marked on the Academy's server. Your result comes with a competency report showing where you lost marks.</p>
+    </div>
+  </div>
+
+  <div class="cw-ls-panel" role="tabpanel" id="ls-panel-exam" aria-labelledby="ls-tab-exam" tabindex="0" hidden>
+    <div class="cw-screen cw-ls-exam">
+      <div class="cw-ls-exam-main">
+        <div class="cw-ls-exam-top"><span class="cw-ls-k">Final examination</span><span class="cw-ls-timer" aria-label="Time remaining (example)">{hm(Math.round(a.examMinutes * 0.62))} left</span></div>
+        <p class="cw-ls-qhead"><span>Question 37 of {a.examQuestionCount}</span><span class="cw-ls-flag">Flag for review</span></p>
+        <div class="cw-skel"><i></i><i></i><i class="s"></i></div>
+        <ul class="cw-ls-opts cw-ls-opts-skel"><li><span class="cw-ls-radio"></span><i></i></li><li class="is-sel"><span class="cw-ls-radio"></span><i></i></li><li><span class="cw-ls-radio"></span><i></i></li><li><span class="cw-ls-radio"></span><i></i></li></ul>
+      </div>
+      <div class="cw-ls-nav" aria-hidden="true">{cells.map((c) => <i class={c ? `is-${c}` : ""}></i>)}</div>
+    </div>
+    <p class="cw-ls-note">{a.examQuestionCount} questions across every competency in {hm(a.examMinutes)}, pass mark {a.examPassPercent}%. Answers save as you go and you can flag questions to return to. Extra time and other reasonable adjustments are arranged in your account before you begin.</p>
+  </div>
+</div>

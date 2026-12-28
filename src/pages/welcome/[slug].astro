@@ -1,0 +1,322 @@
+---
+/**
+ * Campaign landing page (/welcome/<slug>). Campaigns are data (campaigns.config_json), created from
+ * templates and edited in /admin/campaigns; section order, visibility, copy, CTAs and experiments are
+ * all configured there. Every figure on the page comes from settings or content.
+ *
+ * - Always noindex and outside the sitemap: these pages are for invited audiences and paid traffic and
+ *   must not compete with /qualification, /pricing or /curriculum in search.
+ * - The primary action is the free lesson. Calls to action carry ?cx=<slug>~<variant> (no personal data)
+ *   and, when the campaign has a partner, ?ref=<code>&c=<campaign>, so attribution survives into the
+ *   lesson, registration and checkout without analytics cookies.
+ * - Drafts and previews are visible only with ?preview=<token>, are never counted and may force a
+ *   variant with ?v=<id>.
+ */
+import Base from "~/layouts/Base.astro";
+import Emblem from "~/components/Emblem.astro";
+import DemoExercise from "~/components/partnerships/DemoExercise.astro";
+import DirectoryDemo from "~/components/directory-story/DirectoryDemo.astro";
+import HeroVisual from "~/components/campaign/HeroVisual.astro";
+import DirectoryExplorer from "~/components/campaign/DirectoryExplorer.astro";
+import ProfileCompare from "~/components/campaign/ProfileCompare.astro";
+import LearningShowcase from "~/components/campaign/LearningShowcase.astro";
+import Pathway from "~/components/campaign/Pathway.astro";
+import Pricing from "~/components/campaign/Pricing.astro";
+import "~/styles/marketing.css";
+import "~/styles/pro.css";
+import "~/styles/partnerships.css";
+import "~/styles/directory-story.css";
+import "~/styles/campaign.css";
+import { campaignFacts } from "~/components/campaign/data.server";
+import { applyVariant, loadPublicCampaign, recordVisit, rememberContext, visitorVariant } from "~/lib/server/campaigns";
+import { encodeContext, fill, type SectionId } from "~/lib/engine/campaign";
+import { recordReferral } from "~/lib/server/referrals";
+import { looksLikeBrowserPageview } from "~/lib/server/analytics";
+
+Astro.response.headers.set("Cache-Control", "private, no-store");
+Astro.response.headers.set("X-Robots-Tag", "noindex, follow");
+
+const slug = String(Astro.params.slug ?? "").toLowerCase();
+const previewToken = Astro.url.searchParams.get("preview");
+const page = /^[a-z0-9-]{1,60}$/.test(slug) ? await loadPublicCampaign(slug, previewToken) : null;
+if (!page) Astro.response.status = 404;
+
+const user = Astro.locals.user;
+let variant = "a";
+let c = page?.config;
+if (page) {
+  variant = visitorVariant({ row: page.row, experiment: page.experiment, visitor: Astro.locals.visitor, cookies: Astro.cookies, forced: Astro.url.searchParams.get("v"), preview: page.preview });
+  c = applyVariant(page.config, page.experiment, variant);
+  if (!page.preview) {
+    rememberContext(Astro.cookies, Astro.locals.consent, page.row.slug, variant);
+    if (Astro.request.method === "GET" && looksLikeBrowserPageview(Astro.request.headers)) {
+      await recordVisit(page.row.id, variant, Astro.locals.visitor, user?.id ?? null);
+      // A partner visit that arrived without ?ref (a plain link). Arrivals with ?ref are counted by the middleware.
+      if (page.partner && !Astro.url.searchParams.has("ref")) {
+        try {
+          await recordReferral({ request: Astro.request, cookies: Astro.cookies, code: page.partner.code, destination: Astro.url.pathname, campaign: c?.campaign ?? null, consent: Astro.locals.consent, visitor: Astro.locals.visitor, userId: user?.id ?? null, source: "partner-page" });
+        } catch (e) { console.error("campaign referral failed", e); }
+      }
+    }
+  }
+}
+
+const f = await campaignFacts();
+const t = (s: string) => fill(s, f.vars);
+const cx = page && !page.preview ? encodeContext(page.row.slug, variant) : "";
+/** Outgoing links keep the campaign context and the partner referral (rr=1: this visit is already counted). */
+const carry = new URLSearchParams();
+if (cx) carry.set("cx", cx);
+if (page?.partner) { carry.set("ref", page.partner.code); if (c?.campaign) carry.set("c", c.campaign); carry.set("rr", "1"); }
+const withCarry = (path: string) => (carry.size ? `${path}${path.includes("?") ? "&" : "?"}${carry.toString()}` : path);
+const lessonHref = withCarry("/first-day");
+const enrolHref = (product: "certification" | "complete", plan: "upfront" | "instalments") => withCarry(`/checkout/enrol?product=${product}&plan=${plan}&src=campaign`);
+const partnerName = c?.partner.name ?? "";
+const possessive = partnerName ? `${partnerName}${partnerName.endsWith("s") ? "'" : "'s"}` : "";
+const visible = (c?.sections ?? []).filter((s) => s.visible && (s.id !== "evidence" || c!.evidence.items.some((e) => e.approved))).map((s) => s.id);
+const approved = c?.evidence.items.filter((e) => e.approved) ?? [];
+const has = (id: SectionId) => visible.includes(id);
+const navItems = ([["programme", "The certification"], ["directory", "Directory"], ["pricing", "Pricing"], ["faq", "Questions"]] as [SectionId, string][]).filter(([id]) => has(id));
+const title = c ? (c.seo.title || c.headline) : "Page not found";
+const description = c ? (c.seo.description || t(c.intro[0] ?? "")).slice(0, 160) : "This page is not available.";
+const facts = [
+  ["Format", "Online, at your own pace"],
+  ["Study time", `About ${f.stats.hours} hours`],
+  ["Programme", `${f.stats.modules} modules, ${f.stats.lessons} lessons`],
+  ["Assessment", "Module assessments, simulations, final examination"],
+  ["Fees", f.instalments.offered ? `From ${f.price.certification}, or ${f.instalments.n} instalments` : `From ${f.price.certification}`],
+  ["First lesson", "Free, no payment details"],
+];
+---
+<Base title={title} description={description} noindex bare bodyClass={`cw-body${page?.preview ? " cw-has-preview" : ""}`}>
+  {!page || !c ? (
+    <section class="section">
+      <div class="wrap-narrow">
+        <p class="eyebrow">404</p>
+        <h1>This page is not available</h1>
+        <p class="lede">The link may be out of date, or the page may have been withdrawn.</p>
+        <div class="btn-row"><a class="btn" href="/first-day">Try a free lesson</a><a class="btn btn-outline" href="/">Academy home</a></div>
+      </div>
+    </section>
+  ) : (
+    <div class="cw" data-cw={cx} data-variant={variant}>
+      {page.preview && (
+        <div class="cw-preview" role="status" data-testid="campaign-preview">
+          <div class="wrap"><strong>Preview: {page.row.status}.</strong> Hidden from search engines, not counted in reports{page.experiment.variants.length > 1 ? <>, showing variant {variant.toUpperCase()}. Other variants: {page.experiment.variants.filter((v) => v.id !== variant).map((v, i) => <>{i ? ", " : ""}<a href={`?preview=${previewToken}&v=${v.id}`}>{v.label}</a></>)}</> : ""}.</div>
+        </div>
+      )}
+
+      <header class="cw-head">
+        <div class="wrap cw-head-in">
+          <a class="cw-lockup" href="#top" aria-label={`Academy of Legal Assistants${partnerName ? ` in collaboration with ${partnerName}` : ""}: back to the top`}>
+            <span class="cw-lockup-ala"><Emblem size={34} /><span>Academy of<br />Legal Assistants</span></span>
+            {partnerName && <><span class="cw-lockup-x" aria-hidden="true"></span><span class="cw-lockup-p">{c.partner.logo ? <img src={c.partner.logo} alt={partnerName} height="30" /> : partnerName}</span></>}
+          </a>
+          <nav class="cw-nav" aria-label="On this page">
+            <ul>{navItems.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+          </nav>
+          <div class="cw-head-cta">
+            {user ? <a class="btn btn-ghost btn-sm" href="/dashboard">Dashboard</a> : <a class="btn btn-ghost btn-sm cw-hide-sm" href={`/login?next=${encodeURIComponent(lessonHref)}`}>Sign in</a>}
+            <a class="btn btn-sm btn-gold" href={lessonHref} data-cw-track="cta_primary">{c.primaryCta}</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="cw-hero" id="top" aria-labelledby="cw-h1">
+        <div class="wrap cw-hero-grid">
+          <div class="cw-hero-copy">
+            {c.eyebrow && <p class="cw-eyebrow">{c.eyebrow}</p>}
+            <h1 id="cw-h1">{t(c.headline)}</h1>
+            {c.intro.map((p, i) => <p class={i === 0 ? "cw-lede" : "cw-sub"}>{t(p)}</p>)}
+            <div class="btn-row cw-ctas">
+              <a class="btn btn-gold btn-lg" href={lessonHref} data-cw-track="cta_primary" data-testid="cw-cta-primary"><span class="arrow">{c.primaryCta}</span></a>
+              {c.secondaryCta && <a class="btn btn-outline btn-lg" href={has("programme") ? "#programme" : withCarry("/qualification")} data-cw-track="cta_secondary">{c.secondaryCta}</a>}
+            </div>
+            {c.freeNote && <p class="cw-free-note">{t(c.freeNote)}</p>}
+          </div>
+          <div class="cw-hero-visual">
+            {c.heroVisual === "directory" ? <DirectoryDemo id="cw-dd" /> : <HeroVisual kind={c.heroVisual === "certificate" ? "certificate" : "platform"} tag={possessive ? `The directory ${possessive} partner law firms will use` : ""} />}
+          </div>
+        </div>
+        <div class="wrap">
+          <dl class="cw-facts">{facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+        </div>
+      </section>
+
+      {visible.map((id) => (
+        <>
+          {id === "welcome" && (
+            <section class="cw-sec cw-welcome" id="welcome" aria-labelledby="cw-welcome-h">
+              <div class="wrap cw-split">
+                <h2 id="cw-welcome-h">{t(c.welcome.heading)}</h2>
+                <div class="cw-prose">{c.welcome.body.map((p) => <p>{t(p)}</p>)}</div>
+              </div>
+            </section>
+          )}
+
+          {id === "programme" && (
+            <section class="cw-sec cw-programme" id="programme" aria-labelledby="cw-prog-h">
+              <div class="wrap">
+                <div class="cw-split">
+                  <div>
+                    <p class="cw-k">ALA Certified Legal Assistant</p>
+                    <h2 id="cw-prog-h">{t(c.programme.heading)}</h2>
+                  </div>
+                  <div class="cw-prose">{c.programme.body.map((p) => <p>{t(p)}</p>)}</div>
+                </div>
+                <ol class="cw-earn" aria-label="How certification is earned">
+                  <li><span class="cw-earn-n">{f.stats.modules}</span><h3>Module assessments</h3><p>A graded assessment of {f.s.assessment.moduleQuestionCount} questions at the end of every module. Pass mark {f.s.assessment.modulePassPercent}%.</p></li>
+                  <li><span class="cw-earn-n">{f.certSims}</span><h3>Certification simulations</h3><p>Assignments at fictional firms worked from an inbox, diary, documents and task list. Pass mark {f.s.assessment.simulationPassPercent}%.</p></li>
+                  <li><span class="cw-earn-n">{f.s.assessment.examQuestionCount}</span><h3>Final examination questions</h3><p>Across every competency, in {f.vars.examTime}. Pass mark {f.s.assessment.examPassPercent}%.</p></li>
+                </ol>
+                <div class="cw-curric">
+                  <div class="cw-curric-stages">
+                    <h3 class="cw-h3">What you will study</h3>
+                    <ol>
+                      {f.stages.map((st) => (
+                        <li>
+                          <details>
+                            <summary><span>{st.title}</span><small>{st.modules.length} {st.modules.length === 1 ? "module" : "modules"}</small></summary>
+                            <ul>{st.modules.map((m) => <li><span class="cw-mn">{m.number}</span>{m.title}</li>)}</ul>
+                          </details>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                  <div class="cw-curric-comp">
+                    <h3 class="cw-h3">Competencies assessed</h3>
+                    {f.competencyGroups.map((g) => (
+                      <div class="cw-comp-g"><p>{g.group}</p><ul class="cw-chips">{g.items.map((x) => <li>{x.label}</li>)}</ul></div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+            </section>
+          )}
+
+          {id === "directory" && (
+            <section class="cw-sec cw-dir" id="directory" aria-labelledby="cw-dir-h">
+              <div class="wrap">
+                <div class="cw-sh">
+                  <h2 id="cw-dir-h">{t(c.directory.heading)}</h2>
+                  {c.directory.body.map((p) => <p>{t(p)}</p>)}
+                </div>
+                <DirectoryExplorer />
+                <div class="cw-sh cw-sh-2">
+                  <h3 class="cw-h2b">Your profile, before and after certification</h3>
+                  <p>Every free account can list a basic profile, and firms can send it an enquiry. Certification lets your profile show the detail firms filter on, with a credential they can verify.</p>
+                </div>
+                <ProfileCompare name={user?.name ?? ""} />
+              </div>
+            </section>
+          )}
+
+          {id === "learning" && (
+            <section class="cw-sec cw-learn" id="learning" aria-labelledby="ps-demo-h">
+              <DemoExercise id="try">
+                <div slot="head">
+                  <h2 id="ps-demo-h">{t(c.learning.heading)}</h2>
+                  {c.learning.body.map((p) => <p class="ps-sh-p">{t(p)}</p>)}
+                </div>
+              </DemoExercise>
+              <div class="wrap"><LearningShowcase f={f} /></div>
+            </section>
+          )}
+
+          {id === "pathway" && (
+            <section class="cw-sec cw-pathway" id="pathway" aria-labelledby="cw-path-h">
+              <div class="wrap">
+                <div class="cw-sh">
+                  <h2 id="cw-path-h">{t(c.pathway.heading)}</h2>
+                  {c.pathway.body.map((p) => <p>{t(p)}</p>)}
+                </div>
+                <Pathway f={f} />
+              </div>
+            </section>
+          )}
+
+          {id === "benefits" && (
+            <section class="cw-sec cw-benefits" id="benefits" aria-labelledby="cw-ben-h">
+              <div class="wrap cw-split">
+                <div>
+                  <h2 id="cw-ben-h">{t(c.benefits.heading)}</h2>
+                  {c.benefits.intro && <p class="cw-sub">{t(c.benefits.intro)}</p>}
+                </div>
+                <ol class="cw-ben">{c.benefits.items.map((b) => <li><h3>{t(b.title)}</h3><p>{t(b.body)}</p></li>)}</ol>
+              </div>
+            </section>
+          )}
+
+          {id === "pricing" && (
+            <section class="cw-sec cw-pricing" id="pricing" aria-labelledby="cw-price-h" data-cw-seen="pricing_seen">
+              <div class="wrap">
+                <div class="cw-sh">
+                  <h2 id="cw-price-h">{t(c.pricing.heading)}</h2>
+                  {c.pricing.body.map((p) => <p>{t(p)}</p>)}
+                </div>
+                <Pricing f={f} enrolHref={enrolHref} lessonHref={lessonHref} lessonLabel={c.primaryCta} />
+              </div>
+            </section>
+          )}
+
+          {id === "evidence" && approved.length > 0 && (
+            <section class="cw-sec cw-evidence" id="evidence" aria-labelledby="cw-ev-h">
+              <div class="wrap">
+                <h2 id="cw-ev-h">{t(c.evidence.heading)}</h2>
+                <ul class="cw-quotes">{approved.map((e) => <li><blockquote><p>{e.quote}</p></blockquote><p class="cw-quote-by"><b>{e.name}</b>{e.role && <>, {e.role}</>}</p></li>)}</ul>
+              </div>
+            </section>
+          )}
+
+          {id === "faq" && (
+            <section class="cw-sec cw-faq" id="faq" aria-labelledby="cw-faq-h">
+              <div class="wrap cw-split">
+                <h2 id="cw-faq-h">{t(c.faq.heading)}</h2>
+                <div class="cw-faq-list">{c.faq.items.map((x) => <details><summary>{t(x.q)}</summary><p>{t(x.a)}</p></details>)}</div>
+              </div>
+            </section>
+          )}
+
+          {id === "closing" && (
+            <section class="cw-sec cw-closing" id="start" aria-labelledby="cw-close-h">
+              <div class="wrap cw-closing-in">
+                <h2 id="cw-close-h">{t(c.closing.heading)}</h2>
+                <p>{t(c.closing.body)}</p>
+                <div class="btn-row"><a class="btn btn-gold btn-lg" href={lessonHref} data-cw-track="cta_primary"><span class="arrow">{c.primaryCta}</span></a></div>
+                {c.freeNote && <p class="cw-free-note">{t(c.freeNote)}</p>}
+              </div>
+            </section>
+          )}
+        </>
+      ))}
+
+      <div class="cw-sticky" data-cw-sticky hidden>
+        <a class="btn btn-gold" href={lessonHref} data-cw-track="cta_primary">{c.primaryCta}</a>
+      </div>
+
+      <footer class="cw-foot">
+        <div class="wrap">
+          <p class="cw-foot-note">ALA certification is a private professional credential awarded by the Academy of Legal Assistants. It is not a regulated qualification and does not confer solicitor, paralegal or any protected status.</p>
+          <ul class="cw-foot-links">
+            <li><a href={withCarry("/qualification")}>About the certification</a></li>
+            <li><a href={withCarry("/pricing")}>All pricing</a></li>
+            <li><a href="/faq">FAQ</a></li>
+            <li><a href="/contact">Contact</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/cookies">Cookies</a></li>
+            <li><a href="/refunds">Refunds and cancellation</a></li>
+            <li><button type="button" class="linklike" data-consent-open>Cookie settings</button></li>
+          </ul>
+          <p class="cw-foot-legal"><span>© {new Date().getFullYear()} Academy of Legal Assistants</span><span class="footer-credit">Website and platform built by <a href="https://www.elmfields.com/" target="_blank" rel="noopener">Elmfields Legal Marketing<span class="sr-only"> (opens in a new window)</span></a></span></p>
+        </div>
+      </footer>
+    </div>
+  )}
+  <script>
+    import "~/scripts/partnerships/page";
+    import "~/scripts/partnerships/demo";
+    import "~/scripts/directory-story";
+    import "~/scripts/campaign/page";
+  </script>
+</Base>

@@ -63,7 +63,7 @@ export const MAX_XP = EXERCISES.reduce((a, e) => a + LESSON.exercises[e].xp, COM
 export interface ItemResult { r: unknown; c: number }
 export interface ExerciseState { items: Record<string, ItemResult>; path?: { node: string; choice: string }[]; done?: boolean; score?: number }
 export interface AttemptState { ex: Partial<Record<ExerciseId, ExerciseState>>; badges?: string[] }
-export interface AttemptRow { id: string; lesson: string; visitor: string | null; user_id: string | null; state_json: string; xp: number; score: number | null; started_at: number; updated_at: number; completed_at: number | null; claimed_at: number | null }
+export interface AttemptRow { id: string; lesson: string; visitor: string | null; user_id: string | null; state_json: string; xp: number; score: number | null; started_at: number; updated_at: number; completed_at: number | null; claimed_at: number | null; campaign_id?: string | null; campaign_variant?: string | null }
 
 const clamp01 = (x: number) => Math.max(0, Math.min(1, Number.isFinite(x) ? x : 0));
 const round2 = (x: number) => Math.round(x * 100) / 100;
@@ -426,12 +426,13 @@ export function setAttemptCookie(cookies: AstroCookies, id: string) {
   cookies.set(FREE_COOKIE, id, { path: "/", httpOnly: true, sameSite: "lax", secure: isProduction(), maxAge: 60 * 60 * 24 * 30 });
 }
 
-export async function createAttempt(cookies: AstroCookies, userId: string | null, visitor: string): Promise<AttemptRow> {
+/** `campaign`: the campaign page the lesson was begun from, if any (reported in the campaign funnel). */
+export async function createAttempt(cookies: AstroCookies, userId: string | null, visitor: string, campaign?: { campaignId: string; variant: string } | null): Promise<AttemptRow> {
   const t = Date.now();
   const id = newId("fl_");
   await run(
-    "INSERT INTO free_lesson_attempts (id, lesson, visitor, user_id, state_json, xp, score, started_at, updated_at) VALUES (?, ?, ?, ?, ?, 0, NULL, ?, ?)",
-    id, LESSON.id, visitor || null, userId, JSON.stringify({ ex: {} }), t, t,
+    "INSERT INTO free_lesson_attempts (id, lesson, visitor, user_id, state_json, xp, score, started_at, updated_at, campaign_id, campaign_variant) VALUES (?, ?, ?, ?, ?, 0, NULL, ?, ?, ?, ?)",
+    id, LESSON.id, visitor || null, userId, JSON.stringify({ ex: {} }), t, t, campaign?.campaignId ?? null, campaign?.variant ?? null,
   );
   setAttemptCookie(cookies, id);
   return (await attemptById(id))!;
@@ -486,6 +487,7 @@ export async function claimFreeAttempt(cookies: AstroCookies, userId: string, vi
     const r = await run("UPDATE free_lesson_attempts SET user_id = ?, claimed_at = ?, updated_at = ? WHERE id = ? AND user_id IS NULL", userId, t, t, row.id);
     if (!r.meta.changes) return false;
     if (row.completed_at) await settle(userId, row.xp);
+    if (row.campaign_id) await (await import("./campaigns")).joinFromAttempt(userId, row);
     await track("free_lesson_claimed", { path: "/auth/verify", userId, visitor, props: { completed: !!row.completed_at, xp: row.xp, score: row.score } });
     return true;
   } catch (e) {

@@ -1,0 +1,122 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { first } from "~/lib/server/db";
+import { fmtDateTime, fmtMoney, londonDay } from "~/lib/server/time";
+import { appUrl } from "~/lib/server/env";
+import { num, parseRange, pct } from "~/lib/server/admin";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+import { campaignById, campaignReport, configOf, experimentOf } from "~/lib/server/campaigns";
+import { EXERCISES } from "~/lib/server/free-lesson";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const row = await campaignById(Astro.params.id ?? "");
+if (!row) return new Response("Not found", { status: 404 });
+const c = configOf(row);
+const exp = experimentOf(row);
+// While an experiment has run, default the period to the experiment so arms are compared fairly.
+const url = new URL(Astro.url);
+if (!url.searchParams.has("from") && exp.startedAt && exp.variants.length > 1) url.searchParams.set("from", londonDay(exp.startedAt));
+const r = parseRange(url, 30);
+const rep = await campaignReport(row, r.fromTs, r.toTs);
+const top = Math.max(1, rep.steps[0]?.n ?? 1, ...rep.steps.map((s) => s.n));
+const partner = row.partner_id ? await first<{ name: string; code: string; status: string }>("SELECT name, code, status FROM partners WHERE id = ?", row.partner_id) : null;
+const live = row.status === "published" ? appUrl(`/welcome/${row.slug}`) : appUrl(`/welcome/${row.slug}?preview=${row.preview_token}`);
+const pence = (n: number) => fmtMoney(Math.round(n));
+const purchases = rep.steps.find((s) => s.key === "purchase")?.n ?? 0;
+const today = londonDay();
+const VSTATUS = { insufficient: "Not enough data", "no-difference": "No reliable difference", leading: "A variant is ahead" } as const;
+---
+<Admin title={row.name} crumbs={[["/admin/campaigns", "Campaigns"]]}>
+  <div class="ad-head">
+    <div>
+      <h1>{row.name}</h1>
+      <p><span class={`tag ${STATUS_TAG[row.status] ?? "tag-muted"}`} data-testid="campaign-status">{row.status}</span> · <span class="mono">/welcome/{row.slug}</span>{partner && <> · partner {partner.name} (referral code <span class="mono">{partner.code}</span>{partner.status !== "active" ? `, ${partner.status}` : ""})</>} · updated {fmtDateTime(row.updated_at)}</p>
+    </div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={live} target="_blank" rel="noopener">{row.status === "published" ? "View live page" : "Open preview"}</a>
+      <a class="btn btn-sm" href={`/admin/campaigns/${row.id}/edit`}>Edit campaign</a>
+    </div>
+  </div>
+
+  <form class="ad-filters" method="get">
+    <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={r.from} max={today} /></div>
+    <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={r.to} max={today} /></div>
+    <button class="btn btn-sm" type="submit">Apply</button>
+  </form>
+
+  <div class="ad-kpis">
+    <div class="ad-kpi"><div class="l">Visitors</div><div class="v" data-testid="kpi-visitors">{num(rep.steps[0]!.n)}</div><div class="s">distinct visitors per day</div></div>
+    <div class="ad-kpi"><div class="l">Paid enrolments</div><div class="v" data-testid="kpi-purchases">{num(purchases)}</div><div class="s">{rep.steps[0]!.n ? `${pct(purchases, rep.steps[0]!.n)}% of visitors` : "Stripe-confirmed"}</div></div>
+    <div class="ad-kpi"><div class="l">Revenue</div><div class="v" data-testid="kpi-revenue">{pence(rep.revenue.enrolmentPence + rep.revenue.membershipPence)}</div><div class="s">net of {pence(rep.revenue.refundsPence)} refunds</div></div>
+    <div class="ad-kpi"><div class="l">Revenue per visitor</div><div class="v">{pence(rep.revenuePerVisitorPence)}</div><div class="s">primary measure</div></div>
+    <div class="ad-kpi"><div class="l">Membership revenue</div><div class="v">{pence(rep.revenue.membershipPence)}</div><div class="s">later subscriptions by linked accounts</div></div>
+  </div>
+
+  <div class="ad-grid mt-1">
+    <section class="ad-card">
+      <h2>Funnel</h2>
+      <div class="ad-funnel">
+        {rep.steps.map((st, i) => (
+          <div class="ad-funnel-row" data-step={st.key} title={st.hint}>
+            <span>{st.label}</span>
+            <span class="ad-funnel-bar" aria-hidden="true"><span style={`width:${Math.max(st.n ? 1 : 0, (st.n / top) * 100)}%`}></span></span>
+            <span class="num" data-testid={`cstep-${st.key}`}>{num(st.n)}</span>
+            <span class="num small muted">{i === 0 || !rep.steps[i - 1]!.n ? "" : `${pct(st.n, rep.steps[i - 1]!.n)}%`}</span>
+          </div>
+        ))}
+      </div>
+      <p class="small muted mt-1 mb-0">Visits, clicks and lessons are counted in the period. Accounts are a cohort: those linked to the campaign in the period, with their checkouts, Stripe-confirmed payments and revenue at any time since. An account belongs to the first campaign it joined. Visitor ids rotate daily without analytics consent, so the early steps can count a returning visitor more than once.</p>
+    </section>
+    <section class="ad-card">
+      <h2>Free lesson progress</h2>
+      <p class="small muted">Exercises completed, for lessons begun from this campaign in the period. Shows where candidates stop.</p>
+      <div class="ad-funnel">
+        {rep.lessonProgress.map((n, i) => (
+          <div class="ad-funnel-row">
+            <span>{i === 0 ? "None completed" : i === EXERCISES.length ? `All ${i} completed` : `${i} of ${EXERCISES.length}`}</span>
+            <span class="ad-funnel-bar" aria-hidden="true"><span style={`width:${Math.max(n ? 1 : 0, (n / Math.max(1, ...rep.lessonProgress)) * 100)}%`}></span></span>
+            <span class="num">{num(n)}</span><span></span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+  <section class="ad-card mt-1">
+    <h2>{exp.variants.length > 1 ? `Experiment: ${exp.name || "unnamed"}` : "Variants"}</h2>
+    {exp.variants.length > 1 && <p class="small">Status <strong>{exp.status}</strong>{exp.startedAt && <> · started {fmtDateTime(exp.startedAt)}</>}{exp.endedAt && <> · ended {fmtDateTime(exp.endedAt)}</>}. Primary measures: paid enrolments and revenue per visitor. Secondary: free lesson starts.</p>}
+    <div class="ad-table-wrap">
+      <table class="ad-table" data-testid="arms-table">
+        <thead><tr><th scope="col">Variant</th><th scope="col" class="num">Visitors</th><th scope="col" class="num">Lesson clicks</th><th scope="col" class="num">Lessons begun</th><th scope="col" class="num">Completed</th><th scope="col" class="num">Accounts</th><th scope="col" class="num">Checkouts</th><th scope="col" class="num">Paid</th><th scope="col" class="num">Paid ÷ visitors</th><th scope="col" class="num">Revenue</th><th scope="col" class="num">Per visitor</th></tr></thead>
+        <tbody>
+          {rep.arms.map((a) => (
+            <tr>
+              <th scope="row">{a.label}<div class="small muted">{exp.variants.find((v) => v.id === a.id)?.overrides.headline ?? ""}</div></th>
+              <td class="num">{num(a.visitors)}</td><td class="num">{num(a.ctaClicks)}</td><td class="num">{num(a.lessonStarts)}</td><td class="num">{num(a.lessonCompletes)}</td>
+              <td class="num">{num(a.registrations)}</td><td class="num">{num(a.checkoutStarts)}</td><td class="num">{num(a.purchases)}</td>
+              <td class="num">{a.visitors ? `${pct(a.purchases, a.visitors)}%` : "—"}</td><td class="num">{pence(a.revenuePence)}</td><td class="num">{pence(a.revenuePerVisitorPence)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    {rep.verdict && (
+      <div class={`notice ${rep.verdict.status === "leading" ? "notice-ok" : ""} mt-1`} data-testid="verdict">
+        <p><strong>{VSTATUS[rep.verdict.status]}.</strong> {rep.verdict.status === "leading" && rep.verdict.leader ? `${rep.arms.find((a) => a.id === rep.verdict!.leader)?.label ?? rep.verdict.leader} has the higher paid-enrolment rate (p = ${rep.verdict.p?.toFixed(4)}, corrected for the number of variants).` : ""}</p>
+        <ul class="small mb-0">{rep.verdict.reasons.map((x) => <li>{x}</li>)}</ul>
+        <p class="small mb-0">Nothing changes automatically. To adopt a variant, copy its headline or settings into the campaign and end the experiment in the editor.</p>
+      </div>
+    )}
+  </section>
+
+  <section class="ad-card mt-1">
+    <h2>Links and attribution</h2>
+    <dl class="ad-dl">
+      <dt>Page</dt><dd><input type="text" readonly value={live} aria-label="Campaign page link" class="mono" style="width:100%" /></dd>
+      <dt>Referral</dt><dd>{partner ? <>Visits are credited to {partner.name} as referrals{c.campaign ? <> with campaign <span class="mono">{c.campaign}</span></> : ""}; purchases follow the partner programme's attribution rules.</> : "No partner linked: visits and purchases are reported here only."}</dd>
+      <dt>Context</dt><dd>Links from the page carry <span class="mono">cx={row.slug}~&lt;variant&gt;</span> to the free lesson, registration and checkout. No personal data is placed in links.</dd>
+    </dl>
+  </section>
+</Admin>

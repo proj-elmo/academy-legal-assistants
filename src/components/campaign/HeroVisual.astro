@@ -1,0 +1,75 @@
+---
+/**
+ * Hero composition. "platform": three layered screens built from real content (the free lesson's
+ * inbox, the certificate, a certified directory card). "certificate": the certificate on its own,
+ * with the verification page. "directory" is rendered by the page with the animated directory demo.
+ * Decorative copies of real screens; the people and the credential ID are illustrative.
+ */
+import Emblem from "~/components/Emblem.astro";
+import { LESSON } from "~/lib/server/free-lesson";
+import { COURSE } from "~/lib/content";
+import { fmtShort } from "~/lib/server/time";
+
+/** `tag`: an optional caption on the composition, e.g. who will use the directory. */
+interface Props { kind: "platform" | "certificate"; tag?: string }
+const { kind, tag = "" } = Astro.props;
+const inbox = LESSON.exercises.inbox;
+const mails = inbox.items.slice(0, 4);
+const issued = new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date());
+const until = fmtShort(Date.now() + 365 * 86_400_000);
+const year = new Date().getFullYear();
+---
+{kind === "platform" ? (
+  <div class="cw-hv" role="img" aria-label={`Illustration: the free lesson's inbox at a fictional firm, an ALA Certified Legal Assistant certificate and a certified profile in the Academy directory.`}>
+    <div class="cw-hv-screen cw-hv-lesson" aria-hidden="true">
+      <div class="cw-hv-bar"><span class="cw-dots"><i></i><i></i><i></i></span><span>Free lesson · {LESSON.firm.short}</span><span class="cw-hv-clock">09:12</span></div>
+      <div class="cw-hv-inbox">
+        <p class="cw-hv-k">{inbox.title}</p>
+        <ul>
+          {mails.map((m, i) => (
+            <li class={i === 1 ? "is-open" : ""}>
+              <span class="cw-hv-from">{m.from}</span>
+              <span class="cw-hv-sub">{m.subject}</span>
+              {m.flag && <span class="cw-hv-flag">{m.flag}</span>}
+            </li>
+          ))}
+        </ul>
+        <div class="cw-hv-actions">{inbox.actions.slice(0, 3).map((a) => <span>{a.label}</span>)}</div>
+      </div>
+    </div>
+    <div class="cw-hv-screen cw-hv-cert" aria-hidden="true">
+      <div class="cw-cert">
+        <Emblem size={34} />
+        <p class="cw-cert-k">Academy of Legal Assistants</p>
+        <p class="cw-cert-d">{COURSE.designation}</p>
+        <p class="cw-cert-n">Awarded on successful completion of the module assessments, certification simulations and final examination</p>
+        <p class="cw-cert-id">Credential ALA-{year}-XXXX-XXXX · issued {issued}</p>
+      </div>
+    </div>
+    <div class="cw-hv-screen cw-hv-prof" aria-hidden="true">
+      <div class="cw-hv-prof-in">
+        <span class="cw-photo"><svg viewBox="0 0 64 64"><circle cx="32" cy="24" r="12" /><path d="M10 60c2-13 11-20 22-20s20 7 22 20" /></svg></span>
+        <span class="cw-hv-prof-id"><span class="tag pro-tier pro-tier-active">Active ALA Certified</span><b>Your profile</b><small>Litigation support · Available now</small></span>
+        <img src="/brand/badge-active.svg" alt="" width="40" height="40" />
+      </div>
+      <p class="cw-hv-prof-foot">Active until {until} · Verify this certificate</p>
+    </div>
+    {tag && <span class="cw-hv-tag" aria-hidden="true">{tag}</span>}
+  </div>
+) : (
+  <div class="cw-hv cw-hv-solo" role="img" aria-label="Illustration: an ALA Certified Legal Assistant certificate and its public verification page.">
+    <div class="cw-hv-screen cw-hv-cert cw-hv-cert-lg" aria-hidden="true">
+      <div class="cw-cert">
+        <Emblem size={44} />
+        <p class="cw-cert-k">Academy of Legal Assistants</p>
+        <p class="cw-cert-d">{COURSE.designation}</p>
+        <p class="cw-cert-n">Awarded on successful completion of the module assessments, certification simulations and final examination</p>
+        <p class="cw-cert-id">Credential ALA-{year}-XXXX-XXXX · issued {issued}</p>
+      </div>
+    </div>
+    <div class="cw-hv-screen cw-hv-verify" aria-hidden="true">
+      <div class="cw-hv-bar"><span class="cw-dots"><i></i><i></i><i></i></span><span>academyoflegalassistants.com/verify</span></div>
+      <div class="cw-hv-verify-in"><img src="/brand/badge-active.svg" alt="" width="44" height="44" /><span><b>Certificate verified</b><small>Active ALA Certified until {until}</small></span></div>
+    </div>
+  </div>
+)}

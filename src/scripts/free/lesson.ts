@@ -36,7 +36,7 @@ interface Lesson {
   quiz: { items: { id: string; format: string; right?: { id: string; text: string }[]; items?: { id: string; text: string }[]; options?: { id: string; text: string }[] }[] };
   call: { caller: string; start: PNode | null };
 }
-interface Boot { lesson: Lesson; started: boolean; completed: boolean; resume: Resume; summary: Summary | null; signedIn: boolean; firstName: string }
+interface Boot { lesson: Lesson; started: boolean; completed: boolean; resume: Resume; summary: Summary | null; signedIn: boolean; firstName: string; cx?: string | null }
 
 const root = document.querySelector<HTMLElement>("[data-fd]");
 const bootEl = document.getElementById("fd-boot");
@@ -213,7 +213,7 @@ function init(boot: Boot, root: HTMLElement) {
     const btn = $<HTMLButtonElement>("[data-begin]");
     if (!boot.started) {
       btn.disabled = true;
-      const r = await postJson("/api/free/start", {});
+      const r = await postJson("/api/free/start", boot.cx ? { cx: boot.cx } : {});
       btn.disabled = false;
       if (!r.ok) return say(r.error || "Something went wrong. Please try again.");
       boot.started = true;
@@ -222,7 +222,7 @@ function init(boot: Boot, root: HTMLElement) {
   });
   $$<HTMLButtonElement>("[data-restart]").forEach((b) => b.addEventListener("click", async () => {
     if (!window.confirm("Start the lesson again from the beginning? Your current answers in this browser will be replaced.")) return;
-    const r = await postJson("/api/free/start", { restart: true });
+    const r = await postJson("/api/free/start", boot.cx ? { restart: true, cx: boot.cx } : { restart: true });
     if (!r.ok) return say(r.error || "Something went wrong.");
     store = { ...fresh(), name: store.name };
     save();

@@ -3,6 +3,7 @@ import { noteReferralEvent } from "~/lib/server/referrals";
 import { track } from "~/lib/server/analytics";
 import { createAttempt, currentAttempt, readState, resumeView, summary } from "~/lib/server/free-lesson";
 import { bad, json } from "~/lib/web/http";
+import { joinCampaign, resolveContext } from "~/lib/server/campaigns";
 import { guardFree, smallJson } from "./_guard";
 
 /** Begin (or resume) the free lesson. `restart: true` starts a fresh attempt in this browser. */
@@ -17,7 +18,10 @@ export const POST: APIRoute = async (ctx) => {
     const state = readState(existing);
     return json({ ok: true, resumed: true, state: resumeView(state), summary: existing.completed_at ? summary(state) : null });
   }
-  await createAttempt(ctx.cookies, userId, ctx.locals.visitor);
+  // A lesson begun from a campaign page carries ?cx in the page URL; the page passes it here (no cookie needed).
+  const campaign = await resolveContext(b.cx, ctx.cookies);
+  await createAttempt(ctx.cookies, userId, ctx.locals.visitor, campaign);
+  if (campaign && userId) await joinCampaign(userId, campaign, "lesson");
   await track("free_lesson_start", { path: "/first-day", userId, visitor: ctx.locals.visitor, props: b.restart ? { restart: true } : undefined });
   await noteReferralEvent(ctx.cookies, "free_lesson_start", userId);
   return json({ ok: true, resumed: false, state: {}, summary: null });

@@ -1,0 +1,38 @@
+---
+/**
+ * The route from the free lesson to an active, verified profile, drawn from the current rules in
+ * settings. Two phases are shown apart: certification is earned once and does not lapse; Active ALA
+ * Certified status is maintained each certification year through membership and CPD.
+ * `current`: the step to mark as reached (the results page marks the free lesson as done).
+ */
+import type { CampaignFacts } from "./data.server";
+import { hm } from "./data.server";
+
+interface Props { f: CampaignFacts; done?: number; compact?: boolean; id?: string }
+const { f, done = 0, compact = false, id = "cw-path" } = Astro.props;
+const a = f.s.assessment;
+const steps = [
+  { phase: "earn", title: "Try the free lesson", body: `About ${f.freeMinutes} minutes at a fictional firm, with a score for each competency. No account or payment details are needed to start.` },
+  { phase: "earn", title: "Enrol in the programme", body: `ALA Certification (${f.price.certification}) or ALA Complete (${f.price.complete}${f.instalments.offered ? `, or ${f.instalments.n} interest-free instalments` : ""}). You can begin studying straight away.` },
+  { phase: "earn", title: "Complete the modules and assessments", body: `${f.stats.modules} modules and ${f.stats.lessons} lessons. Each module ends with a graded assessment of ${a.moduleQuestionCount} questions (pass mark ${a.modulePassPercent}%), and ${f.certSims} certification simulations at fictional firms must be passed (pass mark ${a.simulationPassPercent}%).` },
+  { phase: "earn", title: "Pass the final examination", body: `${a.examQuestionCount} questions across every competency in ${hm(a.examMinutes)}, with a pass mark of ${a.examPassPercent}%. After an unsuccessful attempt there is a ${a.examCooldownDays}-day wait before the next.` },
+  { phase: "earn", title: "ALA certification is awarded", body: "Your certificate and credential ID are issued straight away, with a public verification page. Certification does not expire.", seal: true },
+  { phase: "keep", title: "Publish an enhanced directory profile", body: `Your profile can now show ${f.certifiedFields.slice(0, 5).join(", ")} and more, and appears before Registered profiles in search results.` },
+  { phase: "keep", title: "Maintain Active ALA Certified status", body: `Each certification year: a current membership (${f.price.monthly} a month or ${f.price.annual} a year) and ${f.s.cpd.unitsRequired} Academy CPD units passed. ALA Complete includes the first ${f.monthsText}. If active status lapses, you remain ALA Certified.` },
+];
+---
+<ol class={`cw-path${compact ? " cw-path-compact" : ""}`} id={id} data-reveal aria-label="Route to ALA certification and Active ALA Certified status">
+  {steps.map((st, i) => (
+    <li class={`cw-path-step cw-ph-${st.phase}${i < done ? " is-done" : ""}${st.seal ? " is-seal" : ""}`} style={`--i:${i}`}>
+      <span class="cw-path-node" aria-hidden="true">
+        {st.seal ? <img src="/brand/badge-certified.svg" alt="" width="44" height="44" loading="lazy" /> : i < done ? "✓" : i + 1}
+      </span>
+      <div class="cw-path-body">
+        {i === 0 && <p class="cw-path-phase">Earned once</p>}
+        {i === 5 && <p class="cw-path-phase cw-path-phase-keep">Maintained each certification year</p>}
+        <h3>{st.title}{i < done && <span class="sr-only"> (done)</span>}</h3>
+        <p>{st.body}</p>
+      </div>
+    </li>
+  ))}
+</ol>

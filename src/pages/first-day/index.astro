@@ -9,6 +9,8 @@ import "~/styles/free.css";
 import {
   LESSON, attemptForUser, badgeDefs, claimFreeAttempt, currentAttempt, publicLesson, readState, resumeView, setAttemptCookie, summary,
 } from "~/lib/server/free-lesson";
+import { joinCampaign, resolveContext } from "~/lib/server/campaigns";
+import { encodeContext } from "~/lib/engine/campaign";
 
 // The page varies with this browser's attempt cookie, so it is never cached publicly.
 Astro.response.headers.set("Cache-Control", "private, no-store");
@@ -26,6 +28,16 @@ if (user) {
     if (row) setAttemptCookie(Astro.cookies, row.id);
   }
 }
+// Arrival from a campaign page (?cx=slug~variant, or the consented campaign cookie). The context goes with
+// the lesson start and the sign-up link so the campaign funnel is complete without analytics cookies.
+const campaign = await resolveContext(Astro.url.searchParams.get("cx"), Astro.cookies);
+if (campaign && user) await joinCampaign(user.id, campaign, "signed-in");
+const carry = new URLSearchParams();
+if (campaign) carry.set("cx", encodeContext(campaign.slug, campaign.variant));
+for (const k of ["ref", "c"]) { const v = Astro.url.searchParams.get(k); if (v && /^[A-Za-z0-9-]{1,40}$/.test(v)) carry.set(k, v); }
+// The arrival was counted when this page was opened with ?ref, so later pages must not count it again.
+if (carry.has("ref")) carry.set("rr", "1");
+const registerHref = `/register?next=/first-day/results${carry.size ? "&" + carry.toString() : ""}`;
 const state = row ? readState(row) : null;
 const L = publicLesson();
 const boot = {
@@ -36,6 +48,7 @@ const boot = {
   summary: row?.completed_at && state ? summary(state) : null,
   signedIn: !!user,
   firstName: user?.name.split(" ")[0] ?? "",
+  cx: campaign ? encodeContext(campaign.slug, campaign.variant) : null,
 };
 const scenes = LESSON.scenes;
 const sceneById = (id: string) => scenes.find((s) => s.id === id)!;
@@ -453,7 +466,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
               <li>List a basic profile in the Academy directory</li>
             </ul>
             <div class="btn-row">
-              <a class="btn btn-gold btn-lg" href="/register?next=/first-day/results" data-register><span class="arrow">Create a free account</span></a>
+              <a class="btn btn-gold btn-lg" href={registerHref} data-register><span class="arrow">Create a free account</span></a>
               <a class="btn btn-ghost" href="/login?next=/first-day/results">Sign in</a>
             </div>
             <p class="small muted">No payment details are needed. The results saved in this browser are added to your account when you sign in.</p>
@@ -469,7 +482,7 @@ const nextLabels: Record<string, string> = { orientation: "Head to your desk", i
         </div>
 
         <section class="fd-sec" aria-labelledby="fd-prof-h"><ProfilePreview /></section>
-        <section class="fd-sec" aria-labelledby="fd-offer-h"><Offer /></section>
+        <section class="fd-sec" aria-labelledby="fd-offer-h"><Offer carry={carry.toString()} /></section>
         <p class="center fd-again"><button type="button" class="linklike small" data-restart>Start the lesson again</button></p>{/* copy-lint-ignore: "center" is a CSS class name */}
       </div>
     </section>

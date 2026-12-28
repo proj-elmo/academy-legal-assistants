@@ -124,6 +124,7 @@ export async function funnelJobs() {
     followUps: await freeLessonFollowUps(),
     recovery: await abandonedCheckoutRecovery(),
     included: await includedMembershipReminders(),
+    campaigns: await (await import("./campaigns")).campaignFollowUps(),
   };
 }
 

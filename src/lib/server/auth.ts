@@ -114,6 +114,8 @@ export interface RegistrationMeta {
   /** Referral code and campaign carried in the URL (partner pages, referral links) — attribution without cookies. */
   ref?: string;
   refCampaign?: string;
+  /** Campaign context (?cx=slug~variant) from a campaign landing page. */
+  cx?: string;
 }
 
 /**
@@ -175,6 +177,9 @@ export async function consumeMagicLink(token: string): Promise<{ userId: string;
   await audit(id, "user.register", id);
   if (meta.ref && /^[A-Za-z0-9]{3,24}$/.test(meta.ref)) {
     try { await (await import("./referrals")).attachReferralToUser(meta.ref, meta.refCampaign ?? null, id, "link"); } catch { /* never block registration */ }
+  }
+  if (meta.cx) {
+    try { const c = await import("./campaigns"); await c.joinCampaign(id, await c.resolveContext(meta.cx), "register", true); } catch { /* never block registration */ }
   }
   await track("register", { userId: id });
   await sendEmail("welcome", claimed.email, { name, listed: meta.listed ? "yes" : "no" }, id);

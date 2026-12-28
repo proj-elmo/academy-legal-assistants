@@ -1,0 +1,61 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtShort, londonDay } from "~/lib/server/time";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+import { experimentOf, listCampaigns } from "~/lib/server/campaigns";
+import { TEMPLATES } from "~/lib/engine/campaign";
+import { num } from "~/lib/server/admin";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const rows = await listCampaigns();
+const since = Date.now() - 30 * 86_400_000;
+const sinceDay = londonDay(since);
+const stats = new Map((await all<{ campaign_id: string; visits: number; members: number }>(
+  `SELECT c.id AS campaign_id,
+     (SELECT COUNT(DISTINCT visitor || day) FROM campaign_visits v WHERE v.campaign_id = c.id AND v.day >= ?) AS visits,
+     (SELECT COUNT(*) FROM campaign_members m WHERE m.campaign_id = c.id AND m.joined_at >= ?) AS members
+   FROM campaigns c`, sinceDay, since,
+)).map((x) => [x.campaign_id, x]));
+const used = new Set(rows.map((r) => r.slug));
+---
+<Admin title="Campaign pages">
+  <div class="ad-head">
+    <div><h1>Campaign landing pages</h1><p>Pages at <span class="mono">/welcome/&lt;address&gt;</span> for invited audiences and paid traffic. They are never indexed or listed in the sitemap. Copy, section order, calls to action and experiments are data: edit and publish without a deploy.</p></div>
+  </div>
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 2.4fr) minmax(260px, 1fr)">
+    <section>
+      <div class="ad-table-wrap">
+        <table class="ad-table" data-testid="campaigns-table">
+          <thead><tr><th scope="col">Campaign</th><th scope="col">Status</th><th scope="col">Experiment</th><th scope="col" class="num">Visitors 30d</th><th scope="col" class="num">Accounts 30d</th><th scope="col">Updated</th><th scope="col"><span class="sr-only">Links</span></th></tr></thead>
+          <tbody>
+            {rows.map((r) => { const e = experimentOf(r); const s = stats.get(r.id); return (
+              <tr class={r.status === "archived" ? "dim" : ""}>
+                <td><a href={`/admin/campaigns/${r.id}`}>{r.name}</a><div class="small muted mono">/welcome/{r.slug}</div></td>
+                <td><span class={`tag ${STATUS_TAG[r.status] ?? "tag-muted"}`}>{r.status}</span></td>
+                <td>{e.variants.length > 1 ? <span class={`tag ${e.status === "running" ? "tag-ok" : "tag-muted"}`}>{e.status}</span> : <span class="small muted">none</span>}</td>
+                <td class="num">{num(s?.visits ?? 0)}</td><td class="num">{num(s?.members ?? 0)}</td>
+                <td class="nowrap">{fmtShort(r.updated_at)}</td>
+                <td class="nowrap"><a href={`/admin/campaigns/${r.id}`}>Report</a> · <a href={`/admin/campaigns/${r.id}/edit`}>Edit</a> · <a href={r.status === "published" ? `/welcome/${r.slug}` : `/welcome/${r.slug}?preview=${r.preview_token}`} target="_blank" rel="noopener">{r.status === "published" ? "View" : "Preview"}</a></td>
+              </tr>
+            ); })}
+            {!rows.length && <tr><td colspan="7" class="ad-empty">No campaigns yet. Create one from a template.</td></tr>}
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section class="ad-card">
+      <h2>New campaign</h2>
+      <form method="post" action="/api/admin/campaigns" class="pa-mini-form" data-testid="new-campaign-form">
+        <input type="hidden" name="action" value="create" />
+        <div class="field"><label for="nc-t">Template</label><select id="nc-t" name="template" required>{Object.entries(TEMPLATES).map(([id, t]) => <option value={id}>{t.label}</option>)}</select></div>
+        <div class="field"><label for="nc-name">Name</label><input id="nc-name" name="name" type="text" maxlength="100" placeholder="Legal Virtual Assistants referrals" /></div>
+        <div class="field"><label for="nc-slug">Address</label><input id="nc-slug" name="slug" type="text" required maxlength="60" pattern="[a-z0-9](?:[a-z0-9\-]{0,58}[a-z0-9])?" value={used.has("legal-virtual-assistants") ? "" : "legal-virtual-assistants"} /><p class="hint">/welcome/&lt;address&gt;. Lowercase letters, digits and dashes.</p></div>
+        <div><button class="btn btn-sm" type="submit">Create draft</button></div>
+      </form>
+      <p class="small muted mt-1 mb-0">New campaigns start as drafts, visible only through the preview link. Link a partner organisation in the editor to credit referrals and show approved branding.</p>
+    </section>
+  </div>
+</Admin>

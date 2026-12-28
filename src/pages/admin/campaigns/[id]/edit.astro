@@ -1,0 +1,231 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { all } from "~/lib/server/db";
+import { fmtDateTime } from "~/lib/server/time";
+import { appUrl } from "~/lib/server/env";
+import { STATUS_TAG } from "~/lib/server/admin-partners";
+import { campaignById, configOf, experimentOf } from "~/lib/server/campaigns";
+import { HERO_VISUALS, SECTION_LABELS } from "~/lib/engine/campaign";
+import { campaignFacts } from "~/components/campaign/data.server";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const row = await campaignById(Astro.params.id ?? "");
+if (!row) return new Response("Not found", { status: 404 });
+const c = configOf(row);
+const e = experimentOf(row);
+const partners = await all<{ id: string; name: string; status: string; kind: string; branding_approved_at: number | null }>("SELECT id, name, status, kind, branding_approved_at FROM partners WHERE status IN ('pending','active') OR id = ? ORDER BY kind, name", row.partner_id ?? "");
+const linked = partners.find((p) => p.id === row.partner_id);
+const previewUrl = appUrl(`/welcome/${row.slug}?preview=${row.preview_token}`);
+const f = await campaignFacts();
+const joinParas = (a: string[]) => a.join("\n\n");
+const BLOCKS = [["welcome", "Welcome"], ["programme", "The certification"], ["directory", "Directory"], ["learning", "Learning experience"], ["pathway", "Pathway"], ["pricing", "Pricing"]] as const;
+const benefits = [...c.benefits.items, { title: "", body: "" }];
+const faq = [...c.faq.items, { q: "", a: "" }, { q: "", a: "" }];
+const evidence = [...c.evidence.items, { quote: "", name: "", role: "", approved: false, note: "" }];
+const variants = [...e.variants, { id: "", label: "", weight: 1, overrides: {} as Record<string, unknown> }] as { id: string; label: string; weight: number; overrides: { headline?: string; intro?: string[]; primaryCta?: string; secondaryCta?: string; heroVisual?: string; order?: string[] } }[];
+const advanced = JSON.stringify(c, null, 2);
+---
+<Admin title={`Edit ${row.name}`} crumbs={[["/admin/campaigns", "Campaigns"], [`/admin/campaigns/${row.id}`, row.name]]}>
+  <div class="ad-head">
+    <div>
+      <h1>Edit campaign</h1>
+      <p><span class={`tag ${STATUS_TAG[row.status] ?? "tag-muted"}`} data-testid="campaign-status">{row.status}</span> · <span class="mono">/welcome/{row.slug}</span> · template {row.template} · updated {fmtDateTime(row.updated_at)}</p>
+    </div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={row.status === "published" ? `/welcome/${row.slug}` : previewUrl} target="_blank" rel="noopener" data-testid="preview-link">{row.status === "published" ? "View live page" : "Open preview"}</a>
+      {row.status !== "published" ? (
+        <form method="post" action="/api/admin/campaigns" class="ad-inline" data-confirm={`Publish /welcome/${row.slug}? Anyone with the address can see it. It stays out of search results and the sitemap.`}>
+          <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="published" />
+          <button class="btn btn-sm" type="submit" data-testid="publish-campaign">Publish</button>
+        </form>
+      ) : (
+        <form method="post" action="/api/admin/campaigns" class="ad-inline" data-confirm="Unpublish? The address stops working for visitors and returns to preview.">
+          <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="preview" />
+          <button class="btn btn-outline btn-sm" type="submit">Unpublish</button>
+        </form>
+      )}
+    </div>
+  </div>
+
+  {linked && !linked.branding_approved_at && c.partner.logo && <div class="pa-note"><p><strong>Logo hidden.</strong> {linked.name}'s branding is not approved on its account page, so the page shows the partner name in text.</p></div>}
+
+  <div class="pa-detail">
+    <form method="post" action="/api/admin/campaigns" data-testid="campaign-editor">
+      <input type="hidden" name="action" value="save" /><input type="hidden" name="id" value={row.id} />
+
+      <fieldset class="ad-fieldset">
+        <legend>Campaign</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="c-name">Name (internal)</label><input id="c-name" name="name" type="text" required maxlength="100" value={row.name} /></div>
+          <div class="field"><label for="c-slug">Address</label><input id="c-slug" name="slug" type="text" required maxlength="60" pattern="[a-z0-9](?:[a-z0-9\-]{0,58}[a-z0-9])?" value={row.slug} /><p class="hint">/welcome/&lt;address&gt;. Changing it breaks links already shared.</p></div>
+          <div class="field"><label for="c-status">Status</label><select id="c-status" name="status">{["draft", "preview", "published", "archived"].map((x) => <option value={x} selected={row.status === x}>{x}</option>)}</select></div>
+          <div class="field"><label for="c-partner">Partner record</label><select id="c-partner" name="partner_id"><option value="">None</option>{partners.map((p) => <option value={p.id} selected={p.id === row.partner_id}>{p.name} ({p.kind}{p.status !== "active" ? `, ${p.status}` : ""})</option>)}</select><p class="hint">Credits visits and purchases to the partner's referral code. Only active partners are credited.</p></div>
+          <div class="field"><label for="c-camp">Campaign identifier</label><input id="c-camp" name="campaign" type="text" maxlength="40" pattern="[a-z0-9\-]*" value={c.campaign ?? ""} /><p class="hint">Recorded with partner referrals (?c=).</p></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Partner branding</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="c-pn">Partner name on the page</label><input id="c-pn" name="partner_name" type="text" maxlength="80" value={c.partner.name} /><p class="hint">Blank for an Academy-only page.</p></div>
+          <div class="field"><label for="c-pl">Logo</label><input id="c-pl" name="partner_logo" type="text" maxlength="200" value={c.partner.logo ?? ""} placeholder="/partners/name.svg" /><p class="hint">A file on this site. Shown only when the partner's branding is approved, or when no partner record is linked.</p></div>
+          <div class="field"><label for="c-pu">Partner website</label><input id="c-pu" name="partner_url" type="url" maxlength="200" value={c.partner.url ?? ""} placeholder="https://" /></div>
+        </div>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Hero</legend>
+        <div class="field"><label for="c-eye">Eyebrow</label><input id="c-eye" name="eyebrow" type="text" maxlength="80" value={c.eyebrow} /></div>
+        <div class="field"><label for="c-h">Headline</label><input id="c-h" name="headline" type="text" required minlength="6" maxlength="140" value={c.headline} /><p class="hint">When an experiment is running, variant headlines replace this for visitors in that variant.</p></div>
+        <div class="field"><label for="c-intro">Introduction</label><textarea id="c-intro" name="intro" rows="5" maxlength="2400">{joinParas(c.intro)}</textarea><p class="hint">Separate paragraphs with a blank line. The first is the lead paragraph. No guarantees of employment, interviews or income.</p></div>
+        <div class="ad-form-grid">
+          <div class="field"><label for="c-cta1">Primary button (free lesson)</label><input id="c-cta1" name="primaryCta" type="text" required maxlength="40" value={c.primaryCta} /></div>
+          <div class="field"><label for="c-cta2">Secondary button (the certification)</label><input id="c-cta2" name="secondaryCta" type="text" maxlength="40" value={c.secondaryCta} /></div>
+          <div class="field"><label for="c-hv">Hero visual</label><select id="c-hv" name="heroVisual">{HERO_VISUALS.map((v) => <option value={v} selected={c.heroVisual === v}>{v}</option>)}</select></div>
+        </div>
+        <div class="field"><label for="c-free">Note under the buttons</label><input id="c-free" name="freeNote" type="text" maxlength="200" value={c.freeNote} /></div>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Sections: order and visibility</legend>
+        <table class="ad-table">
+          <thead><tr><th scope="col">Section</th><th scope="col" class="num">Position</th><th scope="col">Shown</th></tr></thead>
+          <tbody>{c.sections.map((s, i) => (
+            <tr><th scope="row">{SECTION_LABELS[s.id]}</th><td class="num"><input type="number" name={`pos_${s.id}`} value={i + 1} min="1" max="20" style="width:4.5rem" aria-label={`Position of ${SECTION_LABELS[s.id]}`} /></td><td><label class="check small"><input type="checkbox" name={`vis_${s.id}`} checked={s.visible} /> Shown</label></td></tr>
+          ))}</tbody>
+        </table>
+        <p class="hint">The hero, facts strip and footer are always shown. Evidence appears only when it has at least one approved item.</p>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Section copy</legend>
+        <p class="hint">Placeholders are filled from settings and content when the page is shown, so prices and exam rules stay correct: {Object.keys(f.vars).map((k) => `{${k}}`).join(" ")}</p>
+        {BLOCKS.map(([k, label]) => (
+          <div class="ad-subgroup">
+            <div class="field"><label for={`b-${k}-h`}>{label}: heading</label><input id={`b-${k}-h`} name={`${k}_heading`} type="text" maxlength="120" value={c[k].heading} /></div>
+            <div class="field"><label for={`b-${k}-b`}>{label}: body</label><textarea id={`b-${k}-b`} name={`${k}_body`} rows="4">{joinParas(c[k].body)}</textarea></div>
+          </div>
+        ))}
+        <div class="field"><label for="b-close-h">Closing: heading</label><input id="b-close-h" name="closing_heading" type="text" maxlength="120" value={c.closing.heading} /></div>
+        <div class="field"><label for="b-close-b">Closing: body</label><textarea id="b-close-b" name="closing_body" rows="2" maxlength="400">{c.closing.body}</textarea></div>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Career benefits</legend>
+        <div class="field"><label for="ben-h">Heading</label><input id="ben-h" name="benefits_heading" type="text" maxlength="120" value={c.benefits.heading} /></div>
+        <div class="field"><label for="ben-i">Introduction</label><textarea id="ben-i" name="benefits_intro" rows="2" maxlength="400">{c.benefits.intro}</textarea></div>
+        {benefits.map((x, i) => (
+          <div class="ad-form-grid">
+            <div class="field"><label for={`ben-t-${i}`}>Benefit {i + 1}: title</label><input id={`ben-t-${i}`} name={`ben_title_${i}`} type="text" maxlength="100" value={x.title} /></div>
+            <div class="field" style="grid-column: span 2"><label for={`ben-b-${i}`}>Benefit {i + 1}: text</label><textarea id={`ben-b-${i}`} name={`ben_body_${i}`} rows="2" maxlength="600">{x.body}</textarea></div>
+          </div>
+        ))}
+        <p class="hint">Blank a title to remove a benefit; fill the last row to add one. No income figures or promises of work.</p>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Questions</legend>
+        <div class="field"><label for="faq-h">Heading</label><input id="faq-h" name="faq_heading" type="text" maxlength="120" value={c.faq.heading} /></div>
+        {faq.map((x, i) => (
+          <div class="ad-subgroup">
+            <div class="field"><label for={`faq-q-${i}`}>Question {i + 1}</label><input id={`faq-q-${i}`} name={`faq_q_${i}`} type="text" maxlength="200" value={x.q} /></div>
+            <div class="field"><label for={`faq-a-${i}`}>Answer {i + 1}</label><textarea id={`faq-a-${i}`} name={`faq_a_${i}`} rows="3" maxlength="1200">{x.a}</textarea></div>
+          </div>
+        ))}
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Testimonials and evidence</legend>
+        <div class="field"><label for="ev-h">Heading</label><input id="ev-h" name="evidence_heading" type="text" maxlength="120" value={c.evidence.heading} /></div>
+        {evidence.map((x, i) => (
+          <div class="ad-subgroup">
+            <div class="field"><label for={`ev-q-${i}`}>Quote {i + 1}</label><textarea id={`ev-q-${i}`} name={`ev_quote_${i}`} rows="2" maxlength="600">{x.quote}</textarea></div>
+            <div class="ad-form-grid">
+              <div class="field"><label for={`ev-n-${i}`}>Name</label><input id={`ev-n-${i}`} name={`ev_name_${i}`} type="text" maxlength="80" value={x.name} /></div>
+              <div class="field"><label for={`ev-r-${i}`}>Role</label><input id={`ev-r-${i}`} name={`ev_role_${i}`} type="text" maxlength="120" value={x.role} /></div>
+              <div class="field"><label for={`ev-o-${i}`}>Approval record</label><input id={`ev-o-${i}`} name={`ev_note_${i}`} type="text" maxlength="200" value={x.note ?? ""} placeholder="Written consent received 2 March 2027" /></div>
+            </div>
+            <label class="check small"><input type="checkbox" name={`ev_approved_${i}`} checked={x.approved} /> Approved: a real person gave written permission to publish these exact words with this name</label>
+          </div>
+        ))}
+        <p class="hint">Only approved items are shown, and the section is hidden while there are none. Never add invented or paraphrased testimonials.</p>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Experiment</legend>
+        <div class="ad-form-grid">
+          <div class="field"><label for="x-status">Status</label><select id="x-status" name="exp_status">{["off", "running", "paused", "ended"].map((x) => <option value={x} selected={e.status === x}>{x}</option>)}</select><p class="hint">Off: everyone sees variant a, or the campaign copy if there is none. Paused or ended: everyone sees the first variant listed. Restarting an ended test starts a new one.</p></div>
+          <div class="field"><label for="x-name">Name</label><input id="x-name" name="exp_name" type="text" maxlength="80" value={e.name} /></div>
+          <div class="field"><label for="x-mv">Minimum visitors per variant</label><input id="x-mv" name="exp_min_visitors" type="number" min="50" value={e.minVisitorsPerVariant} /></div>
+          <div class="field"><label for="x-mp">Minimum paid enrolments per variant</label><input id="x-mp" name="exp_min_purchases" type="number" min="3" value={e.minPurchasesPerVariant} /></div>
+          <div class="field"><label for="x-md">Minimum days</label><input id="x-md" name="exp_min_days" type="number" min="7" value={e.minDays} /></div>
+        </div>
+        {variants.map((v, i) => (
+          <div class="ad-subgroup">
+            <div class="ad-form-grid">
+              <div class="field"><label for={`v-id-${i}`}>Variant id</label><input id={`v-id-${i}`} name={`var_id_${i}`} type="text" maxlength="1" pattern="[a-z]?" value={v.id} placeholder={i === variants.length - 1 ? "add: one letter" : ""} /></div>
+              <div class="field"><label for={`v-l-${i}`}>Label</label><input id={`v-l-${i}`} name={`var_label_${i}`} type="text" maxlength="60" value={v.label} /></div>
+              <div class="field"><label for={`v-w-${i}`}>Weight</label><input id={`v-w-${i}`} name={`var_weight_${i}`} type="number" min="0" max="100" value={v.weight} /></div>
+              <div class="field"><label for={`v-hv-${i}`}>Hero visual</label><select id={`v-hv-${i}`} name={`var_heroVisual_${i}`}><option value="">Campaign default</option>{HERO_VISUALS.map((h) => <option value={h} selected={v.overrides.heroVisual === h}>{h}</option>)}</select></div>
+            </div>
+            <div class="field"><label for={`v-h-${i}`}>Headline</label><input id={`v-h-${i}`} name={`var_headline_${i}`} type="text" maxlength="140" value={v.overrides.headline ?? ""} /></div>
+            <div class="field"><label for={`v-i-${i}`}>Introduction (optional)</label><textarea id={`v-i-${i}`} name={`var_intro_${i}`} rows="2">{joinParas(v.overrides.intro ?? [])}</textarea></div>
+            <div class="ad-form-grid">
+              <div class="field"><label for={`v-c1-${i}`}>Primary button</label><input id={`v-c1-${i}`} name={`var_primaryCta_${i}`} type="text" maxlength="40" value={v.overrides.primaryCta ?? ""} /></div>
+              <div class="field"><label for={`v-c2-${i}`}>Secondary button</label><input id={`v-c2-${i}`} name={`var_secondaryCta_${i}`} type="text" maxlength="40" value={v.overrides.secondaryCta ?? ""} /></div>
+              <div class="field"><label for={`v-o-${i}`}>Section order</label><input id={`v-o-${i}`} name={`var_order_${i}`} type="text" maxlength="200" value={(v.overrides.order ?? []).join(", ")} placeholder="directory, welcome, programme" /></div>
+            </div>
+          </div>
+        ))}
+        <p class="hint">Blank fields fall back to the campaign copy. Section order tests directory or pricing placement: list section ids ({c.sections.map((s) => s.id).join(", ")}). Each visitor keeps their variant. Results are never declared before the minimums are met, and nothing changes automatically.</p>
+      </fieldset>
+
+      <fieldset class="ad-fieldset">
+        <legend>Search and sharing</legend>
+        <div class="field"><label for="s-t">Title</label><input id="s-t" name="seo_title" type="text" maxlength="70" value={c.seo.title} /></div>
+        <div class="field"><label for="s-d">Description</label><input id="s-d" name="seo_description" type="text" maxlength="160" value={c.seo.description} /></div>
+        <p class="hint">Used for the browser tab and link previews. Campaign pages are always marked noindex.</p>
+      </fieldset>
+
+      <details class="ad-fieldset">
+        <summary>Advanced: full configuration as JSON</summary>
+        <label class="check small mt-1"><input type="checkbox" name="use_advanced" /> Save from this JSON instead of the fields above (the experiment still comes from the fields)</label>
+        <textarea name="advanced" rows="18" class="mono" style="width:100%" aria-label="Campaign configuration JSON">{advanced}</textarea>
+      </details>
+
+      <div class="ad-save"><span class="small muted">Validated on save.</span><button class="btn btn-sm" type="submit" data-testid="save-campaign">Save campaign</button></div>
+    </form>
+
+    <div class="pa-stackcol">
+      <section class="ad-card">
+        <h2>Preview link</h2>
+        <p class="small">Works while the campaign is draft or preview. Preview visits are not counted. Add <span class="mono">&amp;v=b</span> to see a variant.</p>
+        <input type="text" readonly value={previewUrl} aria-label="Preview link" class="mono" style="width:100%" />
+        <form method="post" action="/api/admin/campaigns" class="mt-1" data-confirm="Replace the preview link? Anyone holding the old link loses access.">
+          <input type="hidden" name="action" value="rotate-preview" /><input type="hidden" name="id" value={row.id} />
+          <button class="btn btn-ghost btn-xs" type="submit">Replace link</button>
+        </form>
+      </section>
+      <section class="ad-card">
+        <h2>Checks before publishing</h2>
+        <ul class="small">
+          <li>Copy makes no promise of employment, interviews or income.</li>
+          <li>Certification is not described as compulsory for the partner's opportunities, regulated, or conferring solicitor status.</li>
+          <li>Testimonials are real, approved in writing and recorded.</li>
+          <li>The partner has approved its name and logo appearing on the page.</li>
+        </ul>
+      </section>
+      {row.status !== "archived" && (
+        <section class="ad-card">
+          <h2>Archive</h2>
+          <form method="post" action="/api/admin/campaigns" data-confirm="Archive this campaign? The address stops working. Reports are kept.">
+            <input type="hidden" name="action" value="status" /><input type="hidden" name="id" value={row.id} /><input type="hidden" name="status" value="archived" />
+            <button class="btn btn-ghost btn-xs" type="submit">Archive campaign</button>
+          </form>
+        </section>
+      )}
+    </div>
+  </div>
+</Admin>

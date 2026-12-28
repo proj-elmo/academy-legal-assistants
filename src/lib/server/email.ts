@@ -20,6 +20,8 @@ export type TemplateId =
   // Commerce and conversion funnel
   | "instalment-receipt" | "instalment-failed" | "included-ending"
   | "followup-recap" | "followup-certification" | "followup-complete" | "checkout-recovery"
+  // Campaign landing pages: one reminder each to start, and to finish, the free lesson
+  | "campaign-lesson-invite" | "campaign-lesson-resume"
   // Affiliate programme and institutional partnerships (transactional account messages unless noted)
   | "affiliate-verify" | "affiliate-pending" | "affiliate-approved" | "partner-activated" | "partner-suspended" | "partner-invite"
   | "affiliate-first-referral" | "affiliate-first-enrolment" | "commission-approved" | "partner-monthly-summary" | "payout-statement"
@@ -35,7 +37,7 @@ export type TemplateId =
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
-const CONSENTED: TemplateId[] = ["followup-recap", "followup-certification", "followup-complete", "checkout-recovery"];
+const CONSENTED: TemplateId[] = ["followup-recap", "followup-certification", "followup-complete", "checkout-recovery", "campaign-lesson-invite", "campaign-lesson-resume"];
 
 interface Rendered { subject: string; html: string; text: string }
 
@@ -342,6 +344,29 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
           "If you do not continue, you remain ALA Certified. Active ALA Certified status, the active badge and access to Academy CPD units end with your included membership.",
         ],
         cta: { label: "Set up your membership", url: appUrl("/membership/manage") },
+      });
+    case "campaign-lesson-invite":
+      return L("Your free lesson is ready when you are", {
+        preheader: `About ${d.minutes} minutes at a fictional law firm, with a score for each competency.`,
+        heading: "Your free lesson is ready",
+        paragraphs: [
+          `${e(d.name)}, thank you for creating an account with the Academy of Legal Assistants${d.partner ? ` through ${e(d.partner)}` : ""}.`,
+          `The free lesson <strong>Your First Day at a Law Firm</strong> takes about ${e(d.minutes)} minutes. You triage an inbox, check a client letter before it is sent, handle a phone call and answer a short knowledge check, then receive a report showing how you scored in each competency.`,
+          "It is a fair sample of how the certification programme is taught and assessed, and there is nothing to pay.",
+        ],
+        cta: { label: "Start the free lesson", url: String(d.url || appUrl("/first-day")) },
+        footnote: "This is the only reminder we will send about the free lesson.",
+      });
+    case "campaign-lesson-resume":
+      return L("Pick up your free lesson where you left off", {
+        preheader: "Your answers so far are saved.",
+        heading: "Your free lesson is saved",
+        paragraphs: [
+          `${e(d.name)}, you started <strong>Your First Day at a Law Firm</strong> and completed ${e(d.done)} of ${e(d.exercises)} exercises. Your answers so far are saved.`,
+          "When you finish, you receive your competency report, with the modules of the full programme that cover the areas where you lost marks.",
+        ],
+        cta: { label: "Continue the lesson", url: String(d.url || appUrl("/first-day")) },
+        footnote: "This is the only reminder we will send about this lesson.",
       });
     case "followup-recap":
       return L("Your results from the free lesson", {
@@ -685,6 +710,7 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "membership", "renewal-reminder", "payment-failed", "cpd-reminder", "cpd-renewed", "cpd-lapsed", "cpd-reinstated", "verification-expired",
   "enquiry-received", "enquiry-confirmation", "enquiry-reply", "subscription-cancelled", "admin-alert", "support-received",
   "instalment-receipt", "instalment-failed", "included-ending", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery",
+  "campaign-lesson-invite", "campaign-lesson-resume",
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
   "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "support-admin", "group-invite",

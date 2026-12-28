@@ -8,8 +8,9 @@ import { instalmentSchedule } from "~/lib/engine/pricing";
 import { getSettings } from "~/lib/server/settings";
 import { fmtMoney } from "~/lib/server/time";
 
-interface Props { headingId?: string; source?: string }
-const { headingId = "fd-offer-h", source = "first-day" } = Astro.props;
+/** `carry`: query string kept on the checkout links (campaign context and partner referral, e.g. "cx=...&ref=..."). */
+interface Props { headingId?: string; source?: string; carry?: string }
+const { headingId = "fd-offer-h", source = "first-day", carry = "" } = Astro.props;
 const s = await getSettings();
 const p = s.pricing;
 const cur = p.currency;
@@ -25,7 +26,7 @@ const sameSplit = schedule.every((x) => x === schedule[0]);
 const instalmentLine = sameSplit ? `${n} monthly payments of ${firstPay}` : `${firstPay}, then ${n - 1} monthly payments of ${restPay}`;
 const monthly = fmtMoney(p.monthlyPence, cur);
 const annual = fmtMoney(p.annualPence, cur);
-const href = (product: string, plan: string) => `/checkout/enrol?product=${product}&plan=${plan}&src=${encodeURIComponent(source)}`;
+const href = (product: string, plan: string) => `/checkout/enrol?product=${product}&plan=${plan}&src=${encodeURIComponent(source)}${carry ? `&${carry}` : ""}`;
 ---
 <div class="fd-offer" data-offer>
   <div class="fd-offer-head">
