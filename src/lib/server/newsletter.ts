@@ -22,7 +22,7 @@ import { getSettings } from "./settings";
 import { newsletterSendingReady, sendEmail } from "./email";
 import { londonDay, DAY_MS } from "./time";
 import { londonMidnight } from "./admin";
-import { inlineMd } from "./insights-render";
+import { inlineMd as renderInline } from "./insights-render";
 import { articleUrl, parse, saveArticle, LIVE_STATUSES, type InsightStatus } from "./insights";
 
 export const TRANSACTIONAL_RESERVE = 0.2;
@@ -65,15 +65,54 @@ async function campaignArticles(c: Pick<CampaignRow, "article_ids_json">): Promi
   return ids.map((id) => rows.find((r) => r.id === id)).filter(Boolean) as DigestArticle[];
 }
 
-/** Template data for the newsletter-campaign email (HTML fragments are built here from escaped text). */
-export async function campaignEmailData(c: CampaignRow, token: string | null) {
+const FONT = "'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif";
+/** "[First name]" or "{first_name}" in an edition becomes the subscriber's first name, or "there". */
+const FIRST_NAME_RE = /\[first name\]|\{first_?name\}/gi;
+export const firstName = (name: string | null | undefined) => (name ?? "").trim().split(/\s+/)[0]?.slice(0, 40) || "there";
+
+/**
+ * Turn an edition's Markdown into email blocks. Supported: paragraphs (blank-line separated),
+ * "# Heading" as the first block (replaces the subject as the email heading), "## Subheading",
+ * bullet lists ("- " or "* "), and a block that is only a link "[Label](https://...)", which
+ * becomes a button. Inline Markdown (bold, links) is escaped and sanitised by inlineMd.
+ */
+const inlineMd = (src: string) => renderInline(src).replace(/<a href=/g, '<a style="color:#14261F" href=');
+
+export function editionBlocks(md: string, name: string | null): { heading: string | null; blocks: string[] } {
+  const src = md.replace(FIRST_NAME_RE, () => firstName(name).replace(/[\\`*_[\]()#<>]/g, ""));
+  let heading: string | null = null;
+  const blocks: string[] = [];
+  src.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean).forEach((b, i) => {
+    const lines = b.split(/\n/).map((l) => l.trim()).filter(Boolean);
+    if (i === 0 && /^#\s+/.test(b) && lines.length === 1) { heading = b.replace(/^#\s+/, "").slice(0, 150); return; }
+    if (/^##\s+/.test(b) && lines.length === 1) {
+      blocks.push(`<h2 style="margin:28px 0 12px;font:600 19px/1.3 ${FONT};color:#14261F">${inlineMd(b.replace(/^##\s+/, ""))}</h2>`);
+      return;
+    }
+    if (lines.every((l) => /^[-*]\s+/.test(l))) {
+      blocks.push(`<ul style="margin:0 0 16px;padding:0 0 0 22px;font:16px/1.6 ${FONT};word-spacing:.06em;color:#1C2321">${lines.map((l) => `<li style="margin:0 0 8px">${inlineMd(l.replace(/^[-*]\s+/, ""))}</li>`).join("")}</ul>`);
+      return;
+    }
+    const btn = b.match(/^\[([^\]]{1,80})\]\((https:\/\/[^\s)]{1,500})\)$/);
+    if (btn) {
+      blocks.push(`<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:#14261F;border-radius:2px"><a href="${escapeHtml(btn[2]!)}" style="display:inline-block;padding:14px 26px;font:600 15px/1 ${FONT};color:#fff;text-decoration:none;letter-spacing:.02em">${escapeHtml(btn[1]!)}</a></td></tr></table>`);
+      return;
+    }
+    blocks.push(lines.map((l) => inlineMd(l)).join("<br>"));
+  });
+  return { heading, blocks };
+}
+
+/** Template data for the newsletter-campaign email (HTML is built here from escaped text). */
+export async function campaignEmailData(c: CampaignRow, token: string | null, name: string | null = null) {
   const arts = (await campaignArticles(c)).filter((a) => LIVE_STATUSES.includes(a.status as InsightStatus));
-  const intro = (c.intro_md ?? "").split(/\n{2,}/).map((p) => p.trim()).filter(Boolean).map((p) => inlineMd(p));
+  const { heading, blocks } = editionBlocks(c.intro_md ?? "", name);
   const items = arts.map((a) => `<strong><a href="${appUrl(articleUrl(a.slug))}" style="color:#14261F">${escapeHtml(a.title)}</a></strong>${a.dek ? `<br>${escapeHtml(a.dek)}` : ""}`);
   return {
     subject: c.subject,
+    heading: heading ?? c.subject,
     preheader: c.preheader ?? "",
-    body_html: [...intro, ...(items.length ? ["<strong>In this edition</strong>", ...items] : [])].join("\n\n"),
+    body_html: [...blocks, ...(items.length ? ["<strong>In this edition</strong>", ...items] : [])].join("\n\n"),
     unsubscribe: token ? unsubscribeUrl(token) : appUrl("/insights/briefing/unsubscribe"),
   };
 }
@@ -132,7 +171,7 @@ export async function newsletterJobs(now = Date.now()) {
     const batch = await pendingRecipients(c, budget);
     let capped = false;
     for (const sub of batch) {
-      const data = await campaignEmailData(c, sub.unsubscribe_token);
+      const data = await campaignEmailData(c, sub.unsubscribe_token, sub.name);
       const r = await sendEmail("newsletter-campaign", sub.email, data, null, { unsubscribeUrl: data.unsubscribe });
       if (r.status === "suppressed") { capped = true; break; } // global cap reached: retry next run, record nothing
       const ok = r.status === "sent" || r.status === "logged";

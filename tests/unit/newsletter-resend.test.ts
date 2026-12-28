@@ -48,3 +48,24 @@ describe("Resend webhook signatures (Svix)", () => {
     expect(await verifySvix(body, { id: null, timestamp: ts, signature }, secret, now)).toBe(false);
   });
 });
+
+import { editionBlocks, firstName } from "~/lib/server/newsletter";
+describe("newsletter edition blocks", () => {
+  it("personalises, and renders subheadings, lists and a button", () => {
+    const md = "# A heading\n\nHi [First name],\n\n## Why it matters\n\n* One **bold**\n* Two\n\n[Start your free lesson](https://academyoflegalassistants.com/x)\n\nKind regards,\nThe Academy";
+    const { heading, blocks } = editionBlocks(md, "Priya Shah");
+    expect(heading).toBe("A heading");
+    expect(blocks[0]).toBe("Hi Priya,");
+    expect(blocks[1]).toMatch(/^<h2 [^>]*>Why it matters<\/h2>$/);
+    expect(blocks[2]).toMatch(/^<ul /);
+    expect(blocks[2]).toContain("<strong>bold</strong>");
+    expect(blocks[3]).toMatch(/^<table [^]*href="https:\/\/academyoflegalassistants.com\/x"[^]*Start your free lesson/);
+    expect(blocks[4]).toBe("Kind regards,<br>The Academy");
+  });
+  it("falls back to 'there', escapes names and never makes a button from a non-https link", () => {
+    expect(editionBlocks("Hi {first_name},", null).blocks[0]).toBe("Hi there,");
+    expect(editionBlocks("Hi [First name],", "<b>Eve</b>").blocks[0]).not.toContain("<b>");
+    expect(firstName("  Ana  Silva ")).toBe("Ana");
+    expect(editionBlocks("[Click](javascript:alert(1))", null).blocks[0]).not.toMatch(/^<table/);
+  });
+});

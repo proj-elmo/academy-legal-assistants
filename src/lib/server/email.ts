@@ -45,7 +45,8 @@ interface Rendered { subject: string; html: string; text: string }
 const C = { navy: "#14261F", ivory: "#F7F3EA", gold: "#9A7A2E", ink: "#1C2321", muted: "#5B6461", rule: "#E2DCCD" };
 
 function layout(opts: { preheader: string; heading: string; paragraphs: string[]; cta?: { label: string; url: string }; footnote?: string; unsubscribeUrl?: string }): { html: string; text: string } {
-  const p = opts.paragraphs.map((x) => `<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.ink}">${x}</p>`).join("");
+  // Blocks that are already complete elements (newsletter subheadings, lists, buttons) are kept as they are.
+  const p = opts.paragraphs.map((x) => /^<(h2|ul|table) /.test(x) ? x : `<p style="margin:0 0 16px;font:16px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.ink}">${x}</p>`).join("");
   const cta = opts.cta
     ? `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:${C.navy};border-radius:2px"><a href="${opts.cta.url}" style="display:inline-block;padding:14px 26px;font:600 15px/1 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:#fff;text-decoration:none;letter-spacing:.02em">${escapeHtml(opts.cta.label)}</a></td></tr></table>
        <p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;word-spacing:.06em;color:${C.muted}">If the button does not work, copy this link into your browser:<br><span style="word-break:break-all;color:${C.navy}">${opts.cta.url}</span></p>`
@@ -66,7 +67,7 @@ ${opts.footnote ? `<p style="margin:0 0 16px;font:13px/1.5 'Gill Sans Nova','Gil
 <p style="margin:0;font:12px/1.6 'Gill Sans Nova','Gill Sans','Gill Sans MT',Helvetica,Arial,sans-serif;color:${C.muted}">Academy of Legal Assistants · Professional education and certification for legal support professionals.<br>
 <a href="${appUrl("/privacy")}" style="color:${C.muted}">Privacy</a> · <a href="${appUrl("/account")}" style="color:${C.muted}">Email preferences</a>${opts.unsubscribeUrl ? ` · <a href="${opts.unsubscribeUrl}" style="color:${C.muted}">Unsubscribe from reminders</a>` : ""}</p>
 </td></tr></table></td></tr></table></body></html>`;
-  const strip = (s: string) => s.replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
+  const strip = (s: string) => s.replace(/<li[^>]*>/g, "\n- ").replace(/<a [^>]*href="([^"]+)"[^>]*>([^<]*)<\/a>/g, (_m, u: string, l: string) => (l === u ? u : `${l} (${u})`)).replace(/<br\s*\/?>/g, "\n").replace(/<[^>]+>/g, "").replace(/&amp;/g, "&").replace(/&#39;/g, "'").replace(/&quot;/g, '"');
   const text = [opts.heading, "", ...opts.paragraphs.map(strip), opts.cta ? `${opts.cta.label}: ${opts.cta.url}` : "", opts.footnote ? strip(opts.footnote) : "", "", "Academy of Legal Assistants", appUrl("/")]
     .filter((x) => x !== undefined)
     .join("\n\n")
@@ -563,9 +564,9 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
       // body_html is built by newsletter.ts from escaped text and inline-safe Markdown; paragraphs are separated by blank lines.
       const r = layout({
         preheader: String(d.preheader || "ALA Briefing from the Academy of Legal Assistants."),
-        heading: String(d.subject || "ALA Briefing"),
+        heading: String(d.heading || d.subject || "ALA Briefing"),
         paragraphs: String(d.body_html || "").split("\n\n").filter(Boolean),
-        footnote: `You are receiving ALA Briefing because you subscribed and confirmed your address. <a href="${e(d.unsubscribe)}" style="color:${C.muted}">Unsubscribe in one click</a>.`,
+        footnote: `You are receiving this email because you agreed to receive email from the Academy of Legal Assistants. <a href="${e(d.unsubscribe)}" style="color:${C.muted}">Unsubscribe in one click</a>.`,
       });
       return { subject: String(d.subject || "ALA Briefing"), ...r };
     }
