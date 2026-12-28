@@ -26,7 +26,7 @@ check("X-Frame-Options DENY", h("x-frame-options") === "DENY", h("x-frame-option
 check("X-Content-Type-Options nosniff", h("x-content-type-options") === "nosniff");
 check("Referrer-Policy", !!h("referrer-policy"));
 check("Home page is indexable", !/<meta[^>]+name="robots"[^>]+noindex/i.test(html) && !/noindex/i.test(h("x-robots-tag")));
-check("Footer credit present", html.includes("Elmfields Legal Marketing"));
+check("No site-builder credit in the footer", !html.includes("Elmfields Legal Marketing"));
 
 const robots = await get("/robots.txt");
 const robotsTxt = await robots.text();

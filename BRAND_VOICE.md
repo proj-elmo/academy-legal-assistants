@@ -200,7 +200,7 @@ The founder has supplied the following statement for use on the About page and, 
 
 The Academy has no partnership with Legal Virtual Assistants (withdrawn by the founder, 28 December 2026): do not name it as a partner, collaborator or co-developer, or use its logo. The law firms named above are not partners either: never present them as partners, clients, endorsers or employers of learners, and do not use their logos.
 
-Site credit (footer on every public page): "Website and platform built by Elmfields Legal Marketing", linking to https://www.elmfields.com/.
+There is no site-builder credit in the footer (removed at the founder's request, 28 December 2026). Do not add one.
 
 ## 12. Learning experience copy
 

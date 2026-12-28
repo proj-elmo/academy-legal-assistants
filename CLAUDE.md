@@ -30,7 +30,7 @@ Before writing or editing ANY public-facing copy (pages, components, emails, not
 - Never send correct answers for exam/assessment/revalidation questions to the client. Score server-side.
 - Never publish a member's email or phone. Enquiries route through the platform.
 - No invented statistics, testimonials, partners, accreditation, founding dates or staff. The only approved team-background statement is the one in BRAND_VOICE.md §11.
-- Footer credit on public pages: "Website and platform built by Elmfields Legal Marketing" (https://www.elmfields.com/). Keep it.
+- No site-builder credit in the footer (removed by the founder, 28 December 2026). Do not add one.
 - Certification is a private credential: never describe it as regulated or as conferring solicitor status.
 - All prices/thresholds come from `getSettings()`; never hard-code £ amounts in pages.
 - State-changing API routes: use `apiUser`/`apiAdmin` (they enforce same-origin) and rate-limit public endpoints.

@@ -256,9 +256,6 @@ textarea { min-height: 7rem; resize: vertical; }
 .footer-grid .footer-h { font-family: var(--sans); font-size: 0.72rem; line-height: 1.15; letter-spacing: 0.18em; text-transform: uppercase; color: #d8c48e; margin: 0 0 1rem; font-weight: 600; } /* column titles are labels, not document headings */
 .footer-grid ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.55rem; }
 .footer-legal { border-top: 1px solid rgb(255 255 255 / 10%); margin-top: 3rem; padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; font-size: 0.82rem; color: #8f9a95; }
-.footer-credit { color: #b9c2bd; }
-.site-footer .footer-credit a { color: #e6d6a6; text-decoration: underline; text-decoration-color: rgb(230 214 166 / 45%); text-underline-offset: 0.2em; }
-.site-footer .footer-credit a:hover { color: #f1e2b7; text-decoration-color: currentColor; }
 @media (max-width: 820px) { .footer-grid { grid-template-columns: 1fr 1fr; } .footer-grid > div:first-child { grid-column: 1 / -1; } .footer-grid > div:first-child p { max-width: none !important; } }
 
 /* ---------- Layout utilities ---------- */
@@ -326,7 +323,7 @@ textarea { min-height: 7rem; resize: vertical; }
   .consent p { margin-bottom: 0.65rem; }
 }
 /* Small text links still get a 24px tap target (WCAG 2.2, 2.5.8). */
-.breadcrumb a, .site-footer .footer-credit a, .site-footer .linklike { display: inline-block; padding-block: 3px; min-height: 24px; }
+.breadcrumb a, .site-footer .linklike { display: inline-block; padding-block: 3px; min-height: 24px; }
 
 /* ---------- Directory ---------- */
 .prof { display: grid; grid-template-columns: 64px 1fr; gap: 1rem; align-items: start; padding: 1.25rem; background: var(--white); border: 1px solid var(--rule); border-radius: var(--r-lg); text-decoration: none; color: inherit; transition: border-color 0.2s, box-shadow 0.2s; position: relative; }
