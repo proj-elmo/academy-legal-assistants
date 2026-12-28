@@ -45,13 +45,13 @@ export const SOFTWARE = [
 ];
 /** "£35 an hour", "£37.50 an hour". */
 export const formatHourlyRate = (pence: number) => `£${(pence / 100).toFixed(pence % 100 ? 2 : 0)} an hour`;
-/** Parse a pounds amount typed by a member into pence: £5 to £500 an hour, to the penny. Blank → null. */
+/** Parse a pounds amount typed by a member into pence: £15 to £500 an hour, to the penny. Blank → null. */
 export function parseHourlyRate(v: unknown): number | null | "invalid" {
   const s = String(v ?? "").trim().replace(/^£/, "").replace(/,/g, "");
   if (!s) return null;
   if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return "invalid";
   const pence = Math.round(Number(s) * 100);
-  return pence >= 500 && pence <= 50000 ? pence : "invalid";
+  return pence >= 1500 && pence <= 50000 ? pence : "invalid";
 }
 
 export const AVAILABILITY = ["Available now", "Available from a future date", "Part-time / limited availability", "Not currently available"];
