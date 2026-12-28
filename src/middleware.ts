@@ -78,6 +78,10 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
   // One public host: www (and any other alias of the live site) redirects permanently to APP_URL.
   if (isProduction() && getEnv().APP_URL) {
     const canonical = new URL(getEnv().APP_URL);
+    // news. is the ALA Briefing sending domain (Resend); anyone who types it in goes to the home page.
+    if (url.hostname === "news." + canonical.hostname) {
+      return new Response(null, { status: 301, headers: { location: canonical.origin + "/", "cache-control": "public, max-age=86400" } });
+    }
     if (url.hostname !== canonical.hostname && url.hostname === "www." + canonical.hostname) {
       return new Response(null, { status: 301, headers: { location: canonical.origin + path + url.search, "cache-control": "public, max-age=86400" } });
     }
