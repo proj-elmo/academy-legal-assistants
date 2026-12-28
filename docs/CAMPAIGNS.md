@@ -1,12 +1,12 @@
 # Campaign landing pages
 
-Pages at `/welcome/<address>` for invited audiences and paid traffic, such as candidates referred by
-Legal Virtual Assistants. They are always `noindex` (meta tag and `X-Robots-Tag`), excluded from the
+Pages at `/welcome/<address>` for invited audiences and paid traffic, such as legal support
+candidates invited by email. They are always `noindex` (meta tag and `X-Robots-Tag`), excluded from the
 sitemap, and do not change the site's SEO architecture.
 
 ## Running a campaign
 
-1. **Admin → Overview → Campaign pages → New campaign.** Choose a template ("Legal Virtual Assistants
+1. **Admin → Overview → Campaign pages → New campaign.** Choose a template ("Legal support
    candidates" or "Blank campaign") and an address. The campaign starts as a draft.
 2. **Edit.** Everything on the page is data: the partner name and logo, eyebrow, headline, introduction,
    button labels, the copy of each section, benefits, FAQ, approved testimonials, section order and
@@ -21,8 +21,8 @@ When a template is improved, **Reset copy to the latest template** in the editor
 campaign up to date. It replaces the copy, sections and branding, and keeps the address, status,
 partner record and experiment.
 
-The Legal Virtual Assistants logo (`/brand/partners/legal-virtual-assistants.png`) is used with their
-permission (confirmed 28 December 2026).
+The Academy has no partnership with Legal Virtual Assistants: the template carries no partner, and
+its former template id resolves to "Legal support candidates" for existing campaigns.
 
 Optional: link a **partner record** (an organisation or affiliate). Visits are then credited to the
 partner's referral code, and a logo is shown only once the partner's branding is approved.

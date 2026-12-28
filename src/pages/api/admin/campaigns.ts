@@ -5,7 +5,7 @@ import { audit } from "~/lib/server/security";
 import { randomToken } from "~/lib/server/crypto";
 import { backTo, Invalid, str } from "~/lib/server/admin";
 import { campaignById, configOf, createFromTemplate, experimentOf, saveCampaign, type CampaignStatus } from "~/lib/server/campaigns";
-import { HERO_VISUALS, SECTION_IDS, SLUG_RE, TEMPLATES, normaliseConfig, normaliseExperiment, type SectionId } from "~/lib/engine/campaign";
+import { HERO_VISUALS, SECTION_IDS, SLUG_RE, TEMPLATES, normaliseConfig, templateFor, normaliseExperiment, type SectionId } from "~/lib/engine/campaign";
 
 const STATUSES: CampaignStatus[] = ["draft", "preview", "published", "archived"];
 const BLOCKS = ["welcome", "programme", "directory", "learning", "pathway", "pricing"] as const;
@@ -54,7 +54,7 @@ export const POST: APIRoute = async (ctx) => {
     }
 
     if (b.action === "reset-template") {
-      const t = TEMPLATES[row.template ?? ""];
+      const t = templateFor(row.template);
       if (!t) throw new Invalid("This campaign was not created from a template that still exists.");
       await saveCampaign(row.id, { ...current, config: t.config }, me.id);
       await audit(me.id, "campaign.reset_template", row.id, { template: row.template }, ctx.request);

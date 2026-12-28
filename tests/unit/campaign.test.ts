@@ -1,25 +1,27 @@
 import { describe, expect, it } from "vitest";
 import {
-  DEFAULT_EXPERIMENT, LVA_TEMPLATE, SECTION_IDS, TEMPLATES, applyVariant, chooseVariant, decodeContext, encodeContext,
-  experimentVerdict, fill, normalCdf, normaliseConfig, normaliseExperiment, twoProportionP, type ArmStats, type Experiment,
+  DEFAULT_EXPERIMENT, CANDIDATE_TEMPLATE, SECTION_IDS, TEMPLATES, applyVariant, chooseVariant, decodeContext, encodeContext,
+  experimentVerdict, fill, templateFor, normalCdf, normaliseConfig, normaliseExperiment, twoProportionP, type ArmStats, type Experiment,
 } from "~/lib/engine/campaign";
 
-const lva = TEMPLATES["legal-virtual-assistants"]!;
+const lva = TEMPLATES["legal-support-candidates"]!;
 const running: Experiment = { ...lva.experiment, status: "running", startedAt: Date.now() - 30 * 86_400_000 };
 
 describe("campaign configuration", () => {
-  it("accepts the Legal Virtual Assistants template unchanged", () => {
-    const r = normaliseConfig(LVA_TEMPLATE, LVA_TEMPLATE);
+  it("accepts the candidate template unchanged, with no partner", () => {
+    const r = normaliseConfig(CANDIDATE_TEMPLATE, CANDIDATE_TEMPLATE);
     expect(r.ok).toBe(true);
     if (r.ok) {
       expect(r.config.headline).toBe("Become the legal assistant law firms are looking for.");
-      expect(r.config.faq.items).toHaveLength(13);
+      expect(r.config.faq.items).toHaveLength(12);
+      expect(r.config.partner).toEqual({ name: "", logo: null, url: null });
+      expect(JSON.stringify(r.config)).not.toMatch(/Legal Virtual Assistants/);
       expect(r.config.sections.map((s) => s.id).sort()).toEqual([...SECTION_IDS].sort());
     }
   });
 
   it("keeps every section once, hiding any that were left out", () => {
-    const r = normaliseConfig({ ...LVA_TEMPLATE, sections: [{ id: "pricing", visible: true }, { id: "pricing", visible: false }, { id: "nope" }] }, LVA_TEMPLATE);
+    const r = normaliseConfig({ ...CANDIDATE_TEMPLATE, sections: [{ id: "pricing", visible: true }, { id: "pricing", visible: false }, { id: "nope" }] }, CANDIDATE_TEMPLATE);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.config.sections[0]).toEqual({ id: "pricing", visible: true });
@@ -28,7 +30,7 @@ describe("campaign configuration", () => {
   });
 
   it("refuses off-site logos and non-https partner links, and requires a headline", () => {
-    const r = normaliseConfig({ ...LVA_TEMPLATE, headline: "", partner: { name: "X", logo: "https://evil.example/logo.png", url: "http://x.example" } }, LVA_TEMPLATE);
+    const r = normaliseConfig({ ...CANDIDATE_TEMPLATE, headline: "", partner: { name: "X", logo: "https://evil.example/logo.png", url: "http://x.example" } }, CANDIDATE_TEMPLATE);
     expect(r.ok).toBe(false);
     if (r.ok) return;
     expect(r.errors.join(" ")).toMatch(/headline/);
@@ -37,7 +39,7 @@ describe("campaign configuration", () => {
   });
 
   it("drops evidence without a quote or a name and treats approval strictly", () => {
-    const r = normaliseConfig({ ...LVA_TEMPLATE, evidence: { heading: "H", items: [{ quote: "Q", name: "" }, { quote: "Q", name: "N", approved: "yes" }, { quote: "Q2", name: "N2", approved: true }] } }, LVA_TEMPLATE);
+    const r = normaliseConfig({ ...CANDIDATE_TEMPLATE, evidence: { heading: "H", items: [{ quote: "Q", name: "" }, { quote: "Q", name: "N", approved: "yes" }, { quote: "Q2", name: "N2", approved: true }] } }, CANDIDATE_TEMPLATE);
     expect(r.ok).toBe(true);
     if (!r.ok) return;
     expect(r.config.evidence.items.map((x) => x.approved)).toEqual([false, true]);
@@ -69,18 +71,27 @@ describe("experiments", () => {
 
   it("applies a variant's overrides and section order, leaving visibility to the campaign", () => {
     const exp = { ...running, variants: [...running.variants, { id: "d", label: "D", weight: 1, overrides: { order: ["pricing" as const], primaryCta: "Start" } }] };
-    const c = applyVariant(LVA_TEMPLATE, exp, "d");
+    const c = applyVariant(CANDIDATE_TEMPLATE, exp, "d");
     expect(c.sections[0]!.id).toBe("pricing");
-    expect(c.sections).toHaveLength(LVA_TEMPLATE.sections.length);
+    expect(c.sections).toHaveLength(CANDIDATE_TEMPLATE.sections.length);
     expect(c.primaryCta).toBe("Start");
-    expect(applyVariant(LVA_TEMPLATE, exp, "b").headline).toBe(lva.experiment.variants[1]!.overrides.headline);
-    expect(applyVariant(LVA_TEMPLATE, exp, "z")).toBe(LVA_TEMPLATE);
+    expect(applyVariant(CANDIDATE_TEMPLATE, exp, "b").headline).toBe(lva.experiment.variants[1]!.overrides.headline);
+    expect(applyVariant(CANDIDATE_TEMPLATE, exp, "z")).toBe(CANDIDATE_TEMPLATE);
+  });
+});
+
+describe("template aliases", () => {
+  it("resolves campaigns created from the renamed template", () => {
+    expect(templateFor("legal-virtual-assistants")).toBe(lva);
+    expect(templateFor("legal-support-candidates")).toBe(lva);
+    expect(templateFor("nope")).toBeUndefined();
+    expect(templateFor(null)).toBeUndefined();
   });
 });
 
 describe("campaign context and placeholders", () => {
   it("round-trips the context and refuses anything else", () => {
-    expect(decodeContext(encodeContext("legal-virtual-assistants", "b"))).toEqual({ slug: "legal-virtual-assistants", variant: "b" });
+    expect(decodeContext(encodeContext("legal-assistant-certification", "b"))).toEqual({ slug: "legal-assistant-certification", variant: "b" });
     for (const bad of ["", "x", "slug~ab", "Slug~a", "a@b.com~a", null, 42, `${"a".repeat(61)}~a`]) expect(decodeContext(bad)).toBeNull();
   });
 
@@ -90,7 +101,7 @@ describe("campaign context and placeholders", () => {
 
   it("uses only placeholders the page supplies", () => {
     const known = new Set(["lessons", "modules", "hours", "simulations", "certSims", "moduleQuestions", "modulePass", "moduleAttempts", "simPass", "examQuestions", "examPass", "examTime", "examCooldown", "examAttemptsRule", "certification", "complete", "monthly", "annual", "instalments", "instalmentPlan", "months", "monthsText", "cpdUnits", "certifiedFields", "freeMinutes", "jurisdiction"]);
-    const used = JSON.stringify(LVA_TEMPLATE).match(/\{([a-zA-Z]+)\}/g) ?? [];
+    const used = JSON.stringify(CANDIDATE_TEMPLATE).match(/\{([a-zA-Z]+)\}/g) ?? [];
     for (const u of used) expect(known.has(u.slice(1, -1)), u).toBe(true);
   });
 });

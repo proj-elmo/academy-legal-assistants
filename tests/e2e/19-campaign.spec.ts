@@ -3,14 +3,14 @@ import { readFileSync } from "node:fs";
 import { adminPage, distinctIp, uniqueEmail } from "./helpers";
 
 /**
- * Campaign landing pages (/welcome/<slug>): an admin creates a campaign from the Legal Virtual
- * Assistants template, previews and publishes it; a visitor uses the page, takes the free lesson,
+ * Campaign landing pages (/welcome/<slug>): an admin creates a campaign from the legal support
+ * candidates template, previews and publishes it; a visitor uses the page, takes the free lesson,
  * registers (not listed in the directory by default), enrols with a mock payment, and the campaign
  * report attributes the visit, account, purchase and revenue.
  */
 test.describe.configure({ mode: "serial" });
 const lesson = JSON.parse(readFileSync("content/free/first-day.json", "utf8"));
-const slug = `lva-${Date.now().toString(36)}`;
+const slug = `cand-${Date.now().toString(36)}`;
 let campaignId = "";
 
 async function completeLesson(page: Page) {
@@ -74,8 +74,8 @@ test("an admin creates, previews and publishes a campaign from the template", as
   admin.on("dialog", (d) => d.accept());
   await admin.goto("/admin/campaigns");
   const form = admin.getByTestId("new-campaign-form");
-  await form.getByLabel("Template").selectOption("legal-virtual-assistants");
-  await form.getByLabel("Name").fill(`LVA e2e ${slug}`);
+  await form.getByLabel("Template").selectOption("legal-support-candidates");
+  await form.getByLabel("Name").fill(`Candidates e2e ${slug}`);
   await form.getByLabel("Address").fill(slug);
   await form.getByRole("button", { name: "Create draft" }).click();
   await admin.waitForURL(/\/admin\/campaigns\/cmp_[^/]+\/edit/);
@@ -99,7 +99,7 @@ test("an admin creates, previews and publishes a campaign from the template", as
   await expect(admin.getByTestId("campaign-status")).toHaveText("draft");
 
   // Edit the copy, then publish.
-  await admin.getByLabel("Eyebrow").fill("In collaboration with Legal Virtual Assistants");
+  await admin.getByLabel("Eyebrow").fill("Professional certification for legal support");
   await admin.locator("#x-status").selectOption("running");
   await admin.getByTestId("save-campaign").click();
   await expect(admin.locator(".notice-ok, .flash-ok, [role=status]").first()).toContainText(/saved/i);
@@ -119,7 +119,8 @@ test("a referred candidate goes from the landing page through the free lesson to
   expect(res?.status()).toBe(200);
   expect(res?.headers()["x-robots-tag"]).toContain("noindex");
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", /noindex/);
-  await expect(page.getByText("In collaboration with Legal Virtual Assistants")).toBeVisible();
+  await expect(page.getByText("Professional certification for legal support")).toBeVisible();
+  await expect(page.locator("body")).not.toContainText("Legal Virtual Assistants");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator(".cw-free-note").first()).toContainText(/No payment details/i);
 
@@ -152,7 +153,7 @@ test("a referred candidate goes from the landing page through the free lesson to
   await expect(page.getByRole("heading", { name: "ALA Complete" })).toBeVisible();
   await expect(page.getByTestId("complete-saving")).toContainText("you save");
   await expect(page.locator(".cw-plan-feature .cw-ribbon")).toHaveText("Recommended");
-  await expect(page.locator(".cw-faq-list details")).toHaveCount(13);
+  await expect(page.locator(".cw-faq-list details")).toHaveCount(12);
 
   // Free lesson, then register from the results.
   await cta.click();

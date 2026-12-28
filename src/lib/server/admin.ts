@@ -301,7 +301,7 @@ export const EMAIL_SAMPLE: Record<string, string | number> = {
   needsRevalidation: "", next: "Module 2 — Working within a law firm", org: "Example LLP", pass: 75, passed: "yes", plan: "annual", reason: "Your membership payment did not complete.",
   ref: "SR-SAMPLE", requirement: "Temporary cover for a conveyancing team", retake: "", score: 82, title: "Final examination", to: "Alex Example", until: "16 January 2027", validUntil: "16 December 2027",
   count: 2, required: 4, remaining: 2, membership: "",
-  minutes: 12, partner: "Legal Virtual Assistants", done: 2, exercises: 5,
+  minutes: 12, partner: "", done: 2, exercises: 5,
 };
 
 export function applyEmailOverride(r: { subject: string; html: string; text: string }, ov: { subject?: string; intro?: string } | undefined, esc: (s: string) => string) {

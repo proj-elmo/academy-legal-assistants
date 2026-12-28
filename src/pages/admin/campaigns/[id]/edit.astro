@@ -6,7 +6,7 @@ import { fmtDateTime } from "~/lib/server/time";
 import { appUrl } from "~/lib/server/env";
 import { STATUS_TAG } from "~/lib/server/admin-partners";
 import { campaignById, configOf, experimentOf } from "~/lib/server/campaigns";
-import { HERO_VISUALS, SECTION_LABELS, TEMPLATES } from "~/lib/engine/campaign";
+import { HERO_VISUALS, SECTION_LABELS, templateFor } from "~/lib/engine/campaign";
 import { campaignFacts } from "~/components/campaign/data.server";
 
 const me = pageAdmin(Astro);
@@ -217,10 +217,10 @@ const advanced = JSON.stringify(c, null, 2);
           <li>The partner has approved its name and logo appearing on the page.</li>
         </ul>
       </section>
-      {row.template && TEMPLATES[row.template] && (
+      {templateFor(row.template) && (
         <section class="ad-card">
           <h2>Template</h2>
-          <p class="small">Replace this campaign's copy, sections and branding with the latest version of the “{TEMPLATES[row.template]!.label}” template. Your edits to those fields are lost. The address, status, partner record and experiment stay as they are.</p>
+          <p class="small">Replace this campaign's copy, sections and branding with the latest version of the “{templateFor(row.template)!.label}” template. Your edits to those fields are lost. The address, status, partner record and experiment stay as they are.</p>
           <form method="post" action="/api/admin/campaigns" data-confirm="Reset the copy, sections and branding to the latest template? Edits to those fields will be lost.">
             <input type="hidden" name="action" value="reset-template" /><input type="hidden" name="id" value={row.id} />
             <button class="btn btn-outline btn-xs" type="submit" data-testid="reset-template">Reset copy to the latest template</button>

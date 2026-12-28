@@ -51,8 +51,8 @@ const used = new Set(rows.map((r) => r.slug));
       <form method="post" action="/api/admin/campaigns" class="pa-mini-form" data-testid="new-campaign-form">
         <input type="hidden" name="action" value="create" />
         <div class="field"><label for="nc-t">Template</label><select id="nc-t" name="template" required>{Object.entries(TEMPLATES).map(([id, t]) => <option value={id}>{t.label}</option>)}</select></div>
-        <div class="field"><label for="nc-name">Name</label><input id="nc-name" name="name" type="text" maxlength="100" placeholder="Legal Virtual Assistants referrals" /></div>
-        <div class="field"><label for="nc-slug">Address</label><input id="nc-slug" name="slug" type="text" required maxlength="60" pattern="[a-z0-9](?:[a-z0-9\-]{0,58}[a-z0-9])?" value={used.has("legal-virtual-assistants") ? "" : "legal-virtual-assistants"} /><p class="hint">/welcome/&lt;address&gt;. Lowercase letters, digits and dashes.</p></div>
+        <div class="field"><label for="nc-name">Name</label><input id="nc-name" name="name" type="text" maxlength="100" placeholder="Legal support candidates, spring" /></div>
+        <div class="field"><label for="nc-slug">Address</label><input id="nc-slug" name="slug" type="text" required maxlength="60" pattern="[a-z0-9](?:[a-z0-9\-]{0,58}[a-z0-9])?" value={used.has(TEMPLATES["legal-support-candidates"]!.slug) ? "" : TEMPLATES["legal-support-candidates"]!.slug} /><p class="hint">/welcome/&lt;address&gt;. Lowercase letters, digits and dashes.</p></div>
         <div><button class="btn btn-sm" type="submit">Create draft</button></div>
       </form>
       <p class="small muted mt-1 mb-0">New campaigns start as drafts, visible only through the preview link. Link a partner organisation in the editor to credit referrals and show approved branding.</p>

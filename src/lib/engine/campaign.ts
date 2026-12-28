@@ -106,13 +106,14 @@ const COMMON_FAQ = {
   guarantee: { q: "Does certification guarantee work?", a: "No. Certification is evidence of what you know, which firms can check with the Academy. Firms decide whom to contact and whom to engage, and the Academy does not promise enquiries, interviews, work or income." },
 };
 
-export const LVA_TEMPLATE: CampaignConfig = {
-  partner: { name: "Legal Virtual Assistants", logo: "/brand/partners/legal-virtual-assistants.png", url: "https://legalvirtualassistants.com/" },
-  eyebrow: "In collaboration with Legal Virtual Assistants",
+/** Invited candidates and paid traffic: legal assistants, legal secretaries and virtual assistants considering certification. */
+export const CANDIDATE_TEMPLATE: CampaignConfig = {
+  partner: { name: "", logo: null, url: null },
+  eyebrow: "ALA Certified Legal Assistant",
   headline: "Become the legal assistant law firms are looking for.",
   intro: [
     "Develop the skills UK law firms expect in 2027, earn your professional certification and showcase your expertise through a dedicated directory of legal support talent.", // copy-lint-ignore: founder-supplied hero copy
-    "Legal Virtual Assistants is working with the Academy to help connect its partner law firms with certified legal assistants and virtual assistants.",
+    "Start with a free lesson at a fictional law firm, then decide whether certification is right for you.",
   ],
   primaryCta: "Try your first lesson free",
   secondaryCta: "Explore the certification",
@@ -121,16 +122,16 @@ export const LVA_TEMPLATE: CampaignConfig = {
   welcome: {
     heading: "Your next step towards working with law firms",
     body: [
-      "Having previously expressed an interest in working with Legal Virtual Assistants, you are invited to explore a new professional development opportunity through our collaboration with the Academy of Legal Assistants.",
-      "Our partner law firms use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
-      "Certification gives you an opportunity to demonstrate your competence and develop a stronger professional presence within the legal sector. It is optional, and it is not a condition of being considered for Legal Virtual Assistants opportunities.",
+      "You are invited to explore a professional development opportunity with the Academy of Legal Assistants, built around the work legal assistants do for law firms every day.",
+      "Law firms can use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
+      "Certification gives you an opportunity to demonstrate your competence and develop a stronger professional presence within the legal sector.",
     ],
   },
   programme: {
     heading: "Developed around the needs of law firms in 2027",
     body: [
-      "The Academy has worked with its partners to build an intensive certification programme around the practical skills, competencies and professional standards law firms expect from legal support professionals in 2027.",
-      "The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates, as well as in conjunction with partner company Legal Virtual Assistants.",
+      "The Academy has built an intensive certification programme around the practical skills, competencies and professional standards law firms expect from legal support professionals in 2027.",
+      "The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates.",
       "Certification is earned. Candidates pass a graded assessment in every module, complete simulated assignments at fictional law firms and pass a final examination.",
     ],
   },
@@ -154,7 +155,7 @@ export const LVA_TEMPLATE: CampaignConfig = {
     heading: "What certification changes for you",
     intro: "Certification sets you apart from general virtual assistants. Firms see verified legal skills on your profile before the first conversation.",
     items: [
-      { title: "A profile firms are already searching", body: "Legal Virtual Assistants' partner law firms use the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
+      { title: "A profile firms can search", body: "Law firms can search the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
       { title: "Competence a firm can check", body: "Your credential ID links to a verification page where the Academy confirms your status. A firm does not have to take a CV line on trust." },
       { title: "A clear difference from general virtual assistance", body: "Many virtual assistants offer diary and inbox support. Certification shows that you understand confidentiality, conflicts, client care, matter management and the procedure behind the documents you prepare." },
       { title: "Room to specialise", body: "Six practice area modules cover litigation, corporate and commercial, property and conveyancing, employment, private client and family, and further areas. Your profile can show the areas you work in." },
@@ -169,10 +170,9 @@ export const LVA_TEMPLATE: CampaignConfig = {
   faq: {
     heading: "Questions from candidates",
     items: [
-      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Legal Virtual Assistants' partner law firms search the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
+      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Firms can search the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
       COMMON_FAQ.noExperience, COMMON_FAQ.overseas, COMMON_FAQ.difficulty, COMMON_FAQ.duration, COMMON_FAQ.alongside, COMMON_FAQ.retake,
       COMMON_FAQ.profile, COMMON_FAQ.contact, COMMON_FAQ.instalments, COMMON_FAQ.verification, COMMON_FAQ.guarantee,
-      { q: "Can I still be considered for Legal Virtual Assistants opportunities without certification?", a: "Yes. Certification is optional and is not a condition of being considered for Legal Virtual Assistants opportunities. Legal Virtual Assistants decides how it considers candidates. Certification is one way to show its partner firms, and others, what you know." },
     ],
   },
   closing: {
@@ -180,20 +180,19 @@ export const LVA_TEMPLATE: CampaignConfig = {
     body: "Spend about {freeMinutes} minutes at a fictional law firm, see how you score in each competency and decide afterwards whether certification is right for you.",
   },
   sections: defaultSections(),
-  campaign: "welcome-lva",
-  seo: { title: "Legal Virtual Assistants and the Academy of Legal Assistants", description: "An invitation for Legal Virtual Assistants candidates: try a free lesson and see how ALA certification and the Academy directory work." },
+  campaign: "welcome-candidates",
+  seo: { title: "Become the legal assistant law firms are looking for", description: "Try a free lesson and see how ALA certification and the Academy directory work for legal assistants, legal secretaries and virtual assistants." },
 };
 
 /** A neutral starting point for any other campaign (associations, affiliates, graduates, overseas VAs, paid traffic). */
 const BLANK_TEMPLATE: CampaignConfig = {
-  ...LVA_TEMPLATE,
+  ...CANDIDATE_TEMPLATE,
   partner: { name: "", logo: null, url: null },
   eyebrow: "",
   headline: "Professional certification for legal assistants",
   intro: ["Study online for the ALA Certified Legal Assistant designation: graded assessments, law firm simulations and a final examination, for England and Wales."],
   welcome: { heading: "Why you are seeing this page", body: ["Replace this text with a short explanation of why this audience has been invited."] },
-  programme: { heading: "What the certification covers", body: [LVA_TEMPLATE.programme.body[2]!] },
-  benefits: { ...LVA_TEMPLATE.benefits, items: LVA_TEMPLATE.benefits.items.filter((i) => !i.body.includes("Legal Virtual Assistants")) },
+  programme: { heading: "What the certification covers", body: [CANDIDATE_TEMPLATE.programme.body[2]!] },
   faq: { heading: "Frequently asked questions", items: Object.values(COMMON_FAQ) },
   sections: defaultSections().map((s) => (s.id === "welcome" ? { ...s, visible: false } : s)),
   campaign: null,
@@ -201,11 +200,11 @@ const BLANK_TEMPLATE: CampaignConfig = {
 };
 
 export const TEMPLATES: Record<string, { label: string; slug: string; name: string; config: CampaignConfig; experiment: Experiment }> = {
-  "legal-virtual-assistants": {
-    label: "Legal Virtual Assistants candidates",
-    slug: "legal-virtual-assistants",
-    name: "Legal Virtual Assistants candidates",
-    config: LVA_TEMPLATE,
+  "legal-support-candidates": {
+    label: "Legal support candidates",
+    slug: "legal-assistant-certification",
+    name: "Legal support candidates",
+    config: CANDIDATE_TEMPLATE,
     experiment: {
       ...DEFAULT_EXPERIMENT,
       name: "Hero headline",
@@ -218,6 +217,10 @@ export const TEMPLATES: Record<string, { label: string; slug: string; name: stri
   },
   blank: { label: "Blank campaign", slug: "", name: "", config: BLANK_TEMPLATE, experiment: DEFAULT_EXPERIMENT },
 };
+
+/** Templates renamed since campaigns were created from them, so "reset to the latest template" still works. */
+const TEMPLATE_ALIASES: Record<string, string> = { "legal-virtual-assistants": "legal-support-candidates" };
+export const templateFor = (id: string | null | undefined) => (id ? TEMPLATES[id] ?? TEMPLATES[TEMPLATE_ALIASES[id] ?? ""] : undefined);
 
 // ------------------------------------------------------------------ validation
 

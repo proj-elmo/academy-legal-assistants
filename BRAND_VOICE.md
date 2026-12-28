@@ -196,9 +196,9 @@ Profile details such as experience, practice areas, software, languages and avai
 
 The founder has supplied the following statement for use on the About page and, sparingly, in partnership copy. Use this wording. Do not expand it with names, job titles, years or achievements:
 
-> The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates, as well as in conjunction with partner company Legal Virtual Assistants.
+> The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates.
 
-On the About page, "Legal Virtual Assistants" links to https://legalvirtualassistants.com/ (approved by the founder, 28 December 2026). Legal Virtual Assistants is the Academy's partner company. The law firms are not: never present them as partners, clients, endorsers or employers of learners, and do not use their logos.
+The Academy has no partnership with Legal Virtual Assistants (withdrawn by the founder, 28 December 2026): do not name it as a partner, collaborator or co-developer, or use its logo. The law firms named above are not partners either: never present them as partners, clients, endorsers or employers of learners, and do not use their logos.
 
 Site credit (footer on every public page): "Website and platform built by Elmfields Legal Marketing", linking to https://www.elmfields.com/.
 
