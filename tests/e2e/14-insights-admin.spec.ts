@@ -204,6 +204,21 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await page.getByTestId("test-send").click();
   await expect(flash).toContainText("Test sent to");
 
+  // A prepared draft (content/email/*.md) becomes a draft campaign once; afterwards it links to it.
+  await page.goto("/admin/email-marketing/campaigns");
+  const prep = page.getByTestId("prepared-drafts").locator('tr[data-key="2027-01-first-edition"]');
+  const createBtn = prep.getByRole("button", { name: "Create draft" });
+  if (await createBtn.count()) {
+    await createBtn.click();
+    await expect(flash).toContainText("Draft campaign created from the prepared draft");
+  } else {
+    await prep.getByRole("link", { name: /Open draft/ }).click();
+  }
+  await expect(page.getByTestId("campaign-form").getByLabel("Subject")).toHaveValue("New opportunities to work with UK law firms in 2027");
+  await expect(page.getByTestId("campaign-form").getByLabel("Email body")).toHaveValue(/^Hi \[First name\],/);
+  await page.goto("/admin/email-marketing/campaigns");
+  await expect(prep.getByRole("link", { name: /Open draft/ })).toBeVisible();
+
   // Import a consented list: new addresses become active; a repeat import changes nothing.
   await page.goto("/admin/email-marketing/subscribers#import");
   const im = page.getByTestId("import-subscribers");

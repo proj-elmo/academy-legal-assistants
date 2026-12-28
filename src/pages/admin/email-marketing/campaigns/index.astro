@@ -6,12 +6,14 @@ import { pageAdmin } from "~/lib/web/http";
 import { all } from "~/lib/server/db";
 import { fmtDateTime, fmtShort } from "~/lib/server/time";
 import { newsletterSendingReady } from "~/lib/server/email";
+import { preparedWithStatus } from "~/lib/server/prepared-email";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
 const campaigns = await all<{ id: string; subject: string; status: string; scheduled_at: number | null; sent_at: number | null; recipients: number; sent_count: number; updated_at: number }>(
   "SELECT id, subject, status, scheduled_at, sent_at, recipients, sent_count, updated_at FROM newsletter_campaigns ORDER BY COALESCE(sent_at, scheduled_at, updated_at) DESC LIMIT 100");
 const ready = newsletterSendingReady();
+const prepared = await preparedWithStatus();
 const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-gold", sending: "tag-warn", sent: "tag-ok", cancelled: "tag-muted" };
 ---
 <Admin title="Campaigns" crumbs={[["/admin/email-marketing", "Email marketing"]]}>
@@ -27,6 +29,29 @@ const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-go
       <p><strong>Editions cannot be sent yet.</strong> Campaigns are sent through Resend, and the <code>RESEND_API_KEY</code> secret is not set. Scheduled and sending campaigns wait, and nothing is sent another way, until it is added.</p>
     </div>
   )}
+  <section class="ad-section" id="prepared" data-testid="prepared-drafts">
+    <h2>Prepared drafts</h2>
+    <p class="small muted">Emails written and agreed with Claude Code, deployed with the site. Create one as a draft, then check it, send yourself a test and send it as usual. Nothing here is sent automatically.</p>
+    {prepared.length ? (
+      <div class="ad-table-wrap">
+        <table class="ad-table">
+          <thead><tr><th scope="col">Subject</th><th scope="col">Preheader</th><th scope="col">Note</th><th scope="col"><span class="sr-only">Action</span></th></tr></thead>
+          <tbody>
+            {prepared.map((p) => (
+              <tr data-key={p.key}>
+                <td><strong>{p.subject}</strong><div class="small muted mono">{p.key}</div></td>
+                <td class="small">{p.preheader ?? "—"}</td>
+                <td class="small muted">{p.note ?? ""}</td>
+                <td class="nowrap">{p.campaign
+                  ? <a class="btn btn-ghost btn-sm" href={`/admin/email-marketing/campaigns/${p.campaign.id}`}>Open draft ({p.campaign.status})</a>
+                  : <form method="post" action="/api/admin/insights/campaigns" class="ad-inline"><input type="hidden" name="action" value="from-prepared" /><input type="hidden" name="key" value={p.key} /><button class="btn btn-sm" type="submit" data-testid={`create-prepared-${p.key}`}>Create draft</button></form>}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    ) : <p class="small">None waiting.</p>}
+  </section>
   <section class="ad-section" id="campaigns">
     <div class="ad-grid" style="grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr); align-items:start">
       <div>

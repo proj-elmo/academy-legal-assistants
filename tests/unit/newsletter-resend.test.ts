@@ -124,3 +124,22 @@ describe("CSV import", () => {
     expect(parseImport("Name,E-mail\nCara Jones,cara@example.com").rows).toEqual([{ email: "cara@example.com", name: "Cara Jones" }]);
   });
 });
+
+import { parsePrepared, preparedEmails } from "~/lib/server/prepared-email";
+describe("prepared email drafts", () => {
+  it("parses front matter and body", () => {
+    const p = parsePrepared("k", '---\nsubject: "Hello there"\npreheader: Pre\ntopics: Careers, skills\nnote: n\n---\nHi [First name],\n\nBody.\n');
+    expect(p).toEqual({ key: "k", subject: "Hello there", preheader: "Pre", topics: ["careers", "skills"], note: "n", body: "Hi [First name],\n\nBody." });
+    expect(parsePrepared("k", "no front matter")).toBeNull();
+    expect(parsePrepared("k", "---\npreheader: x\n---\nbody")).toBeNull();
+  });
+  it("ships the first edition and skips the README", () => {
+    const list = preparedEmails();
+    expect(list.map((p) => p.key)).toContain("2027-01-first-edition");
+    expect(list.some((p) => p.key.toLowerCase() === "readme")).toBe(false);
+    const first = list.find((p) => p.key === "2027-01-first-edition")!;
+    expect(first.subject).toBe("New opportunities to work with UK law firms in 2027");
+    expect(first.body.startsWith("Hi [First name],")).toBe(true);
+    expect(first.body).toContain("[Start your free lesson](https://academyoflegalassistants.com/)");
+  });
+});

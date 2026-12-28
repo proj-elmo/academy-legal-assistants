@@ -6,6 +6,9 @@ Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST). Email: Cloudflare Emai
 ## Copy and editorial voice (read first)
 Before writing or editing ANY public-facing copy (pages, components, emails, notifications, metadata, microcopy, course/CPD/simulation content, Insights articles), read `BRAND_VOICE.md` and follow it. Run `npm run lint:copy -- <paths>` on what you changed and resolve or justify every flag. This applies to every development and content-production agent.
 
+## Marketing emails (ALA Briefing)
+When an email is agreed in conversation, save it as `content/email/<yyyy-mm-topic>.md` (format in `content/email/README.md`), commit and deploy. It then appears in Admin → Email marketing → Campaigns → Prepared drafts, where the admin creates the draft with one click, tests and sends it. Never create or send campaigns by writing to the production database.
+
 ## Commands
 - `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)
 - `npm run build` — production build (output under `.cloudflare/`)

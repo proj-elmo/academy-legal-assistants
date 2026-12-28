@@ -7,6 +7,7 @@ import { sendEmail } from "~/lib/server/email";
 import { campaignEmailData, campaignToWebDraft, countRecipients, createCampaign, generateDigest, getCampaign, newsletterJobs } from "~/lib/server/newsletter";
 import { fromLondonInput } from "~/lib/server/insights-admin";
 import { parse } from "~/lib/server/insights";
+import { createFromPrepared } from "~/lib/server/prepared-email";
 
 /** ALA Briefing campaigns: draft, digest, test send, schedule, start, cancel and web edition. All audited. */
 export const POST: APIRoute = async (ctx) => {
@@ -20,6 +21,12 @@ export const POST: APIRoute = async (ctx) => {
       const nid = await createCampaign({ subject: str(b.subject, "Subject", 150, true) }, me.id);
       b._back = `/admin/email-marketing/campaigns/${nid}`;
       return backTo(ctx, b, "Draft campaign created.");
+    }
+    if (b.action === "from-prepared") {
+      const r = await createFromPrepared(String(b.key ?? ""), me.id);
+      if (!r) throw new Invalid("Prepared draft not found.");
+      b._back = `/admin/email-marketing/campaigns/${r.id}`;
+      return backTo(ctx, b, r.existed ? "This prepared draft was already created; here it is." : "Draft campaign created from the prepared draft. Check it, send yourself a test, then send.", r.existed ? "info" : "ok");
     }
     if (b.action === "digest") {
       const d = await generateDigest(me.id);
