@@ -19,7 +19,7 @@ const tiers = ["free", "certified", "active"] as const;
 const featureLabel: Record<string, string> = {
   name: "Name", experience: "Years of experience", enquiry: "Receive enquiries", photo: "Photo", bio: "Biography", headline: "Headline", location: "Location",
   employment: "Employment history", practiceAreas: "Practice areas", software: "Software", skills: "Skills", qualifications: "Qualifications", languages: "Languages",
-  availability: "Availability", experienceSummary: "Experience summary", certification: "Certification credential", activeBadge: "Active verification badge",
+  availability: "Availability", hourlyRate: "Hourly rate", experienceSummary: "Experience summary", certification: "Certification credential", activeBadge: "Active verification badge",
   revalidationDate: "Revalidation date", priorityListing: "Priority listing",
 };
 const stamp = (k: string) => { const m = meta.get(k); return m ? `Customised ${fmtDateTime(m.updated_at)}${m.email ? ` by ${m.email}` : ""}` : "Using defaults"; };

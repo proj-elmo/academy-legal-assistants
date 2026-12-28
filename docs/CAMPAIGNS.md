@@ -83,4 +83,4 @@ All of these run in the daily `funnel` cron job.
 
 ## Not supported
 
-Directory profiles do not show hourly rates, so the page does not mention them as a profile feature.
+Certified directory profiles can show an optional, self-declared hourly rate.

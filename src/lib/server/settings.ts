@@ -122,7 +122,7 @@ export interface Settings {
 
 export const PROFILE_FEATURES = [
   "name", "experience", "enquiry", "photo", "bio", "headline", "location", "employment",
-  "practiceAreas", "software", "skills", "qualifications", "languages", "availability",
+  "practiceAreas", "software", "skills", "qualifications", "languages", "availability", "hourlyRate",
   "experienceSummary", "certification", "activeBadge", "revalidationDate", "priorityListing",
 ] as const;
 
@@ -181,11 +181,11 @@ export const DEFAULT_SETTINGS: Settings = {
     free: ["name", "experience", "enquiry"],
     certified: [
       "name", "experience", "enquiry", "photo", "bio", "headline", "location", "employment", "practiceAreas",
-      "software", "skills", "qualifications", "languages", "availability", "experienceSummary", "certification",
+      "software", "skills", "qualifications", "languages", "availability", "hourlyRate", "experienceSummary", "certification",
     ],
     active: [
       "name", "experience", "enquiry", "photo", "bio", "headline", "location", "employment", "practiceAreas",
-      "software", "skills", "qualifications", "languages", "availability", "experienceSummary", "certification",
+      "software", "skills", "qualifications", "languages", "availability", "hourlyRate", "experienceSummary", "certification",
       "activeBadge", "revalidationDate", "priorityListing",
     ],
   },

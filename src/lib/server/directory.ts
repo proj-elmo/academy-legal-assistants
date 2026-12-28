@@ -22,6 +22,7 @@ export interface ProfileRow {
   qualifications_json: string;
   languages_json: string;
   availability: string | null;
+  hourly_rate_pence: number | null;
   listed: number;
   show_name_on_verification: number;
   hidden_by_admin: number;
@@ -42,6 +43,17 @@ export const SOFTWARE = [
   "Microsoft Outlook", "Microsoft Word", "Microsoft Excel", "Microsoft Teams", "SharePoint", "Clio", "LEAP", "Actionstep",
   "NetDocuments", "iManage", "Other practice management systems", "E-signature platforms", "PDF and bundling tools",
 ];
+/** "£35 an hour", "£37.50 an hour". */
+export const formatHourlyRate = (pence: number) => `£${(pence / 100).toFixed(pence % 100 ? 2 : 0)} an hour`;
+/** Parse a pounds amount typed by a member into pence: £5 to £500 an hour, to the penny. Blank → null. */
+export function parseHourlyRate(v: unknown): number | null | "invalid" {
+  const s = String(v ?? "").trim().replace(/^£/, "").replace(/,/g, "");
+  if (!s) return null;
+  if (!/^\d{1,3}(\.\d{1,2})?$/.test(s)) return "invalid";
+  const pence = Math.round(Number(s) * 100);
+  return pence >= 500 && pence <= 50000 ? pence : "invalid";
+}
+
 export const AVAILABILITY = ["Available now", "Available from a future date", "Part-time / limited availability", "Not currently available"];
 
 export function slugify(name: string): string {
@@ -90,6 +102,8 @@ export interface PublicProfile {
   qualifications?: string[];
   languages?: string[];
   availability?: string;
+  /** Self-declared hourly rate in pence (GBP), certified profiles only. */
+  hourlyRatePence?: number;
   credentialId?: string;
   verifiedUntil?: number;
   revalidatedAt?: number;
@@ -118,6 +132,7 @@ export function toPublic(p: ProfileRow, settings: Settings): PublicProfile {
     qualifications: has("qualifications") ? arr(p.qualifications_json) : undefined,
     languages: has("languages") ? arr(p.languages_json) : undefined,
     availability: has("availability") ? p.availability ?? undefined : undefined,
+    hourlyRatePence: has("hourlyRate") && p.hourly_rate_pence ? p.hourly_rate_pence : undefined,
     credentialId: has("certification") ? p.credential_id ?? undefined : undefined,
     verifiedUntil: has("activeBadge") && p.tier === "active" ? p.verified_until ?? undefined : undefined,
     revalidatedAt: has("revalidationDate") && p.tier === "active" ? p.revalidated_at ?? undefined : undefined,

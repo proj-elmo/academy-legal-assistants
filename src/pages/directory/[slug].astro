@@ -2,7 +2,7 @@
 import Base from "~/layouts/Base.astro";
 import Turnstile from "~/components/Turnstile.astro";
 import "~/styles/pro.css";
-import { getPublicProfile, profileIndexable } from "~/lib/server/directory";
+import { getPublicProfile, profileIndexable, formatHourlyRate } from "~/lib/server/directory";
 import { REQUIREMENTS } from "~/lib/server/enquiries";
 import { verifyUrl } from "~/lib/server/certification";
 import { COURSE } from "~/lib/content";
@@ -80,6 +80,7 @@ const desc = p
                 {p.years > 0 ? `${p.years} ${p.years === 1 ? "year" : "years"} experience` : "New to legal support"}
                 {p.location && <> · {p.location}</>}
                 {p.availability && <> · <span class="pro-avail">{p.availability}</span></>}
+                {p.hourlyRatePence && <> · <span data-testid="hourly-rate">{formatHourlyRate(p.hourlyRatePence)}</span></>}
               </p>
             </div>
             {certified && (
@@ -130,7 +131,7 @@ const desc = p
               ) : null,
             )}
             {certified && (
-              <p class="small muted pro-disclaimer">Certification status is confirmed by the Academy: ALA certification shows that this member passed the Academy's module assessments, certification simulations and final examination. Other details on this profile, including experience, employment, practice areas, software, qualifications and languages, are self-declared by the member and have not been checked.</p>
+              <p class="small muted pro-disclaimer">Certification status is confirmed by the Academy: ALA certification shows that this member passed the Academy's module assessments, certification simulations and final examination. Other details on this profile, including experience, employment, practice areas, software, qualifications, languages, availability and hourly rate, are self-declared by the member and have not been checked.</p>
             )}
           </div>
 

@@ -69,3 +69,18 @@ describe("newsletter edition blocks", () => {
     expect(editionBlocks("[Click](javascript:alert(1))", null).blocks[0]).not.toMatch(/^<table/);
   });
 });
+
+import { formatHourlyRate, parseHourlyRate } from "~/lib/server/directory";
+describe("hourly rate", () => {
+  it("parses pounds to pence within £5–£500 and formats it back", () => {
+    expect(parseHourlyRate("")).toBeNull();
+    expect(parseHourlyRate("35")).toBe(3500);
+    expect(parseHourlyRate("£37.50")).toBe(3750);
+    expect(parseHourlyRate("4.99")).toBe("invalid");
+    expect(parseHourlyRate("501")).toBe("invalid");
+    expect(parseHourlyRate("35.555")).toBe("invalid");
+    expect(parseHourlyRate("abc")).toBe("invalid");
+    expect(formatHourlyRate(3500)).toBe("£35 an hour");
+    expect(formatHourlyRate(3750)).toBe("£37.50 an hour");
+  });
+});

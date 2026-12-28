@@ -1,7 +1,7 @@
 ---
 import Base from "~/layouts/Base.astro";
 import "~/styles/pro.css";
-import { AVAILABILITY, PRACTICE_AREAS, SOFTWARE, searchDirectory } from "~/lib/server/directory";
+import { AVAILABILITY, PRACTICE_AREAS, SOFTWARE, searchDirectory, formatHourlyRate } from "~/lib/server/directory";
 import { clean } from "~/lib/server/security";
 import { fmtShort } from "~/lib/server/time";
 
@@ -118,6 +118,7 @@ const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", 
                       {p.years > 0 ? `${p.years} ${p.years === 1 ? "year" : "years"} experience` : "New to legal support"}
                       {p.location && <> · {p.location}</>}
                       {p.availability && <> · {p.availability}</>}
+                      {p.hourlyRatePence && <> · {formatHourlyRate(p.hourlyRatePence)}</>}
                     </p>
                     {p.practiceAreas && p.practiceAreas.length > 0 && (
                       <ul class="prof-chips" aria-label="Practice areas">{p.practiceAreas.slice(0, 3).map((a) => <li>{a}</li>)}{p.practiceAreas.length > 3 && <li>+{p.practiceAreas.length - 3} more</li>}</ul>
@@ -147,7 +148,7 @@ const tierLabel = { active: "Active ALA Certified", certified: "ALA Certified", 
             <li><strong>ALA Certified:</strong> has passed the Academy's module assessments, certification simulations and final examination. The Academy confirms this status on the holder's <a href="/verify">verification page</a>.</li>
             <li><strong>Active ALA Certified:</strong> certified, with a current certification year maintained through membership and annual CPD. The listing shows the date active status runs until.</li>
           </ul>
-          <p>Experience, practice areas, software, languages and availability are self-declared by each member and have not been checked by the Academy.</p>
+          <p>Experience, practice areas, software, languages, availability and hourly rates are self-declared by each member and have not been checked by the Academy. Rates are a guide: firms agree terms with the member directly.</p>
         </aside>
       </div>
     </div>
