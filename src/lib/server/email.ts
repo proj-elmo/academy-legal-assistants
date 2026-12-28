@@ -652,7 +652,7 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
     // no cross-provider fallback, so Resend's allowance is kept for the newsletter.
     const route = emailRoute(t, envv);
     const res: SendResult = route === "resend"
-      ? envv.RESEND_API_KEY ? await sendViaResend(envv, to, r, listHeaders, t === NEWSLETTER_TEMPLATE ? newsletterFrom(envv) : envv.EMAIL_FROM) : { ok: false, id: null, error: "RESEND_API_KEY not set" }
+      ? envv.RESEND_API_KEY ? await sendViaResend(envv, to, r, listHeaders, t === NEWSLETTER_TEMPLATE ? newsletterFrom(envv) : envv.EMAIL_FROM, t === NEWSLETTER_TEMPLATE ? newsletterReplyTo(envv) : null) : { ok: false, id: null, error: "RESEND_API_KEY not set" }
       : envv.EMAIL ? await sendViaCloudflare(envv, to, r, listHeaders) : { ok: false, id: null, error: "EMAIL binding missing" };
     if (res.ok) { status = "sent"; providerId = res.id; provider = route; }
     else { status = "failed"; provider = route; error = res.error || "no email provider available"; }
@@ -694,15 +694,22 @@ export function emailRoute(t: TemplateId, envv: Pick<AppEnv, "EMAIL_PROVIDER">):
   return t === NEWSLETTER_TEMPLATE ? "resend" : "cloudflare";
 }
 export const newsletterFrom = (envv: Pick<AppEnv, "NEWSLETTER_EMAIL_FROM" | "EMAIL_FROM">) => envv.NEWSLETTER_EMAIL_FROM || envv.EMAIL_FROM;
+/** Where replies to an edition go: NEWSLETTER_REPLY_TO, else the address in EMAIL_FROM (the Academy's monitored inbox). */
+export function newsletterReplyTo(envv: Pick<AppEnv, "NEWSLETTER_REPLY_TO" | "EMAIL_FROM">): string | null {
+  const v = envv.NEWSLETTER_REPLY_TO || envv.EMAIL_FROM || "";
+  const m = v.match(/<([^>]+)>/);
+  const addr = (m ? m[1]! : v).trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(addr) ? addr : null;
+}
 /** Whether ALA Briefing editions can go out now (always true when email is only logged). */
 export const newsletterSendingReady = (envv: AppEnv = getEnv()) => !sendsRealEmail() || Boolean(envv.RESEND_API_KEY);
 
-async function sendViaResend(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>, from = envv.EMAIL_FROM): Promise<SendResult> {
+async function sendViaResend(envv: AppEnv, to: string, r: Rendered, headers?: Record<string, string>, from = envv.EMAIL_FROM, replyTo: string | null = null): Promise<SendResult> {
   try {
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${envv.RESEND_API_KEY}`, "Content-Type": "application/json" },
-      body: JSON.stringify({ from, to: [to], subject: r.subject, html: r.html, text: r.text, ...(headers ? { headers } : {}) }),
+      body: JSON.stringify({ from, to: [to], subject: r.subject, html: r.html, text: r.text, ...(replyTo ? { reply_to: replyTo } : {}), ...(headers ? { headers } : {}) }),
     });
     const j = (await res.json().catch(() => ({}))) as { id?: string; message?: string };
     return res.ok ? { ok: true, id: j.id ?? null, error: "" } : { ok: false, id: null, error: j.message ?? `HTTP ${res.status}` };

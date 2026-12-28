@@ -97,3 +97,12 @@ describe("edition link tagging", () => {
     expect(out).toContain('href="http://localhost:4321/?nl=nlc_other"');
   });
 });
+
+import { newsletterReplyTo } from "~/lib/server/email";
+describe("newsletter reply-to", () => {
+  it("uses NEWSLETTER_REPLY_TO, else the address in EMAIL_FROM", () => {
+    expect(newsletterReplyTo({ NEWSLETTER_REPLY_TO: "hello@academyoflegalassistants.com", EMAIL_FROM: "x <no@x.com>" } as any)).toBe("hello@academyoflegalassistants.com");
+    expect(newsletterReplyTo({ EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>" } as any)).toBe("hello@academyoflegalassistants.com");
+    expect(newsletterReplyTo({} as any)).toBeNull();
+  });
+});

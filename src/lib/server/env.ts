@@ -17,6 +17,7 @@ export interface AppEnv {
   RESEND_WEBHOOK_SECRET?: string;
   /** From address for ALA Briefing editions, on the domain verified in Resend. Defaults to EMAIL_FROM. */
   NEWSLETTER_EMAIL_FROM?: string;
+  NEWSLETTER_REPLY_TO?: string;
   /** Cloudflare Email Service send binding (production, EMAIL_PROVIDER=cloudflare). */
   EMAIL?: { send(message: Record<string, unknown>): Promise<{ messageId?: string }> };
   STRIPE_SECRET_KEY?: string;

@@ -65,8 +65,10 @@ writeFileSync(root + "wrangler.production.json", JSON.stringify({
     APP_URL: "https://academyoflegalassistants.com",
     EMAIL_PROVIDER: "cloudflare",
     EMAIL_FROM: "Academy of Legal Assistants <hello@academyoflegalassistants.com>",
-    // ALA Briefing editions go through Resend from this address; verify news.academyoflegalassistants.com in Resend.
-    NEWSLETTER_EMAIL_FROM: "Academy of Legal Assistants <briefing@news.academyoflegalassistants.com>",
+    // ALA Briefing editions go through Resend from this address (news.academyoflegalassistants.com is the domain
+    // verified in Resend); replies go to the Academy's hello@ inbox on the main domain.
+    NEWSLETTER_EMAIL_FROM: "Academy of Legal Assistants <hello@news.academyoflegalassistants.com>",
+    NEWSLETTER_REPLY_TO: "hello@academyoflegalassistants.com",
     PAYMENTS_MODE: "stripe",
     ADMIN_EMAILS: admins,
     TURNSTILE_SITE_KEY: "0x4AAAAAAHDkvMiGMhGghIL3", // public site key (shown in page HTML); the secret is a Worker secret
