@@ -155,7 +155,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
     heading: "What certification changes for you",
     intro: "Certification sets you apart from general virtual assistants. Firms see verified legal skills on your profile before the first conversation.",
     items: [
-      { title: "A profile firms can search", body: "Law firms use the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
+      { title: "A profile firms can search", body: "Law firms use the Academy's directory to find support. Active ALA Certified profiles are listed first in search results, then ALA Certified, then Registered. Certified profiles can show your practice areas, software, availability and employment history." },
       { title: "Competence a firm can check", body: "Your credential ID links to a verification page where the Academy confirms your status. A firm does not have to take a CV line on trust." },
       { title: "A clear difference from general virtual assistance", body: "Many virtual assistants offer diary and inbox support. Certification shows that you understand confidentiality, conflicts, client care, matter management and the procedure behind the documents you prepare." },
       { title: "Room to specialise", body: "Six practice area modules cover litigation, corporate and commercial, property and conveyancing, employment, private client and family, and further areas. Your profile can show the areas you work in." },
@@ -164,7 +164,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
   },
   pricing: {
     heading: "Pricing and payment options",
-    body: ["ALA Complete gives you certification and your first {monthsText} of membership for less than buying them separately. Enrol today and start studying straight away, or try the free lesson first: it takes about {freeMinutes} minutes and needs no payment details."],
+    body: ["ALA Complete gives you certification and your first {monthsText} of membership for less than buying them separately. While your membership is current, your profile is listed in the first group of directory results, so law firms see it first. Enrol today and start studying straight away, or try the free lesson first: it takes about {freeMinutes} minutes and needs no payment details."],
   },
   evidence: { heading: "What candidates say", items: [] },
   faq: {
