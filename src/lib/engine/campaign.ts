@@ -123,7 +123,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
     heading: "Your next step towards working with law firms",
     body: [
       "You are invited to explore a professional development opportunity with the Academy of Legal Assistants, built around the work legal assistants do for law firms every day.",
-      "Law firms can use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
+      "Law firms use the Academy's directory to identify certified professionals based on their experience, specialist skills and availability.",
       "Certification gives you an opportunity to demonstrate your competence and develop a stronger professional presence within the legal sector.",
     ],
   },
@@ -155,7 +155,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
     heading: "What certification changes for you",
     intro: "Certification sets you apart from general virtual assistants. Firms see verified legal skills on your profile before the first conversation.",
     items: [
-      { title: "A profile firms can search", body: "Law firms can search the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
+      { title: "A profile firms can search", body: "Law firms use the Academy's directory to find support. Certified profiles appear before Registered ones in search results and can show your practice areas, software, availability and employment history." },
       { title: "Competence a firm can check", body: "Your credential ID links to a verification page where the Academy confirms your status. A firm does not have to take a CV line on trust." },
       { title: "A clear difference from general virtual assistance", body: "Many virtual assistants offer diary and inbox support. Certification shows that you understand confidentiality, conflicts, client care, matter management and the procedure behind the documents you prepare." },
       { title: "Room to specialise", body: "Six practice area modules cover litigation, corporate and commercial, property and conveyancing, employment, private client and family, and further areas. Your profile can show the areas you work in." },
@@ -170,7 +170,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
   faq: {
     heading: "Questions from candidates",
     items: [
-      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Firms can search the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
+      { q: "Will certification help me find work with law firms?", a: "It gives you something a firm can check. Law firms use the Academy's directory, where certified profiles appear first and show more detail, and every certificate can be verified with the Academy. Whether a firm contacts you, and whether you are engaged, depends on the firm and on your experience." },
       COMMON_FAQ.noExperience, COMMON_FAQ.overseas, COMMON_FAQ.difficulty, COMMON_FAQ.duration, COMMON_FAQ.alongside, COMMON_FAQ.retake,
       COMMON_FAQ.profile, COMMON_FAQ.contact, COMMON_FAQ.instalments, COMMON_FAQ.verification, COMMON_FAQ.guarantee,
     ],
