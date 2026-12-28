@@ -203,6 +203,16 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await expect(flash).toContainText("Campaign saved");
   await page.getByTestId("test-send").click();
   await expect(flash).toContainText("Test sent to");
+  // A test to other addresses, unmarked, reaches each of them; a bad address is refused.
+  const tf = page.getByTestId("test-form");
+  await tf.getByLabel("Send test to").fill("not-an-address");
+  await page.getByTestId("test-send").click();
+  await expect(flash).toContainText("Not a valid email address: not-an-address");
+  await tf.getByLabel("Send test to").fill(`gm-${run}@example.com, ol-${run}@example.com`);
+  await tf.getByLabel(/First name for/).fill("Priya");
+  await page.getByTestId("test-send").click();
+  await expect(flash).toContainText(`Test sent to gm-${run}@example.com`);
+  await expect(flash).toContainText(`ol-${run}@example.com`);
 
   // A prepared draft (content/email/*.md) becomes a draft campaign once; afterwards it links to it.
   await page.goto("/admin/email-marketing/campaigns");

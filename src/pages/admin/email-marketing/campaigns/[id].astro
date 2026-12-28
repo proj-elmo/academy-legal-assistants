@@ -72,7 +72,14 @@ const notLive = ordered.filter((a) => a.status !== "published" && a.status !== "
     <aside class="ins-side">
       <div class="ad-card">
         <h2>Test</h2>
-        <form method="post" action="/api/admin/insights/campaigns"><input type="hidden" name="action" value="test" /><input type="hidden" name="id" value={c.id} /><p class="small">Sends this edition to your own address ({me.email}) only.</p><button class="btn btn-outline btn-sm" type="submit" data-testid="test-send">Send test to me</button></form>
+        <form method="post" action="/api/admin/insights/campaigns" class="ins-stack" data-testid="test-form">
+          <input type="hidden" name="action" value="test" /><input type="hidden" name="id" value={c.id} />
+          <div class="field"><label for="t-to">Send test to</label><input id="t-to" name="to" type="text" inputmode="email" autocomplete="off" placeholder={me.email} aria-describedby="t-to-hint" /><p class="hint" id="t-to-hint">Leave blank to send to yourself. Up to 5 addresses, separated by commas, for example a Gmail and an Outlook address to check where it lands.</p></div>
+          <div class="field"><label for="t-name">First name for [First name] (optional)</label><input id="t-name" name="test_name" type="text" maxlength="60" placeholder="there" /></div>
+          <label class="small" style="display:flex;gap:.4rem"><input type="checkbox" name="mark_test" value="1" /> Add “[Test]” to the subject</label>
+          <p class="small muted">Leave “[Test]” off to check inbox placement: the email is then exactly what subscribers receive.</p>
+          <button class="btn btn-outline btn-sm" type="submit" data-testid="test-send">Send test</button>
+        </form>
       </div>
       {draft && (
         <div class="ad-card">

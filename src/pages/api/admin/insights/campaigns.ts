@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
 import { apiAdmin, readBody } from "~/lib/web/http";
 import { all, run } from "~/lib/server/db";
-import { audit, rateLimit } from "~/lib/server/security";
+import { audit, isValidEmail, rateLimit } from "~/lib/server/security";
 import { backTo, Invalid, str, asList } from "~/lib/server/admin";
 import { sendEmail } from "~/lib/server/email";
 import { campaignEmailData, campaignToWebDraft, countRecipients, createCampaign, generateDigest, getCampaign, newsletterJobs } from "~/lib/server/newsletter";
@@ -53,11 +53,22 @@ export const POST: APIRoute = async (ctx) => {
         return backTo(ctx, b, "Campaign saved.");
       }
       case "test": {
-        if (!(await rateLimit(`nl-test:${me.id}`, 10, 3600))) throw new Invalid("Test send limit reached (10 an hour).");
-        const data = await campaignEmailData(c, null);
-        const r = await sendEmail("newsletter-campaign", me.email, { ...data, subject: `[Test] ${data.subject}` }, me.id, { unsubscribeUrl: data.unsubscribe });
-        await audit(me.id, "newsletter.test_sent", c.id, { status: r.status }, ctx.request);
-        return backTo(ctx, b, `Test sent to ${me.email} (${r.status}).`, r.status === "suppressed" || r.status === "failed" ? "bad" : "ok");
+        const raw = String(b.to ?? "").trim();
+        const list = raw ? [...new Set(raw.split(/[\s,;]+/).map((x) => x.trim().toLowerCase()).filter(Boolean))] : [me.email];
+        if (list.length > 5) throw new Invalid("Send a test to at most 5 addresses at a time.");
+        const bad = list.filter((x) => !isValidEmail(x));
+        if (bad.length) throw new Invalid(`Not a valid email address: ${bad.join(", ")}`);
+        for (let k = 0; k < list.length; k++) if (!(await rateLimit(`nl-test:${me.id}`, 20, 3600))) throw new Invalid("Test send limit reached (20 test emails an hour).");
+        const data = await campaignEmailData(c, null, typeof b.test_name === "string" && b.test_name.trim() ? b.test_name.trim().slice(0, 60) : null);
+        const subject = b.mark_test === "1" ? `[Test] ${data.subject}` : data.subject;
+        const results: string[] = [];
+        for (const to of list) {
+          const r = await sendEmail("newsletter-campaign", to, { ...data, subject }, me.id, { unsubscribeUrl: data.unsubscribe });
+          results.push(`${to} (${r.status})`);
+        }
+        await audit(me.id, "newsletter.test_sent", c.id, { to: list, marked: b.mark_test === "1" }, ctx.request);
+        const failed = results.some((x) => /\((suppressed|failed)\)$/.test(x));
+        return backTo(ctx, b, `Test sent to ${results.join(", ")}.`, failed ? "bad" : "ok");
       }
       case "schedule": case "start": {
         if (c.status !== "draft") throw new Invalid("Only a draft can be scheduled.");
