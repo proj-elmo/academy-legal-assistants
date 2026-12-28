@@ -1,51 +1,43 @@
-# ALA Briefing: first edition (draft for the founder)
+# ALA Briefing: first edition (founder's final copy)
 
 Paste each part into Admin → Insights → Newsletter → New campaign. In the campaign editor, put the
-body in **Introduction** and leave the articles empty. `[First name]` becomes each subscriber's
-first name, or "there" when no name was imported.
-
-**Subject**
-
-New opportunities to work with UK law firms in 2027
-
-**Preheader**
-
-Try your first ALA lesson free. No payment details are needed.
-
-**Introduction**
+body in **Introduction**
 
 ```
 Hi [First name],
 
-If you are looking to secure more work with UK law firms in 2027, the Academy of Legal Assistants (ALA) offers an opportunity to strengthen your professional credentials and put your expertise in front of prospective law firm clients.
+Looking to secure more work with law firms in 2027?
 
-Through our professional directory, law firms can identify certified legal support professionals for freelance assignments, ongoing client engagements and remote legal support.
+The Academy of Legal Assistants (ALA) has developed an intensive, examination-based certification programme built around the practical skills, competencies and professional standards law firms expect from legal support professionals.
 
-## A certification designed around the needs of law firms
+The programme was developed by legal support professionals with decades of combined experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates.
 
-We have developed an intensive, examination-based certification programme that reflects the skills, competencies and professional standards law firms expect from legal support professionals in 2027.
+Working in collaboration with our law firm partners, we have designed the curriculum and assessments around the skills they look for when engaging legal support talent, with a particular emphasis on the practical tasks and professional judgement required in day-to-day legal practice.
 
-The programme combines interactive learning, realistic legal scenarios and rigorous assessments. Candidates must demonstrate their competence through examinations before being awarded certification, giving prospective law firm clients greater confidence in the professionals they engage.
+Upon achieving certification, you will be able to showcase your expertise through our professional directory, where law firms can discover and contact certified talent for freelance assignments, ongoing client engagements and remote legal support.
 
 ## Why become ALA certified?
 
 * Get discovered by law firms seeking certified legal support professionals.
-* Stand out from other applicants with an examination-based professional credential.
-* Appear ahead of uncertified profiles when law firms search our professional directory.
-* Showcase your practice areas, software skills, experience and availability through an enhanced professional profile.
-* Develop specialist skills in practice areas such as litigation, property and conveyancing, employment and private client.
-* Build your professional credibility with a certification you can display on your CV, LinkedIn profile and professional website, and that firms can verify with the Academy.
+* Stand out from other applicants with a rigorous, examination-based professional credential.
+* Increase your prospects of securing long-term client engagements through our dedicated professional directory.
+* Showcase your expertise, experience, hourly rates and availability through an enhanced professional profile.
+* Develop specialist legal skills that can strengthen your earning potential.
+* Build your professional credibility with a certification you can display on your CV, LinkedIn profile and professional website.
+
+## An interactive learning experience
+
+The programme combines interactive learning, realistic legal scenarios, practical exercises and comprehensive examinations. Candidates must demonstrate their competence before being awarded certification, giving prospective law firm clients greater confidence in the professionals they engage.
 
 The programme is delivered entirely online and can be completed at your own pace, regardless of where you are based.
 
 ## Experience the Academy for yourself
 
-Explore our interactive learning platform and complete your first lesson free of charge, with no obligation to enrol or payment details required.
+You can explore our learning platform and complete your first interactive lesson free of charge, with no obligation to enrol or payment details required.
 
-[Start your free lesson](https://academyoflegalassistants.com/first-day?cx=legal-assistant-certification~a)
-
-You can also [read more about the certification and its pricing](https://academyoflegalassistants.com/welcome/legal-assistant-certification) before you start.
+[Start your free lesson](https://academyoflegalassistants.com/)
 
 Kind regards,
 The Academy of Legal Assistants
+[academyoflegalassistants.com](https://academyoflegalassistants.com/)
 ```
