@@ -164,7 +164,7 @@ export const CANDIDATE_TEMPLATE: CampaignConfig = {
   },
   pricing: {
     heading: "Pricing and payment options",
-    body: ["Prices are the same for every candidate. You can see everything before you try the free lesson, and you do not need to finish it to enrol."],
+    body: ["ALA Complete gives you certification and your first {monthsText} of membership for less than buying them separately. Enrol today and start studying straight away, or try the free lesson first: it takes about {freeMinutes} minutes and needs no payment details."],
   },
   evidence: { heading: "What candidates say", items: [] },
   faq: {
