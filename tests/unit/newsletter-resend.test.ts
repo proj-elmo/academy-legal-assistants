@@ -106,3 +106,21 @@ describe("newsletter reply-to", () => {
     expect(newsletterReplyTo({} as any)).toBeNull();
   });
 });
+
+import { parseCsv } from "~/lib/server/newsletter-public";
+describe("CSV import", () => {
+  it("reads quoted fields, semicolons and tabs", () => {
+    expect(parseCsv('a,"b, c","d ""e"""\n1,2,3')).toEqual([["a", "b, c", 'd "e"'], ["1", "2", "3"]]);
+    expect(parseCsv("a;b\r\n1;2\r\n")).toEqual([["a", "b"], ["1", "2"]]);
+    expect(parseCsv("a\tb\n1\t2")).toEqual([["a", "b"], ["1", "2"]]);
+  });
+  it("finds email and name columns by heading and ignores the rest", () => {
+    const csv = '\uFEFF"Email Address","First Name","Last Name","Tags","Signed up"\nAna@Example.com,Ana,Smith,"vip, 2026",2026-01-01\nben@example.com,,,x,\nbad,Bad,Row,,\nana@example.com,Dup,,,';
+    const r = parseImport(csv);
+    expect(r.rows).toEqual([{ email: "ana@example.com", name: "Ana Smith" }, { email: "ben@example.com", name: null }]);
+    expect(r.invalid.length).toBe(1);
+  });
+  it("uses a full Name column when there is one", () => {
+    expect(parseImport("Name,E-mail\nCara Jones,cara@example.com").rows).toEqual([{ email: "cara@example.com", name: "Cara Jones" }]);
+  });
+});

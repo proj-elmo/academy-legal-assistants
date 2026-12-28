@@ -207,8 +207,8 @@ test("newsletter digest and research survey", async ({ browser }) => {
   // Import a consented list: new addresses become active; a repeat import changes nothing.
   await page.goto("/admin/email-marketing/subscribers#import");
   const im = page.getByTestId("import-subscribers");
-  const list = `Email,Name\nimp-a-${run}@example.com, Ana Import\nimp-b-${run}@example.com\nnot-an-address`;
-  await im.getByLabel("Email addresses").fill(list);
+  const csv = `"Email Address","First Name","Last Name","Tags"\nimp-a-${run}@example.com,Ana,Import,"vip, 2026"\nimp-b-${run}@example.com,,,\nnot-an-address,No,One,`;
+  await im.getByLabel("CSV file").setInputFiles({ name: "list.csv", mimeType: "text/csv", buffer: Buffer.from(csv) });
   await im.getByLabel("List name").fill("E2E list");
   await im.getByLabel("Where they agreed").fill("Academy website sign-up form");
   await im.getByLabel(/Everyone on this list agreed/).check();
@@ -216,7 +216,7 @@ test("newsletter digest and research survey", async ({ browser }) => {
   await expect(flash).toContainText("Imported 2 subscribers. Skipped: 1 not valid addresses.");
   await expect(page.getByTestId("subscribers-table")).toContainText(`imp-a-${run}@example.com`);
   await page.getByTestId("import-panel").locator("summary").click();
-  await im.getByLabel("Email addresses").fill(`imp-a-${run}@example.com`);
+  await im.getByLabel("Or paste email addresses").fill(`imp-a-${run}@example.com`);
   await im.getByLabel("List name").fill("E2E list");
   await im.getByLabel("Where they agreed").fill("Academy website sign-up form");
   await im.getByLabel(/Everyone on this list agreed/).check();

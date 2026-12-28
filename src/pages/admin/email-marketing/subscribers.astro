@@ -41,11 +41,11 @@ const cnt = (s: string) => counts.find((c) => c.status === s)?.n ?? 0;
   <details class="ad-card ad-section" id="import" data-testid="import-panel">
     <summary><strong>Import subscribers</strong> <span class="small muted">· add a list of people who already agreed to receive Academy marketing email</span></summary>
     <div style="max-width:44rem;margin-top:.8rem">
-        <form method="post" action="/api/admin/insights/newsletter" data-testid="import-subscribers">
-          
+        <form method="post" action="/api/admin/insights/newsletter" enctype="multipart/form-data" data-testid="import-subscribers">
           <p class="small">For people who have already agreed to receive marketing email from the Academy of Legal Assistants. They are added as active subscribers without a confirmation email. Anyone who has unsubscribed or bounced is never added back.</p>
           <input type="hidden" name="action" value="import" /><input type="hidden" name="_back" value="/admin/email-marketing/subscribers" />
-          <div class="field"><label for="im-list">Email addresses</label><textarea id="im-list" name="list" rows="6" required placeholder="name@example.com, Name"></textarea><p class="hint">One per line, or paste two columns from a spreadsheet: email, then name (optional). Up to {IMPORT_MAX} at a time.</p></div>
+          <div class="field"><label for="im-file">CSV file</label><input id="im-file" name="file" type="file" accept=".csv,.tsv,.txt,text/csv" aria-describedby="im-file-hint" /><p class="hint" id="im-file-hint">A spreadsheet saved as CSV, or an export from another email tool. Needs a column headed Email; columns headed First name and Last name, or Name, are used for <code>[First name]</code>. Other columns are ignored. Include only people who are still subscribed. Up to {IMPORT_MAX} at a time.</p></div>
+          <div class="field"><label for="im-list">Or paste email addresses</label><textarea id="im-list" name="list" rows="5" placeholder="name@example.com, Name"></textarea><p class="hint">One per line, or paste columns from a spreadsheet: email, then name (optional).</p></div>
           <div class="field"><label for="im-label">List name</label><input id="im-label" name="label" type="text" required maxlength="60" placeholder="Website sign-ups 2026" /><p class="hint">Shown as the subscriber's source.</p></div>
           <div class="field"><label for="im-where">Where they agreed</label><input id="im-where" name="consent_where" type="text" required maxlength="300" placeholder="Academy website sign-up form, with an unticked opt-in box" /><p class="hint">Kept as the consent record for each person.</p></div>
           <div class="field"><label for="im-date">Date they agreed (optional)</label><input id="im-date" name="consent_date" type="date" /></div>

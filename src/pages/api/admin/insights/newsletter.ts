@@ -33,8 +33,18 @@ export const POST: APIRoute = async (ctx) => {
       const when = str(b.consent_date, "Date", 10);
       const consentAt = when ? Date.parse(`${when}T12:00:00Z`) : null;
       if (when && (!Number.isFinite(consentAt) || consentAt! > Date.now())) throw new Invalid("Enter a valid date in the past, or leave it blank.");
-      const { rows, invalid } = parseImport(String(b.list ?? "").slice(0, 400_000));
-      if (!rows.length) throw new Invalid("No valid email addresses found.");
+      let text = String(b.list ?? "");
+      const file = b.file;
+      if (file && typeof file === "object" && "text" in file && (file as File).size > 0) {
+        const f = file as File;
+        if (f.size > 2_000_000) throw new Invalid("The file is too large. Upload a CSV file under 2 MB.");
+        if (!/\.(csv|tsv|txt)$/i.test(f.name) && !/csv|text\/plain|tab-separated/.test(f.type)) throw new Invalid("Upload a CSV file. In Excel or Google Sheets, use Save as or Download, then CSV.");
+        const fileText = await f.text();
+        text = text.trim() ? `${text}\n${fileText}` : fileText;
+      }
+      if (!text.trim()) throw new Invalid("Choose a CSV file or paste email addresses.");
+      const { rows, invalid } = parseImport(text.slice(0, 2_000_000));
+      if (!rows.length) throw new Invalid("No valid email addresses found. Check that the file has a column of email addresses.");
       if (rows.length > IMPORT_MAX) throw new Invalid(`Import at most ${IMPORT_MAX} addresses at a time.`);
       const r = await importSubscribers({ rows, consentWhere, consentAt, label }, me.id);
       const skipped = [r.skippedActive && `${r.skippedActive} already subscribed`, r.skippedPending && `${r.skippedPending} awaiting confirmation`, r.skippedOptedOut && `${r.skippedOptedOut} previously unsubscribed or bounced, not re-added`, invalid.length && `${invalid.length} not valid addresses`].filter(Boolean).join("; ");

@@ -153,22 +153,76 @@ export const IMPORT_MAX = 2000;
  * Parse pasted CSV or one address per line: `email` or `email,name`. A header row is skipped.
  * Returns valid unique rows plus the lines that were not valid addresses.
  */
+/** Split CSV/TSV text into records, honouring quoted fields (with commas, quotes and line breaks inside). */
+export function parseCsv(text: string): string[][] {
+  const src = String(text ?? "").replace(/^\uFEFF/, "");
+  const firstLine = src.split(/\r?\n/, 1)[0] ?? "";
+  const count = (ch: string) => firstLine.split(ch).length - 1;
+  const delim = count("\t") > count(",") && count("\t") >= count(";") ? "\t" : count(";") > count(",") ? ";" : ",";
+  const out: string[][] = [];
+  let row: string[] = [], cell = "", quoted = false;
+  for (let k = 0; k < src.length; k++) {
+    const ch = src[k]!;
+    if (quoted) {
+      if (ch === '"') { if (src[k + 1] === '"') { cell += '"'; k++; } else quoted = false; }
+      else cell += ch;
+    } else if (ch === '"' && cell.trim() === "") { quoted = true; cell = ""; }
+    else if (ch === delim) { row.push(cell.trim()); cell = ""; }
+    else if (ch === "\n" || ch === "\r") {
+      if (ch === "\r" && src[k + 1] === "\n") k++;
+      row.push(cell.trim()); cell = "";
+      if (row.some((c) => c !== "")) out.push(row);
+      row = [];
+    } else cell += ch;
+  }
+  row.push(cell.trim());
+  if (row.some((c) => c !== "")) out.push(row);
+  return out;
+}
+
+/**
+ * Read an import list: pasted lines or a CSV file (for example a spreadsheet or another email
+ * tool's export). With a header row, the email column and First name / Last name / Name columns are
+ * found by their headings and every other column is ignored. Without one, the cell containing "@"
+ * is the address and the rest of the line is the name.
+ */
 export function parseImport(text: string): { rows: { email: string; name: string | null }[]; invalid: string[] } {
   const rows: { email: string; name: string | null }[] = [];
   const invalid: string[] = [];
   const seen = new Set<string>();
-  for (const raw of String(text ?? "").split(/\r?\n/)) {
-    const line = raw.trim();
-    if (!line) continue;
-    const cells = line.split(/[,;\t]/).map((c) => c.trim().replace(/^"|"$/g, "").trim());
-    const at = cells.findIndex((c) => c.includes("@"));
-    if (at < 0) { if (!/^(e-?mail|name|first|full)/i.test(cells[0] ?? "")) invalid.push(line.slice(0, 120)); continue; }
-    const email = cells[at]!.toLowerCase();
-    if (!isValidEmail(email)) { invalid.push(line.slice(0, 120)); continue; }
+  const records = parseCsv(text);
+  let col: { email: number; name: number; first: number; last: number } | null = null;
+  const head = records[0];
+  if (head && !head.some((c) => c.includes("@"))) {
+    const find = (re: RegExp) => head.findIndex((c) => re.test(c.trim()));
+    const email = find(/e-?mail/i);
+    if (email >= 0) {
+      col = { email, name: find(/^(full\s*name|name|display\s*name|contact\s*name)$/i), first: find(/^(first|given|fore)\s*-?name|^first$/i), last: find(/^(last|sur|family)\s*-?name|^surname$|^last$/i) };
+      records.shift();
+    }
+  }
+  for (const rec of records) {
+    let email: string, name: string;
+    // A pasted line may use a different separator from the first line: read it loosely if the
+    // heading-based email cell does not hold an address.
+    const loose = !col || !isValidEmail((rec[col.email] ?? "").trim().toLowerCase()) && rec.some((c) => c.includes("@"));
+    const cells = loose && rec.length === 1 || loose && col ? rec.flatMap((c) => c.split(/[,;\t]/)).map((c) => c.trim().replace(/^"|"$/g, "").trim()) : rec;
+    if (col && !loose) {
+      email = (cells[col.email] ?? "").trim();
+      const full = col.name >= 0 ? cells[col.name] ?? "" : "";
+      name = full || [col.first >= 0 ? cells[col.first] : "", col.last >= 0 ? cells[col.last] : ""].filter(Boolean).join(" ");
+    } else {
+      const at = cells.findIndex((c) => c.includes("@"));
+      if (at < 0) { if (!/^(e-?mail|name|first|full)/i.test(cells[0] ?? "")) invalid.push(cells.join(", ").slice(0, 120)); continue; }
+      email = cells[at]!;
+      name = cells.filter((_, k) => k !== at).join(" ");
+    }
+    email = email.replace(/^mailto:/i, "").replace(/^<|>$/g, "").trim().toLowerCase();
+    if (!email && col) continue;
+    if (!isValidEmail(email)) { invalid.push(cells.join(", ").slice(0, 120)); continue; }
     if (seen.has(email)) continue;
     seen.add(email);
-    const name = cells.filter((_, i) => i !== at).join(" ").trim().slice(0, 120) || null;
-    rows.push({ email, name });
+    rows.push({ email, name: name.replace(/\s+/g, " ").trim().slice(0, 120) || null });
   }
   return { rows, invalid };
 }
