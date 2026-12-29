@@ -8,7 +8,7 @@ Hi [First name],
 
 Happy New Year from the Academy of Legal Assistants.
 
-If your plans for 2027 include winning more work with law firms, or having the knowledge you already use formally recognised, ALA certification gives you a credential that firms can check for themselves.
+If your plans for 2027 include winning more work with law firms, or having the knowledge you already use formally recognised, ALA certification gives you a professional credential, assessed on the work legal assistants do.
 
 ## What certification involves
 
@@ -16,7 +16,7 @@ If your plans for 2027 include winning more work with law firms, or having the k
 * Complete simulated law firm assignments, such as finalising a tribunal bundle three weeks before a hearing, or running the steps of a residential completion while spotting a change-of-bank-details fraud attempt.
 * Pass a graded assessment at the end of each module, the certification simulations and a final examination.
 
-Successful candidates become ALA Certified Legal Assistants. Each certificate carries a credential ID that firms can verify on the Academy's website, and certified holders can list a profile in the Academy's directory, where firms send enquiries through the platform.
+Successful candidates become ALA Certified Legal Assistants. Certified holders can list a profile in the Academy's directory, where firms send enquiries through the platform.
 
 ## Begin with a free lesson
 

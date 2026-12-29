@@ -1,7 +1,7 @@
 ---
 day: 1
 subject: What ALA certification involves, and what you receive
-preheader: The programme, the assessments and the credential firms can verify.
+preheader: The programme, the assessments and what you receive when you certify.
 ---
 Hi [First name],
 
@@ -17,7 +17,7 @@ The ALA certification programme covers the knowledge and practical skills law fi
 
 ## What you receive
 
-Successful candidates are awarded the designation ALA Certified Legal Assistant. You receive a certificate with a unique credential ID, a badge for your CV and LinkedIn profile, and a public verification page that firms can check for themselves. Certified holders can also list a profile in the Academy's directory.
+Successful candidates are awarded the designation ALA Certified Legal Assistant. You receive a certificate with a unique credential ID, and a badge for your CV and LinkedIn profile. Certified holders can also list a profile in the Academy's directory.
 
 [Explore the certification](/qualification)
 

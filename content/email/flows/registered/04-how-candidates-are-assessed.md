@@ -15,10 +15,6 @@ ALA certification is awarded on assessment, not on attendance. Firms can rely on
 
 Retakes are available if you do not pass first time, so you can revise the topics your results identify and try again.
 
-## How a credential is verified
-
-When you certify, the Academy issues a credential ID. Anyone can enter it on the verification page to confirm your name, your status and the date you certified. It gives a prospective client or employer an independent check, rather than relying on a line on your CV.
-
 ALA certification is a private professional credential. It is not a regulated qualification and does not confer solicitor, paralegal or any other protected status.
 
 [Read about assessment](/assessment)
