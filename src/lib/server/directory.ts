@@ -200,11 +200,14 @@ export async function searchDirectory(qy: DirectoryQuery) {
   const total = (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM profiles p JOIN users u ON u.id = p.user_id WHERE ${w}`, ...params))?.n ?? 0;
   const rows = await all<ProfileRow>(
     `SELECT p.* FROM profiles p JOIN users u ON u.id = p.user_id WHERE ${w}
-     ORDER BY CASE p.tier WHEN 'active' THEN 0 WHEN 'certified' THEN 1 ELSE 2 END, p.updated_at DESC LIMIT ? OFFSET ?`,
+     ORDER BY CASE p.tier WHEN 'active' THEN 0 WHEN 'certified' THEN 1 ELSE 2 END, ${SURNAME} COLLATE NOCASE ASC, trim(p.display_name) COLLATE NOCASE ASC, p.slug ASC LIMIT ? OFFSET ?`,
     ...params, perPage, (page - 1) * perPage,
   );
   return { total, page, pages: Math.max(1, Math.ceil(total / perPage)), results: rows.map((r) => toPublic(r, settings)) };
 }
+
+/** Last word of the profile name (the surname), for alphabetical ordering within each directory tier. */
+const SURNAME = "substr(trim(p.display_name), length(rtrim(trim(p.display_name), replace(trim(p.display_name), ' ', ''))) + 1)";
 
 export function buildSearchText(p: { display_name: string; headline?: string | null; location?: string | null; bio?: string | null; skills?: string[]; practiceAreas?: string[]; software?: string[] }) {
   return [p.display_name, p.headline, p.location, p.bio, ...(p.skills ?? []), ...(p.practiceAreas ?? []), ...(p.software ?? [])]
