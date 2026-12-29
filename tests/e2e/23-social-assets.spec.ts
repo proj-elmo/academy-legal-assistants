@@ -80,10 +80,19 @@ test("generates carousels, statics and videos with working downloads", async ({ 
   expect(walk.suggestedFilename()).toMatch(/^ala-linkedin-walkthrough-simulation\.(mp4|webm)$/);
   expect(readFileSync((await walk.path())!).length).toBeGreaterThan(50_000);
 
+  // Short clips: only the key steps, sped up, so the recording is far shorter than the full walkthrough.
+  await page.goto("/admin/social?platform=tiktok&format=walkthrough&topic=platform-tour&v=0");
+  await expect(page.getByTestId("social-length")).toHaveValue("short");
+  const shortSecs = Number((await page.getByTestId("social-record").textContent())!.match(/\((\d+)s\)/)![1]);
+  await page.goto("/admin/social?platform=tiktok&format=walkthrough&topic=platform-tour&len=full&v=0");
+  const fullSecs = Number((await page.getByTestId("social-record").textContent())!.match(/\((\d+)s\)/)![1]);
+  expect(shortSecs).toBeLessThanOrEqual(22);
+  expect(fullSecs).toBeGreaterThan(shortSecs * 2);
+
   // Animated slides video: records a file in the browser.
   await page.goto("/admin/social?platform=instagram&type=free&format=video&v=0");
   await expect(page.getByTestId("social-canvas")).toHaveCount(1);
   const [video] = await Promise.all([page.waitForEvent("download", { timeout: 90_000 }), page.getByTestId("social-record").click()]);
-  expect(video.suggestedFilename()).toMatch(/^ala-instagram-video-free-lesson\.(mp4|webm)$/);
+  expect(video.suggestedFilename()).toMatch(/^ala-instagram-video-free-lesson-short\.(mp4|webm)$/);
   expect(readFileSync((await video.path())!).length).toBeGreaterThan(20_000);
 });

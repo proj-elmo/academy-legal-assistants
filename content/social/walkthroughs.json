@@ -1,5 +1,5 @@
 {
-  "$comment": "Platform walkthrough videos. scripts/capture-walkthroughs.mjs drives the real platform (dev server, demo learner 'Sam') through these steps and records each screen and click target into public/social/walkthroughs and content/social/walkthrough-captures.json. Each step: 'do' runs before the screen is captured; 'target' is what the cursor clicks at the end of the step (normally the next step's first action); 'zoom' is the area the camera frames (a selector, a rect in CSS pixels, or 'full'); 'scroll' slides the next screen in like a page scroll. Re-run the capture after changing steps or the interface: node scripts/capture-walkthroughs.mjs (dev server on :4321, or BASE=http://localhost:4450). 'tones': how the content type chosen in the generator changes a walkthrough post (an extra caption line, the call to action and its link).",
+  "$comment": "Platform walkthrough videos. scripts/capture-walkthroughs.mjs drives the real platform (dev server, demo learner 'Sam') through these steps and records each screen and click target into public/social/walkthroughs and content/social/walkthrough-captures.json. Each step: 'do' runs before the screen is captured; 'target' is what the cursor clicks at the end of the step (normally the next step's first action); 'zoom' is the area the camera frames (a selector, a rect in CSS pixels, or 'full'); 'scroll' slides the next screen in like a page scroll. Re-run the capture after changing steps or the interface: node scripts/capture-walkthroughs.mjs (dev server on :4321, or BASE=http://localhost:4450). 'tones': how the content type chosen in the generator changes a walkthrough post (an extra caption line, the call to action and its link). Steps marked \"short\": true make up the short, sped-up clip.",
   "tones": {
     "informative": {
       "line": "ALA certification is awarded on assessment: module assessments, certification simulations and a final examination of {{examQuestions}} questions.",
@@ -84,7 +84,8 @@
             "w": 1210,
             "h": 760
           },
-          "target": "main a:has-text(\"Continue studying\")"
+          "target": "main a:has-text(\"Continue studying\")",
+          "short": true
         },
         {
           "id": "lesson",
@@ -120,7 +121,8 @@
           ],
           "zoom": "[data-diagram]",
           "target": null,
-          "hold": 1.4
+          "hold": 1.4,
+          "short": true
         },
         {
           "id": "check",
@@ -161,7 +163,8 @@
           ],
           "zoom": "[data-check]",
           "target": "aside a[href=\"/simulations\"], nav a[href=\"/simulations\"]",
-          "hold": 1.8
+          "hold": 1.8,
+          "short": true
         },
         {
           "id": "simulations",
@@ -201,7 +204,8 @@
           ],
           "zoom": "full",
           "target": "[data-seg=\"g8\"]",
-          "hold": 1.4
+          "hold": 1.4,
+          "short": true
         },
         {
           "id": "sim-task",
@@ -276,7 +280,8 @@
             "h": 690
           },
           "target": "[data-g=\"3\"]",
-          "hold": 1.2
+          "hold": 1.2,
+          "short": true
         }
       ]
     },
@@ -311,7 +316,8 @@
             "w": 1100,
             "h": 690
           },
-          "target": ".simbrief-go button[type=submit]"
+          "target": ".simbrief-go button[type=submit]",
+          "short": true
         },
         {
           "id": "briefing",
@@ -343,7 +349,8 @@
             "h": 560
           },
           "target": "[data-section]:has-text(\"Documents\")",
-          "hold": 1.8
+          "hold": 1.8,
+          "short": true
         },
         {
           "id": "documents",
@@ -357,7 +364,8 @@
             }
           ],
           "zoom": "full",
-          "target": "[data-seg=\"g6\"]"
+          "target": "[data-seg=\"g6\"]",
+          "short": true
         },
         {
           "id": "task",
@@ -389,7 +397,8 @@
             "w": 470,
             "h": 750
           },
-          "target": "button:has-text(\"Next task\")"
+          "target": "button:has-text(\"Next task\")",
+          "short": true
         },
         {
           "id": "next-task",
@@ -440,7 +449,8 @@
           ],
           "zoom": "full",
           "target": "label:has-text(\"What should we call you\") input, input[name=name]",
-          "hold": 1.2
+          "hold": 1.2,
+          "short": true
         },
         {
           "id": "name",
@@ -468,7 +478,8 @@
             }
           ],
           "zoom": "full",
-          "target": "[data-scene=\"orientation\"] .fp-chip[data-room=\"support\"]"
+          "target": "[data-scene=\"orientation\"] .fp-chip[data-room=\"support\"]",
+          "short": true
         },
         {
           "id": "room",
@@ -521,7 +532,8 @@
             }
           ],
           "zoom": "full",
-          "target": "[data-scene=\"inbox\"] [data-open=\"e1\"]"
+          "target": "[data-scene=\"inbox\"] [data-open=\"e1\"]",
+          "short": true
         },
         {
           "id": "email",
@@ -535,7 +547,8 @@
             }
           ],
           "zoom": "#mail-e1",
-          "target": "#mail-e1 [data-choice=\"alert\"]"
+          "target": "#mail-e1 [data-choice=\"alert\"]",
+          "short": true
         },
         {
           "id": "email-feedback",

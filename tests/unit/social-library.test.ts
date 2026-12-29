@@ -53,4 +53,12 @@ describe("social copy library", () => {
       for (const s of w.steps) expect(s.caption, `${w.id}/${s.id}`).not.toMatch(/!|—|£\s?\d/);
     }
   });
+
+  it("marks three to six key steps in every walkthrough for the short clip", () => {
+    for (const w of walks.walkthroughs) {
+      const n = (w.steps as { short?: boolean }[]).filter((s) => s.short).length;
+      expect(n, w.id).toBeGreaterThanOrEqual(3);
+      expect(n, w.id).toBeLessThanOrEqual(6);
+    }
+  });
 });

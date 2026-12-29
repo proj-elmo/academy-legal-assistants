@@ -125,7 +125,16 @@ export interface Slide {
   theme: "green" | "ivory";
 }
 
+export type VideoLength = "short" | "full";
+export const VIDEO_LENGTHS: Record<VideoLength, string> = { short: "Short and fast (about 15 to 20 seconds)", full: "Full length" };
+/** Platforms whose video format is short-form by nature: Short is the default there. */
+const SHORT_FIRST: PlatformId[] = ["tiktok", "youtube", "instagram"];
+export const defaultLength = (pid: PlatformId): VideoLength => (SHORT_FIRST.includes(pid) ? "short" : "full");
+/** Short clips play the same animation faster, with only the key steps or slides. */
+const SHORT_SPEED = { walkthrough: 1.75, video: 1.5 };
+
 export interface SocialSpec {
+  length?: VideoLength; speed?: number;
   walk?: { vw: number; vh: number; title: string; steps: { id: string; img: string; caption: string; target: unknown; zoom: unknown; scroll?: boolean; hold?: number }[] };
   platform: PlatformId; platformLabel: string; format: FormatId; type: ContentType;
   w: number; h: number;
@@ -151,7 +160,7 @@ export const formatsFor = (p: PlatformId): FormatId[] => {
   return f.includes("video") ? [...f, "walkthrough"] : f;
 };
 
-interface WalkDef { id: string; title: string; link: string; cta: string; caption: string; short: string; hashtags: string[]; steps: { id: string; caption: string; scroll?: boolean; hold?: number }[] }
+interface WalkDef { id: string; title: string; link: string; cta: string; caption: string; short: string; hashtags: string[]; steps: { id: string; caption: string; scroll?: boolean; hold?: number; short?: boolean }[] }
 interface Capture { vw: number; vh: number; steps: { id: string; img: string; target: { x: number; y: number; w: number; h: number } | null; zoom: { x: number; y: number; w: number; h: number } | null }[] }
 const WALKS = (walkthroughs as unknown as { walkthroughs: WalkDef[] }).walkthroughs;
 const CAPTURES = captures as unknown as Record<string, Capture>;
@@ -261,7 +270,7 @@ function altFor(s: Slide): string {
 
 export class SocialInputError extends Error {}
 
-export async function generateSocial(input: { platform?: string; type?: string; format?: string; topic?: string; variant?: number }): Promise<SocialSpec> {
+export async function generateSocial(input: { platform?: string; type?: string; format?: string; topic?: string; variant?: number; length?: string }): Promise<SocialSpec> {
   const pid = (input.platform && input.platform in PLATFORMS ? input.platform : "linkedin") as PlatformId;
   const p = PLATFORMS[pid]!;
   const type = (input.type && input.type in CONTENT_TYPES ? input.type : "informative") as ContentType;
@@ -269,7 +278,8 @@ export async function generateSocial(input: { platform?: string; type?: string; 
   const format = (input.format && formats.includes(input.format as FormatId) ? input.format : formats[0]) as FormatId;
   const [w, h] = p.sizes[format === "walkthrough" ? "video" : format]!;
 
-  if (format === "walkthrough") return walkthroughSpec(pid, p, w, h, type, input.topic, input.variant ?? 0);
+  const length: VideoLength = input.length === "short" || input.length === "full" ? input.length : defaultLength(pid);
+  if (format === "walkthrough") return walkthroughSpec(pid, p, w, h, type, input.topic, input.variant ?? 0, length);
 
   const angles = await anglesFor(type);
   if (!angles.length) throw new SocialInputError(type === "blog" ? "There are no published Insights articles to promote yet." : "There is no copy for this content type yet.");
@@ -308,7 +318,7 @@ export async function generateSocial(input: { platform?: string; type?: string; 
     // A static post stands alone: the renderer adds the call to action and link to the same image.
     base = [fill(a.slides[pick.slide]!)];
   } else {
-    const max = format === "video" ? 6 : pid === "x" ? 3 : 9;
+    const max = format === "video" ? (length === "short" ? 3 : 6) : pid === "x" ? 3 : 9;
     base = a.slides.slice(0, max).map(fill);
     base.push({ kind: "cta", title: a.cta });
   }
@@ -321,12 +331,13 @@ export async function generateSocial(input: { platform?: string; type?: string; 
     platform: pid, platformLabel: p.label, format, type, w, h,
     topic: a.id, topicLabel: a.label ?? fill(a.slides[0]!).title ?? a.id, variant, variants: pool.length,
     slides, caption, title, altText: slides.map(altFor), link, linkLabel, cta: a.cta,
-    filename: `ala-${pid}-${format}-${a.id}`.replace(/[^a-z0-9-]+/gi, "-").toLowerCase(),
+    filename: `ala-${pid}-${format}-${a.id}${format === "video" && length === "short" ? "-short" : ""}`.replace(/[^a-z0-9-]+/gi, "-").toLowerCase(),
+    ...(format === "video" ? { length, speed: length === "short" ? SHORT_SPEED.video : 1 } : {}),
     notes,
   };
 }
 
-async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: number, type: ContentType, topic: string | undefined, v: number): Promise<SocialSpec> {
+async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: number, type: ContentType, topic: string | undefined, v: number, length: VideoLength): Promise<SocialSpec> {
   const list = walkthroughTopics();
   if (!list.length) throw new SocialInputError("No walkthrough has been captured yet. Run node scripts/capture-walkthroughs.mjs against the dev server.");
   const variant = topic && list.some((x) => x.id === topic) ? list.findIndex((x) => x.id === topic) : ((Math.trunc(v) % list.length) + list.length) % list.length;
@@ -346,7 +357,9 @@ async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: nu
   const link = url.toString();
   const linkLabel = `${url.host.replace(/^www\./, "")}${url.pathname === "/" ? "" : url.pathname}`;
   const { caption, title } = buildCaption(p, pid, angle, link, linkLabel, vars);
-  const steps = def.steps.map((s, i) => ({ ...cap.steps[i]!, caption: fillVars(s.caption, vars), scroll: s.scroll, hold: s.hold }));
+  const all = def.steps.map((s, i) => ({ ...cap.steps[i]!, caption: fillVars(s.caption, vars), scroll: s.scroll, hold: s.hold, short: s.short }));
+  // A short clip keeps only the key steps (marked "short" in walkthroughs.json); screens change by a cut, not a scroll.
+  const steps = (length === "short" ? all.filter((s) => s.short).map((s) => ({ ...s, scroll: false })) : all).map(({ short: _s, ...s }) => s);
   const slides: Slide[] = [
     { kind: "cover", eyebrow: "Platform walkthrough", title: def.title, body: "Recorded on the ALA platform with a demonstration account.", theme: "green" },
     { kind: "cta", title: cta, theme: "green" },
@@ -357,7 +370,8 @@ async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: nu
     slides, caption, title,
     altText: [`Screen recording of the ALA platform: ${def.title}. ${steps.map((s) => s.caption).join(". ")}.`],
     link, linkLabel, cta,
-    filename: `ala-${pid}-walkthrough-${def.id}`,
+    filename: `ala-${pid}-walkthrough-${def.id}${length === "short" ? "-short" : ""}`,
+    length, speed: length === "short" ? SHORT_SPEED.walkthrough : 1,
     notes: [p.notes.video, "The video is silent with captions on screen. Add music or a voiceover in the platform's own editor if you want it."].filter(Boolean) as string[],
     walk: { vw: cap.vw, vh: cap.vh, title: def.title, steps },
   };

@@ -1,7 +1,7 @@
 ---
 import Admin from "~/layouts/Admin.astro";
 import { pageAdmin } from "~/lib/web/http";
-import { CONTENT_TYPES, FORMATS, PLATFORMS, SocialInputError, formatsFor, generateSocial, topicsFor, walkthroughTopics, type ContentType, type PlatformId, type SocialSpec } from "~/lib/server/social";
+import { CONTENT_TYPES, FORMATS, PLATFORMS, SocialInputError, formatsFor, generateSocial, topicsFor, walkthroughTopics, VIDEO_LENGTHS, defaultLength, type VideoLength, type ContentType, type PlatformId, type SocialSpec } from "~/lib/server/social";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
@@ -13,15 +13,17 @@ const format = formats.includes(q.get("format") as never) ? q.get("format")! : f
 const topics = format === "walkthrough" ? walkthroughTopics() : await topicsFor(type);
 const topic = topics.some((t) => t.id === q.get("topic")) ? q.get("topic")! : "";
 const variant = Number(q.get("v") ?? 0) || 0;
+const isVideoFormat = format === "video" || format === "walkthrough";
+const length: VideoLength = q.get("len") === "short" || q.get("len") === "full" ? (q.get("len") as VideoLength) : defaultLength(platform);
 const generated = q.has("platform");
 
 let spec: SocialSpec | null = null;
 let error = "";
 if (generated) {
-  try { spec = await generateSocial({ platform, type, format, topic: topic || undefined, variant }); }
+  try { spec = await generateSocial({ platform, type, format, topic: topic || undefined, variant, length }); }
   catch (e) { if (e instanceof SocialInputError) error = e.message; else throw e; }
 }
-const link = (v: number) => `/admin/social?${new URLSearchParams({ platform, type, format, ...(topic ? { topic } : {}), v: String(v) })}`;
+const link = (v: number) => `/admin/social?${new URLSearchParams({ platform, type, format, ...(topic ? { topic } : {}), ...(isVideoFormat ? { len: length } : {}), v: String(v) })}`;
 const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 ---
 <Admin title="Social media assets">
@@ -40,6 +42,11 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
     <label>Topic
       <select name="topic" data-testid="social-topic"><option value="">Any (rotates)</option>{topics.map((t) => <option value={t.id} selected={t.id === topic}>{t.label}</option>)}</select>
     </label>
+    {isVideoFormat && (
+      <label>Length
+        <select name="len" data-testid="social-length">{Object.entries(VIDEO_LENGTHS).map(([id, l]) => <option value={id} selected={id === length}>{l}</option>)}</select>
+      </label>
+    )}
     <input type="hidden" name="v" value="0" />
     <div class="soc-actions">
       <button class="btn" type="submit" data-testid="social-generate">Generate</button>
@@ -106,7 +113,11 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
     document.querySelectorAll<HTMLSelectElement>("select[data-autosubmit]").forEach((s) => s.addEventListener("change", () => {
       const f = s.form!;
       (f.elements.namedItem("topic") as HTMLSelectElement).value = "";
-      if (s.name === "platform") (f.elements.namedItem("format") as HTMLSelectElement).value = "";
+      if (s.name === "platform") {
+        (f.elements.namedItem("format") as HTMLSelectElement).value = "";
+        const len = f.elements.namedItem("len") as HTMLSelectElement | null;
+        if (len) len.disabled = true; // the new platform's default length applies
+      }
       f.submit();
     }));
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
@@ -257,7 +268,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 </Admin>
 
 <style>
-  .soc-form { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .8rem 1rem; align-items: end; }
+  .soc-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: .8rem 1rem; align-items: end; }
   .soc-form label { display: grid; gap: .3rem; font-weight: 600; font-size: .9rem; }
   .soc-form .soc-actions, .soc-form .soc-hint { grid-column: 1 / -1; margin: 0; }
   .soc-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; margin-top: 1rem; }

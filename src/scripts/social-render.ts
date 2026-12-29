@@ -7,7 +7,7 @@ import { stripImageMetadata } from "./strip-metadata";
  */
 
 export interface Slide { kind: "cover" | "point" | "list" | "stat" | "price" | "cta"; eyebrow?: string; title?: string; body?: string; bullets?: string[]; stat?: string; screen?: string; theme: "green" | "ivory" }
-export interface Spec { w: number; h: number; format: string; slides: Slide[]; cta: string; linkLabel: string; filename: string }
+export interface Spec { w: number; h: number; format: string; slides: Slide[]; cta: string; linkLabel: string; filename: string; /** Playback speed for short clips (1 = normal). */ speed?: number }
 
 const C = {
   green: "#14261F", green2: "#1C3229", ivory: "#F7F3EA", gold: "#9A7A2E", goldL: "#B5933F", cream: "#D8C48E", mutedD: "#C9D2CD", inkSoft: "#3E4B45", line: "#E4DCC8",
@@ -363,11 +363,13 @@ export function drawSlide(ctx: Ctx, spec: Spec, i: number, anim: Anim | null = n
 /* ---------- video ---------- */
 
 export const sceneLength = (s: Slide) => (s.kind === "cta" ? 3.2 : s.kind === "list" ? 3.4 + (s.bullets?.length ?? 0) * 0.5 : s.screen ? 4.6 : s.body && s.body.length > 140 ? 5 : 3.6);
-export const videoLength = (spec: Spec) => spec.slides.reduce((t, s) => t + sceneLength(s), 0);
+const baseVideoLength = (spec: Spec) => spec.slides.reduce((t, s) => t + sceneLength(s), 0);
+export const videoLength = (spec: Spec) => baseVideoLength(spec) / (spec.speed ?? 1);
 const XFADE = 0.45;
 
 /** Draw the video frame at time t (seconds). Scenes cross-fade into each other. */
 export function drawVideoFrame(ctx: Ctx, spec: Spec, t: number, scratch: HTMLCanvasElement) {
+  t *= spec.speed ?? 1;
   let start = 0;
   for (let i = 0; i < spec.slides.length; i++) {
     const len = sceneLength(spec.slides[i]!);
@@ -523,12 +525,15 @@ function stepTimes(s: WalkStep) {
 }
 /** A time at which step k (or -1 for the opening card, steps.length for the closing card) is fully on screen. */
 export function walkTimeOf(spec: WalkSpec, k: number) {
+  return walkTimeAt(spec, k) / (spec.speed ?? 1);
+}
+function walkTimeAt(spec: WalkSpec, k: number) {
   if (k < 0) return INTRO * 0.6;
   let t = INTRO;
   for (let i = 0; i < Math.min(k, spec.walk.steps.length); i++) t += stepTimes(spec.walk.steps[i]!).dur;
   return k >= spec.walk.steps.length ? t + OUTRO * 0.7 : t + CAM_END + 0.35;
 }
-export const walkLength = (spec: WalkSpec) => INTRO + spec.walk.steps.reduce((t, s) => t + stepTimes(s).dur, 0) + OUTRO;
+const baseWalkLength = (spec: WalkSpec) => INTRO + spec.walk.steps.reduce((t, s) => t + stepTimes(s).dur, 0) + OUTRO;
 
 /** The whole captured screen: shown "contained" in the frame, like a device, when the camera is zoomed out. */
 const fullView = (walk: Walk): Box => ({ x: 0, y: 0, w: walk.vw, h: walk.vh });
@@ -594,15 +599,20 @@ function drawShot(ctx: Ctx, walk: Walk, src: string, cam: Box, x: number, y: num
   ctx.restore();
 }
 
+/** Length in seconds as recorded: a short clip plays the same timeline faster. */
+export const walkLength = (spec: WalkSpec) => baseWalkLength(spec) / (spec.speed ?? 1);
 /** One frame of the walkthrough: intro card, the captured journey with cursor and camera moves, then the call to action. */
 export function drawWalkFrame(ctx: Ctx, spec: WalkSpec, t: number, scratch: HTMLCanvasElement) {
+  drawWalkFrameAt(ctx, spec, t * (spec.speed ?? 1), scratch);
+}
+function drawWalkFrameAt(ctx: Ctx, spec: WalkSpec, t: number, scratch: HTMLCanvasElement) {
   const W = spec.w, H = spec.h, walk = spec.walk;
-  const total = walkLength(spec);
+  const total = baseWalkLength(spec);
   const steps = walk.steps;
   const outroAt = total - OUTRO;
   if (t < INTRO) {
     drawSlide(ctx, spec, 0, { t, dur: total });
-    if (t > INTRO - 0.45) { const sc = scratch.getContext("2d")!; drawWalkFrame(sc, spec, INTRO, scratch.ownerDocument.createElement("canvas")); ctx.save(); ctx.globalAlpha = (t - (INTRO - 0.45)) / 0.45; ctx.drawImage(scratch, 0, 0); ctx.restore(); }
+    if (t > INTRO - 0.45) { const sc = scratch.getContext("2d")!; drawWalkFrameAt(sc, spec, INTRO, scratch.ownerDocument.createElement("canvas")); ctx.save(); ctx.globalAlpha = (t - (INTRO - 0.45)) / 0.45; ctx.drawImage(scratch, 0, 0); ctx.restore(); }
     return;
   }
   if (t >= outroAt) {
