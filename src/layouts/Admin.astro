@@ -29,6 +29,7 @@ const groups: [string, [string, string][]][] = [
   ["Email marketing", [
     ["/admin/email-marketing", "Overview"], ["/admin/email-marketing/campaigns", "Campaigns"], ["/admin/email-marketing/subscribers", "Subscribers"], ["/admin/email-marketing/settings", "Settings"],
   ]],
+  ["Social media", [["/admin/social", "Asset generator"]]],
   ["Platform", [["/admin/content", "Content"], ["/admin/emails", "Emails"], ["/admin/settings", "Settings"]]],
   ["Governance", [["/admin/system", "System"], ["/admin/audit", "Audit log"]]],
   ...(isProduction() ? [] : [["Preview", [["/admin/preview", "Preview tools"], ["/dev/outbox", "Email outbox"]]] as [string, [string, string][]]]),

@@ -1,0 +1,856 @@
+{
+  "$comment": "Social media copy library. The generator in Admin → Social media fills these angles; prices, counts and thresholds are {{placeholders}} from settings and content. Awareness posts come from real lesson summaries (lessons below) and blog posts from published Insights articles. Follow BRAND_VOICE.md; run npm run lint:copy -- content/social.",
+  "awarenessLessons": [
+    "m04-l02",
+    "m04-l06",
+    "m05-l03",
+    "m06-l02",
+    "m07-l03",
+    "m08-l03",
+    "m09-l02",
+    "m11-l04",
+    "m13-l05",
+    "m18-l02",
+    "m19-l02"
+  ],
+  "angles": [
+    {
+      "id": "what-is-certification",
+      "type": "informative",
+      "link": "/qualification",
+      "cta": "Explore the certification",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "ALA certification",
+          "title": "What ALA certification involves",
+          "body": "A professional credential for legal assistants supporting law firms in England and Wales."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "The programme",
+          "title": "{{modules}} modules in {{stages}} stages",
+          "body": "Covering how a law firm is organised, conveyancing, litigation, private client work, data protection and remote working.",
+          "screen": "desktop-pathway"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Practice",
+          "title": "Simulated law firm assignments",
+          "body": "{{simulations}} simulations with realistic files, emails and decisions, scored with feedback on each choice.",
+          "screen": "desktop-simulation"
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Assessment",
+          "title": "How certification is awarded",
+          "bullets": [
+            "A graded assessment for every module, pass mark {{modulePass}}%",
+            "Certification simulations",
+            "A final examination of {{examQuestions}} questions, pass mark {{examPass}}%"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Verification",
+          "title": "A credential firms can check",
+          "body": "Every holder receives a credential ID. Anyone can confirm the holder's name, status and certification date on the verification page."
+        }
+      ],
+      "caption": "ALA certification is a professional credential for legal assistants supporting law firms in England and Wales. The programme covers {{modules}} modules in {{stages}} stages, with {{simulations}} simulated law firm assignments. Certification is awarded on assessment: module assessments, certification simulations and a final examination. Each holder receives a credential ID that firms can verify.",
+      "short": "ALA certification: {{modules}} modules, {{simulations}} simulated law firm assignments and a final examination. A credential firms can verify.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "LawFirm",
+        "LegalCareers",
+        "EnglandAndWales",
+        "ProfessionalDevelopment",
+        "LegalSecretary",
+        "LegalVA"
+      ]
+    },
+    {
+      "id": "how-assessed",
+      "type": "informative",
+      "link": "/assessment",
+      "cta": "Read about assessment",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Assessment",
+          "title": "How ALA candidates are assessed",
+          "body": "Certification is awarded on assessment, not on attendance."
+        },
+        {
+          "kind": "stat",
+          "eyebrow": "Module assessments",
+          "stat": "{{modulePass}}%",
+          "title": "Pass mark for each module assessment",
+          "body": "{{moduleQuestions}} questions at the end of each of the {{modules}} modules."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Certification simulations",
+          "title": "Apply the knowledge to realistic files",
+          "body": "Simulated assignments test the decisions a legal assistant makes on a live matter.",
+          "screen": "desktop-simulations"
+        },
+        {
+          "kind": "stat",
+          "eyebrow": "Final examination",
+          "stat": "{{examQuestions}}",
+          "title": "Questions in {{examMinutes}} minutes",
+          "body": "Drawn from across the programme. The pass mark is {{examPass}}%."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Retakes",
+          "title": "Results show what to revise",
+          "body": "If you do not pass first time, your results identify the topics to revise before you try again."
+        }
+      ],
+      "caption": "Every ALA Certified Legal Assistant has passed the same requirements: a graded assessment for each of the {{modules}} modules (pass mark {{modulePass}}%), certification simulations, and a final examination of {{examQuestions}} questions in {{examMinutes}} minutes (pass mark {{examPass}}%). That is why firms can rely on the credential.",
+      "short": "ALA certification is awarded on assessment: {{modules}} module assessments, certification simulations and a {{examQuestions}}-question final examination.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "Certification",
+        "LawFirm",
+        "LegalCareers",
+        "ProfessionalDevelopment"
+      ]
+    },
+    {
+      "id": "active-certification",
+      "type": "informative",
+      "link": "/membership",
+      "cta": "View membership options",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Active ALA Certified",
+          "title": "ALA Certified and Active ALA Certified",
+          "body": "Two statuses, and what each one tells a firm."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "ALA Certified",
+          "title": "Earned once, kept for good",
+          "body": "A candidate who passes every certification requirement becomes ALA Certified. The status does not lapse."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Active ALA Certified",
+          "title": "Current knowledge, confirmed each year",
+          "body": "Holders with membership who pass {{cpdUnits}} CPD units each certification year show the active badge and their renewal date."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "On the directory",
+          "title": "Active profiles appear first",
+          "body": "Directory results list Active ALA Certified members first, then ALA Certified, then registered members."
+        }
+      ],
+      "caption": "ALA Certified is earned once and does not lapse. Active ALA Certified shows that a holder is keeping their knowledge current: they hold membership and pass {{cpdUnits}} CPD units each certification year. Active profiles carry the active badge and appear first in the Academy directory.",
+      "short": "ALA Certified is earned once. Active ALA Certified means {{cpdUnits}} CPD units passed each certification year, and first place in the directory.",
+      "hashtags": [
+        "LegalAssistant",
+        "CPD",
+        "LegalSupport",
+        "LawFirm",
+        "ProfessionalDevelopment"
+      ]
+    },
+    {
+      "id": "benefits-cv",
+      "type": "benefits",
+      "link": "/qualification",
+      "cta": "Explore the certification",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "For your CV",
+          "title": "A credential employers can verify",
+          "body": "Add your ALA certification to your CV and LinkedIn profile."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Verification",
+          "title": "Your credential ID",
+          "body": "Prospective employers and clients enter it on the verification page to confirm your name, status and certification date."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Your badge",
+          "title": "A badge for your profile",
+          "body": "Certified holders receive a digital badge to use on LinkedIn, a website or an email signature."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Evidence of knowledge",
+          "title": "Assessed, not self-declared",
+          "body": "The credential shows you passed {{modules}} module assessments, certification simulations and a final examination."
+        }
+      ],
+      "caption": "A line on a CV is hard for a firm to check. ALA certification comes with a credential ID that anyone can verify on the Academy's verification page, a digital badge for your LinkedIn profile, and a record that you passed {{modules}} module assessments, certification simulations and a final examination.",
+      "short": "Add ALA certification to your CV. Firms can verify your credential ID on the Academy's verification page.",
+      "hashtags": [
+        "LegalAssistant",
+        "CV",
+        "LinkedIn",
+        "LegalCareers",
+        "LegalSupport",
+        "LegalSecretary",
+        "LawFirmJobs"
+      ]
+    },
+    {
+      "id": "benefits-study-alongside-work",
+      "type": "benefits",
+      "link": "/learning-experience",
+      "cta": "See how the course works",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Study online",
+          "title": "Study alongside your existing work",
+          "body": "Online and self-paced, on a laptop or a phone."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Your pathway",
+          "title": "Lessons in a set order",
+          "body": "The dashboard shows your next lesson, your progress towards certification and the time each lesson takes.",
+          "screen": "desktop-dashboard"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Revision",
+          "title": "Flashcards that adapt to you",
+          "body": "Cards you find difficult return sooner, and cards you know well are scheduled further apart.",
+          "screen": "desktop-flashcards"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Skills",
+          "title": "Progress against 16 competencies",
+          "body": "Your results across lessons, assessments and simulations show where you are strong and what to revise.",
+          "screen": "desktop-skills"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "On your phone",
+          "title": "Pick up where you left off",
+          "body": "Every lesson, flashcard deck and simulation works on a phone.",
+          "screen": "mobile-dashboard"
+        }
+      ],
+      "caption": "The ALA programme is online and self-paced, so you can study around your existing work. The dashboard shows your next lesson and your progress towards certification, flashcards bring back the cards you find difficult, and the skills page shows your progress against 16 competencies. It all works on a phone.",
+      "short": "Online, self-paced study towards ALA certification, on a laptop or a phone.",
+      "hashtags": [
+        "LegalAssistant",
+        "OnlineLearning",
+        "LegalSupport",
+        "StudyOnline",
+        "LegalCareers",
+        "LegalSecretary"
+      ]
+    },
+    {
+      "id": "benefits-practical",
+      "type": "benefits",
+      "link": "/simulations",
+      "cta": "See the simulations",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Simulations",
+          "title": "Practise on realistic law firm files",
+          "body": "{{simulations}} simulated assignments with fictional clients, documents and deadlines."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Conveyancing",
+          "title": "Completion day and a fake bank details email",
+          "body": "Check the completion statement, run the steps in order and handle a change-of-bank-details fraud attempt.",
+          "screen": "desktop-simulation"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Feedback",
+          "title": "Each decision is scored",
+          "body": "The feedback explains why a choice was right or wrong and how the principle applies in practice."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "On a phone",
+          "title": "The same workspace on mobile",
+          "body": "Simulations run in the browser on a laptop or a phone.",
+          "screen": "mobile-simulation"
+        }
+      ],
+      "caption": "The ALA programme includes {{simulations}} simulated law firm assignments. In one, you support a first-time buyer's completion: check the completion statement, run the completion steps in the right order and deal with an email asking to change the bank details. Each decision is scored, with feedback that explains the principle.",
+      "short": "{{simulations}} simulated law firm assignments, including a completion day with a fake bank details email.",
+      "hashtags": [
+        "LegalAssistant",
+        "Conveyancing",
+        "LegalSupport",
+        "LawFirm",
+        "Fraud",
+        "LegalCareers"
+      ]
+    },
+    {
+      "id": "credibility-developed-by",
+      "type": "credibility",
+      "link": "/about",
+      "cta": "About the Academy",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "About the Academy",
+          "title": "Who developed the programme",
+          "body": "The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "The content",
+          "title": "Written around the work legal assistants do",
+          "body": "File opening, conflict checks, correspondence, bundles, completion, deadlines, client money and data protection."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "The jurisdiction",
+          "title": "England and Wales practice and procedure",
+          "body": "Lessons refer to the SRA Code, the Civil Procedure Rules and Land Registry practice where they apply.",
+          "screen": "desktop-lesson"
+        }
+      ],
+      "caption": "The programme was developed by legal support professionals with decades of experience as legal assistants at international law firms, including Bird & Bird, Herbert Smith Freehills Kramer and K&L Gates. The lessons follow the work legal assistants do in firms in England and Wales.",
+      "short": "Developed by legal support professionals with decades of experience as legal assistants at international law firms.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "LawFirm",
+        "LegalCareers",
+        "EnglandAndWales"
+      ]
+    },
+    {
+      "id": "credibility-verification",
+      "type": "credibility",
+      "link": "/verify",
+      "cta": "Verify a certificate",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "For law firms",
+          "title": "Check a legal assistant's credential in seconds",
+          "body": "Every ALA Certified Legal Assistant has a credential ID."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "The verification page",
+          "title": "What a firm can confirm",
+          "bullets": [
+            "The holder's name",
+            "ALA Certified or Active ALA Certified status",
+            "The certification date",
+            "The renewal date for active holders"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "What it is",
+          "title": "A private professional credential",
+          "body": "ALA certification is not a regulated qualification and does not confer solicitor, paralegal or any other protected status."
+        }
+      ],
+      "caption": "Hiring a legal assistant or a legal VA? Every ALA Certified Legal Assistant has a credential ID. Enter it on the Academy's verification page to confirm the holder's name, status and certification date. ALA certification is a private professional credential, not a regulated qualification.",
+      "short": "Firms can confirm an ALA Certified Legal Assistant's status, name and certification date on the verification page.",
+      "hashtags": [
+        "LawFirm",
+        "LegalRecruitment",
+        "LegalAssistant",
+        "LegalVA",
+        "Hiring"
+      ]
+    },
+    {
+      "id": "comprehensive-curriculum",
+      "type": "comprehensive",
+      "link": "/curriculum",
+      "cta": "View the syllabus",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "The syllabus",
+          "title": "{{modules}} modules, {{lessons}} lessons",
+          "body": "About {{hours}} hours of study, in {{stages}} stages."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Foundations and professional standards",
+          "title": "How firms work and the rules they follow",
+          "bullets": [
+            "The legal profession in England and Wales",
+            "Working within a law firm",
+            "Legal terminology and concepts",
+            "Professional conduct and confidentiality",
+            "Client communication and service",
+            "Client onboarding and compliance"
+          ]
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Core practice skills",
+          "title": "The daily work of a legal assistant",
+          "bullets": [
+            "Legal document preparation",
+            "Matter and file management",
+            "Diary and deadline management",
+            "Legal billing and financial administration"
+          ]
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Practice areas",
+          "title": "Transactions and disputes",
+          "bullets": [
+            "Litigation and dispute resolution",
+            "Corporate and commercial law",
+            "Property and conveyancing",
+            "Employment law",
+            "Private client and family law"
+          ]
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Technology and remote practice",
+          "title": "How modern firms work",
+          "bullets": [
+            "Legal technology and software",
+            "Data protection and information security",
+            "Remote and virtual legal assistance"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Every module",
+          "title": "Lessons, activities and an assessment",
+          "body": "Each module ends with a graded assessment of {{moduleQuestions}} questions.",
+          "screen": "desktop-module"
+        }
+      ],
+      "caption": "The ALA syllabus runs to {{modules}} modules and {{lessons}} lessons, about {{hours}} hours of study in {{stages}} stages. It covers how firms work, professional conduct, client onboarding, document preparation, deadlines, billing, litigation, corporate work, conveyancing, employment, private client, data protection and remote working. Each module ends with a graded assessment.",
+      "short": "{{modules}} modules, {{lessons}} lessons, about {{hours}} hours of study. The full ALA syllabus is online.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "Syllabus",
+        "LawFirm",
+        "LegalCareers",
+        "LegalSecretary",
+        "Conveyancing",
+        "Litigation"
+      ]
+    },
+    {
+      "id": "comprehensive-platform",
+      "type": "comprehensive",
+      "link": "/learning-experience",
+      "cta": "See how the course works",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Inside the platform",
+          "title": "What you get when you enrol",
+          "body": "Lessons, simulations, revision tools and assessment in one place."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Lessons",
+          "title": "{{lessons}} interactive lessons",
+          "body": "Each with key terms, activities and a check of understanding.",
+          "screen": "mobile-lesson"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Simulations",
+          "title": "{{simulations}} simulated assignments",
+          "body": "Realistic files, emails and decisions, scored with feedback.",
+          "screen": "desktop-simulations"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Revision",
+          "title": "Flashcards and a daily challenge",
+          "body": "Spaced repetition brings back what you find difficult.",
+          "screen": "mobile-flashcards"
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Skills",
+          "title": "Progress against 16 competencies",
+          "body": "See where you are strong and what to revise before an assessment.",
+          "screen": "mobile-skills"
+        }
+      ],
+      "caption": "Enrolment gives you {{lessons}} interactive lessons, {{simulations}} simulated law firm assignments, flashcards with spaced repetition, a daily challenge and a skills page that tracks 16 competencies, followed by the assessments for ALA certification.",
+      "short": "{{lessons}} lessons, {{simulations}} simulations, flashcards and skills tracking, all towards ALA certification.",
+      "hashtags": [
+        "LegalAssistant",
+        "OnlineLearning",
+        "LegalSupport",
+        "EdTech",
+        "LegalCareers"
+      ]
+    },
+    {
+      "id": "fees-options",
+      "type": "fees",
+      "link": "/pricing",
+      "cta": "Compare the options",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Fees",
+          "title": "ALA certification from {{certification}}",
+          "body": "One fee for the full programme, assessments and certification."
+        },
+        {
+          "kind": "price",
+          "eyebrow": "ALA Certification",
+          "stat": "{{certification}}",
+          "title": "The full programme and certification",
+          "body": "Every module assessment, the certification simulations and the final examination, with retakes."
+        },
+        {
+          "kind": "price",
+          "eyebrow": "ALA Complete",
+          "stat": "{{complete}}",
+          "title": "Certification plus {{months}} months of membership",
+          "body": "Payable in {{instalments}} interest-free instalments."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Cancellation",
+          "title": "14 days to change your mind",
+          "body": "A full refund within 14 days if you have not started any paid content."
+        }
+      ],
+      "caption": "ALA Certification is {{certification}} for the full programme and every assessment, with retakes. ALA Complete is {{complete}}, adds {{months}} months of membership and can be paid in {{instalments}} interest-free instalments. If you change your mind within 14 days and have not started paid content, you receive a full refund.",
+      "short": "ALA Certification is {{certification}}. ALA Complete is {{complete}}, payable in {{instalments}} interest-free instalments.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "LegalCareers",
+        "ProfessionalDevelopment",
+        "LegalSecretary"
+      ]
+    },
+    {
+      "id": "fees-instalments",
+      "type": "fees",
+      "link": "/pricing",
+      "cta": "View the fees",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "ALA Complete",
+          "title": "{{instalments}} instalments of {{instalment}}",
+          "body": "Certification and {{months}} months of membership, interest-free."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Included",
+          "title": "What ALA Complete covers",
+          "bullets": [
+            "The full programme and every assessment",
+            "Your certificate, credential ID and badge",
+            "{{months}} months of membership from the day you certify",
+            "Academy CPD units and the active badge"
+          ]
+        },
+        {
+          "kind": "price",
+          "eyebrow": "Or pay upfront",
+          "stat": "{{complete}}",
+          "title": "ALA Complete in one payment",
+          "body": "ALA Certification on its own is {{certification}}."
+        }
+      ],
+      "caption": "ALA Complete can be paid in {{instalments}} interest-free instalments of {{instalment}}. It covers the full programme and every assessment, your certificate, credential ID and badge, and {{months}} months of membership with Academy CPD units from the day you certify.",
+      "short": "ALA Complete: {{instalments}} interest-free instalments of {{instalment}}, including {{months}} months of membership.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "LegalCareers",
+        "LegalSecretary"
+      ]
+    },
+    {
+      "id": "fees-membership",
+      "type": "fees",
+      "link": "/membership",
+      "cta": "View membership options",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Membership",
+          "title": "Keep your certification active",
+          "body": "{{monthly}} a month or {{annual}} a year, for certified holders."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Membership includes",
+          "title": "What members receive",
+          "bullets": [
+            "Active ALA Certified status and the active badge",
+            "Priority placement in the directory",
+            "Academy CPD units",
+            "Your renewal date on your verification page"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Each certification year",
+          "title": "{{cpdUnits}} CPD units",
+          "body": "Pass {{cpdUnits}} CPD units each certification year to keep Active ALA Certified status."
+        }
+      ],
+      "caption": "Membership is for ALA Certified holders who want to show current knowledge. At {{monthly}} a month or {{annual}} a year it gives you Active ALA Certified status, the active badge, priority placement in the directory and Academy CPD units. Pass {{cpdUnits}} units each certification year to stay active.",
+      "short": "Membership: {{monthly}} a month or {{annual}} a year. Active status, priority directory placement and CPD.",
+      "hashtags": [
+        "LegalAssistant",
+        "CPD",
+        "LegalSupport",
+        "Membership"
+      ]
+    },
+    {
+      "id": "work-directory",
+      "type": "work",
+      "link": "/directory",
+      "cta": "Browse the directory",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "The directory",
+          "title": "Where firms look for legal assistants",
+          "body": "Law firms search the Academy directory and contact members through the platform."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "Listing order",
+          "title": "Certified profiles appear first",
+          "bullets": [
+            "Active ALA Certified",
+            "ALA Certified",
+            "Registered"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Your profile",
+          "title": "Show what you do",
+          "body": "Experience, practice areas, software, languages, availability and hourly rate. These details are self-declared."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Privacy",
+          "title": "Your contact details stay private",
+          "body": "Firms send enquiries through the Academy. Members' email addresses and phone numbers are never published."
+        }
+      ],
+      "caption": "Law firms use the Academy directory to find legal assistants and contact them through the platform. Active ALA Certified profiles appear first, then ALA Certified, then registered members. Your profile shows your experience, practice areas, software and availability, and your email address and phone number are never published. The directory does not guarantee enquiries or work.",
+      "short": "Firms search the Academy directory for legal assistants. Certified profiles appear first, and contact details are never published.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalVA",
+        "LegalJobs",
+        "LawFirm",
+        "Freelance",
+        "VirtualAssistant",
+        "LegalSupport"
+      ]
+    },
+    {
+      "id": "work-legal-va",
+      "type": "work",
+      "link": "/qualification",
+      "cta": "Explore the certification",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "For legal VAs",
+          "title": "Show law firms you understand legal work",
+          "body": "A credential for virtual assistants who support firms in England and Wales."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "What firms ask about",
+          "title": "Covered in the programme",
+          "bullets": [
+            "Confidentiality and privilege",
+            "Conflict checks and client onboarding",
+            "Undertakings and when to escalate",
+            "Data protection and subject access requests",
+            "Remote working and handovers"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Evidence",
+          "title": "A credential ID in your proposal",
+          "body": "Prospective clients can confirm your status on the Academy's verification page."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Found by firms",
+          "title": "A listing in the Academy directory",
+          "body": "Firms contact members through the platform. The directory does not guarantee work."
+        }
+      ],
+      "caption": "If you support law firms as a virtual assistant, they will want to know you understand confidentiality, conflict checks, undertakings, data protection and supervision. ALA certification assesses that knowledge and gives you a credential ID that prospective clients can verify, plus a listing in the Academy directory.",
+      "short": "Legal VAs: ALA certification gives firms a verifiable credential and a listing in the Academy directory.",
+      "hashtags": [
+        "LegalVA",
+        "VirtualAssistant",
+        "LegalAssistant",
+        "Freelance",
+        "LawFirm",
+        "RemoteWork",
+        "LegalSupport"
+      ]
+    },
+    {
+      "id": "sales-enrol",
+      "type": "sales",
+      "link": "/pricing",
+      "cta": "Enrol online",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Enrolment open",
+          "title": "Become an ALA Certified Legal Assistant",
+          "body": "Online and self-paced, from {{certification}}."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "When you enrol",
+          "title": "Start straight away",
+          "bullets": [
+            "{{lessons}} lessons across {{modules}} modules",
+            "{{simulations}} simulated law firm assignments",
+            "Module assessments and the final examination, with retakes",
+            "Your certificate, credential ID and badge when you certify"
+          ]
+        },
+        {
+          "kind": "price",
+          "eyebrow": "ALA Complete",
+          "stat": "{{complete}}",
+          "title": "Or {{instalments}} interest-free instalments",
+          "body": "Includes {{months}} months of membership from the day you certify."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "No risk to start",
+          "title": "14-day cancellation",
+          "body": "A full refund within 14 days if you have not started any paid content."
+        }
+      ],
+      "caption": "Enrol today and start the ALA programme straight away: {{lessons}} lessons across {{modules}} modules, {{simulations}} simulated law firm assignments and the assessments for ALA certification. ALA Certification is {{certification}}. ALA Complete is {{complete}}, or {{instalments}} interest-free instalments, with {{months}} months of membership.",
+      "short": "Enrol in the ALA programme today from {{certification}}, or ALA Complete in {{instalments}} interest-free instalments.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "LegalCareers",
+        "LegalSecretary",
+        "LawFirm",
+        "NewYearNewSkills"
+      ]
+    },
+    {
+      "id": "sales-new-year",
+      "type": "sales",
+      "link": "/pricing",
+      "cta": "Enrol online",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "This year",
+          "title": "Make 2027 the year you certify",
+          "body": "Study towards ALA certification alongside your existing work."
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Plan it",
+          "title": "Study around your week",
+          "body": "Lessons show how long they take, so you can plan study into your week.",
+          "screen": "desktop-dashboard"
+        },
+        {
+          "kind": "price",
+          "eyebrow": "Fees",
+          "stat": "{{certification}}",
+          "title": "ALA Certification",
+          "body": "Or ALA Complete in {{instalments}} interest-free instalments of {{instalment}}."
+        }
+      ],
+      "caption": "If this is the year you want a credential to show firms what you know, you can study towards ALA certification alongside your existing work. Each lesson shows how long it takes, so you can plan it into your week. ALA Certification is {{certification}}, or ALA Complete in {{instalments}} interest-free instalments of {{instalment}}.",
+      "short": "Make 2027 the year you certify. ALA Certification from {{certification}}.",
+      "hashtags": [
+        "NewYear",
+        "LegalAssistant",
+        "LegalCareers",
+        "LegalSupport",
+        "Goals2027"
+      ]
+    },
+    {
+      "id": "free-lesson",
+      "type": "free",
+      "link": "/first-day",
+      "cta": "Try a free lesson",
+      "slides": [
+        {
+          "kind": "cover",
+          "eyebrow": "Free lesson",
+          "title": "{{lessonTitle}}",
+          "body": "A free interactive lesson. About {{lessonMinutes}} minutes, no payment needed."
+        },
+        {
+          "kind": "list",
+          "eyebrow": "In the lesson",
+          "title": "Work through a first day",
+          "bullets": [
+            "Orientation at a fictional firm",
+            "An inbox to triage",
+            "A document to correct",
+            "A short quiz with feedback"
+          ]
+        },
+        {
+          "kind": "point",
+          "eyebrow": "Then",
+          "title": "Preview the first lesson of every module",
+          "body": "A free account opens the first lesson of each of the {{modules}} modules.",
+          "screen": "desktop-pathway"
+        }
+      ],
+      "caption": "Try '{{lessonTitle}}', a free interactive lesson for new and aspiring legal assistants. In about {{lessonMinutes}} minutes you work through an inbox, correct a document and answer a short quiz with feedback. A free account then opens the first lesson of every module.",
+      "short": "Try '{{lessonTitle}}', a free {{lessonMinutes}}-minute interactive lesson for legal assistants.",
+      "hashtags": [
+        "LegalAssistant",
+        "FreeLesson",
+        "LegalCareers",
+        "LegalSupport",
+        "LawFirm",
+        "LegalSecretary"
+      ]
+    }
+  ]
+}

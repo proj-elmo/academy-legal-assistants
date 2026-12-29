@@ -10,6 +10,9 @@ Before writing or editing ANY public-facing copy (pages, components, emails, not
 When an email is agreed in conversation, save it as `content/email/<yyyy-mm-topic>.md` (format in `content/email/README.md`), commit and deploy. It then appears in Admin → Email marketing → Campaigns → Prepared drafts, where the admin creates the draft with one click, tests and sends it. Never create or send campaigns by writing to the production database.
 Automated flows (e.g. registered-but-not-enrolled) live in `content/email/flows/<flow>/NN-topic.md` (format in `content/email/flows/README.md`); steps agreed in conversation are saved there, committed and deployed, and the admin edits (wording and day), adds, previews, tests and switches them on or off in Admin → Email marketing → Flows; admin edits are stored in the database and override the files. Marketing consent only; never type prices (use the {{placeholders}}).
 
+## Social media assets
+Admin → Social media → Asset generator (`/admin/social`) builds posts for LinkedIn, Instagram, Facebook, X, TikTok, YouTube Shorts, Threads and Pinterest as static images, carousels (ZIP of PNGs, PDF for LinkedIn documents), stories and short silent platform videos (recorded in the browser). Copy lives in `content/social/library.json` (angles by content type, {{placeholders}} as for flows); awareness posts use real lesson summaries and blog posts use published Insights articles. Renderer: `src/scripts/social-render.ts`; generator: `src/lib/server/social.ts`; product screenshots: `public/social/screens` (fictional first name only). Same claims rules as all copy; nothing is posted automatically.
+
 ## Commands
 - `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)
 - `npm run build` — production build (output under `.cloudflare/`)
