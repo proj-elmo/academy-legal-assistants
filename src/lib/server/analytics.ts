@@ -1,4 +1,4 @@
-import { run } from "./db";
+import { run, first } from "./db";
 import { londonDay } from "./time";
 
 /**
@@ -18,6 +18,36 @@ export async function track(name: string, opts: { path?: string; userId?: string
   } catch {
     /* analytics must never break a request */
   }
+}
+
+/**
+ * Automated traffic that passes the header checks below (headless browsers, site crawlers and
+ * audit tools) loads pages far faster than a person can read them. A visitor who loads more than
+ * BURST_PAGES_PER_MINUTE pages within one clock minute has all of that day's page views relabelled
+ * as AUTOMATED_PAGEVIEW: they drop out of every report but are kept, not deleted.
+ */
+export const AUTOMATED_PAGEVIEW = "pageview_automated";
+export const BURST_PAGES_PER_MINUTE = 12;
+
+export async function reclassifyAutomatedPageviews(fromDay: string, toDay: string): Promise<number> {
+  try {
+    const r = await run(
+      `UPDATE analytics_events SET name = '${AUTOMATED_PAGEVIEW}'
+       WHERE name = 'pageview' AND day BETWEEN ? AND ? AND visitor IS NOT NULL
+         AND (visitor || '|' || day) IN (
+           SELECT visitor || '|' || day FROM analytics_events
+           WHERE name IN ('pageview', '${AUTOMATED_PAGEVIEW}') AND day BETWEEN ? AND ? AND visitor IS NOT NULL
+           GROUP BY visitor, day, ts / 60000 HAVING COUNT(*) > ?)`,
+      fromDay, toDay, fromDay, toDay, BURST_PAGES_PER_MINUTE,
+    );
+    return r.meta.changes ?? 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function automatedPageviewCount(fromDay: string, toDay: string): Promise<number> {
+  return (await first<{ n: number }>(`SELECT COUNT(*) AS n FROM analytics_events WHERE name = '${AUTOMATED_PAGEVIEW}' AND day BETWEEN ? AND ?`, fromDay, toDay))?.n ?? 0;
 }
 
 export const BOT_UA = /bot|crawl|spider|slurp|preview|headless|lighthouse|monitor|curl|wget|python|httpclient|node|undici|axios|go-http|okhttp|java\/|scrapy|libwww|httpx|aiohttp|postman|insomnia|facebookexternalhit|whatsapp|telegram|slack|discord|embedly|zgrab|masscan|nmap|nuclei|censys|expanse|scan|check|uptime|fetch|feed|validator/i;

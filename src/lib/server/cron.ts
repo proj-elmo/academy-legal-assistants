@@ -18,6 +18,7 @@ import { cpdJobs } from "./cpd";
 import { partnerJobs } from "./partner-jobs";
 import { insightsDaily, insightsHourly } from "./insights-jobs";
 import { newsletterJobs } from "./newsletter";
+import { reclassifyAutomatedPageviews } from "./analytics";
 
 type JobResult = { job: string; ok: boolean; detail?: unknown; ms: number };
 
@@ -48,6 +49,7 @@ export async function cleanup() {
     t - 30 * DAY_MS);
   const { anonymiseUser } = await import("./engagement");
   for (const u of stale) await anonymiseUser(u.id);
+  await reclassifyAutomatedPageviews(addDaysToDay(londonDay(), -3), londonDay());
   return [...res.map((r) => r.meta.changes ?? 0), stale.length];
 }
 

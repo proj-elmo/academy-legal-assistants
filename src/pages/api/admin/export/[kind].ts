@@ -54,7 +54,7 @@ async function build(kind: Kind, url: URL): Promise<{ header: string[]; rows: Ce
     case "analytics": {
       const r = parseRange(url, 30);
       const s = await dailySeries(r.from, r.to);
-      const ev = await all<{ day: string; name: string; n: number }>("SELECT day, name, COUNT(*) AS n FROM analytics_events WHERE name != 'pageview' AND day BETWEEN ? AND ? GROUP BY day, name", r.from, r.to);
+      const ev = await all<{ day: string; name: string; n: number }>("SELECT day, name, COUNT(*) AS n FROM analytics_events WHERE name NOT IN ('pageview', 'pageview_automated') AND day BETWEEN ? AND ? GROUP BY day, name", r.from, r.to);
       const names = [...new Set(ev.map((e) => e.name))].sort();
       const m = new Map(ev.map((e) => [`${e.day}|${e.name}`, e.n]));
       return {
