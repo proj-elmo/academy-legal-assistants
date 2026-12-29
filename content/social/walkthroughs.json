@@ -1,0 +1,506 @@
+{
+  "$comment": "Platform walkthrough videos. scripts/capture-walkthroughs.mjs drives the real platform (dev server, demo learner 'Sam') through these steps and records each screen and click target into public/social/walkthroughs and content/social/walkthrough-captures.json. Each step: 'do' runs before the screen is captured; 'target' is what the cursor clicks at the end of the step (normally the next step's first action); 'zoom' is the area the camera frames (a selector, a rect in CSS pixels, or 'full'); 'scroll' slides the next screen in like a page scroll. Re-run the capture after changing steps or the interface: node scripts/capture-walkthroughs.mjs (dev server on :4321, or BASE=http://localhost:4450).",
+  "walkthroughs": [
+    {
+      "id": "platform-tour",
+      "title": "A tour of the ALA platform",
+      "account": "learner",
+      "link": "/learning-experience",
+      "cta": "See how the course works",
+      "caption": "A short tour of the ALA platform: the dashboard, an interactive lesson with a knowledge check, a simulated law firm assignment, the skills page and flashcards. Everything you need to study towards ALA certification is in one place, on a laptop or a phone.",
+      "short": "A tour of the ALA platform: lessons, simulations, skills and flashcards.",
+      "hashtags": [
+        "LegalAssistant",
+        "LegalSupport",
+        "OnlineLearning",
+        "LawFirm",
+        "LegalCareers",
+        "LegalSecretary"
+      ],
+      "steps": [
+        {
+          "id": "dashboard",
+          "caption": "Your dashboard shows the next lesson and your progress towards certification",
+          "do": [
+            {
+              "goto": "/dashboard"
+            }
+          ],
+          "zoom": {
+            "x": 230,
+            "y": 90,
+            "w": 1210,
+            "h": 760
+          },
+          "target": "main a:has-text(\"Continue studying\")"
+        },
+        {
+          "id": "lesson",
+          "caption": "Lessons follow the work of a legal assistant in a firm in England and Wales",
+          "do": [
+            {
+              "goto": "/learn/m04/m04-l06"
+            }
+          ],
+          "zoom": "full",
+          "target": null,
+          "hold": 1.4
+        },
+        {
+          "id": "diagram",
+          "caption": "Interactive diagrams show how matters are handled",
+          "do": [
+            {
+              "scrollTo": "[data-diagram]"
+            }
+          ],
+          "scroll": true,
+          "zoom": "[data-diagram]",
+          "target": "[data-dg-node=\"n3\"]"
+        },
+        {
+          "id": "diagram-open",
+          "caption": "Select any part to read the detail",
+          "do": [
+            {
+              "click": "[data-dg-node=\"n3\"]"
+            }
+          ],
+          "zoom": "[data-diagram]",
+          "target": null,
+          "hold": 1.4
+        },
+        {
+          "id": "check",
+          "caption": "Knowledge checks test what you have just read",
+          "do": [
+            {
+              "scrollTo": "[data-check]"
+            }
+          ],
+          "scroll": true,
+          "zoom": "[data-check]",
+          "target": "[data-check] .cq-opt:has-text(\"pass the request\")"
+        },
+        {
+          "id": "check-pick",
+          "caption": "Choose an answer, then check it",
+          "do": [
+            {
+              "click": "[data-check] .cq-opt:has-text(\"pass the request\")"
+            }
+          ],
+          "zoom": "[data-check]",
+          "target": "[data-check] button[type=submit]"
+        },
+        {
+          "id": "check-feedback",
+          "caption": "Feedback explains the principle behind every answer",
+          "do": [
+            {
+              "click": "[data-check] button[type=submit]"
+            },
+            {
+              "wait": 700
+            },
+            {
+              "scrollTo": "[data-check]"
+            }
+          ],
+          "zoom": "[data-check]",
+          "target": "aside a[href=\"/simulations\"], nav a[href=\"/simulations\"]",
+          "hold": 1.8
+        },
+        {
+          "id": "simulations",
+          "caption": "Simulated assignments put you to work in a fictional law firm",
+          "do": [
+            {
+              "click": "aside a[href=\"/simulations\"], nav a[href=\"/simulations\"]"
+            }
+          ],
+          "zoom": "full",
+          "target": "a[href=\"/simulations/sim-conv-exchange-completion-day\"]"
+        },
+        {
+          "id": "sim-brief",
+          "caption": "Each one sets out your role and the tasks to complete",
+          "do": [
+            {
+              "click": "a[href=\"/simulations/sim-conv-exchange-completion-day\"]"
+            }
+          ],
+          "zoom": "full",
+          "target": ".simbrief-go button[type=submit]"
+        },
+        {
+          "id": "sim-workspace",
+          "caption": "Work from a realistic inbox, matter files and documents",
+          "do": [
+            {
+              "click": ".simbrief-go button[type=submit]"
+            },
+            {
+              "wait": 900
+            },
+            {
+              "closeBrief": true
+            }
+          ],
+          "zoom": "full",
+          "target": "[data-seg=\"g8\"]",
+          "hold": 1.4
+        },
+        {
+          "id": "sim-task",
+          "caption": "Check the completion statement and flag each line that is wrong",
+          "do": [
+            {
+              "click": "[data-seg=\"g8\"]"
+            }
+          ],
+          "zoom": {
+            "x": 970,
+            "y": 150,
+            "w": 470,
+            "h": 700
+          },
+          "target": null,
+          "hold": 1.6
+        },
+        {
+          "id": "skills",
+          "caption": "The skills page tracks your progress against 16 competencies",
+          "do": [
+            {
+              "goto": "/skills"
+            }
+          ],
+          "zoom": {
+            "x": 236,
+            "y": 60,
+            "w": 1204,
+            "h": 760
+          },
+          "target": "aside a[href=\"/flashcards\"], nav a[href=\"/flashcards\"]"
+        },
+        {
+          "id": "flashcards",
+          "caption": "Flashcards bring back the cards you find difficult",
+          "do": [
+            {
+              "click": "aside a[href=\"/flashcards\"], nav a[href=\"/flashcards\"]"
+            },
+            {
+              "click": "[data-start]"
+            },
+            {
+              "wait": 500
+            }
+          ],
+          "zoom": {
+            "x": 236,
+            "y": 90,
+            "w": 960,
+            "h": 690
+          },
+          "target": "[data-flip]"
+        },
+        {
+          "id": "flashcards-answer",
+          "caption": "Grade your recall and the schedule adapts",
+          "do": [
+            {
+              "click": "[data-flip]"
+            },
+            {
+              "wait": 500
+            }
+          ],
+          "zoom": {
+            "x": 236,
+            "y": 90,
+            "w": 960,
+            "h": 690
+          },
+          "target": "[data-g=\"3\"]",
+          "hold": 1.2
+        }
+      ]
+    },
+    {
+      "id": "simulation",
+      "title": "Inside a simulated law firm assignment",
+      "account": "learner",
+      "link": "/simulations",
+      "cta": "See the simulations",
+      "caption": "Inside one of the ALA programme's simulated assignments: support a first-time buyer's completion at a fictional conveyancing firm, check the completion statement against the file, and deal with an email asking to change the bank details. Each task is marked against a published rubric, and the debrief explains what an experienced assistant would do.",
+      "short": "Completion day at a fictional firm, and an email asking to change the bank details. Inside an ALA simulation.",
+      "hashtags": [
+        "LegalAssistant",
+        "Conveyancing",
+        "LegalSupport",
+        "Fraud",
+        "LawFirm",
+        "LegalCareers"
+      ],
+      "steps": [
+        {
+          "id": "brief",
+          "caption": "Completion day at a fictional conveyancing firm",
+          "do": [
+            {
+              "goto": "/simulations/sim-conv-exchange-completion-day"
+            }
+          ],
+          "zoom": {
+            "x": 236,
+            "y": 140,
+            "w": 1100,
+            "h": 690
+          },
+          "target": ".simbrief-go button[type=submit]"
+        },
+        {
+          "id": "briefing",
+          "caption": "The briefing gives the names, dates and instructions for your attempt",
+          "do": [
+            {
+              "click": ".simbrief-go button[type=submit]"
+            },
+            {
+              "wait": 900
+            }
+          ],
+          "zoom": "full",
+          "target": "[data-brief] button:has-text(\"Back to work\")",
+          "hold": 1.4
+        },
+        {
+          "id": "inbox",
+          "caption": "An urgent email asks you to send the money to new bank details",
+          "do": [
+            {
+              "click": "[data-brief] button:has-text(\"Back to work\")"
+            }
+          ],
+          "zoom": {
+            "x": 388,
+            "y": 54,
+            "w": 580,
+            "h": 560
+          },
+          "target": "[data-section]:has-text(\"Documents\")",
+          "hold": 1.8
+        },
+        {
+          "id": "documents",
+          "caption": "Check it against the documents on the matter file",
+          "do": [
+            {
+              "click": "[data-section]:has-text(\"Documents\")"
+            },
+            {
+              "wait": 400
+            }
+          ],
+          "zoom": "full",
+          "target": "[data-seg=\"g6\"]"
+        },
+        {
+          "id": "task",
+          "caption": "Flag each line of the completion statement that contains an error",
+          "do": [
+            {
+              "click": "[data-seg=\"g6\"]"
+            }
+          ],
+          "zoom": {
+            "x": 970,
+            "y": 150,
+            "w": 470,
+            "h": 700
+          },
+          "target": "[data-seg=\"g10\"]"
+        },
+        {
+          "id": "task-2",
+          "caption": "Each decision on the file counts towards your score",
+          "do": [
+            {
+              "click": "[data-seg=\"g10\"]"
+            }
+          ],
+          "zoom": {
+            "x": 970,
+            "y": 150,
+            "w": 470,
+            "h": 750
+          },
+          "target": "button:has-text(\"Next task\")"
+        },
+        {
+          "id": "next-task",
+          "caption": "Four tasks, each marked against a published rubric",
+          "do": [
+            {
+              "click": "button:has-text(\"Next task\")"
+            },
+            {
+              "wait": 400
+            }
+          ],
+          "zoom": {
+            "x": 970,
+            "y": 54,
+            "w": 470,
+            "h": 846
+          },
+          "target": null,
+          "hold": 1.8
+        }
+      ]
+    },
+    {
+      "id": "free-lesson",
+      "title": "Try the free lesson",
+      "account": "anonymous",
+      "link": "/first-day",
+      "cta": "Try a free lesson",
+      "caption": "Your First Day at a Law Firm is a free interactive lesson. Find your way around a fictional firm, triage a morning inbox and correct a client letter, with feedback on every answer. No payment needed.",
+      "short": "Your First Day at a Law Firm: a free interactive lesson for legal assistants.",
+      "hashtags": [
+        "LegalAssistant",
+        "FreeLesson",
+        "LegalCareers",
+        "LegalSupport",
+        "LawFirm",
+        "LegalSecretary"
+      ],
+      "steps": [
+        {
+          "id": "intro",
+          "caption": "A free interactive lesson for legal assistants",
+          "do": [
+            {
+              "goto": "/first-day"
+            }
+          ],
+          "zoom": "full",
+          "target": "label:has-text(\"What should we call you\") input, input[name=name]",
+          "hold": 1.2
+        },
+        {
+          "id": "name",
+          "caption": "No payment needed to start",
+          "do": [
+            {
+              "fill": [
+                "label:has-text(\"What should we call you\") input, input[name=name]",
+                "Sam"
+              ]
+            }
+          ],
+          "zoom": "target",
+          "target": "button:has-text(\"Begin the lesson\")"
+        },
+        {
+          "id": "orientation",
+          "caption": "Find your way around a fictional law firm",
+          "do": [
+            {
+              "click": "button:has-text(\"Begin the lesson\")"
+            },
+            {
+              "wait": 700
+            }
+          ],
+          "zoom": "full",
+          "target": "[data-scene=\"orientation\"] .fp-chip[data-room=\"support\"]"
+        },
+        {
+          "id": "room",
+          "caption": "Each room explains who does what",
+          "do": [
+            {
+              "click": "[data-scene=\"orientation\"] .fp-chip[data-room=\"support\"]"
+            },
+            {
+              "wait": 400
+            }
+          ],
+          "zoom": "[data-scene=\"orientation\"] [data-room-card=\"support\"]",
+          "target": "[data-scene=\"orientation\"] [data-item=\"o1\"] [data-choice]:has-text(\"Accounts\")"
+        },
+        {
+          "id": "question",
+          "caption": "Answer as you go, with feedback on each choice",
+          "do": [
+            {
+              "scrollTo": "[data-scene=\"orientation\"] [data-item=\"o1\"]"
+            },
+            {
+              "click": "[data-scene=\"orientation\"] [data-item=\"o1\"] [data-choice]:has-text(\"Accounts\")"
+            },
+            {
+              "wait": 400
+            }
+          ],
+          "scroll": true,
+          "zoom": "[data-scene=\"orientation\"] [data-item=\"o1\"]",
+          "target": null,
+          "hold": 1.6
+        },
+        {
+          "id": "inbox",
+          "caption": "Triage a Monday morning inbox",
+          "do": [
+            {
+              "click": "[data-scene=\"orientation\"] [data-item=\"o2\"] [data-choice]:has-text(\"Risk & compliance\")"
+            },
+            {
+              "click": "[data-scene=\"orientation\"] [data-item=\"o3\"] [data-choice]:has-text(\"IT & records\")"
+            },
+            {
+              "click": "[data-scene=\"orientation\"] [data-next]"
+            },
+            {
+              "wait": 700
+            }
+          ],
+          "zoom": "full",
+          "target": "[data-scene=\"inbox\"] [data-open=\"e1\"]"
+        },
+        {
+          "id": "email",
+          "caption": "Decide what each email needs",
+          "do": [
+            {
+              "click": "[data-scene=\"inbox\"] [data-open=\"e1\"]"
+            },
+            {
+              "wait": 400
+            }
+          ],
+          "zoom": "#mail-e1",
+          "target": "#mail-e1 [data-choice=\"alert\"]"
+        },
+        {
+          "id": "email-feedback",
+          "caption": "and see why it matters",
+          "do": [
+            {
+              "click": "#mail-e1 [data-choice=\"alert\"]"
+            },
+            {
+              "wait": 500
+            }
+          ],
+          "zoom": "#mail-e1",
+          "target": null,
+          "hold": 1.8
+        }
+      ]
+    }
+  ]
+}

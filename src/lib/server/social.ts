@@ -1,4 +1,6 @@
 import library from "../../../content/social/library.json";
+import walkthroughs from "../../../content/social/walkthroughs.json";
+import captures from "../../../content/social/walkthrough-captures.json";
 import { MODULES, getLesson } from "~/lib/content";
 import { all, first } from "~/lib/server/db";
 import { appUrl } from "~/lib/server/env";
@@ -11,7 +13,7 @@ import { fillVars, flowVars } from "~/lib/server/flows";
  * This module produces a spec; the admin page renders it to canvas and exports PNG, PDF, ZIP or video.
  */
 
-export type FormatId = "static" | "carousel" | "video" | "story";
+export type FormatId = "static" | "carousel" | "video" | "story" | "walkthrough";
 export type ContentType = "informative" | "awareness" | "benefits" | "credibility" | "comprehensive" | "fees" | "work" | "sales" | "free" | "blog";
 export type SlideKind = "cover" | "point" | "list" | "stat" | "price" | "cta";
 
@@ -81,7 +83,7 @@ export const PLATFORMS: Record<string, PlatformDef> = {
 };
 export type PlatformId = keyof typeof PLATFORMS;
 
-export const FORMATS: Record<FormatId, string> = { static: "Static image", carousel: "Carousel", video: "Platform video", story: "Story (9:16)" };
+export const FORMATS: Record<FormatId, string> = { walkthrough: "Platform walkthrough video", static: "Static image", carousel: "Carousel", video: "Animated slides video", story: "Story (9:16)" };
 
 export const CONTENT_TYPES: Record<ContentType, { label: string; hint: string }> = {
   informative: { label: "Informative", hint: "What certification involves and how it works" },
@@ -124,6 +126,7 @@ export interface Slide {
 }
 
 export interface SocialSpec {
+  walk?: { vw: number; vh: number; title: string; steps: { id: string; img: string; caption: string; target: unknown; zoom: unknown; scroll?: boolean; hold?: number }[] };
   platform: PlatformId; platformLabel: string; format: FormatId; type: ContentType;
   w: number; h: number;
   topic: string; topicLabel: string; variant: number; variants: number;
@@ -143,7 +146,20 @@ interface Angle {
 
 const LIB = library as unknown as { awarenessLessons: string[]; angles: Angle[] };
 
-export const formatsFor = (p: PlatformId) => Object.keys(PLATFORMS[p]!.sizes) as FormatId[];
+export const formatsFor = (p: PlatformId): FormatId[] => {
+  const f = Object.keys(PLATFORMS[p]!.sizes) as FormatId[];
+  return f.includes("video") ? ["walkthrough", ...f] : f;
+};
+
+interface WalkDef { id: string; title: string; link: string; cta: string; caption: string; short: string; hashtags: string[]; steps: { id: string; caption: string; scroll?: boolean; hold?: number }[] }
+interface Capture { vw: number; vh: number; steps: { id: string; img: string; target: { x: number; y: number; w: number; h: number } | null; zoom: { x: number; y: number; w: number; h: number } | null }[] }
+const WALKS = (walkthroughs as unknown as { walkthroughs: WalkDef[] }).walkthroughs;
+const CAPTURES = captures as unknown as Record<string, Capture>;
+
+/** Walkthroughs whose capture matches their current steps (re-run scripts/capture-walkthroughs.mjs after editing steps). */
+export function walkthroughTopics() {
+  return WALKS.filter((w) => CAPTURES[w.id]?.steps.map((s) => s.id).join() === w.steps.map((s) => s.id).join()).map((w) => ({ id: w.id, label: w.title }));
+}
 
 /** Angles from real lesson summaries: a practice note per lesson. */
 async function awarenessAngles(): Promise<Angle[]> {
@@ -249,7 +265,9 @@ export async function generateSocial(input: { platform?: string; type?: string; 
   const type = (input.type && input.type in CONTENT_TYPES ? input.type : "informative") as ContentType;
   const formats = formatsFor(pid);
   const format = (input.format && formats.includes(input.format as FormatId) ? input.format : formats[0]) as FormatId;
-  const [w, h] = p.sizes[format]!;
+  const [w, h] = p.sizes[format === "walkthrough" ? "video" : format]!;
+
+  if (format === "walkthrough") return walkthroughSpec(pid, p, w, h, type, input.topic, input.variant ?? 0);
 
   const angles = await anglesFor(type);
   if (!angles.length) throw new SocialInputError(type === "blog" ? "There are no published Insights articles to promote yet." : "There is no copy for this content type yet.");
@@ -303,6 +321,36 @@ export async function generateSocial(input: { platform?: string; type?: string; 
     slides, caption, title, altText: slides.map(altFor), link, linkLabel, cta: a.cta,
     filename: `ala-${pid}-${format}-${a.id}`.replace(/[^a-z0-9-]+/gi, "-").toLowerCase(),
     notes,
+  };
+}
+
+async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: number, type: ContentType, topic: string | undefined, v: number): Promise<SocialSpec> {
+  const list = walkthroughTopics();
+  if (!list.length) throw new SocialInputError("No walkthrough has been captured yet. Run node scripts/capture-walkthroughs.mjs against the dev server.");
+  const variant = topic && list.some((x) => x.id === topic) ? list.findIndex((x) => x.id === topic) : ((Math.trunc(v) % list.length) + list.length) % list.length;
+  const def = WALKS.find((x) => x.id === list[variant]!.id)!;
+  const cap = CAPTURES[def.id]!;
+  const vars = await flowVars();
+  const angle: Angle = { id: `walkthrough-${def.id}`, type, link: def.link, cta: def.cta, caption: def.caption, short: def.short, hashtags: def.hashtags, slides: [{ kind: "cover", title: def.title }] };
+  const url = new URL(appUrl(def.link));
+  url.searchParams.set("utm_source", pid); url.searchParams.set("utm_medium", "social"); url.searchParams.set("utm_campaign", angle.id);
+  const link = url.toString();
+  const linkLabel = `${url.host.replace(/^www\./, "")}${url.pathname === "/" ? "" : url.pathname}`;
+  const { caption, title } = buildCaption(p, pid, angle, link, linkLabel, vars);
+  const steps = def.steps.map((s, i) => ({ ...cap.steps[i]!, caption: fillVars(s.caption, vars), scroll: s.scroll, hold: s.hold }));
+  const slides: Slide[] = [
+    { kind: "cover", eyebrow: "Platform walkthrough", title: def.title, body: "Recorded on the ALA platform with a demonstration account.", theme: "green" },
+    { kind: "cta", title: def.cta, body: linkLabel, theme: "green" },
+  ];
+  return {
+    platform: pid, platformLabel: p.label, format: "walkthrough", type, w, h,
+    topic: def.id, topicLabel: def.title, variant, variants: list.length,
+    slides, caption, title,
+    altText: [`Screen recording of the ALA platform: ${def.title}. ${steps.map((s) => s.caption).join(". ")}.`],
+    link, linkLabel, cta: def.cta,
+    filename: `ala-${pid}-walkthrough-${def.id}`,
+    notes: [p.notes.video, "The video is silent with captions on screen. Add music or a voiceover in the platform's own editor if you want it."].filter(Boolean) as string[],
+    walk: { vw: cap.vw, vh: cap.vh, title: def.title, steps },
   };
 }
 

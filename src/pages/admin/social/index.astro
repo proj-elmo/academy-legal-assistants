@@ -1,7 +1,7 @@
 ---
 import Admin from "~/layouts/Admin.astro";
 import { pageAdmin } from "~/lib/web/http";
-import { CONTENT_TYPES, FORMATS, PLATFORMS, SocialInputError, formatsFor, generateSocial, topicsFor, type ContentType, type PlatformId, type SocialSpec } from "~/lib/server/social";
+import { CONTENT_TYPES, FORMATS, PLATFORMS, SocialInputError, formatsFor, generateSocial, topicsFor, walkthroughTopics, type ContentType, type PlatformId, type SocialSpec } from "~/lib/server/social";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
@@ -10,7 +10,7 @@ const platform = (q.get("platform") && q.get("platform")! in PLATFORMS ? q.get("
 const type = (q.get("type") && q.get("type")! in CONTENT_TYPES ? q.get("type") : "informative") as ContentType;
 const formats = formatsFor(platform);
 const format = formats.includes(q.get("format") as never) ? q.get("format")! : formats[0]!;
-const topics = await topicsFor(type);
+const topics = format === "walkthrough" ? walkthroughTopics() : await topicsFor(type);
 const topic = topics.some((t) => t.id === q.get("topic")) ? q.get("topic")! : "";
 const variant = Number(q.get("v") ?? 0) || 0;
 const generated = q.has("platform");
@@ -32,10 +32,10 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       <select name="platform" data-autosubmit>{Object.entries(PLATFORMS).map(([id, p]) => <option value={id} selected={id === platform}>{p.label}</option>)}</select>
     </label>
     <label>Content type
-      <select name="type" data-autosubmit data-testid="social-type">{Object.entries(CONTENT_TYPES).map(([id, t]) => <option value={id} selected={id === type}>{t.label}</option>)}</select>
+      <select name="type" data-autosubmit data-testid="social-type" disabled={format === "walkthrough"}>{Object.entries(CONTENT_TYPES).map(([id, t]) => <option value={id} selected={id === type}>{t.label}</option>)}</select>
     </label>
     <label>Format
-      <select name="format" data-testid="social-format">{formats.map((f) => <option value={f} selected={f === format}>{FORMATS[f]}</option>)}</select>
+      <select name="format" data-autosubmit data-testid="social-format">{formats.map((f) => <option value={f} selected={f === format}>{FORMATS[f]}</option>)}</select>
     </label>
     <label>Topic
       <select name="topic" data-testid="social-topic"><option value="">Any (rotates)</option>{topics.map((t) => <option value={t.id} selected={t.id === topic}>{t.label}</option>)}</select>
@@ -45,7 +45,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       <button class="btn" type="submit" data-testid="social-generate">Generate</button>
       {spec && spec.variants > 1 && <a class="btn btn-ghost" href={link(variant + 1)} data-testid="social-another">Generate another</a>}
     </div>
-    <p class="small muted soc-hint">{CONTENT_TYPES[type].hint}.</p>
+    <p class="small muted soc-hint">{format === "walkthrough" ? "A recorded journey through the real platform: a cursor clicks through each feature while the camera zooms in, with captions on screen. Choose the journey under Topic." : `${CONTENT_TYPES[type].hint}.`}</p>
   </form>
 
   {error && <p class="ad-flash bad" data-testid="social-error">{error}</p>}
@@ -101,12 +101,13 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 
   <script type="application/json" id="social-spec" set:html={specJson}></script>
   <script>
-    import { canvasBlob, download, drawSlide, drawVideoFrame, loadAssets, pdf, recordVideo, videoLength, videoMime, zip, type Spec } from "~/scripts/social-render";
+    import { canvasBlob, download, drawSlide, drawVideoFrame, drawWalkFrame, loadAssets, loadWalkAssets, pdf, recordVideo, videoLength, videoMime, walkLength, zip, type Spec, type WalkSpec } from "~/scripts/social-render";
 
     document.querySelectorAll<HTMLSelectElement>("select[data-autosubmit]").forEach((s) => s.addEventListener("change", () => {
       const f = s.form!;
       (f.elements.namedItem("topic") as HTMLSelectElement).value = "";
       if (s.name === "platform") (f.elements.namedItem("format") as HTMLSelectElement).value = "";
+      const ty = f.elements.namedItem("type") as HTMLSelectElement; ty.disabled = false;
       f.submit();
     }));
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
@@ -124,12 +125,16 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       const preview = document.getElementById("soc-preview")!;
       const exportsEl = document.getElementById("soc-exports")!;
       const status = document.getElementById("soc-status")!;
-      await loadAssets(spec);
+      const isWalk = spec.format === "walkthrough";
+      const wspec = spec as WalkSpec;
+      await (isWalk ? loadWalkAssets(wspec) : loadAssets(spec));
+      const length = isWalk ? walkLength(wspec) : videoLength(spec);
+      const frame = (c: CanvasRenderingContext2D, t: number, sc: HTMLCanvasElement) => (isWalk ? drawWalkFrame(c, wspec, t, sc) : drawVideoFrame(c, spec, t, sc));
       const mk = () => { const c = document.createElement("canvas"); c.width = spec.w; c.height = spec.h; return c; };
-      const isVideo = spec.format === "video";
+      const isVideo = spec.format === "video" || isWalk;
       const canvases: HTMLCanvasElement[] = [];
       const redraw = () => {
-        if (isVideo) drawVideoFrame(canvases[0]!.getContext("2d")!, spec, Math.min(1.6, videoLength(spec)), scratch);
+        if (isVideo) frame(canvases[0]!.getContext("2d")!, isWalk ? 2.4 + 2.2 : Math.min(1.6, length), scratch);
         else canvases.forEach((c, i) => drawSlide(c.getContext("2d")!, spec, i));
       };
       const scratch = mk();
@@ -159,17 +164,17 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
         button("Play preview", "social-play", async (b) => {
           if (playing) return;
           playing = true; b.textContent = "Playing…";
-          const total = videoLength(spec), t0 = performance.now(), ctx = canvases[0]!.getContext("2d")!;
+          const total = length, t0 = performance.now(), ctx = canvases[0]!.getContext("2d")!;
           await new Promise<void>((res) => {
-            const tick = () => { const t = (performance.now() - t0) / 1000; drawVideoFrame(ctx, spec, Math.min(t, total), scratch); if (t < total) requestAnimationFrame(tick); else res(); };
+            const tick = () => { const t = (performance.now() - t0) / 1000; frame(ctx, Math.min(t, total), scratch); if (t < total) requestAnimationFrame(tick); else res(); };
             requestAnimationFrame(tick);
           });
           playing = false; redraw();
         }, true);
         const kind = videoMime();
-        button(kind ? `Record and download ${kind.ext.toUpperCase()} (${Math.round(videoLength(spec))}s)` : "Video recording needs Chrome or Edge", "social-record", async (b) => {
+        button(kind ? `Record and download ${kind.ext.toUpperCase()} (${Math.round(length)}s)` : "Video recording needs Chrome or Edge", "social-record", async (b) => {
           const c = mk();
-          const { blob, ext } = await recordVideo(spec, c, (p) => { b.textContent = `Recording… ${Math.round(p * 100)}%`; });
+          const { blob, ext } = await recordVideo(spec, c, (p) => { b.textContent = `Recording… ${Math.round(p * 100)}%`; }, frame, length);
           download(blob, `${spec.filename}.${ext}`);
         });
         button("Download cover PNG", "social-cover", async () => {
@@ -193,6 +198,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 
       // Text editor: one group of fields per slide; edits redraw immediately.
       const editor = document.getElementById("soc-editor")!;
+      if (isWalk) { const n = document.createElement("p"); n.className = "small muted"; n.textContent = "Slide 1 is the opening card and slide 2 the closing call to action. Step captions come from content/social/walkthroughs.json."; editor.append(n); }
       spec.slides.forEach((s, i) => {
         const box = document.createElement("details");
         box.className = "soc-edit"; if (i === 0) box.open = true;

@@ -211,13 +211,13 @@ export function drawSlide(ctx: Ctx, spec: Spec, i: number, anim: Anim | null = n
   const dark = s.theme === "green";
   const single = spec.slides.length === 1;
   const landscape = W / H > 1.25;
-  const n = spec.format === "video" ? 1 : spec.slides.length;
+  const isVid = spec.format === "video" || spec.format === "walkthrough";
+  const n = isVid ? 1 : spec.slides.length;
   ctx.save();
   ctx.clearRect(0, 0, W, H);
   background(ctx, W, H, s, u);
   brandBar(ctx, s, u, pad);
-  if (spec.format !== "video") footer(ctx, spec, s, i, n, W, H, u, pad);
-  else footer(ctx, spec, s, 0, 1, W, H, u, pad);
+  footer(ctx, spec, s, isVid ? 0 : i, n, W, H, u, pad);
 
   const ink = dark ? C.ivory : C.green;
   const soft = dark ? C.mutedD : C.inkSoft;
@@ -398,25 +398,26 @@ export function videoMime(): { mime: string; ext: string } | null {
 }
 
 /** Record the video in real time from a canvas. Calls onProgress(0..1). */
-export async function recordVideo(spec: Spec, canvas: HTMLCanvasElement, onProgress: (p: number) => void): Promise<{ blob: Blob; ext: string }> {
+export async function recordVideo(spec: Spec, canvas: HTMLCanvasElement, onProgress: (p: number) => void, frame?: (ctx: Ctx, t: number, scratch: HTMLCanvasElement) => void, length?: number): Promise<{ blob: Blob; ext: string }> {
   const kind = videoMime();
   if (!kind) throw new Error("This browser cannot record video. Use a recent version of Chrome or Edge.");
   const ctx = canvas.getContext("2d")!;
   const scratch = document.createElement("canvas");
   scratch.width = spec.w; scratch.height = spec.h;
-  const total = videoLength(spec);
+  const total = length ?? videoLength(spec);
+  const draw = frame ?? ((c: Ctx, t: number, sc: HTMLCanvasElement) => drawVideoFrame(c, spec, t, sc));
   const stream = canvas.captureStream(30);
   const rec = new MediaRecorder(stream, { mimeType: kind.mime, videoBitsPerSecond: 8_000_000 });
   const chunks: Blob[] = [];
   rec.ondataavailable = (e) => { if (e.data.size) chunks.push(e.data); };
   const done = new Promise<void>((res) => { rec.onstop = () => res(); });
-  drawVideoFrame(ctx, spec, 0, scratch);
+  draw(ctx, 0, scratch);
   rec.start(250);
   const t0 = performance.now();
   await new Promise<void>((res) => {
     const tick = () => {
       const t = (performance.now() - t0) / 1000;
-      drawVideoFrame(ctx, spec, Math.min(t, total), scratch);
+      draw(ctx, Math.min(t, total), scratch);
       onProgress(Math.min(1, t / total));
       if (t >= total + 0.3) res(); else requestAnimationFrame(tick);
     };
@@ -494,4 +495,197 @@ export function pdf(pages: { jpeg: Uint8Array; w: number; h: number }[]): Blob {
   for (let i = 1; i < total; i++) push(`${String(offsets[i]).padStart(10, "0")} 00000 n \n`);
   push(`trailer\n<< /Size ${total} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF`);
   return new Blob(chunks as BlobPart[], { type: "application/pdf" });
+}
+
+/* ---------- platform walkthrough (SaaS-style product video) ---------- */
+
+export interface WalkStep { id: string; img: string; caption: string; target: Box | null; zoom: Box | null; scroll?: boolean; hold?: number }
+interface Box { x: number; y: number; w: number; h: number }
+export interface Walk { vw: number; vh: number; title: string; steps: WalkStep[] }
+export type WalkSpec = Spec & { walk: Walk };
+
+const INTRO = 2.4, OUTRO = 3.4, TRANS = 0.55, CAM_END = 1.05, MOVE = 0.85;
+
+export function loadWalkAssets(spec: WalkSpec) {
+  return Promise.all([loadAssets(spec), ...spec.walk.steps.map((s) => loadImage(s.img))]).then(() => undefined);
+}
+
+function stepTimes(s: WalkStep) {
+  const hold = s.hold ?? 1.0;
+  const moveStart = CAM_END + hold * 0.55;
+  const click = moveStart + MOVE;
+  return { hold, moveStart, click, dur: s.target ? click + 0.5 : CAM_END + hold + 0.7 };
+}
+export const walkLength = (spec: WalkSpec) => INTRO + spec.walk.steps.reduce((t, s) => t + stepTimes(s).dur, 0) + OUTRO;
+
+/** Camera rectangle (screen CSS pixels) with the frame's aspect, framing the zoom area with a margin. */
+function camera(walk: Walk, z: Box | null, A: number): Box {
+  // With no zoom area, frame the whole screen; in a taller frame, the main content column.
+  const fullW = Math.min(walk.vw, walk.vh * A);
+  const full = { x: Math.min(walk.vw * 0.155, walk.vw - fullW), y: 0, w: fullW, h: fullW / A };
+  if (!z) return full;
+  let w = z.w * 1.16, h = z.h * 1.16;
+  if (w / h < A) w = h * A; else h = w / A;
+  w = Math.max(w, 560 * Math.min(1, A / 1.6)); h = w / A;
+  if (w >= fullW || h >= walk.vh) return { ...full, x: Math.min(Math.max(0, z.x - 12), walk.vw - fullW) };
+  const cx = z.x + z.w / 2, cy = z.y + z.h / 2;
+  return { x: Math.min(Math.max(0, cx - w / 2), walk.vw - w), y: Math.min(Math.max(0, cy - h / 2), walk.vh - h), w, h };
+}
+const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
+const lerpBox = (a: Box, b: Box, p: number): Box => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p), h: lerp(a.h, b.h, p) });
+const easeInOut = (t: number) => { const x = Math.min(1, Math.max(0, t)); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+const centre = (b: Box) => ({ x: b.x + b.w / 2, y: b.y + b.h / 2 });
+
+function walkLayout(W: number, H: number) {
+  const u = Math.min(W, H) / 1080;
+  const pad = 50 * u;
+  const bar = 40 * u;
+  const A = H / W > 1.5 ? 0.95 : H / W > 1.2 ? 1.45 : 1.6;
+  const capTop = 80 * u + 64 * u + 50 * u;
+  const footerTop = H - 80 * u - 60 * u;
+  // Leave room for at least two lines of caption above the frame.
+  const fh = Math.min((W - pad * 2) / A, footerTop - 30 * u - (capTop + 150 * u + bar + 46 * u));
+  const fw = fh * A;
+  const fx = (W - fw) / 2;
+  const fy = footerTop - 30 * u - fh;
+  return { u, pad, bar, A, fx, fy, fw, fh, capTop, capBottom: fy - bar - 46 * u };
+}
+
+function drawCursor(ctx: Ctx, x: number, y: number, u: number, press: number) {
+  const s = 1.25 * u * (1 - press * 0.15);
+  ctx.save();
+  ctx.translate(x, y); ctx.scale(s, s);
+  ctx.shadowColor = "rgba(0,0,0,0.35)"; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
+  ctx.beginPath();
+  ctx.moveTo(0, 0); ctx.lineTo(0, 24); ctx.lineTo(6, 18.5); ctx.lineTo(10.5, 28); ctx.lineTo(14.5, 26.3); ctx.lineTo(10, 17); ctx.lineTo(17.5, 17); ctx.closePath();
+  ctx.fillStyle = "#FFFFFF"; ctx.fill();
+  ctx.shadowColor = "transparent";
+  ctx.lineWidth = 1.6; ctx.strokeStyle = C.green; ctx.lineJoin = "round"; ctx.stroke();
+  ctx.restore();
+}
+
+function drawShot(ctx: Ctx, walk: Walk, src: string, cam: Box, x: number, y: number, w: number, h: number, alpha = 1, dy = 0) {
+  const img = images.get(src);
+  if (!img || alpha <= 0) return;
+  const k = img.width / walk.vw;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.drawImage(img, cam.x * k, cam.y * k, cam.w * k, cam.h * k, x, y + dy, w, h);
+  ctx.restore();
+}
+
+/** One frame of the walkthrough: intro card, the captured journey with cursor and camera moves, then the call to action. */
+export function drawWalkFrame(ctx: Ctx, spec: WalkSpec, t: number, scratch: HTMLCanvasElement) {
+  const W = spec.w, H = spec.h, walk = spec.walk;
+  const total = walkLength(spec);
+  const steps = walk.steps;
+  const outroAt = total - OUTRO;
+  if (t < INTRO) {
+    drawSlide(ctx, spec, 0, { t, dur: total });
+    if (t > INTRO - 0.45) { const sc = scratch.getContext("2d")!; drawWalkFrame(sc, spec, INTRO, scratch.ownerDocument.createElement("canvas")); ctx.save(); ctx.globalAlpha = (t - (INTRO - 0.45)) / 0.45; ctx.drawImage(scratch, 0, 0); ctx.restore(); }
+    return;
+  }
+  if (t >= outroAt) {
+    drawSlide(ctx, spec, spec.slides.length - 1, { t: t - outroAt, dur: OUTRO });
+    ctx.fillStyle = C.goldL; ctx.fillRect(0, 0, W * Math.min(1, t / total), 6 * (Math.min(W, H) / 1080));
+    return;
+  }
+
+  // Which step, and how far into it.
+  let start = INTRO, i = 0;
+  for (; i < steps.length - 1; i++) { const d = stepTimes(steps[i]!).dur; if (t < start + d) break; start += d; }
+  const s = steps[i]!, lt = t - start, tm = stepTimes(s);
+  const prev = steps[i - 1];
+  const L = walkLayout(W, H);
+  const { u, fx, fy, fw, fh, bar, A } = L;
+  const s0: Slide = { kind: "point", theme: "green" };
+
+  background(ctx, W, H, s0, u);
+  brandBar(ctx, s0, u, 80 * u);
+  footer(ctx, spec, s0, 0, 1, W, H, u, 80 * u);
+
+  // Caption: the walkthrough title as eyebrow, then the step caption.
+  const capIn = ease(lt / 0.45);
+  ctx.save(); ctx.globalAlpha = 1;
+  const ey = L.capTop;
+  ctx.fillStyle = C.goldL; ctx.fillRect(80 * u, ey - 9 * u, 48 * u, 2.5 * u);
+  font(ctx, 24 * u, 600, 4.5 * u); ctx.fillStyle = C.cream;
+  ctx.fillText(`${walk.title.toUpperCase()}  ·  ${i + 1} / ${steps.length}`, 80 * u + 66 * u, ey);
+  ctx.globalAlpha = capIn; ctx.translate(0, (1 - capIn) * 24 * u);
+  const capH = L.capBottom - (ey + 40 * u);
+  const cap = fit(ctx, s.caption, W - 160 * u, capH, (H / W > 1.5 ? 70 : 58) * u, 30 * u, 400, 1.12);
+  font(ctx, cap.size, 400); ctx.fillStyle = C.ivory;
+  cap.lines.forEach((l, k) => ctx.fillText(l, 80 * u, ey + 40 * u + cap.size * 0.95 + k * cap.size * 1.12));
+  ctx.restore();
+
+  // Glow and browser frame.
+  ctx.save();
+  const g = ctx.createRadialGradient(W / 2, fy + fh / 2, fw * 0.1, W / 2, fy + fh / 2, fw * 0.75);
+  g.addColorStop(0, "rgba(181,147,63,0.22)"); g.addColorStop(1, "rgba(181,147,63,0)");
+  ctx.fillStyle = g; ctx.fillRect(0, fy - fh * 0.4, W, fh * 1.8);
+  ctx.shadowColor = "rgba(0,0,0,0.5)"; ctx.shadowBlur = 60 * u; ctx.shadowOffsetY = 24 * u;
+  roundRect(ctx, fx - 8 * u, fy - bar, fw + 16 * u, fh + bar + 8 * u, 18 * u); ctx.fillStyle = "#0E1A15"; ctx.fill();
+  ctx.restore();
+  [C.goldL, C.cream, "#5D6E66"].forEach((c, k) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(fx + 18 * u + k * 22 * u, fy - bar / 2, 6 * u, 0, Math.PI * 2); ctx.fill(); });
+  ctx.fillStyle = "#22342C"; roundRect(ctx, fx + 90 * u, fy - bar + 8 * u, Math.min(fw - 180 * u, 440 * u), bar - 16 * u, 8 * u); ctx.fill();
+  font(ctx, 15 * u, 400); ctx.fillStyle = C.mutedD; ctx.fillText("academyoflegalassistants.com", fx + 106 * u, fy - bar / 2 + 5 * u);
+
+  // Camera: eases from the previous step's framing to this step's.
+  const camPrev = camera(walk, prev ? prev.zoom : null, A);
+  const camNow = camera(walk, s.zoom, A);
+  let cam = lerpBox(camPrev, camNow, easeInOut((lt - 0.15) / (CAM_END - 0.15)));
+  // A gentle push towards the click.
+  if (s.target) {
+    const push = easeInOut((lt - (tm.click - 0.5)) / 0.5) * (1 - easeInOut((lt - tm.click) / 0.6)) * 0.035;
+    if (push > 0) { const c = centre(s.target); cam = { x: cam.x + (c.x - cam.x) * push, y: cam.y + (c.y - cam.y) * push, w: cam.w * (1 - push), h: cam.h * (1 - push) }; }
+  }
+
+  ctx.save();
+  ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
+  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(fx, fy, fw, fh);
+  const p = ease(lt / TRANS);
+  if (prev && p < 1) {
+    if (s.scroll) {
+      drawShot(ctx, walk, prev.img, camPrev, fx, fy, fw, fh, 1, -p * fh);
+      drawShot(ctx, walk, s.img, camPrev, fx, fy, fw, fh, 1, (1 - p) * fh);
+    } else {
+      drawShot(ctx, walk, prev.img, camPrev, fx, fy, fw, fh);
+      drawShot(ctx, walk, s.img, cam, fx, fy, fw, fh, p);
+    }
+  } else drawShot(ctx, walk, s.img, cam, fx, fy, fw, fh);
+
+  const map = (pt: { x: number; y: number }) => ({ x: fx + ((pt.x - cam.x) / cam.w) * fw, y: fy + ((pt.y - cam.y) / cam.h) * fh });
+
+  // Highlight and ripple at the click.
+  if (s.target) {
+    const hl = Math.min(ease((lt - (tm.click - 0.3)) / 0.25), 1 - ease((lt - (tm.click + 0.35)) / 0.3));
+    if (hl > 0) {
+      const a = map({ x: s.target.x, y: s.target.y }), b = map({ x: s.target.x + s.target.w, y: s.target.y + s.target.h });
+      ctx.save(); ctx.globalAlpha = hl; ctx.strokeStyle = C.goldL; ctx.lineWidth = 3 * u;
+      roundRect(ctx, a.x - 6 * u, a.y - 6 * u, b.x - a.x + 12 * u, b.y - a.y + 12 * u, 8 * u); ctx.stroke(); ctx.restore();
+    }
+    const rp = (lt - tm.click) / 0.55;
+    if (rp > 0 && rp < 1) {
+      const c = map(centre(s.target));
+      ctx.save(); ctx.globalAlpha = 1 - rp;
+      ctx.fillStyle = "rgba(181,147,63,0.28)"; ctx.beginPath(); ctx.arc(c.x, c.y, (14 + 46 * ease(rp)) * u, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = C.goldL; ctx.lineWidth = 3 * u; ctx.stroke(); ctx.restore();
+    }
+  }
+
+  // Cursor: rests where the last click happened, then glides to this step's target.
+  const rest = prev?.target ? centre(prev.target) : { x: walk.vw * 0.62, y: walk.vh * 0.82 };
+  let cur = rest;
+  if (s.target) { const m = easeInOut((lt - tm.moveStart) / MOVE); const to = centre(s.target); const arc = Math.sin(m * Math.PI) * 30; cur = { x: lerp(rest.x, to.x, m), y: lerp(rest.y, to.y, m) - arc }; }
+  const press = s.target ? Math.max(0, 1 - Math.abs(lt - tm.click) / 0.12) : 0;
+  const cp = map(cur);
+  drawCursor(ctx, cp.x, cp.y, u, press);
+  ctx.restore();
+
+  // Step dots under the frame and the progress line at the top.
+  const dotsY = fy + fh + 44 * u;
+  if (dotsY < H - 150 * u) {
+    const gap = 22 * u, x0 = W / 2 - ((steps.length - 1) * gap) / 2;
+    steps.forEach((_, k) => { ctx.fillStyle = k === i ? C.goldL : "rgba(247,243,234,0.25)"; ctx.beginPath(); ctx.arc(x0 + k * gap, dotsY, (k === i ? 6 : 4) * u, 0, Math.PI * 2); ctx.fill(); });
+  }
+  ctx.fillStyle = C.goldL; ctx.fillRect(0, 0, W * Math.min(1, t / total), 6 * u);
 }

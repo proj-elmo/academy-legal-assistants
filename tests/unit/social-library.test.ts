@@ -1,8 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import library from "../../content/social/library.json";
+import walks from "../../content/social/walkthroughs.json";
+import captures from "../../content/social/walkthrough-captures.json";
 import { FLOW_VAR_KEYS } from "~/lib/server/flows";
-import { CONTENT_TYPES, PLATFORMS, SCREENS, formatsFor } from "~/lib/server/social";
+import { CONTENT_TYPES, PLATFORMS, SCREENS, formatsFor, walkthroughTopics } from "~/lib/server/social";
 
 const angles = library.angles as { id: string; type: string; link: string; cta: string; caption: string; short: string; slides: Record<string, unknown>[]; hashtags: string[] }[];
 
@@ -41,5 +43,14 @@ describe("social copy library", () => {
   });
   it("gives every platform at least one format", () => {
     for (const p of Object.keys(PLATFORMS)) expect(formatsFor(p).length).toBeGreaterThan(0);
+  });
+
+  it("has a current capture for every walkthrough, with images on disk", () => {
+    expect(walkthroughTopics().map((w) => w.id)).toEqual(walks.walkthroughs.map((w) => w.id));
+    for (const w of walks.walkthroughs) {
+      const cap = (captures as Record<string, { steps: { img: string }[] }>)[w.id]!;
+      for (const s of cap.steps) expect(existsSync(`public${s.img}`), s.img).toBe(true);
+      for (const s of w.steps) expect(s.caption, `${w.id}/${s.id}`).not.toMatch(/!|—|£\s?\d/);
+    }
   });
 });

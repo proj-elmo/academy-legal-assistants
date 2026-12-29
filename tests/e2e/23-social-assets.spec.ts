@@ -7,7 +7,7 @@ import { adminPage } from "./helpers";
  * post on canvas from library copy with prices from settings, and exports PNG, ZIP, PDF or video.
  */
 test("generates carousels, statics and videos with working downloads", async ({ browser }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(180_000);
   const page = await adminPage(browser);
   await page.goto("/admin/social");
   await expect(page.getByRole("heading", { name: "Social media assets" })).toBeVisible();
@@ -57,7 +57,15 @@ test("generates carousels, statics and videos with working downloads", async ({ 
   await page.goto("/admin/social?platform=linkedin&type=awareness&format=carousel&topic=lesson-m13-l05&v=0");
   expect(await page.getByTestId("social-caption").inputValue()).toContain("Undertakings are professionally binding");
 
-  // Video: records a file in the browser.
+  // Platform walkthrough: a recorded journey replayed with cursor and camera, recorded to video.
+  await page.goto("/admin/social?platform=linkedin&format=walkthrough&topic=simulation&v=0");
+  await expect(page.getByTestId("social-canvas")).toHaveCount(1);
+  expect(await page.getByTestId("social-caption").inputValue()).toContain("utm_campaign=walkthrough-simulation");
+  const [walk] = await Promise.all([page.waitForEvent("download", { timeout: 90_000 }), page.getByTestId("social-record").click()]);
+  expect(walk.suggestedFilename()).toMatch(/^ala-linkedin-walkthrough-simulation\.(mp4|webm)$/);
+  expect(readFileSync((await walk.path())!).length).toBeGreaterThan(50_000);
+
+  // Animated slides video: records a file in the browser.
   await page.goto("/admin/social?platform=instagram&type=free&format=video&v=0");
   await expect(page.getByTestId("social-canvas")).toHaveCount(1);
   const [video] = await Promise.all([page.waitForEvent("download", { timeout: 90_000 }), page.getByTestId("social-record").click()]);
