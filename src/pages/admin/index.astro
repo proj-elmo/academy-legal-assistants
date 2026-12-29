@@ -42,7 +42,7 @@ const top = Math.max(1, f[0].n, f[1].n);
 
   <div class="ad-kpis">
     <div class="ad-kpi gold"><div class="l">MRR</div><div class="v">{money(subs.mrrPence)}</div><div class="s">ARPU {money(subs.arpuPence)}/mo</div></div>
-    <div class="ad-kpi"><div class="l">Active subscribers</div><div class="v">{num(subs.activeSubscribers)}</div><div class="s">active, trialing or past due</div></div>
+    <div class="ad-kpi"><div class="l">Active subscribers</div><div class="v">{num(subs.activeSubscribers)}</div><div class="s">paid memberships (Stripe)</div></div>
     <div class="ad-kpi"><div class="l">30-day churn</div><div class="v">{subs.churn === null ? "—" : `${(subs.churn * 100).toFixed(1)}%`}</div><div class="s">{subs.cancelled30} cancelled / {subs.activeAtStart} at start</div></div>
     <div class="ad-kpi"><div class="l">Approx. LTV</div><div class="v">{subs.projectedLtvPence === null ? money(subs.realisedLtvPence) : money(subs.projectedLtvPence)}</div><div class="s">{subs.projectedLtvPence === null ? "realised per paying customer" : `projected · realised ${money(subs.realisedLtvPence)}`}</div></div>
     <div class="ad-kpi"><div class="l">Revenue 30d</div><div class="v">{money(d30.revenuePence)}</div><Fragment set:html={sparkline(series.revenuePence)} /></div>

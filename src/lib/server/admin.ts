@@ -70,17 +70,29 @@ export async function periodKpis(since: number): Promise<PeriodKpis> {
 
 const ACTIVE_SUB = "status IN ('active','trialing','past_due')";
 
+/**
+ * Memberships that count as recurring revenue: active ones with a membership payment taken through
+ * Stripe ("mock" is its local stand-in). Included (prepaid with ALA Complete) and recorded offline
+ * memberships have no such payment and are left out. Each counts at its latest payment, net of
+ * refunds, per month.
+ */
+const PAID_MEMBERSHIP = `plan NOT IN ('included','offline') AND (provider_sub_id IS NULL OR provider_sub_id NOT LIKE 'offline_%')
+  AND EXISTS (SELECT 1 FROM payments p WHERE p.user_id = subscriptions.user_id AND p.kind = 'subscription' AND p.provider IN ('stripe','mock') AND p.status != 'failed')`;
+
 export async function subscriptionKpis(s: Settings) {
-  // Memberships included with ALA Complete are prepaid (zero-amount rows) and are not recurring revenue.
-  const subs = await all<{ plan: string; amount_pence: number }>(`SELECT plan, amount_pence FROM subscriptions WHERE ${ACTIVE_SUB} AND plan != 'included'`);
+  const subs = await all<{ plan: string; net_pence: number }>(
+    `SELECT plan, (SELECT p.amount_pence - p.refunded_pence FROM payments p WHERE p.user_id = subscriptions.user_id AND p.kind = 'subscription'
+        AND p.provider IN ('stripe','mock') AND p.status != 'failed' ORDER BY p.created_at DESC LIMIT 1) AS net_pence
+     FROM subscriptions WHERE ${ACTIVE_SUB} AND ${PAID_MEMBERSHIP}`,
+  );
   let mrr = 0;
   for (const r of subs) {
-    const amt = r.amount_pence > 0 ? r.amount_pence : r.plan === "annual" ? s.pricing.annualPence : s.pricing.monthlyPence;
+    const amt = Math.max(0, r.net_pence ?? 0);
     mrr += r.plan === "annual" ? amt / 12 : amt;
   }
   const start = Date.now() - 30 * DAY_MS;
-  const activeAtStart = await count("SELECT COUNT(*) AS n FROM subscriptions WHERE created_at < ? AND (canceled_at IS NULL OR canceled_at >= ?) AND status != 'incomplete'", start, start);
-  const cancelled30 = await count("SELECT COUNT(*) AS n FROM subscriptions WHERE canceled_at IS NOT NULL AND canceled_at >= ?", start);
+  const activeAtStart = await count(`SELECT COUNT(*) AS n FROM subscriptions WHERE created_at < ? AND (canceled_at IS NULL OR canceled_at >= ?) AND status != 'incomplete' AND ${PAID_MEMBERSHIP}`, start, start);
+  const cancelled30 = await count(`SELECT COUNT(*) AS n FROM subscriptions WHERE canceled_at IS NOT NULL AND canceled_at >= ? AND ${PAID_MEMBERSHIP}`, start);
   const churn = activeAtStart > 0 ? cancelled30 / activeAtStart : null;
   const arpu = subs.length ? mrr / subs.length : 0;
   // Realised revenue per paying customer (net of refunds) — a floor for lifetime value.
