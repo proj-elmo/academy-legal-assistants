@@ -83,7 +83,7 @@ export const PLATFORMS: Record<string, PlatformDef> = {
 };
 export type PlatformId = keyof typeof PLATFORMS;
 
-export const FORMATS: Record<FormatId, string> = { walkthrough: "Platform walkthrough video", static: "Static image", carousel: "Carousel", video: "Animated slides video", story: "Story (9:16)" };
+export const FORMATS: Record<FormatId, string> = { static: "Static image", carousel: "Carousel", video: "Animated slides video", story: "Story (9:16)", walkthrough: "Platform walkthrough video" };
 
 export const CONTENT_TYPES: Record<ContentType, { label: string; hint: string }> = {
   informative: { label: "Informative", hint: "What certification involves and how it works" },
@@ -148,13 +148,15 @@ const LIB = library as unknown as { awarenessLessons: string[]; angles: Angle[] 
 
 export const formatsFor = (p: PlatformId): FormatId[] => {
   const f = Object.keys(PLATFORMS[p]!.sizes) as FormatId[];
-  return f.includes("video") ? ["walkthrough", ...f] : f;
+  return f.includes("video") ? [...f, "walkthrough"] : f;
 };
 
 interface WalkDef { id: string; title: string; link: string; cta: string; caption: string; short: string; hashtags: string[]; steps: { id: string; caption: string; scroll?: boolean; hold?: number }[] }
 interface Capture { vw: number; vh: number; steps: { id: string; img: string; target: { x: number; y: number; w: number; h: number } | null; zoom: { x: number; y: number; w: number; h: number } | null }[] }
 const WALKS = (walkthroughs as unknown as { walkthroughs: WalkDef[] }).walkthroughs;
 const CAPTURES = captures as unknown as Record<string, Capture>;
+/** How the content type changes a walkthrough post: an extra caption line, and the call to action and link. */
+const WALK_TONES = (walkthroughs as unknown as { tones: Partial<Record<ContentType, { line?: string; short?: string; cta?: string; link?: string }>> }).tones;
 
 /** Walkthroughs whose capture matches their current steps (re-run scripts/capture-walkthroughs.mjs after editing steps). */
 export function walkthroughTopics() {
@@ -331,23 +333,30 @@ async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: nu
   const def = WALKS.find((x) => x.id === list[variant]!.id)!;
   const cap = CAPTURES[def.id]!;
   const vars = await flowVars();
-  const angle: Angle = { id: `walkthrough-${def.id}`, type, link: def.link, cta: def.cta, caption: def.caption, short: def.short, hashtags: def.hashtags, slides: [{ kind: "cover", title: def.title }] };
-  const url = new URL(appUrl(def.link));
-  url.searchParams.set("utm_source", pid); url.searchParams.set("utm_medium", "social"); url.searchParams.set("utm_campaign", angle.id);
+  const tone = WALK_TONES[type];
+  const link0 = tone?.link ?? def.link, cta = tone?.cta ?? def.cta;
+  const angle: Angle = {
+    id: `walkthrough-${def.id}`, type, link: link0, cta,
+    caption: tone?.line ? `${def.caption}\n\n${tone.line}` : def.caption,
+    short: tone?.short ?? def.short,
+    hashtags: def.hashtags, slides: [{ kind: "cover", title: def.title }],
+  };
+  const url = new URL(appUrl(link0));
+  url.searchParams.set("utm_source", pid); url.searchParams.set("utm_medium", "social"); url.searchParams.set("utm_campaign", `${angle.id}-${type}`);
   const link = url.toString();
   const linkLabel = `${url.host.replace(/^www\./, "")}${url.pathname === "/" ? "" : url.pathname}`;
   const { caption, title } = buildCaption(p, pid, angle, link, linkLabel, vars);
   const steps = def.steps.map((s, i) => ({ ...cap.steps[i]!, caption: fillVars(s.caption, vars), scroll: s.scroll, hold: s.hold }));
   const slides: Slide[] = [
     { kind: "cover", eyebrow: "Platform walkthrough", title: def.title, body: "Recorded on the ALA platform with a demonstration account.", theme: "green" },
-    { kind: "cta", title: def.cta, body: linkLabel, theme: "green" },
+    { kind: "cta", title: cta, body: linkLabel, theme: "green" },
   ];
   return {
     platform: pid, platformLabel: p.label, format: "walkthrough", type, w, h,
     topic: def.id, topicLabel: def.title, variant, variants: list.length,
     slides, caption, title,
     altText: [`Screen recording of the ALA platform: ${def.title}. ${steps.map((s) => s.caption).join(". ")}.`],
-    link, linkLabel, cta: def.cta,
+    link, linkLabel, cta,
     filename: `ala-${pid}-walkthrough-${def.id}`,
     notes: [p.notes.video, "The video is silent with captions on screen. Add music or a voiceover in the platform's own editor if you want it."].filter(Boolean) as string[],
     walk: { vw: cap.vw, vh: cap.vh, title: def.title, steps },

@@ -1,5 +1,57 @@
 {
-  "$comment": "Platform walkthrough videos. scripts/capture-walkthroughs.mjs drives the real platform (dev server, demo learner 'Sam') through these steps and records each screen and click target into public/social/walkthroughs and content/social/walkthrough-captures.json. Each step: 'do' runs before the screen is captured; 'target' is what the cursor clicks at the end of the step (normally the next step's first action); 'zoom' is the area the camera frames (a selector, a rect in CSS pixels, or 'full'); 'scroll' slides the next screen in like a page scroll. Re-run the capture after changing steps or the interface: node scripts/capture-walkthroughs.mjs (dev server on :4321, or BASE=http://localhost:4450).",
+  "$comment": "Platform walkthrough videos. scripts/capture-walkthroughs.mjs drives the real platform (dev server, demo learner 'Sam') through these steps and records each screen and click target into public/social/walkthroughs and content/social/walkthrough-captures.json. Each step: 'do' runs before the screen is captured; 'target' is what the cursor clicks at the end of the step (normally the next step's first action); 'zoom' is the area the camera frames (a selector, a rect in CSS pixels, or 'full'); 'scroll' slides the next screen in like a page scroll. Re-run the capture after changing steps or the interface: node scripts/capture-walkthroughs.mjs (dev server on :4321, or BASE=http://localhost:4450). 'tones': how the content type chosen in the generator changes a walkthrough post (an extra caption line, the call to action and its link).",
+  "tones": {
+    "informative": {
+      "line": "ALA certification is awarded on assessment: module assessments, certification simulations and a final examination of {{examQuestions}} questions.",
+      "cta": "Explore the certification",
+      "link": "/qualification"
+    },
+    "awareness": {
+      "line": "The programme covers the work legal assistants do in firms in England and Wales, including confidentiality, conflict checks, completion and court deadlines."
+    },
+    "benefits": {
+      "line": "Study online and at your own pace, then add a verifiable credential to your CV and LinkedIn profile.",
+      "cta": "Explore the certification",
+      "link": "/qualification"
+    },
+    "credibility": {
+      "line": "Every ALA Certified Legal Assistant has a credential ID that firms can check on the Academy's verification page.",
+      "cta": "Verify a certificate",
+      "link": "/verify"
+    },
+    "comprehensive": {
+      "line": "The programme runs to {{modules}} modules and {{lessons}} lessons, with {{simulations}} simulated law firm assignments.",
+      "cta": "View the syllabus",
+      "link": "/curriculum"
+    },
+    "fees": {
+      "line": "ALA Certification is {{certification}}. ALA Complete is {{complete}}, payable in {{instalments}} interest-free instalments.",
+      "short": "ALA Certification is {{certification}}, or ALA Complete in {{instalments}} interest-free instalments.",
+      "cta": "Compare the options",
+      "link": "/pricing"
+    },
+    "work": {
+      "line": "Certified holders appear above registered members in the Academy directory, where firms contact members through the platform. The directory does not guarantee enquiries or work.",
+      "cta": "Browse the directory",
+      "link": "/directory"
+    },
+    "sales": {
+      "line": "Enrol today and start straight away. ALA Certification is {{certification}}, or ALA Complete in {{instalments}} interest-free instalments of {{instalment}}.",
+      "short": "Enrol in the ALA programme from {{certification}}, or in {{instalments}} interest-free instalments.",
+      "cta": "Enrol online",
+      "link": "/pricing"
+    },
+    "free": {
+      "line": "Try the free lesson first: about {{lessonMinutes}} minutes, no payment needed.",
+      "cta": "Try a free lesson",
+      "link": "/first-day"
+    },
+    "blog": {
+      "line": "ALA Insights publishes practical guidance for legal assistants.",
+      "cta": "Read ALA Insights",
+      "link": "/insights"
+    }
+  },
   "walkthroughs": [
     {
       "id": "platform-tour",

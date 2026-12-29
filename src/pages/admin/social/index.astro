@@ -32,7 +32,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       <select name="platform" data-autosubmit>{Object.entries(PLATFORMS).map(([id, p]) => <option value={id} selected={id === platform}>{p.label}</option>)}</select>
     </label>
     <label>Content type
-      <select name="type" data-autosubmit data-testid="social-type" disabled={format === "walkthrough"}>{Object.entries(CONTENT_TYPES).map(([id, t]) => <option value={id} selected={id === type}>{t.label}</option>)}</select>
+      <select name="type" data-autosubmit data-testid="social-type">{Object.entries(CONTENT_TYPES).map(([id, t]) => <option value={id} selected={id === type}>{t.label}</option>)}</select>
     </label>
     <label>Format
       <select name="format" data-autosubmit data-testid="social-format">{formats.map((f) => <option value={f} selected={f === format}>{FORMATS[f]}</option>)}</select>
@@ -45,7 +45,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       <button class="btn" type="submit" data-testid="social-generate">Generate</button>
       {spec && spec.variants > 1 && <a class="btn btn-ghost" href={link(variant + 1)} data-testid="social-another">Generate another</a>}
     </div>
-    <p class="small muted soc-hint">{format === "walkthrough" ? "A recorded journey through the real platform: a cursor clicks through each feature while the camera zooms in, with captions on screen. Choose the journey under Topic." : `${CONTENT_TYPES[type].hint}.`}</p>
+    <p class="small muted soc-hint">{format === "walkthrough" ? `A recorded journey through the real platform: a cursor clicks through each feature while the camera zooms in, with captions on screen. Choose the journey under Topic; the content type (${CONTENT_TYPES[type].label}) sets the caption and the closing call to action.` : `${CONTENT_TYPES[type].hint}.`}</p>
   </form>
 
   {error && <p class="ad-flash bad" data-testid="social-error">{error}</p>}
@@ -107,7 +107,6 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       const f = s.form!;
       (f.elements.namedItem("topic") as HTMLSelectElement).value = "";
       if (s.name === "platform") (f.elements.namedItem("format") as HTMLSelectElement).value = "";
-      const ty = f.elements.namedItem("type") as HTMLSelectElement; ty.disabled = false;
       f.submit();
     }));
     document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((b) => b.addEventListener("click", async () => {
