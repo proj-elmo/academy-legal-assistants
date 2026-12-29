@@ -52,17 +52,63 @@ test("registrants without marketing consent never receive the flow", async ({ pa
   expect((await api("action=state")).steps).toEqual([]);
 });
 
-test("admin flows page lists every step with a preview, and a test send works", async ({ browser }) => {
+test("admin can edit, move, switch off, add, test and reset flow steps", async ({ browser }) => {
   const admin = await adminPage(browser);
+  admin.on("dialog", (d) => d.accept());
   await admin.goto("/admin/email-marketing/flows");
   await expect(admin.getByTestId("flow-state")).toHaveText("On");
   await expect(admin.getByTestId("flow-steps").locator("tbody tr")).toHaveCount(10);
   await expect(admin.getByTestId("flow-steps")).not.toContainText("{{");
+
+  // Edit day 7: a clash with day 1 is refused and keeps what was typed; an unknown placeholder too.
+  await admin.locator('tr[data-key="07-fees-and-instalments"]').getByRole("link", { name: /Edit/ }).click();
+  await expect(admin.getByTestId("step-source")).toHaveText("Original");
+  await admin.getByLabel("Day").fill("1");
+  await admin.getByLabel("Subject").fill("Fees for {{certification}} and more");
+  await admin.getByTestId("step-save").click();
+  await expect(admin.getByTestId("step-error")).toContainText("Day 1 already has a step");
+  await expect(admin.getByLabel("Subject")).toHaveValue("Fees for {{certification}} and more");
+  await admin.getByLabel("Day").fill("8");
+  await admin.getByLabel("Email body").fill("Hi [First name],\n\nThe fee is {{price}}.\n\n[Compare the options](/pricing)");
+  await admin.getByTestId("step-save").click();
+  await expect(admin.getByTestId("step-error")).toContainText("Unknown placeholder: {{price}}");
+  await admin.getByLabel("Email body").fill("Hi [First name],\n\nALA Certification is {{certification}}.\n\n[Compare the options](/pricing)");
+  await admin.getByTestId("step-save").click();
+  await expect(admin.getByTestId("step-source")).toHaveText("Edited");
+  await expect(admin.frameLocator('[data-testid="step-preview"]').locator("body")).toContainText(/ALA Certification is £\d/);
+
+  // A test send uses the saved version.
+  await admin.getByTestId("step-test").getByLabel("Send test to").fill("flow-test@example.com");
+  await admin.getByTestId("step-test").getByRole("button", { name: "Send test" }).click();
+  await expect(admin.locator(".ad-flash, [role=status]").first()).toContainText(/Test of "Fees for £\d+(\.\d+)? and more" sent to flow-test@example.com \(logged\)/);
+
+  // The list shows the new day and the edit; switch it off.
+  await admin.goto("/admin/email-marketing/flows");
   const row = admin.locator('tr[data-key="07-fees-and-instalments"]');
-  await row.locator("summary").click();
-  await row.getByRole("textbox").fill("flow-test@example.com");
-  await row.getByRole("button", { name: "Send test" }).click();
-  await expect(admin.locator(".ad-flash, [role=status]").first()).toContainText("flow-test@example.com (logged)");
+  await expect(row.locator("td").first()).toHaveText("8");
+  await expect(row).toContainText("Edited");
+  await row.getByRole("link", { name: /Edit/ }).click();
+  await admin.getByLabel("Send this step").uncheck();
+  await admin.getByTestId("step-save").click();
+  await expect(admin.getByTestId("step-state")).toHaveText("Off");
+
+  // Reset restores the original wording and day.
+  await admin.getByTestId("step-reset").click();
+  await expect(admin.getByTestId("step-source")).toHaveText("Original");
+  await expect(admin.getByLabel("Day")).toHaveValue("7");
+
+  // Add a step on day 30, then delete it.
+  await admin.goto("/admin/email-marketing/flows");
+  await admin.getByTestId("step-add").click();
+  await admin.getByLabel("Day").fill("30");
+  await admin.getByLabel("Subject").fill("One more thing");
+  await admin.getByTestId("step-save").click();
+  await expect(admin.getByTestId("step-source")).toHaveText("Added in admin");
+  await admin.goto("/admin/email-marketing/flows");
+  await expect(admin.getByTestId("flow-steps").locator("tbody tr")).toHaveCount(11);
+  await admin.locator("tr", { hasText: "One more thing" }).getByRole("link", { name: /Edit/ }).click();
+  await admin.getByTestId("step-reset").click();
+  await expect(admin.getByTestId("flow-steps").locator("tbody tr")).toHaveCount(10);
 });
 
 test("prepared New Year edition is limited to subscribers who have not registered", async ({ browser }) => {

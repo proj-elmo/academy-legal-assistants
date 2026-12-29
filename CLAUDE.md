@@ -8,7 +8,7 @@ Before writing or editing ANY public-facing copy (pages, components, emails, not
 
 ## Marketing emails (ALA Briefing)
 When an email is agreed in conversation, save it as `content/email/<yyyy-mm-topic>.md` (format in `content/email/README.md`), commit and deploy. It then appears in Admin → Email marketing → Campaigns → Prepared drafts, where the admin creates the draft with one click, tests and sends it. Never create or send campaigns by writing to the production database.
-Automated flows (e.g. registered-but-not-enrolled) live in `content/email/flows/<flow>/NN-topic.md` (format in `content/email/flows/README.md`); steps agreed in conversation are saved there, committed and deployed, and the admin previews, tests and switches them on or off in Admin → Email marketing → Flows. Marketing consent only; never type prices (use the {{placeholders}}).
+Automated flows (e.g. registered-but-not-enrolled) live in `content/email/flows/<flow>/NN-topic.md` (format in `content/email/flows/README.md`); steps agreed in conversation are saved there, committed and deployed, and the admin edits (wording and day), adds, previews, tests and switches them on or off in Admin → Email marketing → Flows; admin edits are stored in the database and override the files. Marketing consent only; never type prices (use the {{placeholders}}).
 
 ## Commands
 - `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)

@@ -1,6 +1,8 @@
 /**
- * Automated email flows (marketing). Each flow is a numbered series of Markdown files in
- * content/email/flows/<flow>/, written and agreed in conversation and deployed with the site.
+ * Automated email flows (marketing). Each flow starts from a numbered series of Markdown files in
+ * content/email/flows/<flow>/, written and agreed in conversation and deployed with the site. The admin
+ * can edit any step (day, subject, preheader, body), switch it off, or add steps; those edits are kept in
+ * the flow_steps table and take precedence over the files ("Reset to original" removes an edit).
  *
  * Registered flow: people who created an account, agreed to marketing email, verified their address
  * and have not enrolled. Step k goes out `day` days after registration. If a run is missed only the
@@ -30,6 +32,8 @@ export const FLOWS: Record<FlowId, { title: string; who: string }> = {
 };
 
 export interface FlowStep { flow: FlowId; key: string; day: number; subject: string; preheader: string | null; body: string }
+/** A step as the admin sees it: where it comes from, and whether it is switched on. */
+export interface AdminStep extends FlowStep { enabled: boolean; source: "file" | "edited" | "custom"; original: FlowStep | null; updatedAt: number | null }
 
 const FILES = import.meta.glob("/content/email/flows/*/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
@@ -54,6 +58,85 @@ export function flowSteps(flow: FlowId, files: Record<string, string> = FILES): 
     .map(([path, raw]) => parseStep(flow, path.split("/").pop()!.replace(/\.md$/, ""), raw))
     .filter((x): x is FlowStep => Boolean(x))
     .sort((a, b) => a.day - b.day || a.key.localeCompare(b.key));
+}
+
+interface StepRow { flow: string; key: string; day: number; subject: string; preheader: string | null; body: string; enabled: number; custom: number; updated_at: number }
+
+/** Every step of a flow, files merged with admin edits and additions, including steps switched off. */
+export async function adminSteps(flow: FlowId): Promise<AdminStep[]> {
+  const files = flowSteps(flow);
+  const rows = await all<StepRow>("SELECT * FROM flow_steps WHERE flow = ?", flow);
+  const out: AdminStep[] = files.map((f) => {
+    const r = rows.find((x) => x.key === f.key);
+    return r
+      ? { flow, key: f.key, day: r.day, subject: r.subject, preheader: r.preheader, body: r.body, enabled: !!r.enabled, source: "edited" as const, original: f, updatedAt: r.updated_at }
+      : { ...f, enabled: true, source: "file" as const, original: f, updatedAt: null };
+  });
+  for (const r of rows) if (!files.some((f) => f.key === r.key)) out.push({ flow, key: r.key, day: r.day, subject: r.subject, preheader: r.preheader, body: r.body, enabled: !!r.enabled, source: "custom", original: null, updatedAt: r.updated_at });
+  return out.sort((a, b) => a.day - b.day || a.key.localeCompare(b.key));
+}
+
+/** The steps that are sent: switched on, in day order. */
+export async function liveSteps(flow: FlowId): Promise<FlowStep[]> {
+  return (await adminSteps(flow)).filter((s) => s.enabled);
+}
+
+export class StepInputError extends Error {}
+
+/** Check an edited step: day, lengths, known placeholders, and no two live steps on the same day. */
+export async function validateStep(flow: FlowId, key: string, input: { day: unknown; subject: unknown; preheader: unknown; body: unknown; enabled: boolean }) {
+  const day = Number(input.day);
+  if (!Number.isInteger(day) || day < 1 || day > 365) throw new StepInputError("The day must be a whole number from 1 to 365 (days after registration).");
+  const subject = String(input.subject ?? "").trim();
+  if (!subject) throw new StepInputError("Enter a subject.");
+  if (subject.length > 150) throw new StepInputError("The subject can be up to 150 characters.");
+  const preheader = String(input.preheader ?? "").trim();
+  if (preheader.length > 200) throw new StepInputError("The preheader can be up to 200 characters.");
+  const body = String(input.body ?? "").replace(/\r\n/g, "\n").trim();
+  if (!body) throw new StepInputError("Enter the email body.");
+  if (body.length > 6000) throw new StepInputError("The body can be up to 6,000 characters.");
+  const unknown = [...new Set([...(subject + preheader + body).matchAll(/\{\{\s*([a-zA-Z]+)\s*\}\}/g)].map((m) => m[1]!).filter((k) => !(FLOW_VAR_KEYS as readonly string[]).includes(k)))];
+  if (unknown.length) throw new StepInputError(`Unknown placeholder${unknown.length > 1 ? "s" : ""}: ${unknown.map((k) => `{{${k}}}`).join(", ")}. The placeholders you can use are listed under the body.`);
+  if (input.enabled) {
+    const clash = (await adminSteps(flow)).find((s) => s.enabled && s.key !== key && s.day === day);
+    if (clash) throw new StepInputError(`Day ${day} already has a step ("${clash.subject}"). Each day can have one step; move one of them to another day.`);
+  }
+  return { day, subject, preheader: preheader || null, body };
+}
+
+export async function saveStep(flow: FlowId, key: string, input: { day: unknown; subject: unknown; preheader: unknown; body: unknown; enabled: boolean }, actorId: string) {
+  const all0 = await adminSteps(flow);
+  const existing = all0.find((s) => s.key === key);
+  if (!existing) throw new StepInputError("Step not found.");
+  const v = await validateStep(flow, key, input);
+  await run(
+    `INSERT INTO flow_steps (flow, key, day, subject, preheader, body, enabled, custom, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+     ON CONFLICT(flow, key) DO UPDATE SET day = excluded.day, subject = excluded.subject, preheader = excluded.preheader, body = excluded.body, enabled = excluded.enabled, updated_by = excluded.updated_by, updated_at = excluded.updated_at`,
+    flow, key, v.day, v.subject, v.preheader, v.body, input.enabled ? 1 : 0, existing.source === "custom" ? 1 : 0, actorId, Date.now(),
+  );
+  return { before: { day: existing.day, subject: existing.subject, enabled: existing.enabled }, after: { day: v.day, subject: v.subject, enabled: input.enabled } };
+}
+
+export async function addStep(flow: FlowId, input: { day: unknown; subject: unknown; preheader: unknown; body: unknown }, actorId: string): Promise<string> {
+  const v = await validateStep(flow, "", { ...input, enabled: true });
+  const slug = v.subject.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40) || "step";
+  let key = `custom-${slug}`;
+  for (let i = 2; (await adminSteps(flow)).some((s) => s.key === key); i++) key = `custom-${slug}-${i}`;
+  await run("INSERT INTO flow_steps (flow, key, day, subject, preheader, body, enabled, custom, updated_by, updated_at) VALUES (?, ?, ?, ?, ?, ?, 1, 1, ?, ?)",
+    flow, key, v.day, v.subject, v.preheader, v.body, actorId, Date.now());
+  return key;
+}
+
+/** Reset an edited step to its file version, or delete an added step. */
+export async function resetStep(flow: FlowId, key: string): Promise<"reset" | "deleted" | null> {
+  const st = (await adminSteps(flow)).find((s) => s.key === key);
+  if (!st || st.source === "file") return null;
+  if (st.source === "edited" && st.original) {
+    const clash = (await adminSteps(flow)).find((s) => s.enabled && s.key !== key && s.day === st.original!.day);
+    if (clash) throw new StepInputError(`The original day ${st.original.day} is now used by "${clash.subject}". Move that step first.`);
+  }
+  await run("DELETE FROM flow_steps WHERE flow = ? AND key = ?", flow, key);
+  return st.source === "custom" ? "deleted" : "reset";
 }
 
 /** Visit-tracking id for a step's links (?nl=…), counted anonymously like Briefing editions. */
@@ -131,7 +214,7 @@ export async function registeredFlow(now = Date.now(), limit = 200) {
   const s = await getSettings();
   if (!s.funnel.registeredFlowEnabled) return { candidates: 0, sent: 0, disabled: true };
   if (!newsletterSendingReady()) return { candidates: 0, sent: 0, held: true }; // marketing goes only through Resend
-  const steps = flowSteps("registered");
+  const steps = await liveSteps("registered");
   if (!steps.length) return { candidates: 0, sent: 0 };
   const last = steps[steps.length - 1]!.day;
   const rows = await all<{ id: string; email: string; name: string; created_at: number }>(
@@ -159,7 +242,7 @@ export async function registeredFlow(now = Date.now(), limit = 200) {
 
 /** Admin report: per step, how many received it, anonymous site visits from it, and enrolments after it. */
 export async function flowReport(flow: FlowId) {
-  const steps = flowSteps(flow);
+  const steps = await adminSteps(flow);
   const kind = `flow-${flow}`;
   const out = [];
   for (const st of steps) {
@@ -175,7 +258,7 @@ export async function flowReport(flow: FlowId) {
   const inFlow = (await first<{ n: number }>(
     `SELECT COUNT(*) AS n FROM users u WHERE u.role = 'user' AND u.status = 'active' AND u.marketing_opt_in = 1 AND u.email_verified_at IS NOT NULL
        AND u.created_at > ? AND NOT EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id)`,
-    Date.now() - ((steps[steps.length - 1]?.day ?? 0) + 1) * DAY_MS,
+    Date.now() - ((steps.filter((x) => x.enabled).pop()?.day ?? 0) + 1) * DAY_MS,
   ))?.n ?? 0;
   const registered = (await first<{ n: number; opted: number }>("SELECT COUNT(*) AS n, COALESCE(SUM(marketing_opt_in), 0) AS opted FROM users WHERE role = 'user' AND status = 'active'"));
   return { steps: out, inFlow, registered: registered?.n ?? 0, optedIn: registered?.opted ?? 0 };
@@ -187,6 +270,7 @@ export async function setFlowEnabled(flow: FlowId, on: boolean, actorId: string)
 }
 
 /** Whether a ?nl= id names a flow step (for anonymous visit counting). */
-export function isFlowTrackingId(id: string): boolean {
-  return (Object.keys(FLOWS) as FlowId[]).some((f) => flowSteps(f).some((s) => stepTrackingId(s) === id));
+export async function isFlowTrackingId(id: string): Promise<boolean> {
+  for (const f of Object.keys(FLOWS) as FlowId[]) if ((await adminSteps(f)).some((s) => stepTrackingId(s) === id)) return true;
+  return false;
 }

@@ -260,7 +260,7 @@ export async function importSubscribers(input: { rows: { email: string; name: st
 /** Count one visit from an edition's links. Aggregate per edition and day: nothing identifies the person. */
 export async function countNewsletterVisit(campaignId: string) {
   const exists = campaignId.startsWith("flw_")
-    ? (await import("./flows")).isFlowTrackingId(campaignId)
+    ? await (await import("./flows")).isFlowTrackingId(campaignId)
     : await first("SELECT 1 FROM newsletter_campaigns WHERE id = ? AND status IN ('sending', 'sent', 'cancelled')", campaignId);
   if (!exists) return;
   const { londonDay } = await import("./time");

@@ -1,0 +1,103 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin, readBody, sameOrigin, flash } from "~/lib/web/http";
+import { audit } from "~/lib/server/security";
+import { previewEmail } from "~/lib/server/email";
+import { FLOW_VAR_KEYS, FLOWS, adminSteps, addStep, flowVars, saveStep, stepEmailData, StepInputError, type FlowStep } from "~/lib/server/flows";
+import { fmtDateTime } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const flow = "registered" as const;
+const key = Astro.params.key ?? "";
+const isNew = key === "new";
+const steps = await adminSteps(flow);
+const step = isNew ? null : steps.find((s) => s.key === key);
+if (!isNew && !step) return new Response("Not found", { status: 404 });
+
+let error = "";
+let v: Record<string, any> = step
+  ? { day: String(step.day), subject: step.subject, preheader: step.preheader ?? "", body: step.body, enabled: step.enabled ? "1" : "" }
+  : { day: String(Math.max(0, ...steps.filter((s) => s.enabled).map((s) => s.day)) + 7), subject: "", preheader: "", body: "Hi [First name],\n\n\n\n[Enrol online](/pricing)\n\nKind regards,\nThe Academy of Legal Assistants", enabled: "1" };
+if (Astro.request.method === "POST") {
+  if (!sameOrigin(Astro.request)) return new Response("Forbidden", { status: 403 });
+  v = await readBody(Astro.request);
+  const input = { day: v.day, subject: v.subject, preheader: v.preheader, body: v.body, enabled: v.enabled === "1" };
+  try {
+    if (isNew) {
+      const nk = await addStep(flow, input, me.id);
+      await audit(me.id, "flow.step_added", `${flow}/${nk}`, { day: Number(v.day), subject: String(v.subject ?? "") }, Astro.request);
+      flash(Astro, "Step added. Send yourself a test to check it.", "ok");
+      return Astro.redirect(`/admin/email-marketing/flows/${encodeURIComponent(nk)}`, 303);
+    }
+    const r = await saveStep(flow, key, input, me.id);
+    await audit(me.id, "flow.step_saved", `${flow}/${key}`, r, Astro.request);
+    flash(Astro, r.after.enabled ? `Saved. This step now goes out on day ${r.after.day}.` : "Saved. This step is switched off and will not be sent.", "ok");
+    return Astro.redirect(`/admin/email-marketing/flows/${encodeURIComponent(key)}`, 303);
+  } catch (e) {
+    if (!(e instanceof StepInputError)) throw e;
+    error = e.message;
+  }
+}
+const val = (k: string) => (typeof v[k] === "string" ? v[k] : "");
+// The preview shows what is in the form, so it reflects unsaved changes after a failed save.
+const draft: FlowStep = { flow, key: isNew ? "new" : key, day: Number(val("day")) || 0, subject: val("subject") || "(no subject)", preheader: val("preheader") || null, body: val("body") };
+const vars = await flowVars();
+const email = previewEmail("flow-registered", stepEmailData(draft, vars, me.name));
+const others = steps.filter((s) => s.key !== key && s.enabled).map((s) => s.day);
+---
+<Admin title={isNew ? "Add a flow step" : `Flow step: ${step!.subject}`} crumbs={[["/admin/email-marketing", "Email marketing"], ["/admin/email-marketing/flows", "Flows"]]}>
+  <EmailNav />
+  <div class="ad-head">
+    <div><h1>{isNew ? "Add a step" : "Edit step"}</h1>
+      <p>{FLOWS[flow].title}. {step && <span>
+        <span class={`tag ${step.enabled ? "tag-ok" : "tag-warn"}`} data-testid="step-state">{step.enabled ? "On" : "Off"}</span>{" "}
+        <span class="tag" data-testid="step-source">{step.source === "file" ? "Original" : step.source === "edited" ? "Edited" : "Added in admin"}</span>
+        {step.updatedAt && ` · last changed ${fmtDateTime(step.updatedAt)}`}</span>}</p></div>
+  </div>
+  {error && <div class="notice notice-bad ad-section" role="alert" data-testid="step-error">{error}</div>}
+  <div class="ins-layout">
+    <div>
+      <form class="ad-card" method="post" data-testid="step-form">
+        <div class="ad-form-grid" style="grid-template-columns: 8rem 1fr">
+          <div class="field"><label for="s-day">Day</label><input id="s-day" name="day" type="number" min="1" max="365" required value={val("day")} aria-describedby="s-day-hint" /></div>
+          <div class="field"><label for="s-subject">Subject</label><input id="s-subject" name="subject" type="text" required maxlength="150" value={val("subject")} /></div>
+        </div>
+        <p class="hint" id="s-day-hint">Days after registration. Each day can have one step. Days used by other steps: {others.length ? others.sort((a, b) => a - b).join(", ") : "none"}. Moving a step does not resend it to anyone who has already received it.</p>
+        <div class="field"><label for="s-pre">Preheader</label><input id="s-pre" name="preheader" type="text" maxlength="200" value={val("preheader")} /></div>
+        <div class="field"><label for="s-body">Email body</label><textarea id="s-body" name="body" rows="22" maxlength="6000" required aria-describedby="s-body-hint">{val("body")}</textarea>
+          <p class="hint" id="s-body-hint">Blank line between paragraphs. <code>[First name]</code> becomes the person's first name. <code>## Subheading</code>, bullet lines starting <code>* </code>, <strong>**bold**</strong>, links as <code>[text](/pricing)</code>; a link on a line of its own becomes a button (use one per email). Prices and counts: {FLOW_VAR_KEYS.map((k, i) => <>{i ? " " : ""}<code>{`{{${k}}}`}</code></>)}. Never type a £ amount: use the placeholder, so the email follows the price in Settings.</p></div>
+        <div class="field"><label class="check"><input type="checkbox" name="enabled" value="1" checked={val("enabled") === "1"} /> <span>Send this step</span></label></div>
+        <div class="ad-actions"><button class="btn btn-sm" type="submit" data-testid="step-save">{isNew ? "Add step" : "Save"}</button> <a class="btn btn-ghost btn-sm" href="/admin/email-marketing/flows">Back to flows</a></div>
+      </form>
+      <section class="ad-section">
+        <div class="ad-card-head"><h2>Email preview</h2><span class="small muted">Subject: {email.subject}</span></div>
+        <iframe class="ins-email" title="Email preview" srcdoc={email.html} sandbox="" data-testid="step-preview"></iframe>
+      </section>
+    </div>
+    {step && (
+      <aside class="ins-side">
+        <div class="ad-card">
+          <h2>Test</h2>
+          <form method="post" action="/api/admin/flows" class="ins-stack" data-testid="step-test">
+            <input type="hidden" name="flow" value={flow} /><input type="hidden" name="action" value="test" /><input type="hidden" name="key" value={key} /><input type="hidden" name="from" value="step" />
+            <div class="field"><label for="t-to">Send test to</label><input id="t-to" name="to" type="text" inputmode="email" autocomplete="off" placeholder={me.email} /><p class="hint">Sends the saved version. Leave blank to send to yourself; up to 5 addresses.</p></div>
+            <button class="btn btn-sm" type="submit">Send test</button>
+          </form>
+        </div>
+        {step.source !== "file" && (
+          <div class="ad-card">
+            <h2>{step.source === "custom" ? "Delete step" : "Original version"}</h2>
+            {step.source === "edited" && step.original && <p class="small">Original: day {step.original.day}, "{step.original.subject}".</p>}
+            <form method="post" action="/api/admin/flows" data-confirm={step.source === "custom" ? "Delete this step?" : "Discard your edits and restore the original wording and day?"}>
+              <input type="hidden" name="flow" value={flow} /><input type="hidden" name="action" value="reset" /><input type="hidden" name="key" value={key} />
+              <button class="btn btn-ghost btn-sm" type="submit" data-testid="step-reset">{step.source === "custom" ? "Delete step" : "Reset to original"}</button>
+            </form>
+          </div>
+        )}
+      </aside>
+    )}
+  </div>
+</Admin>

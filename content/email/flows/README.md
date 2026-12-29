@@ -2,7 +2,10 @@
 
 Automated marketing sequences, one folder per flow and one Markdown file per step. Steps are written and agreed
 in conversation with Claude Code, committed and deployed. They appear in Admin → Email marketing → Flows, where
-the admin can preview each step, send a test and switch the flow on or off. Engine: `src/lib/server/flows.ts`.
+the admin can edit any step (wording and day), switch steps off, add steps, preview, send tests and switch the
+flow on or off. Admin edits are stored in the `flow_steps` table and take precedence over these files: changing
+a file does not change a step the admin has edited until they use "Reset to original". Check the Flows page
+(steps tagged Edited or Added) before changing a file. Engine: `src/lib/server/flows.ts`.
 
 | Folder | Who receives it | Stops when |
 |---|---|---|
