@@ -61,6 +61,16 @@ test("generates carousels, statics and videos with working downloads", async ({ 
   await page.goto("/admin/social?platform=linkedin&format=walkthrough&topic=simulation&v=0");
   await expect(page.getByTestId("social-canvas")).toHaveCount(1);
   expect(await page.getByTestId("social-caption").inputValue()).toContain("utm_campaign=walkthrough-simulation");
+  // Every on-screen caption can be edited before recording; the preview shows the step being edited.
+  const canvas = page.getByTestId("social-canvas");
+  const w0 = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  await page.getByText("Step 3 of", { exact: false }).click();
+  const w1 = await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL());
+  expect(w1).not.toBe(w0);
+  await page.getByTestId("edit-step-2").fill("Spot the change of bank details");
+  expect(await canvas.evaluate((c: HTMLCanvasElement) => c.toDataURL())).not.toBe(w1);
+  await page.getByText("Walkthrough title").click();
+  await page.getByTestId("edit-walk-title").fill("Inside an assignment");
   const [walk] = await Promise.all([page.waitForEvent("download", { timeout: 90_000 }), page.getByTestId("social-record").click()]);
   expect(walk.suggestedFilename()).toMatch(/^ala-linkedin-walkthrough-simulation\.(mp4|webm)$/);
   expect(readFileSync((await walk.path())!).length).toBeGreaterThan(50_000);

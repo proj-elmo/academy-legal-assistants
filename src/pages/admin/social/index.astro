@@ -67,6 +67,11 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 
       <aside class="soc-side">
         <section class="ad-card">
+          <div class="ad-card-head"><h3 style="margin:0">Edit the text</h3></div>
+          <p class="small muted">Edit any text before you download or record: the preview, the PNG, the PDF, the ZIP and the video all use what is written here. Changes are not saved, so download what you need before you generate again.</p>
+          <div id="soc-editor" data-testid="social-editor"></div>
+        </section>
+        <section class="ad-card">
           <div class="ad-card-head"><h3 style="margin:0">Caption</h3><button class="btn btn-sm btn-ghost" type="button" data-copy="soc-caption">Copy</button></div>
           {spec.title && <><label class="small" for="soc-title">Title</label><input id="soc-title" class="input" value={spec.title} /><button class="btn btn-sm btn-ghost" type="button" data-copy="soc-title">Copy title</button></>}
           <textarea id="soc-caption" rows="12" data-testid="social-caption">{spec.caption}</textarea>
@@ -77,11 +82,6 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
         <section class="ad-card">
           <div class="ad-card-head"><h3 style="margin:0">Alt text</h3></div>
           <ol class="soc-alt" data-testid="social-alt">{spec.altText.map((a) => <li>{a}</li>)}</ol>
-        </section>
-        <section class="ad-card">
-          <div class="ad-card-head"><h3 style="margin:0">Edit the text</h3></div>
-          <p class="small muted">Changes redraw the preview straight away. They are not saved: download what you need before you generate again.</p>
-          <div id="soc-editor" data-testid="social-editor"></div>
         </section>
       </aside>
     </div>
@@ -101,7 +101,7 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
 
   <script type="application/json" id="social-spec" set:html={specJson}></script>
   <script>
-    import { canvasBlob, download, drawSlide, drawVideoFrame, drawWalkFrame, loadAssets, loadWalkAssets, pdf, recordVideo, videoLength, videoMime, walkLength, zip, type Spec, type WalkSpec } from "~/scripts/social-render";
+    import { canvasBlob, download, drawSlide, drawVideoFrame, drawWalkFrame, loadAssets, loadWalkAssets, pdf, walkTimeOf, recordVideo, videoLength, videoMime, walkLength, zip, type Spec, type WalkSpec } from "~/scripts/social-render";
 
     document.querySelectorAll<HTMLSelectElement>("select[data-autosubmit]").forEach((s) => s.addEventListener("change", () => {
       const f = s.form!;
@@ -132,9 +132,15 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
       const mk = () => { const c = document.createElement("canvas"); c.width = spec.w; c.height = spec.h; return c; };
       const isVideo = spec.format === "video" || isWalk;
       const canvases: HTMLCanvasElement[] = [];
+      // focus: which part of a video the editor is showing (slide index, or "step-N" for a walkthrough step).
+      let focus: number | string = isWalk ? "step-0" : 0;
       const redraw = () => {
-        if (isVideo) frame(canvases[0]!.getContext("2d")!, isWalk ? 2.4 + 2.2 : Math.min(1.6, length), scratch);
-        else canvases.forEach((c, i) => drawSlide(c.getContext("2d")!, spec, i));
+        if (!isVideo) { canvases.forEach((c, i) => drawSlide(c.getContext("2d")!, spec, i)); return; }
+        const ctx = canvases[0]!.getContext("2d")!;
+        if (isWalk) {
+          const k = typeof focus === "string" ? Number(focus.slice(5)) : focus === 0 ? -1 : wspec.walk.steps.length;
+          frame(ctx, walkTimeOf(wspec, k), scratch);
+        } else drawSlide(ctx, spec, focus as number);
       };
       const scratch = mk();
       if (isVideo) {
@@ -195,33 +201,57 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
         }, true);
       }
 
-      // Text editor: one group of fields per slide; edits redraw immediately.
+      // Text editor: every piece of text in the asset; edits redraw the preview straight away.
       const editor = document.getElementById("soc-editor")!;
-      if (isWalk) { const n = document.createElement("p"); n.className = "small muted"; n.textContent = "Slide 1 is the opening card and slide 2 the closing call to action. Step captions come from content/social/walkthroughs.json."; editor.append(n); }
-      spec.slides.forEach((s, i) => {
+      const group = (title: string, open: boolean, f: number | string) => {
         const box = document.createElement("details");
-        box.className = "soc-edit"; if (i === 0) box.open = true;
-        const sum = document.createElement("summary"); sum.textContent = `Slide ${i + 1}${s.kind === "cta" ? " (call to action)" : ""}`; box.append(sum);
+        box.className = "soc-edit"; box.open = open;
+        const sum = document.createElement("summary"); sum.textContent = title; box.append(sum);
+        if (isVideo) {
+          const show = () => { if (focus !== f) { focus = f; redraw(); } };
+          box.addEventListener("toggle", () => { if (box.open) show(); });
+          box.addEventListener("focusin", show);
+        }
+        editor.append(box);
+        return box;
+      };
+      const input = (box: HTMLElement, label: string, value: string, testid: string, multi: boolean, rows: number, set: (v: string) => void) => {
+        const l = document.createElement("label"); l.className = "small"; l.textContent = label;
+        const el = multi ? document.createElement("textarea") : document.createElement("input");
+        el.value = value; if (multi) (el as HTMLTextAreaElement).rows = rows;
+        el.dataset.testid = testid;
+        el.addEventListener("input", () => { set(el.value); redraw(); });
+        l.append(el); box.append(l);
+      };
+      const slideGroup = (i: number, title: string, open: boolean) => {
+        const s = spec.slides[i]!;
+        const box = group(title, open, i);
         const field = (label: string, key: "eyebrow" | "title" | "body" | "stat" | "bullets", multi = false) => {
-          const l = document.createElement("label"); l.className = "small"; l.textContent = label;
           const v = key === "bullets" ? (s.bullets ?? []).join("\n") : (s[key] ?? "");
-          const input = multi ? document.createElement("textarea") : document.createElement("input");
-          input.value = v; if (multi) (input as HTMLTextAreaElement).rows = key === "bullets" ? 4 : 3;
-          input.dataset.testid = `edit-${i}-${key}`;
-          input.addEventListener("input", () => {
-            if (key === "bullets") s.bullets = input.value.split("\n").map((x) => x.trim()).filter(Boolean);
-            else s[key] = input.value || undefined;
-            redraw();
+          input(box, label, v, `edit-${i}-${key}`, multi, key === "bullets" ? 4 : 3, (val) => {
+            if (key === "bullets") s.bullets = val.split("\n").map((x) => x.trim()).filter(Boolean);
+            else s[key] = val || undefined;
           });
-          l.append(input); box.append(l);
         };
         if (s.kind !== "cta") field("Eyebrow", "eyebrow");
         if (s.kind === "stat" || s.kind === "price") field("Figure", "stat");
         field(s.kind === "cta" ? "Button heading" : "Heading", "title");
         if (s.bullets) field("Bullet points (one per line)", "bullets", true);
         else field(s.kind === "cta" ? "Link shown" : "Text", "body", true);
-        editor.append(box);
-      });
+      };
+      const label = (i: number) => (spec.format === "carousel" || spec.format === "video" ? `Slide ${i + 1}` : "Image");
+      if (isWalk) {
+        slideGroup(0, "Opening card", false);
+        const tb = group("Walkthrough title (shown above every caption)", false, "step-0");
+        input(tb, "Title", wspec.walk.title, "edit-walk-title", false, 1, (v) => { wspec.walk.title = v; });
+        wspec.walk.steps.forEach((st, k) => {
+          const box = group(`Step ${k + 1} of ${wspec.walk.steps.length}`, k === 0, `step-${k}`);
+          input(box, "Caption on screen", st.caption, `edit-step-${k}`, true, 2, (v) => { st.caption = v; });
+        });
+        slideGroup(1, "Closing card (call to action)", false);
+      } else {
+        spec.slides.forEach((s, i) => slideGroup(i, `${label(i)}${s.kind === "cta" ? " (call to action)" : ""}`, i === 0));
+      }
     }
   </script>
 </Admin>

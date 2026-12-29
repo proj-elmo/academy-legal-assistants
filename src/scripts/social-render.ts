@@ -516,6 +516,13 @@ function stepTimes(s: WalkStep) {
   const click = moveStart + MOVE;
   return { hold, moveStart, click, dur: s.target ? click + 0.5 : CAM_END + hold + 0.7 };
 }
+/** A time at which step k (or -1 for the opening card, steps.length for the closing card) is fully on screen. */
+export function walkTimeOf(spec: WalkSpec, k: number) {
+  if (k < 0) return INTRO * 0.6;
+  let t = INTRO;
+  for (let i = 0; i < Math.min(k, spec.walk.steps.length); i++) t += stepTimes(spec.walk.steps[i]!).dur;
+  return k >= spec.walk.steps.length ? t + OUTRO * 0.7 : t + CAM_END + 0.35;
+}
 export const walkLength = (spec: WalkSpec) => INTRO + spec.walk.steps.reduce((t, s) => t + stepTimes(s).dur, 0) + OUTRO;
 
 /** Camera rectangle (screen CSS pixels) with the frame's aspect, framing the zoom area with a margin. */
