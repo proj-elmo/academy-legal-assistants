@@ -1,0 +1,110 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { certificateDetail } from "~/lib/server/certificates-admin";
+import { fmtDateTime, fmtShort, londonDay } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const c = await certificateDetail(String(Astro.params.id ?? ""));
+if (!c) return new Response("Not found", { status: 404 });
+const s = await getSettings();
+const recorded = Boolean(c.issued_by);
+const ev = c.evidence;
+const today = londonDay();
+const TIER: Record<string, string> = { free: "Registered", certified: "ALA Certified", active: "Active ALA Certified" };
+const ACTION: Record<string, string> = {
+  "certificate.issued": "Issued by the platform", "admin.certificate_record": "Recorded by an administrator", "admin.certificate_amend": "Amended",
+  "admin.certificate_revoke": "Revoked", "admin.certificate_reinstate": "Reinstated",
+};
+const reason = (j: string | null) => { try { const d = JSON.parse(j ?? "{}"); return d.reason ?? ""; } catch { return ""; } };
+---
+<Admin title={c.credential_id} crumbs={[["/admin/certificates", "Certificates"]]}>
+  <div class="ad-head">
+    <div>
+      <h1 class="mono">{c.credential_id}</h1>
+      <p>{c.holder_name} · {c.email} · <span class={`tag ${c.status === "valid" ? "tag-ok" : "tag-bad"}`} data-testid="cert-status">{c.status}</span> · directory: <strong data-testid="cert-tier">{TIER[c.tier] ?? c.tier ?? "—"}</strong></p>
+    </div>
+    <div class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Public verification page</a>
+      {c.slug && c.listed ? <a class="btn btn-outline btn-sm" href={`/directory/${c.slug}`} target="_blank" rel="noopener">Directory profile</a> : <span class="tag tag-muted">Not listed</span>}
+      <a class="btn btn-ghost btn-sm" href={`/admin/users/${c.user_id}`}>Account</a>
+    </div>
+  </div>
+
+  <div class="ad-grid" style="grid-template-columns: minmax(0, 1.3fr) minmax(280px, 1fr); align-items:start">
+    <div>
+      <form class="ad-card" method="post" action="/api/admin/certificates" data-testid="amend-form">
+        <h2>Amend</h2>
+        <input type="hidden" name="action" value="amend" /><input type="hidden" name="credential_id" value={c.credential_id} />
+        <div class="ad-form-grid">
+          <div class="field"><label for="a-holder">Full name on the certificate</label><input id="a-holder" name="holder_name" type="text" required maxlength="80" value={c.holder_name} /></div>
+          <div class="field"><label for="a-issued">Certificate date</label><input id="a-issued" name="issued_on" type="date" max={today} value={londonDay(c.issued_at)} /></div>
+        </div>
+        {recorded && ev && (
+          <>
+            <div class="ad-form-grid">
+              <div class="field"><label for="a-assessed">Date of the final examination</label><input id="a-assessed" name="assessed_on" type="date" required max={today} value={ev.assessedOn} /></div>
+              <div class="field"><label for="a-score">Final examination score, %</label><input id="a-score" name="score_percent" type="number" required min={s.assessment.examPassPercent} max="100" step="0.1" value={ev.scorePercent} /></div>
+              <div class="field"><label for="a-marked">Marked by</label><input id="a-marked" name="marked_by" type="text" required maxlength="120" value={ev.markedBy} /></div>
+              <div class="field"><label for="a-ref">Reference</label><input id="a-ref" name="reference" type="text" maxlength="120" value={ev.reference ?? ""} /></div>
+            </div>
+            <div class="field"><label for="a-notes">Notes</label><textarea id="a-notes" name="notes" rows="2" maxlength="2000">{ev.notes ?? ""}</textarea></div>
+          </>
+        )}
+        {!recorded && <p class="small muted">Issued by the platform from the candidate's own results: the score cannot be changed here.</p>}
+        <div class="field"><label for="a-reason">Reason for the change</label><input id="a-reason" name="reason" type="text" required maxlength="300" placeholder="Name misspelt on the original record" /></div>
+        <button class="btn btn-sm" type="submit">Save changes</button>
+        <p class="small muted" style="margin-top:.6rem">The certificate PDF is regenerated with the new details. The credential ID never changes.</p>
+      </form>
+
+      <section class="ad-card ad-section">
+        <h2>History</h2>
+        <ul class="small" style="margin:0;padding-left:1.1rem;display:grid;gap:.3rem" data-testid="cert-history">
+          {c.history.map((h: any) => <li>{fmtDateTime(h.created_at)} · {ACTION[h.action] ?? h.action}{h.actor_email && ` by ${h.actor_email}`}{reason(h.detail_json) && ` · ${reason(h.detail_json)}`}</li>)}
+          {!c.history.length && <li class="muted">No history recorded.</li>}
+        </ul>
+      </section>
+    </div>
+
+    <aside class="ins-stack">
+      <section class="ad-card" data-testid="cert-evidence">
+        <h2>Record (administrators only)</h2>
+        <dl class="ins-kv">
+          <dt>Issued</dt><dd>{fmtShort(c.issued_at)}{recorded ? ` · recorded by ${c.issued_by_email ?? "an administrator"}` : " · by the platform"}</dd>
+          <dt>Final examination</dt><dd>{c.exam_score === null ? "—" : `${Math.round(c.exam_score * 1000) / 10}%`}{ev && ` on ${fmtShort(Date.parse(`${ev.assessedOn}T12:00:00Z`))}`}</dd>
+          {ev && <><dt>Marked by</dt><dd>{ev.markedBy}</dd>{ev.reference && <><dt>Reference</dt><dd>{ev.reference}</dd></>}{ev.notes && <><dt>Notes</dt><dd>{ev.notes}</dd></>}</>}
+          {c.amended_at && <><dt>Last amended</dt><dd>{fmtDateTime(c.amended_at)}</dd></>}
+          <dt>Account</dt><dd>{c.last_login_at ? `signed in ${fmtShort(c.last_login_at)}` : "has not signed in yet"}</dd>
+        </dl>
+        <p class="small muted">None of this is public. The verification page and directory look the same for every certificate.</p>
+      </section>
+
+      <form class="ad-card" method="post" action="/api/admin/certificates" data-testid="membership-form">
+        <h2>Membership paid away from the platform</h2>
+        <input type="hidden" name="action" value="membership" /><input type="hidden" name="credential_id" value={c.credential_id} />
+        <p class="small">{c.offline_until ? <>Paid until <strong>{fmtShort(c.offline_until)}</strong>.</> : "None recorded."} With a current membership and the annual CPD met, the holder shows as Active ALA Certified.</p>
+        <div class="field"><label for="m-until">Paid until</label><input id="m-until" name="membership_until" type="date" min={today} value={c.offline_until ? londonDay(c.offline_until) : ""} /></div>
+        <div class="ad-actions"><button class="btn btn-sm" type="submit">Save</button>{c.offline_until && <button class="btn btn-ghost btn-sm" type="submit" name="end" value="1" formnovalidate>End now</button>}</div>
+      </form>
+
+      <div class="ad-card">
+        <h2>{c.status === "valid" ? "Revoke" : "Reinstate"}</h2>
+        {c.status === "valid" ? (
+          <form method="post" action="/api/admin/certificates" data-confirm={`Revoke ${c.credential_id}? Public verification will show it as revoked.`}>
+            <input type="hidden" name="action" value="revoke" /><input type="hidden" name="credential_id" value={c.credential_id} /><input type="hidden" name="_back" value={`/admin/certificates/${c.credential_id}`} />
+            <div class="field"><label for="r-reason">Reason</label><input id="r-reason" name="reason" type="text" required maxlength="300" /></div>
+            <button class="btn btn-danger btn-sm" type="submit">Revoke</button>
+          </form>
+        ) : (
+          <form method="post" action="/api/admin/certificates" data-confirm={`Reinstate ${c.credential_id}?`}>
+            <input type="hidden" name="action" value="reinstate" /><input type="hidden" name="credential_id" value={c.credential_id} /><input type="hidden" name="_back" value={`/admin/certificates/${c.credential_id}`} />
+            <p class="small">Revoked {fmtShort(c.revoked_at)}: {c.revoked_reason}</p>
+            <button class="btn btn-outline btn-sm" type="submit">Reinstate</button>
+          </form>
+        )}
+      </div>
+    </aside>
+  </div>
+</Admin>

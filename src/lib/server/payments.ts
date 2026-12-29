@@ -519,7 +519,7 @@ export async function fulfilEnrolment(o: {
  * Membership changed: let the CPD engine make sure the certification period exists and apply any
  * renewal or reinstatement that is now due (e.g. a lapsed holder with enough CPD rejoins).
  */
-async function initialiseVerification(userId: string) {
+export async function initialiseVerification(userId: string) {
   const { ensurePeriod, maintainCertification } = await import("./cpd");
   await ensurePeriod(userId);
   await maintainCertification(userId);

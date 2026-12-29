@@ -1,0 +1,101 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin, readBody, sameOrigin, flash } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { AVAILABILITY, PRACTICE_AREAS, SOFTWARE } from "~/lib/server/directory";
+import { issueRecordedCertificate } from "~/lib/server/certificates-admin";
+import { londonDay } from "~/lib/server/time";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+let error = "";
+let v: Record<string, any> = { with_profile: "1", send_email: "1" };
+if (Astro.request.method === "POST") {
+  if (!sameOrigin(Astro.request)) return new Response("Forbidden", { status: 403 });
+  v = await readBody(Astro.request);
+  try {
+    const r = await issueRecordedCertificate(me, v, Astro.request);
+    flash(Astro, `Certificate ${r.credential} recorded${r.createdAccount ? " and a member account created" : ""}.`, "ok");
+    return Astro.redirect(`/admin/certificates/${r.credential}`, 303);
+  } catch (e) {
+    error = e instanceof Error ? e.message : "Not saved.";
+  }
+}
+const val = (k: string) => (typeof v[k] === "string" ? v[k] : "");
+const arr = (k: string): string[] => (Array.isArray(v[k]) ? v[k] : v[k] ? [v[k]] : []).map(String);
+const roles = arr("emp_role"), orgs = arr("emp_org"), froms = arr("emp_from"), tos = arr("emp_to"), sums = arr("emp_summary");
+const empRows = Math.max(2, roles.length);
+const today = londonDay();
+---
+<Admin title="Record a certificate" crumbs={[["/admin/certificates", "Certificates"]]}>
+  <div class="ad-head">
+    <div><h1>Record a certificate</h1><p>For a candidate who completed the ALA Certified Legal Assistant assessments away from the platform. The certificate, badge, verification page and directory profile are exactly the same as for candidates assessed on the platform; the evidence below is seen by administrators only.</p></div>
+  </div>
+  {error && <div class="notice notice-bad ad-section" role="alert" data-testid="record-error">{error}</div>}
+  <form method="post" class="ad-section" data-testid="record-form" style="max-width:62rem">
+    <fieldset class="ad-card ad-fieldset">
+      <legend>Candidate</legend>
+      <div class="ad-form-grid">
+        <div class="field"><label for="email">Email address</label><input id="email" name="email" type="email" required maxlength="200" value={val("email")} /><p class="hint">Sign-in links and directory enquiries go here. Never shown publicly. An existing account with this address is used; otherwise one is created.</p></div>
+        <div class="field"><label for="holder_name">Full name on the certificate</label><input id="holder_name" name="holder_name" type="text" required maxlength="80" value={val("holder_name")} /></div>
+      </div>
+    </fieldset>
+
+    <fieldset class="ad-card ad-fieldset">
+      <legend>Assessment evidence (administrators only)</legend>
+      <div class="ad-form-grid">
+        <div class="field"><label for="assessed_on">Date of the final examination</label><input id="assessed_on" name="assessed_on" type="date" required max={today} value={val("assessed_on")} /></div>
+        <div class="field"><label for="score_percent">Final examination score, %</label><input id="score_percent" name="score_percent" type="number" required min={s.assessment.examPassPercent} max="100" step="0.1" value={val("score_percent")} /><p class="hint">Pass mark: {s.assessment.examPassPercent}%.</p></div>
+        <div class="field"><label for="marked_by">Marked by</label><input id="marked_by" name="marked_by" type="text" required maxlength="120" value={val("marked_by")} /><p class="hint">The person who marked or invigilated it.</p></div>
+        <div class="field"><label for="reference">Reference (optional)</label><input id="reference" name="reference" type="text" maxlength="120" value={val("reference")} /><p class="hint">Where the marked papers or records are kept.</p></div>
+      </div>
+      <div class="field"><label for="notes">Notes (optional)</label><textarea id="notes" name="notes" rows="2" maxlength="2000">{val("notes")}</textarea></div>
+      <div class="ad-form-grid">
+        <div class="field"><label for="issued_on">Certificate date</label><input id="issued_on" name="issued_on" type="date" max={today} value={val("issued_on") || today} /><p class="hint">Shown on the certificate. On or after the examination date.</p></div>
+        <div class="field"><label for="membership_until">Membership paid until (optional)</label><input id="membership_until" name="membership_until" type="date" min={today} value={val("membership_until")} /><p class="hint">For membership paid away from the platform. With a current membership the holder is Active ALA Certified; nothing renews automatically.</p></div>
+      </div>
+      <label class="check"><input type="checkbox" name="confirm_passed" value="1" required checked={val("confirm_passed") === "1"} /> <span>The candidate passed every module assessment, the certification simulations and the final examination of the ALA Certified Legal Assistant programme, and the records are kept. (This is what the public verification page states for every certificate.)</span></label>
+    </fieldset>
+
+    <fieldset class="ad-card ad-fieldset">
+      <legend>Directory profile</legend>
+      <label class="check"><input type="checkbox" name="with_profile" value="1" checked={val("with_profile") === "1"} /> <span>Fill in the directory profile now (the member can edit it after signing in)</span></label>
+      <div class="ad-form-grid" style="margin-top:.8rem">
+        <div class="field"><label for="display_name">Name shown on profile</label><input id="display_name" name="display_name" type="text" maxlength="80" value={val("display_name")} placeholder="Defaults to the certificate name" /></div>
+        <div class="field"><label for="years_experience">Years of experience</label><input id="years_experience" name="years_experience" type="number" min="0" max="60" value={val("years_experience")} /></div>
+        <div class="field"><label for="headline">Headline</label><input id="headline" name="headline" type="text" maxlength="120" value={val("headline")} /></div>
+        <div class="field"><label for="location">Location</label><input id="location" name="location" type="text" maxlength="80" value={val("location")} /></div>
+        <div class="field"><label for="availability">Availability</label><select id="availability" name="availability"><option value="">Not stated</option>{AVAILABILITY.map((a) => <option value={a} selected={val("availability") === a}>{a}</option>)}</select></div>
+        <div class="field"><label for="hourly_rate">Hourly rate, £ (optional)</label><input id="hourly_rate" name="hourly_rate" type="text" inputmode="decimal" value={val("hourly_rate")} placeholder="15 to 500" /></div>
+      </div>
+      <div class="field"><label for="bio">About</label><textarea id="bio" name="bio" rows="3" maxlength="1500">{val("bio")}</textarea></div>
+      <div class="field"><label for="experience_summary">Experience summary</label><textarea id="experience_summary" name="experience_summary" rows="3" maxlength="1500">{val("experience_summary")}</textarea></div>
+      <h3 class="small" style="margin:.6rem 0 .3rem">Employment history</h3>
+      {Array.from({ length: empRows }, (_, i) => (
+        <div class="ad-form-grid" style="grid-template-columns: 2fr 2fr 1fr 1fr; margin-bottom:.3rem">
+          <div class="field"><label for={`er-${i}`}>Role</label><input id={`er-${i}`} name="emp_role" type="text" maxlength="100" value={roles[i] ?? ""} /></div>
+          <div class="field"><label for={`eo-${i}`}>Organisation</label><input id={`eo-${i}`} name="emp_org" type="text" maxlength="120" value={orgs[i] ?? ""} /></div>
+          <div class="field"><label for={`ef-${i}`}>From</label><input id={`ef-${i}`} name="emp_from" type="text" maxlength="20" value={froms[i] ?? ""} placeholder="2021" /></div>
+          <div class="field"><label for={`et-${i}`}>To</label><input id={`et-${i}`} name="emp_to" type="text" maxlength="20" value={tos[i] ?? ""} placeholder="Present" /></div>
+          <div class="field" style="grid-column:1 / -1"><label for={`es-${i}`}>Summary</label><input id={`es-${i}`} name="emp_summary" type="text" maxlength="600" value={sums[i] ?? ""} /></div>
+        </div>
+      ))}
+      <fieldset class="ad-fieldset" style="border:0;padding:0"><legend class="small">Practice areas</legend><div class="pe-checks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.3rem">{PRACTICE_AREAS.map((a) => <label class="check"><input type="checkbox" name="practice_areas" value={a} checked={arr("practice_areas").includes(a)} /> {a}</label>)}</div></fieldset>
+      <fieldset class="ad-fieldset" style="border:0;padding:0"><legend class="small">Software</legend><div class="pe-checks" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:.3rem">{SOFTWARE.map((a) => <label class="check"><input type="checkbox" name="software" value={a} checked={arr("software").includes(a)} /> {a}</label>)}</div></fieldset>
+      <div class="ad-form-grid">
+        <div class="field"><label for="skills">Skills</label><input id="skills" name="skills" type="text" value={val("skills")} placeholder="Separate with commas" /></div>
+        <div class="field"><label for="qualifications">Qualifications</label><input id="qualifications" name="qualifications" type="text" value={val("qualifications")} placeholder="Separate with commas" /></div>
+        <div class="field"><label for="languages">Languages</label><input id="languages" name="languages" type="text" value={val("languages")} placeholder="English, Welsh" /></div>
+      </div>
+      <label class="check"><input type="checkbox" name="listed" value="1" checked={val("listed") === "1"} /> <span>List the profile in the public directory</span></label>
+      <label class="check" style="margin-top:.4rem"><input type="checkbox" name="confirm_listing" value="1" checked={val("confirm_listing") === "1"} /> <span>The candidate agreed to be listed in the public directory with these details</span></label>
+      <div class="field" style="margin-top:.4rem"><label for="consent_note">How and when they agreed (optional)</label><input id="consent_note" name="consent_note" type="text" maxlength="300" value={val("consent_note")} placeholder="Signed listing form, 12 January 2027" /></div>
+    </fieldset>
+
+    <div class="ad-card">
+      <label class="check"><input type="checkbox" name="send_email" value="1" checked={val("send_email") === "1"} /> <span>Email the candidate their certificate (the same email as for platform certification)</span></label>
+      <div class="ad-actions" style="margin-top:.8rem"><button class="btn" type="submit" data-testid="record-submit">Record certificate</button><a class="btn btn-ghost" href="/admin/certificates">Cancel</a></div>
+    </div>
+  </form>
+</Admin>

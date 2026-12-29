@@ -41,7 +41,7 @@ const back = Astro.url.pathname + Astro.url.search;
 <Admin title="Certificates">
   <div class="ad-head">
     <div><h1>Certificates</h1><p>{num(rows.length)} shown. The earned qualification is permanent unless revoked; Active ALA Certified status depends on membership and the annual CPD requirement (<a href="/admin/cpd">CPD</a>).</p></div>
-    <a class="btn btn-outline btn-sm" href="/api/admin/export/certificates">Export CSV</a>
+    <div class="ad-actions"><a class="btn btn-sm" href="/admin/certificates/new" data-testid="record-certificate">Record a certificate</a><a class="btn btn-outline btn-sm" href="/api/admin/export/certificates">Export CSV</a></div>
   </div>
 
   <section class="ad-card mb-1">
@@ -73,7 +73,7 @@ const back = Astro.url.pathname + Astro.url.search;
     <tbody>
       {rows.map((c) => { const [vl, vc] = verState(c); return (
         <tr class={c.status === "revoked" ? "dim" : ""}>
-          <td class="nowrap"><span class="mono">{c.credential_id}</span><br /><a class="small" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Public verify page</a></td>
+          <td class="nowrap"><a class="mono" href={`/admin/certificates/${c.credential_id}`}>{c.credential_id}</a><br /><a class="small" href={`/verify/${c.credential_id}`} target="_blank" rel="noopener">Public verify page</a></td>
           <td><a href={`/admin/users/${c.user_id}`}>{c.holder_name}</a><br /><span class="small muted">{c.email}</span></td>
           <td class="nowrap">{fmtShort(c.issued_at)}</td>
           <td class="num">{c.exam_score === null ? "—" : `${Math.round(c.exam_score * 100)}%`}</td>
