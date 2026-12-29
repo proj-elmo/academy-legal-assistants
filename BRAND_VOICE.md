@@ -282,3 +282,15 @@ These public pages were studied while this guide was written. The techniques we 
 - **Institute of Legal Secretaries and PAs, Diploma:** it uses terminology the audience recognises (legal secretaries, PAs, legal administrators, legal assistants). A facts panel gives start date, study times, duration, fee and payment plan, and it addresses firms enrolling their own staff. What to avoid: "leverage", "journey", "Don't miss out!" and unverified pass-rate claims.
 - **Forage, Bird & Bird commercial law simulation:** the tasks are specific ("Review grounds for a trade mark infringement claim and prepare a memo for a client · 2–3 hours"), with "What you'll learn" and "What you'll do" pairs. A facts strip says self-paced, the hours, and whether it is graded. "How it works" gives numbered concrete steps, and it connects the work to CVs and interviews. What to avoid: "stand out" and selection statistics.
 - **The University of Law, Career finder (legal secretary):** headings are written as the questions people search for ("How do you become a legal secretary in the UK?", "Do you need a degree…?", "What is the difference between a paralegal and a legal secretary?"). It answers frankly ("There is no 'route'"), in plain, accessible educational language. This is the model for Insights.
+
+## 18. Social media register (founder direction, 29 December 2026)
+
+Social posts are the Academy's shop window, so they may be less restrained than the website. Everything they say must still be true, and the reader stays at the centre of every post.
+
+- **Start from the reader's situation.** Open with a problem the reader recognises in their own words, then show what the programme does about it. Examples: experience that does not show on a CV, no time to study around a job, firms that will not hand client files to an unknown VA, the legal assistant role changing with technology, AML and remote working.
+- **Write to one audience at a time.** Use the readers in §1 (legal secretaries, legal assistants seeking progression, legal VAs, administrative professionals moving into law, international professionals supporting firms in England and Wales) and say who the post is for.
+- **Benefits are about keeping up.** Lead on showing employers that your knowledge matches what firms expect of support staff now (legal technology, onboarding and AML, data security and payment fraud, remote working), not on credential verification, which is a detail rather than a selling point.
+- **Be direct.** Second person throughout. Short, punchy headlines are fine, and a hook may be a question when the following slide or sentence develops it. Keep sentences complete.
+- **Keep the call to action to words.** The closing slide shows the call to action only; the link goes in the caption (or "link in bio").
+- **Limits that do not move:** no promises of employment, interviews, enquiries or income; no invented statistics, testimonials or outcomes; no claim that firms require ALA certification; no knocking named competitors; prices and counts from settings only; §7 phrases, exclamation marks and em dashes stay out; certification is never described as regulated.
+

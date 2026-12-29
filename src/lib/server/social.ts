@@ -88,8 +88,8 @@ export const FORMATS: Record<FormatId, string> = { static: "Static image", carou
 export const CONTENT_TYPES: Record<ContentType, { label: string; hint: string }> = {
   informative: { label: "Informative", hint: "What certification involves and how it works" },
   awareness: { label: "Awareness (practice notes)", hint: "Useful points from real lessons, for legal assistants generally" },
-  benefits: { label: "Benefits", hint: "What a learner gets: a verifiable credential, flexible study, practical skills" },
-  credibility: { label: "Credibility", hint: "Who developed it, assessment and verification" },
+  benefits: { label: "Benefits", hint: "Keeping up with what firms expect in 2027, a stronger CV, study around work, practical skills" },
+  credibility: { label: "Credibility", hint: "Who developed it and the England and Wales practice it is built on" },
   comprehensive: { label: "Comprehensive course", hint: "The syllabus and the platform" },
   fees: { label: "Affordable fees", hint: "Prices, instalments and membership, from settings" },
   work: { label: "Getting work (directory)", hint: "The directory, for legal assistants and legal VAs" },
@@ -310,7 +310,7 @@ export async function generateSocial(input: { platform?: string; type?: string; 
   } else {
     const max = format === "video" ? 6 : pid === "x" ? 3 : 9;
     base = a.slides.slice(0, max).map(fill);
-    base.push({ kind: "cta", title: a.cta, body: linkLabel });
+    base.push({ kind: "cta", title: a.cta });
   }
   const slides: Slide[] = base.map((s, i) => ({ ...s, theme: s.kind === "cover" || s.kind === "cta" ? "green" : i % 2 ? "ivory" : "green" }));
   if (single) slides[0]!.theme = variant % 2 ? "ivory" : "green";
@@ -349,7 +349,7 @@ async function walkthroughSpec(pid: PlatformId, p: PlatformDef, w: number, h: nu
   const steps = def.steps.map((s, i) => ({ ...cap.steps[i]!, caption: fillVars(s.caption, vars), scroll: s.scroll, hold: s.hold }));
   const slides: Slide[] = [
     { kind: "cover", eyebrow: "Platform walkthrough", title: def.title, body: "Recorded on the ALA platform with a demonstration account.", theme: "green" },
-    { kind: "cta", title: cta, body: linkLabel, theme: "green" },
+    { kind: "cta", title: cta, theme: "green" },
   ];
   return {
     platform: pid, platformLabel: p.label, format: "walkthrough", type, w, h,

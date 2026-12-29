@@ -245,20 +245,18 @@ export function drawSlide(ctx: Ctx, spec: Spec, i: number, anim: Anim | null = n
     const es = Math.min(W, H) * 0.26;
     let y = H * 0.24;
     fade(0, () => { if (em) ctx.drawImage(em, (W - es) / 2, y, es, es); });
-    y += es + 80 * u;
+    y += es + 110 * u;
+    // The call to action is words only: the link goes in the caption.
     fade(0.25, () => {
-      const t = fit(ctx, s.title ?? spec.cta, W - pad * 2, 220 * u, 92 * u, 48 * u, 400, 1.1, 2);
-      ctx.fillStyle = ink; ctx.textAlign = "center";
-      t.lines.forEach((l, k) => ctx.fillText(l, W / 2, y + t.size + k * t.size * 1.1));
+      const label = s.title || spec.cta;
+      const t = fit(ctx, label, W - pad * 2 - 120 * u, 230 * u, 76 * u, 40 * u, 600, 1.15, 2);
+      font(ctx, t.size, 600);
+      const tw = Math.max(...t.lines.map((l) => ctx.measureText(l).width)) + 120 * u;
+      const bh = t.lines.length * t.size * 1.15 + 70 * u;
+      roundRect(ctx, (W - tw) / 2, y, tw, bh, 8 * u); ctx.fillStyle = C.gold; ctx.fill();
+      ctx.fillStyle = C.ivory; ctx.textAlign = "center";
+      t.lines.forEach((l, k) => ctx.fillText(l, W / 2, y + 35 * u + t.size * 0.9 + k * t.size * 1.15));
       ctx.textAlign = "left";
-    });
-    fade(0.5, () => {
-      font(ctx, 38 * u, 600, 1 * u);
-      const label = s.body ?? spec.linkLabel;
-      const tw = ctx.measureText(label).width + 80 * u;
-      const by = y + 230 * u;
-      roundRect(ctx, (W - tw) / 2, by, tw, 90 * u, 6 * u); ctx.fillStyle = C.gold; ctx.fill();
-      ctx.fillStyle = C.ivory; ctx.textAlign = "center"; ctx.fillText(label, W / 2, by + 58 * u); ctx.textAlign = "left";
     });
     ctx.restore();
     return;
@@ -352,8 +350,6 @@ export function drawSlide(ctx: Ctx, spec: Spec, i: number, anim: Anim | null = n
     const tw = ctx.measureText(label).width + 64 * u;
     roundRect(ctx, pad, by, tw, 76 * u, 6 * u); ctx.fillStyle = C.gold; ctx.fill();
     ctx.fillStyle = C.ivory; ctx.fillText(label, pad + 32 * u, by + 50 * u);
-    font(ctx, 26 * u, 400, 0); ctx.fillStyle = soft;
-    ctx.fillText(spec.linkLabel, pad + tw + 28 * u, by + 48 * u);
   }
 
   if (anim && spec.format === "video") {
@@ -509,7 +505,10 @@ interface Box { x: number; y: number; w: number; h: number }
 export interface Walk { vw: number; vh: number; title: string; steps: WalkStep[] }
 export type WalkSpec = Spec & { walk: Walk };
 
-const INTRO = 2.4, OUTRO = 3.4, TRANS = 0.55, CAM_END = 1.05, MOVE = 0.85;
+// Each step: the new screen fades in zoomed right out (TRANS), the whole screen holds (WIDE), the camera
+// zooms in on the action (ZOOM_IN), the cursor clicks, then the camera zooms back out (ZOOM_OUT).
+const INTRO = 2.4, OUTRO = 3.4, TRANS = 0.3, WIDE = 0.75, ZOOM_IN = 0.8, ZOOM_OUT = 0.55, MOVE = 0.85;
+const CAM_END = TRANS + WIDE + ZOOM_IN;
 
 export function loadWalkAssets(spec: WalkSpec) {
   return Promise.all([loadAssets(spec), ...spec.walk.steps.map((s) => loadImage(s.img))]).then(() => undefined);
@@ -519,7 +518,8 @@ function stepTimes(s: WalkStep) {
   const hold = s.hold ?? 1.0;
   const moveStart = CAM_END + hold * 0.55;
   const click = moveStart + MOVE;
-  return { hold, moveStart, click, dur: s.target ? click + 0.5 : CAM_END + hold + 0.7 };
+  const outStart = s.target ? click + 0.55 : CAM_END + hold + 0.4;
+  return { hold, moveStart, click, outStart, dur: outStart + ZOOM_OUT };
 }
 /** A time at which step k (or -1 for the opening card, steps.length for the closing card) is fully on screen. */
 export function walkTimeOf(spec: WalkSpec, k: number) {
@@ -530,18 +530,24 @@ export function walkTimeOf(spec: WalkSpec, k: number) {
 }
 export const walkLength = (spec: WalkSpec) => INTRO + spec.walk.steps.reduce((t, s) => t + stepTimes(s).dur, 0) + OUTRO;
 
-/** Camera rectangle (screen CSS pixels) with the frame's aspect, framing the zoom area with a margin. */
+/** The whole captured screen: shown "contained" in the frame, like a device, when the camera is zoomed out. */
+const fullView = (walk: Walk): Box => ({ x: 0, y: 0, w: walk.vw, h: walk.vh });
+/** Camera rectangle (screen CSS pixels) with the frame's aspect, framing the zoom area with a generous margin. */
 function camera(walk: Walk, z: Box | null, A: number): Box {
-  // With no zoom area, frame the whole screen; in a taller frame, the main content column.
-  const fullW = Math.min(walk.vw, walk.vh * A);
-  const full = { x: Math.min(walk.vw * 0.155, walk.vw - fullW), y: 0, w: fullW, h: fullW / A };
+  const full = fullView(walk);
   if (!z) return full;
-  let w = z.w * 1.16, h = z.h * 1.16;
+  let w = z.w * 1.35, h = z.h * 1.35;
   if (w / h < A) w = h * A; else h = w / A;
-  w = Math.max(w, 560 * Math.min(1, A / 1.6)); h = w / A;
-  if (w >= fullW || h >= walk.vh) return { ...full, x: Math.min(Math.max(0, z.x - 12), walk.vw - fullW) };
+  w = Math.max(w, walk.vw * (A >= 1.4 ? 0.55 : 0.42)); h = w / A;
+  if (w >= walk.vw * 0.92 || h >= walk.vh * 0.92) return full;
   const cx = z.x + z.w / 2, cy = z.y + z.h / 2;
   return { x: Math.min(Math.max(0, cx - w / 2), walk.vw - w), y: Math.min(Math.max(0, cy - h / 2), walk.vh - h), w, h };
+}
+/** Where a camera box lands inside the frame: it fills the frame at the frame's aspect, and is letterboxed otherwise. */
+function destRect(cam: Box, fx: number, fy: number, fw: number, fh: number) {
+  const a = cam.w / cam.h, A = fw / fh;
+  if (a > A) { const h = fw / a; return { x: fx, y: fy + (fh - h) / 2, w: fw, h }; }
+  const w = fh * a; return { x: fx + (fw - w) / 2, y: fy, w, h: fh };
 }
 const lerp = (a: number, b: number, p: number) => a + (b - a) * p;
 const lerpBox = (a: Box, b: Box, p: number): Box => ({ x: lerp(a.x, b.x, p), y: lerp(a.y, b.y, p), w: lerp(a.w, b.w, p), h: lerp(a.h, b.h, p) });
@@ -552,14 +558,16 @@ function walkLayout(W: number, H: number) {
   const u = Math.min(W, H) / 1080;
   const pad = 50 * u;
   const bar = 40 * u;
-  const A = H / W > 1.5 ? 0.95 : H / W > 1.2 ? 1.45 : 1.6;
+  const A = H / W > 1.5 ? 1.2 : H / W > 1.2 ? 1.45 : 1.6;
   const capTop = 80 * u + 64 * u + 50 * u;
   const footerTop = H - 80 * u - 60 * u;
   // Leave room for at least two lines of caption above the frame.
   const fh = Math.min((W - pad * 2) / A, footerTop - 30 * u - (capTop + 150 * u + bar + 46 * u));
   const fw = fh * A;
   const fx = (W - fw) / 2;
-  const fy = footerTop - 30 * u - fh;
+  // Centre the frame in the space between the caption and the footer.
+  const spaceTop = capTop + 150 * u + bar + 46 * u, spaceBottom = footerTop - 30 * u;
+  const fy = Math.max(spaceTop, spaceTop + (spaceBottom - spaceTop - fh) / 2);
   return { u, pad, bar, A, fx, fy, fw, fh, capTop, capBottom: fy - bar - 46 * u };
 }
 
@@ -581,7 +589,8 @@ function drawShot(ctx: Ctx, walk: Walk, src: string, cam: Box, x: number, y: num
   if (!img || alpha <= 0) return;
   const k = img.width / walk.vw;
   ctx.save(); ctx.globalAlpha *= alpha;
-  ctx.drawImage(img, cam.x * k, cam.y * k, cam.w * k, cam.h * k, x, y + dy, w, h);
+  const d = destRect(cam, x, y, w, h);
+  ctx.drawImage(img, cam.x * k, cam.y * k, cam.w * k, cam.h * k, d.x, d.y + dy, d.w, d.h);
   ctx.restore();
 }
 
@@ -641,10 +650,11 @@ export function drawWalkFrame(ctx: Ctx, spec: WalkSpec, t: number, scratch: HTML
   ctx.fillStyle = "#22342C"; roundRect(ctx, fx + 90 * u, fy - bar + 8 * u, Math.min(fw - 180 * u, 440 * u), bar - 16 * u, 8 * u); ctx.fill();
   font(ctx, 15 * u, 400); ctx.fillStyle = C.mutedD; ctx.fillText("academyoflegalassistants.com", fx + 106 * u, fy - bar / 2 + 5 * u);
 
-  // Camera: eases from the previous step's framing to this step's.
-  const camPrev = camera(walk, prev ? prev.zoom : null, A);
+  // Camera: starts on the whole screen, zooms in on the action, then zooms back out for the next step.
+  const full = fullView(walk);
   const camNow = camera(walk, s.zoom, A);
-  let cam = lerpBox(camPrev, camNow, easeInOut((lt - 0.15) / (CAM_END - 0.15)));
+  const zin = easeInOut((lt - TRANS - WIDE) / ZOOM_IN), zout = easeInOut((lt - tm.outStart) / ZOOM_OUT);
+  let cam = lerpBox(lerpBox(full, camNow, zin), full, zout);
   // A gentle push towards the click.
   if (s.target) {
     const push = easeInOut((lt - (tm.click - 0.5)) / 0.5) * (1 - easeInOut((lt - tm.click) / 0.6)) * 0.035;
@@ -653,19 +663,24 @@ export function drawWalkFrame(ctx: Ctx, spec: WalkSpec, t: number, scratch: HTML
 
   ctx.save();
   ctx.beginPath(); ctx.rect(fx, fy, fw, fh); ctx.clip();
-  ctx.fillStyle = "#FFFFFF"; ctx.fillRect(fx, fy, fw, fh);
+  ctx.fillStyle = "#0E1A15"; ctx.fillRect(fx, fy, fw, fh);
+  // Screens change only while both are zoomed right out, so the two framings match exactly.
   const p = ease(lt / TRANS);
   if (prev && p < 1) {
+    const d = destRect(full, fx, fy, fw, fh);
     if (s.scroll) {
-      drawShot(ctx, walk, prev.img, camPrev, fx, fy, fw, fh, 1, -p * fh);
-      drawShot(ctx, walk, s.img, camPrev, fx, fy, fw, fh, 1, (1 - p) * fh);
+      ctx.save(); ctx.beginPath(); ctx.rect(d.x, d.y, d.w, d.h); ctx.clip();
+      drawShot(ctx, walk, prev.img, full, fx, fy, fw, fh, 1, -p * d.h);
+      drawShot(ctx, walk, s.img, full, fx, fy, fw, fh, 1, (1 - p) * d.h);
+      ctx.restore();
     } else {
-      drawShot(ctx, walk, prev.img, camPrev, fx, fy, fw, fh);
-      drawShot(ctx, walk, s.img, cam, fx, fy, fw, fh, p);
+      drawShot(ctx, walk, prev.img, full, fx, fy, fw, fh);
+      drawShot(ctx, walk, s.img, full, fx, fy, fw, fh, p);
     }
   } else drawShot(ctx, walk, s.img, cam, fx, fy, fw, fh);
 
-  const map = (pt: { x: number; y: number }) => ({ x: fx + ((pt.x - cam.x) / cam.w) * fw, y: fy + ((pt.y - cam.y) / cam.h) * fh });
+  const dr = destRect(cam, fx, fy, fw, fh);
+  const map = (pt: { x: number; y: number }) => ({ x: dr.x + ((pt.x - cam.x) / cam.w) * dr.w, y: dr.y + ((pt.y - cam.y) / cam.h) * dr.h });
 
   // Highlight and ripple at the click.
   if (s.target) {

@@ -235,9 +235,9 @@ const specJson = spec ? JSON.stringify(spec).replace(/</g, "\\u003c") : "null";
         };
         if (s.kind !== "cta") field("Eyebrow", "eyebrow");
         if (s.kind === "stat" || s.kind === "price") field("Figure", "stat");
-        field(s.kind === "cta" ? "Button heading" : "Heading", "title");
+        field(s.kind === "cta" ? "Call to action" : "Heading", "title");
         if (s.bullets) field("Bullet points (one per line)", "bullets", true);
-        else field(s.kind === "cta" ? "Link shown" : "Text", "body", true);
+        else if (s.kind !== "cta") field("Text", "body", true);
       };
       const label = (i: number) => (spec.format === "carousel" || spec.format === "video" ? `Slide ${i + 1}` : "Image");
       if (isWalk) {
