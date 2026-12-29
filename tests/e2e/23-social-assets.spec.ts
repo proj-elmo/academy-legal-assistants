@@ -44,7 +44,12 @@ test("generates carousels, statics and videos with working downloads", async ({ 
   await expect(page.getByTestId("social-canvas")).toHaveCount(1);
   expect(await page.getByTestId("social-caption").inputValue()).toContain("link in bio");
   const [png] = await Promise.all([page.waitForEvent("download"), page.getByTestId("social-png").click()]);
-  expect(readFileSync((await png.path())!).subarray(1, 4).toString()).toBe("PNG");
+  const pngBytes = readFileSync((await png.path())!);
+  expect(pngBytes.subarray(1, 4).toString()).toBe("PNG");
+  // Downloads carry no metadata: only the chunks needed to show the image.
+  const chunks: string[] = [];
+  for (let i = 8; i < pngBytes.length; i += 12 + pngBytes.readUInt32BE(i)) chunks.push(pngBytes.subarray(i + 4, i + 8).toString("latin1"));
+  expect(new Set(chunks)).toEqual(new Set(["IHDR", "IDAT", "IEND"]));
   await page.getByTestId("social-another").click();
   await expect(page.getByTestId("social-variant")).toContainText("Design 2 of");
 

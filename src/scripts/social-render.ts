@@ -1,3 +1,4 @@
+import { stripImageMetadata } from "./strip-metadata";
 /**
  * Canvas renderer for the social media asset generator (Admin → Social media).
  * Draws slides in the Academy's identity (deep green, ivory, restrained gold, Gill Sans Nova, no italics)
@@ -431,7 +432,11 @@ export async function recordVideo(spec: Spec, canvas: HTMLCanvasElement, onProgr
 
 /* ---------- exports ---------- */
 
-export const canvasBlob = (c: HTMLCanvasElement, type = "image/png", q?: number) => new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Export failed"))), type, q));
+/** Canvas export with all metadata stripped (see strip-metadata.ts), so downloads carry no EXIF or other embedded data. */
+export async function canvasBlob(c: HTMLCanvasElement, type = "image/png", q?: number): Promise<Blob> {
+  const raw = await new Promise<Blob>((res, rej) => c.toBlob((b) => (b ? res(b) : rej(new Error("Export failed"))), type, q));
+  return new Blob([stripImageMetadata(new Uint8Array(await raw.arrayBuffer())) as BlobPart], { type });
+}
 
 export function download(blob: Blob, name: string) {
   const a = document.createElement("a");
