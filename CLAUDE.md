@@ -1,13 +1,14 @@
 # Academy of Legal Assistants — working notes for Claude
 
 Commercial education, certification and directory platform for legal assistants (England & Wales).
-Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST). Email: Cloudflare Email Service for all transactional email; Resend only for ALA Briefing newsletter editions (Cloudflare does not allow marketing email). **Zero runtime AI.**
+Astro 7 SSR on Cloudflare Workers, D1, R2, Stripe (REST). Email: Cloudflare Email Service for all transactional email; Resend for marketing only: ALA Briefing editions and the automated email flows (Cloudflare does not allow marketing email). **Zero runtime AI.**
 
 ## Copy and editorial voice (read first)
 Before writing or editing ANY public-facing copy (pages, components, emails, notifications, metadata, microcopy, course/CPD/simulation content, Insights articles), read `BRAND_VOICE.md` and follow it. Run `npm run lint:copy -- <paths>` on what you changed and resolve or justify every flag. This applies to every development and content-production agent.
 
 ## Marketing emails (ALA Briefing)
 When an email is agreed in conversation, save it as `content/email/<yyyy-mm-topic>.md` (format in `content/email/README.md`), commit and deploy. It then appears in Admin → Email marketing → Campaigns → Prepared drafts, where the admin creates the draft with one click, tests and sends it. Never create or send campaigns by writing to the production database.
+Automated flows (e.g. registered-but-not-enrolled) live in `content/email/flows/<flow>/NN-topic.md` (format in `content/email/flows/README.md`); steps agreed in conversation are saved there, committed and deployed, and the admin previews, tests and switches them on or off in Admin → Email marketing → Flows. Marketing consent only; never type prices (use the {{placeholders}}).
 
 ## Commands
 - `npm run dev` — dev server on :4321 (local D1/R2 via miniflare; migrations apply automatically on first query)

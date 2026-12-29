@@ -1,8 +1,8 @@
 ---
-/** Section navigation for Admin → Email marketing (ALA Briefing). */
+/** Section navigation for Admin → Email marketing (ALA Briefing and automated flows). */
 const path = Astro.url.pathname.replace(/\/$/, "");
 const items: [string, string][] = [
-  ["/admin/email-marketing", "Overview"], ["/admin/email-marketing/campaigns", "Campaigns"],
+  ["/admin/email-marketing", "Overview"], ["/admin/email-marketing/campaigns", "Campaigns"], ["/admin/email-marketing/flows", "Flows"],
   ["/admin/email-marketing/subscribers", "Subscribers"], ["/admin/email-marketing/settings", "Settings"],
 ];
 const current = (href: string) => (href === "/admin/email-marketing" ? path === href : path === href || path.startsWith(href + "/"));

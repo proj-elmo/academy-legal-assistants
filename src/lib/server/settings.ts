@@ -31,6 +31,8 @@ export interface Settings {
     abandonedCheckoutHours: number;
     /** Days after finishing the free lesson for the consented follow-up emails. */
     followUpDays: number[];
+    /** Registered, not enrolled: the daily-then-tapering email flow in content/email/flows/registered (consent only). */
+    registeredFlowEnabled: boolean;
   };
   /** Affiliate programme defaults. Organisations can override any of these in their own commercial terms. */
   affiliates: {
@@ -129,7 +131,7 @@ export const PROFILE_FEATURES = [
 export const DEFAULT_SETTINGS: Settings = {
   pricing: { currency: "gbp", certificationPence: 14900, completePence: 17900, completeInstalments: 3, completeIncludedMonths: 12, monthlyPence: 999, annualPence: 9900 },
   cpd: { unitsRequired: 4, passPercent: 75, questionCount: 8, reminderDays: [90, 30, 7] },
-  funnel: { abandonedCheckoutHours: 20, followUpDays: [1, 4, 10] },
+  funnel: { abandonedCheckoutHours: 20, followUpDays: [1, 4, 10], registeredFlowEnabled: true },
   affiliates: {
     enabled: true,
     standardPercent: 25,

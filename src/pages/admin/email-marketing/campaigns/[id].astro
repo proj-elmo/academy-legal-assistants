@@ -6,7 +6,7 @@ import { pageAdmin } from "~/lib/web/http";
 import { all, first } from "~/lib/server/db";
 import { fmtDateTime, fmtShort } from "~/lib/server/time";
 import { previewEmail } from "~/lib/server/email";
-import { campaignEmailData, countRecipients, getCampaign, sendingBudget } from "~/lib/server/newsletter";
+import { campaignEmailData, countRecipients, getCampaign, sendingBudget, parseAudience, AUDIENCES } from "~/lib/server/newsletter";
 import { parse } from "~/lib/server/insights";
 import { toLondonInput } from "~/lib/server/insights-admin";
 import { ATTRIBUTION_DAYS, campaignPerformance, pct } from "~/lib/server/email-marketing";
@@ -21,7 +21,8 @@ const chosen = ids.length ? await all<{ id: string; title: string; status: strin
 const ordered = ids.map((i) => chosen.find((x) => x.id === i)).filter(Boolean) as typeof chosen;
 const recent = await all<{ id: string; title: string; published_at: number | null }>("SELECT id, title, published_at FROM ins_articles WHERE status IN ('published','update-required') AND format != 'briefing' ORDER BY published_at DESC LIMIT 60");
 const knownTopics = await all<{ v: string }>("SELECT DISTINCT lower(j.value) AS v FROM newsletter_subscribers s, json_each(CASE WHEN json_valid(s.prefs_json) AND json_type(s.prefs_json) = 'array' THEN s.prefs_json ELSE '[]' END) j WHERE s.status = 'active' LIMIT 30").catch(() => []);
-const recipients = await countRecipients(topics);
+const audience = parseAudience(c.audience);
+const recipients = await countRecipients(topics, audience);
 const budget = await sendingBudget();
 const data = await campaignEmailData(c, null);
 const email = previewEmail("newsletter-campaign", data);
@@ -53,6 +54,8 @@ const notLive = ordered.filter((a) => a.status !== "published" && a.status !== "
             <div class="field"><label for="c-arts">Articles, in order (ids, one per line)</label><textarea id="c-arts" name="article_ids" rows="6" class="mono" data-arts>{ids.join("\n")}</textarea>
               <div class="ad-inline" style="margin-top:.35rem"><label class="sr-only" for="c-add">Add a published article</label><select id="c-add" data-add-art><option value="">Add a published article…</option>{recent.map((r) => <option value={r.id}>{r.title} ({fmtShort(r.published_at)})</option>)}</select></div>
             </div>
+            <div class="field"><label for="c-audience">Audience</label><select id="c-audience" name="audience" data-testid="audience">{Object.entries(AUDIENCES).map(([v, l]) => <option value={v} selected={v === audience}>{l}</option>)}</select>
+              <p class="hint">"Not registered" is checked again when each batch is sent, so anyone who registers before then is left out.</p></div>
             <div class="field"><label for="c-topics">Topics (comma-separated; empty = all subscribers)</label><input id="c-topics" name="topics" type="text" value={topics.join(", ")} />
               <p class="hint">{knownTopics.length ? `Topics subscribers chose: ${knownTopics.map((t) => t.v).join(", ")}.` : "No topic preferences recorded yet."} Subscribers without preferences receive every edition.</p>
               <dl class="ins-kv" style="margin-top:.6rem"><dt>Current recipients</dt><dd data-testid="recipients">{recipients}</dd><dt>Articles</dt><dd>{ordered.length}</dd></dl>

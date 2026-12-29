@@ -5,9 +5,9 @@
  */
 import { all, run } from "./db";
 import { audit } from "./security";
-import { createCampaign } from "./newsletter";
+import { createCampaign, parseAudience, type Audience } from "./newsletter";
 
-export interface PreparedEmail { key: string; subject: string; preheader: string | null; topics: string[]; note: string | null; body: string }
+export interface PreparedEmail { key: string; subject: string; preheader: string | null; topics: string[]; audience: Audience; note: string | null; body: string }
 
 const FILES = import.meta.glob("/content/email/*.md", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
@@ -26,6 +26,7 @@ export function parsePrepared(key: string, raw: string): PreparedEmail | null {
     key, subject,
     preheader: meta.preheader ? meta.preheader.slice(0, 200) : null,
     topics: (meta.topics ?? "").split(",").map((t) => t.trim().toLowerCase()).filter(Boolean),
+    audience: parseAudience(meta.audience),
     note: meta.note || null,
     body: m[2]!.trim().slice(0, 5000),
   };
@@ -56,7 +57,7 @@ export async function createFromPrepared(key: string, actorId: string): Promise<
   const existing = (await all<{ id: string }>("SELECT id FROM newsletter_campaigns WHERE prepared_key = ? LIMIT 1", key))[0];
   if (existing) return { id: existing.id, existed: true };
   const id = await createCampaign({ subject: p.subject, preheader: p.preheader ?? undefined, intro_md: p.body, topics: p.topics }, actorId);
-  await run("UPDATE newsletter_campaigns SET prepared_key = ? WHERE id = ?", key, id);
+  await run("UPDATE newsletter_campaigns SET prepared_key = ?, audience = ? WHERE id = ?", key, p.audience, id);
   await audit(actorId, "newsletter.campaign_from_prepared", id, { key });
   return { id, existed: false };
 }

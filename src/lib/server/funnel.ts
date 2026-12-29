@@ -37,6 +37,8 @@ export async function freeLessonFollowUps(limit = 200) {
      WHERE f.completed_at IS NOT NULL AND f.completed_at > ? AND f.completed_at <= ?
        AND u.status = 'active' AND u.marketing_opt_in = 1
        AND NOT EXISTS (SELECT 1 FROM enrolments e WHERE e.user_id = u.id)
+       -- The registered flow replaces these follow-ups for anyone it has reached.
+       AND NOT EXISTS (SELECT 1 FROM notifications_sent n WHERE n.user_id = u.id AND n.kind = 'flow-registered')
      ORDER BY f.completed_at DESC LIMIT ?`,
     oldest, t - days[0] * DAY_MS, limit,
   );
@@ -121,6 +123,8 @@ export async function includedMembershipReminders(limit = 300) {
 /** Cron entry point. */
 export async function funnelJobs() {
   return {
+    // First, so its step takes the day's single promotional slot (see flows.ts).
+    registeredFlow: await (await import("./flows")).registeredFlow(),
     followUps: await freeLessonFollowUps(),
     recovery: await abandonedCheckoutRecovery(),
     included: await includedMembershipReminders(),

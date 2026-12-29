@@ -1,0 +1,67 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import EmailNav from "~/components/admin/EmailNav.astro";
+import "~/styles/admin-insights.css";
+import { pageAdmin } from "~/lib/web/http";
+import { getSettings } from "~/lib/server/settings";
+import { previewEmail, newsletterSendingReady } from "~/lib/server/email";
+import { FLOWS, flowReport, flowVars, stepEmailData } from "~/lib/server/flows";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const vars = await flowVars();
+const report = await flowReport("registered");
+const enabled = s.funnel.registeredFlowEnabled;
+const ready = newsletterSendingReady();
+const num = (n: number) => n.toLocaleString("en-GB");
+const previews = report.steps.map((st) => previewEmail("flow-registered", stepEmailData(st, vars, me.name)).html);
+---
+<Admin title="Email flows" crumbs={[["/admin/email-marketing", "Email marketing"]]}>
+  <EmailNav />
+  <div class="ad-head"><div><h1>Flows</h1><p>Automated email sequences. Each step is written in conversation with Claude Code and saved in content/email/flows/. They go out through Resend from the Briefing address, only to people who agreed to marketing email, and never more than one promotional email per person per day.</p></div></div>
+
+  <section class="ad-card" data-testid="flow-registered">
+    <div class="ad-head" style="margin:0 0 .6rem"><div>
+      <h2 style="margin:0">{FLOWS.registered.title} <span class={`tag ${enabled ? "tag-ok" : "tag-warn"}`} data-testid="flow-state">{enabled ? "On" : "Off"}</span></h2>
+      <p class="small">{FLOWS.registered.who} Each step goes out on its day after registration; if a run is missed, only the latest due step is sent. People who finish the flow without enrolling continue to receive the ALA Briefing if they subscribe to it.</p>
+    </div>
+      <form method="post" action="/api/admin/flows" class="ad-inline"><input type="hidden" name="flow" value="registered" /><input type="hidden" name="action" value={enabled ? "disable" : "enable"} /><button class={`btn btn-sm ${enabled ? "btn-ghost" : ""}`} type="submit" data-testid="flow-toggle">{enabled ? "Switch off" : "Switch on"}</button></form>
+    </div>
+    {!ready && <p class="ad-flash bad">The RESEND_API_KEY secret is not set, so flow emails are held (nothing is sent or marked as sent).</p>}
+    <dl class="ins-kv">
+      <dt>Registered accounts</dt><dd>{num(report.registered)}</dd>
+      <dt>Agreed to marketing email</dt><dd data-testid="flow-opted">{num(report.optedIn)}</dd>
+      <dt>In the flow now</dt><dd data-testid="flow-in">{num(report.inFlow)}</dd>
+    </dl>
+    {report.optedIn === 0 && <p class="small muted">Only people who tick "Email me about Academy courses and offers" when they register (or later, in their account) receive this flow.</p>}
+
+    <div class="ad-table-wrap" style="margin-top:1rem">
+      <table class="ad-table" data-testid="flow-steps">
+        <thead><tr><th scope="col">Day</th><th scope="col">Email</th><th scope="col">Received</th><th scope="col">Site visits</th><th scope="col">Enrolled after</th></tr></thead>
+        <tbody>
+          {report.steps.map((st, i) => (
+            <tr data-key={st.key}>
+              <td>{st.day}</td>
+              <td>
+                <strong>{stepEmailData(st, vars, null).subject}</strong>
+                <div class="small muted">{stepEmailData(st, vars, null).preheader}</div>
+                <details class="small" style="margin-top:.4rem"><summary>Preview and test</summary>
+                  <iframe title={`Preview of day ${st.day} email`} srcdoc={previews[i]} style="width:100%;height:520px;border:1px solid var(--rule, #E2DCCD);margin:.6rem 0;background:#fff" loading="lazy"></iframe>
+                  <form method="post" action="/api/admin/flows" class="ad-inline">
+                    <input type="hidden" name="flow" value="registered" /><input type="hidden" name="action" value="test" /><input type="hidden" name="key" value={st.key} />
+                    <label class="sr-only" for={`to-${st.key}`}>Send a test to</label>
+                    <input id={`to-${st.key}`} name="to" type="text" placeholder={me.email} style="min-width:16rem" />
+                    <button class="btn btn-sm" type="submit">Send test</button>
+                  </form>
+                </details>
+              </td>
+              <td>{num(st.sent)}</td><td>{num(st.visits)}</td><td>{num(st.enrolled)}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="small muted">Site visits are counted anonymously from links in each email. "Enrolled after" counts people whose enrolment followed this step before the next one.</p>
+  </section>
+</Admin>

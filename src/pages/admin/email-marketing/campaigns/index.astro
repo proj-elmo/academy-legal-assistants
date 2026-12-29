@@ -41,7 +41,7 @@ const CSTATUS: Record<string, string> = { draft: "tag-muted", scheduled: "tag-go
               <tr data-key={p.key}>
                 <td><strong>{p.subject}</strong><div class="small muted mono">{p.key}</div></td>
                 <td class="small">{p.preheader ?? "—"}</td>
-                <td class="small muted">{p.note ?? ""}</td>
+                <td class="small muted">{p.note ?? ""}{p.audience === "not_registered" && <div><span class="tag">Not registered only</span></div>}</td>
                 <td class="nowrap">{p.campaign
                   ? <a class="btn btn-ghost btn-sm" href={`/admin/email-marketing/campaigns/${p.campaign.id}`}>Open draft ({p.campaign.status})</a>
                   : <form method="post" action="/api/admin/insights/campaigns" class="ad-inline"><input type="hidden" name="action" value="from-prepared" /><input type="hidden" name="key" value={p.key} /><button class="btn btn-sm" type="submit" data-testid={`create-prepared-${p.key}`}>Create draft</button></form>}</td>

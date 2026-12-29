@@ -34,13 +34,14 @@ export async function distinctIp(page: Page) {
 }
 const rnd = () => Math.floor(Math.random() * 250) + 1;
 
-export async function register(page: Page, name: string, email: string, opts: { listed?: boolean; years?: number } = {}) {
+export async function register(page: Page, name: string, email: string, opts: { listed?: boolean; years?: number; marketing?: boolean } = {}) {
   await distinctIp(page);
   await page.goto("/register");
   await page.getByLabel("Full name").fill(name);
   await page.getByLabel("Email address").fill(email);
   await page.getByLabel(/Years of experience/).fill(String(opts.years ?? 4));
   if (opts.listed === false) await page.getByLabel(/List my basic profile/).uncheck();
+  if (opts.marketing) await page.getByLabel(/Email me about Academy courses and offers/).check();
   await page.getByLabel(/I accept the/).check();
   await page.getByRole("button", { name: /Email me a sign-in link/ }).click();
   await expect(page.getByTestId("check-email")).toBeVisible();

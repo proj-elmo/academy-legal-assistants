@@ -4,7 +4,7 @@ import { all, run } from "~/lib/server/db";
 import { audit, isValidEmail, rateLimit } from "~/lib/server/security";
 import { backTo, Invalid, str, asList } from "~/lib/server/admin";
 import { sendEmail } from "~/lib/server/email";
-import { campaignEmailData, campaignToWebDraft, countRecipients, createCampaign, generateDigest, getCampaign, newsletterJobs } from "~/lib/server/newsletter";
+import { campaignEmailData, campaignToWebDraft, countRecipients, createCampaign, generateDigest, getCampaign, newsletterJobs, parseAudience } from "~/lib/server/newsletter";
 import { fromLondonInput } from "~/lib/server/insights-admin";
 import { parse } from "~/lib/server/insights";
 import { createFromPrepared } from "~/lib/server/prepared-email";
@@ -47,9 +47,10 @@ export const POST: APIRoute = async (ctx) => {
           if (missing.length) throw new Invalid(`Unknown article id(s): ${missing.join(", ")}`);
         }
         const topics = String(b.topics ?? "").split(/[,\n]/).map((x) => x.trim().toLowerCase()).filter(Boolean).slice(0, 12);
-        await run("UPDATE newsletter_campaigns SET subject = ?, preheader = ?, intro_md = ?, article_ids_json = ?, topics_json = ?, updated_at = ? WHERE id = ?",
-          str(b.subject, "Subject", 150, true), str(b.preheader, "Preheader", 200) || null, str(b.intro_md, "Introduction", 5000) || null, JSON.stringify(uniq), JSON.stringify(topics), t, c.id);
-        await audit(me.id, "newsletter.campaign_saved", c.id, { articles: uniq.length, topics }, ctx.request);
+        const audience = parseAudience(b.audience);
+        await run("UPDATE newsletter_campaigns SET subject = ?, preheader = ?, intro_md = ?, article_ids_json = ?, topics_json = ?, audience = ?, updated_at = ? WHERE id = ?",
+          str(b.subject, "Subject", 150, true), str(b.preheader, "Preheader", 200) || null, str(b.intro_md, "Introduction", 5000) || null, JSON.stringify(uniq), JSON.stringify(topics), audience, t, c.id);
+        await audit(me.id, "newsletter.campaign_saved", c.id, { articles: uniq.length, topics, audience }, ctx.request);
         return backTo(ctx, b, "Campaign saved.");
       }
       case "test": {
@@ -76,7 +77,7 @@ export const POST: APIRoute = async (ctx) => {
         const at = b.action === "start" ? t : fromLondonInput(String(b.at ?? ""));
         if (!at || (b.action === "schedule" && at < t + 5 * 60_000)) throw new Invalid("Choose a date and time (Europe/London) at least five minutes ahead.");
         if (b.confirm !== "1") throw new Invalid("Tick the box to confirm sending to subscribers.");
-        const recipients = await countRecipients(parse<string[]>(c.topics_json, []));
+        const recipients = await countRecipients(parse<string[]>(c.topics_json, []), parseAudience(c.audience));
         await run("UPDATE newsletter_campaigns SET status = 'scheduled', scheduled_at = ?, recipients = ?, updated_at = ? WHERE id = ?", at, recipients, t, c.id);
         await audit(me.id, "newsletter.campaign_scheduled", c.id, { at, recipients }, ctx.request);
         if (b.action === "start") {

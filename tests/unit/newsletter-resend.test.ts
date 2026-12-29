@@ -4,10 +4,11 @@ import { parseImport } from "~/lib/server/newsletter-public";
 import { verifySvix } from "~/lib/server/resend-webhook";
 
 describe("email routing", () => {
-  it("sends only ALA Briefing editions through Resend; everything else through Cloudflare", () => {
+  it("sends only marketing (Briefing editions and flows) through Resend; everything else through Cloudflare", () => {
     const env = { EMAIL_PROVIDER: "cloudflare" };
-    expect(emailRoute("newsletter-campaign", env)).toBe("resend");
-    for (const t of TEMPLATE_IDS.filter((x) => x !== "newsletter-campaign")) expect(emailRoute(t, env)).toBe("cloudflare");
+    const marketing = ["newsletter-campaign", "flow-registered"];
+    for (const t of marketing) expect(emailRoute(t as (typeof TEMPLATE_IDS)[number], env)).toBe("resend");
+    for (const t of TEMPLATE_IDS.filter((x) => !marketing.includes(x))) expect(emailRoute(t, env)).toBe("cloudflare");
     expect(emailRoute("newsletter-confirm", env)).toBe("cloudflare");
     expect(emailRoute("magic-link", { EMAIL_PROVIDER: "resend" })).toBe("resend");
   });
@@ -129,7 +130,7 @@ import { parsePrepared, preparedEmails } from "~/lib/server/prepared-email";
 describe("prepared email drafts", () => {
   it("parses front matter and body", () => {
     const p = parsePrepared("k", '---\nsubject: "Hello there"\npreheader: Pre\ntopics: Careers, skills\nnote: n\n---\nHi [First name],\n\nBody.\n');
-    expect(p).toEqual({ key: "k", subject: "Hello there", preheader: "Pre", topics: ["careers", "skills"], note: "n", body: "Hi [First name],\n\nBody." });
+    expect(p).toEqual({ key: "k", subject: "Hello there", preheader: "Pre", topics: ["careers", "skills"], audience: "all", note: "n", body: "Hi [First name],\n\nBody." });
     expect(parsePrepared("k", "no front matter")).toBeNull();
     expect(parsePrepared("k", "---\npreheader: x\n---\nbody")).toBeNull();
   });

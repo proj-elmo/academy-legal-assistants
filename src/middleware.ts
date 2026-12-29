@@ -191,7 +191,7 @@ export const onRequest = defineMiddleware(async (ctx, next) => {
       (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(p) : await p;
       // A visit from an ALA Briefing link (?nl=<campaign id>) is counted against that edition, anonymously.
       const nl = url.searchParams.get("nl");
-      if (nl && /^nlc_[a-z0-9]{6,40}$/.test(nl)) {
+      if (nl && /^(nlc_[a-z0-9]{6,40}|flw_[a-z0-9_]{3,60})$/.test(nl)) {
         const c = import("~/lib/server/newsletter-public").then((m) => m.countNewsletterVisit(nl)).catch(() => {});
         (ctx.locals as any).cfContext?.waitUntil ? (ctx.locals as any).cfContext.waitUntil(c) : await c;
       }

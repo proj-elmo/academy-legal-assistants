@@ -10,6 +10,7 @@ automatically, and a file can be created as a draft only once (the campaign reco
 subject: The subject line (required, up to 150 characters)
 preheader: Optional preview text shown after the subject in the inbox
 topics: optional, comma-separated subscriber topics; empty means everyone
+audience: optional; not_registered sends only to subscribers without an Academy account
 note: optional note for the admin list, not sent
 ---
 Hi [First name],

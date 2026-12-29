@@ -7,8 +7,8 @@ import { londonDay } from "./time";
 
 /**
  * Transactional email. Templates are original, brand-consistent and inline-styled for
- * broad client support. In production, ALA Briefing editions go through Resend and everything else
- * through Cloudflare Email Service (see emailRoute). EMAIL_PROVIDER=resend sends everything through
+ * broad client support. In production, marketing (ALA Briefing editions and automated flows) goes
+ * through Resend and everything else through Cloudflare Email Service (see emailRoute). EMAIL_PROVIDER=resend sends everything through
  * Resend; EMAIL_PROVIDER=log only records messages in the outbox (development and tests).
  * Every message is recorded in `email_outbox` for audit and troubleshooting.
  */
@@ -33,12 +33,14 @@ export type TemplateId =
   | "newsletter-confirm"
   // ALA Briefing editions (sent only to confirmed subscribers, always with one-click unsubscribe)
   | "newsletter-campaign"
+  // Automated marketing flows (content/email/flows): consented registrants only, sent through Resend
+  | "flow-registered"
   // Sent once when a payment is refunded, in full or in part (from the admin panel or from Stripe).
   | "payment-refunded";
 
 const MARKETING: TemplateId[] = ["learning-reminder"];
 /** Promotional follow-ups: sent only with marketing consent (users.marketing_opt_in = 1), always with an unsubscribe link. */
-const CONSENTED: TemplateId[] = ["followup-recap", "followup-certification", "followup-complete", "checkout-recovery", "campaign-lesson-invite", "campaign-lesson-resume"];
+const CONSENTED: TemplateId[] = ["flow-registered", "followup-recap", "followup-certification", "followup-complete", "checkout-recovery", "campaign-lesson-invite", "campaign-lesson-resume"];
 
 interface Rendered { subject: string; html: string; text: string }
 
@@ -570,6 +572,16 @@ function render(t: TemplateId, d: Data, unsubscribeUrl?: string): Rendered {
       });
       return { subject: String(d.subject || "ALA Briefing"), ...r };
     }
+    case "flow-registered": {
+      // body_html is built by flows.ts with the same escaped, inline-safe Markdown as Briefing editions.
+      const r = layout({
+        preheader: String(d.preheader || ""),
+        heading: String(d.heading || d.subject || ""),
+        paragraphs: String(d.body_html || "").split("\n\n").filter(Boolean),
+        footnote: `You are receiving this because you created an Academy account and asked to receive email about Academy courses and offers.${unsubscribeUrl ? ` <a href="${e(unsubscribeUrl)}" style="color:${C.muted}">Unsubscribe in one click</a>.` : ""}`,
+      });
+      return { subject: String(d.subject || ""), ...r };
+    }
     case "group-invite":
       return L(`${d.org} has arranged a place for you with the Academy of Legal Assistants`, {
         preheader: `Claim your ${d.product} place, arranged by ${d.org}.`,
@@ -606,12 +618,13 @@ export function redactForOutbox(s: string): string {
   return s.replace(/(\/auth\/verify\?token=)[^\s"'<>&]+/g, "$1[redacted]");
 }
 
-export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: string | null, opts?: { unsubscribeUrl?: string }): Promise<{ status: string }> {
+export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: string | null, opts?: { unsubscribeUrl?: string; adminTest?: boolean }): Promise<{ status: string }> {
   const envv = getEnv();
   const settings = await getSettings();
   // Callers with their own unsubscribe mechanism (ALA Briefing) pass it here; it also sets the List-Unsubscribe headers.
   let unsubscribeUrl: string | undefined = opts?.unsubscribeUrl;
-  if (CONSENTED.includes(t)) {
+  // An administrator's test send of a consented template goes to the address they typed, without a consent record.
+  if (CONSENTED.includes(t) && !opts?.adminTest) {
     // Never send promotional follow-ups without recorded marketing consent.
     const u = userId ? await first<{ marketing_opt_in: number; status: string; unsubscribe_token: string | null }>("SELECT marketing_opt_in, status, unsubscribe_token FROM users WHERE id = ?", userId) : null;
     if (!u?.marketing_opt_in || u.status !== "active") return { status: "suppressed" };
@@ -652,7 +665,7 @@ export async function sendEmail(t: TemplateId, to: string, data: Data, userId?: 
     // no cross-provider fallback, so Resend's allowance is kept for the newsletter.
     const route = emailRoute(t, envv);
     const res: SendResult = route === "resend"
-      ? envv.RESEND_API_KEY ? await sendViaResend(envv, to, r, listHeaders, t === NEWSLETTER_TEMPLATE ? newsletterFrom(envv) : envv.EMAIL_FROM, t === NEWSLETTER_TEMPLATE ? newsletterReplyTo(envv) : null) : { ok: false, id: null, error: "RESEND_API_KEY not set" }
+      ? envv.RESEND_API_KEY ? await sendViaResend(envv, to, r, listHeaders, RESEND_TEMPLATES.includes(t) ? newsletterFrom(envv) : envv.EMAIL_FROM, RESEND_TEMPLATES.includes(t) ? newsletterReplyTo(envv) : null) : { ok: false, id: null, error: "RESEND_API_KEY not set" }
       : envv.EMAIL ? await sendViaCloudflare(envv, to, r, listHeaders) : { ok: false, id: null, error: "EMAIL binding missing" };
     if (res.ok) { status = "sent"; providerId = res.id; provider = route; }
     else { status = "failed"; provider = route; error = res.error || "no email provider available"; }
@@ -685,13 +698,15 @@ export async function sendViaCloudflare(envv: AppEnv, to: string, r: Rendered, h
   }
 }
 
-/** The only template sent through Resend in production: ALA Briefing editions. */
+/** ALA Briefing editions. */
 export const NEWSLETTER_TEMPLATE: TemplateId = "newsletter-campaign";
+/** Marketing templates, sent through Resend from the Briefing address in production (Cloudflare Email Service is for transactional email). */
+export const RESEND_TEMPLATES: TemplateId[] = [NEWSLETTER_TEMPLATE, "flow-registered"];
 
 /** Which provider sends a template. EMAIL_PROVIDER=resend (legacy setups) sends everything through Resend. */
 export function emailRoute(t: TemplateId, envv: Pick<AppEnv, "EMAIL_PROVIDER">): "cloudflare" | "resend" {
   if (envv.EMAIL_PROVIDER === "resend") return "resend";
-  return t === NEWSLETTER_TEMPLATE ? "resend" : "cloudflare";
+  return RESEND_TEMPLATES.includes(t) ? "resend" : "cloudflare";
 }
 export const newsletterFrom = (envv: Pick<AppEnv, "NEWSLETTER_EMAIL_FROM" | "EMAIL_FROM">) => envv.NEWSLETTER_EMAIL_FROM || envv.EMAIL_FROM;
 /** Where replies to an edition go: NEWSLETTER_REPLY_TO, else the address in EMAIL_FROM (the Academy's monitored inbox). */
@@ -731,5 +746,5 @@ export const TEMPLATE_IDS: TemplateId[] = [
   "affiliate-verify", "affiliate-pending", "affiliate-approved", "partner-activated", "partner-suspended", "partner-invite", "affiliate-first-referral",
   "affiliate-first-enrolment", "commission-approved", "partner-monthly-summary", "payout-statement", "payout-paid", "partner-resources",
   "partner-terms-changed", "partner-enquiry-ack", "partner-enquiry-admin", "support-admin", "group-invite",
-  "newsletter-confirm", "newsletter-campaign", "payment-refunded",
+  "newsletter-confirm", "newsletter-campaign", "flow-registered", "payment-refunded",
 ];

@@ -29,7 +29,7 @@ export const TRANSACTIONAL_RESERVE = 0.2;
 export const CAMPAIGN_STATUSES = ["draft", "scheduled", "sending", "sent", "cancelled"] as const;
 
 export interface CampaignRow {
-  id: string; subject: string; preheader: string | null; intro_md: string | null; article_ids_json: string | null; topics_json: string | null;
+  id: string; subject: string; preheader: string | null; intro_md: string | null; article_ids_json: string | null; topics_json: string | null; audience?: string | null;
   status: (typeof CAMPAIGN_STATUSES)[number]; scheduled_at: number | null; started_at: number | null; sent_at: number | null;
   recipients: number; sent_count: number; web_article_id: string | null; created_by: string | null; created_at: number; updated_at: number;
 }
@@ -93,7 +93,7 @@ export function editionBlocks(md: string, name: string | null): { heading: strin
       blocks.push(`<ul style="margin:0 0 16px;padding:0 0 0 22px;font:16px/1.6 ${FONT};word-spacing:.06em;color:#1C2321">${lines.map((l) => `<li style="margin:0 0 8px">${inlineMd(l.replace(/^[-*]\s+/, ""))}</li>`).join("")}</ul>`);
       return;
     }
-    const btn = b.match(/^\[([^\]]{1,80})\]\((https:\/\/[^\s)]{1,500})\)$/);
+    const btn = b.match(/^\[([^\]]{1,80})\]\((https?:\/\/[^\s)]{1,500})\)$/);
     if (btn) {
       blocks.push(`<table role="presentation" cellpadding="0" cellspacing="0" style="margin:8px 0 24px"><tr><td style="background:#14261F;border-radius:2px"><a href="${escapeHtml(btn[2]!)}" style="display:inline-block;padding:14px 26px;font:600 15px/1 ${FONT};color:#fff;text-decoration:none;letter-spacing:.02em">${escapeHtml(btn[1]!)}</a></td></tr></table>`);
       return;
@@ -133,18 +133,27 @@ export async function campaignEmailData(c: CampaignRow, token: string | null, na
 /** A failed send is retried an hour later, up to this many attempts in all. */
 const SEND_ATTEMPTS = 3;
 
+export type Audience = "all" | "not_registered";
+export const AUDIENCES: Record<Audience, string> = {
+  all: "All subscribers",
+  not_registered: "Subscribers who have not registered (no Academy account, so not enrolled)",
+};
+export const parseAudience = (v: unknown): Audience => (v === "not_registered" ? "not_registered" : "all");
+/** SQL condition on newsletter_subscribers s for an audience. */
+const audienceSql = (a: Audience) => a === "not_registered" ? " AND NOT EXISTS (SELECT 1 FROM users u WHERE lower(u.email) = lower(s.email))" : "";
+
 async function pendingRecipients(c: CampaignRow, limit: number): Promise<SubscriberRow[]> {
   const topics = parse<string[]>(c.topics_json, []);
   const rows = await all<SubscriberRow>(
-    `SELECT s.* FROM newsletter_subscribers s WHERE s.status = 'active'
+    `SELECT s.* FROM newsletter_subscribers s WHERE s.status = 'active'${audienceSql(parseAudience(c.audience))}
        AND NOT EXISTS (SELECT 1 FROM newsletter_sends x WHERE x.campaign_id = ? AND x.subscriber_id = s.id
          AND (x.status = 'sent' OR x.attempts >= ? OR x.sent_at > ?))
      ORDER BY s.confirmed_at, s.created_at`, c.id, SEND_ATTEMPTS, Date.now() - 3_600_000);
   return rows.filter((r) => matchesTopics(r.prefs_json, topics)).slice(0, limit);
 }
 
-export async function countRecipients(topics: string[]) {
-  const rows = await all<{ prefs_json: string | null }>("SELECT prefs_json FROM newsletter_subscribers WHERE status = 'active'");
+export async function countRecipients(topics: string[], audience: Audience = "all") {
+  const rows = await all<{ prefs_json: string | null }>(`SELECT s.prefs_json FROM newsletter_subscribers s WHERE s.status = 'active'${audienceSql(audience)}`);
   return rows.filter((r) => matchesTopics(r.prefs_json, topics)).length;
 }
 
@@ -171,7 +180,7 @@ export async function newsletterJobs(now = Date.now()) {
   }
   const due = await all<CampaignRow>("SELECT * FROM newsletter_campaigns WHERE status = 'scheduled' AND scheduled_at <= ?", now);
   for (const c of due) {
-    const recipients = await countRecipients(parse<string[]>(c.topics_json, []));
+    const recipients = await countRecipients(parse<string[]>(c.topics_json, []), parseAudience(c.audience));
     await run("UPDATE newsletter_campaigns SET status = 'sending', started_at = ?, recipients = ?, updated_at = ? WHERE id = ? AND status = 'scheduled'", now, recipients, now, c.id);
     await audit(null, "newsletter.sending_started", c.id, { recipients });
   }

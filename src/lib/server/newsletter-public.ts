@@ -259,7 +259,9 @@ export async function importSubscribers(input: { rows: { email: string; name: st
 
 /** Count one visit from an edition's links. Aggregate per edition and day: nothing identifies the person. */
 export async function countNewsletterVisit(campaignId: string) {
-  const exists = await first("SELECT 1 FROM newsletter_campaigns WHERE id = ? AND status IN ('sending', 'sent', 'cancelled')", campaignId);
+  const exists = campaignId.startsWith("flw_")
+    ? (await import("./flows")).isFlowTrackingId(campaignId)
+    : await first("SELECT 1 FROM newsletter_campaigns WHERE id = ? AND status IN ('sending', 'sent', 'cancelled')", campaignId);
   if (!exists) return;
   const { londonDay } = await import("./time");
   await run("INSERT INTO newsletter_clicks (campaign_id, day, n) VALUES (?, ?, 1) ON CONFLICT(campaign_id, day) DO UPDATE SET n = n + 1", campaignId, londonDay());
