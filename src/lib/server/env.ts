@@ -26,6 +26,8 @@ export interface AppEnv {
   ANALYTICS_SALT?: string;
   CRON_SECRET?: string;
   REPORTS_API_TOKEN?: string;
+  /** Google service account key (the downloaded JSON file's contents), with read access to Search Console. */
+  GSC_SERVICE_ACCOUNT_JSON?: string;
   /** Preview deployments only: password for the site-wide HTTP Basic gate. */
   PREVIEW_PASSWORD?: string;
 }

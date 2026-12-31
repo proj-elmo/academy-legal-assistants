@@ -120,6 +120,8 @@ export interface Settings {
     analyticsRetentionDays: number;
   };
   emailOverrides: Record<string, { subject?: string; intro?: string }>;
+  /** Google Search Console property synced into the warehouse, e.g. "sc-domain:example.com" or "https://example.com/". */
+  searchConsole: { property: string; enabled: boolean };
 }
 
 export const PROFILE_FEATURES = [
@@ -201,6 +203,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   limits: { emailsPerDay: 2000, enquiriesPerProfilePerDay: 10, photoMaxBytes: 1_500_000, analyticsRetentionDays: 400 },
   emailOverrides: {},
+  searchConsole: { property: "sc-domain:academyoflegalassistants.com", enabled: true },
 };
 
 let cache: { at: number; value: Settings } | null = null;

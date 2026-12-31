@@ -10,8 +10,8 @@ Related documents:
 - `docs/INSIGHTS_CONTENT_FORMAT.md`: article file format;
 - `docs/SEMANTIC_ARCHITECTURE.md`: the topical architecture and its conventions.
 
-Everything here is deterministic. There is no runtime AI, no paid service, no third-party script and no
-Search Console API. Overlap, similarity and link scores are text statistics (TF-IDF cosine, phrase and
+Everything here is deterministic. There is no runtime AI, no paid service and no third-party script.
+Search Console data is read only by the warehouse sync (§8) and shown on its own admin page. Overlap, similarity and link scores are text statistics (TF-IDF cosine, phrase and
 entity overlap). They indicate *potential* issues for an editor to judge. They are not search-engine data
 and are never presented as rankings, traffic estimates or "authority" scores.
 
@@ -284,9 +284,11 @@ rows are replaced.
 - This is correlation, not causation. The figures are not comparable with Search Console or any
   third-party tool and are never presented as such.
 
-## 8. Search Console: manual verification
+## 8. Search Console: verification and the warehouse
 
-The platform does not call the Search Console API. To verify and monitor the site by hand:
+### Verification and sitemaps (manual)
+
+Verify and monitor the site by hand:
 
 1. In Google Search Console, add a **Domain property** for the production domain. Verify it with the
    DNS TXT record Google provides, in the Cloudflare DNS dashboard. This needs no code change.
@@ -302,4 +304,22 @@ The platform does not call the Search Console API. To verify and monitor the sit
 5. Check **Pages → Not indexed** for unexpected exclusions, and **Core Web Vitals** after design
    changes.
 
-Search Console data is kept outside the platform. Do not paste personal data from it into notes.
+### Warehouse (Admin → Overview → Search Console, `/admin/search`)
+
+Search Console keeps 16 months. The platform copies each day into D1 and keeps it for good:
+
+- Tables: `gsc_site` (daily totals), `gsc_page`, `gsc_query` (query by page), `gsc_country`, `gsc_device`,
+  with sync state in `gsc_days` (migration `0016_search_console.sql`). Retention jobs never delete them.
+- Sync: the hourly job `search-console` (`src/lib/server/search-console.ts`) fetches five days per run,
+  newest first, then back through the 480 days Google holds, so the first backfill takes about four days.
+  Days are fetched with `dataState: final` and fetched once more after five days. "Fetch now" on the
+  page runs a batch straight away.
+- Archive: once every day of a month is final, the month is written to R2 as `gsc/YYYY-MM.json.gz`
+  (`gsc_archives`). The daily backup includes `gsc_site`, `gsc_days` and `gsc_archives`.
+- Access: a Google service account with **Restricted** permission on the property. Its JSON key is the
+  `GSC_SERVICE_ACCOUNT_JSON` Worker secret; the property (`sc-domain:…` or a URL prefix) is a setting
+  on the page. The token is a signed JWT with the read-only `webmasters.readonly` scope.
+- Exports: daily totals, pages and queries as CSV for any date range.
+- Search Console data has no personal data. Its figures are Google's and are not comparable with the
+  platform's own analytics; the page says so.
+

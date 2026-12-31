@@ -71,7 +71,7 @@ This note compares the learning mechanics of well-known platforms, as they publi
 | Cannibalisation prevention | `seo-overlap.ts`, conflicts dashboard | Built; "potential" conflicts, decisions by editors |
 | Link graph, audit, recommendations, bidirectional workflow | `seo-links.ts`, `seo-audit.ts`, amendments queue | Built; amendments need approval by default |
 | Content library | 40 drafts, status fact-check | Written; not published |
-| Technical SEO (meta, JSON-LD, RSS, sitemap, redirects) | article page, feeds | Built; Search Console verification is manual |
+| Technical SEO (meta, JSON-LD, RSS, sitemap, redirects) | article page, feeds | Built; Search Console verification is manual; Search Console data warehoused hourly (`/admin/search`) |
 | ALA Briefing newsletter | `newsletter-public.ts`, `newsletter.ts` | Built; volume capped to the free email tier |
 | Research reports and surveys | `research.ts` | Built; unpublished until real data exists |
 | Partner integration | affiliate destinations, partner reading lists, sponsored disclosure | Built |

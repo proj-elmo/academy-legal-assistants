@@ -19,6 +19,7 @@ import { partnerJobs } from "./partner-jobs";
 import { insightsDaily, insightsHourly } from "./insights-jobs";
 import { newsletterJobs } from "./newsletter";
 import { reclassifyAutomatedPageviews } from "./analytics";
+import { searchConsoleJobs } from "./search-console";
 
 type JobResult = { job: string; ok: boolean; detail?: unknown; ms: number };
 
@@ -117,6 +118,8 @@ const BACKUP_TABLES = [
   "certification_periods", "cpd_completions",
   "profiles", "enquiries", "settings", "content_overrides", "lesson_progress", "activity_results", "assessments",
   "sim_attempts", "xp_events", "user_achievements", "srs_items", "support_requests", "consent_records", "audit_log",
+  // Search Console: daily totals and sync state here; the full warehouse is archived monthly to R2 (gsc/).
+  "gsc_site", "gsc_days", "gsc_archives",
 ];
 
 /** Logical backup of business tables to R2 as gzipped JSON. Keeps the newest 35. */
@@ -176,7 +179,7 @@ export async function healthChecks() {
 }
 
 /** Light jobs that also run on the hourly trigger. */
-export const HOURLY_JOBS = ["insights-hourly", "newsletter"];
+export const HOURLY_JOBS = ["insights-hourly", "newsletter", "search-console"];
 
 export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
   const all_: [string, () => Promise<unknown>][] = [
@@ -189,6 +192,7 @@ export async function runScheduled(jobs?: string[]): Promise<JobResult[]> {
     ["partners", () => partnerJobs()],
     ["insights-hourly", insightsHourly],
     ["newsletter", newsletterJobs],
+    ["search-console", () => searchConsoleJobs()],
     ["insights", insightsDaily],
     ["backup", backup],
     ["health", healthChecks],

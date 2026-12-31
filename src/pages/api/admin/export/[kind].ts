@@ -6,7 +6,7 @@ import { searchUsers, parseRange, dailySeries } from "~/lib/server/admin";
 import { toCsv, iso, pounds, type Cell } from "~/lib/server/admin-csv";
 import { londonDay } from "~/lib/server/time";
 
-const KINDS = ["users", "payments", "subscriptions", "certificates", "enquiries", "analytics"] as const;
+const KINDS = ["users", "payments", "subscriptions", "certificates", "enquiries", "analytics", "search-site", "search-pages", "search-queries"] as const;
 type Kind = (typeof KINDS)[number];
 const MAX = 50_000;
 
@@ -61,6 +61,24 @@ async function build(kind: Kind, url: URL): Promise<{ header: string[]; rows: Ce
         header: ["day", "pageviews", "distinct_visitors", "registrations", "enrolments", "net_revenue_gbp", ...names.map((n) => `event_${n}`)],
         rows: s.days.map((d, i) => [d, s.pageviews[i], s.visitors[i], s.registrations[i], s.enrolments[i], pounds(s.revenuePence[i]), ...names.map((n) => m.get(`${d}|${n}`) ?? 0)]),
       };
+    }
+    case "search-site":
+    case "search-pages":
+    case "search-queries": {
+      // The Search Console warehouse, one row per day (and page, or query and page) in the range.
+      const day = /^\d{4}-\d{2}-\d{2}$/;
+      const to = day.test(sp.get("to") ?? "") ? sp.get("to")! : "9999-12-31";
+      const from = day.test(sp.get("from") ?? "") ? sp.get("from")! : "0000-01-01";
+      if (kind === "search-site") {
+        const rows = await all<Record<string, any>>("SELECT * FROM gsc_site WHERE date BETWEEN ? AND ? ORDER BY date LIMIT ?", from, to, MAX);
+        return { header: ["date", "clicks", "impressions", "ctr", "position"], rows: rows.map((r) => [r.date, r.clicks, r.impressions, r.impressions ? (r.clicks / r.impressions).toFixed(4) : 0, r.position]) };
+      }
+      if (kind === "search-pages") {
+        const rows = await all<Record<string, any>>("SELECT * FROM gsc_page WHERE date BETWEEN ? AND ? ORDER BY date, clicks DESC LIMIT ?", from, to, MAX);
+        return { header: ["date", "page", "clicks", "impressions", "ctr", "position"], rows: rows.map((r) => [r.date, r.page, r.clicks, r.impressions, r.impressions ? (r.clicks / r.impressions).toFixed(4) : 0, r.position]) };
+      }
+      const rows = await all<Record<string, any>>("SELECT * FROM gsc_query WHERE date BETWEEN ? AND ? ORDER BY date, clicks DESC LIMIT ?", from, to, MAX);
+      return { header: ["date", "query", "page", "clicks", "impressions", "ctr", "position"], rows: rows.map((r) => [r.date, r.query, r.page, r.clicks, r.impressions, r.impressions ? (r.clicks / r.impressions).toFixed(4) : 0, r.position]) };
     }
   }
 }

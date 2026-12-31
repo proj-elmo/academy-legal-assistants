@@ -1,0 +1,155 @@
+---
+import Admin from "~/layouts/Admin.astro";
+import { pageAdmin } from "~/lib/web/http";
+import { num } from "~/lib/server/admin";
+import { lineChart } from "~/lib/server/admin-charts";
+import { getSettings } from "~/lib/server/settings";
+import { breakdown, dailySite, gscStatus, GSC_HISTORY_DAYS, topPages, topQueries, totals, warehouseSummary } from "~/lib/server/search-console";
+
+const me = pageAdmin(Astro);
+if (me instanceof Response) return me;
+const s = await getSettings();
+const status = gscStatus();
+const wh = await warehouseSummary();
+const DAY = /^\d{4}-\d{2}-\d{2}$/;
+const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
+const daysBetween = (a: string, b: string) => Math.round((Date.parse(`${b}T00:00:00Z`) - Date.parse(`${a}T00:00:00Z`)) / 86_400_000) + 1;
+// Ranges end on the latest day in the warehouse (Search Console data trails by two to three days).
+const latest = wh.last ?? new Date(Date.now() - 3 * 86_400_000).toISOString().slice(0, 10);
+const q = Astro.url.searchParams;
+let to = DAY.test(q.get("to") ?? "") ? q.get("to")! : latest;
+let from = DAY.test(q.get("from") ?? "") ? q.get("from")! : addDays(to, -27);
+if (from > to) from = addDays(to, -27);
+const span = daysBetween(from, to);
+const prevTo = addDays(from, -1), prevFrom = addDays(prevTo, -(span - 1));
+const search = (q.get("q") ?? "").slice(0, 80);
+const [cur, prev, daily, queries, pages, countries, devices] = await Promise.all([
+  totals(from, to), totals(prevFrom, prevTo), dailySite(from, to), topQueries(from, to, 50, search), topPages(from, to, 50), breakdown("gsc_country", from, to), breakdown("gsc_device", from, to),
+]);
+const byDay = new Map(daily.map((d) => [d.date, d]));
+const days = Array.from({ length: Math.min(span, 1200) }, (_, i) => addDays(from, i));
+const clicksSeries = days.map((d) => byDay.get(d)?.clicks ?? 0);
+const imprSeries = days.map((d) => byDay.get(d)?.impressions ?? 0);
+const change = (a: number, b: number, lowerIsBetter = false) => {
+  if (!b) return "";
+  const p = ((a - b) / b) * 100;
+  const good = lowerIsBetter ? p < 0 : p > 0;
+  return `<span class="${Math.abs(p) < 0.5 ? "muted" : good ? "up" : "down"}">${p > 0 ? "+" : ""}${p.toFixed(1)}%</span>`;
+};
+const ctr = (n: number) => `${(n * 100).toFixed(1)}%`;
+const posFmt = (n: number) => (n ? n.toFixed(1) : "—");
+const presets: [string, number | "all"][] = [["28 days", 28], ["3 months", 91], ["12 months", 365], ["16 months", GSC_HISTORY_DAYS], ["All stored", "all"]];
+const presetHref = (d: number | "all") => `?from=${d === "all" ? (wh.first ?? addDays(latest, -27)) : addDays(latest, -(d - 1))}&to=${latest}`;
+const shortPage = (u: string) => { try { const x = new URL(u); return x.pathname + x.search; } catch { return u; } };
+const connected = status.keyValid && s.searchConsole.enabled;
+const exportQs = `from=${from}&to=${to}`;
+const fmtTime = (t: number | null) => (t ? new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "never");
+---
+<Admin title="Search Console">
+  <div class="ad-head">
+    <div>
+      <h1>Search Console</h1>
+      <p>Google Search data for {s.searchConsole.property}, stored in the platform's own warehouse. Search Console only keeps 16 months; every day fetched here is kept for good and archived monthly to file storage. These are Google's figures and are not comparable with the platform's own visitor analytics.</p>
+    </div>
+    {wh.days > 0 && <span class="ad-actions">
+      <a class="btn btn-outline btn-sm" href={`/api/admin/export/search-queries?${exportQs}`}>Export queries CSV</a>
+      <a class="btn btn-ghost btn-sm" href={`/api/admin/export/search-pages?${exportQs}`}>Pages CSV</a>
+      <a class="btn btn-ghost btn-sm" href={`/api/admin/export/search-site?${exportQs}`}>Daily totals CSV</a>
+    </span>}
+  </div>
+
+  <section class="ad-card ad-section" data-testid="gsc-status">
+    <div class="ad-card-head"><h2>Connection and warehouse</h2>
+      <form method="post" action="/api/admin/search-console"><input type="hidden" name="action" value="sync" /><input type="hidden" name="_back" value={Astro.url.pathname + Astro.url.search} /><button class="btn btn-sm" type="submit" disabled={!connected}>Fetch now</button></form>
+    </div>
+    <div class="ad-kpis">
+      <div class="ad-kpi"><div class="l">Google key</div><div class="v" data-testid="gsc-key">{status.keyValid ? "Connected" : status.keyPresent ? "Invalid" : "Not added"}</div><div class="s">{status.serviceAccount ?? "GSC_SERVICE_ACCOUNT_JSON secret"}</div></div>
+      <div class="ad-kpi"><div class="l">Days stored</div><div class="v">{num(wh.days)}</div><div class="s">{wh.first ? `${wh.first} to ${wh.last}` : "none yet"}</div></div>
+      <div class="ad-kpi"><div class="l">Query rows</div><div class="v">{num(wh.queryRows)}</div><div class="s">{wh.archives} monthly archive(s)</div></div>
+      <div class="ad-kpi"><div class="l">Last fetch</div><div class="v">{fmtTime(wh.lastFetch)}</div><div class="s">{wh.pending ? `${wh.pending} day(s) waiting for Google to finalise` : "runs hourly"}</div></div>
+    </div>
+    {wh.lastError && <p class="small soc-err" role="alert">Last error ({wh.lastError.date}): {wh.lastError.error}</p>}
+    <form class="ad-filters mt-1" method="post" action="/api/admin/search-console">
+      <input type="hidden" name="action" value="settings" />
+      <div class="f"><label for="gsc-property">Property</label><input id="gsc-property" name="property" value={s.searchConsole.property} size="40" required /></div>
+      <div class="f"><label><input type="checkbox" name="enabled" value="1" checked={s.searchConsole.enabled} /> Sync hourly</label></div>
+      <button class="btn btn-ghost btn-sm" type="submit">Save</button>
+    </form>
+    {!status.keyValid && (
+      <details class="mt-1" open>
+        <summary><strong>Set-up steps</strong></summary>
+        <ol class="small">
+          <li>In Google Search Console, add and verify a Domain property for the site (DNS record in Cloudflare).</li>
+          <li>In Google Cloud Console, create a project, enable the <strong>Google Search Console API</strong>, create a service account and download a JSON key for it.</li>
+          <li>In Search Console, Settings, Users and permissions, add the service account's email address with <strong>Restricted</strong> permission.</li>
+          <li>In Cloudflare, Workers, academy-legal-assistants, Settings, Variables and secrets, add a secret named <code>GSC_SERVICE_ACCOUNT_JSON</code> and paste the whole JSON file as its value.</li>
+          <li>Return here and select Fetch now. The hourly job then backfills the {GSC_HISTORY_DAYS} days Google holds, a few days at a time, and adds each new day as it becomes final.</li>
+        </ol>
+      </details>
+    )}
+  </section>
+
+  {wh.days > 0 && (
+    <>
+      <form class="ad-filters" method="get">
+        <div class="f"><label for="from">From</label><input id="from" name="from" type="date" value={from} max={latest} /></div>
+        <div class="f"><label for="to">To</label><input id="to" name="to" type="date" value={to} max={latest} /></div>
+        <div class="f"><label for="q">Query contains</label><input id="q" name="q" value={search} /></div>
+        <button class="btn btn-sm" type="submit">Apply</button>
+        <span class="ad-actions">{presets.map(([l, d]) => <a class="btn btn-ghost btn-xs" href={presetHref(d)}>{l}</a>)}</span>
+      </form>
+
+      <div class="ad-kpis" data-testid="gsc-kpis">
+        <div class="ad-kpi gold"><div class="l">Clicks</div><div class="v">{num(cur.clicks)}</div><div class="s" set:html={`${change(cur.clicks, prev.clicks)} vs previous ${span} days`}></div></div>
+        <div class="ad-kpi"><div class="l">Impressions</div><div class="v">{num(cur.impressions)}</div><div class="s" set:html={change(cur.impressions, prev.impressions)}></div></div>
+        <div class="ad-kpi"><div class="l">Click-through rate</div><div class="v">{ctr(cur.ctr)}</div><div class="s" set:html={change(cur.ctr, prev.ctr)}></div></div>
+        <div class="ad-kpi"><div class="l">Average position</div><div class="v">{posFmt(cur.position)}</div><div class="s" set:html={change(cur.position, prev.position, true)}></div></div>
+      </div>
+
+      <section class="ad-card ad-section">
+        <div class="ad-card-head"><h2>Daily clicks and impressions</h2><span class="small muted">{from} to {to}</span></div>
+        <div class="ad-grid">
+          <div set:html={lineChart(days, clicksSeries, { title: "Clicks per day" })}></div>
+          <div set:html={lineChart(days, imprSeries, { title: "Impressions per day", color: "#9A7A2E" })}></div>
+        </div>
+      </section>
+
+      <div class="ad-grid">
+        <section class="ad-card ad-section">
+          <div class="ad-card-head"><h2>Top queries</h2><span class="small muted">anonymised queries are not listed by Google</span></div>
+          <div class="ad-table-wrap"><table class="ad-table" data-testid="gsc-queries">
+            <thead><tr><th>Query</th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">CTR</th><th class="num">Pos.</th></tr></thead>
+            <tbody>{queries.length ? queries.map((r) => <tr><td>{r.query}</td><td class="num">{num(r.clicks)}</td><td class="num">{num(r.impressions)}</td><td class="num">{ctr(r.ctr)}</td><td class="num">{posFmt(r.position)}</td></tr>) : <tr><td colspan="5" class="muted">No queries in this period.</td></tr>}</tbody>
+          </table></div>
+        </section>
+        <section class="ad-card ad-section">
+          <div class="ad-card-head"><h2>Top pages</h2></div>
+          <div class="ad-table-wrap"><table class="ad-table" data-testid="gsc-pages">
+            <thead><tr><th>Page</th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">CTR</th><th class="num">Pos.</th></tr></thead>
+            <tbody>{pages.length ? pages.map((r) => <tr><td><a href={r.page} target="_blank" rel="noopener">{shortPage(r.page)}</a></td><td class="num">{num(r.clicks)}</td><td class="num">{num(r.impressions)}</td><td class="num">{ctr(r.ctr)}</td><td class="num">{posFmt(r.position)}</td></tr>) : <tr><td colspan="5" class="muted">No pages in this period.</td></tr>}</tbody>
+          </table></div>
+        </section>
+      </div>
+
+      <div class="ad-grid">
+        {([["Countries", countries], ["Devices", devices]] as const).map(([title, rows]) => (
+          <section class="ad-card ad-section">
+            <div class="ad-card-head"><h2>{title}</h2></div>
+            <div class="ad-table-wrap"><table class="ad-table">
+              <thead><tr><th></th><th class="num">Clicks</th><th class="num">Impr.</th><th class="num">CTR</th><th class="num">Pos.</th></tr></thead>
+              <tbody>{rows.map((r) => <tr><td>{title === "Countries" ? r.key.toUpperCase() : r.key.charAt(0) + r.key.slice(1).toLowerCase()}</td><td class="num">{num(r.clicks)}</td><td class="num">{num(r.impressions)}</td><td class="num">{ctr(r.ctr)}</td><td class="num">{posFmt(r.position)}</td></tr>)}</tbody>
+            </table></div>
+          </section>
+        ))}
+      </div>
+      <p class="small muted">Dates are Search Console dates (Pacific time). Average position is weighted by impressions. Totals include anonymised queries, so they are higher than the sum of the query table.</p>
+    </>
+  )}
+</Admin>
+
+<style>
+  .up { color: #2f6b3f; font-weight: 600; }
+  .down { color: #a33a2b; font-weight: 600; }
+  .ad-kpi :global(.s), .ad-kpi .s { overflow-wrap: anywhere; }
+  .soc-err { border-left: 3px solid #a33a2b; padding-left: .7rem; }
+</style>

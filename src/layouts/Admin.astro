@@ -13,7 +13,7 @@ const user = Astro.locals.user!;
 const flash = takeFlash(Astro);
 const path = Astro.url.pathname;
 const groups: [string, [string, string][]][] = [
-  ["Overview", [["/admin", "Overview"], ["/admin/analytics", "Analytics"], ["/admin/campaigns", "Campaign pages"]]],
+  ["Overview", [["/admin", "Overview"], ["/admin/analytics", "Analytics"], ["/admin/search", "Search Console"], ["/admin/campaigns", "Campaign pages"]]],
   ["People", [["/admin/users", "Users"], ["/admin/certificates", "Certificates"], ["/admin/cpd", "CPD"], ["/admin/enquiries", "Enquiries"], ["/admin/support", "Support"]]],
   ["Commerce", [["/admin/payments", "Payments"], ["/admin/discounts", "Discount codes"]]],
   ["Partners", [
