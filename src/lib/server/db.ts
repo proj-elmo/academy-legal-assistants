@@ -12,6 +12,7 @@ import m0013 from "../../../migrations/0013_admin_certificates.sql?raw";
 import m0014 from "../../../migrations/0014_campaign_audience.sql?raw";
 import m0015 from "../../../migrations/0015_flow_steps.sql?raw";
 import m0016 from "../../../migrations/0016_search_console.sql?raw";
+import m0017 from "../../../migrations/0017_search_console_auth.sql?raw";
 import m0012 from "../../../migrations/0012_prepared_drafts.sql?raw";
 import m0011 from "../../../migrations/0011_email_marketing.sql?raw";
 import m0009 from "../../../migrations/0009_campaigns.sql?raw";
@@ -19,7 +20,7 @@ import m0009 from "../../../migrations/0009_campaigns.sql?raw";
 // Migrations are embedded in the bundle and applied once per isolate on first use.
 // Each statement is idempotent (IF NOT EXISTS). The applied set is recorded in
 // `app_migrations` so later, non-idempotent migrations run exactly once.
-const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002], ["0003_funnel_indexes", m0003], ["0004_partners", m0004], ["0005_insights", m0005], ["0006_integrity", m0006], ["0007_newsletter_retry", m0007], ["0008_guest_checkout", m0008], ["0009_campaigns", m0009], ["0010_hourly_rate", m0010], ["0011_email_marketing", m0011], ["0012_prepared_drafts", m0012], ["0013_admin_certificates", m0013], ["0014_campaign_audience", m0014], ["0015_flow_steps", m0015], ["0016_search_console", m0016]];
+const MIGRATIONS: [string, string][] = [["0001_initial", m0001], ["0002_cpd_funnel", m0002], ["0003_funnel_indexes", m0003], ["0004_partners", m0004], ["0005_insights", m0005], ["0006_integrity", m0006], ["0007_newsletter_retry", m0007], ["0008_guest_checkout", m0008], ["0009_campaigns", m0009], ["0010_hourly_rate", m0010], ["0011_email_marketing", m0011], ["0012_prepared_drafts", m0012], ["0013_admin_certificates", m0013], ["0014_campaign_audience", m0014], ["0015_flow_steps", m0015], ["0016_search_console", m0016], ["0017_search_console_auth", m0017]];
 
 let ready: Promise<void> | null = null;
 

@@ -316,9 +316,14 @@ Search Console keeps 16 months. The platform copies each day into D1 and keeps i
   page runs a batch straight away.
 - Archive: once every day of a month is final, the month is written to R2 as `gsc/YYYY-MM.json.gz`
   (`gsc_archives`). The daily backup includes `gsc_site`, `gsc_days` and `gsc_archives`.
-- Access: a Google service account with **Restricted** permission on the property. Its JSON key is the
-  `GSC_SERVICE_ACCOUNT_JSON` Worker secret; the property (`sc-domain:…` or a URL prefix) is a setting
-  on the page. The token is a signed JWT with the read-only `webmasters.readonly` scope.
+- Access, either of (the Google account is used when both are set up; scope `webmasters.readonly` only):
+  - **Connect with Google**: an OAuth client (`GSC_OAUTH_CLIENT_ID`, `GSC_OAUTH_CLIENT_SECRET` secrets;
+    redirect URI `/api/admin/search-console/callback`). An admin who owns the property signs in once;
+    the refresh token is kept AES-GCM encrypted in `gsc_auth` (not backed up) and can be disconnected.
+    Publish the consent screen (or make it Internal) or Google withdraws the token after seven days.
+  - a service account with **Restricted** permission on the property, its JSON key in the
+    `GSC_SERVICE_ACCOUNT_JSON` secret (token from a signed JWT).
+  The property (`sc-domain:…` or a URL prefix) is a setting on the page.
 - Exports: daily totals, pages and queries as CSV for any date range.
 - Search Console data has no personal data. Its figures are Google's and are not comparable with the
   platform's own analytics; the page says so.

@@ -8,8 +8,17 @@ import { adminPage } from "./helpers";
 test("shows set-up, validates the property and reports warehoused data", async ({ browser }) => {
   const page = await adminPage(browser);
   await page.goto("/admin/search");
-  await expect(page.getByTestId("gsc-key")).toHaveText("Not added");
-  await expect(page.getByText("Set-up steps")).toBeVisible();
+  await expect(page.getByTestId("gsc-key")).toHaveText("Not connected");
+  await expect(page.getByText("Set-up steps (Connect with Google)")).toBeVisible();
+  await expect(page.getByText("/api/admin/search-console/callback")).toBeVisible();
+
+  // Connect with Google needs the OAuth client secrets; without them the admin is told what to add.
+  await page.goto("/api/admin/search-console/connect");
+  await expect(page).toHaveURL(/\/admin\/search$/);
+  await expect(page.getByText("Add the GSC_OAUTH_CLIENT_ID and GSC_OAUTH_CLIENT_SECRET secrets first")).toBeVisible();
+  // The callback refuses a missing or mismatched state.
+  await page.goto("/api/admin/search-console/callback?code=x&state=forged");
+  await expect(page.getByText("The sign-in link expired")).toBeVisible();
 
   // The property must be a Domain property or a URL-prefix property.
   await page.getByLabel("Property").fill("academyoflegalassistants.com");

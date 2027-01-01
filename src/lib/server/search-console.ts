@@ -3,9 +3,12 @@
  * each day into D1 (gsc_* tables) and keeps it for good, then writes a monthly gzipped archive to R2
  * once every day of a month is final.
  *
- * Authentication: a Google service account with read access to the property. Its JSON key is the
- * GSC_SERVICE_ACCOUNT_JSON secret; the property is settings.searchConsole.property. The access token
- * comes from a signed JWT (RS256, WebCrypto), so no Google library is needed.
+ * Authentication, either of:
+ *  - a Google account (OAuth): an admin selects Connect with Google once; the read-only refresh token is
+ *    kept encrypted in gsc_auth. Needs the GSC_OAUTH_CLIENT_ID and GSC_OAUTH_CLIENT_SECRET secrets.
+ *  - a service account with read access to the property (GSC_SERVICE_ACCOUNT_JSON secret); the access
+ *    token comes from a signed JWT (RS256, WebCrypto).
+ * The Google account is used when connected. The property is settings.searchConsole.property.
  *
  * The hourly job fetches a few days per run (newest first, then back through the 16 months Google
  * holds), so the first backfill takes a few days and later runs only pick up new days.
@@ -19,6 +22,7 @@ import { DAY_MS } from "./time";
 export const GSC_SCOPE = "https://www.googleapis.com/auth/webmasters.readonly";
 const TOKEN_URL = "https://oauth2.googleapis.com/token";
 const API = "https://searchconsole.googleapis.com/webmasters/v3";
+const AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 /** Google holds about 16 months; ask for a little less so the oldest day is not cut off part-way. */
 export const GSC_HISTORY_DAYS = 480;
 /** Days fetched per run (each day is five requests, plus pages of a large query table). */
@@ -81,6 +85,131 @@ async function accessToken(sa: ServiceAccount): Promise<string> {
   return j.access_token;
 }
 
+// ------------------------------------------------------------------------------ Google account
+
+const OAUTH_SCOPES = `${GSC_SCOPE} openid email`;
+export const OAUTH_CALLBACK = "/api/admin/search-console/callback";
+
+function oauthClient() {
+  const env = getEnv();
+  return env.GSC_OAUTH_CLIENT_ID && env.GSC_OAUTH_CLIENT_SECRET ? { id: env.GSC_OAUTH_CLIENT_ID, secret: env.GSC_OAUTH_CLIENT_SECRET } : null;
+}
+
+async function tokenKey(secret: string) {
+  const raw = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`gsc-refresh-token:${secret}`));
+  return crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+const fromB64url = (s: string) => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/") + "===".slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+
+/** Encrypts the refresh token with a key derived from the OAuth client secret (AES-GCM). */
+export async function sealToken(token: string, secret: string): Promise<string> {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await tokenKey(secret), new TextEncoder().encode(token)));
+  return `${b64url(iv)}.${b64url(ct)}`;
+}
+export async function openToken(sealed: string, secret: string): Promise<string | null> {
+  try {
+    const [iv, ct] = sealed.split(".");
+    const pt = await crypto.subtle.decrypt({ name: "AES-GCM", iv: fromB64url(iv!) }, await tokenKey(secret), fromB64url(ct!));
+    return new TextDecoder().decode(pt);
+  } catch { return null; }
+}
+
+/** The Google sign-in address for Connect with Google (offline access, so a refresh token is returned). */
+export function authUrl(origin: string, state: string): string | null {
+  const c = oauthClient();
+  if (!c) return null;
+  const q = new URLSearchParams({ client_id: c.id, redirect_uri: origin + OAUTH_CALLBACK, response_type: "code", scope: OAUTH_SCOPES, access_type: "offline", prompt: "consent", include_granted_scopes: "true", state });
+  return `${AUTH_URL}?${q}`;
+}
+
+interface GscAuthRow { email: string | null; refresh_token_enc: string; sites_json: string | null; connected_at: number }
+async function authRow() {
+  return first<GscAuthRow>("SELECT email, refresh_token_enc, sites_json, connected_at FROM gsc_auth WHERE id = 1");
+}
+
+export async function listSites(token: string): Promise<{ siteUrl: string; permissionLevel: string }[]> {
+  const res = await fetch(`${API}/sites`, { headers: { authorization: `Bearer ${token}` } });
+  const j = (await res.json().catch(() => ({}))) as { siteEntry?: { siteUrl: string; permissionLevel: string }[] };
+  return (j.siteEntry ?? []).filter((x) => x.permissionLevel !== "siteUnverifiedUser");
+}
+
+/** Callback of Connect with Google: exchanges the code, stores the encrypted refresh token and the properties the account can read. */
+export async function completeOauth(origin: string, code: string, adminId: string) {
+  const c = oauthClient();
+  if (!c) throw new Error("Add the GSC_OAUTH_CLIENT_ID and GSC_OAUTH_CLIENT_SECRET secrets first.");
+  const res = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ code, client_id: c.id, client_secret: c.secret, redirect_uri: origin + OAUTH_CALLBACK, grant_type: "authorization_code" }),
+  });
+  const j = (await res.json().catch(() => ({}))) as { access_token?: string; refresh_token?: string; id_token?: string; scope?: string; error?: string; error_description?: string };
+  if (!res.ok || !j.access_token) throw new Error(`Google refused the sign-in: ${j.error_description ?? j.error ?? res.status}`);
+  if (!j.refresh_token) throw new Error("Google did not return a long-lived permission. Remove the app's access in your Google account settings, then connect again.");
+  if (!(j.scope ?? "").includes(GSC_SCOPE)) throw new Error("Search Console access was not granted. Connect again and tick the Search Console permission.");
+  let email: string | null = null;
+  try { email = JSON.parse(new TextDecoder().decode(fromB64url(j.id_token!.split(".")[1]!))).email ?? null; } catch { /* optional */ }
+  const sites = await listSites(j.access_token);
+  await run(
+    "INSERT OR REPLACE INTO gsc_auth (id, email, refresh_token_enc, sites_json, connected_at, connected_by) VALUES (1, ?, ?, ?, ?, ?)",
+    email, await sealToken(j.refresh_token, c.secret), JSON.stringify(sites.map((x) => x.siteUrl)), Date.now(), adminId,
+  );
+  tokenCache = null;
+  return { email, sites: sites.map((x) => x.siteUrl) };
+}
+
+export async function disconnectOauth() {
+  await run("DELETE FROM gsc_auth WHERE id = 1");
+  tokenCache = null;
+}
+
+async function oauthAccessToken(row: GscAuthRow, c: { id: string; secret: string }): Promise<string> {
+  if (tokenCache && tokenCache.email === `oauth:${row.connected_at}` && tokenCache.exp > Date.now() + 60_000) return tokenCache.token;
+  const refresh = await openToken(row.refresh_token_enc, c.secret);
+  if (!refresh) throw new Error("The stored Google permission cannot be read (the OAuth client secret changed). Connect with Google again.");
+  const res = await fetch(TOKEN_URL, {
+    method: "POST",
+    headers: { "content-type": "application/x-www-form-urlencoded" },
+    body: new URLSearchParams({ grant_type: "refresh_token", refresh_token: refresh, client_id: c.id, client_secret: c.secret }),
+  });
+  const j = (await res.json().catch(() => ({}))) as { access_token?: string; expires_in?: number; error?: string; error_description?: string };
+  if (!res.ok || !j.access_token) {
+    if (j.error === "invalid_grant") throw new Error("Google withdrew the permission (revoked, expired, or the app is still in Testing). Connect with Google again.");
+    throw new Error(`Google sign-in failed: ${j.error_description ?? j.error ?? res.status}`);
+  }
+  tokenCache = { token: j.access_token, exp: Date.now() + (j.expires_in ?? 3600) * 1000, email: `oauth:${row.connected_at}` };
+  return j.access_token;
+}
+
+/** How the platform reaches Search Console, for the admin page and the job. */
+export async function gscConnection() {
+  const env = getEnv();
+  const sa = parseServiceAccount(env.GSC_SERVICE_ACCOUNT_JSON);
+  const client = oauthClient();
+  const row = client ? await authRow() : null;
+  const method = row ? ("google-account" as const) : sa ? ("service-account" as const) : null;
+  return {
+    method,
+    oauthReady: Boolean(client),
+    account: row?.email ?? null,
+    connectedAt: row?.connected_at ?? null,
+    sites: row?.sites_json ? (JSON.parse(row.sites_json) as string[]) : [],
+    keyPresent: Boolean(env.GSC_SERVICE_ACCOUNT_JSON),
+    keyValid: Boolean(sa),
+    serviceAccount: sa?.client_email ?? null,
+  };
+}
+
+/** An access token from the Google account if connected, else the service account; null when neither is set up. */
+async function gscToken(): Promise<{ token: string; via: string } | null> {
+  const client = oauthClient();
+  const row = client ? await authRow() : null;
+  if (client && row) return { token: await oauthAccessToken(row, client), via: row.email ?? "the connected Google account" };
+  const sa = parseServiceAccount(getEnv().GSC_SERVICE_ACCOUNT_JSON);
+  if (sa) return { token: await accessToken(sa), via: sa.client_email };
+  return null;
+}
+
 // --------------------------------------------------------------------------------------- API
 
 async function query(token: string, property: string, date: string, dims: Dim[], startRow = 0): Promise<GscRow[]> {
@@ -92,7 +221,7 @@ async function query(token: string, property: string, date: string, dims: Dim[],
   const j = (await res.json().catch(() => ({}))) as { rows?: GscRow[]; error?: { message?: string; status?: string } };
   if (!res.ok) {
     const msg = j.error?.message ?? String(res.status);
-    if (res.status === 403) throw new Error(`Search Console refused access to ${property}: add the service account as a user of the property. (${msg})`);
+    if (res.status === 403) throw new Error(`Search Console refused access to ${property}. Check the property name matches one the connected account can see, or add the service account as a user of the property. (${msg})`);
     throw new Error(`Search Console error: ${msg}`);
   }
   return j.rows ?? [];
@@ -110,10 +239,6 @@ async function queryAll(token: string, property: string, date: string, dims: Dim
 
 // --------------------------------------------------------------------------------------- state
 
-export function gscStatus() {
-  const sa = parseServiceAccount(getEnv().GSC_SERVICE_ACCOUNT_JSON);
-  return { keyPresent: Boolean(getEnv().GSC_SERVICE_ACCOUNT_JSON), keyValid: Boolean(sa), serviceAccount: sa?.client_email ?? null };
-}
 
 const utcDay = (ts: number) => new Date(ts).toISOString().slice(0, 10);
 const dayTs = (d: string) => Date.parse(`${d}T00:00:00Z`);
@@ -155,18 +280,21 @@ export async function storeDay(date: string, data: { site: GscRow[]; page: GscRo
 export async function searchConsoleJobs(now = Date.now(), limit = DAYS_PER_RUN) {
   const s = await getSettings();
   if (!s.searchConsole.enabled || !s.searchConsole.property) return { skipped: "disabled" };
-  const raw = getEnv().GSC_SERVICE_ACCOUNT_JSON;
-  if (!raw) return { skipped: "no key" };
-  const sa = parseServiceAccount(raw);
-  if (!sa) {
-    await raiseAlert("search-console", "warning", "The GSC_SERVICE_ACCOUNT_JSON secret is not a valid Google service account key. Paste the whole downloaded JSON file.");
-    return { skipped: "invalid key" };
+  const conn = await gscConnection();
+  if (!conn.method) {
+    if (conn.keyPresent && !conn.keyValid) {
+      await raiseAlert("search-console", "warning", "The GSC_SERVICE_ACCOUNT_JSON secret is not a valid Google service account key. Paste the whole downloaded JSON file.");
+      return { skipped: "invalid key" };
+    }
+    return { skipped: "no key" };
   }
   const property = s.searchConsole.property;
   const days = await daysToFetch(now, limit);
   let fetched = 0;
   try {
-    const token = await accessToken(sa);
+    const auth = await gscToken();
+    if (!auth) return { skipped: "no key" };
+    const token = auth.token;
     for (const date of days) {
       try {
         const [site, page, q, country, device] = await Promise.all([

@@ -4,12 +4,12 @@ import { pageAdmin } from "~/lib/web/http";
 import { num } from "~/lib/server/admin";
 import { lineChart } from "~/lib/server/admin-charts";
 import { getSettings } from "~/lib/server/settings";
-import { breakdown, dailySite, gscStatus, GSC_HISTORY_DAYS, topPages, topQueries, totals, warehouseSummary } from "~/lib/server/search-console";
+import { breakdown, dailySite, gscConnection, GSC_HISTORY_DAYS, OAUTH_CALLBACK, topPages, topQueries, totals, warehouseSummary } from "~/lib/server/search-console";
 
 const me = pageAdmin(Astro);
 if (me instanceof Response) return me;
 const s = await getSettings();
-const status = gscStatus();
+const conn = await gscConnection();
 const wh = await warehouseSummary();
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 const addDays = (d: string, n: number) => new Date(Date.parse(`${d}T00:00:00Z`) + n * 86_400_000).toISOString().slice(0, 10);
@@ -41,7 +41,8 @@ const posFmt = (n: number) => (n ? n.toFixed(1) : "—");
 const presets: [string, number | "all"][] = [["28 days", 28], ["3 months", 91], ["12 months", 365], ["16 months", GSC_HISTORY_DAYS], ["All stored", "all"]];
 const presetHref = (d: number | "all") => `?from=${d === "all" ? (wh.first ?? addDays(latest, -27)) : addDays(latest, -(d - 1))}&to=${latest}`;
 const shortPage = (u: string) => { try { const x = new URL(u); return x.pathname + x.search; } catch { return u; } };
-const connected = status.keyValid && s.searchConsole.enabled;
+const connected = Boolean(conn.method) && s.searchConsole.enabled;
+const redirectUri = Astro.url.origin + OAUTH_CALLBACK;
 const exportQs = `from=${from}&to=${to}`;
 const fmtTime = (t: number | null) => (t ? new Date(t).toLocaleString("en-GB", { timeZone: "Europe/London", day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" }) : "never");
 ---
@@ -63,28 +64,38 @@ const fmtTime = (t: number | null) => (t ? new Date(t).toLocaleString("en-GB", {
       <form method="post" action="/api/admin/search-console"><input type="hidden" name="action" value="sync" /><input type="hidden" name="_back" value={Astro.url.pathname + Astro.url.search} /><button class="btn btn-sm" type="submit" disabled={!connected}>Fetch now</button></form>
     </div>
     <div class="ad-kpis">
-      <div class="ad-kpi"><div class="l">Google key</div><div class="v" data-testid="gsc-key">{status.keyValid ? "Connected" : status.keyPresent ? "Invalid" : "Not added"}</div><div class="s">{status.serviceAccount ?? "GSC_SERVICE_ACCOUNT_JSON secret"}</div></div>
+      <div class="ad-kpi"><div class="l">Connection</div><div class="v" data-testid="gsc-key">{conn.method === "google-account" ? "Connected" : conn.method === "service-account" ? "Service account" : conn.keyPresent ? "Invalid key" : "Not connected"}</div><div class="s">{conn.method === "google-account" ? (conn.account ?? "Google account") : conn.serviceAccount ?? "no Google account connected"}</div></div>
       <div class="ad-kpi"><div class="l">Days stored</div><div class="v">{num(wh.days)}</div><div class="s">{wh.first ? `${wh.first} to ${wh.last}` : "none yet"}</div></div>
       <div class="ad-kpi"><div class="l">Query rows</div><div class="v">{num(wh.queryRows)}</div><div class="s">{wh.archives} monthly archive(s)</div></div>
       <div class="ad-kpi"><div class="l">Last fetch</div><div class="v">{fmtTime(wh.lastFetch)}</div><div class="s">{wh.pending ? `${wh.pending} day(s) waiting for Google to finalise` : "runs hourly"}</div></div>
     </div>
     {wh.lastError && <p class="small soc-err" role="alert">Last error ({wh.lastError.date}): {wh.lastError.error}</p>}
+    <div class="gsc-connect mt-1">
+      {conn.method === "google-account" ? (
+        <form method="post" action="/api/admin/search-console"><input type="hidden" name="action" value="disconnect" /><span class="small">Reading Search Console as <strong>{conn.account ?? "your Google account"}</strong> (read-only). </span><button class="btn btn-ghost btn-xs" type="submit">Disconnect</button></form>
+      ) : conn.oauthReady ? (
+        <a class="btn btn-sm" href="/api/admin/search-console/connect" data-testid="gsc-connect">Connect with Google</a>
+      ) : (
+        <span class="small muted">Connect with Google appears here once the two OAuth secrets are added (step 3 below).</span>
+      )}
+    </div>
     <form class="ad-filters mt-1" method="post" action="/api/admin/search-console">
       <input type="hidden" name="action" value="settings" />
-      <div class="f"><label for="gsc-property">Property</label><input id="gsc-property" name="property" value={s.searchConsole.property} size="40" required /></div>
+      <div class="f"><label for="gsc-property">Property</label><input id="gsc-property" name="property" value={s.searchConsole.property} size="40" required list="gsc-sites" /><datalist id="gsc-sites">{conn.sites.map((x) => <option value={x} />)}</datalist></div>
       <div class="f"><label><input type="checkbox" name="enabled" value="1" checked={s.searchConsole.enabled} /> Sync hourly</label></div>
       <button class="btn btn-ghost btn-sm" type="submit">Save</button>
     </form>
-    {!status.keyValid && (
+    {conn.method !== "google-account" && (
       <details class="mt-1" open>
-        <summary><strong>Set-up steps</strong></summary>
+        <summary><strong>Set-up steps (Connect with Google)</strong></summary>
         <ol class="small">
-          <li>In Google Search Console, add and verify a Domain property for the site (DNS record in Cloudflare).</li>
-          <li>In Google Cloud Console, create a project, enable the <strong>Google Search Console API</strong>, create a service account and download a JSON key for it.</li>
-          <li>In Search Console, Settings, Users and permissions, add the service account's email address with <strong>Restricted</strong> permission.</li>
-          <li>In Cloudflare, Workers, academy-legal-assistants, Settings, Variables and secrets, add a secret named <code>GSC_SERVICE_ACCOUNT_JSON</code> and paste the whole JSON file as its value.</li>
-          <li>Return here and select Fetch now. The hourly job then backfills the {GSC_HISTORY_DAYS} days Google holds, a few days at a time, and adds each new day as it becomes final.</li>
+          <li>In Google Cloud Console, open your project, then APIs and services, and check the <strong>Google Search Console API</strong> is enabled.</li>
+          <li>Under <strong>OAuth consent screen</strong> (Google Auth Platform): choose <strong>Internal</strong> if your Google account is on Google Workspace; otherwise choose External, add your address as a test user, then select <strong>Publish app</strong> so the permission does not lapse after seven days. Add the scope <code>webmasters.readonly</code>.</li>
+          <li>Under <strong>Credentials</strong>, create an <strong>OAuth client ID</strong> of type Web application, with this authorised redirect URI: <code>{redirectUri}</code>. Then, in Cloudflare (Workers, academy-legal-assistants, Settings, Variables and secrets), add two secrets: <code>GSC_OAUTH_CLIENT_ID</code> and <code>GSC_OAUTH_CLIENT_SECRET</code>.</li>
+          <li>Reload this page, select <strong>Connect with Google</strong> and sign in with an account that owns the Search Console property. If Google warns the app is unverified, select Advanced, then continue: it is your own app.</li>
+          <li>Select Fetch now. The hourly job then backfills the {GSC_HISTORY_DAYS} days Google holds, a few days at a time, and adds each new day as it becomes final.</li>
         </ol>
+        <p class="small muted">A service account also works: add its JSON key as the <code>GSC_SERVICE_ACCOUNT_JSON</code> secret and add its email address as a Restricted user of the property.</p>
       </details>
     )}
   </section>
@@ -151,5 +162,6 @@ const fmtTime = (t: number | null) => (t ? new Date(t).toLocaleString("en-GB", {
   .up { color: #2f6b3f; font-weight: 600; }
   .down { color: #a33a2b; font-weight: 600; }
   .ad-kpi :global(.s), .ad-kpi .s { overflow-wrap: anywhere; }
+  .gsc-connect form { display: flex; align-items: center; gap: .5rem; flex-wrap: wrap; }
   .soc-err { border-left: 3px solid #a33a2b; padding-left: .7rem; }
 </style>
